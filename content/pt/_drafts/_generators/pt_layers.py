@@ -1,0 +1,95 @@
+"""Records of the pt-vi layers (readings, clips, speech items, writing tasks, scenarios): the shared fields, the lexemes a
+text holds (pt_text.Index) and put(), which writes them to content/pt/_drafts/<step>/OUTPUT.jsonl. pt-pipeline.sh removes
+the five files first; put() replaces records of the same id, so one generator can be run again on its own."""
+import json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pt_text  # noqa: E402
+
+ROOT = sys.argv[1]
+IX = pt_text.Index(*pt_text.load(ROOT))
+
+
+def refs(text):
+    return [f"pt:w:{s}" for s in sorted(IX.ids(text)) if not IX.lex[s].get("variety")]
+
+
+def gl(surface, vi, en):
+    return {"surface": surface, "gloss": {"vi": vi, "en": en}}
+
+
+def reading(rid, kind, title, blocks, objs, glossary, units, reserved=False):
+    text = " ".join(blocks)
+    for x in glossary:
+        if x["surface"].lower() not in text.lower():
+            sys.exit(f"{rid}: glossary word {x['surface']} is not in the text")
+    out = {"id": f"pt.read.{rid}", "kind": kind, "title": title, "blocks": [{"kind": "paragraph", "text": b} for b in blocks], "objectiveRefs": [f"pt.obj.{o}" for o in objs],
+           "lexemeRefs": refs(text), "supportGlossary": glossary, "sourceRef": "original-project", "authoringSpec": {"informationUnits": units, "inferenceDemand": "locate"}}
+    if reserved:
+        out["reserved"] = True
+    return out
+
+
+def clip(cid, kind, segs, objs, units=1, reserved=False):
+    out = {"id": f"pt.clip.{cid}", "kind": kind, "segments": [{"speaker": s, "text": t} for s, t in segs], "objectiveRefs": [f"pt.obj.{o}" for o in objs], "lexemeRefs": refs(" ".join(t for _, t in segs)),
+           "sourceRef": "original-project", "authoringSpec": {"informationUnits": units, "inferenceDemand": "locate"}, "scoredPlaybackPolicy": {"maxPlays": 2, "rate": 1}}
+    if reserved:
+        out["reserved"] = True
+    return out
+
+
+FW, AN, INFO, DI, NUM = "listening.familiar_words", "listening.announcements", "listening.short_info", "listening.short_dialogues", "numbers.0_100"
+
+
+def put(step, rows):
+    path = f"{ROOT}/content/pt/_drafts/{step}/OUTPUT.jsonl"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    new = {r["id"] for r in rows}
+    if len(new) != len(rows):
+        sys.exit(f"{step}: an id is written twice")
+    old = [json.loads(x) for x in open(path, encoding="utf-8")] if os.path.exists(path) else []
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in [o for o in old if o["id"] not in new] + rows)
+
+
+def pair(vi, en):
+    return {"vi": vi, "en": en}
+
+
+def surface_ids(slugs):
+    for x in slugs:
+        if x not in IX.lex:
+            sys.exit(f"no lexeme {x}")
+    return [f"pt:w:{x}" for x in slugs]
+
+
+def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(), emoji=None, concepts=None, refused=None, reserved=False, vi=None):
+    """One speech item and its model clip. instruction: (vi, en) or None for a repetition; vi: the Vietnamese of the target,
+    which lets pt_text.variants add the regular renderings (without the pronoun, tu, a gente …)."""
+    rep = kind == "repetition"
+    bare = re.sub(r"[.!]$", "", target)
+    accepted = [bare] + list(variants)
+    if not rep:
+        for base in [bare] + list(variants)[:3]:
+            accepted += pt_text.variants(vi, base, IX, 60)[:10] if vi else []
+    seen, out = set(), []
+    for v in accepted:
+        k = pt_text.fold(v)
+        if k not in seen:
+            seen.add(k)
+            out.append(re.sub(r"[.!]$", "", v))
+    prompt = {"instruction": pair(*(instruction or ("Nghe, rồi tự nói lại.", "Listen, then say it yourself.")))}
+    if facts:
+        prompt["cueFacts"] = [{"label": pair(a, b), "value": v} for a, b, v in facts]
+    if emoji:
+        prompt["cueEmoji"] = emoji
+    lex = refs(target)
+    clip_id = f"model_{slug}"
+    item = {"id": f"pt.speak.{slug}", "taskFamily": family, "elicitationType": kind, "prompt": prompt, "target": target, "acceptedVariants": out[:24], "objectiveRefs": [f"pt.obj.{o}" for o in objs],
+            "lexemeRefs": lex, "evidenceLexemeRefs": [] if rep else lex, "assistancePolicy": {"allowContextualBias": rep, "revealTargetAfterAttempts": None if rep or reserved else 2},
+            "scoredEligibility": not rep, "modelAudioRef": f"pt.clip.{clip_id}", "recognitionLocale": "pt-BR", "allowedAttempts": 2, "reserved": reserved, "sourceRef": "original-project"}
+    if concepts:
+        item["requiredConcepts"] = concepts
+    if refused:
+        item["refusedConcepts"] = refused
+    return item, clip(clip_id, "word_phrase", [("A", target)], objs, reserved=reserved)

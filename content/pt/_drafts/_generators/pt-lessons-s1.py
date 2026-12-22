@@ -143,7 +143,7 @@ v @galo | vịt ngủ
 w O pássaro canta de manhã. | Con chim hót vào buổi sáng. | noite um
 """)
 lesson("u3-l3", "namorado namorada", """
-w Meu pai e minha mãe são brasileiros. | Bố tôi và mẹ tôi là người Brazil. | meus é
+w Meu pai e minha mãe são brasileiros. | Bố tôi và mẹ tôi là người Brazil. | meus está
 f Ele janta com a [namorada]. | Anh ấy ăn tối với bạn gái. | namorado, vaca, marido {jantar-verb}
 f O [namorado] dela é gentil. | Bạn trai cô ấy tử tế. | namorada, galinha, irmã
 y Eu tenho um cachorro e um gato. | Tôi có một con chó và một con mèo.

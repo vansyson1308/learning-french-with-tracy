@@ -319,10 +319,9 @@ def _step(vi, t, ix):
         add(t[2:], t[:2])
     # questions
     if question and low[0] in ("onde", "quando") and n > 2:
-        if low[1] == "fica" or (low[1] in ("é", "está", "ficam")):
-            for alt in ("fica", "é", "está"):
-                if low[1] != "ficam" and alt != low[1]:
-                    add(t[:1], [alt], t[2:])
+        if low[:2] == ["onde", "fica"]:
+            for alt in ("é", "está"):
+                add(t[:1], [alt], t[2:])
         if low[1] in ("você", "ele", "ela", "tu", "vocês", "eles", "o", "a"):
             add(t[1:], t[:1])
             add(t[:1], ["é", "que"], t[1:])

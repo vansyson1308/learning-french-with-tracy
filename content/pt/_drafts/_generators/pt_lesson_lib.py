@@ -219,7 +219,7 @@ def build(line, teach):
         ans = re.sub(r"[.,!?;:…]", " ", pt).split()
         extra = f[2].split() if len(f) > 2 else []
         for x in extra:
-            if x in ans:
+            if pt_text.fold(x) in {pt_text.fold(a) for a in ans}:  # tiles are compared without marks: "as" would pass for "às"
                 bad(f"tile {x!r} is also in the answer {pt!r}")
         toks = _tiles(ans, extra)
         pool, got, keep = Counter(pt_text.fold(x) for x in toks), {pt_text.fold(pt)}, []
@@ -293,7 +293,7 @@ def layer(op, f, ids):
         e = {"type": "listeningComprehension" if op == "LC" else "readingComprehension", field: xid, "question": f[1], "options": [{"text": t} for t in o], "correct": p}
         if len(f) > 4 and f[4]:
             e["objectiveTargets"] = [f"pt.obj.{x}" for x in f[4].split()]
-        text = " ".join(s["text"] for s in src["segments"]) if op == "LC" and src else src["text"] if src else ""
+        text = " ".join(s["text"] for s in src["segments"]) if op == "LC" and src else " ".join(b["text"] for b in src["blocks"]) if src else ""
         e["_ids"] = ids | IX.ids(text)
         return e
     if op == "D":
