@@ -73,11 +73,11 @@ mất phần điểm của lượt nói hoặc của ô đó, không mất cả 
 
 ## Kiểm bằng máy
 
-- 6.997 câu trả lời đúng và sai trong `content/pt/_drafts/review/answers/`, chấm lại bằng bộ chấm thật ở mỗi lần chạy CI
+- 7.073 câu trả lời đúng và sai trong `content/pt/_drafts/review/answers/`, chấm lại bằng bộ chấm thật ở mỗi lần chạy CI
   (`scripts/__tests__/pt-answers.test.ts`).
 - LanguageTool 6.6 đọc mọi chuỗi tiếng Bồ Đào Nha; trường hợp được phép nằm trong `content/pt/languagetool-allow.json`, mỗi
   trường hợp có lý do.
-- `pt-nonsense.py` đọc mọi câu mà quy tắc sinh ra (7.208 câu) và dừng khi gặp câu đáng ngờ chưa có ai đọc.
+- `pt-nonsense.py` đọc mọi câu mà quy tắc sinh ra (7.166 câu) và dừng khi gặp câu đáng ngờ chưa có ai đọc.
 
 ## Chưa chắc và giới hạn đã biết
 
