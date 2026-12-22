@@ -46,16 +46,22 @@ MEAL = words("dîner, dîne, dînes, dînons, dînez, manger, mange, mangeons, m
 WITH_YOU = words("""tu viens, viens tu, viens, venir, venez, vous venez, passer, passe, passez, tu veux, veux tu, vous voulez, voulez-vous, tu voudrais, tu aimerais, tu peux, peux-tu, vous pouvez, pouvez-vous, tu pourrais, avec toi, avec vous, pour toi, pour vous, t'attends, vous attends,
     libre, libres, disponible, disponibles, ça te va, ça vous va, d'accord pour, tu es là, t'invite, vous invite, invité, invitée, invités, ça te dit, dînons, mangeons, déjeunons""")
 AT_HOME = words("chez moi, chez nous, à la maison, avec moi, avec nous, ensemble, avec toi, avec vous, mon appartement, ma maison, notre maison, notre appartement, mon studio") + WHEN
-INVITE = [*words("""je t'invite, je vous invite, t'inviter, vous inviter, nous t'invitons, nous vous invitons, on t'invite, on vous invite, tu es invité, tu es invitée, vous êtes invités, je t'attends, je vous attends, on t'attend, nous t'attendons, te recevoir, t'accueillir, ça te dit, ça vous dit,
-viens chez moi, venir chez moi, venez chez moi, venez chez nous, viens chez nous, venir chez nous, viens à la maison, venir à la maison, venez à la maison, venir à mon, passe à la maison, passer à la maison, passe chez moi, passer chez moi, viendras, viens-tu, tu viens, viens visiter, viens voir, venir voir, venir visiter"""),
+NOT_INVITING = words("je viens, je vais, je veux venir, tu viens de, tu viens du, tu viens d', je viens de manger, je viens de dîner")
+# A bare "tu viens ?" or "je t'invite samedi" invites to the home the letter is about, unless it names somewhere else.
+COME = [*words("""tu viens, viens-tu, viens, venez, vous venez, viendras, viendrez, je t'invite, je vous invite, t'inviter, vous inviter, nous t'invitons, nous vous invitons, on t'invite, on vous invite, tu es invité, tu es invitée, vous êtes invités,
+je t'attends, je vous attends, on t'attend, nous t'attendons, ça te dit, ça vous dit, tu veux passer, veux-tu passer, tu peux passer, peux-tu passer"""),
     *[f"{v} venir" for v in ("tu peux", "vous pouvez", "peux-tu", "pouvez-vous", "tu veux", "veux-tu", "vous voulez", "voulez-vous", "tu voudrais", "voudrais-tu", "tu pourrais", "pourrais-tu")]]
+ELSEWHERE = [f"{v} {to}" for v in ("viens", "venez", "venir", "viendras", "viendrez", "invite", "inviter", "passer", "invitons", "attends", "avec moi", "avec nous", "samedi", "dimanche", "demain", "vendredi", "ce soir") for to in ("au", "aux", "à la", "à l'")] \
+    + words("""cinéma, parc, piscine, café, restaurant, plage, marché, concert, musée, théâtre, stade, match, bibliothèque, montagne, magasin, magasins, école, en cours, en classe, en france, en ville, en vacances, en voyage, au vietnam, à paris, à hanoï, gare, bowling, zoo, foot, football, tennis, vélo, film, promenade, shopping""")
+INVITE = words("""viens chez moi, venir chez moi, venez chez moi, venez chez nous, viens chez nous, venir chez nous, viens à la maison, venir à la maison, venez à la maison, venir à mon appartement, venir dans mon, passe à la maison, passer à la maison, passe chez moi, passer chez moi,
+te recevoir, t'accueillir, t'inviter à dîner, t'inviter à manger, vous inviter à dîner, t'inviter chez, t'invite chez, t'invite à dîner, t'invite à manger, viens visiter mon, viens visiter ma, venir visiter mon, venir visiter ma, viens voir mon, viens voir ma, venir voir mon, venir voir ma""")
 INVITE_S = [
     pat(["on"], MEAL, words("ensemble, chez moi, chez nous, avec toi, avec vous")),
     pat(WITH_YOU, MEAL, AT_HOME),
     pat(words("tu manges, tu dînes, vous mangez, vous dînez"), words("avec moi, avec nous, chez moi, chez nous")),
-    pat(words("viens, venez, tu veux passer, veux-tu passer, tu peux passer, peux-tu passer"), WHEN + MEAL, none=words("je viens, je vais, je veux venir")),
+    pat(COME, none=NOT_INVITING + ELSEWHERE),
+    pat(COME, MEAL + HOMES + words("chez nous, rue, avenue, boulevard, adresse"), none=NOT_INVITING),
     pat(words("je fais, on fait, nous faisons, j'organise, nous organisons, on organise, je prépare, nous préparons, on prépare, il y a"), MEAL, WHEN + AT_HOME)]
-NOT_INVITING = words("je viens de manger, je viens de dîner, tu viens de, tu viens du, tu viens d'")
 
 # --- b: ill, not in class
 COURSE = words("cours, classe, école, leçon")

@@ -1851,3 +1851,10 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — ko: 나이 is a noun, not 나 + 이; 14 wrong accepted answers removed
 
 - compile: changed  src/content/packs/ko-vi.json
+
+## 2026-12-22 — P5k: DELF A1 after the blind measurement (four answer classes)
+
+- compile: changed  src/content/exam/fr-exam-tracks.json
+- compile: changed  src/content/exam/fr-vi-exam-tracks.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json

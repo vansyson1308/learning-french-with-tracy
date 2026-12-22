@@ -9,7 +9,7 @@ Branch `phase-5/fr-delf`. Track `content/fr/exam/delf-a1.json`, written by `cont
 | Track, two forms, practice bank | done |
 | Engine additions, tests, guides | done |
 | Audio: 75 new recordings | **not run**; texts are final. Voice A is Kokoro, so the pin of `fix/kokoro-torch` is merged here |
-| Review | three passes by other agents, 165 findings, 163 carried out, 2 declined; the changes after the last pass and the audit sample are **not yet read by a second agent**; no native speaker |
+| Review | four passes by other agents, 172 findings, 167 carried out, 5 declined; the changes after the last pass and the audit sample are **not yet read by a second agent**; no native speaker |
 | Pull request | not opened |
 
 ## What a learner gets
@@ -55,6 +55,9 @@ The course teaches 126 words. The listening and reading texts and the examiner's
 | 38 natural, 38 wrong sentences | | | 16 % / 0 % |
 | Last set: 99 natural, 57 wrong | 1.7 % / 0 % | | 7.5 % / 6.7 % |
 | All of them now, with the reviewer's 1,450 | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % |
+
+### Blind measurement
+Another agent wrote 491 answers without seeing the grader: 1 of 271 natural answers refused (0.4 %), 3 of 220 wrong ones accepted (1.4 %). Speaking 1/125 and 2/100, fields 0/96 and 0/80, message points 0/50 and 1/40. Its four classes were fixed afterwards: "dix-neuf an", somebody else's likes, today's date for the day of the hire, an invitation to another place. Three debatable form values stay refused and are not counted. The answers are in `answers/delf-pass3.jsonl`.
 
 ## What `fr-en` gains, and nothing else
 A script compared every changed JSON file with `main`: records are added, none is changed or removed.

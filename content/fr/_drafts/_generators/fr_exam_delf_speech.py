@@ -88,6 +88,11 @@ OTHERS = [f"{p} {w}" for p, ws in (
     ("un", "ami copain voisin collègue professeur"), ("une", "amie copine voisine collègue professeure"), ("des", "amis amies voisins collègues"),
     ("notre", "professeur voisin voisine"), ("le", "professeur voisin"), ("la", "professeure voisine")) for w in ws.split()] + ["il s'appelle", "elle s'appelle", "il est", "elle est", "ils sont", "elles sont", "il a", "elle a"]
 OTHERS_LIVE = [f"{o} {v}" for o in OTHERS if o.split()[0] in ("mon", "ma", "mes", "notre", "un", "une") for v in ("habite", "vit", "travaille", "est", "habitent", "vivent", "travaillent", "sont")] + words("il est, elle est, ils sont, elles sont, il a, elle a")
+# Somebody else does or likes it: "mon frère aime", "il joue". A person one does something with ("avec mon mari") is no subject.
+THIRD_DOES = [f"{o} {v}" for o in OTHERS if o.split()[0] in ("mon", "ma", "un", "une", "notre", "le", "la") and len(o.split()) == 2 for v in words("aime, adore, préfère, fait, joue, regarde, va, écoute, lit, dort, cuisine, nage, court, chante, danse, voyage, travaille, reste, sort, est, a, veut")] \
+    + [f"{o} {v}" for o in OTHERS if o.split()[0] in ("mes", "des") for v in words("aiment, adorent, préfèrent, font, jouent, regardent, vont, écoutent, lisent, dorment, cuisinent, nagent, courent, chantent, dansent, voyagent, travaillent, restent, sortent, sont, ont, veulent")] \
+    + [f"{p} {v}" for p in ("il", "elle") for v in words("aime, adore, préfère, joue, regarde, va, écoute, lit, dort, cuisine, nage, court, chante, danse, voyage, travaille, reste, sort, est, a, veut, fait du, fait de la, fait des, fait la, fait les")] \
+    + [f"{p} {v}" for p in ("ils", "elles") for v in words("aiment, adorent, préfèrent, font, jouent, regardent, vont, écoutent, lisent, dorment, cuisinent, nagent, courent, chantent, dansent, voyagent, travaillent, restent, sortent, sont, ont, veulent")]
 STATES = words("""fatigué, fatiguée, malade, content, contente, heureux, heureuse, triste, marié, mariée, célibataire, divorcé, divorcée, désolé, désolée, prêt, prête, grand, grande, petit, petite, jeune, vieux, vieille, gentil, gentille, timide, beau, belle, joli, jolie, riche, pauvre, gros, grosse, mince, blond, blonde, brun, brune, intelligent, intelligente, sympa, calme, sérieux, sérieuse, amoureux, amoureuse, étranger, étrangère, assis, assise, debout, seul, seule, stressé, stressée, bien, d'accord, sûr, sûre, perdu, perdue, venu, venue, allé, allée,
 né, née, à, au, aux, en, dans, de, du, d', chez, ici, là, avec, pour, très, trop, un peu, je ne comprends pas, je ne sais pas""")
 WEST = words("john, peter, david, michael, james, robert, paul, mark, tom, thomas, william, daniel, alex, chris, kevin, brian, jack, ben, sam, george, anna, anne, mary, marie, sarah, emma, kate, lisa, laura, maria, susan, julie, sophie, linda, karen, jane, emily, lucy, helen, julia")
@@ -95,7 +100,8 @@ NOT_COMING = words("je viens de manger, je viens de finir, je viens de travaille
 NOT_LEISURE = words("""j'aime mon, j'aime ma, j'aime mes, j'adore mon, j'adore ma, j'adore mes, je ne sais pas, je ne comprends pas, je comprends pas, je sais pas, je n'aime pas, j'aime pas, je m'appelle, je suis, j'habite, je vis, j'ai, je viens de, je viens du, je travaille, je parle vietnamien, je parle français, je parle anglais, je voudrais, je ne peux pas, je m'excuse""")
 
 # --- people: accepted, refused, for one intent after the other: (one accepted answer, the slots, the refused runs)
-AGES = [f"j'ai {n} ans" for n in range(5, 100)]
+AGES = [f"j'ai {n} {y}" for n in range(5, 100) for y in ("ans", "an")]
+YEARS = ["ans"] + [f"{n} an" for n in range(5, 100)]  # "dix-neuf an": sounds the same, so typing or the recogniser may drop the s
 BARE_AGES = [f"{start}{n}" for n in range(5, 100) for start in ("", "j'ai ", "moi ")]  # a whole answer only: "vingt heures" is no age
 NOT_AGE = ["d'études", "ans de", "d'expérience", "de travail"]
 

@@ -342,8 +342,9 @@ itself.
   4. **The message is not marked on the five official criteria.** The app
      looks for the points of the task, greeting, closing, length and known French words. It
      cannot tell whether the French is correct: a text with wrong grammar keeps its points.
-     Without one point of the task, the other four earn almost nothing. About one natural
-     sentence in ten may still be refused as a point (7.5 % in the last new test set). The form is compared letter by
+     Without one point of the task, the other four earn almost nothing. A natural
+     sentence may still be refused as a point: 0 of 50 were in a blind test by another agent, 7.5 %
+     in the harder set before it. The form is compared letter by
      letter (accents and capitals aside, a few common slips accepted), where the
      exam forgives spelling that can be understood. As in the exam, a message of
      fewer than 20 words earns 0. A plain list of the right words still gets its
