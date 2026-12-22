@@ -3,8 +3,8 @@
 # Set phrases keep their spaces (띄어쓰기); speech level 해요체 unless the phrase is itself 합쇼체.
 E|안녕하세요|xin chào|Hello|greetings|안녕하세요? 저는 흐엉이에요.|Xin chào. Tôi là Hương.|Hello. I'm Huong.
 E|안녕|chào (thân mật, với bạn bè)|Hi (informal)|greetings|민수야, 안녕!|Chào Min-su!|Hi, Minsu!
-E|안녕히 가세요|chào anh chị đi nhé (nói với người ra về)|Goodbye (to someone leaving)|greetings|안녕히 가세요. 내일 봐요.|Anh về nhé. Mai gặp lại.|Goodbye. See you tomorrow.
-E|안녕히 계세요|chào anh chị ở lại (khi mình ra về)|Goodbye (when you leave)|greetings|사장님, 안녕히 계세요.|Thưa giám đốc, tôi xin phép về ạ.|Goodbye, boss.
+E|안녕히 가세요|anh chị về nhé (nói với người ra về)|Goodbye (to someone leaving)|greetings|안녕히 가세요. 내일 봐요.|Anh về nhé. Mai gặp lại.|Goodbye. See you tomorrow.
+E|안녕히 계세요|tôi về nhé (nói với người ở lại)|Goodbye (when you leave)|greetings|사장님, 안녕히 계세요.|Thưa giám đốc, tôi xin phép về ạ.|Goodbye, boss.
 E|잘 가요|tạm biệt (thân, lịch sự)|Goodbye|greetings|잘 가요. 또 만나요.|Tạm biệt. Gặp lại nhé.|Goodbye. See you again.
 E|처음 뵙겠습니다|rất hân hạnh (khi gặp lần đầu)|How do you do|greetings|처음 뵙겠습니다. 응우옌 남입니다.|Rất hân hạnh được gặp. Tôi là Nguyễn Nam.|How do you do. I'm Nguyen Nam.
 E|만나서 반갑습니다|rất vui được gặp|Nice to meet you|greetings|만나서 반갑습니다. 저는 란이에요.|Rất vui được gặp anh. Tôi là Lan.|Nice to meet you. I'm Lan.
@@ -22,10 +22,10 @@ E|잠깐만요|xin chờ một chút|Just a moment|greetings|잠깐만요. 지�
 E|여기요|anh chị ơi (gọi nhân viên quán)|Excuse me (calling staff)|greetings|여기요! 물 좀 주세요.|Anh ơi! Cho tôi xin nước.|Excuse me! Some water, please.
 E|저기요|anh chị ơi (gọi người lạ)|Excuse me (to a stranger)|greetings|저기요, 이거 떨어졌어요.|Chị ơi, cái này rơi rồi.|Excuse me, you dropped this.
 E|어서 오세요|xin mời vào (chào khách)|Welcome|greetings|어서 오세요. 몇 분이세요?|Xin mời vào. Anh chị mấy người ạ?|Welcome. How many people?
-E|잘 먹겠습니다|xin phép ăn (nói trước bữa ăn)|Thank you for the meal (before eating)|greetings|잘 먹겠습니다, 사장님.|Tôi xin phép ăn ạ, thưa giám đốc.|Thank you for the meal, boss.
+E|잘 먹겠습니다|cảm ơn, tôi ăn đây (nói trước bữa ăn)|Thank you for the meal (before eating)|greetings|잘 먹겠습니다, 사장님.|Cảm ơn giám đốc, tôi ăn đây ạ.|Thank you for the meal, boss.
 E|잘 먹었습니다|cảm ơn vì bữa ăn (nói sau bữa ăn)|Thank you for the meal (after eating)|greetings|정말 잘 먹었습니다.|Bữa ăn ngon quá, cảm ơn ạ.|Thank you, that was a great meal.
 E|수고하셨습니다|anh chị vất vả rồi (cuối buổi làm)|Thanks for your hard work|work|오늘도 수고하셨습니다.|Hôm nay anh cũng vất vả rồi.|Thanks for your hard work today too.
-E|수고하세요|làm việc vui nhé (chào khi mình về trước)|Keep up the good work|work|먼저 갈게요. 수고하세요.|Tôi về trước nhé. Làm việc vui nhé.|I'm leaving first. Keep up the good work.
+E|수고하세요|anh chị làm tiếp nhé (chào khi mình về trước, không nói với cấp trên)|Keep up the good work|work|먼저 갈게요. 수고하세요.|Tôi về trước nhé. Anh chị làm tiếp nhé.|I'm leaving first. Keep up the good work.
 E|축하합니다|chúc mừng|Congratulations|greetings|생일 축하합니다!|Chúc mừng sinh nhật!|Happy birthday!
 E|잘 부탁드립니다|mong anh chị giúp đỡ|I look forward to working with you|work|오늘부터 일해요. 잘 부탁드립니다.|Từ hôm nay tôi làm ở đây. Mong mọi người giúp đỡ.|I start work today. I look forward to working with you.
 E|알겠습니다|tôi hiểu rồi; vâng ạ|Understood|work|네, 알겠습니다. 바로 할게요.|Vâng, tôi hiểu rồi. Tôi làm ngay.|Yes, understood. I'll do it right away.
@@ -76,7 +76,7 @@ X|에서|ở (nơi diễn ra hành động); từ|at (where an action happens); 
 X|도|cũng|also, too|everyday|저도 베트남 사람이에요.|Tôi cũng là người Việt Nam.|I'm Vietnamese too.
 X|의|của|of, 's|everyday|친구의 집이에요.|Đây là nhà của bạn tôi.|It's my friend's house.
 X|하고|và; với (khẩu ngữ)|and; with (spoken)|everyday|빵하고 우유를 샀어요.|Tôi đã mua bánh mì và sữa.|I bought bread and milk.
-X|와|và; với (sau nguyên âm)|and; with (after a vowel)|everyday|우유와 빵을 먹어요.|Tôi ăn sữa với bánh mì.|I have milk and bread.
+X|와|và; với (sau nguyên âm)|and; with (after a vowel)|everyday|우유와 빵을 먹어요.|Tôi ăn bánh mì và uống sữa.|I have milk and bread.
 X|과|và; với (sau phụ âm)|and; with (after a consonant)|everyday|밥과 김치를 먹어요.|Tôi ăn cơm với kim chi.|I eat rice and kimchi.
 X|까지|đến (tận)|until; to|time|아홉 시까지 일해요.|Tôi làm đến chín giờ.|I work until nine.
 X|부터|từ|from|time|월요일부터 일해요.|Tôi làm từ thứ Hai.|I work from Monday.

@@ -61,8 +61,8 @@ sections = [
     sounds(
         "tense-aspirated",
         ("Phụ âm căng và bật hơi: 가, 까, 카", "Tense and aspirated consonants: 가, 까, 카"),
-        ("Năm phụ âm ㄱ ㄷ ㅂ ㅅ ㅈ có thêm dạng căng, viết đôi: ㄲ ㄸ ㅃ ㅆ ㅉ. Âm căng đọc siết cổ, không có hơi, gần «c, t, p» rất gọn của tiếng Việt. Bốn phụ âm ㅋ ㅌ ㅍ ㅊ (đã học) là âm bật hơi, có luồng hơi mạnh, gần «kh, th». Ba âm này làm đổi nghĩa: 달 (mặt trăng), 딸 (con gái), 탈 (mặt nạ). So sánh với tiếng Việt chỉ là gần đúng; hãy nghe và nhại lại.",
-         "ㄱ ㄷ ㅂ ㅅ ㅈ each have a tense form, written double: ㄲ ㄸ ㅃ ㅆ ㅉ, said with a tight throat and no breath. ㅋ ㅌ ㅍ ㅊ (already learnt) are aspirated, with a strong puff. The three change the meaning: 달 (moon), 딸 (daughter), 탈 (mask). Vietnamese comparisons are only approximate; listen and repeat."),
+        ("Năm phụ âm ㄱ ㄷ ㅂ ㅅ ㅈ có thêm dạng căng, viết đôi: ㄲ ㄸ ㅃ ㅆ ㅉ. Âm căng đọc siết cổ, không có hơi, gần «c, t, p» rất gọn của tiếng Việt. Bốn phụ âm ㅋ ㅌ ㅍ ㅊ (đã học) là âm bật hơi, có luồng hơi mạnh như «th» của tiếng Việt; ㅋ là «c» kèm hơi mạnh, không phải «kh». Ba âm này làm đổi nghĩa: 달 (mặt trăng), 딸 (con gái), 탈 (mặt nạ). So sánh với tiếng Việt chỉ là gần đúng; hãy nghe và nhại lại.",
+         "ㄱ ㄷ ㅂ ㅅ ㅈ each have a tense form, written double: ㄲ ㄸ ㅃ ㅆ ㅉ, said with a tight throat and no breath. ㅋ ㅌ ㅍ ㅊ (already learnt) are aspirated, with a strong puff like Vietnamese th; ㅋ is a k with a puff, not Vietnamese kh. The three change the meaning: 달 (moon), 딸 (daughter), 탈 (mask). Vietnamese comparisons are only approximate; listen and repeat."),
         [
             row([item("가", "ga"), item("까", "kka"), item("카", "ka")], ("Thường · căng · bật hơi", "Plain · tense · aspirated")),
             row([item("다", "da"), item("따", "tta"), item("타", "ta")]),
@@ -92,13 +92,13 @@ sections = [
         ],
         jamo=[j("ㅐ", "vowel", "ae"), j("ㅔ", "vowel", "e"), j("ㅒ", "vowel", "yae"), j("ㅖ", "vowel", "ye"), j("ㅘ", "vowel", "wa"), j("ㅙ", "vowel", "wae"), j("ㅚ", "vowel", "oe"),
               j("ㅝ", "vowel", "wo"), j("ㅞ", "vowel", "we"), j("ㅟ", "vowel", "wi"), j("ㅢ", "vowel", "ui")],
-        notes=[("Khi gõ trên bàn phím, nguyên âm ghép gõ bằng hai phím: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ.", "On a keyboard a compound vowel takes two keys: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ.")],
+        notes=[("Trên bàn phím, ㅐ và ㅔ có phím riêng (giữ Shift để gõ ㅒ, ㅖ). Các chữ có ㅗ, ㅜ, ㅡ đứng trước gõ bằng hai phím: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ, ㅡ + ㅣ = ㅢ.", "On a keyboard ㅐ and ㅔ have their own keys (Shift for ㅒ, ㅖ). Those that start with ㅗ, ㅜ, ㅡ take two: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ, ㅡ + ㅣ = ㅢ.")],
     ),
     sounds(
         "final-consonants",
         ("Phụ âm cuối (받침): bảy âm", "Final consonants (받침): seven sounds"),
-        ("Phụ âm ở đáy khối gọi là 받침. Viết có nhiều chữ, nhưng đọc chỉ có bảy âm cuối, giống các âm cuối của tiếng Việt: «k» (như «học»), «n», «t» (như «hát»), «l», «m», «p» (như «họp»), «ng». Âm cuối không bật ra: miệng khép lại rồi dừng. ㄱ ㅋ ㄲ đọc «k»; ㅅ ㅆ ㅈ ㅊ ㅌ (và ㄷ) đọc «t»; ㅂ ㅍ đọc «p».",
-         "A consonant at the bottom of a block is a 받침. Many letters are written there, but only seven final sounds are said, like the Vietnamese finals: k, n, t, l, m, p, ng. Finals are unreleased. ㄱ ㅋ ㄲ read k; ㅅ ㅆ ㅈ ㅊ ㅌ (and ㄷ) read t; ㅂ ㅍ read p."),
+        ("Phụ âm ở đáy khối gọi là 받침. Viết có nhiều chữ, nhưng đọc chỉ có bảy âm cuối. Sáu âm tiếng Việt có sẵn: «k» (như «các»), «n», «t» (như «hát»), «m», «p» (như «họp»), «ng»; chúng cũng không bật ra: miệng khép lại rồi dừng. Âm thứ bảy, «l», tiếng Việt không có ở cuối: đầu lưỡi chạm lợi trên và giữ nguyên. ㄱ ㅋ ㄲ đọc «k»; ㅅ ㅆ ㅈ ㅊ ㅌ (và ㄷ) đọc «t»; ㅂ ㅍ đọc «p».",
+         "A consonant at the bottom of a block is a 받침. Many letters are written there, but only seven final sounds are said. Vietnamese has six of them, also unreleased: k, n, t, m, p, ng. The seventh, l, never ends a Vietnamese word: touch the gum with the tongue tip and hold. ㄱ ㅋ ㄲ read k; ㅅ ㅆ ㅈ ㅊ ㅌ (and ㄷ) read t; ㅂ ㅍ read p."),
         [
             row([item("국", "guk", ("canh", "soup")), item("부엌", "bueok", ("bếp", "kitchen")), item("밖", "bak", ("bên ngoài", "outside"))], ("Đọc «k»", "Read k")),
             row([item("옷", "ot", ("quần áo", "clothes")), item("낮", "nat", ("ban ngày", "daytime")), item("꽃", "kkot", ("hoa", "flower"))], ("Đọc «t»", "Read t")),
@@ -107,13 +107,13 @@ sections = [
         ],
         jamo=[j("ㄱ", "final", "k"), j("ㄴ", "final", "n"), j("ㄷ", "final", "t"), j("ㄹ", "final", "l"), j("ㅁ", "final", "m"), j("ㅂ", "final", "p"), j("ㅇ", "final", "ng"),
               j("ㅋ", "final", "k"), j("ㄲ", "final", "k"), j("ㅅ", "final", "t"), j("ㅆ", "final", "t"), j("ㅈ", "final", "t"), j("ㅊ", "final", "t"), j("ㅌ", "final", "t"), j("ㅍ", "final", "p")],
-        notes=[("ㄹ cuối đọc gần «l» cong lưỡi nhẹ, không như «n».", "A final ㄹ is a light l, not an n.")],
+        notes=[("Với 물, 달: nói «l» rồi giữ lưỡi ở đó, đừng đọc thành «n» và đừng thêm nguyên âm phía sau.", "For 물 and 달, say l and keep the tongue there: not n, and no extra vowel after it.")],
     ),
     sounds(
         "double-finals",
         ("Hai phụ âm cuối", "Double final consonants"),
-        ("Một số khối có hai phụ âm ở đáy: 값, 닭, 앉다. Đứng một mình hoặc trước phụ âm, thường chỉ đọc một trong hai chữ: 값 «kap», 닭 «tak», 여덟 «yeo-đơl». Trước nguyên âm thì chữ thứ hai nối sang khối sau: 값이 «kap-si». Học cách đọc cùng với từ.",
-         "Some blocks carry two consonants at the bottom: 값, 닭, 앉다. Alone or before a consonant only one is usually read: 값 gap, 닭 dak, 여덟 yeodeol. Before a vowel the second moves on: 값이 gapsi. Learn the reading with the word."),
+        ("Một số khối có hai phụ âm ở đáy: 값, 닭, 앉다. Đứng một mình hoặc trước phụ âm, thường chỉ đọc một trong hai chữ: 값 [갑], 닭 [닥], 여덟 [여덜]. Trước nguyên âm thì chữ thứ hai thường nối sang khối sau: 읽어요 [일거요]. Học cách đọc cùng với từ.",
+         "Some blocks carry two consonants at the bottom: 값, 닭, 앉다. Alone or before a consonant only one is usually read: 값 [갑], 닭 [닥], 여덟 [여덜]. Before a vowel the second usually moves on: 읽어요 [일거요]. Learn the reading with the word."),
         [
             row([item("값", "gap", ("giá", "price")), item("닭", "dak", ("con gà", "chicken")), item("여덟", "yeodeol", ("tám", "eight"))]),
             row([item("앉다", "anda", ("ngồi", "to sit")), item("없다", "eopda", ("không có", "not to have")), item("읽다", "ikda", ("đọc", "to read")), item("많다", "manta", ("nhiều", "many"))], ("Trong động từ, tính từ", "In verbs and adjectives")),
@@ -128,11 +128,11 @@ sections = [
          "Korean reads blocks together, so some sounds change side by side. The spelling never changes, only the sound; the brackets show how a word is said. You need not learn the rule names: listening makes them familiar."),
         [
             row([item("한국어", "han-gugeo", ("tiếng Hàn", "Korean"), said="한구거"), item("음악", "eumak", ("âm nhạc", "music"), said="으막"), item("옷이", "osi", ("quần áo (chủ ngữ)", "clothes (subject)"), said="오시")],
-                ("Nối âm (연음): phụ âm cuối nối sang nguyên âm sau", "Liaison (연음): a final moves onto the next vowel")),
+                ("Nối âm (연음): phụ âm cuối nối sang nguyên âm sau, trừ ㅇ (영어, 병원)", "Liaison (연음): a final moves onto the next vowel, except ㅇ (영어, 병원)")),
             row([item("합니다", "hamnida", ("làm (trang trọng)", "do (formal)"), said="함니다"), item("감사합니다", "gamsahamnida", ("cảm ơn", "thank you"), said="감사함니다"), item("한국말", "han-gungmal", ("tiếng Hàn", "Korean"), said="한궁말")],
                 ("Mũi hoá (비음화): ㅂ ㄱ trước ㄴ ㅁ đọc thành ㅁ ㅇ", "Nasalisation (비음화): ㅂ ㄱ before ㄴ ㅁ become ㅁ ㅇ")),
             row([item("좋다", "jota", ("tốt", "good"), said="조타"), item("축하합니다", "chukahamnida", ("chúc mừng", "congratulations"), said="추카함니다"), item("좋아요", "joayo", ("tốt", "good"), said="조아요")],
-                ("ㅎ: gặp ㄱ ㄷ ㅂ ㅈ thì bật hơi; trước nguyên âm thì câm", "ㅎ aspirates ㄱ ㄷ ㅂ ㅈ; before a vowel it is silent")),
+                ("ㅎ cạnh ㄱ ㄷ ㅂ ㅈ làm chúng bật hơi; ㅎ ở cuối khối thì câm trước nguyên âm", "ㅎ next to ㄱ ㄷ ㅂ ㅈ aspirates them; a final ㅎ is silent before a vowel")),
             row([item("같이", "gachi", ("cùng nhau", "together"), said="가치")], ("ㅌ trước 이 đọc thành ㅊ", "ㅌ before 이 becomes ㅊ")),
             row([item("학교", "hakgyo", ("trường học", "school"), said="학꾜", tensed=True), item("식당", "sikdang", ("quán ăn", "restaurant"), said="식땅", tensed=True), item("학생", "haksaeng", ("học sinh", "student"), said="학쌩", tensed=True)],
                 ("Căng hoá (경음화): sau ㄱ ㄷ ㅂ, phụ âm thường đọc căng — RR không ghi", "Tensing (경음화): after ㄱ ㄷ ㅂ a plain consonant turns tense — RR does not show it")),
