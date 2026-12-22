@@ -11,7 +11,7 @@ jest.mock("../src/lib/backup", () => ({ ...jest.requireActual("../src/lib/backup
 const DAY = 86_400_000;
 const trialWith = (right: [number, number], total: number): Trials => {
   const at = Date.now() - 9 * DAY;
-  const words = Object.fromEntries(([0, 1] as Arm[]).flatMap((arm) => Array.from({ length: total }, (_, i) => [`zh:w:${arm}${i}`, { arm, at, group: "zh|noun|short", right: i < right[arm], days: 8 }])));
+  const words = Object.fromEntries(([0, 1] as Arm[]).flatMap((arm) => Array.from({ length: total }, (_, i) => [`zh:w:${arm}${i}`, { arm, at, group: "zh|noun|short", right: i < right[arm], answeredAt: at + 8 * DAY }])));
   return { predict: { ...startTrial("predict", at), words } };
 };
 
@@ -61,7 +61,7 @@ test("when way A won, the learner may keep it", async () => {
   expect(useProgress.getState().trials.predict!.ordinaryFromNow).toBe(true);
 });
 
-test("a course with neither a bridge nor stories has nothing to compare", async () => {
+test("a course without enough words offers no trial", async () => {
   open("ko-en", {});
-  expect(await screen.findByText("Khoá này chưa có gì để so sánh.")).toBeTruthy();
+  expect(await screen.findByText("Khoá này chưa đủ từ để so sánh hai cách học.")).toBeTruthy();
 });

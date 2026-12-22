@@ -11,7 +11,7 @@ import type { LexemeMeta } from "../learning/lexicon-index";
 import type { FsrsCardState } from "../learning/scheduler";
 import { buildSelect } from "../learning/today";
 import { hashSeed, seededRng } from "../review-builder";
-import { enrol, usesTriedWay, type EligibleWord, type Trial } from "../trial/trial";
+import { awaitsOutcome, enrol, usesTriedWay, type EligibleWord, type Trial } from "../trial/trial";
 import { trialWord } from "../trial/word";
 import type { SelectExercise, Word } from "../types";
 
@@ -75,7 +75,7 @@ export function planStoryRecall(args: {
     const recall = scheduler.retrievability(card, now);
     if (!Number.isFinite(recall)) continue;
     if (recall < ASK_MIN_RECALL) weak.push({ lexeme, recall });
-    else if (!introduced.has(lexeme) && !recent.has(lexeme) && usesTriedWay(args.trial, "storyRecall", lexeme)) strong.push({ lexeme, recall });
+    else if (!introduced.has(lexeme) && !recent.has(lexeme) && !awaitsOutcome(args.trial, lexeme) && usesTriedWay(args.trial, "storyRecall", lexeme)) strong.push({ lexeme, recall });
   }
 
   // The first reading of a story that is still hard: no questions, the meanings help. None either in a story read a

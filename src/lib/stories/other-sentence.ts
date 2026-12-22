@@ -6,9 +6,10 @@
  */
 import { memoByCourse } from "../content-registry";
 import { serializeCardKey } from "../learning/card-key";
+import { lexemeMetaFor } from "../learning/lexicon-index";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
-import type { ExampleTexts } from "../lexicon/example-text";
+import { exampleTexts, type ExampleTexts } from "../lexicon/example-text";
 import { enrol, usesTriedWay, type EligibleWord, type Trial } from "../trial/trial";
 import { trialWord } from "../trial/word";
 
@@ -40,6 +41,14 @@ const sentencesOf = memoByCourse<Map<string, StorySentence[]>>((courseId) => {
   }
   return out;
 });
+
+/** P5j: how many words have an example of their own and another sentence in a story. */
+export function wordsWithOtherSentence(courseId: string): number {
+  return [...sentencesOf(courseId)].filter(([id, list]) => {
+    const own = exampleTexts(courseId, lexemeMetaFor(courseId, id)?.example);
+    return own !== undefined && list.some((s) => s.target !== own.target);
+  }).length;
+}
 
 /**
  * The sentence to show after an answer. `own` (the lexicon's example, the one the word was learned with) for every
@@ -86,6 +95,8 @@ export function sentenceChoice(args: SentenceArgs): { sentence: ExampleTexts | u
     }
     if (!usesTriedWay(trial, "otherSentence", itemId)) return { sentence: own, ...(joins ? { trialWord: joins } : {}) };
   }
+  // In a trial the tried way is a new sentence every time, never the known one in between.
+  const turn = joins ? others : all;
   const answers = args.reviewLog.reduce((n, e) => (e.cardKey === cardKey && e.courseId === courseId ? n + 1 : n), 0);
-  return { sentence: all[answers % all.length], ...(joins ? { trialWord: joins } : {}) };
+  return { sentence: turn[answers % turn.length], ...(joins ? { trialWord: joins } : {}) };
 }

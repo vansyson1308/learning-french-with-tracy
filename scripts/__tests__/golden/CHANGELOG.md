@@ -1790,3 +1790,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — P5j: the simulation report also gives the power with the words of one course; no French output moves
+
+- compile: changed  content/reports/self-trial-simulation.json

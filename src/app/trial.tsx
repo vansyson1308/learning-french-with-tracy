@@ -1,5 +1,5 @@
 /** P5j "Thử nghiệm của bạn": two good ways of teaching, compared on the learner's own words. Off until started. */
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Alert, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -50,7 +50,8 @@ export default function TrialScreen() {
   const { startTrial, stopTrial, setOrdinaryFromNow } = useProgress.getState();
   const [sharing, setSharing] = useState(false);
   // A trial started in another course stays in view: its words are there.
-  const here = trialsOf(courseId);
+  const cards = useProgress((s) => s.courses[courseId]?.cards);
+  const here = useMemo(() => trialsOf(courseId, cards), [courseId, cards]);
   const shown = TRIAL_IDS.filter((id) => here.includes(id) || trials[id] !== undefined);
 
   const share = async (trial: Trial) => {
