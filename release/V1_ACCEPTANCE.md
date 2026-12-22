@@ -42,6 +42,40 @@ Shown by automatic tests in every pull request. "Emulator" names the flow of the
 | Trying two ways of learning on yourself | `trial` tests | none | |
 | AI tutor | `tutor-seam`, `tutor-remote` tests | none | **Not in the release build.** Stronger than "off by default": waits for the owner's terms with a provider (checklist C4) |
 
+## Quality gates
+
+| Gate | Result | Run |
+|---|---|---|
+| CI on `main`: types, lint, unit tests in five time zones, integration tests, content, goldens, LanguageTool, web end-to-end | @@CI@@ | @@CIRUN@@ |
+| Device acceptance on `main`: Android emulator, API 34 and API 30 | @@DA@@ | @@DARUN@@ |
+| Upgrade from RC3 with learner data; export, wipe, import | @@UP@@ | the `backup` and `core` lanes of the same run |
+| Open P0 or P1 | none | `KNOWN_LIMITATIONS.md` |
+| Beta labels | eight courses still carry one | they go when the owner ticks each review (`plan/OWNER-FINAL-CHECKLIST.md`); French has none |
+
+What these gates cannot see: no person has listened to the bundled voices, no native speaker has read the courses (every review was made by AI), and no screen reader has been tried.
+
+## Budgets
+
+| Budget | Limit | Measured | How |
+|---|---|---|---|
+| Size on an arm64 phone | 150 MB | @@AAB@@ | base and arm64 parts of the unsigned Play bundle, `android-play-aab.yml` @@AABRUN@@ |
+| Audio of one language | 12.0 MB | largest: @@AUDMAX@@ | `content/reports/audio-size.json` |
+| Audio of all languages | 88.0 MB | @@AUDALL@@ | same |
+| First download on the web | 4.5 MB | @@WEB@@ | `gates.sh web`, entry bundle |
+| Cold start | 3.5 s | @@COLD@@ | emulator, API 34, `am start -W` |
+
+## Store
+
+| Task of P6a | State |
+|---|---|
+| Name and identity | Unchanged and passing `release:identity`. A new name is decision D-3, the owner's; after the first upload the package id can never change |
+| Listing in Vietnamese and English | `PLAY_STORE_LISTING_V1.md`, held to Google's limits and to the courses in the app by a test |
+| Pictures and feature graphic | `store/android/`, from emulator run @@PICRUN@@ |
+| Data safety, privacy policy, permissions | "No data collected"; checked against `PRIVACY_INVENTORY.md` |
+| Closed test | 14-day plan, guide for testers and feedback forms in Vietnamese |
+| Build path | unsigned bundle from GitHub, signed by the owner (`PLAY_SIGNING.md`). Nothing has been signed or uploaded |
+| Play account, signing, testers | **owner** |
+
 ## Đi thử trên điện thoại (chủ dự án, khoảng 30 phút)
 
 Chưa ai làm phần này. Cài bản v1.0 đè lên bản cũ, bật **chế độ máy bay**, rồi đi lần lượt. Ghi ĐẠT hoặc LỖI kèm ảnh.
