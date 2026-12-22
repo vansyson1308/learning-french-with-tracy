@@ -2399,3 +2399,32 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/interaction/en-scenarios.json
 - compile: changed  src/content/interaction/pt-scenarios.json
 - compile: changed  src/content/interaction/zh-scenarios.json
+## 2026-12-22 — audio.yml de generate (all) run 51185211074
+
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/de/audio-quality.json
+- compile: changed  content/reports/de/reception-audio-census.json
+- compile: changed  src/content/audio-manifest.ts
+- compile: changed  src/content/audio/de-vi.ts
+- compile: changed  src/content/reception/de-clip-assets.ts
+- compile: changed  src/content/reception/de-listening.json
+- compile: changed  src/content/stories/de-stories.json
+- compile: changed  src/content/stories/de-story-assets.ts
+
+## 2026-12-22 — audio.yml de generate (all) run 51193200535
+
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/de/audio-quality.json
+- compile: changed  src/content/stories/de-stories.json
+
+## 2026-12-22 — German clips made again (runs 51185211074, 51193200535)
+
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/de/audio-quality.json
+- compile: changed  content/reports/de/reception-audio-census.json
+- compile: changed  src/content/audio-manifest.ts
+- compile: changed  src/content/audio/de-vi.ts
+- compile: changed  src/content/reception/de-clip-assets.ts
+- compile: changed  src/content/reception/de-listening.json
+- compile: changed  src/content/stories/de-stories.json
+- compile: changed  src/content/stories/de-story-assets.ts

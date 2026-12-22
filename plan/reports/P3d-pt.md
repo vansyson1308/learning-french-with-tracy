@@ -29,7 +29,13 @@ Run 51139818292: 2,972 clips, 2,103 files, 7.8 MB, two Kokoro voices (Alex for w
 - **Still heard differently** in a few short clips: an extra "s" at the end ("Quem é ele?" as "eles"), "o e-mail".
 
 ## German voices, repaired in the same pull request
-The Parler voices of German cannot read digits or quotation marks. All 35 clips with a number had shipped as made-up words, and 8 of 11 with a quotation. Numbers now reach the voice as words, the marks are left out, and a clip that adds or loses words fails the run (`offScript`). Words and short phrases the recogniser did not understand were made again (runs 51099281017, 51134032406, 51160615610): 807 of 853 are now heard as written, 654 before.
+The Parler voices of German cannot read digits or quotation marks. All 35 clips with a number had shipped as made-up words, and 8 of 11 with a quotation. Numbers now reach the voice as words, the marks are left out, and a clip that adds words or loses several fails the run (`offScript`). A clip that lost one word, says another number or is a word the recogniser did not understand is made again (`--retake`; runs 51099281017 to 51193200535). "Computer", "Internet", "Vietnam", "Fußball" and "Chef" are respelled for the voice, which never said them right.
+- **Result:** of 873 different words and short phrases, 24 are still not heard as written; about 200 were not before. Most of the 24 are single words like "ich" or "ab", where the recogniser guesses too.
+- **One sentence** keeps its take of run 51185211074, as the newer one was worse.
+
+## Last check before the merge
+A fresh reviewer (AI) found that the Portuguese change to the shared grader refused right answers in English, French and Chinese conversations when the transcript had no comma ("jaune pas rouge"). Fixed for all courses: `src/lib/languages/negation.ts`, tests in `interaction-no-comma.test.ts` and `merge-refuter.jsonl`. Against `main`, about 90,000 altered answers in seven languages lost no right one that we know of.
+- **Left as is:** "não quero cerveja um suco de limão por favor" and "não só ida, ida e volta" are refused, and "Cinema não, praia" is taken for the cinema.
 
 ## Open
 - Not tried on a phone: the pt-BR recogniser, the system voice for the stories without bundled audio, typing with ã and ç.
