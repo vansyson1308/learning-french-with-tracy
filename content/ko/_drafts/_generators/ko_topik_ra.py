@@ -94,7 +94,7 @@ R5 = [
       "관리비는 한 달에 오만 원이에요. 밤 열한 시부터는 음악을 들으면 안 돼요. 쓰레기는 수요일과 토요일에 버려요. 회사가 가까워서 정말 편해요."],
      [("Người viết ở chung phòng với ai?", "Hai đồng nghiệp", ["Ba đồng nghiệp", "Một người bạn", "Không ở chung với ai"]),
       ("Vì sao người viết thấy ký túc xá tiện?", "Vì gần công ty", ["Vì không phải trả tiền gì", "Vì phòng có bếp riêng", "Vì được nghe nhạc muộn"])]),
-    ("narrative", "겨울옷",
+    ("narrative", "두꺼운 옷",
      ["지난 토요일에 저는 친구 란 씨하고 백화점에 갔어요. 한국의 겨울은 정말 추워요. 그래서 두꺼운 옷이 필요했어요. 백화점 옷은 예뻤어요. 하지만 너무 비쌌어요.",
       "그래서 우리는 시장에 갔어요. 시장에서 검은색 바지와 두꺼운 양말을 샀어요. 바지는 이만 원이고 양말은 삼천 원이었어요."],
      [("Vì sao họ không mua quần áo ở trung tâm thương mại?", "Vì quần áo quá đắt", ["Vì quần áo không đẹp", "Vì cửa hàng đóng cửa", "Vì không có cỡ vừa"]),

@@ -26,7 +26,7 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from ko_paradigms import TABLES  # noqa: E402
-from ko_text import Index, closure, cloze_forms, fold, load_lexicon, variants  # noqa: E402
+from ko_text import Index, closure, cloze_forms, dictation_spacings, fold, load_lexicon, variants  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -254,22 +254,6 @@ def RC(reading, q, ans, wrong):
     _need(READINGS, f"ko.read.{reading}", "reading")
     o, p = place(ans, wrong)
     return {"type": "readingComprehension", "readingId": f"ko.read.{reading}", "question": q, "options": [{"text": t} for t in o], "correct": p}
-
-
-def dictation_spacings(text):
-    """The accepted spacings of a dictated text beside its own: none at all, and an auxiliary written to its verb
-    (말해주세요, 할거예요), which the spelling rules allow or everybody writes."""
-    if " " not in text:
-        return []
-    out = []
-    gaps = [m.start() for m in re.finditer(r"(?<=[가-힣]) (?=(?:주세요|주십시오|거예요|있어요)(?:[.?!]|$))", text)]
-    for n in range(1, len(gaps) + 1):
-        for drop in itertools.combinations(gaps, n):
-            out.append("".join(c for i, c in enumerate(text) if i not in drop))
-    if text.startswith("다시 말해 "):
-        out.append(text.replace("다시 말해", "다시말해", 1))
-    out.append(text.replace(" ", ""))
-    return [x for i, x in enumerate(out) if x not in out[:i]]
 
 
 def D(clip):

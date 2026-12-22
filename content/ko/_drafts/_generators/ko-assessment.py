@@ -17,7 +17,7 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ko_layers import DRAFTS, INDEX, PROBLEMS, check, check_vi, read_jsonl, report, write_jsonl  # noqa: E402
 from ko_paradigms import TABLES  # noqa: E402
-from ko_text import cloze_forms, fold, variants  # noqa: E402
+from ko_text import cloze_forms, dictation_spacings, fold, variants  # noqa: E402
 
 OBJECTIVES = {o["id"]: o for o in read_jsonl(f"{DRAFTS}/objectives/OUTPUT.jsonl")}
 
@@ -146,7 +146,7 @@ def dict_(clip):
     text = " ".join(s["text"] for s in CLIPS[cid]["segments"]) if cid in CLIPS else "?"
     if re.search(r"\d", text):
         PROBLEMS.append(f"dictation {clip}: a number has two spellings")
-    return {"type": "dictation", "clipId": cid, "answer": text, "alternatives": [text.replace(" ", "")] if " " in text else []}
+    return {"type": "dictation", "clipId": cid, "answer": text, "alternatives": dictation_spacings(text)}
 
 
 def speak(slug):
