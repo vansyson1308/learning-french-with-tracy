@@ -44,3 +44,9 @@ A script compared every changed JSON file with `main`: records are added, none i
 
 ## Limits
 `release/KNOWN_LIMITATIONS.md`, entry "DELF A1 practice".
+
+## Gates (local, before the audio run)
+- `gates.sh quick`: all green. Integration tests: 155 of 155. `content:validate`: passes with `LFT_AUDIO_PENDING=fr`, which defers 74 missing-audio errors.
+- Unit tests: 3,879 pass, 1 fails. `reception.test.ts` counts the recordings on disk; it turns green when the audio is committed. `content:check` and `audio:check` need the audio too and were not run.
+- `e2e/exam-web.mjs` on a Vietnamese web export: 18 of 18. It now covers the DELF writing part (the model answers earn 25/25), the meanings after the answer, and the start of the mock (listening clock at 20:00). It does not sit a whole mock.
+- Not run: a device, or the LanguageTool check of the new French text (the French gate covers stories only).
