@@ -1568,3 +1568,25 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/packs/ko-vi.json
 - compile: changed  src/content/reception/ko-listening.json
 - compile: changed  src/content/speech/ko-speech-items.json
+
+## 2026-12-22 — ko-vi independent audit: fixes of its findings
+
+- compile: changed  content/reports/ko/lexicon-quality.json
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/exam/ko-exam-tracks.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/ko-en-index.json
+- compile: changed  src/content/lexicon/ko-en-web-fallback.json
+- compile: changed  src/content/lexicon/ko-index.json
+- compile: changed  src/content/lexicon/ko-web-fallback.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/stories/ko-stories.json
+- compile: changed  src/content/writing/ko-writing.json
+- compile: new      lexicon-db:ko-en:ko-en-lexicon-v3-02ef3066750d9ea1.db
+- compile: new      lexicon-db:ko:ko-lexicon-v3-a57be6c9dc92ce0d.db
+- compile: missing  lexicon-db:ko-en:ko-en-lexicon-v3-35f4fac7dbfb88d0.db
+- compile: missing  lexicon-db:ko:ko-lexicon-v3-bfee78548e9183f0.db

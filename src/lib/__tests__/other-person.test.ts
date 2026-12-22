@@ -27,6 +27,16 @@ describe("speech", () => {
   });
 });
 
+describe("an answer that opens with no is no yes (D-10 audit)", () => {
+  test.each(["아니요 저는 베트남 사람이에요", "아뇨, 베트남 사람이에요"])("%s is refused where a plain yes is an answer", (s) =>
+    expect(hear(s, [["베트남 사람"]], ["네", "네, 맞아요"])).toBe(false)
+  );
+  test("it stays an answer where the item does not ask for a yes", () => {
+    expect(hear("아니요, 저는 베트남 사람이에요", [["베트남 사람"]], ["베트남 사람이에요"])).toBe(true);
+    expect(hear("네, 저는 베트남 사람이에요", [["베트남 사람"]], ["네"])).toBe(true);
+  });
+});
+
 describe("a reason is no change of person", () => {
   const rest = (s: string) => withoutOtherPeople(s, ko, []).trim();
   test.each([

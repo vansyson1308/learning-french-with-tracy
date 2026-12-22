@@ -185,6 +185,11 @@ export function gradeSpokenAttempt(
     (required ??= [...spec.acceptedVariants, ...(spec.requiredConcepts ?? []).flat()].some((t) =>
       expressesNegation(rules, t, (s) => normalizeSpoken(s, rules))
     ));
+  const said = (words: readonly string[] | undefined) => (words ?? []).map((w) => normalizeSpoken(w, rules));
+  const noWords = said(rules.yesNo?.no);
+  const yesWords = said(rules.yesNo?.yes);
+  const opensWithNo = (text: string) => noWords.some((no) => text === no || text.startsWith(`${no} `));
+  const asksYes = yesWords.length > 0 && spec.acceptedVariants.some((v) => yesWords.includes(normalizeSpoken(v, rules)));
   const normalizedVariants = spec.acceptedVariants.map((v) => {
     const normalized = normalizeSpoken(v, rules);
     return { authored: v, normalized, reading: wholeReading(normalized, rules) };
@@ -219,6 +224,7 @@ export function gradeSpokenAttempt(
     const ownReading = own === transcripts[index] ? heardReading : readingOf(ownNormalized, rules);
     if (
       spec.requiredConcepts &&
+      !(asksYes && opensWithNo(normalized)) &&
       conceptsSatisfied(own, tokens(ownNormalized), ownReading === null ? null : tokens(ownReading), spec.requiredConcepts, rules, negationRequired())
     ) {
       return {

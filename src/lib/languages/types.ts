@@ -143,6 +143,11 @@ export type LanguageRules = {
     returns: readonly string[];
     clauseEnd: string;
   };
+  /**
+   * D-10 audit (ko-vi): the words that say yes and no. Where a plain yes is one of an item's accepted answers, an answer
+   * that opens with no contradicts it, whatever stands behind (아니요, 처음 왔어요). Absent = not checked.
+   */
+  yesNo?: { yes: readonly string[]; no: readonly string[] };
   /** Answer-key review pass 2: the optional frame of a whole spoken answer. Absent = the variant exactly. */
   utteranceFrame?: UtteranceFrame;
   /** Device TTS locale (BCP-47). */

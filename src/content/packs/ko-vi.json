@@ -3259,7 +3259,7 @@
                     "커피을",
                     "마셔요",
                     "커피를",
-                    "먹어요"
+                    "가요"
                   ],
                   "answer": [
                     "커피를",
@@ -3871,7 +3871,7 @@
                   "prompt": "Tôi uống nước ép.",
                   "audioTarget": "주스를 마셔요.",
                   "tokens": [
-                    "먹어요",
+                    "가요",
                     "주스을",
                     "마셔요",
                     "주스를"
@@ -10239,7 +10239,7 @@
           "id": "ko-vi:unit-f",
           "title": "Nghe từ: thời tiết và bốn mùa",
           "description": "Nghe từ quen thuộc qua giọng đọc của máy: mưa, nóng, lạnh, bốn mùa.",
-          "guidebook": "## Nghe bằng giọng đọc của máy\n\nKhoá tiếng Hàn chưa có âm thanh thu sẵn. Các câu nghe được đọc bằng **giọng tiếng Hàn cài trên điện thoại**. Nếu máy chưa có giọng đó, ứng dụng sẽ báo \"chưa có giọng đọc trên máy\", chỉ cách cài, và câu đó được bỏ qua — không tính là sai.\n\n### Thời tiết\n- *날씨* — thời tiết: *오늘 날씨가 좋아요.*\n- *비가 와요* — trời mưa (mưa \"đến\"); *바람이 불어요* — gió thổi\n- *더워요* — nóng; *추워요* — lạnh\n\n### Bốn mùa\n*봄* xuân, *여름* hè, *가을* thu, *겨울* đông. Mùa đông ở Hàn Quốc rất lạnh, thường dưới 0 độ — người từ miền Nam Việt Nam cần chuẩn bị áo ấm.\n\n### Mẹo nghe\n- Nghe từ khóa trước: *비*, *추워요*.\n- Đuôi *-아요 / -어요* ở cuối câu, đừng bỏ lỡ phần trước nó.\n- Bấm nghe chậm khi luyện tập; trong bài kiểm tra chỉ được nghe hai lần.\n\n### Mang ô\n*우산* là ô. *우산을 가져가세요* — mang ô theo nhé.",
+          "guidebook": "## Nghe bằng giọng đọc của máy\n\nKhoá tiếng Hàn chưa có âm thanh thu sẵn. Các câu nghe được đọc bằng **giọng tiếng Hàn cài trên điện thoại**. Nếu máy chưa có giọng đó, ứng dụng sẽ báo \"chưa có giọng đọc trên máy\", chỉ cách cài, và câu đó được bỏ qua — không tính là sai.\n\n### Thời tiết\n- *날씨* — thời tiết: *오늘 날씨가 좋아요.*\n- *비가 와요* — trời mưa (mưa \"đến\"); *바람이 불어요* — gió thổi\n- *더워요* — nóng; *추워요* — lạnh\n\n### Bốn mùa\n*봄* xuân, *여름* hè, *가을* thu, *겨울* đông. Mùa đông ở Hàn Quốc rất lạnh, thường dưới 0 độ — người từ miền Nam Việt Nam cần chuẩn bị áo ấm.\n\n### Mẹo nghe\n- Nghe từ khoá trước: *비*, *추워요*.\n- Đuôi *-아요 / -어요* ở cuối câu, đừng bỏ lỡ phần trước nó.\n- Bấm nghe chậm khi luyện tập; trong bài kiểm tra chỉ được nghe hai lần.\n\n### Mang ô\n*우산* là ô. *우산을 가져가세요* — mang ô theo nhé.",
           "words": [
             {
               "target": "날씨",
@@ -12315,6 +12315,8 @@
                     "여기는 들어갈 수 없어요.",
                     "여기 들어갈 수 없어요.",
                     "여기에 들어올 수 없어요.",
+                    "여기 들어올 수 없어요.",
+                    "여기는 들어올 수 없어요.",
                     "여기에 들어가면 안 됩니다.",
                     "여기 들어가면 안 됩니다.",
                     "들어가면 안 됩니다.",
@@ -12333,7 +12335,9 @@
                     "여기에 들어갈 수 없습니다.",
                     "여기는 들어갈 수 없습니다.",
                     "여기 들어갈 수 없습니다.",
-                    "여기에 들어올 수 없습니다."
+                    "여기에 들어올 수 없습니다.",
+                    "여기 들어올 수 없습니다.",
+                    "여기는 들어올 수 없습니다."
                   ]
                 },
                 {
@@ -13068,7 +13072,7 @@
           "id": "ko-vi:unit-h",
           "title": "Thông báo trên tàu điện và xe buýt",
           "description": "Ga sau, cửa ra, đổi tuyến: nghe thông báo và đọc bảng chỉ dẫn.",
-          "guidebook": "## Đi tàu điện ngầm\n\n- *지하철* — tàu điện ngầm; *역* — ga; *버스* — xe buýt; *정류장* — trạm xe buýt\n- *출구* — lối ra; *입구* — lối vào\n- *표* — vé (ở Hàn Quốc người ta thường dùng thẻ giao thông)\n\n### Thông báo bạn sẽ nghe\n- *다음 역은 시청역입니다.* — Ga sau là ga Toà thị chính.\n- *이번 역은 시청역입니다.* — Ga sắp tới là ga Toà thị chính. Tàu điện ngầm thường nói *이번 역*: ga tàu sắp vào, không phải ga vừa qua.\n- *내리실 문은 오른쪽입니다.* — Cửa xuống ở bên phải.\n- *갈아타실 분은* … — Hành khách muốn đổi tuyến …\n\nThông báo dùng kiểu trang trọng *-ㅂ니다* và kính ngữ *-시-*: bạn chỉ cần nhận ra từ khóa (*이번*, *다음*, *역*, *내리*, *갈아타*).\n\n### Động từ\n- *타다* — lên (xe): *버스를 타요* (dùng *을 / 를*, khác tiếng Việt \"đi xe buýt\")\n- *내리다* — xuống: *다음 역에서 내려요*\n- *갈아타다* — đổi tuyến\n\n### \"Bạn giả\"\n*출구* đọc Hán-Việt là \"xuất khẩu\", *입구* là \"nhập khẩu\" — nhưng ở đây là **lối ra, lối vào**, không phải xuất nhập khẩu hàng hoá.",
+          "guidebook": "## Đi tàu điện ngầm\n\n- *지하철* — tàu điện ngầm; *역* — ga; *버스* — xe buýt; *정류장* — trạm xe buýt\n- *출구* — lối ra; *입구* — lối vào\n- *표* — vé (ở Hàn Quốc người ta thường dùng thẻ giao thông)\n\n### Thông báo bạn sẽ nghe\n- *다음 역은 시청역입니다.* — Ga sau là ga Toà thị chính.\n- *이번 역은 시청역입니다.* — Ga sắp tới là ga Toà thị chính. Tàu điện ngầm thường nói *이번 역*: ga tàu sắp vào, không phải ga vừa qua.\n- *내리실 문은 오른쪽입니다.* — Cửa xuống ở bên phải.\n- *갈아타실 분은* … — Hành khách muốn đổi tuyến …\n\nThông báo dùng kiểu trang trọng *-ㅂ니다* và kính ngữ *-시-*: bạn chỉ cần nhận ra từ khoá (*이번*, *다음*, *역*, *내리*, *갈아타*).\n\n### Động từ\n- *타다* — lên (xe): *버스를 타요* (dùng *을 / 를*, khác tiếng Việt \"đi xe buýt\")\n- *내리다* — xuống: *다음 역에서 내려요*\n- *갈아타다* — đổi tuyến\n\n### \"Bạn giả\"\n*출구* đọc Hán-Việt là \"xuất khẩu\", *입구* là \"nhập khẩu\" — nhưng ở đây là **lối ra, lối vào**, không phải xuất nhập khẩu hàng hoá.",
           "words": [
             {
               "target": "지하철",
@@ -15062,19 +15066,19 @@
                   "type": "listeningComprehension",
                   "id": "ko-vi:ui-l1-e9",
                   "clipId": "ko.clip.ui_bento",
-                  "question": "Cửa hàng có cơm hộp không?",
+                  "question": "Khách hỏi gì, và cửa hàng trả lời thế nào?",
                   "options": [
                     {
-                      "text": "có"
+                      "text": "hỏi cơm hộp: có"
                     },
                     {
-                      "text": "có nhiều"
+                      "text": "hỏi nước: không có"
                     },
                     {
-                      "text": "có, ở đằng kia"
+                      "text": "hỏi nước: có"
                     },
                     {
-                      "text": "không có"
+                      "text": "hỏi cơm hộp: không có"
                     }
                   ],
                   "correct": 3
@@ -17517,6 +17521,11 @@
                       "수고 많으셨습니다",
                       "수고 많으셨어요",
                       "수고 많았어요",
+                      "수고 많았습니다",
+                      "고생했어요",
+                      "고생했습니다",
+                      "고생 많았어요",
+                      "고생 많았습니다",
                       "고생하셨습니다",
                       "고생하셨어요",
                       "고생 많으셨습니다",
@@ -18512,6 +18521,11 @@
                       "수고 많으셨습니다",
                       "수고 많으셨어요",
                       "수고 많았어요",
+                      "수고 많았습니다",
+                      "고생했어요",
+                      "고생했습니다",
+                      "고생 많았어요",
+                      "고생 많았습니다",
                       "고생하셨습니다",
                       "고생하셨어요",
                       "고생 많으셨습니다",
@@ -30136,8 +30150,6 @@
                         "variants": [
                           "010-1234-5678",
                           "010)1234-5678",
-                          "+82 10-1234-5678",
-                          "+821012345678",
                           "공일공-일이삼사-오육칠팔",
                           "공일공일이삼사오육칠팔",
                           "010-1234-5678이에요",
@@ -30527,8 +30539,6 @@
                         "variants": [
                           "010-8765-4321",
                           "010)8765-4321",
-                          "+82 10-8765-4321",
-                          "+821087654321",
                           "공일공-팔칠육오-사삼이일",
                           "공일공팔칠육오사삼이일",
                           "010-8765-4321이에요",
@@ -30973,7 +30983,7 @@
                     "requiredSlots": [
                       {
                         "id": "work",
-                        "description": "một câu về công việc",
+                        "description": "ít nhất một câu tiếng Hàn",
                         "variants": [
                           "저는",
                           "저도",
@@ -33344,7 +33354,7 @@
                       "text": "감기를 걸렸어요. 약 있어요?"
                     },
                     {
-                      "text": "감기에 걸렸어요. 약 없어요?"
+                      "text": "감기에 걸렸어요. 약 주세요?"
                     },
                     {
                       "text": "감기에 걸렸어요. 약 있어요?"

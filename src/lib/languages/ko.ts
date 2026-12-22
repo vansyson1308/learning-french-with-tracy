@@ -195,6 +195,7 @@ export function spellKoreanDigitRuns(text: string): string {
  */
 export function foldKoreanDigits(text: string): string {
   return text
+    .replace(/\+82[-–—‑. ]*(?:\(0\)|0)?(?=1[016789])/g, "0")
     .replace(/(^|\D)(01[016789])[-–—‑. ]*(\d{3,4})[-–—‑. ]*(\d{4})(?!\d)/g, "$1$2$3$4")
     .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
     .replace(/(^|\D)([01]?\d|2[0-4]):([0-5]\d)(?!\d)/g, (_m, pre: string, h: string, min: string) => `${pre}${Number(h)}시${min === "00" ? "" : ` ${Number(min)}분`}`)
@@ -478,6 +479,7 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
     slotRuns: SLOT_RUNS,
     formFieldWhole: true,
     otherPerson: OTHER_PERSON,
+    yesNo: { yes: ["네", "예"], no: ["아니요", "아니오", "아뇨", "아닙니다", "아니에요"] },
     utteranceFrame: UTTERANCE_FRAME,
     fold: (text) => collapseSpaces(koreanKeystrokes(widthFold(text))),
     charsPerSecBand: KO_READING_SPEED,

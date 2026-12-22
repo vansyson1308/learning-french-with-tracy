@@ -137,9 +137,9 @@ def to(n, *more):
 
 
 def phone(number):
-    """Any separators (the app folds them); with the country code; in Hangul digits."""
+    """Any separators, with or without +82 (the app folds them); in Hangul digits."""
     han = "".join("공일이삼사오육칠팔구"[int(d)] if d.isdigit() else d for d in number)
-    return whole(number, "전화번호", [f"{number[:3]}){number[4:]}", f"+82 {number[1:]}", f"+82{number[1:].replace('-', '')}", han, han.replace("-", "")])
+    return whole(number, "전화번호", [f"{number[:3]}){number[4:]}", han, han.replace("-", "")])
 
 
 def day(date, *more, label="생일"):
@@ -274,7 +274,7 @@ OPEN = {
                                               "하자", "만나자", "가자", "먹자", "보자", "볼까", "갈까", "먹을까", "할까", "볼래", "갈래", "먹을래", "고마워", "미안해", "축하해", "보고 싶어", "잘 자", "잘 지내", *ANY])], 2, 100,
             "란 씨, 안녕하세요. 토요일에 같이 영화 볼까요?"),
  "r_open": ("personal_profile", SENT, "Hãy viết vài câu về công việc của bạn.",
-            [("work", "một câu về công việc", SELF + ["일이", "일은", "일을", "일도", "공장", "회사", "식당에서", "병원에서", "편의점에서", "가게에서", "농장", "간호사", "반장님", "사장님", "월급", "기계", "용접", *ANY])], 3, 100,
+            [("work", "ít nhất một câu tiếng Hàn", SELF + ["일이", "일은", "일을", "일도", "공장", "회사", "식당에서", "병원에서", "편의점에서", "가게에서", "농장", "간호사", "반장님", "사장님", "월급", "기계", "용접", *ANY])], 3, 100,
             "공장에서 일해요. 일은 여덟 시부터예요. 반장님은 아주 친절해요."),
 }
 

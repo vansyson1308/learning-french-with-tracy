@@ -18,7 +18,7 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ko_lesson_refs import REFS  # noqa: E402
 from ko_layers import DRAFTS, INDEX, check, check_vi, clip, read_jsonl, report, write_jsonl  # noqa: E402
-from ko_spoken import CARD, GLAD, THANKS, VIETNAM, WORK, G, ask_for, be, join, name, say, way, yes  # noqa: E402
+from ko_spoken import _NAMES, CARD, GLAD, THANKS, VIETNAM, WORK, G, ask_for, be, join, name, say, way, yes  # noqa: E402
 from ko_text import _bare, variants as fair  # noqa: E402
 
 CONV, PRAC = "ko.obj.interaction.everyday_conversation", "ko.obj.interaction.practical_needs"
@@ -29,6 +29,8 @@ AGAIN = "죄송합니다. 다시 말해 주세요."
 YES = "네|예|맞아요|맞습니다"
 # a yes to an offer said as thanks (네, 괜찮아요 is a no); whole answers, so that nothing else can stand behind them
 YES_THANKS = ["네, 감사합니다", "네, 고맙습니다", "네, 고마워요", "네, 좋아요"]
+# after 네, 저는: who the newcomer is, never just 저는 (네, 저는 처음이 아닙니다 · 네, 저는 어제 왔어요)
+NEWCOMER = join("저는|제 이름은", "|".join([*(name(n) for n in _NAMES), VIETNAM, "새로|신입|오늘"]))
 NAM = G(name("남", "나미예요"))
 # the order in two pieces: whole answers only, because 비빔밥 하나, 불고기 둘 holds the same words
 PIECES = [f"비빔밥 주세요. {n}" for n in ("두 개요", "두 개 주세요", "두 그릇 주세요", "두 그릇이요")] + [f"비빔밥이요. {n}" for n in ("두 개요", "두 개 주세요")] + ["두 개 주세요, 비빔밥", "두 그릇 주세요, 비빔밥"]
@@ -63,7 +65,7 @@ TEACHING = [
     G("|".join([join("감기에|감기|감기가", "걸렸어요|걸렸습니다|걸려서|걸렸는데|걸린 것 같아요"), be("감기"), "감기인데|감기가 있어요|감기 때문에|감기약"]),
       "|".join([ask_for("약", "|하나|한 개"), "약 있어요|약이 있어요|약 있습니까|약 있나요|약이요", say("약~ 사다", "now want shall will try go")]))),
    ("이 약을 드세요.", "이 약이에요. 질문 있으세요?", "Hãy hỏi một ngày uống mấy lần.", "how_often", ["하루에 몇 번 먹어요?", "몇 번 먹어요?", "하루에 몇 번이에요?", "하루에 몇 번", "하루 몇 번", "몇 번이에요?", "몇 번이요", "몇 번요", "어떻게 먹어요?"],
-    G("|".join([join("몇 번|얼마나 자주|어떻게", say("먹다|마시다", "now? must? if")), join("하루에|하루", "몇 번이에요|몇 번이요|몇 번요|몇 번입니까|몇 번인가요")])))],
+    G("몇 번|몇 번씩|얼마나 자주|어떻게", say("먹다|마시다", "now? must? if shall lets") + "|" + be("몇 번") + "|몇 번인가요|몇 번입니까|몇 번요"))],
   "하루에 세 번, 밥을 먹고 드세요.", "다시 말해 주세요."),
  ("clinic_doctor", "information_exchange", PRAC, "Đi khám bệnh", "Nói với bác sĩ bạn đau đầu và bị ho, từ hôm qua.",
   [("어디가 아프세요?", "어디가 안 좋아요?", "Hãy nói bạn đau đầu và bị ho.", "symptom", ["머리가 아프고 기침을 해요", "머리가 아파요. 기침도 해요", "머리가 아프고 기침이 나요"],
@@ -139,7 +141,7 @@ RESERVED = [
   "사천 원이에요.", AGAIN),
  ("a1cap_first_day", "conversation", CONV, "Ngày đầu ở nhà máy", "Trả lời một đồng nghiệp trong ngày đầu đi làm.",
   [("안녕하세요. 오늘 처음 왔어요?", "새로 왔어요?", "Hãy trả lời là đúng.", "confirm", ["네, 처음 왔어요", "네", "예", "네, 오늘 처음이에요", "네, 맞아요"], G("|".join(["처음|새로|첫날|오늘부터|맞아요|맞습니다|그래요|그렇습니다|안녕하세요 네|안녕하세요 예",
-                yes("안녕하세요|안녕하십니까|처음 뵙겠습니다|저는", GLAD, join("|오늘", "왔어요|왔습니다|시작했어요|시작했습니다"))]))),
+                yes("안녕하세요|안녕하십니까|처음 뵙겠습니다", NEWCOMER, GLAD, join("|오늘", "왔어요|왔습니다|시작했어요|시작했습니다"))]))),
    ("안전모 있어요?", "안전모가 있어요?", "Hãy nói bạn không có.", "no_helmet", ["아니요, 없어요", "없어요", "죄송합니다. 없어요", "아니요", "아뇨", "아니오", "저는 없어요", "없는데요", "아니요, 필요해요", "없어요. 필요해요"],
     G("|".join([join("아니요|아뇨|아직|지금|죄송해요|안전모|안전모가|안전모는|안전모도", "|아직|지금", "없어요|없습니다|없는데요"), "없어요 안전모|없습니다 안전모", ask_for("안전모", "|하나"),
                 "안 가지고|안 가져왔어요|안 가져왔습니다|못 받았어요|못 받았습니다|안 받았어요|안 받았습니다"])))],

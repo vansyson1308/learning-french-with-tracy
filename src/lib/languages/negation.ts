@@ -162,11 +162,16 @@ export function negationAwareMatcher(
 /**
  * Whether an authored text (a variant, a concept form) contains a negator outside an idiom. An item whose expected
  * answer is itself negated ("I don't like coffee", with slots [do not] + [coffee]) requires the negation: its other
- * slots are then matched without the negation check.
+ * slots are then matched without the negation check. An authored text is spaced as written, so a whole-token negator must
+ * stand alone in it: the course tokenizer splits a name it does not know (ko 응에안, 안산), and that 안 denies nothing.
  */
 export function expressesNegation(rules: Pick<LanguageRules, "negation">, text: string, normalize: Normalizer): boolean {
   const negation = rules.negation;
-  return negation !== undefined && isNegation(split(normalize(text)), negation, normalize);
+  if (negation === undefined) return false;
+  const tokens = split(normalize(text));
+  const words = new Set(split(text.replace(/[.,!?]/g, " ")));
+  const alone = negation.before?.wholeToken !== true || negation.before.negators.some((n) => words.has(n));
+  return negatorsIn(unitsOf(tokens, tokens.map(() => 0), negation.unit), negation, normalize).some((o) => o.kind !== "before" || alone);
 }
 
 /** Whether a form's own tokens contain a negator (then its negated occurrence is what is required). */
