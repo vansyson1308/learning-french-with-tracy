@@ -78,13 +78,26 @@ MINUTES = ["meia", "um quarto", "cinco", "dez", "quinze", "vinte", "trinta", "qu
 
 
 def wrong_minutes(hour):
-    """'nove e meia', 'nove e quinze': the hour alone was asked for."""
-    return [f"{hour} e {m}" for m in MINUTES] + [f"para as {hour}", f"vinte e {hour}", f"trinta e {hour}"] + [f"{m} para" for m in ("cinco", "dez", "quinze", "vinte", "um quarto")]
+    """'nove e meia', 'nove horas e quinze': the hour alone was asked for."""
+    return [f"{h} e {m}" for h in (hour, f"{hour} horas") for m in MINUTES] + [f"{hour} horas e {m}" for m in ["um minuto", "uma", "dois", "três", "quatro", "seis", "sete", "oito", "nove"]] + [f"para as {hour}", f"vinte e {hour}", f"trinta e {hour}"] + [f"{m} para" for m in ("cinco", "dez", "quinze", "vinte", "um quarto")]
+
+
+# "Quarenta reais e noventa": another price than the one on the card.
+CENTS = ["cinco", "dez", "quinze", "vinte", "vinte e cinco", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa", "noventa e nove"]
+
+
+def wrong_cents(amount):
+    return [f"{amount} reais e {c}" for c in CENTS] + [f"{amount} e {c}" for c in CENTS] + ([f"{amount} e {u}" for u in ["um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"]] if amount.endswith("nta") else [])
+
+
+# "Meu pai tem duas irmãs" does not say how many the speaker has.
+def others_have(*what):
+    return [f"{p} tem {w}" for w in what for p in ("pai", "mãe", "marido", "esposa", "mulher", "amigo", "amiga", "irmão", "irmã", "filho", "filha", "namorado", "namorada", "professor", "professora", "ele", "ela", "você")] + [f"{p} {w}" for w in what for p in ("tinha", "têm")]
 
 
 def clock(hour, evening):
     """The concepts and the refusals of 'it is nine o'clock': clock('nove', 'vinte e uma')."""
-    return {"concepts": [[f"são {hour}", f"{hour} horas", f"{hour} em ponto", f"{hour} da", f"{evening} horas", f"são {evening}"]], "refused": wrong_minutes(hour) + [f"{evening} {m}" for m in [f"e {x}" for x in MINUTES] + (["e um", "e uma", "e dois", "e duas"] + [f"e {x}" for x in UNITS[2:]] if evening == "vinte" else [])]}
+    return {"concepts": [[f"são {hour}", f"{hour} horas", f"{hour} em ponto", f"{hour} da", f"{evening} horas", f"são {evening}"]], "refused": wrong_minutes(hour) + [f"{hour} e {u}" for u in ["um", "uma", "dois", "duas"] + UNITS[2:]] + [f"{evening} {m}" for m in [f"e {x}" for x in MINUTES] + (["e um", "e uma", "e dois", "e duas"] + [f"e {x}" for x in UNITS[2:]] if evening == "vinte" else [])]}
 
 
 # A form and its natural neighbours: who may say "posso pagar" may say "poderia pagar" and "consigo pagar".

@@ -1,0 +1,63 @@
+{"id": "pt.speak.cap_time", "say": "São dez horas", "expect": true}
+{"id": "pt.speak.cap_time", "say": "São 10 horas", "expect": true}
+{"id": "pt.speak.cap_time", "say": "São dez da noite", "expect": true}
+{"id": "pt.speak.cap_time", "say": "São dez horas e meia", "expect": false}
+{"id": "pt.speak.cap_time", "say": "São dez horas e quinze minutos", "expect": false}
+{"id": "pt.speak.cap_time", "say": "São dez e cinco", "expect": false}
+{"id": "pt.speak.cp4_time", "say": "São 9 horas", "expect": true}
+{"id": "pt.speak.cp4_time", "say": "São nove em ponto", "expect": true}
+{"id": "pt.speak.cp4_time", "say": "São nove horas e trinta minutos", "expect": false}
+{"id": "pt.speak.cp4_time", "say": "São nove e um", "expect": false}
+{"id": "pt.speak.cap_price", "say": "R$ 40,00", "expect": true}
+{"id": "pt.speak.cap_price", "say": "Custa 40 reais", "expect": true}
+{"id": "pt.speak.cap_price", "say": "O livro custa quarenta reais e cinquenta centavos", "expect": false}
+{"id": "pt.speak.cap_price", "say": "R$ 40,90", "expect": false}
+{"id": "pt.speak.cap_price", "say": "Custa quarenta e cinco reais", "expect": false}
+{"id": "pt.speak.cp4_price", "say": "São 60 reais", "expect": true}
+{"id": "pt.speak.cp4_price", "say": "São R$ 60,50", "expect": false}
+{"id": "pt.speak.m_price", "say": "R$ 8,00", "expect": true}
+{"id": "pt.speak.m_price", "say": "R$ 8,50", "expect": false}
+{"id": "pt.speak.cap_sisters", "say": "Tenho 2 irmãs", "expect": true}
+{"id": "pt.speak.cap_sisters", "say": "Eu tenho duas irmãs mais velhas", "expect": true}
+{"id": "pt.speak.cap_sisters", "say": "Meu pai tem duas irmãs", "expect": false}
+{"id": "pt.speak.cp4_family", "say": "Eu tenho três irmãos e uma irmã", "expect": true}
+{"id": "pt.speak.cp4_family", "say": "Meu amigo tem três irmãos", "expect": false}
+{"id": "pt.speak.cp4_family", "say": "Eu tinha três irmãos", "expect": false}
+{"id": "pt.speak.m_day", "say": "Hoje é 2ª feira", "expect": true}
+{"id": "pt.speak.m_day", "say": "Hoje é 3ª feira", "expect": false}
+{"id": "pt.speak.m_kilo", "say": "Quero 500 g de carne, por favor", "expect": true}
+{"id": "pt.speak.m_kilo", "say": "0,5 kg de carne", "expect": true}
+{"id": "pt.speak.m_kilo", "say": "Quero 1 kg de carne", "expect": false}
+{"id": "pt.speak.m_bus", "say": "Às 7h30min", "expect": true}
+{"id": "pt.speak.m_bus", "say": "Às 19:30", "expect": true}
+{"id": "pt.speak.m_bus", "say": "Às 17:30", "expect": false}
+{"id": "pt.write.cp5_note_shop", "say": "Oi, Bruno! Estou na loja. Volto para casa às cinco horas.", "expect": true}
+{"id": "pt.write.cp5_note_shop", "say": "Oi, Bruno! Estou na loja. Volto para casa às cinco e meia.", "expect": false}
+{"id": "pt.write.cp5_note_shop", "say": "Oi, Bruno! Estou na loja. Volto para casa às 5:30.", "expect": false}
+{"id": "pt.write.cap_note_bus", "say": "Oi, Paulo! O ônibus sai às sete.", "expect": true}
+{"id": "pt.write.cap_note_bus", "say": "Oi, Paulo! O ônibus sai às sete horas e meia.", "expect": false}
+{"id": "pt.scenario.cp_sabado/l1", "say": "Domingo não posso, mas no sábado eu posso, sim", "expect": "yes_2"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "Claro que não", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "Sim, mas não", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "Sim, mas no sábado não vai dar, desculpe", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "Claro, mas no sábado vou trabalhar", "expect": "no match"}
+{"id": "pt.scenario.cap_parque/l1", "say": "Por que não?", "expect": "yes"}
+{"id": "pt.scenario.cap_parque/l1", "say": "Claro que sim", "expect": "yes"}
+{"id": "pt.scenario.cap_parque/l1", "say": "Claro que não", "expect": "no match"}
+{"id": "pt.scenario.cap_parque/l1", "say": "Claro, mas tenho que ir embora", "expect": "no match"}
+{"id": "pt.scenario.cap_parque/l1", "say": "Quero, mas agora não", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l2", "say": "Claro, muito obrigado", "expect": "drink"}
+{"id": "pt.scenario.cp_festa/l2", "say": "Sim, mas não posso beber, obrigado", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l2", "say": "Claro que não, obrigado", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Azul, não gosto de preto", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "A azul, por favor", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Vermelho, não azul", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Não quero a azul", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Não gosto de azul", "expect": "no match"}
+{"id": "pt.scenario.cp_colega/l1", "say": "Não, fica longe daqui", "expect": "far"}
+{"id": "pt.scenario.cp_colega/l1", "say": "Não, moro longe daqui", "expect": "far"}
+{"id": "pt.scenario.cp_colega/l1", "say": "Eu não moro longe", "expect": "no match"}
+{"id": "pt.scenario.cp_colega/l1", "say": "Moro perto", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "Domingo não posso e sábado também não", "expect": "no match"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "Hoje não dá, mas amanhã eu posso, sim", "expect": "free"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "Hoje não posso e amanhã também não", "expect": "no match"}

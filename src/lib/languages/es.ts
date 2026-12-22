@@ -106,7 +106,7 @@ export const es: LanguageRules = latinRules(
       but: ["pero"],
       around: ["lo siento", "perdón", "perdona", "desgraciadamente"],
       days: ["mañana", "hoy", "ese día"],
-      refusals: ["no puedo", "no puedo ir", "no podré", "no podré ir", "no quiero", "no quiero ir", "no voy", "no voy a poder", "no voy a ir", "no tengo tiempo", "no estoy libre", "no me viene bien", "no me va bien", "no es posible", "es imposible", "imposible", "me es imposible"],
+      refusals: ["no puedo", "no puedo ir", "no podré", "no podré ir", "no quiero", "no quiero ir", "no voy", "no voy a poder", "no voy a ir", "no tengo tiempo", "no estoy libre", "no me viene bien", "no me va bien", "no es posible", "es imposible", "imposible", "me es imposible", "que no", "que no puedo", "que no quiero"],
       excuses: ["trabajo", "tengo que trabajar", "estoy ocupado", "estoy ocupada", "tengo otros planes", "ya tengo planes", "tengo una cita", "estoy enfermo", "estoy enferma", "no estoy", "tengo planes", "tengo otro plan"],
     },
     repair: REPAIR_PHRASES.es,

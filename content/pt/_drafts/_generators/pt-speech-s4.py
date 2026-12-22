@@ -4,7 +4,7 @@ usage: python3 -I pt-speech-s4.py <repo root>"""
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pt_layers import FROM, FROM_NO, GOODBYE, THANKS, VIETNAM, clock, put, speech  # noqa: E402
+from pt_layers import others_have, wrong_cents, FROM, FROM_NO, GOODBYE, THANKS, VIETNAM, clock, put, speech  # noqa: E402
 
 FORM, SELF, GIVE, DESC = ["speaking.formulaic"], ["speaking.self_intro"], ["speaking.give_info"], ["speaking.describe"]
 S, I, P, R = "situation_prompt", "information_prompt", "picture_prompt", "repetition"
@@ -52,14 +52,14 @@ ROWS = [
            concepts=[["gosto", "adoro", "amo", "curto"], ["dançar", "dança"]]),
     # unit m
     speech("m_rep_dez", IG, GIVE, R, None, "Custa dez reais."),
-    speech("m_price", IG, GIVE, I, ("Khách hỏi giá cái bánh. Hãy trả lời.", "A customer asks the price of the cake. Answer."), "Custa oito reais.", ["Oito reais", "São oito reais", "O bolo custa oito reais", "É oito reais", "O bolo é oito reais", "Ele custa oito reais", "Oito", "São oito", "Custa oito", "Ele custa oito", "É oito"], [("Giá", "Price", "R$ 8,00")], concepts=[["oito reais"]], refused=["e oito reais"]),
-    speech("m_children", IG, GIVE, I, ("Hãy nói bạn có mấy con.", "Say how many children you have."), "Eu tenho dois filhos.", ["Tenho dois filhos", "Dois filhos", "Dois", "Tenho dois"], [("Con", "Children", "2")], concepts=[["dois filhos", "duas filhas", "duas crianças", "dois meninos", "duas meninas", "um casal", "um casal de filhos", "um filho e uma filha", "uma filha e um filho", "um menino e uma menina", "uma menina e um menino"]]),
+    speech("m_price", IG, GIVE, I, ("Khách hỏi giá cái bánh. Hãy trả lời.", "A customer asks the price of the cake. Answer."), "Custa oito reais.", ["Oito reais", "São oito reais", "O bolo custa oito reais", "É oito reais", "O bolo é oito reais", "Ele custa oito reais", "Oito", "São oito", "Custa oito", "Ele custa oito", "É oito"], [("Giá", "Price", "R$ 8,00")], concepts=[["oito reais"]], refused=["e oito reais"] + wrong_cents("oito")),
+    speech("m_children", IG, GIVE, I, ("Hãy nói bạn có mấy con.", "Say how many children you have."), "Eu tenho dois filhos.", ["Tenho dois filhos", "Dois filhos", "Dois", "Tenho dois"], [("Con", "Children", "2")], concepts=[["dois filhos", "duas filhas", "duas crianças", "dois meninos", "duas meninas", "um casal", "um casal de filhos", "um filho e uma filha", "uma filha e um filho", "um menino e uma menina", "uma menina e um menino"]], refused=others_have("dois", "duas")),
     speech("m_kilo", IG, GIVE, S, ("Ở quầy thịt, hãy nói bạn muốn mua nửa cân thịt.", "At the meat counter, ask for half a kilo of meat."), "Quero meio quilo de carne.",
-           ["Eu quero meio quilo de carne", "Meio quilo de carne, por favor", "Quero meio quilo de carne, por favor", "Eu gostaria de meio quilo de carne", "Queria meio quilo de carne", "Me dá meio quilo de carne, por favor", "Meio quilo de carne"], concepts=[["meio quilo", "quinhentos gramas", "quinhentas gramas", "500 gramas"], ["carne", "bife"]], refused=["quilo e meio", "um quilo"]),
+           ["Eu quero meio quilo de carne", "Meio quilo de carne, por favor", "Quero meio quilo de carne, por favor", "Eu gostaria de meio quilo de carne", "Queria meio quilo de carne", "Me dá meio quilo de carne, por favor", "Meio quilo de carne"], concepts=[["meio quilo", "quinhentos gramas", "quinhentas gramas", "500 gramas", "500 g"], ["carne", "bife"]], refused=["quilo e meio", "um quilo"]),
     speech("m_rep_meia", IG, GIVE, R, None, "São duas e meia."),
     speech("m_time", IG, GIVE, I, ("Có người hỏi giờ. Hãy nói giờ.", "Somebody asks the time. Say it."), "São oito horas.", ["São oito", "Oito", "Oito horas", "São oito em ponto", "Agora são oito horas", "São oito horas agora", "São oito da manhã", "São oito da noite", "São oito horas da manhã", "São oito horas da noite"], [("Giờ", "Time", "8:00")], "🕗", **clock("oito", "vinte")),
     speech("m_bus", IG, GIVE, I, ("Người đi cùng hỏi bạn xe buýt chạy lúc mấy giờ. Hãy trả lời.", "A friend asks when the bus leaves. Answer."), "O ônibus sai às sete e meia.", ["Às sete e meia", "Sai às sete e meia", "Ele sai às sete e meia", "O ônibus sai às sete e trinta", "Às sete e trinta", "Sete e meia", "O autocarro sai às sete e meia", "Sai às sete e trinta"],
-           [("Xe buýt", "Bus", "7 giờ rưỡi")], concepts=[["às sete e meia", "às sete e trinta", "sai sete e meia", "sai sete e trinta"]], refused=["chega"]),
+           [("Xe buýt", "Bus", "7 giờ rưỡi")], concepts=[["às sete e meia", "às sete e trinta", "sai sete e meia", "sai sete e trinta", "às dezenove e meia", "às dezenove e trinta"]], refused=["chega"]),
     speech("m_day", IG, GIVE, I, ("Hãy nói hôm nay là thứ mấy.", "Say what day it is today."), "Hoje é segunda-feira.", ["Segunda-feira", "É segunda-feira", "Hoje é segunda", "Segunda", "É segunda", "Hoje é uma segunda-feira"], [("Hôm nay", "Today", "thứ Hai")], concepts=[["segunda", "segunda-feira"]], refused=["amanhã", "ontem", "segunda vez"]),
     # unit n
     speech("n_rep_grande", DE, DESC, R, None, "A casa é grande."),

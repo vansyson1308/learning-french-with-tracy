@@ -289,7 +289,8 @@
     "pt.clip.ix_simulado_b_p2_1_s",
     "pt.clip.ix_simulado_b_p2_2",
     "pt.clip.ix_simulado_b_p2_2_s",
-    "pt.clip.ix_simulado_b_p2_end"
+    "pt.clip.ix_simulado_b_p2_end",
+    "pt.clip.cp3_ditado_onibus"
   ],
   "byId": {
     "pt.clip.uf_manha": {
@@ -8305,6 +8306,31 @@
         "rate": 1
       },
       "assetKey": "44a8b616744ec9f45ec6",
+      "durationSec": null
+    },
+    "pt.clip.cp3_ditado_onibus": {
+      "id": "pt.clip.cp3_ditado_onibus",
+      "kind": "announcement",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "O ônibus sai agora."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.announcements"
+      ],
+      "lexemeRefs": [
+        "pt:w:agora",
+        "pt:w:o",
+        "pt:w:onibus",
+        "pt:w:sair"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "12ebc2c1853187adf238",
       "durationSec": null
     }
   }

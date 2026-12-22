@@ -8944,6 +8944,34 @@
         "rate": 1
       },
       "use": "exam"
+    },
+    {
+      "id": "pt.clip.cp3_ditado_onibus",
+      "kind": "announcement",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "O ônibus sai agora."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.announcements"
+      ],
+      "lexemeRefs": [
+        "pt:w:agora",
+        "pt:w:o",
+        "pt:w:onibus",
+        "pt:w:sair"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
     }
   ]
 }

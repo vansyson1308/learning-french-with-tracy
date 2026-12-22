@@ -367,7 +367,7 @@ export function evaluateClaimGate(input: {
           .filter((l): l is string => l !== null),
         ...(spokenReceptionCovered
           ? [
-              "Listening evidence uses clear synthesized standard-French audio with limited speaker and accent diversity.",
+              `Listening evidence uses clear synthesized ${input.objectives.some((o) => o.id.startsWith("fr.")) ? "standard-French " : ""}audio with limited speaker and accent diversity.`,
             ]
           : []),
       ],

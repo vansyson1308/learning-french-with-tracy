@@ -130,22 +130,27 @@ export function grammarUnits(text: string, unit: "word" | "char", rules: Languag
 }
 
 /** Commas and stops inside a text, as the number of units before each. The units themselves carry no punctuation. */
-export function innerBreaks(text: string, unit: "word" | "char", rules: LanguageRules): Set<number> {
-  const all = grammarUnits(text, unit, rules).length;
-  const marks = [...text.matchAll(/[,;:.!?\u2026](?=\s)|[\u2013\u2014\u3001\u3002\uff0c\uff01\uff1f\uff1a\uff1b]/gu)];
-  return new Set(marks.map((m) => grammarUnits(text.slice(0, m.index), unit, rules).length).filter((n) => n > 0 && n < all));
+export function innerBreaks(text: string, rules: LanguageRules): number[] {
+  const all = grammarUnits(text, "word", rules).length;
+  const marks = [...text.matchAll(/[,;:.!?\u2026](?=\s)|[\u2013\u2014]/gu)];
+  return [...new Set(marks.map((m) => grammarUnits(text.slice(0, m.index), "word", rules).length))].filter((n) => n > 0 && n < all);
 }
+
+/** A pause before one of these joins two halves of one sentence ("two cat, and a dog"); folded as the units are. */
+const JOINING = new Set("and but or y e o u pero und aber oder denn et ou mais ma mas porem because porque weil car".split(" "));
 
 /**
  * A comma or stop of the learner's own in or beside the words that differ makes another sentence: "Posso, trabalho em
- * casa." is not "Posso trabalhar em casa." with a wrong verb. No rule is named then.
+ * casa." is not "Posso trabalhar em casa." with a wrong verb. No rule is named then. A comma changes nothing where the key
+ * has one beside the same word, before a joining word, or where only the order differs ("Heute, ich gehe" is wrong with
+ * it and without). Scripts without spaces are left out: their rules were read and tried with such sentences before.
  */
-function brokenHere(answer: readonly string[], key: readonly string[], ownBreaks: ReadonlySet<number>, keyBreaks: ReadonlySet<number>): boolean {
-  if (ownBreaks.size === 0) return false;
+function brokenHere(answer: readonly string[], key: readonly string[], own: readonly number[], keyBreaks: readonly number[]): boolean {
+  if (own.length === 0) return false;
   const from = commonPrefix(answer, key);
-  const tail = Math.min(commonSuffix(answer, key), Math.min(answer.length, key.length) - from);
-  const to = answer.length - tail;
-  return [...ownBreaks].some((b) => b >= from && b <= to && !(b === from && keyBreaks.has(b)) && !(b === to && keyBreaks.has(b + key.length - answer.length)));
+  const to = answer.length - Math.min(commonSuffix(answer, key), Math.min(answer.length, key.length) - from);
+  const near = own.filter((b) => b >= from && b <= to && !JOINING.has(answer[b]!) && !keyBreaks.some((k) => key[k - 1] === answer[b - 1] || key[k] === answer[b]));
+  return near.length > 0 && [...answer].sort().join(" ") !== [...key].sort().join(" ");
 }
 
 function commonPrefix(a: readonly string[], b: readonly string[]): number {
@@ -294,9 +299,9 @@ export function detectRules(set: RuleSet, answer: string, keys: readonly string[
   };
   const [shown, ...others] = folded.map((f, i) => ({ ...f, i, d: distance(f.k) }));
   const closest = others.sort((x, y) => x.d - y.d || x.i - y.i).slice(0, MAX_KEYS - 1);
-  const breaks = innerBreaks(answer, set.unit, rules);
+  const own = set.unit === "word" ? innerBreaks(answer, rules) : [];
   for (const { k, text } of shown ? [shown, ...closest] : []) {
-    if (brokenHere(a, k, breaks, breaks.size === 0 ? breaks : innerBreaks(text, set.unit, rules))) continue;
+    if (own.length > 0 && brokenHere(a, k, own, innerBreaks(text, rules))) continue;
     const tags = tagsAgainst(audible(set, answer, text), a, k);
     if (tags.length > 0) return tags.filter((t, i) => tags.findIndex((o) => o.ruleId === t.ruleId) === i).map((t) => ({ ...t, key: text }));
   }

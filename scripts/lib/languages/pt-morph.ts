@@ -32,7 +32,8 @@ export function portugueseForms(lemma: string, partOfSpeech: string): string[] {
   // Only -lo, -la, -los, -las drop the r; the hyphen parts the text into two words.
   if (partOfSpeech === "verb") {
     if (/ar$/.test(word)) out.push(`${word.slice(0, -2)}á`);
-    if (/er$/.test(word)) out.push(`${word.slice(0, -2)}ê`);
+    // "Bebê" is the baby: beber keeps only its other forms.
+    if (/er$/.test(word) && word !== "beber") out.push(`${word.slice(0, -2)}ê`);
   }
   if (partOfSpeech !== "noun" && partOfSpeech !== "adjective") return out;
   const plural = portuguesePluralInL(word);
