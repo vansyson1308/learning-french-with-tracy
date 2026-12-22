@@ -60,6 +60,8 @@ function snapshotFromStore(): PersistedProgress {
     primerPassed: s.primerPassed,
     keepWarm: s.keepWarm,
     memoryFits: s.memoryFits,
+    encounters: s.encounters,
+    storyRecall: s.storyRecall,
     courses: stripLearnerData({ courses: s.courses } as PersistedProgress).courses,
     activeDays: s.activeDays,
     assessmentByTarget: s.assessmentByTarget,

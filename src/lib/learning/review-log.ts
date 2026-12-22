@@ -40,6 +40,8 @@ export type ReviewLogEntry = {
   toleranceUsed: boolean;
   latencyMs: number;
   attemptIndex: number;
+  /** P5i: the wrong option chosen, as shown; absent on right answers and on entries older than v13. */
+  chosen?: string;
   mutation?: PersistedMutation;
 };
 

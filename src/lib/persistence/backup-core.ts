@@ -16,6 +16,7 @@
 import { hasCapability } from "../course-profile";
 import { msg, type Message } from "../i18n/message";
 import { isMemoryFits } from "../learning/memory-fit";
+import { isEncounters } from "../stories/encounters";
 import { isPrimerPassedRecord } from "../learning/primer-progress";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
@@ -349,6 +350,12 @@ export function runInvariants(state: PersistedProgress, now: Date, learner?: Lea
   }
   if (state.memoryFits !== undefined && !isMemoryFits(state.memoryFits)) {
     problems.push("invalid memory fit");
+  }
+  if (state.encounters !== undefined && !isEncounters(state.encounters)) {
+    problems.push("invalid story encounters");
+  }
+  if (state.storyRecall !== undefined && typeof state.storyRecall !== "boolean") {
+    problems.push("invalid story question setting");
   }
 
   if (!Array.isArray(learnerData.reviewLog)) {

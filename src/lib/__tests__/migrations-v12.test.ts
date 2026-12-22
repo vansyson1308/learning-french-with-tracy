@@ -19,10 +19,10 @@ const fit: MemoryFit = { w: FSRS_W.map((w, i) => (i === 2 ? 4 : w)), engine: FIT
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v11 → v12: a schedule fitted to the learner", () => {
-  test("PERSIST_VERSION is 12", () => expect(PERSIST_VERSION).toBe(12));
+  test("PERSIST_VERSION is 13", () => expect(PERSIST_VERSION).toBe(13));
 
   test("an existing learner starts with the default schedule; nothing else changes", () => {
-    const { memoryFits, ...rest } = migrateProgress(v11(), 11, NOW);
+    const { memoryFits, ...rest } = migrateProgress(v11(), 11, NOW, 12);
     expect(memoryFits).toEqual({});
     expect(JSON.stringify(rest)).toBe(JSON.stringify(v11()));
   });
