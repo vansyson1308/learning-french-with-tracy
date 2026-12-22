@@ -69,6 +69,11 @@ Anh không cần biết ngôn ngữ đó: chỉ nghe xem âm thanh có bị **m�
 ### C3. Đề xuất: trang "Câu khẩn cấp" (từ lần dream 22/12/2026)
 - ☐ **Anh quyết: có thêm vào v1.1 không.** Kiểm tra ba khoá đức, hàn, nhật: không khoá nào dạy "tôi bị dị ứng với …", và khoá tiếng Đức chưa có câu gọi cấp cứu hay "tôi bị lạc". Đề xuất: mỗi khoá một trang khoảng 12 câu có âm thanh (dị ứng chọn từ danh sách có sẵn, cấp cứu, lạc đường, mất giấy tờ, xin gọi giúp công an), qua đúng quy trình duyệt như bài học. Không chặn bản v1.0.
 
+### C4. Trợ giúp bằng AI (P5f): không chặn v1.0, app phát hành không có phần này
+- ☐ **Chấm thử với AI thật (tuỳ chọn).** Cần khoá API của anh, có tốn tiền (100 câu hỏi ngắn). Tự chạy trên máy anh, đừng gửi khoá vào chat: `TUTOR_KEY=… TUTOR_VENDOR=anthropic bun --preload ./src/lib/__tests__/setup.ts benchmark/tutor/run.ts` (hoặc `openai`, `gemini`). Rồi báo Claude, Claude chấm lượt đầu theo `benchmark/tutor/RUBRIC.md`.
+- ☐ **Anh quyết sau khi có điểm: có bật không.** Đề xuất: chưa bật trong v1.0. App đã tự giải thích lỗi, miễn phí và không cần mạng. Bật thì phải đổi chính sách quyền riêng tư, phần An toàn dữ liệu và thêm một thư viện; các bước ở `release/TUTOR.md`.
+- ☐ **Nếu bật: bỏ Gemini hay đổi tuổi?** Điều khoản của Google đòi người dùng từ 18 tuổi và không cho dùng trong app mà người dưới 18 có thể dùng; app mình ghi 13+. Đề xuất: bỏ Gemini.
+
 ## D. Một lượt nghiệm thu duy nhất trên điện thoại (bản v1.0 candidate)
 Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm chữ P2a, đi một vòng fr-vi P2b, đi một vòng es-vi P3e, checklist RC4 — RC4 đã gác lại, không test). Claude sẽ viết bản đầy đủ bằng tiếng Việt (≤ 30 phút) vào `release/V1_ACCEPTANCE.md` khi candidate sẵn sàng; khung:
 - ☐ **Cài đè lên RC3** (không gỡ): tiến độ RC3 (streak, XP, bài đã học, thẻ cần ôn, điểm bắt đầu) còn nguyên.

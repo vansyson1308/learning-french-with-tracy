@@ -54,6 +54,21 @@ generalised the course wording; data handling is unchanged. Policy 1.4
 (2026-12-22) names two new on-device records, the words met in stories and the
 fitted review schedule. Nothing new leaves the device: the answers stay the same.
 
+## A build with AI help (P5f): not the released app
+
+The answers above are for the build without `EXPO_PUBLIC_TUTOR`, which is every build today: the AI help is not in it.
+A build with it needs new answers before it is uploaded:
+
+| Question | Answer for such a build |
+|---|---|
+| Collects or shares data | **Yes, optional.** The learner's sentence or text goes from the phone to the AI provider the learner chose, when the learner presses the button. We receive nothing |
+| Data type | App activity → Other user-generated content; purpose: app functionality; optional; not processed ephemerally, because providers keep it for a time |
+| Shared | probably exempt as a transfer the user starts and expects; **VERIFY AT SUBMISSION** and answer "shared" in case of doubt |
+| Encrypted in transit | Yes (https only) |
+| Deletion | the key: in the app. A message already sent: only at the provider |
+
+Also needed: privacy policy 2.0, the terms of each provider on age (this app: 13+) and use. See `TUTOR.md`.
+
 ## Owner-supplied items
 
 - Privacy policy URL (text: `release/PRIVACY_POLICY.md`).

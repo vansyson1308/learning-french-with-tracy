@@ -213,7 +213,7 @@ Profile → Data → **Import progress** (*Restore from a backup file.*) → pic
 
 ## 29. Data and privacy
 
-Everything lives on your device: a local database holds your cards and review history, a settings store holds everything else. The first time a version with the local database starts over older progress, it moves your history across once and keeps a copy of the old progress as `progress-before-v4-<date>.json` in the app's documents folder. The app makes no network requests of its own, has no account, no analytics and no advertising. Speaking uses your device's system recogniser (see section 17). Deleting the app deletes all its data. The full policy is under Profile → **Privacy** and on the website.
+Everything lives on your device: a local database holds your cards and review history, a settings store holds everything else. The first time a version with the local database starts over older progress, it moves your history across once and keeps a copy of the old progress as `progress-before-v4-<date>.json` in the app's documents folder. The app makes no network requests of its own, has no account, no analytics and no advertising. Speaking uses your device's system recogniser (see section 17). Deleting the app deletes all its data. The full policy is under Profile → **Privacy** and on the website. No AI checks or explains your work: the app finds and explains mistakes with rules that are part of it.
 
 ## 30. Accessibility
 

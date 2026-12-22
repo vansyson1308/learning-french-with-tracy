@@ -1,5 +1,12 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P5f trợ giúp bằng AI (22/12/2026): viết xong trên `phase-5/tutor`, nhưng không nằm trong app phát hành.**
+> - AI chạy ngay trên máy bị loại: Qwen3-1.7B giải thích đúng 6 trong 48 lỗi, sai 37. App đã tự giải thích các lỗi này, miễn phí.
+> - Phần còn lại dùng khoá riêng của người học (OpenAI, Gemini hoặc Anthropic): nút "Tại sao?" khi sai quy tắc, nút "Gợi ý" cho bài viết. Không bao giờ chấm điểm.
+> - Công tắc lúc build đang tắt: không có nút, không có màn hình, không gửi gì. Chính sách quyền riêng tư giữ nguyên.
+> - Chưa thử với AI thật vì không có khoá. Bật hay không là việc của anh: checklist C4.
+> - Báo cáo: `plan/reports/P5f.md`.
+
 > **P5i truyện là ôn tập (22/12/2026): xong, PR từ `phase-5/story-retrieval`.** Từ đến hạn được hỏi ngay trong truyện, khi người học đang đọc.
 > - Cứ tám câu có nhiều nhất một câu hỏi, cả truyện nhiều nhất năm, bỏ qua được và một chạm là tắt hẳn.
 > - Đọc, nghe hay tra nghĩa không bao giờ được tính là đã ôn.
@@ -243,7 +250,7 @@
 | P5c | own-text importer | – | not started | | |
 | P5e | mistake-driven grammar | – | not started | | |
 | P5d | pronunciation coach (en + one more) | – | not started | | |
-| P5f | constrained LLM tutor (opt-in, off by default) | – | not started | | |
+| P5f | constrained LLM tutor (opt-in, off by default) | `phase-5/tutor` | built, in no build (flag off); cloud benchmark needs the owner's key | 2026-12-22 | `plan/reports/P5f.md` |
 | P6a | brand / store prep | – | not started | | |
 | CI-unstick | bot commits dispatch their own checks; bounded downloads; job timeouts (`plan/prompts/P-unstick-2026-10-28.md` A–C) | `ci/bot-and-fetch-hardening` / [PR #46](https://github.com/vansyson1308/learning-french-with-tracy/pull/46) | done (merged 65a4f28) | 2026-10-28 | PR #45 sat `action_required` (bot head); German ETL hung 2 h 49 min on a trickling Tatoeba download → `scripts/ci/fetch.sh` (abort < 50 kB/s for 120 s, 5 resuming retries, progress every 30 s), ETL source cache (actions/cache by URL + ETag/Last-Modified, no double download), timeout-minutes on every job; `workflow-hygiene.test.ts` |
 | Migr-v8 | legacy progress re-key (es-en / de-en surface keys → registry ids), approved by the coordinator 2026-10-28 | `fix/legacy-progress-rekey` / [PR #47](https://github.com/vansyson1308/learning-french-with-tracy/pull/47) | done (merged bfc21f1) | 2026-10-28 | persist v8: `rekeyRegistryCourses` re-keys wordStats + legacy srs of every non-French course whose target has an id registry (curated id, else reversible `<code>:legacy:` id; collisions merge; idempotent); `V8_REKEYED_TARGETS` must equal the shipped registries (a new registry — de in P3d(de) — needs its own numbered step); fixture `v3-rc3-es-de.json`; legacy review queue and Practice/Profile now read through the item id (an es-en word learned after P3a never came back for review; Profile counted 0 French words); RC3 upgrade shard seeds es-en/de-en progress and compares raw RC3 counts with the upgraded build |

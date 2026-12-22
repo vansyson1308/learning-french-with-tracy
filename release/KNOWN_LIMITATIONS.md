@@ -72,8 +72,8 @@ itself.
   player has no slow mode (rate 0.9). Today every `de-vi` story is
   device-voice; `es-vi` and French stories are bundled.
 
-- The AI tutor seam ships **disabled**; no model, key or endpoint exists in
-  the app, and the app makes no network requests of its own.
+- The optional AI help (P5f) is **in no released build**: no model, key or
+  endpoint is in the app, and the app makes no network requests of its own.
 - No accounts, no sync: progress lives on the device; backup is a manual
   export/import file.
 - **Vietnamese-native courses ship as reviewed or explicitly unreviewed
@@ -487,3 +487,12 @@ itself.
 - Rule reviews use the default schedule, also when the learner's word reviews are fitted. No evidence says that word schedules suit grammar rules.
 - The app does not say that mixed practice makes learning faster.
 - Portuguese has no rules yet.
+
+## AI help with the learner's own key (P5f, 2026-12-22)
+
+- It is in no build. The points below are about a build with the switch on.
+- The app can check the form of an answer, not its truth. Of 37 false explanations of a small model it refuses 3.
+- No answer of a real provider has been seen yet: there was no key. The request shapes come from the vendors' pages and were tested against made-up answers only.
+- There is no AI on the phone itself. The model that would fit (Qwen3-1.7B) explained 6 of 48 mistakes correctly (`benchmark/tutor/`).
+- It works in the Android and iOS app only: a browser has no safe place for a key.
+- The app's own rule text explains the same mistakes, free and offline.

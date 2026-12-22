@@ -38,7 +38,7 @@ function explainTask(item: ExplainItem): ExplainTask {
 
 function hintsTask(item: HintsItem): HintsTask {
   const task = writingTaskFor(item.course, item.task)!;
-  const exercise = { type: "guidedWriting", id: item.id, writingMode: task.mode, instruction: task.instruction, rubric: task.rubric, modelAnswers: task.modelAnswers } as const;
+  const exercise = { type: "guidedWriting", id: item.id, writingTaskId: task.id, writingMode: task.mode, instruction: task.instruction, rubric: task.rubric, modelAnswers: task.modelAnswers } as const;
   const checked = evaluateWrittenAnswer(exercise, { written: true, kind: "text", text: item.text }, item.course)!;
   return {
     kind: "hints", targetLanguage: courseProfile(item.course).targetLanguage, explainIn: "Vietnamese",
