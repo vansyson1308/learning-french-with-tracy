@@ -61,7 +61,8 @@ INDEX = Index(LEX)
 # patterns the course teaches (갈 거예요, 할 수 있어요) and the auxiliaries of -고 싶다, -지 않다 and -지 마세요, as ja's
 # ます is grammar. Known at every band. The connectives (그리고, 하지만 …) are lexemes and keep their band.
 FUNCTION = ("거 거예요 겁니다 수 싶어요 싶었어요 싶습니다 싶어서 않아요 않았어요 않습니다 마세요 마십시오 "
-            "싶어 싶었어 않아 않았어").split()  # the last four: their 반말 forms (session 5, dialogue lines only)
+            "싶어 싶었어 않아 않았어 "
+            "더 않을게요").split()  # 싶어 … 않았어: 반말 forms (session 5, dialogue lines only)
 # Names of the stories (Korean and Vietnamese people, places) on top of ko_text NAMES; none spells a lexeme
 # (no 이 / 한 / 정: they are words too).
 NAMES = (set(KO_NAMES) | set("지민 서연 현우 영수 미나 하준 수민 정우 은지 철수 영희 대구 광주 대전 제주도 명동 강남 "
@@ -365,6 +366,28 @@ def intended(word):
 
 
 # ---------------------------------------------------------------------------
+# D-10 review: forms of lexicon words the conjugator does not build, plurals, and glossed words
+# ---------------------------------------------------------------------------
+# An inflected or derived form → (the lexeme it is a form of, its kind); the word check takes it as one.
+EXTRA_FORMS = {"좋아하실": ("joahada", "modifier"), "말씀하셨어요": ("malsseum", "haeyo"), "주셔서": ("juda", "connective"),
+               "죄송해요": ("joesonghamnida", "haeyo"), "죄송하지만": ("joesonghamnida", "connective"), "감사했습니다": ("gamsahamnida", "formal"),
+               "할인해요": ("harin", "haeyo"), "다행이에요": ("dahaenghi", "haeyo"), "힘들어졌어요": ("himdeulda", "haeyo"),
+               "들어왔어요": ("oda", "haeyo"), "생각날": ("saenggak", "modifier"), "잊지": ("ijeobeorida", "connective"),
+               "하나하나": ("hana", "adverb"), "기뻐하셨어요": ("gippeuda", "haeyo")}
+for _f, (_slug, _k) in EXTRA_FORMS.items():
+    INDEX.forms.setdefault(_f, (LEX_BY_ID["ko:w:" + _slug]["surface"], _k))
+    FORMS.setdefault(_f, ["ko:w:" + _slug])
+INDEX.forms.setdefault("않을게요", ("않다", "haeyo"))
+INDEX.words.add("더")
+# Nouns inside a lexicon verb and plurals in 들: the word check knows them, the author names the lexeme (직원들을=jigwon).
+INDEX.nouns |= {"연락", "요리", "일어나기", "직원들", "동료들", "사람들", "아이들"}
+# A word outside the lexicon that the scene needs: written word=gloss, it is mapped to "function" (no word card), the first
+# occurrence carries its reading and meaning in the Vietnamese line, and it counts as unknown for the coverage.
+GLOSSED = {"훈련": "«hullyeon» = diễn tập", "이": "«i» = răng"}
+INDEX.nouns.add("훈련")
+
+
+# ---------------------------------------------------------------------------
 # Checks (also run by ko-check-stories.py)
 # ---------------------------------------------------------------------------
 
@@ -476,7 +499,7 @@ def story(sid, band, title, blurb, new, sentences, questions):
     """A sentence is (speaker, Korean, Vietnamese) or, for a 반말 dialogue line, (speaker, Korean, Vietnamese,
     relation) with a relation of RELATIONS; the first occurrence of each 반말 ending gets its gloss appended."""
     full = f"ko.story.{sid}"
-    tm, problems, texts, regs, glossed = {}, [], [], {}, set()
+    tm, problems, texts, regs, glossed, outside = {}, [], [], {}, set(), []
     for n, (speaker, text, vi, *rel) in enumerate(sentences, 1):
         if rel:
             regs[str(n)] = rel[0]
@@ -487,6 +510,12 @@ def story(sid, band, title, blurb, new, sentences, questions):
                     vi = f"{vi} ({BANMAL_GLOSS[ending]}; {RELATIONS.get(rel[0], rel[0])})"
         forced = dict(re.findall(r"([가-힣]+)=([a-z0-9_-]+)", text))
         clean = re.sub(r"=[a-z0-9_-]+", "", text)
+        for w in [w for w, f in forced.items() if f == "gloss"]:
+            base = next(b for b in GLOSSED if w == b or (w.startswith(b) and w[len(b):] in PARTS))
+            if base not in outside:
+                vi = f"{vi} ({GLOSSED[base]})"
+            outside.append(base)
+            forced[w] = "function"
         texts.append((speaker, clean, vi))
         pieces = segment(clean)
         i = 0
@@ -533,6 +562,10 @@ def story(sid, band, title, blurb, new, sentences, questions):
     out["questions"] = rows
     out["sourceRef"] = "original-project"
     problems += check_story(out, regs)
+    if outside:
+        a = analyze(out)
+        if a["unknown"] + len(outside) > (1 - STORY_MIN_COVERAGE) * a["tokens"]:
+            problems.append(f"coverage under {STORY_MIN_COVERAGE} with the glossed words {outside}")
     if problems:
         FAILED.append(f"{full}:\n  " + "\n  ".join(problems))
     if regs:
