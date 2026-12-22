@@ -34,7 +34,7 @@ import {
 } from "./timing";
 import type { SessionDefinition } from "./types";
 
-function newSessionId(): string {
+export function newSessionId(): string {
   return `s-${Date.now().toString(36)}-${Math.floor(Math.random() * 0xffffffff).toString(36)}`;
 }
 
@@ -203,6 +203,7 @@ export function useSessionController(definition: SessionDefinition): SessionCont
       attemptIndex: state.attempts[step.stepId] ?? 0,
       latencyMs: Math.max(0, latencyNow()),
       assisted: isSpokenAnswer(state.answer) ? state.answer.assisted : false,
+      answer: state.answer,
       readingOnly: correct && readingOnlyAnswer(step.exercise, state.answer, definition.courseId),
     });
     const untaught =

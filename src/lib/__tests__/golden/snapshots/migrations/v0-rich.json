@@ -56,10 +56,13 @@
         "dailyNewWords",
         "readingAid",
         "primerPassed",
-        "keepWarm"
+        "keepWarm",
+        "memoryFits",
+        "encounters",
+        "storyRecall"
       ]
     },
-    "persistVersion": 11
+    "persistVersion": 13
   },
   "fromVersion": 0,
   "invariants": [],
@@ -145,14 +148,17 @@
     "dailyNewWords": 5,
     "dailyXp": 30,
     "dailyXpDay": "2026-01-10",
+    "encounters": [],
     "hearts": 3,
     "heartsUpdatedAt": 1767000000000,
     "keepWarm": true,
     "lastActiveDay": "2026-01-10",
+    "memoryFits": {},
     "onboardingDone": true,
     "primerPassed": {},
     "readingAid": {},
     "reviewLog": [],
+    "storyRecall": true,
     "streak": 5,
     "themePreference": "dark",
     "uiLanguage": "system"
@@ -246,17 +252,20 @@
       "dailyNewWords": 5,
       "dailyXp": 30,
       "dailyXpDay": "2026-01-10",
+      "encounters": [],
       "hearts": 3,
       "heartsUpdatedAt": 1767000000000,
       "keepWarm": true,
       "lastActiveDay": "2026-01-10",
+      "memoryFits": {},
       "onboardingDone": true,
       "primerPassed": {},
       "readingAid": {},
+      "storyRecall": true,
       "streak": 5,
       "themePreference": "dark",
       "uiLanguage": "system"
     }
   },
-  "toVersion": 11
+  "toVersion": 13
 }

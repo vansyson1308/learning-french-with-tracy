@@ -7,7 +7,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { otherStartedCourses } from "@/lib/bridge/other-courses";
 import { useT } from "@/lib/i18n";
+import { objectiveOrder } from "@/lib/assessment/content";
+import { deriveObjectiveStates } from "@/lib/assessment/states";
 import { Flag } from "@/components/flag";
+import { MemoryCard } from "@/components/memory-cards";
 import {
   commitImport,
   exportProgress,
@@ -18,12 +21,14 @@ import { useCourseContent } from "@/lib/content";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import type { UiLanguagePreference } from "@/lib/persistence/migrations";
 import {
-  currentStreak,
+  assessmentFor,
   dailyXpToday,
   lastSevenDays,
   useProgress,
   type ThemePreference,
 } from "@/lib/store";
+import { hasMemoryView } from "@/lib/learning/memory-view";
+import { daysPractised, streakStatus } from "@/lib/streak";
 import { readingAidOn } from "@/lib/learning/reading-aid";
 import { wordsLearnedCount } from "@/lib/learning/word-progress";
 import { courseHasReadingAid } from "@/lib/use-reading-aid";
@@ -51,7 +56,19 @@ export default function ProfileScreen() {
   const { pack, allLessons, allWords } = useCourseContent(activeCourseId);
   const langName = languageName(courseProfile(activeCourseId).targetCode, pack.targetLanguage);
   const todayXp = dailyXpToday(progress);
-  const streak = currentStreak(progress);
+  const status = streakStatus(progress, new Date());
+  const resting = status.kind === "resting";
+  const streak = status.kind === "running" ? status.days : 0;
+  // Measured, never counted from lessons: objectives shown in a checkpoint.
+  const objectiveIds = objectiveOrder(activeCourseId);
+  const shown = Object.values(
+    deriveObjectiveStates({
+      objectiveIds,
+      objectiveLessons: {},
+      completedLessons: {},
+      checkpointAttempts: assessmentFor(progress, activeCourseId).checkpointAttempts,
+    })
+  ).filter((s) => s === "demonstrated").length;
   const week = lastSevenDays(progress);
 
   const lessonsDone = Object.keys(courseProgress.completedLessons).filter((id) =>
@@ -61,9 +78,9 @@ export default function ProfileScreen() {
 
   const stats = [
     {
-      label: t("profile.stat.streak"),
-      value: `${streak}`,
-      icon: <MaterialCommunityIcons name="fire" size={28} color={colors.orange} />,
+      label: resting ? t("streak.resting") : t("profile.stat.streak"),
+      value: `${status.kind === "none" ? 0 : status.days}`,
+      icon: <MaterialCommunityIcons name="fire" size={28} color={resting ? colors.neutral300 : colors.orange} />,
     },
     {
       label: t("profile.stat.xp"),
@@ -87,6 +104,20 @@ export default function ProfileScreen() {
       value: `${lessonsDone}/${allLessons.length}`,
       icon: <Ionicons name="checkmark-circle" size={26} color={colors.green} />,
     },
+    {
+      label: t("profile.stat.daysPractised"),
+      value: `${daysPractised(progress, new Date())}/30`,
+      icon: <Ionicons name="calendar" size={26} color={colors.greenDark} />,
+    },
+    ...(objectiveIds.length > 0
+      ? [
+          {
+            label: t("profile.stat.objectives"),
+            value: `${shown}/${objectiveIds.length}`,
+            icon: <Ionicons name="ribbon" size={26} color={colors.amber} />,
+          },
+        ]
+      : []),
     {
       label: t("profile.stat.wordsLearned"),
       value: `${wordsLearned}`,
@@ -122,10 +153,15 @@ export default function ProfileScreen() {
               size={22}
               color={streak > 0 ? colors.orange : colors.neutral300}
             />
-            <Text style={styles.weekTitle} maxFontSizeMultiplier={1.3}>
-              {streak > 0 ? t("profile.streakDays", { n: streak }) : t("profile.streakEmpty")}
+            <Text style={styles.weekTitle} maxFontSizeMultiplier={1.3} testID="profile-streak">
+              {streak > 0 ? t("profile.streakDays", { n: streak }) : resting ? t("streak.resting") : t("profile.streakEmpty")}
             </Text>
           </View>
+          {status.kind !== "none" ? (
+            <Text style={styles.settingsHint} testID="profile-streak-note">
+              {status.kind === "running" ? t("streak.restLeft", { n: status.restLeft }) : t("streak.restingBody", { n: status.days })}
+            </Text>
+          ) : null}
           <View style={styles.weekRow}>
             {week.map((d) => (
               <View key={d.day} style={styles.weekDay}>
@@ -157,6 +193,8 @@ export default function ProfileScreen() {
             </View>
           ))}
         </View>
+
+        {hasMemoryView(activeCourseId) ? <MemoryCard courseId={activeCourseId} cards={courseProgress.cards} /> : null}
 
         {hasCapability(activeCourseId, "goals") ? (
           <Pressable
@@ -249,6 +287,17 @@ export default function ProfileScreen() {
               <Switch value={progress.keepWarm} onValueChange={progress.setKeepWarm} accessibilityLabel={t("profile.keepWarm")} testID="keep-warm-switch" />
             </View>
             <Text style={styles.settingsHint}>{t("profile.keepWarmHint")}</Text>
+          </View>
+        ) : null}
+
+        {hasCapability(activeCourseId, "stories") && hasCapability(activeCourseId, "fsrs") ? (
+          <View style={styles.settingsCard} testID="story-recall-card">
+            <View style={styles.settingsHeader}>
+              <Ionicons name="book-outline" size={22} color={colors.indigo} />
+              <Text style={[styles.settingsTitle, { flex: 1 }]}>{t("profile.storyRecall")}</Text>
+              <Switch value={progress.storyRecall} onValueChange={progress.setStoryRecall} accessibilityLabel={t("profile.storyRecall")} testID="story-recall-switch" />
+            </View>
+            <Text style={styles.settingsHint}>{t("profile.storyRecallHint")}</Text>
           </View>
         ) : null}
 

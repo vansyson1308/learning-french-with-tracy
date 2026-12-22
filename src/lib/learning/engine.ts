@@ -20,7 +20,7 @@ import { reviewWord } from "../srs";
 import { serializeCardKey, type Skill } from "./card-key";
 import type { ReviewEvidence } from "./evidence";
 import { gateEvidence } from "./evidence-gate";
-import { fsrsScheduler } from "./fsrs-adapter";
+import { fsrsScheduler, schedulerWith } from "./fsrs-adapter";
 import { hasIdRegistry, isCuratedItemId, itemIdFor, surfaceFor } from "./ids";
 import {
   appendToReviewLog,
@@ -86,6 +86,7 @@ function baseLogEntry(
     toleranceUsed: ev.toleranceUsed,
     latencyMs: ev.latencyMs,
     attemptIndex: ev.attemptIndex,
+    ...(ev.chosen !== undefined ? { chosen: ev.chosen } : {}),
   };
 }
 
@@ -133,7 +134,8 @@ function applyScheduled(
   course: CourseProgress,
   reviewLog: ReviewLogEntry[],
   ev: ReviewEvidence,
-  now: number
+  now: number,
+  weights: readonly number[] | undefined
 ): ApplyEvidenceResult {
   const key = serializeCardKey(ev.cardKey);
   let next: CourseProgress = course;
@@ -164,7 +166,7 @@ function applyScheduled(
   if (decision.mutate) {
     try {
       const card = course.cards?.[key] ?? fsrsScheduler.initialCard(now);
-      const result = fsrsScheduler.review(card, decision.grade, now);
+      const result = schedulerWith(weights).review(card, decision.grade, now);
       next = { ...next, cards: { ...next.cards, [key]: result.card } };
       mutation = {
         grade: decision.grade,
@@ -209,10 +211,12 @@ export function applyEvidence(args: {
   reviewLog: ReviewLogEntry[];
   ev: ReviewEvidence;
   now: number;
+  /** P5a: the schedule fitted to this learner's memory of the target language; none = the defaults. */
+  weights?: readonly number[];
 }): ApplyEvidenceResult {
-  const { courseId, course, reviewLog, ev, now } = args;
+  const { courseId, course, reviewLog, ev, now, weights } = args;
   if (hasCapability(courseId, "fsrs")) {
-    return applyScheduled(courseId, course, reviewLog, ev, now);
+    return applyScheduled(courseId, course, reviewLog, ev, now, weights);
   }
   return {
     course: applyLegacy(course, ev, now),
@@ -238,7 +242,8 @@ export type DueItem = {
  * sentence-keyed entries never surfaced). Scoped to ONE skill (default
  * "recognize"): listen cards live in the same map but review through their
  * own surface, so neither queue can render the other's modality.
- * Deterministic: ties break by due date, then key.
+ * Deterministic: ties break by due date, then key. The order does not depend on
+ * the weights (recall falls with elapsed time / stability whatever they are).
  */
 export function dueReviewQueue(
   courseId: string,
@@ -275,7 +280,7 @@ export function dueReviewQueue(
  * (legacy course moved onto FSRS by profile override) keys cards by raw
  * surface, so the id IS the surface.
  */
-function curatedSurface(courseId: string, itemId: string): string | undefined {
+export function curatedSurface(courseId: string, itemId: string): string | undefined {
   if (!hasIdRegistry(courseId)) return itemId;
   return isCuratedItemId(courseId, itemId) ? surfaceFor(courseId, itemId) : undefined;
 }
@@ -299,11 +304,12 @@ export function cardForSurface(
  */
 export function memoryStrengthPercent(
   card: FsrsCardState | undefined,
-  now: number = Date.now()
+  now: number = Date.now(),
+  weights?: readonly number[]
 ): number | null {
   if (!card) return null;
   try {
-    return Math.round(fsrsScheduler.retrievability(card, now) * 100);
+    return Math.round(schedulerWith(weights).retrievability(card, now) * 100);
   } catch {
     return null;
   }

@@ -29,6 +29,10 @@ export function SentenceRow(props: {
   showTranslation: boolean;
   newLexemes: ReadonlySet<string>;
   selectedLexeme: string | null;
+  /** P5i: the word the question after this sentence is about. */
+  askedLexeme?: string;
+  /** P5i: due words of this sentence that the learner has probably forgotten, with their meaning. */
+  glosses?: readonly { surface: string; gloss: string }[];
   canPlay: boolean;
   onToggleTranslation: () => void;
   onPlay: () => void;
@@ -45,6 +49,7 @@ export function SentenceRow(props: {
   const romaji = useMemo(() => reading?.romaji(sentence.pieces), [reading, sentence]);
   const hasRuby = scripts?.some((s) => s !== undefined) ?? false;
   const dialogue = sentence.speaker !== "N";
+  const isMarked = (lexemeId: string) => props.selectedLexeme === lexemeId || props.askedLexeme === lexemeId;
 
   return (
     <View style={[styles.row, props.active && styles.rowActive]} testID={`story-sentence-${index + 1}`}>
@@ -68,7 +73,7 @@ export function SentenceRow(props: {
                 script={scripts[i]!}
                 dialogue={dialogue}
                 isNew={!!tok.lexemeId && props.newLexemes.has(tok.lexemeId)}
-                selected={!!tok.lexemeId && props.selectedLexeme === tok.lexemeId}
+                selected={!!tok.lexemeId && isMarked(tok.lexemeId)}
                 onWord={props.onWord}
               />
             ) : tok.lexemeId ? (
@@ -83,7 +88,7 @@ export function SentenceRow(props: {
                 <Text
                   style={[
                     props.newLexemes.has(tok.lexemeId) && styles.newWord,
-                    props.selectedLexeme === tok.lexemeId && styles.selectedWord,
+                    isMarked(tok.lexemeId) && styles.selectedWord,
                   ]}
                 >
                   {tok.word}
@@ -103,6 +108,11 @@ export function SentenceRow(props: {
             {romaji}
           </Text>
         ) : null}
+        {props.glosses?.map((g) => (
+          <Text key={g.surface} style={styles.translation} testID={`story-gloss-${index + 1}`}>
+            {g.surface}: {g.gloss}
+          </Text>
+        ))}
         {props.showTranslation ? (
           <Text style={styles.translation} testID={`story-translation-${index + 1}`}>
             {sentence.translation}

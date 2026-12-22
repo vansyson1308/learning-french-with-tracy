@@ -50,4 +50,6 @@ export type ReviewEvidence = {
   latencyMs: number;
   /** 0 = first encounter this session, 1+ = retries. */
   attemptIndex: number;
+  /** P5i: item id of the word behind the wrong option chosen (never typed or spoken text). */
+  chosen?: string;
 };

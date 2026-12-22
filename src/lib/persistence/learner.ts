@@ -274,3 +274,9 @@ export async function loadCourseLearnerSlice(courseId: string): Promise<CourseLe
   const store = await learnerStore();
   return store.loadCourse(courseId, LEARNER_LOG_WINDOW);
 }
+
+/** Every stored card and review (P5a: the schedule fit; memory holds only the active course and a window of the log). */
+export async function loadWholeLearner(): Promise<LearnerData> {
+  await flushLearnerWrites();
+  return (await learnerStore()).exportAll();
+}

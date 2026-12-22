@@ -147,8 +147,8 @@ export function validateFsrsCard(plain: FsrsCardState): string[] {
   return problems;
 }
 
-let engine: FSRS | undefined;
-let engineVerified = false;
+/** One engine per weight list in use: the defaults, and the learner's own fits (P5a). */
+const engines = new Map<string, FSRS>();
 
 /**
  * Known-vector sanity check (values from the Phase-1 spike, byte-identical
@@ -157,15 +157,15 @@ let engineVerified = false;
  * against a systematically broken engine on an untested JS runtime before it
  * ever touches a learner card.
  */
-function getEngine(): FSRS {
+function getEngine(w: readonly number[]): FSRS {
+  const id = w.join();
+  let engine = engines.get(id);
   if (!engine) {
-    engine = fsrs(generatorParameters({ ...FSRS_PARAMS, w: [...FSRS_W] }));
-  }
-  if (!engineVerified) {
+    engine = fsrs(generatorParameters({ ...FSRS_PARAMS, w: [...w] }));
     const t0 = 1_700_000_000_000;
     const probe = engine.next(createEmptyCard(new Date(t0)), t0, Rating.Good);
     const sane =
-      Math.abs(probe.card.stability - FSRS_W[2]) < 1e-9 &&
+      Math.abs(probe.card.stability - w[2]!) < 1e-9 &&
       probe.card.state === State.Learning &&
       Number.isFinite(probe.card.difficulty) &&
       probe.card.due.getTime() > t0;
@@ -174,19 +174,24 @@ function getEngine(): FSRS {
         `self-test produced unexpected output (stability=${probe.card.stability}, state=${probe.card.state})`
       );
     }
-    engineVerified = true;
+    engines.set(id, engine);
   }
   return engine;
 }
 
-export const fsrsScheduler: ReviewScheduler<FsrsCardState> = {
+/** The scheduler with these weights; none = the FSRS-6 defaults. Only spacing changes with them, never the card shape. */
+export function schedulerWith(weights?: readonly number[]): ReviewScheduler<FsrsCardState> {
+  return weights === undefined ? fsrsScheduler : makeScheduler(weights);
+}
+
+const makeScheduler = (w: readonly number[]): ReviewScheduler<FsrsCardState> => ({
   initialCard(now: number): FsrsCardState {
-    getEngine();
+    getEngine(w);
     return toPlainCard(createEmptyCard(new Date(now)));
   },
 
   review(card: FsrsCardState, grade: Grade, now: number) {
-    const result = getEngine().next(
+    const result = getEngine(w).next(
       fromPlainCard(card, now),
       now,
       GRADE_TO_RATING[grade]
@@ -210,7 +215,7 @@ export const fsrsScheduler: ReviewScheduler<FsrsCardState> = {
   },
 
   retrievability(card: FsrsCardState, now: number): number {
-    const r = getEngine().get_retrievability(fromPlainCard(card, now), now, false);
+    const r = getEngine(w).get_retrievability(fromPlainCard(card, now), now, false);
     if (!Number.isFinite(r) || r < 0 || r > 1) {
       throw new FsrsRuntimeError(`retrievability out of range: ${String(r)}`);
     }
@@ -225,4 +230,6 @@ export const fsrsScheduler: ReviewScheduler<FsrsCardState> = {
   rollback(_card: FsrsCardState, mutation: SchedulerMutation<FsrsCardState>): FsrsCardState {
     return { ...mutation.prevCard };
   },
-};
+});
+
+export const fsrsScheduler: ReviewScheduler<FsrsCardState> = makeScheduler(FSRS_W);

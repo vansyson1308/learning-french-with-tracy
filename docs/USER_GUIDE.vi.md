@@ -121,15 +121,27 @@ Mỗi từ tiếng Pháp trong khóa có một mục: từ loại, giống, các
 
 Ứng dụng lập lịch ôn bằng thuật toán ôn tập ngắt quãng (FSRS). Mỗi từ, âm và cụm từ bạn gặp có một thẻ nhớ; mỗi lần bạn trả lời, ngày ôn tiếp theo của thẻ dịch chuyển — sớm hơn khi bạn gặp khó, muộn hơn khi bạn đã nhớ. Bạn không bao giờ phải tự chấm; câu trả lời của bạn là bằng chứng. Thanh độ nhớ trên một từ cho biết khả năng bạn nhớ nó ngay lúc này.
 
+**Xem lịch ôn.** Tab Luyện tập cho biết mỗi ngày trong bảy ngày tới có bao nhiêu từ đến hạn, và app ước tính ngay lúc này bạn nhớ khoảng bao nhiêu phần trăm số từ đã ôn. Nếu có nhiều từ đang chờ, app chia ra những ngày tới, mỗi ngày khoảng mười từ. Sau mỗi câu trả lời, dòng **Vì sao hỏi lúc này** cho biết lần ôn trước cách đây bao lâu, ước tính khả năng bạn còn nhớ, và khi nào từ trở lại. Trang chi tiết của từ cho biết lần ôn gần nhất và cùng ước tính đó. Hồ sơ → **Trí nhớ từ vựng** xếp các từ theo thời gian còn dễ nhớ lại: dưới 7 ngày, dưới 30, dưới 90 và lâu hơn. Các con số này là ước tính của lịch ôn, không nói lên trình độ của bạn.
+
+**Lịch ôn theo trí nhớ của bạn.** Lịch mặc định được tính từ lịch sử ôn của rất nhiều người. Khi bạn có đủ 400 lượt ôn cách lượt trước ít nhất một ngày, nút Hồ sơ → **Chỉnh theo trí nhớ của tôi** tính một lịch từ chính lịch sử của bạn, ngay trên máy, trong khoảng hai giây. App chỉ dùng lịch đó nếu nó đoán đúng hơn rõ rệt so với lịch mặc định trên những lượt ôn gần nhất được để riêng ra kiểm tra, và lịch riêng không bao giờ lệch xa lịch mặc định. Các lượt ôn đã xếp vẫn giữ ngày. Nếu app giữ lịch mặc định, bạn có thể thử lại sau khi ôn thêm. **Dùng lại lịch mặc định** để bỏ lịch riêng: từ nào lịch mặc định hỏi sớm hơn thì được dời lên ngày sớm hơn đó. Mỗi ngôn ngữ có một lịch.
+
+**Câu ví dụ khác.** Từ đang học vẫn đi với câu bạn đã học cùng nó. Khi app ước tính bạn nhớ được từ đó ba tuần trở lên, phần giải thích sau câu trả lời sẽ đổi sang câu khác lấy từ truyện, và chỉ lấy câu mà bạn đã biết mọi từ khác có trong danh sách từ của khoá. Tên riêng và vài từ nhỏ ngoài danh sách vẫn có thể xuất hiện.
+
+**Hai từ hay nhầm.** Nếu bạn hai lần chọn cùng một từ sai và hai từ viết gần giống nhau (tiếng Đức *Wein* và *Bein*), phiên Hôm nay có thêm một câu đặt hai từ cạnh nhau. Đây là câu luyện tập, không đổi ngày ôn.
+
 ## 12. Hôm nay
 
 Tab **Hôm nay** xây một phiên từ những gì trí nhớ của bạn cần: các lượt ôn đến hạn trước (dễ quên nhất trước), rồi nội dung mới từ chương hiện tại, rồi luyện tập hỗn hợp, rồi một màn ghép từ ngắn để kết thúc. Chọn **Độ dài phiên học** — 5, 10 hoặc 15 phút — và chạm **Bắt đầu phiên hôm nay**. Trên thiết bị ghi âm được, công tắc **Lúc này không nói được** xuất hiện phía trên nút: bật lên thì các lượt ôn nói được để ngoài phiên đó và vẫn đến hạn.
+
+**Khi quay lại sau một thời gian nghỉ.** Nếu bạn nghỉ hơn ba ngày và có từ năm từ đang chờ, tab Hôm nay mở đầu bằng một phiên nhỏ (độ dài 5 phút): khoảng năm phút, hỏi trước những từ có lẽ bạn vẫn còn nhớ, không có từ mới. Các từ còn lại được chia ra những ngày tới. Trong một tuần, app không đếm số từ đã chờ.
 
 Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn thêm **từ mới mỗi ngày** từ danh sách từ của khóa — chỉ lấy từ những chương bạn đã học tới, theo thứ tự khóa dạy. Chọn số từ ở Hồ sơ → Đang học → **Từ mới mỗi ngày** (0–15, mặc định 5; chọn 0 để tắt).
 
 **Đoán trước khi học từ mới.** Trong các khoá cho người Việt, có từ mới giống một từ bạn đã biết: qua Hán-Việt ở tiếng Hàn, tiếng Nhật và tiếng Trung, hoặc qua tiếng Anh ở tiếng Đức, Tây Ban Nha, Ý và Pháp. Trước khi dạy từ đó, tab Hôm nay có thể cho bạn xem từ trong một câu và hỏi bạn đoán nghĩa. Sau đó thẻ cho biết hai từ cùng nghĩa, chỉ gần nghĩa, hay là bẫy. Lần đoán này không tính điểm và không được ghi nhớ; từ vẫn được dạy như thường. Chọn **Chưa biết** cũng không sao.
 
 **Khi học thêm ngôn ngữ thứ hai.** Từ bạn đã nhớ ở khoá cũ có thể giúp khoá mới. Nếu khoá mới có từ sáu từ trở lên cùng gốc và cùng nghĩa với từ bạn đã nhớ, tab Hôm nay hiện **từ bạn gần như đã biết**: bạn xem danh sách rồi thử tối đa sáu từ. Từ nào trả lời đúng ngay được tính là đã biết và sẽ được ôn; các từ còn lại sẽ được dạy như từ mới. Nếu ngôn ngữ kia có từ đến hạn, tab Hôm nay còn gợi ý **Giữ ấm**: ôn tối đa năm từ, bỏ qua từ nào trùng nghĩa với từ mới hôm nay. Tắt ở Hồ sơ → **Giữ ấm ngôn ngữ kia**. Nếu bạn đóng app giữa lúc ôn, lần sau app mở ở khoá kia; hãy đổi lại ở phần chọn khoá.
+
+**Từ đã tra trong truyện.** Nếu trong truyện bạn tra một từ vốn đã nhớ lâu, từ ngày hôm sau phiên Hôm nay hỏi từ đó trước, nhiều nhất ba từ như vậy. Tra nghĩa không bị tính là sai.
 
 ## 13. Ôn tập
 
@@ -176,7 +188,11 @@ Trong màn hình đọc:
 - **Chạm một từ** để xem nghĩa; các từ mới của truyện được gạch chân. **Học từ này** thêm bất kỳ từ nào khác vào phần kiểm tra từ ở cuối.
 - **Chạm số thứ tự của câu** để xem bản dịch.
 - **Mình đọc xong rồi** mở ba câu hỏi về truyện (chỉ có phản hồi, không chấm điểm và không lưu).
-- **Kiểm tra từ mới** chạy một bài kiểm tra ngắn: mỗi từ mới được giới thiệu một lần rồi hỏi một lần. Chỉ bài kiểm tra này cập nhật lịch ôn tập của bạn; việc đọc thì không bao giờ.
+- **Kiểm tra từ mới** chạy một bài kiểm tra ngắn: mỗi từ mới được giới thiệu một lần rồi hỏi một lần. Bài kiểm tra này và các câu hỏi ngay trong truyện (xem dưới) cập nhật lịch ôn của bạn; đọc, nghe và tra nghĩa thì không bao giờ.
+
+**Câu hỏi ngay trong truyện.** Nếu một từ trong truyện đến hạn ôn và có lẽ bạn còn nhớ, một thẻ nhỏ sau câu đó hỏi từ ấy nghĩa là gì. Câu trả lời được tính là một lần ôn từ đó. Bạn có thể bỏ qua thẻ và đọc tiếp; khi đó app không ghi gì. Giọng đọc dừng ở cuối câu đó, không bao giờ dừng giữa câu; chạm **Nghe tiếp** để nghe tiếp. Cứ tám câu có nhiều nhất một câu hỏi, cả truyện nhiều nhất năm; lần đầu đọc một truyện khó thì không có câu hỏi nào, và app không hỏi từ mà bạn vừa mở nghĩa. Từ đến hạn mà có lẽ bạn đã quên thì không bị hỏi: nghĩa của từ hiện ngay dưới câu, và từ vẫn đến hạn ôn. **Không hỏi trong truyện nữa** trên thẻ, hoặc Hồ sơ → **Hỏi từ trong truyện**, tắt cả hai.
+
+Trong các truyện vừa sức, truyện dễ hơn được đưa lên trước; cùng độ khó thì truyện có nhiều từ đến hạn ôn hơn đứng trước. Truyện bạn đọc trong bảy ngày qua xếp sau các truyện khác.
 
 ## 21. Bài kiểm tra
 
@@ -200,7 +216,7 @@ Ngoài ước tính, màn hình Mục tiêu cho bạn **Tìm điểm bắt đầ
 
 ## 26. XP, chuỗi ngày và hoạt động
 
-Hồ sơ hiển thị **Chuỗi ngày**, **XP khóa học**, **XP hôm nay**, **Cần xem lại**, **Bài đã học** và **Từ đã học**, cùng dải hoạt động bảy ngày. Một ngày được tính vào chuỗi khi bạn hoàn thành một bài học hoặc một phiên Hôm nay (theo ngày lịch địa phương). Phiên luyện tập cho một lượng XP cố định nhỏ hơn và không bao giờ tính là bài đã hoàn thành.
+Hồ sơ hiển thị **Chuỗi ngày**, **XP khóa học**, **XP hôm nay**, **Cần xem lại**, **Bài đã học** và **Từ đã học**, cùng dải hoạt động bảy ngày. Một ngày được tính vào chuỗi khi bạn hoàn thành một bài học hoặc một phiên Hôm nay (theo ngày lịch địa phương). Mỗi tuần nghỉ hai ngày thì chuỗi vẫn giữ. Nghỉ lâu hơn thì **chuỗi đang nghỉ**: app vẫn ghi chuỗi gần nhất, và một chuỗi mới bắt đầu khi bạn học tiếp. App không gửi thông báo. Hồ sơ còn cho biết trong 30 ngày qua bạn học bao nhiêu ngày, và bạn đã thể hiện bao nhiêu mục tiêu trong các bài kiểm tra. Phiên luyện tập cho một lượng XP cố định nhỏ hơn và không bao giờ tính là bài đã hoàn thành.
 
 ## 27. Xuất bản sao lưu
 

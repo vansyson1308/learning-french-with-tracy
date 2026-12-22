@@ -17,7 +17,7 @@ import { CloseButton } from "@/components/close-button";
 import { SpeakerButton } from "@/components/speaker-button";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { serializeCardKey } from "@/lib/learning/card-key";
-import { memoryStrengthPercent } from "@/lib/learning/engine";
+import { whyNow } from "@/lib/learning/memory-view";
 import type { FsrsCardState } from "@/lib/learning/scheduler";
 import { displayPronunciation } from "@/lib/session/panel";
 import { exampleTexts } from "@/lib/lexicon/example-text";
@@ -26,7 +26,7 @@ import { posLabel } from "./index";
 import type { LexemeDetail } from "@/lib/lexicon/types";
 import { exitScreen } from "@/lib/navigation";
 import { dueInDaysAt } from "@/lib/srs";
-import { useProgress } from "@/lib/store";
+import { memoryWeightsFor, useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 
 export default function LexemeDetailScreen() {
@@ -42,6 +42,8 @@ export default function LexemeDetailScreen() {
         serializeCardKey({ itemId, skill: "recognize" })
       ]
   );
+  const [now] = useState(() => Date.now());
+  const weights = useProgress((s) => memoryWeightsFor(s, s.activeCourseId));
   const repoState = useLexiconRepository(activeCourseId);
   const [detail, setDetail] = useState<LexemeDetail | null | "loading">("loading");
 
@@ -60,7 +62,7 @@ export default function LexemeDetailScreen() {
 
   if (!hasCapability(activeCourseId, "lexicon")) return <Redirect href="/" />;
 
-  const memory = memoryStrengthPercent(card);
+  const why = card ? whyNow(card, now, weights) : null;
   const dueDays = card ? dueInDaysAt(card.due) : null;
 
   return (
@@ -120,7 +122,12 @@ export default function LexemeDetailScreen() {
               <Text style={styles.sectionTitle}>{t("vocab.memory")}</Text>
               {card ? (
                 <>
-                  <Text style={styles.memoryLine}>{t("vocab.memoryLine", { percent: memory ?? 0 })}</Text>
+                  <Text style={styles.memoryLine}>{t("vocab.memoryLine", { percent: why?.recallPercent ?? 0 })}</Text>
+                  {why ? (
+                    <Text style={styles.memoryHint} testID="vocab-why">
+                      {t("memory.lastReviewed", { n: why.daysSince })} {t("memory.stability", { n: why.stabilityDays })}
+                    </Text>
+                  ) : null}
                   <Text style={styles.memoryHint}>
                     {dueDays !== null && dueDays <= 0
                       ? t("vocab.reviewDueNow")

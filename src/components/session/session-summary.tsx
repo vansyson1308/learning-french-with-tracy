@@ -26,6 +26,8 @@ export type TodaySummaryStats = {
   xpEarned: number;
   /** Due cards still waiting after this session. */
   remainingBacklog: number;
+  /** P5a: after a pause, or with many words waiting, they are spread over the next days and not counted. */
+  spread?: boolean;
 };
 
 
@@ -102,7 +104,7 @@ export function SessionSummary({
               </Text>
             ) : null}
             {todayStats.remainingBacklog > 0 ? (
-              <Text style={styles.backlogNote}>{t("summary.backlog", { n: todayStats.remainingBacklog })}</Text>
+              <Text style={styles.backlogNote}>{todayStats.spread ? t("today.restLater") : t("summary.backlog", { n: todayStats.remainingBacklog })}</Text>
             ) : null}
           </Animated.View>
         ) : (
