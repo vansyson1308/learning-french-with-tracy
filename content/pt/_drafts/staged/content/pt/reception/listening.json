@@ -7112,6 +7112,1835 @@
         "maxPlays": 2,
         "rate": 1
       }
+    },
+    {
+      "id": "pt.clip.acesso_a_a1_01",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bom dia! Um café e dois pães de queijo, por favor."
+        },
+        {
+          "speaker": "B",
+          "text": "Para comer aqui?"
+        },
+        {
+          "speaker": "A",
+          "text": "Não, para levar."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "pt:w:aqui",
+        "pt:w:bom",
+        "pt:w:bom-dia",
+        "pt:w:cafe",
+        "pt:w:comer",
+        "pt:w:de",
+        "pt:w:dia",
+        "pt:w:dois",
+        "pt:w:e",
+        "pt:w:levar",
+        "pt:w:nao",
+        "pt:w:pao",
+        "pt:w:pao-de-queijo",
+        "pt:w:para",
+        "pt:w:por",
+        "pt:w:por-favor",
+        "pt:w:queijo",
+        "pt:w:um"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a1_02",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Onde fica o banheiro, por favor?"
+        },
+        {
+          "speaker": "A",
+          "text": "No segundo andar, ao lado do elevador."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "pt:w:andar",
+        "pt:w:ao",
+        "pt:w:ao-lado",
+        "pt:w:banheiro",
+        "pt:w:do",
+        "pt:w:elevador",
+        "pt:w:ficar",
+        "pt:w:lado",
+        "pt:w:no",
+        "pt:w:o",
+        "pt:w:onde",
+        "pt:w:por",
+        "pt:w:por-favor",
+        "pt:w:segundo"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a1_03",
+      "kind": "announcement",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Atenção: hoje a biblioteca fecha às quatro da tarde. Amanhã abre às nove da manhã."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.announcements"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:abrir",
+        "pt:w:amanha",
+        "pt:w:biblioteca",
+        "pt:w:da",
+        "pt:w:fechar",
+        "pt:w:hoje",
+        "pt:w:manha",
+        "pt:w:nove",
+        "pt:w:quatro"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a1_04",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Você vem de ônibus ou de carro?"
+        },
+        {
+          "speaker": "B",
+          "text": "Nem de ônibus nem de carro. Moro perto e venho a pé."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:a-pe",
+        "pt:w:carro",
+        "pt:w:de",
+        "pt:w:e",
+        "pt:w:morar",
+        "pt:w:onibus",
+        "pt:w:ou",
+        "pt:w:pe",
+        "pt:w:perto",
+        "pt:w:vir",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a1_05",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Oi, Paula! Aqui é o Rui. Não posso jantar com você hoje, porque meu filho está doente. Pode ser na sexta?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:aqui",
+        "pt:w:com",
+        "pt:w:doente",
+        "pt:w:estar",
+        "pt:w:filho",
+        "pt:w:hoje",
+        "pt:w:jantar-verb",
+        "pt:w:meu",
+        "pt:w:na",
+        "pt:w:nao",
+        "pt:w:o",
+        "pt:w:oi",
+        "pt:w:poder",
+        "pt:w:porque",
+        "pt:w:ser",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a1_06",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Quanto custa esta camisa?"
+        },
+        {
+          "speaker": "A",
+          "text": "Sessenta reais. Mas hoje, com desconto, custa cinquenta."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "pt:w:camisa",
+        "pt:w:cinquenta",
+        "pt:w:com",
+        "pt:w:custar",
+        "pt:w:desconto",
+        "pt:w:esta",
+        "pt:w:hoje",
+        "pt:w:mas",
+        "pt:w:quanto",
+        "pt:w:quanto-custa",
+        "pt:w:real",
+        "pt:w:sessenta"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a2_01",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Abram o livro na página vinte e façam o exercício."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:abrir",
+        "pt:w:e",
+        "pt:w:exercicio",
+        "pt:w:fazer",
+        "pt:w:livro",
+        "pt:w:na",
+        "pt:w:o",
+        "pt:w:pagina",
+        "pt:w:vinte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a2_02",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Aqui está a chave. O quarto é o cento e cinco."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:aqui",
+        "pt:w:chave",
+        "pt:w:cinco",
+        "pt:w:e",
+        "pt:w:estar",
+        "pt:w:o",
+        "pt:w:quarto",
+        "pt:w:ser"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a2_03",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Vocês já querem ver o cardápio?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:cardapio",
+        "pt:w:ja",
+        "pt:w:o",
+        "pt:w:querer",
+        "pt:w:ver",
+        "pt:w:voces"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a2_04",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Este casaco está pequeno. Tem um maior?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:casaco",
+        "pt:w:estar",
+        "pt:w:este",
+        "pt:w:pequeno",
+        "pt:w:ter",
+        "pt:w:um"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_a_a2_05",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "O médico chega em dez minutos. O senhor está com febre?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:chegar",
+        "pt:w:com",
+        "pt:w:dez",
+        "pt:w:em",
+        "pt:w:estar",
+        "pt:w:febre",
+        "pt:w:medico",
+        "pt:w:minuto",
+        "pt:w:o",
+        "pt:w:senhor"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a1_01",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "O que vamos comprar para o jantar?"
+        },
+        {
+          "speaker": "A",
+          "text": "Peixe e tomate. Arroz nós já temos."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "pt:w:arroz",
+        "pt:w:comprar",
+        "pt:w:e",
+        "pt:w:ja",
+        "pt:w:jantar",
+        "pt:w:nos",
+        "pt:w:o",
+        "pt:w:o-que",
+        "pt:w:para",
+        "pt:w:peixe",
+        "pt:w:que",
+        "pt:w:ter",
+        "pt:w:tomate",
+        "pt:w:vamos"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a1_02",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Com licença, onde fica o correio?"
+        },
+        {
+          "speaker": "B",
+          "text": "Siga em frente e vire à esquerda depois do banco."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "pt:w:a-esquerda",
+        "pt:w:a-preposition",
+        "pt:w:banco",
+        "pt:w:com",
+        "pt:w:com-licenca",
+        "pt:w:correio",
+        "pt:w:depois",
+        "pt:w:do",
+        "pt:w:e",
+        "pt:w:em",
+        "pt:w:em-frente",
+        "pt:w:ficar",
+        "pt:w:o",
+        "pt:w:onde",
+        "pt:w:seguir",
+        "pt:w:siga-em-frente",
+        "pt:w:virar"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a1_03",
+      "kind": "announcement",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Atenção: o trem para Campinas sai às dez e vinte, não às dez horas."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.announcements"
+      ],
+      "lexemeRefs": [
+        "pt:w:dez",
+        "pt:w:e",
+        "pt:w:hora",
+        "pt:w:nao",
+        "pt:w:o",
+        "pt:w:para",
+        "pt:w:sair",
+        "pt:w:trem",
+        "pt:w:vinte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a1_04",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Como é o seu irmão? Ele é alto?"
+        },
+        {
+          "speaker": "A",
+          "text": "Não, ele é baixo e tem o cabelo preto."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "pt:w:alto",
+        "pt:w:baixo",
+        "pt:w:cabelo",
+        "pt:w:como",
+        "pt:w:e",
+        "pt:w:ele",
+        "pt:w:irmao",
+        "pt:w:nao",
+        "pt:w:o",
+        "pt:w:preto",
+        "pt:w:ser",
+        "pt:w:seu",
+        "pt:w:ter"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a1_05",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Oi, Davi! É a Lúcia. A aula de violão não é na terça, é na quarta, às seis. Até lá!"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:ate",
+        "pt:w:aula",
+        "pt:w:de",
+        "pt:w:la",
+        "pt:w:na",
+        "pt:w:nao",
+        "pt:w:oi",
+        "pt:w:seis",
+        "pt:w:ser",
+        "pt:w:violao"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a1_06",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Você trabalha no sábado?"
+        },
+        {
+          "speaker": "B",
+          "text": "Só de manhã. À tarde eu vou à praia com meus filhos."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "pt:w:a-preposition",
+        "pt:w:a-tarde",
+        "pt:w:com",
+        "pt:w:de",
+        "pt:w:de-manha",
+        "pt:w:eu",
+        "pt:w:filho",
+        "pt:w:ir",
+        "pt:w:manha",
+        "pt:w:meu",
+        "pt:w:no",
+        "pt:w:praia",
+        "pt:w:sabado",
+        "pt:w:so",
+        "pt:w:trabalhar",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a2_01",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Tome este remédio depois do almoço e do jantar."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:almoco",
+        "pt:w:depois",
+        "pt:w:do",
+        "pt:w:e",
+        "pt:w:este",
+        "pt:w:jantar",
+        "pt:w:remedio",
+        "pt:w:tomar"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a2_02",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Para o aeroporto, por favor. O meu voo é às oito."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:aeroporto",
+        "pt:w:meu",
+        "pt:w:o",
+        "pt:w:oito",
+        "pt:w:para",
+        "pt:w:por",
+        "pt:w:por-favor",
+        "pt:w:ser",
+        "pt:w:voo"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a2_03",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "As batatas e as cebolas ficam perto da entrada, ao lado da carne."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:ao",
+        "pt:w:ao-lado",
+        "pt:w:as",
+        "pt:w:batata",
+        "pt:w:carne",
+        "pt:w:cebola",
+        "pt:w:da",
+        "pt:w:e",
+        "pt:w:entrada",
+        "pt:w:ficar",
+        "pt:w:lado",
+        "pt:w:perto"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a2_04",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Um suco de laranja e um chá com limão, por favor."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:cha",
+        "pt:w:com",
+        "pt:w:de",
+        "pt:w:e",
+        "pt:w:limao",
+        "pt:w:por",
+        "pt:w:por-favor",
+        "pt:w:suco",
+        "pt:w:um"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.acesso_b_a2_05",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Nesta sala vocês podem ver quadros muito antigos. Não tirem fotos, por favor."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:antigo",
+        "pt:w:foto",
+        "pt:w:muito",
+        "pt:w:nao",
+        "pt:w:poder",
+        "pt:w:por",
+        "pt:w:por-favor",
+        "pt:w:quadro",
+        "pt:w:sala",
+        "pt:w:tirar",
+        "pt:w:ver",
+        "pt:w:voces"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p1_miss",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Está bem. Vamos para a segunda parte."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:bem",
+        "pt:w:esta-bem",
+        "pt:w:estar",
+        "pt:w:para",
+        "pt:w:parte",
+        "pt:w:segundo",
+        "pt:w:vamos"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p1_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bom dia! Como você se chama?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:bom",
+        "pt:w:bom-dia",
+        "pt:w:chamar",
+        "pt:w:como",
+        "pt:w:como-voce-se-chama",
+        "pt:w:dia",
+        "pt:w:se",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p1_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Qual é o seu nome?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:nome",
+        "pt:w:o",
+        "pt:w:qual",
+        "pt:w:ser",
+        "pt:w:seu"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p1_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Prazer! De onde você é?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:de",
+        "pt:w:de-onde-voce-e",
+        "pt:w:onde",
+        "pt:w:ser",
+        "pt:w:voce",
+        "pt:w:voce-e"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p1_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Você é de que país?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:de",
+        "pt:w:pais",
+        "pt:w:que",
+        "pt:w:ser",
+        "pt:w:voce",
+        "pt:w:voce-e"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p1_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "E o que você faz no Brasil?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:brasil",
+        "pt:w:e",
+        "pt:w:fazer",
+        "pt:w:no",
+        "pt:w:o",
+        "pt:w:o-que",
+        "pt:w:que",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p1_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Você trabalha ou estuda?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:estudar",
+        "pt:w:ou",
+        "pt:w:trabalhar",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p1_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Muito bem, obrigado. Agora vamos para a segunda parte."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:agora",
+        "pt:w:bem",
+        "pt:w:muito",
+        "pt:w:obrigado",
+        "pt:w:para",
+        "pt:w:parte",
+        "pt:w:segundo",
+        "pt:w:vamos"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p2_miss",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Desculpe, não entendi. Obrigado, terminamos aqui."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "pt:w:aqui",
+        "pt:w:desculpe",
+        "pt:w:entender",
+        "pt:w:nao",
+        "pt:w:obrigado",
+        "pt:w:terminar"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p2_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bom dia! O que você quer hoje?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "pt:w:bom",
+        "pt:w:bom-dia",
+        "pt:w:dia",
+        "pt:w:hoje",
+        "pt:w:o",
+        "pt:w:o-que",
+        "pt:w:que",
+        "pt:w:querer",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p2_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Posso ajudar? O que você procura?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "pt:w:ajudar",
+        "pt:w:o",
+        "pt:w:o-que",
+        "pt:w:poder",
+        "pt:w:procurar",
+        "pt:w:que",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p2_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Aqui está. Mais alguma coisa?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "pt:w:alguma",
+        "pt:w:aqui",
+        "pt:w:coisa",
+        "pt:w:estar",
+        "pt:w:mais"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p2_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Você quer outra coisa?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "pt:w:coisa",
+        "pt:w:querer",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p2_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "São oito reais."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "pt:w:oito",
+        "pt:w:real",
+        "pt:w:ser"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p2_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Custa oito reais."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "pt:w:custar",
+        "pt:w:oito",
+        "pt:w:real"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_a_p2_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Pode, sim. Obrigado e bom dia!"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "pt:w:bom",
+        "pt:w:bom-dia",
+        "pt:w:dia",
+        "pt:w:e",
+        "pt:w:obrigado",
+        "pt:w:poder",
+        "pt:w:sim"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p1_miss",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Está bem. Vamos para a segunda parte."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:bem",
+        "pt:w:esta-bem",
+        "pt:w:estar",
+        "pt:w:para",
+        "pt:w:parte",
+        "pt:w:segundo",
+        "pt:w:vamos"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p1_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Boa tarde! Qual é o seu nome?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:boa-tarde",
+        "pt:w:bom",
+        "pt:w:nome",
+        "pt:w:o",
+        "pt:w:qual",
+        "pt:w:ser",
+        "pt:w:seu"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p1_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Como você se chama?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:chamar",
+        "pt:w:como",
+        "pt:w:como-voce-se-chama",
+        "pt:w:se",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p1_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Em que cidade você mora?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:cidade",
+        "pt:w:em",
+        "pt:w:morar",
+        "pt:w:que",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p1_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Onde você mora?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:morar",
+        "pt:w:onde",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p1_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Você tem irmãos?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:irmao",
+        "pt:w:ter",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p1_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Você tem irmãos ou irmãs?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:irma",
+        "pt:w:irmao",
+        "pt:w:ou",
+        "pt:w:ter",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p1_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Muito bem, obrigada. Agora vamos para a segunda parte."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:agora",
+        "pt:w:bem",
+        "pt:w:muito",
+        "pt:w:obrigada",
+        "pt:w:para",
+        "pt:w:parte",
+        "pt:w:segundo",
+        "pt:w:vamos"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p2_miss",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Tudo bem, outro dia. Obrigada, terminamos aqui."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:aqui",
+        "pt:w:bem",
+        "pt:w:dia",
+        "pt:w:obrigada",
+        "pt:w:outro",
+        "pt:w:terminar",
+        "pt:w:tudo",
+        "pt:w:tudo-bem"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p2_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Oi! Você quer ir ao cinema comigo no sábado?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:ao",
+        "pt:w:cinema",
+        "pt:w:comigo",
+        "pt:w:ir",
+        "pt:w:no",
+        "pt:w:oi",
+        "pt:w:querer",
+        "pt:w:sabado",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p2_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Vamos ao cinema no sábado?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:ao",
+        "pt:w:cinema",
+        "pt:w:no",
+        "pt:w:sabado",
+        "pt:w:vamos"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p2_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Que bom! A que horas?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:a-que-horas",
+        "pt:w:bom",
+        "pt:w:hora",
+        "pt:w:que"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p2_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Que horas é bom para você?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:bom",
+        "pt:w:hora",
+        "pt:w:para",
+        "pt:w:que",
+        "pt:w:ser",
+        "pt:w:voce"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p2_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Perfeito. E onde a gente se encontra?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:a-gente",
+        "pt:w:e",
+        "pt:w:encontrar",
+        "pt:w:onde",
+        "pt:w:se"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p2_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Em que lugar nos encontramos?"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:em",
+        "pt:w:encontrar",
+        "pt:w:lugar",
+        "pt:w:nos-preposition",
+        "pt:w:que"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.clip.ix_acesso_b_p2_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Combinado! Até sábado! Muito bem, terminamos."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "pt:w:ate",
+        "pt:w:bem",
+        "pt:w:muito",
+        "pt:w:sabado",
+        "pt:w:terminar"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
     }
   ]
 }

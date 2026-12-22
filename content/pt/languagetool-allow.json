@@ -14,6 +14,11 @@
       "reason": "the given name Minh in lower case in a grading key"
     },
     {
+      "rule": "ALTERNATIVE_CONJUNCTIONS_COMMA",
+      "match": "Nem de ônibus nem",
+      "reason": "nem ... nem joins two short phrases, no comma needed"
+    },
+    {
       "rule": "AO90_MONTHS_CASING",
       "match": "Mai",
       "reason": "Mai is a person, not a month"
@@ -45,17 +50,7 @@
     },
     {
       "rule": "FORMAL_PRA_PARA",
-      "match": "Pra",
-      "reason": "pra for para: everyday Brazilian speech, accepted and never a model"
-    },
-    {
-      "rule": "FORMAL_PRA_PARA",
       "match": "pra",
-      "reason": "pra for para: everyday Brazilian speech, accepted and never a model"
-    },
-    {
-      "rule": "FORMAL_PRA_PARA",
-      "match": "pro",
       "reason": "pra for para: everyday Brazilian speech, accepted and never a model"
     },
     {
@@ -115,12 +110,27 @@
     },
     {
       "rule": "INTERJECTIONS_PUNTUATION",
+      "match": "noite.",
+      "reason": "a calm greeting or remark ends with a full stop"
+    },
+    {
+      "rule": "INTERJECTIONS_PUNTUATION",
       "match": "tarde.",
       "reason": "a calm greeting or remark ends with a full stop"
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Duc",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "Hoa",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Huy",
       "reason": "name of a person or a place"
     },
     {
@@ -130,8 +140,43 @@
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Kiên",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Le",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Linh",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Phúc",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Thảo",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Tết",
+      "reason": "the Vietnamese new year under its own name"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "Vietnam",
       "reason": "the international spelling of Vietnã, accepted and never a model"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Yến",
+      "reason": "name of a person or a place"
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
@@ -220,6 +265,11 @@
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "phở",
+      "reason": "a Vietnamese dish under its own name"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "páo",
       "reason": "deliberate wrong option of a spelling or form exercise"
     },
@@ -297,6 +347,11 @@
       "rule": "PT_BR_SIMPLE_REPLACE_TELEMÓVEL",
       "match": "telemóvel",
       "reason": "a word of Portugal in the lexicon, marked variety: portugal and shown only to be recognised"
+    },
+    {
+      "rule": "PT_COMPOUNDS_POST_REFORM_BORBOLETA_AZUL",
+      "match": "borboleta azul",
+      "reason": "a butterfly that is blue, not the species borboleta-azul"
     },
     {
       "rule": "PT_COMPOUNDS_POST_REFORM_QUARTA_FEIRA",
@@ -407,6 +462,21 @@
       "rule": "SPECIAL_COMPARATIVES",
       "match": "mais bom",
       "reason": "Até mais, bom fim de semana typed without its comma"
+    },
+    {
+      "rule": "UPPERCASE_AFTER_COMMA",
+      "match": ", Lan",
+      "reason": "a name of a person after a comma or a colon"
+    },
+    {
+      "rule": "UPPERCASE_AFTER_COMMA",
+      "match": ", Lia",
+      "reason": "a name of a person after a comma or a colon"
+    },
+    {
+      "rule": "UPPERCASE_AFTER_COMMA",
+      "match": ": Bruna",
+      "reason": "a name of a person after a comma or a colon"
     },
     {
       "rule": "UPPERCASE_SENTENCE_START",

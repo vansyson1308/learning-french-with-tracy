@@ -1,6 +1,6 @@
 # scenarios — ingest report (pt-vi)
 
-Records: 18 · schema-valid: 18 · failed: 0 · validator errors after merge: 0
+Records: 22 · schema-valid: 22 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -22,6 +22,10 @@ Records: 18 · schema-valid: 18 · failed: 0 · validator errors after merge: 0
 - ✅ line 16 `pt.scenario.cap_telefone`
 - ✅ line 17 `pt.scenario.cap_parque`
 - ✅ line 18 `pt.scenario.cap_aula`
+- ✅ line 19 `pt.scenario.acesso_a_p1`
+- ✅ line 20 `pt.scenario.acesso_a_p2`
+- ✅ line 21 `pt.scenario.acesso_b_p1`
+- ✅ line 22 `pt.scenario.acesso_b_p2`
 
 ## Validator errors (fix these records and ingest again)
 

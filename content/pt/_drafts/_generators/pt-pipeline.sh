@@ -20,7 +20,7 @@ ingest() {
 
 python3 -I "$G/pt-lex.py" .
 # Full replacement, so a record the generators dropped does not linger. The draft pack is rebuilt from the units.
-rm -f "$STAGED"/content/pt/{assessment,pedagogy,reception,speech,writing,interaction,stories}/* "$STAGED/content/courses/pt-vi.json" content/pt/_drafts/pack.json
+rm -f "$STAGED"/content/pt/{assessment,pedagogy,reception,speech,writing,interaction,stories,exam}/* "$STAGED/content/courses/pt-vi.json" content/pt/_drafts/pack.json
 python3 -I "$G/pt-objectives.py" .
 python3 -I "$G/pt-units.py" .
 # Concept cards and paradigm tables; also writes the staged source registry (original-portuguese-course).
@@ -39,7 +39,9 @@ cat content/pt/_drafts/lessons/parts/s[1-6].jsonl > content/pt/_drafts/lessons/O
 # The checkpoints, the placement check and what is kept for them.
 rm -f content/pt/_drafts/{checkpoints,placement}/OUTPUT.jsonl
 python3 -I "$G/pt-assessment.py" .
-for step in readings listening speech writing scenarios lessons checkpoints placement; do ingest "$step"; done
+# The exam track with its own inputs.
+python3 -I "$G/pt-exam-acesso.py" .
+for step in readings listening speech writing scenarios lessons checkpoints placement exam; do ingest "$step"; done
 bun scripts/course-draft.ts syllabus --target pt
 python3 -I "$G/pt-lex.py" . split
 # Every A1 lexeme taught and met at least twice, or the pipeline stops.

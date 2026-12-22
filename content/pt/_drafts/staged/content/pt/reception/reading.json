@@ -965,6 +965,609 @@
         "informationUnits": 2,
         "inferenceDemand": "locate"
       }
+    },
+    {
+      "id": "pt.read.acesso_a_l1_01",
+      "kind": "message",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Oi, Bia! O ônibus está atrasado. Espere por mim na estação, por favor. Caio"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.short_messages"
+      ],
+      "lexemeRefs": [
+        "pt:w:atrasado",
+        "pt:w:cair",
+        "pt:w:esperar",
+        "pt:w:estacao",
+        "pt:w:estar",
+        "pt:w:mim",
+        "pt:w:na",
+        "pt:w:o",
+        "pt:w:oi",
+        "pt:w:onibus",
+        "pt:w:por",
+        "pt:w:por-favor"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_a_l1_02",
+      "kind": "notice",
+      "title": "Padaria Sol",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Segunda a sábado: 6h – 20h"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Domingo: só de manhã, 7h – 12h"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:de",
+        "pt:w:de-manha",
+        "pt:w:manha",
+        "pt:w:sabado",
+        "pt:w:segundo",
+        "pt:w:so"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_a_l1_03",
+      "kind": "notice",
+      "title": "Quarto para estudantes",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Quarto grande, perto da universidade, com banheiro e internet."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Preço: 800 reais por mês. Não aceitamos animais."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:aceitar",
+        "pt:w:animal",
+        "pt:w:banheiro",
+        "pt:w:com",
+        "pt:w:da",
+        "pt:w:e",
+        "pt:w:grande",
+        "pt:w:internet",
+        "pt:w:mes",
+        "pt:w:nao",
+        "pt:w:perto",
+        "pt:w:por",
+        "pt:w:preco",
+        "pt:w:quarto",
+        "pt:w:real",
+        "pt:w:universidade"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_a_l1_04",
+      "kind": "notice",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "O elevador não está funcionando hoje."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Use a escada ao lado da recepção."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:ao",
+        "pt:w:ao-lado",
+        "pt:w:da",
+        "pt:w:elevador",
+        "pt:w:escada",
+        "pt:w:estar",
+        "pt:w:funcionar",
+        "pt:w:hoje",
+        "pt:w:lado",
+        "pt:w:nao",
+        "pt:w:o",
+        "pt:w:recepcao",
+        "pt:w:usar"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_a_l1_05",
+      "kind": "notice",
+      "title": "Loja Moda",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Só hoje: compre três camisetas e pague duas!"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Uma camiseta: 30 reais"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:camiseta",
+        "pt:w:comprar",
+        "pt:w:duas",
+        "pt:w:e",
+        "pt:w:hoje",
+        "pt:w:pagar",
+        "pt:w:real",
+        "pt:w:so",
+        "pt:w:tres",
+        "pt:w:uma"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_a_l2",
+      "kind": "message",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Querida Ana,"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Estou em Salvador há uma semana. O hotel é pequeno, mas fica perto da praia. De manhã eu nado no mar e à tarde visito a cidade com meu marido."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Ontem nós comemos peixe com arroz num restaurante muito bom, e não foi caro. Hoje está chovendo, então fico no quarto e escrevo para você."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Volto na sexta-feira à noite. Vamos almoçar juntas no sábado?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Um abraço, Rita"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:a-noite",
+        "pt:w:a-preposition",
+        "pt:w:a-tarde",
+        "pt:w:almocar",
+        "pt:w:arroz",
+        "pt:w:bom",
+        "pt:w:caro",
+        "pt:w:chover",
+        "pt:w:cidade",
+        "pt:w:com",
+        "pt:w:comer",
+        "pt:w:da",
+        "pt:w:de",
+        "pt:w:de-manha",
+        "pt:w:e",
+        "pt:w:em",
+        "pt:w:entao",
+        "pt:w:escrever",
+        "pt:w:esta-chovendo",
+        "pt:w:estar",
+        "pt:w:eu",
+        "pt:w:ficar",
+        "pt:w:haver",
+        "pt:w:hoje",
+        "pt:w:hotel",
+        "pt:w:manha",
+        "pt:w:mar",
+        "pt:w:marido",
+        "pt:w:mas",
+        "pt:w:meu",
+        "pt:w:muito",
+        "pt:w:na",
+        "pt:w:nadar",
+        "pt:w:nao",
+        "pt:w:no",
+        "pt:w:noite",
+        "pt:w:nos",
+        "pt:w:num",
+        "pt:w:o",
+        "pt:w:ontem",
+        "pt:w:para",
+        "pt:w:peixe",
+        "pt:w:pequeno",
+        "pt:w:perto",
+        "pt:w:praia",
+        "pt:w:quarto",
+        "pt:w:restaurante",
+        "pt:w:sabado",
+        "pt:w:semana",
+        "pt:w:ser",
+        "pt:w:sexta-feira",
+        "pt:w:um",
+        "pt:w:uma",
+        "pt:w:vamos",
+        "pt:w:visitar",
+        "pt:w:voce",
+        "pt:w:voltar"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "Querida",
+          "gloss": {
+            "vi": "Thân mến (gửi bạn nữ)",
+            "en": "dear"
+          }
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 6,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_b_l1_01",
+      "kind": "message",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Mãe, já comi. O arroz e o frango estão na geladeira. Vou estudar na casa da Lia e volto às nove. Beto"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.short_messages"
+      ],
+      "lexemeRefs": [
+        "pt:w:arroz",
+        "pt:w:casa",
+        "pt:w:comer",
+        "pt:w:da",
+        "pt:w:e",
+        "pt:w:estar",
+        "pt:w:estudar",
+        "pt:w:frango",
+        "pt:w:geladeira",
+        "pt:w:ir",
+        "pt:w:ja",
+        "pt:w:mae",
+        "pt:w:na",
+        "pt:w:nove",
+        "pt:w:o",
+        "pt:w:voltar"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_b_l1_02",
+      "kind": "notice",
+      "title": "Museu da Cidade",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Aberto de terça a domingo, das 10h às 17h."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Crianças não pagam."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:aberto",
+        "pt:w:crianca",
+        "pt:w:das",
+        "pt:w:de",
+        "pt:w:domingo",
+        "pt:w:nao",
+        "pt:w:pagar"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_b_l1_03",
+      "kind": "notice",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Vendo bicicleta azul, quase nova. 200 reais."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Ligue à noite, depois das 18h. Falar com Jorge."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:a-noite",
+        "pt:w:a-preposition",
+        "pt:w:azul",
+        "pt:w:bicicleta",
+        "pt:w:com",
+        "pt:w:das",
+        "pt:w:depois",
+        "pt:w:falar",
+        "pt:w:ligar",
+        "pt:w:noite",
+        "pt:w:novo",
+        "pt:w:quase",
+        "pt:w:real"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "Vendo",
+          "gloss": {
+            "vi": "tôi bán",
+            "en": "I am selling"
+          }
+        },
+        {
+          "surface": "Ligue",
+          "gloss": {
+            "vi": "hãy gọi điện",
+            "en": "call"
+          }
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_b_l1_04",
+      "kind": "notice",
+      "title": "Aula de português",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "A aula de hoje é na sala 12, não na sala 8."
+        },
+        {
+          "kind": "paragraph",
+          "text": "A professora chega às 19h15."
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:aula",
+        "pt:w:chegar",
+        "pt:w:de",
+        "pt:w:hoje",
+        "pt:w:na",
+        "pt:w:nao",
+        "pt:w:professora",
+        "pt:w:sala",
+        "pt:w:ser"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_b_l1_05",
+      "kind": "message",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Oi, gente! O jogo de sábado não é no parque, é na escola. Tragam água e uma camiseta branca. Duda"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.short_messages"
+      ],
+      "lexemeRefs": [
+        "pt:w:agua",
+        "pt:w:branco",
+        "pt:w:camiseta",
+        "pt:w:de",
+        "pt:w:e",
+        "pt:w:escola",
+        "pt:w:jogo",
+        "pt:w:na",
+        "pt:w:nao",
+        "pt:w:no",
+        "pt:w:o",
+        "pt:w:oi",
+        "pt:w:parque",
+        "pt:w:sabado",
+        "pt:w:ser",
+        "pt:w:trazer",
+        "pt:w:uma"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "Tragam",
+          "gloss": {
+            "vi": "các bạn hãy mang theo",
+            "en": "bring"
+          }
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "pt.read.acesso_b_l2",
+      "kind": "message",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Oi, Felipe!"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Agora eu moro em Curitiba. Meu apartamento fica no centro, no quarto andar. Tem um quarto, uma sala pequena e uma cozinha azul. Eu gosto muito dele, mas o prédio não tem elevador!"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Trabalho num banco, das nove às cinco. Vou de bicicleta, porque é barato e rápido. À noite faço um curso de inglês."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Aqui faz frio, e eu preciso de um casaco novo. Você pode me visitar nas férias de julho?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Até logo! Marcos"
+        }
+      ],
+      "objectiveRefs": [
+        "pt.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "pt:w:a-noite",
+        "pt:w:a-preposition",
+        "pt:w:agora",
+        "pt:w:andar",
+        "pt:w:apartamento",
+        "pt:w:aqui",
+        "pt:w:ate",
+        "pt:w:ate-logo",
+        "pt:w:azul",
+        "pt:w:banco",
+        "pt:w:barato",
+        "pt:w:bicicleta",
+        "pt:w:casaco",
+        "pt:w:centro",
+        "pt:w:cinco",
+        "pt:w:cozinha",
+        "pt:w:curso",
+        "pt:w:das",
+        "pt:w:de",
+        "pt:w:dele",
+        "pt:w:e",
+        "pt:w:elevador",
+        "pt:w:em",
+        "pt:w:eu",
+        "pt:w:fazer",
+        "pt:w:ferias",
+        "pt:w:ficar",
+        "pt:w:frio",
+        "pt:w:gostar",
+        "pt:w:ingles",
+        "pt:w:ir",
+        "pt:w:julho",
+        "pt:w:logo",
+        "pt:w:mas",
+        "pt:w:me",
+        "pt:w:meu",
+        "pt:w:morar",
+        "pt:w:muito",
+        "pt:w:nao",
+        "pt:w:nas",
+        "pt:w:no",
+        "pt:w:noite",
+        "pt:w:nove",
+        "pt:w:novo",
+        "pt:w:num",
+        "pt:w:o",
+        "pt:w:oi",
+        "pt:w:pequeno",
+        "pt:w:poder",
+        "pt:w:porque",
+        "pt:w:precisar",
+        "pt:w:predio",
+        "pt:w:quarto",
+        "pt:w:rapido",
+        "pt:w:sala",
+        "pt:w:ser",
+        "pt:w:ter",
+        "pt:w:trabalhar",
+        "pt:w:um",
+        "pt:w:uma",
+        "pt:w:visitar",
+        "pt:w:voce"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 6,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
     }
   ]
 }

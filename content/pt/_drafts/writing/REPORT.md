@@ -1,6 +1,6 @@
 # writing — ingest report (pt-vi)
 
-Records: 33 · schema-valid: 33 · failed: 0 · validator errors after merge: 0
+Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -37,6 +37,10 @@ Records: 33 · schema-valid: 33 · failed: 0 · validator errors after merge: 0
 - ✅ line 31 `pt.write.cap_note_market`
 - ✅ line 32 `pt.write.cap_note_cafe`
 - ✅ line 33 `pt.write.cap_note_ill`
+- ✅ line 34 `pt.write.acesso_a_ficha`
+- ✅ line 35 `pt.write.acesso_a_mensagem`
+- ✅ line 36 `pt.write.acesso_b_ficha`
+- ✅ line 37 `pt.write.acesso_b_mensagem`
 
 ## Validator errors (fix these records and ingest again)
 

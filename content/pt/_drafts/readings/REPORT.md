@@ -1,6 +1,6 @@
 # readings — ingest report (pt-vi)
 
-Records: 17 · schema-valid: 17 · failed: 0 · validator errors after merge: 0
+Records: 29 · schema-valid: 29 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -21,6 +21,18 @@ Records: 17 · schema-valid: 17 · failed: 0 · validator errors after merge: 0
 - ✅ line 15 `pt.read.cap_convite`
 - ✅ line 16 `pt.read.pl_padaria`
 - ✅ line 17 `pt.read.pl_jantar`
+- ✅ line 18 `pt.read.acesso_a_l1_01`
+- ✅ line 19 `pt.read.acesso_a_l1_02`
+- ✅ line 20 `pt.read.acesso_a_l1_03`
+- ✅ line 21 `pt.read.acesso_a_l1_04`
+- ✅ line 22 `pt.read.acesso_a_l1_05`
+- ✅ line 23 `pt.read.acesso_a_l2`
+- ✅ line 24 `pt.read.acesso_b_l1_01`
+- ✅ line 25 `pt.read.acesso_b_l1_02`
+- ✅ line 26 `pt.read.acesso_b_l1_03`
+- ✅ line 27 `pt.read.acesso_b_l1_04`
+- ✅ line 28 `pt.read.acesso_b_l1_05`
+- ✅ line 29 `pt.read.acesso_b_l2`
 
 ## Validator errors (fix these records and ingest again)
 
