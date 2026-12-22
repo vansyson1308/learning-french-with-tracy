@@ -1,5 +1,13 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P3d(pt) tiếng Bồ Đào Nha cho người Việt (22/12/2026): @@AUDIO@@** Tiếng Brazil, đủ một khoá A1: 108 bài, 1.308 bài tập, 1.049 từ, 41 truyện, 22 hội thoại, 2 đề luyện A1. Vậy là đủ chín ngôn ngữ.
+> - AI đã duyệt chín lượt: 655 phát hiện, trong đó 135 lỗi nặng. Kiểm tra độc lập 268 dòng còn 1,1 % có lỗi, giới hạn là 2 %.
+> - Phần luyện đề tên là "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)". Nó mượn cấu trúc của ACESSO và nói ngay từ đầu rằng ACESSO dùng tiếng Bồ Đào Nha châu Âu.
+> - Có mười quy tắc ngữ pháp. Người phản biện thử 351 câu đúng, bản đầu gọi nhầm 98 câu là sai; đã sửa, còn 15 câu hiếm gặp. Bản sửa giúp cả chín ngôn ngữ: khi câu của bạn có dấu phẩy ngay chỗ khác biệt thì app im lặng.
+> - Tiến độ cũ của khoá `pt-en` được chuyển sang mã từ mới (progress v18), đã thử với bản sao lưu cũ.
+> - Chưa có người bản ngữ đọc, chưa ai nghe khoá này. Khoá mang nhãn beta cho đến khi anh đánh ☑ `ai-review:pt-vi`.
+> - Báo cáo: `plan/reports/P3d-pt.md`.
+
 > **P5k luyện thi DELF A1 (22/12/2026): xong.** Tiếng Pháp là khoá cuối cùng chưa có phần luyện thi.
 > - Hai đề, mỗi đề 46 câu: 21 nghe, 20 đọc, 2 viết, 3 nói. Định dạng đọc trực tiếp từ trang của France Éducation international ngày 22/12/2026.
 > - 229 từ nằm ngoài 126 từ của khoá; nghĩa hiện ra sau khi trả lời.

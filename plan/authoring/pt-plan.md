@@ -25,7 +25,7 @@
 **Session 6: three reviews and the promotion.** Stories (67 findings), the A1 practice (40) and the reader of the 294 fixes (37: 1.8 % P1 by record, 3.1 % by entry). All decided; `content/pt/REVIEW-AI.md` has the numbers.
 - The exam track is now `pt.exam.a1_brasil`, "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)". The Practice card says what it is through the new optional field `cardNote`. Its graders work by groups of meaning (`pattern()` in `pt_layers.py`), a share of the points per field and per turn.
 - `pt-twins.py` lists items with one target sentence and different answer lists.
-- Progress v16 keys `pt-en` by the pt registry (`migrations-v16-pt.test.ts`). `UNREGISTERED` in `src/lib/__tests__/helpers/` is the made-up course for the tests of the plain engine.
+- Progress v18 keys `pt-en` by the pt registry (`migrations-v18-pt.test.ts`). `UNREGISTERED` in `src/lib/__tests__/helpers/` is the made-up course for the tests of the plain engine.
 - `content/bridge/pt.json` (260 words that look like English ones) is written and read a second time; see `plan/reports/P5h.md`.
 
 ## Audio: voices, layers, dispatch
