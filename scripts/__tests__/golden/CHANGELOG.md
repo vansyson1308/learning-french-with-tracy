@@ -1796,3 +1796,9 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  ATTRIBUTIONS.md
 - compile: changed  src/content/attributions.json
 - compile: new      content/reports/ear-lab.json
+
+## 2026-12-22 — P5g: three new recon reports for the ear lab voices of en, ja and zh (audio-recon-ear.json); no existing output changes
+
+- compile: new      content/reports/en/audio-recon-ear.json
+- compile: new      content/reports/ja/audio-recon-ear.json
+- compile: new      content/reports/zh/audio-recon-ear.json

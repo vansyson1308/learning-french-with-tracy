@@ -192,8 +192,9 @@ export function clipErrors(doc: EarContrasts, clips: EarClips, hasFile: (key: st
   for (const x of clips.clips) {
     const contrast = doc.contrasts.find((c) => c.id === x.contrast);
     const at = `${where} ${x.key}`;
-    if (keys.has(x.key)) errors.push(`${at}: appears twice`);
-    keys.add(x.key);
+    // One recording may serve two contrasts (bad: æ / ɛ and final d / t), never one contrast twice.
+    if (keys.has(`${x.contrast}|${x.key}`)) errors.push(`${at}: appears twice`);
+    keys.add(`${x.contrast}|${x.key}`);
     if (!contrast) {
       errors.push(`${at}: unknown contrast ${x.contrast}`);
       continue;
@@ -344,7 +345,7 @@ export function compileEarFiles(): CompiledFile[] {
     languages[lang] = { source: doc.source, contrasts: rows };
     if (offered.length === 0) continue;
     files.push({ relPath: `${EAR_ARTIFACT_ROOT}/${lang}-ear.json`, contents: `${canonicalJson({ language: lang, contrasts: offered })}\n` });
-    files.push({ relPath: `${EAR_ARTIFACT_ROOT}/${lang}-ear-assets.ts`, contents: assetsModule(lang, offered.flatMap((c) => c.clips.map((x) => x.key)).sort()) });
+    files.push({ relPath: `${EAR_ARTIFACT_ROOT}/${lang}-ear-assets.ts`, contents: assetsModule(lang, [...new Set(offered.flatMap((c) => c.clips.map((x) => x.key)))].sort()) });
   }
   files.push({
     relPath: EAR_REPORT,

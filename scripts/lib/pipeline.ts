@@ -885,14 +885,18 @@ export function pendingApprovalErrors(registry: Pick<SourceRegistry, "sources" |
   return errors;
 }
 
-/** Every voice a manifest marks as selected: pack layer and each language's reception layer. */
+/** Every voice a manifest marks as selected: pack layer, each language's reception layer and ear lab. */
 function selectedVoices(): ManifestVoice[] {
   const voices = (readJson("content/audio/pack-audio-manifest.json") as { voices: ManifestVoice[] }).voices;
   const reception = readdirSync(safeResolve("content"))
     .map((lang) => `content/${lang}/reception/audio-source-manifest.json`)
     .filter((rel) => existsSync(safeResolve(rel)))
     .flatMap((rel) => (readJson(rel) as { voices: ManifestVoice[] }).voices);
-  return [...voices, ...reception].filter((v) => v.status === "selected");
+  const ear = readdirSync(safeResolve("content"))
+    .map((lang) => `content/${lang}/ear/voices.json`)
+    .filter((rel) => existsSync(safeResolve(rel)))
+    .flatMap((rel) => (readJson(rel) as { voices: ManifestVoice[] }).voices);
+  return [...voices, ...reception, ...ear].filter((v) => v.status === "selected");
 }
 
 export function loadRegistry(): SourceRegistry {
