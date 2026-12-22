@@ -1,7 +1,7 @@
 /** P5h: two courses must not tell the learner different things about the same characters. */
 import { describe, expect, test } from "bun:test";
 
-import { bridgeLanguages, parseBridge, UNLIKE_ON_PURPOSE, unlikeDecisions, validateBridge, type BridgeFile } from "../lib/bridge";
+import { bridgeLexemes, bridgeLanguages, compileBridgeFiles, parseBridge, UNLIKE_ON_PURPOSE, unlikeDecisions, validateBridge, type BridgeFile } from "../lib/bridge";
 import { loadUnihanReadings } from "../lib/hanviet";
 
 const unihan = loadUnihanReadings();
@@ -34,4 +34,64 @@ describe("the same characters in two courses", () => {
   });
 
   test("the authored files pass every rule", () => expect(validateBridge()).toEqual([]));
+});
+
+type Rule = { id: string; part: string; from: string; to: string; hits: number; total: number; examples: Case[]; heldOut: Case[]; exceptions: Case[] };
+type Case = { id: string; from: string; to: string; char?: string; shown?: string; wrong?: string[] };
+const compiled = new Map(compileBridgeFiles().map((f) => {
+  const b = JSON.parse(f.contents) as { language: string; rules: Rule[]; near: Record<string, string[]>; links: Record<string, { pos: string; match: string; enId?: string }> };
+  return [b.language, b] as const;
+}));
+
+describe("the sound rules say what the course gives", () => {
+  test("Mandarin tones: a recount from the authored file, and a rule that leaves syllables out says so", () => {
+    const pinyin = new Map(bridgeLexemes("zh").map((l) => [l.id, l.reading?.pinyin?.split(/[\s'’]+/u) ?? []]));
+    const mark = (s: string, marks: string) => [...s.normalize("NFD")].find((c) => marks.includes(c)) ?? "";
+    const NAMES: Record<string, string> = { "\u0300": "huyền", "\u0301": "sắc", "\u0309": "hỏi", "\u0303": "ngã", "\u0323": "nặng", "": "ngang" };
+    const TONES: Record<string, string> = { "\u0304": "1", "\u0301": "2", "\u030c": "3", "\u0300": "4" };
+    const seen = new Set<string>();
+    const rows: { from: string; to: string; stop: boolean }[] = [];
+    for (const e of parseBridge("zh").entries) {
+      if (!("chars" in e) || e.chars === undefined || e.reading === undefined) continue;
+      const p = pinyin.get(e.id)!;
+      if (p.length !== [...e.chars].length) continue;
+      [...e.chars].forEach((c, i) => {
+        const hv = e.reading!.split(" ")[i]!.toLowerCase();
+        const to = TONES[mark(p[i]!, "\u0304\u0301\u030c\u0300")];
+        const key = `${c} ${hv} ${p[i]}`;
+        if (to === undefined || seen.has(key)) return;
+        seen.add(key);
+        rows.push({ from: NAMES[mark(hv, "\u0300\u0301\u0309\u0303\u0323")]!, to, stop: /(c|ch|t|p)$/.test(hv) });
+      });
+    }
+    const rules = compiled.get("zh")!.rules;
+    expect(rules.length).toBeGreaterThanOrEqual(4);
+    for (const r of rules) {
+      const all = rows.filter((x) => x.from === r.from);
+      const spoken = r.part === "toneOpen" ? all.filter((x) => !x.stop) : all;
+      expect(`${r.id} ${r.hits}/${r.total}`).toBe(`${r.id} ${spoken.filter((x) => x.to === r.to).length}/${spoken.length}`);
+      expect(r.part).toBe(all.some((x) => x.stop) ? "toneOpen" : "tone");
+    }
+  });
+
+  test("a wrong reading breaks the rule, and the character sounds as asked in the shown word", () => {
+    const kana = new Map(bridgeLexemes("ja").map((l) => [l.id, l.reading?.kana ?? ""]));
+    for (const r of compiled.get("ja")!.rules) {
+      for (const c of [...r.examples, ...r.heldOut]) {
+        if (c.shown === undefined) continue;
+        expect(`${c.id} ${kana.get(c.id)}`).toContain(c.to);
+        if (r.to !== "ん" && !r.to.startsWith("う")) for (const w of c.wrong ?? []) expect(r.to.split(", ")).not.toContain([...w].pop()!);
+      }
+    }
+  });
+});
+
+describe("words of two courses that are the same word", () => {
+  test("through English only with the same part of speech: die Idee is not idear", () => {
+    for (const lang of ["de", "es", "fr", "it"]) {
+      const { near, links } = compiled.get(lang)!;
+      expect(Object.keys(near).length).toBeGreaterThan(0);
+      for (const id of Object.keys(near)) expect(`${id} ${links[id]?.match} ${links[id]?.pos}`).toBe(`${id} same same`);
+    }
+  });
 });

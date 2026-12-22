@@ -55,6 +55,7 @@ function WordsSession({ courseId, ids }: { courseId: string; ids: string }) {
       evidenceSource: "review",
       trackMistakes: false,
       allowUndo: true,
+      untaughtWords: true,
     }),
     [courseId, ids]
   );

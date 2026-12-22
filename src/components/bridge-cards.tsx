@@ -4,12 +4,12 @@
  */
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { DuoButton } from "@/components/duo-button";
 import { bridgeFor } from "@/lib/bridge/content";
-import { pickKeepWarm, planItemIds, sensesOf } from "@/lib/bridge/keep-warm";
+import { pickKeepWarm, todayWords } from "@/lib/bridge/keep-warm";
 import { nearlyKnown, NEAR_CARD_MIN } from "@/lib/bridge/near";
 import { useOtherCourses } from "@/lib/bridge/other-courses";
 import { courseProfile } from "@/lib/course-profile";
@@ -26,13 +26,15 @@ export function BridgeCards({ steps }: { steps: readonly SessionStep[] }) {
   const cards = useProgress((s) => s.courses[s.activeCourseId]?.cards);
   const keepWarm = useProgress((s) => s.keepWarm);
   const others = useOtherCourses();
-  const [now] = useState(() => Date.now());
+  // Read again when the cards change: words answered on a new day are that day's words.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const now = useMemo(() => Date.now(), [cards, others.cards]);
   const loaded = others.forCourse === courseId;
 
   const near = useMemo(() => (loaded ? nearlyKnown(bridgeFor(courseId), others.held, cards) : []), [loaded, courseId, others.held, cards]);
   const warm = useMemo(
-    () => (loaded && keepWarm ? pickKeepWarm({ others: others.cards, todaySenses: sensesOf(courseId, planItemIds(steps)), now }) : null),
-    [loaded, keepWarm, others.cards, courseId, steps, now]
+    () => (loaded && keepWarm ? pickKeepWarm({ others: others.cards, glossCourses: others.glossCourses, today: { courseId, words: todayWords(steps, cards, now) }, now }) : null),
+    [loaded, keepWarm, others.cards, others.glossCourses, courseId, cards, steps, now]
   );
   const warmName = warm ? languageName(courseProfile(warm.courseId).targetCode, warm.courseId) : "";
 

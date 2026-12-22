@@ -857,6 +857,7 @@ export function validateRegistry(): ValidationResult {
       errors.push(`provenance gap: content/courses/${file} has no registered source`);
     }
   }
+  if (!covered("content/bridge/") || !covered("src/content/bridge/")) errors.push("provenance gap: the language bridge has no registered source");
   if (!covered("assets/audio/")) errors.push("provenance gap: assets/audio/ uncovered");
   errors.push(...scopeErrors(registry.sources, registry.policy));
   errors.push(...lineageErrors(registry.sources));

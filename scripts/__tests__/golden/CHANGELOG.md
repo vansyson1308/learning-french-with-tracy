@@ -1732,3 +1732,14 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: missing  lexicon-db:de:de-lexicon-v3-1151654113acceb4.db
 - compile: missing  lexicon-db:es-en:es-en-lexicon-v3-331e4292c6bb6e25.db
 - compile: missing  lexicon-db:es:es-lexicon-v3-5fde8895e73ea664.db
+
+## 2026-12-22 — bridge: refuter findings (tone rules state their condition, near pairs need one part of speech, source registered)
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/bridge/de.json
+- compile: changed  src/content/bridge/es.json
+- compile: changed  src/content/bridge/fr.json
+- compile: changed  src/content/bridge/it.json
+- compile: changed  src/content/bridge/ja.json
+- compile: changed  src/content/bridge/zh.json

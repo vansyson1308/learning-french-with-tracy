@@ -2258,7 +2258,7 @@
       "from": "hỏi",
       "to": "3",
       "hits": 59,
-      "total": 63,
+      "total": 62,
       "examples": [
         {
           "id": "zh:w:zaoshanghao",
@@ -2985,12 +2985,6 @@
           "char": "蛋"
         },
         {
-          "id": "zh:w:aihao",
-          "from": "hảo",
-          "to": "hào",
-          "char": "好"
-        },
-        {
           "id": "zh:w:guahao",
           "from": "quải",
           "to": "guà",
@@ -3325,8 +3319,8 @@
       ]
     },
     {
-      "id": "tone:nặng",
-      "part": "tone",
+      "id": "toneOpen:nặng",
+      "part": "toneOpen",
       "from": "nặng",
       "to": "4",
       "hits": 78,
@@ -3393,6 +3387,18 @@
           ]
         },
         {
+          "id": "zh:w:ziji",
+          "from": "tự",
+          "to": "zì",
+          "char": "自",
+          "shown": "自己",
+          "wrong": [
+            "zī",
+            "zí",
+            "zǐ"
+          ]
+        },
+        {
           "id": "zh:w:zenmeyang",
           "from": "dạng",
           "to": "yàng",
@@ -3429,15 +3435,15 @@
           ]
         },
         {
-          "id": "zh:w:fuwuyuan",
-          "from": "vụ",
-          "to": "wù",
-          "char": "务",
-          "shown": "服务员",
+          "id": "zh:w:waiguoren",
+          "from": "ngoại",
+          "to": "wài",
+          "char": "外",
+          "shown": "外国人",
           "wrong": [
-            "wū",
-            "wú",
-            "wǔ"
+            "wāi",
+            "wái",
+            "wǎi"
           ]
         },
         {
@@ -3474,18 +3480,6 @@
             "zhāng",
             "zháng",
             "zhǎng"
-          ]
-        },
-        {
-          "id": "zh:w:renshi",
-          "from": "nhận",
-          "to": "rèn",
-          "char": "认",
-          "shown": "认识",
-          "wrong": [
-            "rēn",
-            "rén",
-            "rěn"
           ]
         },
         {
@@ -3585,18 +3579,6 @@
           ]
         },
         {
-          "id": "zh:w:zuijin",
-          "from": "cận",
-          "to": "jìn",
-          "char": "近",
-          "shown": "最近",
-          "wrong": [
-            "jīn",
-            "jín",
-            "jǐn"
-          ]
-        },
-        {
           "id": "zh:w:yihuir",
           "from": "hội",
           "to": "huì",
@@ -3618,18 +3600,6 @@
             "xiā",
             "xiá",
             "xiǎ"
-          ]
-        },
-        {
-          "id": "zh:w:dongwu",
-          "from": "động",
-          "to": "dòng",
-          "char": "动",
-          "shown": "动物",
-          "wrong": [
-            "dōng",
-            "dóng",
-            "dǒng"
           ]
         },
         {
@@ -3669,15 +3639,15 @@
           ]
         },
         {
-          "id": "zh:w:huochezhan",
-          "from": "trạm",
-          "to": "zhàn",
-          "char": "站",
-          "shown": "火车站",
+          "id": "zh:w:lukou",
+          "from": "lộ",
+          "to": "lù",
+          "char": "路",
+          "shown": "路口",
           "wrong": [
-            "zhān",
-            "zhán",
-            "zhǎn"
+            "lū",
+            "lú",
+            "lǔ"
           ]
         },
         {
@@ -3690,18 +3660,6 @@
             "diān",
             "dián",
             "diǎn"
-          ]
-        },
-        {
-          "id": "zh:w:dianhua",
-          "from": "thoại",
-          "to": "huà",
-          "char": "话",
-          "shown": "电话",
-          "wrong": [
-            "huā",
-            "huá",
-            "huǎ"
           ]
         },
         {
@@ -3729,18 +3687,6 @@
           ]
         },
         {
-          "id": "zh:w:huzhao",
-          "from": "hộ",
-          "to": "hù",
-          "char": "护",
-          "shown": "护照",
-          "wrong": [
-            "hū",
-            "hú",
-            "hǔ"
-          ]
-        },
-        {
           "id": "zh:w:zhidao",
           "from": "đạo",
           "to": "dào",
@@ -3765,18 +3711,6 @@
           ]
         },
         {
-          "id": "zh:w:bangzhu",
-          "from": "trợ",
-          "to": "zhù",
-          "char": "助",
-          "shown": "帮助",
-          "wrong": [
-            "zhū",
-            "zhú",
-            "zhǔ"
-          ]
-        },
-        {
           "id": "zh:w:zhunbei",
           "from": "bị",
           "to": "bèi",
@@ -3786,18 +3720,6 @@
             "bēi",
             "béi",
             "běi"
-          ]
-        },
-        {
-          "id": "zh:w:shengbing",
-          "from": "bệnh",
-          "to": "bìng",
-          "char": "病",
-          "shown": "生病",
-          "wrong": [
-            "bīng",
-            "bíng",
-            "bǐng"
           ]
         },
         {
@@ -3825,15 +3747,15 @@
           ]
         },
         {
-          "id": "zh:w:ganjing",
-          "from": "tịnh",
-          "to": "jìng",
-          "char": "净",
-          "shown": "干净",
+          "id": "zh:w:rongyi",
+          "from": "dị",
+          "to": "yì",
+          "char": "易",
+          "shown": "容易",
           "wrong": [
-            "jīng",
-            "jíng",
-            "jǐng"
+            "yī",
+            "yí",
+            "yǐ"
           ]
         },
         {
@@ -3897,6 +3819,18 @@
           ]
         },
         {
+          "id": "zh:w:haoma",
+          "from": "hiệu",
+          "to": "hào",
+          "char": "号",
+          "shown": "号码",
+          "wrong": [
+            "hāo",
+            "háo",
+            "hǎo"
+          ]
+        },
+        {
           "id": "zh:w:buyong",
           "from": "dụng",
           "to": "yòng",
@@ -3945,18 +3879,6 @@
           ]
         },
         {
-          "id": "zh:w:lianxi",
-          "from": "luyện",
-          "to": "liàn",
-          "char": "练",
-          "shown": "练习",
-          "wrong": [
-            "liān",
-            "lián",
-            "liǎn"
-          ]
-        },
-        {
           "id": "zh:w:gongju",
           "from": "cụ",
           "to": "jù",
@@ -3981,6 +3903,18 @@
           ]
         },
         {
+          "id": "zh:w:shenfenzheng",
+          "from": "phận",
+          "to": "fèn",
+          "char": "份",
+          "shown": "身份证",
+          "wrong": [
+            "fēn",
+            "fén",
+            "fěn"
+          ]
+        },
+        {
           "id": "zh:w:ganmao",
           "from": "mạo",
           "to": "mào",
@@ -3990,30 +3924,6 @@
             "māo",
             "máo",
             "mǎo"
-          ]
-        },
-        {
-          "id": "zh:w:jieyun",
-          "from": "vận",
-          "to": "yùn",
-          "char": "运",
-          "shown": "捷运",
-          "wrong": [
-            "yūn",
-            "yún",
-            "yǔn"
-          ]
-        },
-        {
-          "id": "zh:w:zuowei",
-          "from": "toạ",
-          "to": "zuò",
-          "char": "座",
-          "shown": "座位",
-          "wrong": [
-            "zuō",
-            "zuó",
-            "zuǒ"
           ]
         },
         {
@@ -4041,6 +3951,18 @@
           ]
         },
         {
+          "id": "zh:w:tiaojian",
+          "from": "kiện",
+          "to": "jiàn",
+          "char": "件",
+          "shown": "条件",
+          "wrong": [
+            "jiān",
+            "jián",
+            "jiǎn"
+          ]
+        },
+        {
           "id": "zh:w:taolun",
           "from": "luận",
           "to": "lùn",
@@ -4050,6 +3972,18 @@
             "lūn",
             "lún",
             "lǔn"
+          ]
+        },
+        {
+          "id": "zh:w:quanbu",
+          "from": "bộ",
+          "to": "bù",
+          "char": "部",
+          "shown": "全部",
+          "wrong": [
+            "bū",
+            "bú",
+            "bǔ"
           ]
         },
         {
@@ -4077,6 +4011,236 @@
           ]
         },
         {
+          "id": "zh:w:jingyan",
+          "from": "nghiệm",
+          "to": "yàn",
+          "char": "验",
+          "shown": "经验",
+          "wrong": [
+            "yān",
+            "yán",
+            "yǎn"
+          ]
+        }
+      ],
+      "heldOut": [
+        {
+          "id": "zh:w:fuwuyuan",
+          "from": "vụ",
+          "to": "wù",
+          "char": "务",
+          "shown": "服务员",
+          "wrong": [
+            "wū",
+            "wú",
+            "wǔ"
+          ]
+        },
+        {
+          "id": "zh:w:renshi",
+          "from": "nhận",
+          "to": "rèn",
+          "char": "认",
+          "shown": "认识",
+          "wrong": [
+            "rēn",
+            "rén",
+            "rěn"
+          ]
+        },
+        {
+          "id": "zh:w:jieshao",
+          "from": "thiệu",
+          "to": "shào",
+          "char": "绍",
+          "shown": "介绍",
+          "wrong": [
+            "shāo",
+            "sháo",
+            "shǎo"
+          ]
+        },
+        {
+          "id": "zh:w:zuijin",
+          "from": "cận",
+          "to": "jìn",
+          "char": "近",
+          "shown": "最近",
+          "wrong": [
+            "jīn",
+            "jín",
+            "jǐn"
+          ]
+        },
+        {
+          "id": "zh:w:dongwu",
+          "from": "động",
+          "to": "dòng",
+          "char": "动",
+          "shown": "动物",
+          "wrong": [
+            "dōng",
+            "dóng",
+            "dǒng"
+          ]
+        },
+        {
+          "id": "zh:w:huochezhan",
+          "from": "trạm",
+          "to": "zhàn",
+          "char": "站",
+          "shown": "火车站",
+          "wrong": [
+            "zhān",
+            "zhán",
+            "zhǎn"
+          ]
+        },
+        {
+          "id": "zh:w:dianshi",
+          "from": "thị",
+          "to": "shì",
+          "char": "视",
+          "shown": "电视",
+          "wrong": [
+            "shī",
+            "shí",
+            "shǐ"
+          ]
+        },
+        {
+          "id": "zh:w:dianhua",
+          "from": "thoại",
+          "to": "huà",
+          "char": "话",
+          "shown": "电话",
+          "wrong": [
+            "huā",
+            "huá",
+            "huǎ"
+          ]
+        },
+        {
+          "id": "zh:w:huzhao",
+          "from": "hộ",
+          "to": "hù",
+          "char": "护",
+          "shown": "护照",
+          "wrong": [
+            "hū",
+            "hú",
+            "hǔ"
+          ]
+        },
+        {
+          "id": "zh:w:bangzhu",
+          "from": "trợ",
+          "to": "zhù",
+          "char": "助",
+          "shown": "帮助",
+          "wrong": [
+            "zhū",
+            "zhú",
+            "zhǔ"
+          ]
+        },
+        {
+          "id": "zh:w:shengbing",
+          "from": "bệnh",
+          "to": "bìng",
+          "char": "病",
+          "shown": "生病",
+          "wrong": [
+            "bīng",
+            "bíng",
+            "bǐng"
+          ]
+        },
+        {
+          "id": "zh:w:ganjing",
+          "from": "tịnh",
+          "to": "jìng",
+          "char": "净",
+          "shown": "干净",
+          "wrong": [
+            "jīng",
+            "jíng",
+            "jǐng"
+          ]
+        },
+        {
+          "id": "zh:w:zhongyao",
+          "from": "trọng",
+          "to": "zhòng",
+          "char": "重",
+          "shown": "重要",
+          "wrong": [
+            "zhōng",
+            "zhóng",
+            "zhǒng"
+          ]
+        },
+        {
+          "id": "zh:w:lianxi",
+          "from": "luyện",
+          "to": "liàn",
+          "char": "练",
+          "shown": "练习",
+          "wrong": [
+            "liān",
+            "lián",
+            "liǎn"
+          ]
+        },
+        {
+          "id": "zh:w:zhiliang",
+          "from": "lượng",
+          "to": "liàng",
+          "char": "量",
+          "shown": "质量",
+          "wrong": [
+            "liāng",
+            "liáng",
+            "liǎng"
+          ]
+        },
+        {
+          "id": "zh:w:jieyun",
+          "from": "vận",
+          "to": "yùn",
+          "char": "运",
+          "shown": "捷运",
+          "wrong": [
+            "yūn",
+            "yún",
+            "yǔn"
+          ]
+        },
+        {
+          "id": "zh:w:zuowei",
+          "from": "toạ",
+          "to": "zuò",
+          "char": "座",
+          "shown": "座位",
+          "wrong": [
+            "zuō",
+            "zuó",
+            "zuǒ"
+          ]
+        },
+        {
+          "id": "zh:w:haoxiang",
+          "from": "tượng",
+          "to": "xiàng",
+          "char": "像",
+          "shown": "好像",
+          "wrong": [
+            "xiāng",
+            "xiáng",
+            "xiǎng"
+          ]
+        },
+        {
           "id": "zh:w:wendu",
           "from": "độ",
           "to": "dù",
@@ -4098,176 +4262,6 @@
             "shōu",
             "shóu",
             "shǒu"
-          ]
-        },
-        {
-          "id": "zh:w:jingyan",
-          "from": "nghiệm",
-          "to": "yàn",
-          "char": "验",
-          "shown": "经验",
-          "wrong": [
-            "yān",
-            "yán",
-            "yǎn"
-          ]
-        }
-      ],
-      "heldOut": [
-        {
-          "id": "zh:w:ziji",
-          "from": "tự",
-          "to": "zì",
-          "char": "自",
-          "shown": "自己",
-          "wrong": [
-            "zī",
-            "zí",
-            "zǐ"
-          ]
-        },
-        {
-          "id": "zh:w:waiguoren",
-          "from": "ngoại",
-          "to": "wài",
-          "char": "外",
-          "shown": "外国人",
-          "wrong": [
-            "wāi",
-            "wái",
-            "wǎi"
-          ]
-        },
-        {
-          "id": "zh:w:jieshao",
-          "from": "thiệu",
-          "to": "shào",
-          "char": "绍",
-          "shown": "介绍",
-          "wrong": [
-            "shāo",
-            "sháo",
-            "shǎo"
-          ]
-        },
-        {
-          "id": "zh:w:lukou",
-          "from": "lộ",
-          "to": "lù",
-          "char": "路",
-          "shown": "路口",
-          "wrong": [
-            "lū",
-            "lú",
-            "lǔ"
-          ]
-        },
-        {
-          "id": "zh:w:dianshi",
-          "from": "thị",
-          "to": "shì",
-          "char": "视",
-          "shown": "电视",
-          "wrong": [
-            "shī",
-            "shí",
-            "shǐ"
-          ]
-        },
-        {
-          "id": "zh:w:rongyi",
-          "from": "dị",
-          "to": "yì",
-          "char": "易",
-          "shown": "容易",
-          "wrong": [
-            "yī",
-            "yí",
-            "yǐ"
-          ]
-        },
-        {
-          "id": "zh:w:zhongyao",
-          "from": "trọng",
-          "to": "zhòng",
-          "char": "重",
-          "shown": "重要",
-          "wrong": [
-            "zhōng",
-            "zhóng",
-            "zhǒng"
-          ]
-        },
-        {
-          "id": "zh:w:haoma",
-          "from": "hiệu",
-          "to": "hào",
-          "char": "号",
-          "shown": "号码",
-          "wrong": [
-            "hāo",
-            "háo",
-            "hǎo"
-          ]
-        },
-        {
-          "id": "zh:w:zhiliang",
-          "from": "lượng",
-          "to": "liàng",
-          "char": "量",
-          "shown": "质量",
-          "wrong": [
-            "liāng",
-            "liáng",
-            "liǎng"
-          ]
-        },
-        {
-          "id": "zh:w:shenfenzheng",
-          "from": "phận",
-          "to": "fèn",
-          "char": "份",
-          "shown": "身份证",
-          "wrong": [
-            "fēn",
-            "fén",
-            "fěn"
-          ]
-        },
-        {
-          "id": "zh:w:tiaojian",
-          "from": "kiện",
-          "to": "jiàn",
-          "char": "件",
-          "shown": "条件",
-          "wrong": [
-            "jiān",
-            "jián",
-            "jiǎn"
-          ]
-        },
-        {
-          "id": "zh:w:quanbu",
-          "from": "bộ",
-          "to": "bù",
-          "char": "部",
-          "shown": "全部",
-          "wrong": [
-            "bū",
-            "bú",
-            "bǔ"
-          ]
-        },
-        {
-          "id": "zh:w:haoxiang",
-          "from": "tượng",
-          "to": "xiàng",
-          "char": "像",
-          "shown": "好像",
-          "wrong": [
-            "xiāng",
-            "xiáng",
-            "xiǎng"
           ]
         }
       ],
@@ -4293,12 +4287,12 @@
       ]
     },
     {
-      "id": "tone:sắc",
-      "part": "tone",
+      "id": "toneOpen:sắc",
+      "part": "toneOpen",
       "from": "sắc",
       "to": "4",
-      "hits": 67,
-      "total": 75,
+      "hits": 68,
+      "total": 76,
       "examples": [
         {
           "id": "zh:w:zaijian",
@@ -4334,6 +4328,18 @@
             "duī",
             "duí",
             "duǐ"
+          ]
+        },
+        {
+          "id": "zh:w:buhaoyisi",
+          "from": "ý",
+          "to": "yì",
+          "char": "意",
+          "shown": "不好意思",
+          "wrong": [
+            "yī",
+            "yí",
+            "yǐ"
           ]
         },
         {
@@ -4385,18 +4391,6 @@
           ]
         },
         {
-          "id": "zh:w:hanyu",
-          "from": "hán",
-          "to": "hàn",
-          "char": "汉",
-          "shown": "汉语",
-          "wrong": [
-            "hān",
-            "hán",
-            "hǎn"
-          ]
-        },
-        {
           "id": "zh:w:airen",
           "from": "ái",
           "to": "ài",
@@ -4430,18 +4424,6 @@
             "zhī",
             "zhí",
             "zhǐ"
-          ]
-        },
-        {
-          "id": "zh:w:zuofan",
-          "from": "tố",
-          "to": "zuò",
-          "char": "做",
-          "shown": "做饭",
-          "wrong": [
-            "zuō",
-            "zuó",
-            "zuǒ"
           ]
         },
         {
@@ -4517,15 +4499,15 @@
           ]
         },
         {
-          "id": "zh:w:fangjia",
-          "from": "giá",
-          "to": "jià",
-          "char": "假",
-          "shown": "放假",
+          "id": "zh:w:zuijin",
+          "from": "tối",
+          "to": "zuì",
+          "char": "最",
+          "shown": "最近",
           "wrong": [
-            "jiā",
-            "jiá",
-            "jiǎ"
+            "zuī",
+            "zuí",
+            "zuǐ"
           ]
         },
         {
@@ -4538,6 +4520,42 @@
             "zhēng",
             "zhéng",
             "zhěng"
+          ]
+        },
+        {
+          "id": "zh:w:tianqi",
+          "from": "khí",
+          "to": "qì",
+          "char": "气",
+          "shown": "天气",
+          "wrong": [
+            "qī",
+            "qí",
+            "qǐ"
+          ]
+        },
+        {
+          "id": "zh:w:taiyang",
+          "from": "thái",
+          "to": "tài",
+          "char": "太",
+          "shown": "太阳",
+          "wrong": [
+            "tāi",
+            "tái",
+            "tǎi"
+          ]
+        },
+        {
+          "id": "zh:w:sushe",
+          "from": "xá",
+          "to": "shè",
+          "char": "舍",
+          "shown": "宿舍",
+          "wrong": [
+            "shē",
+            "shé",
+            "shě"
           ]
         },
         {
@@ -4565,15 +4583,15 @@
           ]
         },
         {
-          "id": "zh:w:gaosu",
-          "from": "cáo",
-          "to": "gào",
-          "char": "告",
-          "shown": "告诉",
+          "id": "zh:w:kanjian",
+          "from": "khán",
+          "to": "kàn",
+          "char": "看",
+          "shown": "看见",
           "wrong": [
-            "gāo",
-            "gáo",
-            "gǎo"
+            "kān",
+            "kán",
+            "kǎn"
           ]
         },
         {
@@ -4649,18 +4667,6 @@
           ]
         },
         {
-          "id": "zh:w:shoutao",
-          "from": "sáo",
-          "to": "tào",
-          "char": "套",
-          "shown": "手套",
-          "wrong": [
-            "tāo",
-            "táo",
-            "tǎo"
-          ]
-        },
-        {
           "id": "zh:w:zhuyi",
           "from": "chú",
           "to": "zhù",
@@ -4697,15 +4703,15 @@
           ]
         },
         {
-          "id": "zh:w:jiaoshi",
-          "from": "giáo",
-          "to": "jiào",
-          "char": "教",
-          "shown": "教室",
+          "id": "zh:w:aihao",
+          "from": "hiếu",
+          "to": "hào",
+          "char": "好",
+          "shown": "爱好",
           "wrong": [
-            "jiāo",
-            "jiáo",
-            "jiǎo"
+            "hāo",
+            "háo",
+            "hǎo"
           ]
         },
         {
@@ -4721,27 +4727,27 @@
           ]
         },
         {
-          "id": "zh:w:zhaopian",
-          "from": "phiến",
-          "to": "piàn",
-          "char": "片",
-          "shown": "照片",
+          "id": "zh:w:xiaci",
+          "from": "thứ",
+          "to": "cì",
+          "char": "次",
+          "shown": "下次",
           "wrong": [
-            "piān",
-            "pián",
-            "piǎn"
+            "cī",
+            "cí",
+            "cǐ"
           ]
         },
         {
-          "id": "zh:w:yiban",
-          "from": "bán",
-          "to": "bàn",
-          "char": "半",
-          "shown": "一半",
+          "id": "zh:w:kaiwanxiao",
+          "from": "tiếu",
+          "to": "xiào",
+          "char": "笑",
+          "shown": "开玩笑",
           "wrong": [
-            "bān",
-            "bán",
-            "bǎn"
+            "xiāo",
+            "xiáo",
+            "xiǎo"
           ]
         },
         {
@@ -4754,18 +4760,6 @@
             "piāo",
             "piáo",
             "piǎo"
-          ]
-        },
-        {
-          "id": "zh:w:gushi",
-          "from": "cố",
-          "to": "gù",
-          "char": "故",
-          "shown": "故事",
-          "wrong": [
-            "gū",
-            "gú",
-            "gǔ"
           ]
         },
         {
@@ -4805,18 +4799,6 @@
           ]
         },
         {
-          "id": "zh:w:zhuyuan",
-          "from": "trú",
-          "to": "zhù",
-          "char": "住",
-          "shown": "住院",
-          "wrong": [
-            "zhū",
-            "zhú",
-            "zhǔ"
-          ]
-        },
-        {
           "id": "zh:w:juzi",
           "from": "cú",
           "to": "jù",
@@ -4838,6 +4820,30 @@
             "kū",
             "kú",
             "kǔ"
+          ]
+        },
+        {
+          "id": "zh:w:songhuo",
+          "from": "tống",
+          "to": "sòng",
+          "char": "送",
+          "shown": "送货",
+          "wrong": [
+            "sōng",
+            "sóng",
+            "sǒng"
+          ]
+        },
+        {
+          "id": "zh:w:songhuo",
+          "from": "hoá",
+          "to": "huò",
+          "char": "货",
+          "shown": "送货",
+          "wrong": [
+            "huō",
+            "huó",
+            "huǒ"
           ]
         },
         {
@@ -4889,176 +4895,6 @@
           ]
         },
         {
-          "id": "zh:w:dayin",
-          "from": "ấn",
-          "to": "yìn",
-          "char": "印",
-          "shown": "打印",
-          "wrong": [
-            "yīn",
-            "yín",
-            "yǐn"
-          ]
-        },
-        {
-          "id": "zh:w:baoming",
-          "from": "báo",
-          "to": "bào",
-          "char": "报",
-          "shown": "报名",
-          "wrong": [
-            "bāo",
-            "báo",
-            "bǎo"
-          ]
-        },
-        {
-          "id": "zh:w:buguo",
-          "from": "quá",
-          "to": "guò",
-          "char": "过",
-          "shown": "不过",
-          "wrong": [
-            "guō",
-            "guó",
-            "guǒ"
-          ]
-        },
-        {
-          "id": "zh:w:guke",
-          "from": "cố",
-          "to": "gù",
-          "char": "顾",
-          "shown": "顾客",
-          "wrong": [
-            "gū",
-            "gú",
-            "gǔ"
-          ]
-        }
-      ],
-      "heldOut": [
-        {
-          "id": "zh:w:buhaoyisi",
-          "from": "ý",
-          "to": "yì",
-          "char": "意",
-          "shown": "不好意思",
-          "wrong": [
-            "yī",
-            "yí",
-            "yǐ"
-          ]
-        },
-        {
-          "id": "zh:w:zuijin",
-          "from": "tối",
-          "to": "zuì",
-          "char": "最",
-          "shown": "最近",
-          "wrong": [
-            "zuī",
-            "zuí",
-            "zuǐ"
-          ]
-        },
-        {
-          "id": "zh:w:tianqi",
-          "from": "khí",
-          "to": "qì",
-          "char": "气",
-          "shown": "天气",
-          "wrong": [
-            "qī",
-            "qí",
-            "qǐ"
-          ]
-        },
-        {
-          "id": "zh:w:taiyang",
-          "from": "thái",
-          "to": "tài",
-          "char": "太",
-          "shown": "太阳",
-          "wrong": [
-            "tāi",
-            "tái",
-            "tǎi"
-          ]
-        },
-        {
-          "id": "zh:w:sushe",
-          "from": "xá",
-          "to": "shè",
-          "char": "舍",
-          "shown": "宿舍",
-          "wrong": [
-            "shē",
-            "shé",
-            "shě"
-          ]
-        },
-        {
-          "id": "zh:w:kanjian",
-          "from": "khán",
-          "to": "kàn",
-          "char": "看",
-          "shown": "看见",
-          "wrong": [
-            "kān",
-            "kán",
-            "kǎn"
-          ]
-        },
-        {
-          "id": "zh:w:xiaci",
-          "from": "thứ",
-          "to": "cì",
-          "char": "次",
-          "shown": "下次",
-          "wrong": [
-            "cī",
-            "cí",
-            "cǐ"
-          ]
-        },
-        {
-          "id": "zh:w:kaiwanxiao",
-          "from": "tiếu",
-          "to": "xiào",
-          "char": "笑",
-          "shown": "开玩笑",
-          "wrong": [
-            "xiāo",
-            "xiáo",
-            "xiǎo"
-          ]
-        },
-        {
-          "id": "zh:w:songhuo",
-          "from": "tống",
-          "to": "sòng",
-          "char": "送",
-          "shown": "送货",
-          "wrong": [
-            "sōng",
-            "sóng",
-            "sǒng"
-          ]
-        },
-        {
-          "id": "zh:w:songhuo",
-          "from": "hoá",
-          "to": "huò",
-          "char": "货",
-          "shown": "送货",
-          "wrong": [
-            "huō",
-            "huó",
-            "huǒ"
-          ]
-        },
-        {
           "id": "zh:w:zhuanzhang",
           "from": "trướng",
           "to": "zhàng",
@@ -5083,6 +4919,30 @@
           ]
         },
         {
+          "id": "zh:w:dayin",
+          "from": "ấn",
+          "to": "yìn",
+          "char": "印",
+          "shown": "打印",
+          "wrong": [
+            "yīn",
+            "yín",
+            "yǐn"
+          ]
+        },
+        {
+          "id": "zh:w:buguo",
+          "from": "quá",
+          "to": "guò",
+          "char": "过",
+          "shown": "不过",
+          "wrong": [
+            "guō",
+            "guó",
+            "guǒ"
+          ]
+        },
+        {
           "id": "zh:w:taidu",
           "from": "thái",
           "to": "tài",
@@ -5104,6 +4964,152 @@
             "chū",
             "chú",
             "chǔ"
+          ]
+        },
+        {
+          "id": "zh:w:guke",
+          "from": "cố",
+          "to": "gù",
+          "char": "顾",
+          "shown": "顾客",
+          "wrong": [
+            "gū",
+            "gú",
+            "gǔ"
+          ]
+        }
+      ],
+      "heldOut": [
+        {
+          "id": "zh:w:hanyu",
+          "from": "hán",
+          "to": "hàn",
+          "char": "汉",
+          "shown": "汉语",
+          "wrong": [
+            "hān",
+            "hán",
+            "hǎn"
+          ]
+        },
+        {
+          "id": "zh:w:zuofan",
+          "from": "tố",
+          "to": "zuò",
+          "char": "做",
+          "shown": "做饭",
+          "wrong": [
+            "zuō",
+            "zuó",
+            "zuǒ"
+          ]
+        },
+        {
+          "id": "zh:w:fangjia",
+          "from": "giá",
+          "to": "jià",
+          "char": "假",
+          "shown": "放假",
+          "wrong": [
+            "jiā",
+            "jiá",
+            "jiǎ"
+          ]
+        },
+        {
+          "id": "zh:w:gaosu",
+          "from": "cáo",
+          "to": "gào",
+          "char": "告",
+          "shown": "告诉",
+          "wrong": [
+            "gāo",
+            "gáo",
+            "gǎo"
+          ]
+        },
+        {
+          "id": "zh:w:shoutao",
+          "from": "sáo",
+          "to": "tào",
+          "char": "套",
+          "shown": "手套",
+          "wrong": [
+            "tāo",
+            "táo",
+            "tǎo"
+          ]
+        },
+        {
+          "id": "zh:w:jiaoshi",
+          "from": "giáo",
+          "to": "jiào",
+          "char": "教",
+          "shown": "教室",
+          "wrong": [
+            "jiāo",
+            "jiáo",
+            "jiǎo"
+          ]
+        },
+        {
+          "id": "zh:w:zhaopian",
+          "from": "phiến",
+          "to": "piàn",
+          "char": "片",
+          "shown": "照片",
+          "wrong": [
+            "piān",
+            "pián",
+            "piǎn"
+          ]
+        },
+        {
+          "id": "zh:w:yiban",
+          "from": "bán",
+          "to": "bàn",
+          "char": "半",
+          "shown": "一半",
+          "wrong": [
+            "bān",
+            "bán",
+            "bǎn"
+          ]
+        },
+        {
+          "id": "zh:w:gushi",
+          "from": "cố",
+          "to": "gù",
+          "char": "故",
+          "shown": "故事",
+          "wrong": [
+            "gū",
+            "gú",
+            "gǔ"
+          ]
+        },
+        {
+          "id": "zh:w:zhuyuan",
+          "from": "trú",
+          "to": "zhù",
+          "char": "住",
+          "shown": "住院",
+          "wrong": [
+            "zhū",
+            "zhú",
+            "zhǔ"
+          ]
+        },
+        {
+          "id": "zh:w:baoming",
+          "from": "báo",
+          "to": "bào",
+          "char": "报",
+          "shown": "报名",
+          "wrong": [
+            "bāo",
+            "báo",
+            "bǎo"
           ]
         }
       ],

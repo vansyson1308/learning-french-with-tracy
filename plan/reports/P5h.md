@@ -3,10 +3,10 @@
 Branch `phase-5/language-bridge`. Data in `content/bridge/`, written from the reviewed drafts by `bun scripts/bridge-import.ts` and checked by the compiler.
 
 ## What a learner gets
-- **A guess before a word is taught.** At most five a session, in a sentence, with the Hán-Việt reading or the English word they have learned. A false friend appears only in a sentence that shows its real meaning. The guess is no evidence: it is not scored, not stored, and the word keeps its normal first review.
-- **Sound rules, with their figure.** "Đúng 24 trên 30 chữ trong khoá này", computed from the course's own words, never written by hand, and shown with an exception.
-- **Words you nearly know.** The second course lists the words that share origin and meaning with words held in another language, and asks up to six. Only an answered word gets a card.
-- **Giữ ấm.** At most five due words of the other language, in a session of their own, never one that means what today's session teaches (E17). A switch in the profile turns it off.
+- **A guess before a word is taught.** At most five a session, in a sentence, with the Hán-Việt reading or the English word they have learned. A false friend appears only in a course sentence, and its wrong sense is always one of the choices. Not every sentence rules the wrong sense out ("Este es el último partido"): the answer after the guess does. Six false friends whose sentence is an idiom (armarse de valor, Das ist nicht der Rede wert …) are not asked. The guess is no evidence: it is not scored, not stored, and the word keeps its normal first review.
+- **Sound rules, with their figure.** "Đúng 43 trên 45 chữ như vậy trong khoá này", computed from the course's own words, never written by hand, and shown with an exception where there is one. Only the Hán-Việt courses have them: 18 for Korean, 5 for Japanese, 5 for Chinese.
+- **Words you nearly know.** The second course lists the words that share origin and meaning with words held in another language, and asks up to six. A word answered right at once gets its card; a wrong one stays new and is taught like any other.
+- **Giữ ấm.** At most five due words of the other language, in a session of their own, never one that means what today's session teaches or taught (E17), also when the other course is learned through another language. A switch in the profile turns it off.
 
 ## Data
 | Course | From | Words decided | Links | same | shifted | false friend |
@@ -31,6 +31,9 @@ Branch `phase-5/language-bridge`. Data in `content/bridge/`, written from the re
 ## Review (D-10)
 Two reviewers with a fresh context read every link, one for the Han-based courses and one for the European ones: 100 findings. An independent audit of a random sample then read 220 links: 2 with a P0 or P1 (0.9 %, limit 2 %), and 13 findings in all, all handled. Findings and decisions are in `content/bridge/_drafts/review/`. This is an AI-simulated review; no native speaker has read the links.
 
+## Refuter
+A reviewer with a fresh context: no P0, 3 P1, 9 P2, all fixed. The P1s: two Mandarin tone rules left out the syllables in -c, -ch, -p, -t without saying so (sắc → 4 is right in 67 of 75 characters without them, 79 of 113 with them: the rule now states the condition, and a test recounts it from the authored file); Giữ ấm offered the twin of a word right after it was taught; the bridge data was not in the source registry (now `original-language-bridge`, and the compiler refuses a bridge without a source). They also read all 294 false friends and most `same` and `shifted` links: one wrong reading (爱好 is ái hiếu) and one wrong trap (it turno), both fixed.
+
 ## Gates
 @@gates@@
 
@@ -38,5 +41,5 @@ Two reviewers with a fresh context read every link, one for the Han-based course
 - No wording says that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`). P5j may measure it.
 - A warm review runs in the other course, because sessions, audio and cards belong to the active course. If the app is closed in the middle, it opens in that course.
 - False friends whose English word our English course does not teach are kept in `content/bridge/_drafts/*.missing.jsonl` and not used.
-- German has one sound rule, and it is not asked: too few words support a second.
+- **The spelling rules between English and the European courses (-tion ↔ -ción) are not delivered.** At A1 no ending of Spanish, Italian or French reaches 8 cases with 75 % right, and the only German one could not be asked. The code for them is removed.
 - Portuguese data comes with P3d-pt.
