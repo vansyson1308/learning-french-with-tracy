@@ -91,6 +91,8 @@ export const GENERATED_TARGETS = [
   "src/content/bridge",
   // P5c: written forms of the lexicon's words, for the learner's own texts (scripts/lib/forms.ts).
   "src/content/forms",
+  // P5g: the contrasts of the ear lab with enough clips, and their asset modules (scripts/lib/ear-lab.ts).
+  "src/content/ear",
   "content/hanviet/REVIEW.md",
   // P4b stage 5: script primers + their D-10 review sheets (scripts/lib/script-primer.ts).
   "src/content/primer",
@@ -860,6 +862,8 @@ export function validateRegistry(): ValidationResult {
     }
   }
   if (!covered("content/bridge/") || !covered("src/content/bridge/")) errors.push("provenance gap: the language bridge has no registered source");
+  const ears = readdirSync(safeResolve("content")).map((lang) => `content/${lang}/ear/contrasts.json`).filter((rel) => existsSync(safeResolve(rel)));
+  for (const rel of [...ears, "src/content/ear/"]) if (!covered(rel)) errors.push(`provenance gap: ${rel} has no registered source`);
   if (!covered("assets/audio/")) errors.push("provenance gap: assets/audio/ uncovered");
   errors.push(...scopeErrors(registry.sources, registry.policy));
   errors.push(...lineageErrors(registry.sources));

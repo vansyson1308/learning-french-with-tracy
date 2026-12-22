@@ -1,0 +1,727 @@
+{
+  "version": 1,
+  "language": "zh",
+  "source": "synthetic",
+  "contrasts": [
+    {
+      "id": "zh.tone-2-3",
+      "name": {
+        "vi": "Thanh 2 và thanh 3"
+      },
+      "categories": [
+        {
+          "id": "tone2",
+          "label": {
+            "vi": "thanh 2 (đi lên)"
+          }
+        },
+        {
+          "id": "tone3",
+          "label": {
+            "vi": "thanh 3 (thấp)"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Đây là hai thanh dễ lẫn nhất. Cả hai đều có đoạn thấp, nhưng thanh 2 đi lên rõ còn thanh 3 nằm thấp."
+        },
+        "points": [
+          {
+            "category": "tone2",
+            "text": {
+              "vi": "Thanh 2 (á): bắt đầu ở giữa giọng rồi lên cao. Gần giống thanh sắc, nhưng bắt đầu thấp hơn và lên từ từ hơn."
+            }
+          },
+          {
+            "category": "tone3",
+            "text": {
+              "vi": "Thanh 3 (ǎ): xuống thấp và ở đó. Khi đọc riêng một tiếng, cuối có thể lên nhẹ. Không thanh nào của tiếng Việt giống hẳn."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe phần lớn âm nằm ở đâu: thấp gần hết âm là thanh 3, đi lên ngay từ nửa đầu là thanh 2."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "白",
+              "reading": "bái"
+            },
+            {
+              "word": "百",
+              "reading": "bǎi"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "油",
+              "reading": "yóu"
+            },
+            {
+              "word": "有",
+              "reading": "yǒu"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "鱼",
+              "reading": "yú"
+            },
+            {
+              "word": "雨",
+              "reading": "yǔ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "国",
+              "reading": "guó"
+            },
+            {
+              "word": "果",
+              "reading": "guǒ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "糖",
+              "reading": "táng"
+            },
+            {
+              "word": "躺",
+              "reading": "tǎng"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "牛",
+              "reading": "niú"
+            },
+            {
+              "word": "扭",
+              "reading": "niǔ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "停",
+              "reading": "tíng"
+            },
+            {
+              "word": "挺",
+              "reading": "tǐng"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "图",
+              "reading": "tú"
+            },
+            {
+              "word": "土",
+              "reading": "tǔ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "鞋",
+              "reading": "xié"
+            },
+            {
+              "word": "写",
+              "reading": "xiě"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "盐",
+              "reading": "yán"
+            },
+            {
+              "word": "眼",
+              "reading": "yǎn"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "羊",
+              "reading": "yáng"
+            },
+            {
+              "word": "养",
+              "reading": "yǎng"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "情",
+              "reading": "qíng"
+            },
+            {
+              "word": "请",
+              "reading": "qǐng"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "梅",
+              "reading": "méi"
+            },
+            {
+              "word": "美",
+              "reading": "měi"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "房",
+              "reading": "fáng"
+            },
+            {
+              "word": "访",
+              "reading": "fǎng"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "竹",
+              "reading": "zhú"
+            },
+            {
+              "word": "主",
+              "reading": "zhǔ"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "读",
+              "reading": "dú"
+            },
+            {
+              "word": "堵",
+              "reading": "dǔ"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    },
+    {
+      "id": "zh.tone-1-4",
+      "name": {
+        "vi": "Thanh 1 và thanh 4"
+      },
+      "categories": [
+        {
+          "id": "tone1",
+          "label": {
+            "vi": "thanh 1 (cao, ngang)"
+          }
+        },
+        {
+          "id": "tone4",
+          "label": {
+            "vi": "thanh 4 (rơi nhanh)"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Cả hai đều bắt đầu cao. Thanh 1 giữ nguyên độ cao, thanh 4 rơi thẳng xuống."
+        },
+        "points": [
+          {
+            "category": "tone1",
+            "text": {
+              "vi": "Thanh 1 (ā): cao và phẳng đến hết âm. Gần giống thanh ngang của tiếng Việt, nhưng cao hơn và giữ đều hơn."
+            }
+          },
+          {
+            "category": "tone4",
+            "text": {
+              "vi": "Thanh 4 (à): rơi nhanh từ cao xuống thấp, nghe dứt khoát. Khác thanh huyền: thanh huyền bắt đầu thấp sẵn."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe cuối âm: vẫn cao là thanh 1, đã rơi xuống là thanh 4."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "妈",
+              "reading": "mā"
+            },
+            {
+              "word": "骂",
+              "reading": "mà"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "八",
+              "reading": "bā"
+            },
+            {
+              "word": "爸",
+              "reading": "bà"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "书",
+              "reading": "shū"
+            },
+            {
+              "word": "树",
+              "reading": "shù"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "汤",
+              "reading": "tāng"
+            },
+            {
+              "word": "烫",
+              "reading": "tàng"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "猫",
+              "reading": "māo"
+            },
+            {
+              "word": "帽",
+              "reading": "mào"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "花",
+              "reading": "huā"
+            },
+            {
+              "word": "话",
+              "reading": "huà"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "高",
+              "reading": "gāo"
+            },
+            {
+              "word": "告",
+              "reading": "gào"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "鸡",
+              "reading": "jī"
+            },
+            {
+              "word": "记",
+              "reading": "jì"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "飞",
+              "reading": "fēi"
+            },
+            {
+              "word": "费",
+              "reading": "fèi"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "心",
+              "reading": "xīn"
+            },
+            {
+              "word": "信",
+              "reading": "xìn"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "杯",
+              "reading": "bēi"
+            },
+            {
+              "word": "被",
+              "reading": "bèi"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "刀",
+              "reading": "dāo"
+            },
+            {
+              "word": "到",
+              "reading": "dào"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "星",
+              "reading": "xīng"
+            },
+            {
+              "word": "姓",
+              "reading": "xìng"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "斤",
+              "reading": "jīn"
+            },
+            {
+              "word": "近",
+              "reading": "jìn"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "包",
+              "reading": "bāo"
+            },
+            {
+              "word": "抱",
+              "reading": "bào"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "山",
+              "reading": "shān"
+            },
+            {
+              "word": "善",
+              "reading": "shàn"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    },
+    {
+      "id": "zh.retroflex-dental",
+      "name": {
+        "vi": "zh ch sh và z c s"
+      },
+      "categories": [
+        {
+          "id": "retroflex",
+          "label": {
+            "vi": "zh ch sh (cong lưỡi)"
+          }
+        },
+        {
+          "id": "dental",
+          "label": {
+            "vi": "z c s (lưỡi thẳng)"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Hai nhóm này khác nhau ở vị trí đầu lưỡi. Người miền Bắc thường đọc tr như ch và s như x, nên tai cũng dễ bỏ qua chỗ khác này."
+        },
+        "points": [
+          {
+            "category": "retroflex",
+            "text": {
+              "vi": "zh ch sh: đầu lưỡi cong lên, hướng về phía sau lợi trên. sh gần giống s cong lưỡi mà nhiều vùng miền Trung và miền Nam đọc."
+            }
+          },
+          {
+            "category": "dental",
+            "text": {
+              "vi": "z c s: đầu lưỡi thẳng, ở ngay sau răng trên. s gần giống x trong \"xa\"; z và c thêm một tiếng chặn ngắn ở đầu."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe tiếng xì: đục và trầm hơn là nhóm cong lưỡi, sắc và cao hơn là nhóm lưỡi thẳng."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "是",
+              "reading": "shì"
+            },
+            {
+              "word": "四",
+              "reading": "sì"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "山",
+              "reading": "shān"
+            },
+            {
+              "word": "三",
+              "reading": "sān"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "睡",
+              "reading": "shuì"
+            },
+            {
+              "word": "岁",
+              "reading": "suì"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "找",
+              "reading": "zhǎo"
+            },
+            {
+              "word": "早",
+              "reading": "zǎo"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "纸",
+              "reading": "zhǐ"
+            },
+            {
+              "word": "紫",
+              "reading": "zǐ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "主",
+              "reading": "zhǔ"
+            },
+            {
+              "word": "祖",
+              "reading": "zǔ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "春",
+              "reading": "chūn"
+            },
+            {
+              "word": "村",
+              "reading": "cūn"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "出",
+              "reading": "chū"
+            },
+            {
+              "word": "粗",
+              "reading": "cū"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "树",
+              "reading": "shù"
+            },
+            {
+              "word": "素",
+              "reading": "sù"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "收",
+              "reading": "shōu"
+            },
+            {
+              "word": "搜",
+              "reading": "sōu"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "照",
+              "reading": "zhào"
+            },
+            {
+              "word": "造",
+              "reading": "zào"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "插",
+              "reading": "chā"
+            },
+            {
+              "word": "擦",
+              "reading": "cā"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "诗",
+              "reading": "shī"
+            },
+            {
+              "word": "丝",
+              "reading": "sī"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "柴",
+              "reading": "chái"
+            },
+            {
+              "word": "财",
+              "reading": "cái"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "竹",
+              "reading": "zhú"
+            },
+            {
+              "word": "足",
+              "reading": "zú"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "商",
+              "reading": "shāng"
+            },
+            {
+              "word": "桑",
+              "reading": "sāng"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    }
+  ]
+}

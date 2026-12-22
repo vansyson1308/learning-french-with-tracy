@@ -571,6 +571,23 @@
       "notes": "P5h: no cognate list or dictionary was copied; every line is an authored decision about words of this project's own lexicons. The sound rules are computed from these files. Ships under the repository's MIT grant like the course packs."
     },
     {
+      "id": "original-ear-lab",
+      "name": "Learning French with Tracy — authored ear lab (contrasts, explanations, word pairs)",
+      "kind": "authored listening contrasts with Vietnamese explanations and word pairs",
+      "license": "MIT",
+      "url": "https://github.com/vansyson1308/learning-french-with-tracy",
+      "attribution": "Ear lab contrasts, explanations and word pairs authored by the Learning French with Tracy project.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "content/en/ear/",
+        "content/ja/ear/",
+        "content/ko/ear/",
+        "content/zh/ear/",
+        "src/content/ear/"
+      ],
+      "notes": "P5g: no pair list or phonetics text was copied. The recordings and synthetic clips under assets/audio/<lang>-ear/ have sources of their own: the corpus for recordings of people, the voice model for synthetic ones."
+    },
+    {
       "id": "tts-engine-kokoro",
       "name": "Kokoro-82M (hexgrad) — neural TTS engine and model",
       "kind": "TTS engine used at pipeline time (never shipped)",

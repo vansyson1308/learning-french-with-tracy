@@ -26,8 +26,9 @@ export function diagnosticTrials(contrast: EarContrast, seed: number): EarTrial[
 export function probeTrials(contrast: EarContrast): EarTrial[] {
   const rng = seededRng(hashSeed(`${contrast.id}|probe`));
   const ordered = [...heldOutClips(contrast)].sort((a, b) => hashSeed(`${contrast.id}|${a.key}`) - hashSeed(`${contrast.id}|${b.key}`) || (a.key < b.key ? -1 : 1));
-  // New voices first, and of those the ones with two real words: that is what a probe is for.
-  const rank = (c: EarClip) => (c.heldOut === "voice" ? 0 : 2) + (c.foil.real ? 0 : 1);
+  // New in both voice and word first, then new in one of them; among equals two real words before a mere spelling.
+  const trained = new Set(trainingClips(contrast).map((c) => c.word));
+  const rank = (c: EarClip) => (c.heldOut === "voice" && !trained.has(c.word) ? 0 : 2) + (c.foil.real ? 0 : 1);
   ordered.sort((a, b) => rank(a) - rank(b));
   const queues = usablePairs(ordered).map((pair) => {
     const [a, b] = pair.split("|");

@@ -1,0 +1,798 @@
+{
+  "version": 1,
+  "language": "en",
+  "source": "synthetic",
+  "contrasts": [
+    {
+      "id": "en.final-voicing",
+      "name": {
+        "vi": "Phụ âm cuối: bed và bet"
+      },
+      "categories": [
+        {
+          "id": "voiced",
+          "label": {
+            "vi": "cuối hữu thanh (d, z, g, v)"
+          }
+        },
+        {
+          "id": "voiceless",
+          "label": {
+            "vi": "cuối vô thanh (t, s, k, f)"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Ngoài âm mũi, tiếng Việt chỉ có p, t, c, ch ở cuối và không bật chúng ra. Tiếng Anh có thêm d, g, v, z ở cuối, và chính chỗ đó phân biệt nhiều từ."
+        },
+        "points": [
+          {
+            "category": "voiced",
+            "text": {
+              "vi": "bed, bag, prize: dây thanh còn rung khi khép âm cuối. Nguyên âm phía trước được kéo dài rõ rệt."
+            }
+          },
+          {
+            "category": "voiceless",
+            "text": {
+              "vi": "bet, back, price: âm cuối tắt gọn, dây thanh không rung. Nguyên âm phía trước ngắn hơn."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Đừng chỉ chờ phụ âm cuối vì nó thường rất nhẹ. Hãy nghe độ dài của nguyên âm: dài là bed, ngắn là bet."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "bed"
+            },
+            {
+              "word": "bet"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "side"
+            },
+            {
+              "word": "sight"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "ride"
+            },
+            {
+              "word": "right"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "bag"
+            },
+            {
+              "word": "back"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "seed"
+            },
+            {
+              "word": "seat"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "road"
+            },
+            {
+              "word": "wrote"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "leave"
+            },
+            {
+              "word": "leaf"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "save"
+            },
+            {
+              "word": "safe"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "prize"
+            },
+            {
+              "word": "price"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "eyes"
+            },
+            {
+              "word": "ice"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "rise"
+            },
+            {
+              "word": "rice"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "need"
+            },
+            {
+              "word": "neat"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "wide"
+            },
+            {
+              "word": "white"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "peas"
+            },
+            {
+              "word": "peace"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "build"
+            },
+            {
+              "word": "built"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "raise"
+            },
+            {
+              "word": "race"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    },
+    {
+      "id": "en.ih-ee",
+      "name": {
+        "vi": "ship và sheep"
+      },
+      "categories": [
+        {
+          "id": "ih",
+          "label": {
+            "vi": "ɪ như ship"
+          }
+        },
+        {
+          "id": "ee",
+          "label": {
+            "vi": "iː như sheep"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Tiếng Việt chỉ có một âm i. Hai âm tiếng Anh này khác nhau cả ở chất âm, không chỉ ở độ dài."
+        },
+        "points": [
+          {
+            "category": "ih",
+            "text": {
+              "vi": "ship: lưỡi thấp hơn và lùi hơn so với i, môi thả lỏng, âm ngắn. Nghe như nằm giữa i và ê của tiếng Việt."
+            }
+          },
+          {
+            "category": "ee",
+            "text": {
+              "vi": "sheep: lưỡi nâng cao ra trước, môi hơi dẹt như khi cười. Gần giống i trong \"đi\", kéo dài hơn."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe xem âm có pha chút ê không. Có pha ê là ship, i rõ và căng là sheep."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "ship"
+            },
+            {
+              "word": "sheep"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "sit"
+            },
+            {
+              "word": "seat"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "fill"
+            },
+            {
+              "word": "feel"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "hit"
+            },
+            {
+              "word": "heat"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "bit"
+            },
+            {
+              "word": "beat"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "rich"
+            },
+            {
+              "word": "reach"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "hill"
+            },
+            {
+              "word": "heel"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "slip"
+            },
+            {
+              "word": "sleep"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "lip"
+            },
+            {
+              "word": "leap"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "still"
+            },
+            {
+              "word": "steel"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "sick"
+            },
+            {
+              "word": "seek"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "chip"
+            },
+            {
+              "word": "cheap"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "pick"
+            },
+            {
+              "word": "peak"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "bin"
+            },
+            {
+              "word": "bean"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "mill"
+            },
+            {
+              "word": "meal"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "dip"
+            },
+            {
+              "word": "deep"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    },
+    {
+      "id": "en.th-t",
+      "name": {
+        "vi": "thin và tin"
+      },
+      "categories": [
+        {
+          "id": "th",
+          "label": {
+            "vi": "θ như thin"
+          }
+        },
+        {
+          "id": "t",
+          "label": {
+            "vi": "t như tin"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Chữ th tiếng Anh không đọc như th tiếng Việt. Ngược lại, âm t ở đầu từ tiếng Anh có bật hơi, gần giống th trong \"thi\"."
+        },
+        "points": [
+          {
+            "category": "th",
+            "text": {
+              "vi": "thin: đầu lưỡi chạm nhẹ vào răng trên, hơi thoát ra liên tục thành tiếng xì nhỏ. Không có tiếng bật."
+            }
+          },
+          {
+            "category": "t",
+            "text": {
+              "vi": "tin: đầu lưỡi chặn hơi ở lợi trên rồi bật ra. Gần giống th trong \"thi\" của tiếng Việt."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe đầu từ: tiếng xì nhẹ kéo dài là thin, tiếng bật là tin."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "thin"
+            },
+            {
+              "word": "tin"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "three"
+            },
+            {
+              "word": "tree"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "thought"
+            },
+            {
+              "word": "taught"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "thank"
+            },
+            {
+              "word": "tank"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "thick"
+            },
+            {
+              "word": "tick"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "thread"
+            },
+            {
+              "word": "tread"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "threw"
+            },
+            {
+              "word": "true"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "theme"
+            },
+            {
+              "word": "team"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "thigh"
+            },
+            {
+              "word": "tie"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "thorn"
+            },
+            {
+              "word": "torn"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "thrill"
+            },
+            {
+              "word": "trill"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "thrust"
+            },
+            {
+              "word": "trust"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    },
+    {
+      "id": "en.ae-e",
+      "name": {
+        "vi": "bad và bed"
+      },
+      "categories": [
+        {
+          "id": "ae",
+          "label": {
+            "vi": "æ như bad"
+          }
+        },
+        {
+          "id": "e",
+          "label": {
+            "vi": "ɛ như bed"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Tiếng Việt có âm e gần giống âm trong bed. Âm trong bad thì không có, nên người Việt hay nghe cả hai thành e."
+        },
+        "points": [
+          {
+            "category": "ae",
+            "text": {
+              "vi": "bad: hàm hạ thấp, miệng mở rộng sang hai bên. Âm nằm giữa a và e của tiếng Việt, thường dài hơn."
+            }
+          },
+          {
+            "category": "e",
+            "text": {
+              "vi": "bed: miệng mở vừa. Gần giống e trong \"me\", ngắn và gọn."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe độ mở của miệng: âm ngả về a là bad, e gọn là bed."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "man"
+            },
+            {
+              "word": "men"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "bad"
+            },
+            {
+              "word": "bed"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "sad"
+            },
+            {
+              "word": "said"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "sat"
+            },
+            {
+              "word": "set"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "pan"
+            },
+            {
+              "word": "pen"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "land"
+            },
+            {
+              "word": "lend"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "sand"
+            },
+            {
+              "word": "send"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "bat"
+            },
+            {
+              "word": "bet"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "gas"
+            },
+            {
+              "word": "guess"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "bag"
+            },
+            {
+              "word": "beg"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "track"
+            },
+            {
+              "word": "trek"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "tan"
+            },
+            {
+              "word": "ten"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "band"
+            },
+            {
+              "word": "bend"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "pat"
+            },
+            {
+              "word": "pet"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "mat"
+            },
+            {
+              "word": "met"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "cattle"
+            },
+            {
+              "word": "kettle"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    }
+  ]
+}

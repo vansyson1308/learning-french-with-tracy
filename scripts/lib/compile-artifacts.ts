@@ -48,6 +48,7 @@ import { validateEnglishFields } from "./english-fields";
 import { validateCjkPoolReadings } from "./cjk-readings/pool";
 import { compileFormsFiles } from "./forms";
 import { compileBridgeFiles, validateBridge } from "./bridge";
+import { compileEarFiles, validateEar } from "./ear-lab";
 import { compileHanVietFiles, validateHanViet } from "./hanviet";
 import { compileScriptPrimerFiles, validateScriptPrimers } from "./script-primer";
 import { compileContextCoverageReport, computeContextCoverage, contextGateErrors, contextGatePath, type ContextGate } from "./context-coverage";
@@ -612,6 +613,8 @@ export function validateAllSources(): string[] {
   errors.push(...validateHanViet());
   // P5h: the bridge files: every Han word decided, links with notes, readings against Unihan.
   errors.push(...validateBridge());
+  // P5g: the ear lab: explanations, word pairs, and every committed clip against its contrast.
+  errors.push(...validateEar());
   // P4b stage 4: every ja/zh/ko candidate-pool entry has a confirmed reading or a listed reason.
   errors.push(...validateCjkPoolReadings());
   // P4b stage 5: script primers (kana / tones / Hangul) against the plugins' own rules.
@@ -974,6 +977,8 @@ export function compileAllArtifacts(): CompiledArtifacts {
 
   // P5h: the bridge of each language (src/content/bridge/<lang>.json), read by its Vietnamese course's profile.
   files.push(...compileBridgeFiles());
+  // P5g: ear lab contrasts with enough clips (src/content/ear/<lang>-ear.json) and the report on all of them.
+  files.push(...compileEarFiles());
   // P5c: written forms per target language, read when the learner opens a text of their own.
   files.push(...compileFormsFiles(discoverTargets(loaded).filter((lang) => !isEvidenceOnlyTarget(lang, loaded) && !isTestOnlyTarget(lang, loaded))));
 

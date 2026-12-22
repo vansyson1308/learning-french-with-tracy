@@ -69,6 +69,9 @@ function artifactPathsFor(
     bridge: nativeCode === "vi" ? pick(`${root}/bridge/${code}.json`) : undefined,
     stories: pick(`${root}/stories/${nativePrefix}-stories.json`),
     storyAssets: pick(`${root}/stories/${code}-story-assets.ts`),
+    // P5g: the explanations compare with Vietnamese sounds, so only Vietnamese courses read them.
+    ear: nativeCode === "vi" ? pick(`${root}/ear/${code}-ear.json`) : undefined,
+    earAssets: nativeCode === "vi" ? pick(`${root}/ear/${code}-ear-assets.ts`) : undefined,
   };
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as CourseArtifactPaths;
 }
@@ -93,6 +96,8 @@ function deriveCapabilities(a: CourseArtifactPaths): CourseCapabilities {
     ...(has("examTracks") ? { exam: true } : {}),
     // P5b: emitted only when present (graded stories with their audio module).
     ...(has("stories") && has("storyAssets") ? { stories: true } : {}),
+    // P5g: emitted only when at least one contrast has enough clips.
+    ...(has("ear") && has("earAssets") ? { ear: true } : {}),
   };
 }
 
@@ -288,6 +293,8 @@ function renderArtifactModule(root: string, profile: CourseProfile): string {
   add("bridge", a.bridge);
   add("stories", a.stories);
   add("storyAssets", a.storyAssets, "STORY_SENTENCE_ASSETS");
+  add("ear", a.ear);
+  add("earAssets", a.earAssets, "EAR_CLIP_ASSETS");
   lines.push(`import type { CourseArtifacts } from "${importFrom(dir, "src/lib/content-registry")}";`, "");
   lines.push(`export const ARTIFACTS: CourseArtifacts = {${fields.length ? ` ${fields.join(", ")} ` : ""}};`, "");
   return lines.join("\n");

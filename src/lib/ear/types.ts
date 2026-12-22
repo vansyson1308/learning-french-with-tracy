@@ -31,8 +31,11 @@ export type EarContrast = {
   /** One screen: where tongue and breath go, against sounds the learner has. */
   explain: { intro: string; points: { category: string; text: string }[]; listenFor: string };
   synthetic: boolean;
-  /** What a held-out clip is new in; the result screen says exactly this and no more. */
-  probe: { voices: ("f" | "m")[]; words: boolean };
+  /**
+   * What the probe can speak for: the voices the learner never trained with, and how many of its questions have such a
+   * voice or a word that was not trained. The result screen says exactly this and no more.
+   */
+  probe: { voices: ("f" | "m")[]; questions: number; newVoice: number; newWord: number };
   clips: EarClip[];
 };
 

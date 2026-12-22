@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "language": "ko",
+  "source": "human",
+  "contrasts": [
+    {
+      "id": "ko.laryngeal",
+      "name": {
+        "vi": "Âm thường, âm căng, âm bật hơi"
+      },
+      "categories": [
+        {
+          "id": "plain",
+          "label": {
+            "vi": "âm thường"
+          }
+        },
+        {
+          "id": "tense",
+          "label": {
+            "vi": "âm căng"
+          }
+        },
+        {
+          "id": "aspirated",
+          "label": {
+            "vi": "âm bật hơi"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Tiếng Hàn chia ㄱ ㄷ ㅂ ㅈ thành ba loại: thường, căng và bật hơi. Tiếng Việt có âm gần giống loại căng và loại bật hơi. Loại thường thì không có âm nào giống hẳn."
+        },
+        "points": [
+          {
+            "category": "plain",
+            "text": {
+              "vi": "ㄱ ㄷ ㅂ ㅈ: cổ họng thả lỏng, một luồng hơi nhẹ thoát ra. Ở đầu câu, giọng bắt đầu thấp rồi mới lên."
+            }
+          },
+          {
+            "category": "tense",
+            "text": {
+              "vi": "ㄲ ㄸ ㅃ ㅉ: cổ họng siết lại, gần như không có hơi, nguyên âm bật ra ngay. ㄸ gần giống t trong \"ta\", ㄲ gần giống c trong \"ca\"."
+            }
+          },
+          {
+            "category": "aspirated",
+            "text": {
+              "vi": "ㅋ ㅌ ㅍ ㅊ: hơi bật mạnh, đặt tay trước miệng sẽ thấy gió. ㅌ gần giống th trong \"tha\". Giọng bắt đầu cao."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe hai thứ: có hơi sau phụ âm không, và giọng bắt đầu thấp hay cao. Có hơi mà giọng thấp là âm thường."
+        }
+      }
+    },
+    {
+      "id": "ko.s-ss",
+      "name": {
+        "vi": "ㅅ và ㅆ"
+      },
+      "categories": [
+        {
+          "id": "s",
+          "label": {
+            "vi": "ㅅ thường"
+          }
+        },
+        {
+          "id": "ss",
+          "label": {
+            "vi": "ㅆ căng"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Cả hai đều gần giống x trong \"xa\" của tiếng Việt, nên rất dễ nghe thành một. Đây là cặp khó: trong một nghiên cứu với người Việt, luyện nghe giúp được ít ở cặp này."
+        },
+        "points": [
+          {
+            "category": "s",
+            "text": {
+              "vi": "ㅅ: tiếng xì nhẹ, có chút hơi trước khi nguyên âm bắt đầu. Đầu lưỡi thả lỏng, giọng vào thấp."
+            }
+          },
+          {
+            "category": "ss",
+            "text": {
+              "vi": "ㅆ: tiếng xì mạnh và căng, nguyên âm vào ngay sau đó, không có hơi ở giữa. Cổ họng siết lại."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe chỗ nối giữa tiếng xì và nguyên âm: có chút hơi là ㅅ, vào thẳng nguyên âm là ㅆ."
+        }
+      }
+    },
+    {
+      "id": "ko.eo-o",
+      "name": {
+        "vi": "ㅓ và ㅗ"
+      },
+      "categories": [
+        {
+          "id": "eo",
+          "label": {
+            "vi": "ㅓ"
+          }
+        },
+        {
+          "id": "o",
+          "label": {
+            "vi": "ㅗ"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Hai nguyên âm này khác nhau trước hết ở môi. Trong phiên âm chữ Latinh chúng là eo và o, nên người mới học hay đọc lẫn."
+        },
+        "points": [
+          {
+            "category": "eo",
+            "text": {
+              "vi": "ㅓ: môi không tròn, miệng mở hơn, lưỡi lùi về sau. Âm nằm giữa ơ và o của tiếng Việt, không giống hẳn âm nào."
+            }
+          },
+          {
+            "category": "o",
+            "text": {
+              "vi": "ㅗ: môi tròn và chu ra, miệng khép hơn. Gần giống ô trong \"cô\"."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe xem âm có \"tròn môi\" như ô không. Nếu nghe mở và không tròn, đó là ㅓ."
+        }
+      }
+    }
+  ]
+}

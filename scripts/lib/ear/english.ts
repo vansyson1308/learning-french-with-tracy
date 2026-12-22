@@ -28,6 +28,10 @@ const LOOKUP: readonly Pairs[] = [
   },
 ];
 
+/** The reviewed pairs of one contrast, each word with its side. */
+export const englishPairs = (contrast: string): { category: string; word: string }[][] =>
+  LOOKUP.filter((t) => t.contrast === contrast).flatMap((t) => t.pairs.map((pair) => pair.map((word, i) => ({ category: t.categories[i]!, word }))));
+
 /**
  * Is a final consonant said as in the word alone? /t d/ change before a vowel or h (flap, linking) and before y (did you),
  * and vanish into a following t, d or th (bad day, said that). After n or l a /d/ is dropped before any consonant (send

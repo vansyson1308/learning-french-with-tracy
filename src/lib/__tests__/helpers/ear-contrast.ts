@@ -20,6 +20,6 @@ export function earContrast(categories: readonly string[] = ["a", "b"]): EarCont
   });
   return {
     id: "xx.made-up", name: "Made up", categories: categories.map((id) => ({ id, label: id })),
-    explain: { intro: "", points: [], listenFor: "" }, synthetic: false, probe: { voices: ["f", "m"], words: true }, clips,
+    explain: { intro: "", points: [], listenFor: "" }, synthetic: false, probe: { voices: ["f", "m"], questions: 24, newVoice: 12, newWord: 12 }, clips,
   };
 }

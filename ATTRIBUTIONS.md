@@ -314,6 +314,17 @@ Chinese course content for Vietnamese speakers by the Learning French with Tracy
 
 > P4d: clean-room authored; Vietnamese learner-facing text pending the D-10 review. The hand-chosen lexicon is recorded under original-lexicon-etl, its readings under cedict. HSK 3.0 levels (ivankra/hsk30) are a build-time anchor only. Ships under the repository's MIT grant like the other course packs.
 
+## Learning French with Tracy — authored ear lab (contrasts, explanations, word pairs)
+
+- **License:** MIT
+- **Source:** https://github.com/vansyson1308/learning-french-with-tracy
+- **What:** authored listening contrasts with Vietnamese explanations and word pairs
+- **Retrieved:** 2026-12-22
+
+Ear lab contrasts, explanations and word pairs authored by the Learning French with Tracy project.
+
+> P5g: no pair list or phonetics text was copied. The recordings and synthetic clips under assets/audio/<lang>-ear/ have sources of their own: the corpus for recordings of people, the voice model for synthetic ones.
+
 ## Learning French with Tracy — authored en-vi course (English for Vietnamese speakers)
 
 - **License:** MIT
