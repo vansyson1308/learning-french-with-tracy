@@ -2382,6 +2382,16 @@ export const examTaskSchema = z.strictObject({
    */
   pointsPerField: z.literal(true).optional(),
   /**
+   * P5k: a conversation that earns a share for every scored turn answered at
+   * the first try; without it one refused turn costs the whole conversation.
+   */
+  pointsPerTurn: z.literal(true).optional(),
+  /**
+   * P5k: a message of fewer words than this earns nothing (DELF A1: 19 words
+   * or fewer get 0). Words are counted as the exam counts them, between spaces.
+   */
+  noPointsBelowWords: z.number().int().min(2).optional(),
+  /**
    * Listening parts with their own play count (QC 2026-10-29 §1.4: Goethe
    * Hören Teil 2 is heard once); otherwise the section's playsPerRecording.
    */
