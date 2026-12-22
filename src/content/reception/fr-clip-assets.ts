@@ -190,7 +190,7 @@ export const RECEPTION_CLIP_ASSETS: Record<string, number> = {
   "fr.clip.delf_a_h4_02": require("../../../assets/audio/fr-reception/b4297e0d73b28fa5de8d.mp3"),
   "fr.clip.delf_a_h4_03": require("../../../assets/audio/fr-reception/8a06dc11b4a4884417ae.mp3"),
   "fr.clip.delf_a_h4_04": require("../../../assets/audio/fr-reception/caa30baef827b9d0c7e1.mp3"),
-  "fr.clip.delf_a_h5": require("../../../assets/audio/fr-reception/12d2c2eec1ae2ed556e9.mp3"),
+  "fr.clip.delf_a_h5": require("../../../assets/audio/fr-reception/86707f4a88504dbb24df.mp3"),
   "fr.clip.delf_b_h1": require("../../../assets/audio/fr-reception/ac4b9165c952c8c1161e.mp3"),
   "fr.clip.delf_b_h2": require("../../../assets/audio/fr-reception/d18375e8597317b054b2.mp3"),
   "fr.clip.delf_b_h3": require("../../../assets/audio/fr-reception/7ee9770c3ac4d957aee0.mp3"),
