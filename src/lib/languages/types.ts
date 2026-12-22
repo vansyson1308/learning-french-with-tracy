@@ -127,6 +127,19 @@ export type UtteranceFrame = {
   finals?: readonly string[];
 };
 
+/**
+ * What a learner says when a partner's line was not understood. Asking again is part of A1 conversation (repetition,
+ * a slower rate, rephrasing), so it is a support move, like the two buttons on the screen, and never an answer.
+ * Whole utterances only; `polite` may stand around the phrases. Absent: only the buttons ask.
+ */
+export type RepairPhrases = {
+  /** Say it again. */
+  again: readonly string[];
+  /** Slower, or not understood: the simpler wording where the scenario has one. */
+  simpler: readonly string[];
+  polite: readonly string[];
+};
+
 export type LanguageRules = {
   /** ISO 639-1 code ("fr", "vi", …). */
   code: string;
@@ -168,6 +181,7 @@ export type LanguageRules = {
    * that opens with no contradicts it, whatever stands behind (아니요, 처음 왔어요). Absent = not checked.
    */
   yesNo?: { yes: readonly string[]; no: readonly string[] };
+  repair?: RepairPhrases;
   /** Answer-key review pass 2: the optional frame of a whole spoken answer. Absent = the variant exactly. */
   utteranceFrame?: UtteranceFrame;
   /** Device TTS locale (BCP-47). */

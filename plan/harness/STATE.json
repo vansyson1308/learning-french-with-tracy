@@ -3,12 +3,15 @@
   "goal": "v1.0 candidate: 9 courses from Vietnamese at A1, the P5 features and the four evidence-based breakthroughs of plan/11-BREAKTHROUGHS.md; then the A2 level (v1.1).",
   "updated": "2026-12-22",
   "current": {
-    "id": "P4e",
-    "branch": "phase-4/ko-vi",
+    "id": "P5h",
+    "branch": "phase-5/language-bridge",
     "next": [
-      "Last recheck of the ko answer keys (refix-d): apply its findings in content/ko/_drafts/_generators, promote, golden --update, add content/ko/_drafts/review/{findings,decisions,answers}/refix-d.jsonl; then fill content/ko/REVIEW-AI.md and plan/reports/P4e-ko-vi.md",
-      "gates.sh full and web, PR from phase-4/ko-vi, ready, wait, merge, confirm main; state.ts done P4e; dream",
-      "Then in this order, each on its pushed branch: phase-5/ear-source (P5g session A: refuter findings, PR, dispatch probe then extract for ko and zh), phase-5/language-bridge (P5h: merge main, recompile, gates, refuter, PR), phase-5/fsrs-visible (P5a: refuter findings, gates, PR), phase-5/story-retrieval (P5i, in work), phase-4/pt-vi (P3d-pt: voice decision, lexicon, units in work)"
+      "P5h: the pull request from phase-5/language-bridge: wait for every check, merge, confirm main",
+      "P5a: phase-5/fsrs-visible (reviewed, gates green): merge main, gates full and web, PR, merge",
+      "P5g: phase-5/ear-source (review findings fixed in d989c222): merge main, gates, PR, merge; then dispatch the ear source workflow, probe ko, zh, en, check pinMatches, extract ko (zh only when licenceSettled)",
+      "P5i: phase-5/story-retrieval (refuter findings fixed, plan/reports/P5i.md): merge main, gates full and web, PR",
+      "P5c: phase-5/importer (in work, stacked on P5i). P5j: phase-5/self-trial (in work, stacked on P5i). P3d-pt: phase-4/pt-vi (all lessons and tests staged; the D-10 review runs, findings in content/pt/_drafts/review/findings; plan/authoring/pt-plan.md)",
+      "Then P5e, P5j, P5f, P5d, P6a and release/V1_ACCEPTANCE.md"
     ]
   },
   "queue": [
@@ -16,19 +19,19 @@
       "id": "P4e",
       "title": "ko-vi and the TOPIK I track",
       "prompt": "plan/prompts/P4e-ko-vi-topik.md",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "P5g",
       "title": "Phòng luyện tai: many human voices, trained by contrast",
       "prompt": "plan/prompts/P5g-ear-lab.md",
-      "status": "todo"
+      "status": "in_progress"
     },
     {
       "id": "P5h",
       "title": "Cầu ngôn ngữ: Hán-Việt and cognate bridge across courses",
       "prompt": "plan/prompts/P5h-language-bridge.md",
-      "status": "todo",
+      "status": "in_progress",
       "after": [
         "P4e"
       ]
@@ -37,19 +40,19 @@
       "id": "P3d-pt",
       "title": "pt-vi (D-12 variety rule)",
       "prompt": "plan/prompts/P3d-author-course-vi.md",
-      "status": "todo"
+      "status": "in_progress"
     },
     {
       "id": "P5a",
       "title": "FSRS made visible",
       "prompt": "plan/prompts/P5a-fsrs-visible.md",
-      "status": "todo"
+      "status": "in_progress"
     },
     {
       "id": "P5i",
       "title": "Truyện là ôn tập: retrieval inside stories, typed encounters",
       "prompt": "plan/prompts/P5i-story-retrieval.md",
-      "status": "todo",
+      "status": "in_progress",
       "after": [
         "P5a"
       ]
@@ -58,7 +61,7 @@
       "id": "P5c",
       "title": "Own-text importer",
       "prompt": "plan/prompts/P5c-own-text-importer.md",
-      "status": "todo"
+      "status": "in_progress"
     },
     {
       "id": "P5e",

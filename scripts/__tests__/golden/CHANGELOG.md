@@ -1560,6 +1560,60 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/packs/ko-vi.json
 - compile: changed  src/content/writing/ko-writing.json
 
+## 2026-12-22 — P5h: findings of the two link reviewers (93), one word's reading in the Japanese table, three Spanish and German example sentences
+
+- compile: changed  content/hanviet/REVIEW.md
+- compile: changed  content/reports/de/lexicon-quality.json
+- compile: changed  content/reports/es/lexicon-quality.json
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/hanviet/ja.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/de-en-index.json
+- compile: changed  src/content/lexicon/de-en-web-fallback.json
+- compile: changed  src/content/lexicon/de-index.json
+- compile: changed  src/content/lexicon/de-web-fallback.json
+- compile: changed  src/content/lexicon/es-en-index.json
+- compile: changed  src/content/lexicon/es-en-web-fallback.json
+- compile: changed  src/content/lexicon/es-index.json
+- compile: changed  src/content/lexicon/es-web-fallback.json
+- compile: changed  src/content/writing/de-writing.json
+- compile: new      src/content/bridge/de.json
+- compile: new      src/content/bridge/es.json
+- compile: new      src/content/bridge/fr.json
+- compile: new      src/content/bridge/it.json
+- compile: new      src/content/bridge/ja.json
+- compile: new      src/content/bridge/ko.json
+- compile: new      src/content/bridge/zh.json
+- compile: new      lexicon-db:de-en:de-en-lexicon-v3-89e422f5d0e35462.db
+- compile: new      lexicon-db:de:de-lexicon-v3-e6005bd47764396d.db
+- compile: new      lexicon-db:es-en:es-en-lexicon-v3-022d50e94512d6fd.db
+- compile: new      lexicon-db:es:es-lexicon-v3-a971e19f3e6cb31c.db
+- compile: missing  lexicon-db:de-en:de-en-lexicon-v3-c8515df28bdf3c65.db
+- compile: missing  lexicon-db:de:de-lexicon-v3-1151654113acceb4.db
+- compile: missing  lexicon-db:es-en:es-en-lexicon-v3-331e4292c6bb6e25.db
+- compile: missing  lexicon-db:es:es-lexicon-v3-5fde8895e73ea664.db
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — P5h: the independent audit of the word links (12 findings)
+
+- compile: changed  src/content/bridge/de.json
+- compile: changed  src/content/bridge/es.json
+- compile: changed  src/content/bridge/fr.json
+- compile: changed  src/content/bridge/it.json
+- compile: changed  src/content/bridge/ja.json
+- compile: changed  src/content/bridge/ko.json
+- compile: changed  src/content/bridge/zh.json
 ## 2026-12-22 — P4e ko-vi: speech items and scenarios after the second review pass
 
 - compile: changed  src/content/assessment/ko-checkpoints.json
@@ -1638,3 +1692,54 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — ko: answer-key recheck refix-d, the two interview answers kept apart
 
 - compile: changed  src/content/interaction/ko-scenarios.json
+
+## 2026-12-22 — bridge: merge of the final ko-vi course
+
+- compile: changed  content/hanviet/REVIEW.md
+- compile: changed  content/reports/de/lexicon-quality.json
+- compile: changed  content/reports/es/lexicon-quality.json
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/hanviet/ja.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/de-en-index.json
+- compile: changed  src/content/lexicon/de-en-web-fallback.json
+- compile: changed  src/content/lexicon/de-index.json
+- compile: changed  src/content/lexicon/de-web-fallback.json
+- compile: changed  src/content/lexicon/es-en-index.json
+- compile: changed  src/content/lexicon/es-en-web-fallback.json
+- compile: changed  src/content/lexicon/es-index.json
+- compile: changed  src/content/lexicon/es-web-fallback.json
+- compile: changed  src/content/writing/de-writing.json
+- compile: new      src/content/bridge/de.json
+- compile: new      src/content/bridge/es.json
+- compile: new      src/content/bridge/fr.json
+- compile: new      src/content/bridge/it.json
+- compile: new      src/content/bridge/ja.json
+- compile: new      src/content/bridge/ko.json
+- compile: new      src/content/bridge/zh.json
+- compile: new      lexicon-db:de-en:de-en-lexicon-v3-89e422f5d0e35462.db
+- compile: new      lexicon-db:de:de-lexicon-v3-e6005bd47764396d.db
+- compile: new      lexicon-db:es-en:es-en-lexicon-v3-022d50e94512d6fd.db
+- compile: new      lexicon-db:es:es-lexicon-v3-a971e19f3e6cb31c.db
+- compile: missing  lexicon-db:de-en:de-en-lexicon-v3-c8515df28bdf3c65.db
+- compile: missing  lexicon-db:de:de-lexicon-v3-1151654113acceb4.db
+- compile: missing  lexicon-db:es-en:es-en-lexicon-v3-331e4292c6bb6e25.db
+- compile: missing  lexicon-db:es:es-lexicon-v3-5fde8895e73ea664.db
+
+## 2026-12-22 — bridge: refuter findings (tone rules state their condition, near pairs need one part of speech, source registered)
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/bridge/de.json
+- compile: changed  src/content/bridge/es.json
+- compile: changed  src/content/bridge/fr.json
+- compile: changed  src/content/bridge/it.json
+- compile: changed  src/content/bridge/ja.json
+- compile: changed  src/content/bridge/zh.json

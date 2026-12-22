@@ -46,6 +46,7 @@ import { examTrackPaths } from "./exam-bank";
 import { compileDailyWordsArtifact, deriveSyllabus, loadLaterSyllabus, loadSyllabus, loadTopicUnits, validateLaterSyllabus, validateSyllabusData, validateTopicUnits } from "./syllabus";
 import { validateEnglishFields } from "./english-fields";
 import { validateCjkPoolReadings } from "./cjk-readings/pool";
+import { compileBridgeFiles, validateBridge } from "./bridge";
 import { compileHanVietFiles, validateHanViet } from "./hanviet";
 import { compileScriptPrimerFiles, validateScriptPrimers } from "./script-primer";
 import { compileContextCoverageReport, computeContextCoverage, contextGateErrors, contextGatePath, type ContextGate } from "./context-coverage";
@@ -608,6 +609,8 @@ export function validateAllSources(): string[] {
   errors.push(...validateEnglishFields());
   // P4b stage 2 (QC 2026-11-03 §2): Hán-Việt tables against Unihan.
   errors.push(...validateHanViet());
+  // P5h: the bridge files: every Han word decided, links with notes, readings against Unihan.
+  errors.push(...validateBridge());
   // P4b stage 4: every ja/zh/ko candidate-pool entry has a confirmed reading or a listed reason.
   errors.push(...validateCjkPoolReadings());
   // P4b stage 5: script primers (kana / tones / Hangul) against the plugins' own rules.
@@ -967,6 +970,9 @@ export function compileAllArtifacts(): CompiledArtifacts {
       (dbsByRoot[root] ??= {})[dbPlan.assetPrefix] = { name: dbPlan.name, contentHash: dbPlan.contentHash };
     }
   }
+
+  // P5h: the bridge of each language (src/content/bridge/<lang>.json), read by its Vietnamese course's profile.
+  files.push(...compileBridgeFiles());
 
   // P1b: course profiles, id registries, per-course artifact modules, db
   // assets and flags — derived from everything emitted above, once for the

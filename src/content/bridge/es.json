@@ -1,0 +1,1881 @@
+{
+  "generator": "scripts/compile-content.ts",
+  "language": "es",
+  "from": "en",
+  "links": {
+    "es:w:hola": {
+      "match": "same",
+      "pos": "same",
+      "word": "hello",
+      "enId": "en:w:hello",
+      "sense": "xin chào; a lô"
+    },
+    "es:w:cafe": {
+      "match": "same",
+      "pos": "same",
+      "word": "coffee",
+      "enId": "en:w:coffee",
+      "sense": "cà phê"
+    },
+    "es:w:te": {
+      "match": "same",
+      "pos": "same",
+      "word": "tea",
+      "enId": "en:w:tea",
+      "sense": "trà"
+    },
+    "es:w:fruta": {
+      "match": "same",
+      "pos": "same",
+      "word": "fruit",
+      "enId": "en:w:fruit",
+      "sense": "hoa quả, trái cây"
+    },
+    "es:w:jugo": {
+      "match": "same",
+      "pos": "same",
+      "word": "juice",
+      "enId": "en:w:juice",
+      "sense": "nước ép"
+    },
+    "es:w:sopa": {
+      "match": "same",
+      "pos": "same",
+      "word": "soup",
+      "enId": "en:w:soup",
+      "sense": "súp, canh",
+      "note": "sopa là súp, canh; xà phòng (soap) là jabón."
+    },
+    "es:w:hotel": {
+      "match": "same",
+      "pos": "same",
+      "word": "hotel",
+      "enId": "en:w:hotel",
+      "sense": "khách sạn"
+    },
+    "es:w:aeropuerto": {
+      "match": "same",
+      "pos": "same",
+      "word": "airport",
+      "enId": "en:w:airport",
+      "sense": "sân bay"
+    },
+    "es:w:tren": {
+      "match": "same",
+      "pos": "same",
+      "word": "train",
+      "enId": "en:w:train",
+      "sense": "tàu hỏa; (động từ) đào tạo"
+    },
+    "es:w:calle": {
+      "match": "false",
+      "pos": "different",
+      "word": "call",
+      "enId": "en:w:call",
+      "sense": "gọi; (danh từ) cuộc gọi",
+      "note": "calle là đường phố; gọi điện (call) là llamar."
+    },
+    "es:w:museo": {
+      "match": "same",
+      "pos": "same",
+      "word": "museum",
+      "enId": "en:w:museum",
+      "sense": "bảo tàng"
+    },
+    "es:w:ciudad": {
+      "match": "same",
+      "pos": "same",
+      "word": "city",
+      "enId": "en:w:city",
+      "sense": "thành phố"
+    },
+    "es:w:estacion": {
+      "match": "same",
+      "pos": "same",
+      "word": "station",
+      "enId": "en:w:station",
+      "sense": "nhà ga"
+    },
+    "es:w:taxi": {
+      "match": "same",
+      "pos": "same",
+      "word": "taxi",
+      "enId": "en:w:taxi",
+      "sense": "taxi"
+    },
+    "es:w:mapa": {
+      "match": "same",
+      "pos": "same",
+      "word": "map",
+      "enId": "en:w:map",
+      "sense": "bản đồ"
+    },
+    "es:w:madre": {
+      "match": "same",
+      "pos": "same",
+      "word": "mother",
+      "enId": "en:w:mother",
+      "sense": "mẹ"
+    },
+    "es:w:padre": {
+      "match": "same",
+      "pos": "same",
+      "word": "father",
+      "enId": "en:w:father",
+      "sense": "bố"
+    },
+    "es:w:bebe": {
+      "match": "same",
+      "pos": "same",
+      "word": "baby",
+      "enId": "en:w:baby",
+      "sense": "em bé"
+    },
+    "es:w:familia": {
+      "match": "same",
+      "pos": "same",
+      "word": "family",
+      "enId": "en:w:family",
+      "sense": "gia đình"
+    },
+    "es:w:mercado": {
+      "match": "same",
+      "pos": "same",
+      "word": "market",
+      "enId": "en:w:market",
+      "sense": "chợ"
+    },
+    "es:w:dinero": {
+      "match": "false",
+      "pos": "same",
+      "word": "dinner",
+      "enId": "en:w:dinner",
+      "sense": "bữa tối",
+      "note": "dinero là tiền; bữa tối (dinner) là cena."
+    },
+    "es:w:precio": {
+      "match": "same",
+      "pos": "same",
+      "word": "price",
+      "enId": "en:w:price",
+      "sense": "giá"
+    },
+    "es:w:caro": {
+      "match": "false",
+      "pos": "different",
+      "word": "car",
+      "enId": "en:w:car",
+      "sense": "ô tô",
+      "note": "caro là đắt; ô tô (car) là coche, auto hoặc carro (rr)."
+    },
+    "es:w:calor": {
+      "match": "false",
+      "pos": "same",
+      "word": "color",
+      "enId": "en:w:color",
+      "sense": "màu",
+      "note": "calor là cái nóng; màu (color) là color, giống tiếng Anh."
+    },
+    "es:w:oficina": {
+      "match": "same",
+      "pos": "same",
+      "word": "office",
+      "enId": "en:w:office",
+      "sense": "văn phòng"
+    },
+    "es:w:escuela": {
+      "match": "same",
+      "pos": "same",
+      "word": "school",
+      "enId": "en:w:school",
+      "sense": "trường học"
+    },
+    "es:w:clase": {
+      "match": "same",
+      "pos": "same",
+      "word": "class",
+      "enId": "en:w:class",
+      "sense": "lớp học"
+    },
+    "es:w:doctora": {
+      "match": "same",
+      "pos": "same",
+      "word": "doctor",
+      "enId": "en:w:doctor",
+      "sense": "bác sĩ"
+    },
+    "es:w:estudiante": {
+      "match": "same",
+      "pos": "same",
+      "word": "student",
+      "enId": "en:w:student",
+      "sense": "học sinh, sinh viên"
+    },
+    "es:w:estudiante-noun": {
+      "match": "same",
+      "pos": "same",
+      "word": "student",
+      "enId": "en:w:student",
+      "sense": "học sinh, sinh viên"
+    },
+    "es:w:libro": {
+      "match": "false",
+      "pos": "same",
+      "word": "library",
+      "enId": "en:w:library",
+      "sense": "thư viện",
+      "note": "libro là cuốn sách; thư viện (library) là biblioteca."
+    },
+    "es:w:computadora": {
+      "match": "same",
+      "pos": "same",
+      "word": "computer",
+      "enId": "en:w:computer",
+      "sense": "máy tính"
+    },
+    "es:w:examen": {
+      "match": "same",
+      "pos": "same",
+      "word": "exam",
+      "enId": "en:w:exam",
+      "sense": "kỳ thi"
+    },
+    "es:w:mano": {
+      "match": "false",
+      "pos": "same",
+      "word": "man",
+      "enId": "en:w:man",
+      "sense": "người đàn ông",
+      "note": "mano là bàn tay; người đàn ông (man) là hombre."
+    },
+    "es:w:hospital": {
+      "match": "same",
+      "pos": "same",
+      "word": "hospital",
+      "enId": "en:w:hospital",
+      "sense": "bệnh viện"
+    },
+    "es:w:medico": {
+      "match": "false",
+      "pos": "same",
+      "word": "medicine",
+      "enId": "en:w:medicine",
+      "sense": "thuốc",
+      "note": "médico là bác sĩ; thuốc (medicine) là medicina."
+    },
+    "es:w:medicina": {
+      "match": "same",
+      "pos": "same",
+      "word": "medicine",
+      "enId": "en:w:medicine",
+      "sense": "thuốc"
+    },
+    "es:w:dolor": {
+      "match": "false",
+      "pos": "same",
+      "word": "dollar",
+      "enId": "en:w:dollar",
+      "sense": "đô la",
+      "note": "dolor là cơn đau; đô la (dollar) là dólar."
+    },
+    "es:w:fiebre": {
+      "match": "same",
+      "pos": "same",
+      "word": "fever",
+      "enId": "en:w:fever",
+      "sense": "sốt"
+    },
+    "es:w:decir": {
+      "match": "false",
+      "pos": "same",
+      "word": "decide",
+      "enId": "en:w:decide",
+      "sense": "quyết định",
+      "note": "decir là nói, bảo; quyết định (decide) là decidir."
+    },
+    "es:w:dia": {
+      "match": "same",
+      "pos": "same",
+      "word": "day",
+      "enId": "en:w:day",
+      "sense": "ngày"
+    },
+    "es:w:tiempo": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "time",
+      "enId": "en:w:time",
+      "sense": "thời gian; lần; giờ",
+      "note": "tiempo còn là thời tiết; \"mấy lần\" dùng vez, \"mấy giờ\" dùng hora."
+    },
+    "es:w:nuevo": {
+      "match": "same",
+      "pos": "same",
+      "word": "new",
+      "enId": "en:w:new",
+      "sense": "mới"
+    },
+    "es:w:mucho": {
+      "match": "same",
+      "pos": "same",
+      "word": "much",
+      "enId": "en:w:much",
+      "sense": "nhiều (không đếm được)",
+      "note": "mucho dùng cả khi đếm được: muchos libros (nhiều sách)."
+    },
+    "es:w:noche": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "night",
+      "enId": "en:w:night",
+      "sense": "đêm",
+      "note": "noche gồm cả buổi tối, từ lúc trời tối; night thường chỉ ban đêm."
+    },
+    "es:w:momento": {
+      "match": "same",
+      "pos": "same",
+      "word": "moment",
+      "enId": "en:w:moment",
+      "sense": "lát, khoảnh khắc"
+    },
+    "es:w:problema": {
+      "match": "same",
+      "pos": "same",
+      "word": "problem",
+      "enId": "en:w:problem",
+      "sense": "vấn đề"
+    },
+    "es:w:hora": {
+      "match": "same",
+      "pos": "same",
+      "word": "hour",
+      "enId": "en:w:hour",
+      "sense": "giờ, tiếng đồng hồ"
+    },
+    "es:w:importar": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "important",
+      "enId": "en:w:important",
+      "sense": "quan trọng",
+      "note": "importar là động từ \"quan trọng\", cũng là \"nhập khẩu\"; tính từ là importante."
+    },
+    "es:w:contar": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "count",
+      "enId": "en:w:count",
+      "sense": "đếm",
+      "note": "contar là đếm, và cả kể: contar una historia (kể chuyện)."
+    },
+    "es:w:entrar": {
+      "match": "same",
+      "pos": "different",
+      "word": "entrance",
+      "enId": "en:w:entrance",
+      "sense": "lối vào",
+      "note": "entrar là động từ \"đi vào\"; lối vào (entrance) là entrada."
+    },
+    "es:w:usar": {
+      "match": "same",
+      "pos": "same",
+      "word": "use",
+      "enId": "en:w:use",
+      "sense": "sử dụng"
+    },
+    "es:w:realmente": {
+      "match": "same",
+      "pos": "same",
+      "word": "really",
+      "enId": "en:w:really",
+      "sense": "thật sự, thật à"
+    },
+    "es:w:razon": {
+      "match": "same",
+      "pos": "same",
+      "word": "reason",
+      "enId": "en:w:reason",
+      "sense": "lý do"
+    },
+    "es:w:persona": {
+      "match": "same",
+      "pos": "same",
+      "word": "person",
+      "enId": "en:w:person",
+      "sense": "người"
+    },
+    "es:w:policia": {
+      "match": "same",
+      "pos": "same",
+      "word": "police",
+      "enId": "en:w:police",
+      "sense": "cảnh sát"
+    },
+    "es:w:minuto": {
+      "match": "same",
+      "pos": "same",
+      "word": "minute",
+      "enId": "en:w:minute",
+      "sense": "phút"
+    },
+    "es:w:son": {
+      "match": "false",
+      "pos": "same",
+      "word": "son",
+      "enId": "en:w:son",
+      "sense": "con trai",
+      "note": "son là một điệu nhạc Cuba; con trai (son) là hijo."
+    },
+    "es:w:parte": {
+      "match": "same",
+      "pos": "same",
+      "word": "part",
+      "enId": "en:w:part",
+      "sense": "phần, bộ phận"
+    },
+    "es:w:todavia": {
+      "match": "false",
+      "pos": "same",
+      "word": "today",
+      "enId": "en:w:today",
+      "sense": "hôm nay",
+      "note": "todavía là vẫn, vẫn chưa; hôm nay (today) là hoy."
+    },
+    "es:w:pagar": {
+      "match": "same",
+      "pos": "same",
+      "word": "pay",
+      "enId": "en:w:pay",
+      "sense": "trả tiền"
+    },
+    "es:w:partir": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "part",
+      "enId": "en:w:part",
+      "sense": "phần, bộ phận",
+      "note": "partir là động từ: chia, cắt, hoặc khởi hành; phần (part) là parte."
+    },
+    "es:w:mover": {
+      "match": "same",
+      "pos": "same",
+      "word": "move",
+      "enId": "en:w:move",
+      "sense": "di chuyển",
+      "note": "mover là làm di chuyển; chuyển nhà là mudarse."
+    },
+    "es:w:importante": {
+      "match": "same",
+      "pos": "same",
+      "word": "important",
+      "enId": "en:w:important",
+      "sense": "quan trọng"
+    },
+    "es:w:papar": {
+      "match": "false",
+      "pos": "different",
+      "word": "paper",
+      "enId": "en:w:paper",
+      "sense": "giấy",
+      "note": "papar là húp, nuốt chửng (từ hiếm); giấy (paper) là papel."
+    },
+    "es:w:tocar": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "touch",
+      "enId": "en:w:touch",
+      "sense": "chạm vào",
+      "note": "tocar là chạm, còn là chơi nhạc cụ: tocar la guitarra."
+    },
+    "es:w:dificil": {
+      "match": "same",
+      "pos": "same",
+      "word": "difficult",
+      "enId": "en:w:difficult",
+      "sense": "khó"
+    },
+    "es:w:recibir": {
+      "match": "same",
+      "pos": "same",
+      "word": "receive",
+      "enId": "en:w:receive",
+      "sense": "nhận"
+    },
+    "es:w:doctor": {
+      "match": "same",
+      "pos": "same",
+      "word": "doctor",
+      "enId": "en:w:doctor",
+      "sense": "bác sĩ"
+    },
+    "es:w:cuenta": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "account",
+      "enId": "en:w:account",
+      "sense": "tài khoản",
+      "note": "cuenta là tài khoản, còn là hóa đơn ở nhà hàng: la cuenta, por favor."
+    },
+    "es:w:librar": {
+      "match": "false",
+      "pos": "different",
+      "word": "library",
+      "enId": "en:w:library",
+      "sense": "thư viện",
+      "note": "librar là giải thoát hoặc được nghỉ làm; thư viện (library) là biblioteca."
+    },
+    "es:w:numero": {
+      "match": "same",
+      "pos": "same",
+      "word": "number",
+      "enId": "en:w:number",
+      "sense": "số"
+    },
+    "es:w:historia": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "story",
+      "enId": "en:w:story",
+      "sense": "câu chuyện",
+      "note": "historia là câu chuyện, và cả lịch sử."
+    },
+    "es:w:idear": {
+      "match": "same",
+      "pos": "different",
+      "word": "idea",
+      "enId": "en:w:idea",
+      "sense": "ý tưởng, ý kiến",
+      "note": "idear là động từ \"nghĩ ra\"; danh từ ý tưởng cũng viết là idea."
+    },
+    "es:w:formar": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "form",
+      "enId": "en:w:form",
+      "sense": "mẫu đơn; (động từ) tạo thành",
+      "note": "formar là tạo thành (to form), đào tạo; mẫu đơn (a form) là formulario."
+    },
+    "es:w:idea": {
+      "match": "same",
+      "pos": "same",
+      "word": "idea",
+      "enId": "en:w:idea",
+      "sense": "ý tưởng, ý kiến"
+    },
+    "es:w:beber": {
+      "match": "false",
+      "pos": "different",
+      "word": "beer",
+      "enId": "en:w:beer",
+      "sense": "bia",
+      "note": "beber là uống, uống gì cũng được; bia (beer) là cerveza."
+    },
+    "es:w:armar": {
+      "match": "false",
+      "pos": "different",
+      "word": "arm",
+      "enId": "en:w:arm",
+      "sense": "cánh tay",
+      "note": "armar là lắp ráp hoặc trang bị; cánh tay (arm) là brazo.",
+      "ask": false
+    },
+    "es:w:telefono": {
+      "match": "same",
+      "pos": "same",
+      "word": "phone",
+      "enId": "en:w:phone",
+      "sense": "điện thoại"
+    },
+    "es:w:salvar": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "save",
+      "enId": "en:w:save",
+      "sense": "cứu; tiết kiệm; lưu",
+      "note": "salvar là cứu như save a life; tiết kiệm tiền là ahorrar, lưu tệp là guardar."
+    },
+    "es:w:posible": {
+      "match": "same",
+      "pos": "same",
+      "word": "possible",
+      "enId": "en:w:possible",
+      "sense": "có thể"
+    },
+    "es:w:plan": {
+      "match": "same",
+      "pos": "same",
+      "word": "plan",
+      "enId": "en:w:plan",
+      "sense": "kế hoạch; (động từ) lên kế hoạch"
+    },
+    "es:w:forma": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "form",
+      "enId": "en:w:form",
+      "sense": "mẫu đơn; hình dạng, hình thức",
+      "note": "forma là hình dạng, cách làm; mẫu đơn (form) là formulario."
+    },
+    "es:w:orden": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "order",
+      "enId": "en:w:order",
+      "sense": "mệnh lệnh; thứ tự; gọi món",
+      "note": "orden là mệnh lệnh hoặc thứ tự; gọi món (order) là pedir."
+    },
+    "es:w:prometer": {
+      "match": "same",
+      "pos": "same",
+      "word": "promise",
+      "enId": "en:w:promise",
+      "sense": "hứa"
+    },
+    "es:w:foto": {
+      "match": "same",
+      "pos": "same",
+      "word": "photo",
+      "enId": "en:w:photo",
+      "sense": "ảnh"
+    },
+    "es:w:decidir": {
+      "match": "same",
+      "pos": "same",
+      "word": "decide",
+      "enId": "en:w:decide",
+      "sense": "quyết định"
+    },
+    "es:w:perfecto": {
+      "match": "same",
+      "pos": "same",
+      "word": "perfect",
+      "enId": "en:w:perfect",
+      "sense": "hoàn hảo"
+    },
+    "es:w:dolar": {
+      "match": "same",
+      "pos": "same",
+      "word": "dollar",
+      "enId": "en:w:dollar",
+      "sense": "đô la"
+    },
+    "es:w:millon": {
+      "match": "same",
+      "pos": "same",
+      "word": "million",
+      "enId": "en:w:million",
+      "sense": "một triệu"
+    },
+    "es:w:simplemente": {
+      "match": "same",
+      "pos": "different",
+      "word": "simple",
+      "enId": "en:w:simple",
+      "sense": "đơn giản",
+      "note": "simplemente là trạng từ \"đơn giản là\"; tính từ đơn giản là simple."
+    },
+    "es:w:cara": {
+      "match": "false",
+      "pos": "same",
+      "word": "car",
+      "enId": "en:w:car",
+      "sense": "ô tô",
+      "note": "cara là khuôn mặt; ô tô (car) là coche, auto hoặc carro (rr)."
+    },
+    "es:w:diferente": {
+      "match": "same",
+      "pos": "same",
+      "word": "different",
+      "enId": "en:w:different",
+      "sense": "khác"
+    },
+    "es:w:mensaje": {
+      "match": "same",
+      "pos": "same",
+      "word": "message",
+      "enId": "en:w:message",
+      "sense": "tin nhắn, lời nhắn"
+    },
+    "es:w:listo": {
+      "match": "false",
+      "pos": "different",
+      "word": "list",
+      "enId": "en:w:list",
+      "sense": "danh sách",
+      "note": "listo là thông minh hoặc sẵn sàng; danh sách (list) là lista."
+    },
+    "es:w:luchar": {
+      "match": "false",
+      "pos": "different",
+      "word": "lunch",
+      "enId": "en:w:lunch",
+      "sense": "bữa trưa",
+      "note": "luchar là chiến đấu, đấu tranh; bữa trưa (lunch) là almuerzo."
+    },
+    "es:w:grupo": {
+      "match": "same",
+      "pos": "same",
+      "word": "group",
+      "enId": "en:w:group",
+      "sense": "nhóm"
+    },
+    "es:w:visto": {
+      "match": "false",
+      "pos": "different",
+      "word": "visit",
+      "enId": "en:w:visit",
+      "sense": "thăm",
+      "note": "visto là đã thấy, đã xem; thăm (visit) là visitar."
+    },
+    "es:w:incluso": {
+      "match": "false",
+      "pos": "different",
+      "word": "include",
+      "enId": "en:w:include",
+      "sense": "bao gồm",
+      "note": "incluso là thậm chí, kể cả; bao gồm (include) là incluir."
+    },
+    "es:w:segundo": {
+      "match": "same",
+      "pos": "same",
+      "word": "second",
+      "enId": "en:w:second",
+      "sense": "thứ hai; (danh từ) giây"
+    },
+    "es:w:nueva": {
+      "match": "same",
+      "pos": "different",
+      "word": "new",
+      "enId": "en:w:new",
+      "sense": "mới",
+      "note": "nueva là dạng giống cái của nuevo: mới; tin tức (news) là noticias."
+    },
+    "es:w:companero": {
+      "match": "false",
+      "pos": "same",
+      "word": "company",
+      "enId": "en:w:company",
+      "sense": "công ty",
+      "note": "compañero là bạn cùng lớp, cùng làm; công ty (company) là compañía, empresa."
+    },
+    "es:w:marchar": {
+      "match": "false",
+      "pos": "different",
+      "word": "March",
+      "enId": "en:w:march",
+      "sense": "tháng Ba",
+      "note": "marchar là đi, chạy tốt; tháng Ba (March) là marzo."
+    },
+    "es:w:informacion": {
+      "match": "same",
+      "pos": "same",
+      "word": "information",
+      "enId": "en:w:information",
+      "sense": "thông tin"
+    },
+    "es:w:preferir": {
+      "match": "same",
+      "pos": "same",
+      "word": "prefer",
+      "enId": "en:w:prefer",
+      "sense": "thích hơn"
+    },
+    "es:w:frente": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "front",
+      "enId": "en:w:front",
+      "sense": "phía trước",
+      "note": "la frente là cái trán; phía trước (front) là el frente, đổi mạo từ."
+    },
+    "es:w:atencion": {
+      "match": "same",
+      "pos": "same",
+      "word": "attention",
+      "enId": "en:w:attention",
+      "sense": "sự chú ý"
+    },
+    "es:w:papel": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "paper",
+      "enId": "en:w:paper",
+      "sense": "giấy",
+      "note": "papel là giấy, còn là vai diễn trong phim, kịch."
+    },
+    "es:w:decision": {
+      "match": "same",
+      "pos": "different",
+      "word": "decide",
+      "enId": "en:w:decide",
+      "sense": "quyết định",
+      "note": "decisión là danh từ \"quyết định\"; động từ decide là decidir."
+    },
+    "es:w:justo": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "just",
+      "enId": "en:w:just",
+      "sense": "vừa đúng, vừa mới; chỉ",
+      "note": "justo là công bằng, vừa đúng, đúng lúc; just nghĩa \"chỉ\" là solo."
+    },
+    "es:w:personarse": {
+      "match": "false",
+      "pos": "different",
+      "word": "person",
+      "enId": "en:w:person",
+      "sense": "người",
+      "note": "personarse là có mặt, trình diện; người (person) là persona."
+    },
+    "es:w:pasado": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "past",
+      "enId": "en:w:past",
+      "sense": "quá (giờ); qua",
+      "note": "pasado là đã qua, trước: el año pasado (năm ngoái); giờ quá dùng y: la una y diez."
+    },
+    "es:w:saltar": {
+      "match": "false",
+      "pos": "different",
+      "word": "salt",
+      "enId": "en:w:salt",
+      "sense": "muối",
+      "note": "saltar là nhảy; muối (salt) là sal."
+    },
+    "es:w:carcel": {
+      "match": "false",
+      "pos": "different",
+      "word": "cancel",
+      "enId": "en:w:cancel",
+      "sense": "hủy",
+      "note": "cárcel là nhà tù; hủy (cancel) là cancelar."
+    },
+    "es:w:pena": {
+      "match": "false",
+      "pos": "same",
+      "word": "pen",
+      "enId": "en:w:pen",
+      "sense": "bút mực, bút",
+      "note": "pena là nỗi buồn hoặc hình phạt; cái bút (pen) là bolígrafo."
+    },
+    "es:w:resto": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "rest",
+      "enId": "en:w:rest",
+      "sense": "phần còn lại; nghỉ ngơi",
+      "note": "resto chỉ là phần còn lại (the rest); nghỉ ngơi (rest) là descanso, descansar."
+    },
+    "es:w:marido": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "married",
+      "enId": "en:w:married",
+      "sense": "đã kết hôn",
+      "note": "marido là danh từ \"người chồng\"; đã kết hôn (married) là casado."
+    },
+    "es:w:juicio": {
+      "match": "false",
+      "pos": "same",
+      "word": "juice",
+      "enId": "en:w:juice",
+      "sense": "nước ép",
+      "note": "juicio là phán đoán hoặc phiên tòa; nước ép (juice) là jugo, zumo.",
+      "ask": false
+    },
+    "es:w:miembro": {
+      "match": "same",
+      "pos": "same",
+      "word": "member",
+      "enId": "en:w:member",
+      "sense": "thành viên"
+    },
+    "es:w:movimiento": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "move",
+      "enId": "en:w:move",
+      "sense": "di chuyển; chuyển (nhà)",
+      "note": "movimiento là danh từ: sự chuyển động, phong trào; động từ move là mover."
+    },
+    "es:w:ordenar": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "order",
+      "enId": "en:w:order",
+      "sense": "gọi món, đặt hàng; (danh từ) đơn hàng",
+      "note": "ordenar trước hết là sắp xếp, ra lệnh; gọi món thường nói pedir."
+    },
+    "es:w:libre": {
+      "match": "false",
+      "pos": "different",
+      "word": "library",
+      "enId": "en:w:library",
+      "sense": "thư viện",
+      "note": "libre là tự do, rảnh, còn trống; thư viện (library) là biblioteca."
+    },
+    "es:w:restar": {
+      "match": "false",
+      "pos": "different",
+      "word": "rest",
+      "enId": "en:w:rest",
+      "sense": "sự nghỉ ngơi; nghỉ ngơi",
+      "note": "restar là trừ đi; nghỉ ngơi (rest) là descansar."
+    },
+    "es:w:centro": {
+      "match": "same",
+      "pos": "same",
+      "word": "center",
+      "enId": "en:w:center",
+      "sense": "trung tâm"
+    },
+    "es:w:isla": {
+      "match": "same",
+      "pos": "same",
+      "word": "island",
+      "enId": "en:w:island",
+      "sense": "hòn đảo"
+    },
+    "es:w:colega": {
+      "match": "same",
+      "pos": "same",
+      "word": "colleague",
+      "enId": "en:w:colleague",
+      "sense": "đồng nghiệp",
+      "note": "colega là đồng nghiệp, không phải trường đại học (college)."
+    },
+    "es:w:montana": {
+      "match": "same",
+      "pos": "same",
+      "word": "mountain",
+      "enId": "en:w:mountain",
+      "sense": "núi"
+    },
+    "es:w:accidente": {
+      "match": "same",
+      "pos": "same",
+      "word": "accident",
+      "enId": "en:w:accident",
+      "sense": "tai nạn"
+    },
+    "es:w:botella": {
+      "match": "same",
+      "pos": "same",
+      "word": "bottle",
+      "enId": "en:w:bottle",
+      "sense": "chai"
+    },
+    "es:w:red": {
+      "match": "false",
+      "pos": "different",
+      "word": "red",
+      "enId": "en:w:red",
+      "sense": "đỏ",
+      "note": "red là mạng, cái lưới; màu đỏ (red) là rojo."
+    },
+    "es:w:entrada": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "entrance",
+      "enId": "en:w:entrance",
+      "sense": "lối vào",
+      "note": "entrada là lối vào, còn là vé vào cửa."
+    },
+    "es:w:musica": {
+      "match": "same",
+      "pos": "same",
+      "word": "music",
+      "enId": "en:w:music",
+      "sense": "âm nhạc"
+    },
+    "es:w:apartar": {
+      "match": "false",
+      "pos": "different",
+      "word": "apartment",
+      "enId": "en:w:apartment",
+      "sense": "căn hộ",
+      "note": "apartar là tách ra, tránh sang bên; căn hộ (apartment) là apartamento, piso."
+    },
+    "es:w:fallar": {
+      "match": "false",
+      "pos": "same",
+      "word": "fall",
+      "enId": "en:w:fall",
+      "sense": "ngã, rơi; (danh từ) mùa thu",
+      "note": "fallar là hỏng, thất bại; ngã (fall) là caer, mùa thu là otoño.",
+      "ask": false
+    },
+    "es:w:placer": {
+      "match": "false",
+      "pos": "same",
+      "word": "place",
+      "enId": "en:w:place",
+      "sense": "nơi, chỗ",
+      "note": "placer là niềm vui, hân hạnh; nơi, chỗ (place) là lugar."
+    },
+    "es:w:simple": {
+      "match": "same",
+      "pos": "same",
+      "word": "simple",
+      "enId": "en:w:simple",
+      "sense": "đơn giản"
+    },
+    "es:w:pieza": {
+      "match": "same",
+      "pos": "same",
+      "word": "piece",
+      "enId": "en:w:piece",
+      "sense": "mảnh, miếng"
+    },
+    "es:w:area": {
+      "match": "same",
+      "pos": "same",
+      "word": "area",
+      "enId": "en:w:area",
+      "sense": "khu vực"
+    },
+    "es:w:pantalon": {
+      "match": "same",
+      "pos": "same",
+      "word": "pants",
+      "enId": "en:w:pants",
+      "sense": "quần dài"
+    },
+    "es:w:centrar": {
+      "match": "same",
+      "pos": "different",
+      "word": "center",
+      "enId": "en:w:center",
+      "sense": "trung tâm",
+      "note": "centrar là động từ: đặt vào giữa, tập trung; trung tâm (center) là centro."
+    },
+    "es:w:interes": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "interested",
+      "enId": "en:w:interested",
+      "sense": "quan tâm, thích thú",
+      "note": "interés là danh từ: sự quan tâm, còn là tiền lãi; interested là interesado."
+    },
+    "es:w:diferencia": {
+      "match": "same",
+      "pos": "different",
+      "word": "different",
+      "enId": "en:w:different",
+      "sense": "khác",
+      "note": "diferencia là danh từ \"sự khác biệt\"; tính từ different là diferente."
+    },
+    "es:w:vista": {
+      "match": "false",
+      "pos": "different",
+      "word": "visit",
+      "enId": "en:w:visit",
+      "sense": "thăm",
+      "note": "vista là thị lực hoặc quang cảnh; chuyến thăm (visit) là visita.",
+      "ask": false
+    },
+    "es:w:sala": {
+      "match": "false",
+      "pos": "same",
+      "word": "sale",
+      "enId": "en:w:sale",
+      "sense": "việc bán",
+      "note": "sala là phòng, phòng khách; việc bán (sale) là venta."
+    },
+    "es:w:banco": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "bank",
+      "enId": "en:w:bank",
+      "sense": "ngân hàng",
+      "note": "banco là ngân hàng, còn là ghế dài ở công viên."
+    },
+    "es:w:ingles": {
+      "match": "same",
+      "pos": "same",
+      "word": "English",
+      "enId": "en:w:english",
+      "sense": "tiếng Anh; thuộc nước Anh"
+    },
+    "es:w:teatro": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "movie theater",
+      "enId": "en:w:movie-theater",
+      "sense": "rạp chiếu phim",
+      "note": "teatro là nhà hát; rạp chiếu phim (movie theater) là cine."
+    },
+    "es:w:lengua": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "language",
+      "enId": "en:w:language",
+      "sense": "ngôn ngữ",
+      "note": "lengua là ngôn ngữ, còn là cái lưỡi."
+    },
+    "es:w:enojado": {
+      "match": "false",
+      "pos": "different",
+      "word": "enjoy",
+      "enId": "en:w:enjoy",
+      "sense": "thích, tận hưởng",
+      "note": "enojado là tức giận; thích, tận hưởng (enjoy) là disfrutar."
+    },
+    "es:w:tema": {
+      "match": "false",
+      "pos": "same",
+      "word": "team",
+      "enId": "en:w:team",
+      "sense": "nhóm, đội",
+      "note": "tema là chủ đề; đội, nhóm (team) là equipo."
+    },
+    "es:w:tv": {
+      "match": "same",
+      "pos": "same",
+      "word": "TV",
+      "enId": "en:w:tv",
+      "sense": "ti vi"
+    },
+    "es:w:partido": {
+      "match": "false",
+      "pos": "same",
+      "word": "party",
+      "enId": "en:w:party",
+      "sense": "bữa tiệc",
+      "note": "partido là trận đấu; nghĩa đảng chính trị thì giống party; bữa tiệc là fiesta."
+    },
+    "es:w:internet": {
+      "match": "same",
+      "pos": "same",
+      "word": "internet",
+      "enId": "en:w:internet",
+      "sense": "mạng internet"
+    },
+    "es:w:lago": {
+      "match": "same",
+      "pos": "same",
+      "word": "lake",
+      "enId": "en:w:lake",
+      "sense": "hồ"
+    },
+    "es:w:truco": {
+      "match": "false",
+      "pos": "same",
+      "word": "truck",
+      "enId": "en:w:truck",
+      "sense": "xe tải",
+      "note": "truco là mẹo, trò lừa; xe tải (truck) là camión."
+    },
+    "es:w:presionar": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "press",
+      "enId": "en:w:press",
+      "sense": "nhấn, ấn",
+      "note": "presionar là ấn, còn là gây áp lực với ai."
+    },
+    "es:w:marcha": {
+      "match": "false",
+      "pos": "same",
+      "word": "March",
+      "enId": "en:w:march",
+      "sense": "tháng Ba",
+      "note": "marcha là cuộc diễu hành; tháng Ba (March) là marzo."
+    },
+    "es:w:colar": {
+      "match": "false",
+      "pos": "different",
+      "word": "color",
+      "enId": "en:w:color",
+      "sense": "màu",
+      "note": "colar là lọc, chen hàng; màu (color) vẫn là color, khác một chữ cái."
+    },
+    "es:w:copa": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "cup",
+      "enId": "en:w:cup",
+      "sense": "tách, chén",
+      "note": "copa là ly có chân hoặc cúp thể thao; tách uống trà (cup) là taza."
+    },
+    "es:w:cancelar": {
+      "match": "same",
+      "pos": "same",
+      "word": "cancel",
+      "enId": "en:w:cancel",
+      "sense": "hủy"
+    },
+    "es:w:producto": {
+      "match": "same",
+      "pos": "same",
+      "word": "product",
+      "enId": "en:w:product",
+      "sense": "sản phẩm"
+    },
+    "es:w:copar": {
+      "match": "false",
+      "pos": "different",
+      "word": "copy",
+      "enId": "en:w:copy",
+      "sense": "bản sao; (động từ) sao chép",
+      "note": "copar là chiếm hết; sao chép (copy) là copiar, bản sao là copia."
+    },
+    "es:w:moneda": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "money",
+      "enId": "en:w:money",
+      "sense": "tiền",
+      "note": "moneda là đồng xu, tiền tệ; tiền nói chung (money) là dinero."
+    },
+    "es:w:billete": {
+      "match": "false",
+      "pos": "same",
+      "word": "bill",
+      "enId": "en:w:bill",
+      "sense": "hóa đơn (phải trả)",
+      "note": "billete là vé, hoặc tờ tiền giấy; hóa đơn (bill) là cuenta, factura."
+    },
+    "es:w:largo": {
+      "match": "false",
+      "pos": "same",
+      "word": "large",
+      "enId": "en:w:large",
+      "sense": "lớn, rộng",
+      "note": "largo là dài; lớn, rộng (large) là grande."
+    },
+    "es:w:campana": {
+      "match": "false",
+      "pos": "same",
+      "word": "company",
+      "enId": "en:w:company",
+      "sense": "công ty",
+      "note": "campaña là chiến dịch; công ty (company) là compañía, empresa."
+    },
+    "es:w:cheque": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "check",
+      "enId": "en:w:check",
+      "sense": "kiểm tra; hóa đơn; tấm séc",
+      "note": "cheque chỉ là tấm séc; kiểm tra (check) là revisar, comprobar."
+    },
+    "es:w:yo": {
+      "match": "false",
+      "pos": "same",
+      "word": "you",
+      "enId": "en:w:you",
+      "sense": "bạn, các bạn",
+      "note": "yo là tôi; bạn (you) là tú hoặc usted."
+    },
+    "es:w:no": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "no",
+      "enId": "en:w:no",
+      "sense": "không",
+      "note": "no vừa là \"không\" để trả lời, vừa đứng trước động từ như not: no quiero."
+    },
+    "es:w:como": {
+      "match": "false",
+      "pos": "different",
+      "word": "come",
+      "enId": "en:w:come",
+      "sense": "đến",
+      "note": "cómo là như thế nào; đến (come) là venir."
+    },
+    "es:w:uno": {
+      "match": "same",
+      "pos": "same",
+      "word": "one",
+      "enId": "en:w:one",
+      "sense": "một"
+    },
+    "es:w:tres": {
+      "match": "same",
+      "pos": "same",
+      "word": "three",
+      "enId": "en:w:three",
+      "sense": "ba"
+    },
+    "es:w:cuatro": {
+      "match": "false",
+      "pos": "different",
+      "word": "quarter",
+      "enId": "en:w:quarter",
+      "sense": "một phần tư; mười lăm phút",
+      "note": "cuatro là số bốn; một phần tư, mười lăm phút (quarter) là cuarto."
+    },
+    "es:w:seis": {
+      "match": "same",
+      "pos": "same",
+      "word": "six",
+      "enId": "en:w:six",
+      "sense": "sáu"
+    },
+    "es:w:nueve": {
+      "match": "false",
+      "pos": "different",
+      "word": "new",
+      "enId": "en:w:new",
+      "sense": "mới",
+      "note": "nueve là số chín; mới (new) là nuevo."
+    },
+    "es:w:once": {
+      "match": "false",
+      "pos": "different",
+      "word": "once",
+      "enId": "en:w:once",
+      "sense": "một lần",
+      "note": "once là số mười một; một lần (once) là una vez."
+    },
+    "es:w:blanco": {
+      "match": "false",
+      "pos": "same",
+      "word": "black",
+      "enId": "en:w:black",
+      "sense": "đen",
+      "note": "blanco là trắng, ngược hẳn với black; đen (black) là negro."
+    },
+    "es:w:nombre": {
+      "match": "false",
+      "pos": "same",
+      "word": "number",
+      "enId": "en:w:number",
+      "sense": "số",
+      "note": "nombre là tên; số (number) là número."
+    },
+    "es:w:restaurante": {
+      "match": "same",
+      "pos": "same",
+      "word": "restaurant",
+      "enId": "en:w:restaurant",
+      "sense": "nhà hàng"
+    },
+    "es:w:menu": {
+      "match": "same",
+      "pos": "same",
+      "word": "menu",
+      "enId": "en:w:menu",
+      "sense": "thực đơn"
+    },
+    "es:w:farmacia": {
+      "match": "same",
+      "pos": "same",
+      "word": "pharmacy",
+      "enId": "en:w:pharmacy",
+      "sense": "hiệu thuốc"
+    },
+    "es:w:autobus": {
+      "match": "same",
+      "pos": "same",
+      "word": "bus",
+      "enId": "en:w:bus",
+      "sense": "xe buýt"
+    },
+    "es:w:playa": {
+      "match": "false",
+      "pos": "different",
+      "word": "play",
+      "enId": "en:w:play",
+      "sense": "chơi",
+      "note": "playa là bãi biển; chơi (play) là jugar."
+    },
+    "es:w:plaza": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "place",
+      "enId": "en:w:place",
+      "sense": "nơi, chỗ",
+      "note": "plaza là quảng trường; nơi, chỗ nói chung (place) là lugar."
+    },
+    "es:w:pueblo": {
+      "match": "false",
+      "pos": "same",
+      "word": "people",
+      "enId": "en:w:people",
+      "sense": "người, mọi người",
+      "note": "pueblo ở đây là làng, thị trấn; mọi người (people) là gente."
+    },
+    "es:w:vietnamita": {
+      "match": "same",
+      "pos": "same",
+      "word": "Vietnamese",
+      "enId": "en:w:vietnamese",
+      "sense": "người Việt; tiếng Việt"
+    },
+    "es:w:universidad": {
+      "match": "same",
+      "pos": "same",
+      "word": "university",
+      "enId": "en:w:university",
+      "sense": "trường đại học"
+    },
+    "es:w:sed": {
+      "match": "false",
+      "pos": "different",
+      "word": "sad",
+      "enId": "en:w:sad",
+      "sense": "buồn",
+      "note": "sed là sự khát; buồn (sad) là triste."
+    },
+    "es:w:comer": {
+      "match": "false",
+      "pos": "same",
+      "word": "come",
+      "enId": "en:w:come",
+      "sense": "đến",
+      "note": "comer là ăn; đến (come) là venir."
+    },
+    "es:w:costar": {
+      "match": "same",
+      "pos": "same",
+      "word": "cost",
+      "enId": "en:w:cost",
+      "sense": "có giá; giá"
+    },
+    "es:w:estudiar": {
+      "match": "same",
+      "pos": "same",
+      "word": "study",
+      "enId": "en:w:study",
+      "sense": "học, nghiên cứu"
+    },
+    "es:w:ordenador": {
+      "match": "false",
+      "pos": "different",
+      "word": "order",
+      "enId": "en:w:order",
+      "sense": "gọi món, đặt hàng; (danh từ) đơn hàng",
+      "note": "ordenador là máy tính; gọi món (order) là pedir."
+    },
+    "es:w:movil": {
+      "match": "false",
+      "pos": "same",
+      "word": "movie",
+      "enId": "en:w:movie",
+      "sense": "phim",
+      "note": "móvil là điện thoại di động; phim (movie) là película."
+    }
+  },
+  "near": {
+    "es:w:hola": [
+      "de:w:hallo",
+      "de:w:hallo-interjection",
+      "en:w:hello"
+    ],
+    "es:w:cafe": [
+      "de:w:kaffee",
+      "en:w:coffee",
+      "fr:w:cafe",
+      "it:w:caffe"
+    ],
+    "es:w:te": [
+      "de:w:tee",
+      "en:w:tea",
+      "fr:w:the",
+      "it:w:te"
+    ],
+    "es:w:fruta": [
+      "en:w:fruit",
+      "fr:w:fruit",
+      "it:w:frutta"
+    ],
+    "es:w:jugo": [
+      "en:w:juice",
+      "fr:w:jus"
+    ],
+    "es:w:sopa": [
+      "de:w:suppe",
+      "en:w:soup"
+    ],
+    "es:w:hotel": [
+      "de:w:hotel",
+      "en:w:hotel",
+      "fr:w:hotel"
+    ],
+    "es:w:aeropuerto": [
+      "en:w:airport",
+      "fr:w:aeroport",
+      "it:w:aeroporto"
+    ],
+    "es:w:tren": [
+      "en:w:train",
+      "fr:w:train",
+      "it:w:treno"
+    ],
+    "es:w:museo": [
+      "de:w:museum",
+      "en:w:museum",
+      "fr:w:musee",
+      "it:w:museo"
+    ],
+    "es:w:ciudad": [
+      "en:w:city",
+      "it:w:citta"
+    ],
+    "es:w:estacion": [
+      "en:w:station",
+      "it:w:stazione"
+    ],
+    "es:w:taxi": [
+      "de:w:taxi",
+      "en:w:taxi",
+      "fr:w:taxi",
+      "it:w:taxi"
+    ],
+    "es:w:mapa": [
+      "en:w:map",
+      "it:w:mappa"
+    ],
+    "es:w:madre": [
+      "de:w:mutter",
+      "en:w:mother"
+    ],
+    "es:w:padre": [
+      "de:w:vater",
+      "en:w:father"
+    ],
+    "es:w:bebe": [
+      "de:w:baby",
+      "en:w:baby"
+    ],
+    "es:w:familia": [
+      "de:w:familie",
+      "en:w:family",
+      "it:w:famiglia"
+    ],
+    "es:w:mercado": [
+      "de:w:markt",
+      "en:w:market",
+      "it:w:mercato"
+    ],
+    "es:w:precio": [
+      "de:w:preis",
+      "en:w:price",
+      "fr:w:prix",
+      "it:w:prezzo"
+    ],
+    "es:w:oficina": [
+      "en:w:office",
+      "it:w:ufficio"
+    ],
+    "es:w:escuela": [
+      "de:w:schule",
+      "en:w:school",
+      "it:w:scuola"
+    ],
+    "es:w:clase": [
+      "de:w:klasse",
+      "en:w:class",
+      "it:w:classe"
+    ],
+    "es:w:doctora": [
+      "de:w:doktor",
+      "en:w:doctor",
+      "it:w:dottore"
+    ],
+    "es:w:estudiante": [
+      "en:w:student",
+      "it:w:studente"
+    ],
+    "es:w:estudiante-noun": [
+      "en:w:student",
+      "it:w:studente"
+    ],
+    "es:w:computadora": [
+      "de:w:computer",
+      "en:w:computer",
+      "it:w:computer"
+    ],
+    "es:w:examen": [
+      "en:w:exam",
+      "it:w:esame"
+    ],
+    "es:w:hospital": [
+      "en:w:hospital",
+      "it:w:ospedale"
+    ],
+    "es:w:medicina": [
+      "en:w:medicine",
+      "it:w:medicina"
+    ],
+    "es:w:fiebre": [
+      "de:w:fieber",
+      "en:w:fever",
+      "it:w:febbre"
+    ],
+    "es:w:dia": [
+      "de:w:tag",
+      "en:w:day"
+    ],
+    "es:w:nuevo": [
+      "de:w:neu",
+      "en:w:new"
+    ],
+    "es:w:mucho": [
+      "en:w:much"
+    ],
+    "es:w:momento": [
+      "de:w:moment",
+      "en:w:moment",
+      "fr:w:moment"
+    ],
+    "es:w:problema": [
+      "de:w:problem",
+      "en:w:problem",
+      "it:w:problema"
+    ],
+    "es:w:hora": [
+      "en:w:hour",
+      "fr:w:heure"
+    ],
+    "es:w:usar": [
+      "en:w:use",
+      "it:w:usare"
+    ],
+    "es:w:realmente": [
+      "en:w:really"
+    ],
+    "es:w:razon": [
+      "en:w:reason",
+      "fr:w:raison"
+    ],
+    "es:w:persona": [
+      "en:w:person",
+      "it:w:persona"
+    ],
+    "es:w:policia": [
+      "de:w:polizei",
+      "en:w:police",
+      "it:w:polizia"
+    ],
+    "es:w:minuto": [
+      "de:w:minute",
+      "en:w:minute",
+      "fr:w:minute",
+      "it:w:minuto"
+    ],
+    "es:w:parte": [
+      "en:w:part"
+    ],
+    "es:w:pagar": [
+      "en:w:pay",
+      "fr:w:payer"
+    ],
+    "es:w:mover": [
+      "en:w:move"
+    ],
+    "es:w:importante": [
+      "en:w:important",
+      "it:w:importante"
+    ],
+    "es:w:dificil": [
+      "en:w:difficult",
+      "it:w:difficile"
+    ],
+    "es:w:recibir": [
+      "en:w:receive"
+    ],
+    "es:w:doctor": [
+      "de:w:doktor",
+      "en:w:doctor",
+      "it:w:dottore"
+    ],
+    "es:w:numero": [
+      "en:w:number",
+      "it:w:numero"
+    ],
+    "es:w:idea": [
+      "de:w:idee",
+      "en:w:idea",
+      "it:w:idea"
+    ],
+    "es:w:telefono": [
+      "de:w:telefon",
+      "en:w:phone",
+      "it:w:telefono"
+    ],
+    "es:w:posible": [
+      "en:w:possible"
+    ],
+    "es:w:plan": [
+      "de:w:plan",
+      "en:w:plan"
+    ],
+    "es:w:prometer": [
+      "en:w:promise"
+    ],
+    "es:w:foto": [
+      "de:w:foto",
+      "en:w:photo",
+      "it:w:foto"
+    ],
+    "es:w:decidir": [
+      "en:w:decide",
+      "it:w:decidere"
+    ],
+    "es:w:perfecto": [
+      "en:w:perfect",
+      "it:w:perfetto"
+    ],
+    "es:w:dolar": [
+      "de:w:dollar",
+      "en:w:dollar"
+    ],
+    "es:w:millon": [
+      "de:w:million",
+      "en:w:million"
+    ],
+    "es:w:diferente": [
+      "en:w:different"
+    ],
+    "es:w:mensaje": [
+      "en:w:message",
+      "fr:w:message",
+      "it:w:messaggio"
+    ],
+    "es:w:grupo": [
+      "de:w:gruppe",
+      "en:w:group"
+    ],
+    "es:w:segundo": [
+      "en:w:second",
+      "it:w:secondo"
+    ],
+    "es:w:informacion": [
+      "de:w:information",
+      "en:w:information",
+      "it:w:informazione"
+    ],
+    "es:w:preferir": [
+      "en:w:prefer",
+      "it:w:preferire"
+    ],
+    "es:w:atencion": [
+      "en:w:attention",
+      "fr:w:attention"
+    ],
+    "es:w:miembro": [
+      "en:w:member"
+    ],
+    "es:w:centro": [
+      "en:w:center",
+      "it:w:centro"
+    ],
+    "es:w:isla": [
+      "en:w:island"
+    ],
+    "es:w:colega": [
+      "de:w:kollege",
+      "en:w:colleague",
+      "it:w:collega"
+    ],
+    "es:w:montana": [
+      "en:w:mountain",
+      "it:w:montagna"
+    ],
+    "es:w:accidente": [
+      "en:w:accident",
+      "it:w:incidente"
+    ],
+    "es:w:botella": [
+      "en:w:bottle",
+      "it:w:bottiglia"
+    ],
+    "es:w:musica": [
+      "de:w:musik",
+      "en:w:music",
+      "fr:w:musique",
+      "it:w:musica"
+    ],
+    "es:w:simple": [
+      "en:w:simple"
+    ],
+    "es:w:pieza": [
+      "en:w:piece"
+    ],
+    "es:w:area": [
+      "en:w:area"
+    ],
+    "es:w:pantalon": [
+      "en:w:pants",
+      "it:w:pantaloni"
+    ],
+    "es:w:ingles": [
+      "en:w:english",
+      "it:w:inglese"
+    ],
+    "es:w:tv": [
+      "en:w:tv",
+      "it:w:televisione"
+    ],
+    "es:w:internet": [
+      "de:w:internet",
+      "en:w:internet",
+      "it:w:internet"
+    ],
+    "es:w:lago": [
+      "en:w:lake",
+      "it:w:lago"
+    ],
+    "es:w:cancelar": [
+      "en:w:cancel"
+    ],
+    "es:w:producto": [
+      "en:w:product"
+    ],
+    "es:w:uno": [
+      "de:w:eins",
+      "en:w:one"
+    ],
+    "es:w:tres": [
+      "de:w:drei",
+      "en:w:three",
+      "it:w:tre"
+    ],
+    "es:w:seis": [
+      "de:w:sechs",
+      "en:w:six"
+    ],
+    "es:w:restaurante": [
+      "de:w:restaurant",
+      "en:w:restaurant",
+      "fr:w:restaurant",
+      "it:w:ristorante"
+    ],
+    "es:w:menu": [
+      "en:w:menu",
+      "it:w:menu"
+    ],
+    "es:w:farmacia": [
+      "en:w:pharmacy",
+      "it:w:farmacia"
+    ],
+    "es:w:autobus": [
+      "de:w:bus",
+      "en:w:bus",
+      "it:w:autobus"
+    ],
+    "es:w:vietnamita": [
+      "en:w:vietnamese",
+      "it:w:vietnamita"
+    ],
+    "es:w:universidad": [
+      "en:w:university",
+      "it:w:universita"
+    ],
+    "es:w:costar": [
+      "de:w:kosten",
+      "en:w:cost",
+      "fr:w:couter",
+      "it:w:costare"
+    ],
+    "es:w:estudiar": [
+      "en:w:study",
+      "it:w:studiare"
+    ]
+  },
+  "rules": []
+}

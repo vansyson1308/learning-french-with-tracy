@@ -29,7 +29,7 @@ could not confirm the characters the note names — those lines need the reviewe
 | 会社員 | かいしゃいん | hội xã viên | Unihan |  |
 | 会話 | かいわ | hội thoại | Unihan |  |
 | 会議 | かいぎ | hội nghị | Unihan |  |
-| 住所 | じゅうしょ | trú sở | note (所) | 所: Unihan 17.0.0 kVietnamese does not list sở; sở (place) is its standard Hán-Việt reading. |
+| 住所 | じゅうしょ | trụ sở | note (住 所) | False friend: 住所 is an address; Vietnamese trụ sở is the head office of an organisation. 所: Unihan 17.0.0 kVietnamese does not list sở; sở (place) is its standard Hán-Việt reading. |
 | 体温 | たいおん | thể ôn | note (温) | 温: shinjitai of 溫 (ôn); Unihan 17.0.0 kVietnamese does not list ôn for 温. ôn (warm) is its standard Hán-Việt reading. |
 | 作文 | さくぶん | tác văn | Unihan |  |
 | 作業 | さぎょう | tác nghiệp | Unihan |  |

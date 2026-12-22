@@ -16,6 +16,7 @@ import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
 import { useT } from "@/lib/i18n";
 import { SpeakerButton } from "@/components/speaker-button";
 import { speakTarget } from "@/lib/audio";
+import type { BridgeLink } from "@/lib/bridge/content";
 import type { LexemeMeta } from "@/lib/learning/lexicon-index";
 import { exampleTexts } from "@/lib/lexicon/example-text";
 import { displayPronunciation } from "@/lib/session/panel";
@@ -30,10 +31,13 @@ export function TeachCard({
   word,
   courseId,
   meta,
+  link,
 }: {
   word: Word;
   courseId: string;
   meta?: LexemeMeta;
+  /** P5h: the Hán-Việt word behind this one, with a warning when it means something else today. */
+  link?: BridgeLink;
 }) {
   const styles = useStyles();
   const { t } = useT();
@@ -75,6 +79,12 @@ export function TeachCard({
         <View style={styles.speakerRow}>
           <SpeakerButton text={word.target} size={48} />
         </View>
+        {link ? (
+          <Text style={styles.bridge} testID="teach-bridge">
+            {t("teach.bridge", { chars: link.chars ?? "", reading: link.reading ?? link.word })}
+            {link.note ? `\n${link.note}` : ""}
+          </Text>
+        ) : null}
         {meta?.regionalVariants?.map((v) => (
           <Text key={`${v.region}:${v.surface}`} style={styles.variant} testID="teach-regional-variant">
             {t(varietyKey(v.region), { surface: v.surface })}
@@ -103,6 +113,7 @@ const useStyles = makeThemedStyles((colors) =>
       letterSpacing: 2,
       color: colors.skyDark,
     },
+    bridge: { fontSize: 14, lineHeight: 20, color: colors.textMuted, textAlign: "center" },
     variant: { fontSize: 14, fontStyle: "italic", color: colors.textMuted, textAlign: "center" },
     card: {
       alignSelf: "stretch",

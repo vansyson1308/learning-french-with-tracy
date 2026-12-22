@@ -17,8 +17,9 @@ import writing from "../writing/de-writing.json";
 import scenarios from "../interaction/de-scenarios.json";
 import examTracks from "../exam/de-exam-tracks.json";
 import dailyWords from "../lexicon/de-daily.json";
+import bridge from "../bridge/de.json";
 import stories from "../stories/de-stories.json";
 import { STORY_SENTENCE_ASSETS as storyAssets } from "../stories/de-story-assets";
 import type { CourseArtifacts } from "../../lib/content-registry";
 
-export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, stories, storyAssets };
+export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, stories, storyAssets };

@@ -442,3 +442,8 @@ itself.
 - French and German audio comes from voices whose whole lineage passes the licence allowlist (`release/AUDIO_PROVENANCE_FINAL.md`). German and the French second voice use Parler-TTS, whose speech some listeners find less natural than the Piper voices it replaced; the clips passed the technical QA and the ASR audit, but nobody has listened to them on a phone yet.
 - Korean and Chinese have no bundled audio: MeloTTS declares no training data. `ko-en` and `zh-en` use the device voice. Korean has no clean voice in the pipeline today.
 
+## Language bridge (P5h, 2026-12-22)
+- The word links (Hán-Việt, and English for the European courses) were written and reviewed by AI only; an independent audit of 220 links found 2 with a serious error (0.9 %).
+- The app does not say that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`).
+- A "Giữ ấm" review runs in the other course. If the app is closed in the middle, it opens in that course.
+- No bridge for Portuguese until its course for Vietnamese speakers ships.

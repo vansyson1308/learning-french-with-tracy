@@ -30,9 +30,11 @@ import { DuoButton } from "@/components/duo-button";
 import { ConceptCard } from "@/components/session/concept-card";
 import { ExerciseRenderer } from "@/components/session/exercise-renderer";
 import { PostAnswerPanel } from "@/components/session/post-answer-panel";
+import { PredictCard } from "@/components/session/predict-card";
 import { SessionSummary, type TodaySummaryStats } from "@/components/session/session-summary";
 import { TeachCard } from "@/components/session/teach-card";
 import { WordGlossRow } from "@/components/session/word-gloss";
+import { sinoLinkFor } from "@/lib/bridge/content";
 import { behaviorFor } from "@/lib/exercise-registry";
 import { exitScreen } from "@/lib/navigation";
 import { useSessionController, type SessionController } from "@/lib/session/controller";
@@ -120,6 +122,8 @@ export function SessionScreen({
   }, [countdown, now, state.finished, controller]);
 
   const step = currentStep(state);
+  // P5h: the guess lives here only; it is no evidence and is never stored.
+  const [guess, setGuess] = React.useState<{ stepId: string; value: number | "unknown" } | null>(null);
   const percentage = sessionProgress(state) * 100;
   const progressBar = useSharedValue(0);
   React.useEffect(() => {
@@ -231,9 +235,17 @@ export function SessionScreen({
           keyboardShouldPersistTaps="handled"
         >
           {step.type === "teach" ? (
-            <TeachCard word={step.word} courseId={definition.courseId} meta={teachMetaFor(definition.courseId, step)} />
+            <TeachCard word={step.word} courseId={definition.courseId} meta={teachMetaFor(definition.courseId, step)} link={sinoLinkFor(definition.courseId, step.itemId)} />
           ) : step.type === "concept" ? (
             <ConceptCard courseId={definition.courseId} conceptId={step.conceptId} />
+          ) : step.type === "predict" ? (
+            <PredictCard
+              key={step.stepId}
+              question={step.question}
+              courseId={definition.courseId}
+              guess={guess?.stepId === step.stepId ? guess.value : null}
+              onGuess={(value) => setGuess({ stepId: step.stepId, value })}
+            />
           ) : (
             // P3h: the step's exercise id is exposed for the device-acceptance flows (e2e/maestro).
             <View testID={`exercise-${step.exercise.id}`} collapsable={false}>
@@ -334,6 +346,8 @@ export function SessionScreen({
           ) : null}
           {step.type === "teach" || step.type === "concept" ? (
             <DuoButton label={t("common.continue")} onPress={controller.onTeachContinue} testID="session-continue" />
+          ) : step.type === "predict" ? (
+            <DuoButton label={t("common.continue")} onPress={controller.onTeachContinue} testID="session-continue" disabled={guess?.stepId !== step.stepId} />
           ) : state.status === "idle" ? (
             <>
               <DuoButton

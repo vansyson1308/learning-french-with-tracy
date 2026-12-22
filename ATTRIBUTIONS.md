@@ -402,6 +402,17 @@ Korean course content for Vietnamese speakers by the Learning French with Tracy 
 
 > P4e: clean-room authored; Vietnamese learner-facing text pending the D-10 review. The hand-chosen lexicon is recorded under original-lexicon-etl, its RR readings are the project's own rule output. Ships under the repository's MIT grant like the other course packs.
 
+## Learning French with Tracy — authored links between languages (Hán-Việt and English)
+
+- **License:** MIT
+- **Source:** https://github.com/vansyson1308/learning-french-with-tracy
+- **What:** authored word links (same, shifted or false friend) with Vietnamese notes, their drafts and D-10 review files
+- **Retrieved:** 2026-12-22
+
+Links between course words and the Vietnamese or English words a learner already has, authored by the Learning French with Tracy project; Hán-Việt readings checked against the Unihan Database.
+
+> P5h: no cognate list or dictionary was copied; every line is an authored decision about words of this project's own lexicons. The sound rules are computed from these files. Ships under the repository's MIT grant like the course packs.
+
 ## Lexicon ETL v2 authored selection (this project)
 
 - **License:** original

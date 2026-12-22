@@ -108,6 +108,10 @@ Tab **Hôm nay** xây một phiên từ những gì trí nhớ của bạn cần
 
 Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn thêm **từ mới mỗi ngày** từ danh sách từ của khóa — chỉ lấy từ những chương bạn đã học tới, theo thứ tự khóa dạy. Chọn số từ ở Hồ sơ → Đang học → **Từ mới mỗi ngày** (0–15, mặc định 5; chọn 0 để tắt).
 
+**Đoán trước khi học từ mới.** Trong các khoá cho người Việt, có từ mới giống một từ bạn đã biết: qua Hán-Việt ở tiếng Hàn, tiếng Nhật và tiếng Trung, hoặc qua tiếng Anh ở tiếng Đức, Tây Ban Nha, Ý và Pháp. Trước khi dạy từ đó, tab Hôm nay có thể cho bạn xem từ trong một câu và hỏi bạn đoán nghĩa. Sau đó thẻ cho biết hai từ cùng nghĩa, chỉ gần nghĩa, hay là bẫy. Lần đoán này không tính điểm và không được ghi nhớ; từ vẫn được dạy như thường. Chọn **Chưa biết** cũng không sao.
+
+**Khi học thêm ngôn ngữ thứ hai.** Từ bạn đã nhớ ở khoá cũ có thể giúp khoá mới. Nếu khoá mới có từ sáu từ trở lên cùng gốc và cùng nghĩa với từ bạn đã nhớ, tab Hôm nay hiện **từ bạn gần như đã biết**: bạn xem danh sách rồi thử tối đa sáu từ. Từ nào trả lời đúng ngay được tính là đã biết và sẽ được ôn; các từ còn lại sẽ được dạy như từ mới. Nếu ngôn ngữ kia có từ đến hạn, tab Hôm nay còn gợi ý **Giữ ấm**: ôn tối đa năm từ, bỏ qua từ nào trùng nghĩa với từ mới hôm nay. Tắt ở Hồ sơ → **Giữ ấm ngôn ngữ kia**. Nếu bạn đóng app giữa lúc ôn, lần sau app mở ở khoá kia; hãy đổi lại ở phần chọn khoá.
+
 ## 13. Ôn tập
 
 Luyện tập → **Ôn từ vựng**, **Ôn nghe** và **Ôn nói** mỗi mục mở một phiên ôn cho kỹ năng đó. Trong phiên ôn, bạn có thể chạm **Hoàn tác lượt ôn này** ngay sau khi trả lời nếu lỡ chạm nhầm. Các lượt ôn nói bị bỏ qua vẫn đến hạn.
@@ -137,7 +141,7 @@ Luyện tập → **Luyện viết** (và các bài phần 5) cho các bài vi�
 
 ## 19. Luyện hội thoại
 
-Luyện tập → **Trò chuyện** bắt đầu một cuộc trao đổi nói ngắn với giọng của bạn đồng hành: chào hỏi, gọi món, hỏi đường, mua vé. Mỗi lượt của bạn được ghi âm như bài nói; bạn đồng hành đáp lại những gì bạn nói. Nếu bạn đồng hành không hiểu, họ nói lại cách khác một lần; **Bỏ qua bước này** để đi tiếp. Bản ghi cuộc trao đổi ở lại trên màn hình để bạn đọc lại.
+Luyện tập → **Trò chuyện** bắt đầu một cuộc trao đổi nói ngắn với giọng của bạn đồng hành: chào hỏi, gọi món, hỏi đường, mua vé. Mỗi lượt của bạn được ghi âm như bài nói; bạn đồng hành đáp lại những gì bạn nói. Nếu bạn chưa hiểu, chạm **Nghe lại**, hoặc nói thẳng bằng ngôn ngữ đang học ("Can you say that again, please?"): đó là nhờ giúp, không phải câu trả lời, nên không mất gì. Riêng khoá tiếng Pháp tạm thời chỉ có nút. Nếu bạn đồng hành không hiểu, họ nói lại cách khác một lần; **Bỏ qua bước này** để đi tiếp. Bản ghi cuộc trao đổi ở lại trên màn hình để bạn đọc lại.
 
 ## 20. Đọc
 

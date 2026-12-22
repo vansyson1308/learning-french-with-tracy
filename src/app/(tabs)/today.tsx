@@ -7,25 +7,25 @@
 
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Redirect, router } from "expo-router";
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useT } from "@/lib/i18n";
+import { BridgeCards } from "@/components/bridge-cards";
 import { DuoButton } from "@/components/duo-button";
 import { Flag } from "@/components/flag";
+import { loadOtherCourses, useOtherCourses } from "@/lib/bridge/other-courses";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { useCourseContent } from "@/lib/content";
-import { listenWordClipIndex } from "@/lib/reception/content";
-import { speakExerciseIndex } from "@/lib/speech/content";
 import { storyList } from "@/lib/stories/content";
 import { todayStorySuggestion } from "@/lib/stories/selection";
 import {
-  composeTodayFromSnapshot,
   TODAY_PRESETS,
   type TodayPreset,
 } from "@/lib/learning/today";
-import { assessmentFor, currentStreak, useProgress } from "@/lib/store";
+import { todayPlanOf } from "@/lib/learning/today-snapshot";
+import { currentStreak, useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 
 const PRESET_ORDER: TodayPreset[] = ["short", "regular", "long"];
@@ -39,7 +39,6 @@ export default function TodayScreen() {
   const activeCourseId = useProgress((s) => s.activeCourseId);
   const course = useProgress((s) => s.courses[s.activeCourseId]);
   const streak = useProgress((s) => currentStreak(s));
-  const placementFloor = useProgress((s) => assessmentFor(s, s.activeCourseId).placementFloor);
   const { pack } = useCourseContent(activeCourseId);
   const langName = languageName(courseProfile(activeCourseId).targetCode, pack.targetLanguage);
   const [preset, setPreset] = useState<TodayPreset>("regular");
@@ -47,39 +46,26 @@ export default function TodayScreen() {
   // silent session; the due speak cards stay honestly in the backlog.
   const [speakEnabled, setSpeakEnabled] = useState(true);
 
+  // P5h: the learner's other languages feed the guesses and the "keep warm" card; read once per course, and again after an import.
+  const learnerReady = useProgress((s) => s.learnerReady);
+  useEffect(() => {
+    if (learnerReady) void loadOtherCourses(activeCourseId, useProgress.getState().courses);
+  }, [activeCourseId, learnerReady]);
+
   // Preview from the ACTUAL composed plan (§31) — recomputed when reviews
   // or lesson progress change, deterministic within a day for equal state.
-  const plan = useMemo(
-    () =>
-      composeTodayFromSnapshot({
-        courseId: activeCourseId,
-        pack,
-        completedLessons: course?.completedLessons ?? {},
-        cards: course?.cards,
-        preset,
-        placementFloor,
-        listenClips: listenWordClipIndex(activeCourseId),
-        speakExercises: speakEnabled ? speakExerciseIndex(activeCourseId) : undefined,
-      }),
-    [activeCourseId, pack, course, preset, placementFloor, speakEnabled]
+  const assessmentByTarget = useProgress((s) => s.assessmentByTarget);
+  const dailyNewWords = useProgress((s) => s.dailyNewWords);
+  const others = useOtherCourses((s) => s.forCourse);
+  const planWith = useCallback(
+    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords }, pack, { preset, speak }),
+    // `others`: the plan reads the words held in other courses once they are loaded.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, others]
   );
+  const plan = useMemo(() => planWith(speakEnabled), [planWith, speakEnabled]);
   // The toggle appears only when speaking would actually be in the plan.
-  const speakAvailable = useMemo(
-    () =>
-      speakEnabled
-        ? plan.speakCount > 0
-        : composeTodayFromSnapshot({
-            courseId: activeCourseId,
-            pack,
-            completedLessons: course?.completedLessons ?? {},
-            cards: course?.cards,
-            preset,
-            placementFloor,
-            listenClips: listenWordClipIndex(activeCourseId),
-            speakExercises: speakExerciseIndex(activeCourseId),
-          }).speakCount > 0,
-    [plan.speakCount, speakEnabled, activeCourseId, pack, course, preset, placementFloor]
-  );
+  const speakAvailable = useMemo(() => (speakEnabled ? plan : planWith(true)).speakCount > 0, [plan, planWith, speakEnabled]);
 
   if (!hasCapability(activeCourseId, "dailySession")) {
     return <Redirect href="/" />;
@@ -207,6 +193,8 @@ export default function TodayScreen() {
             />
           </View>
         )}
+
+        <BridgeCards steps={plan.steps} />
 
         {/* P5b finale slot option: the suggested graded story, after the session. */}
         {storyPick ? (

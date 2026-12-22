@@ -30,6 +30,8 @@ export type CourseArtifacts = {
   scenarios?: unknown;
   examTracks?: unknown;
   dailyWords?: unknown;
+  /** P5h: bridge links, word pairs with other courses, sound rules. */
+  bridge?: unknown;
   /** P5b graded stories + assetKey → bundled sentence audio module. */
   stories?: unknown;
   storyAssets?: Record<string, number>;

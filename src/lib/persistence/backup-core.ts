@@ -343,6 +343,9 @@ export function runInvariants(state: PersistedProgress, now: Date, learner?: Lea
   if (state.primerPassed !== undefined && !isPrimerPassedRecord(state.primerPassed)) {
     problems.push("invalid primer record");
   }
+  if (state.keepWarm !== undefined && typeof state.keepWarm !== "boolean") {
+    problems.push("invalid keep-warm setting");
+  }
 
   if (!Array.isArray(learnerData.reviewLog)) {
     problems.push("invalid review log");

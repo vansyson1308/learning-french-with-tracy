@@ -12,6 +12,7 @@
  * Dictation and conjugation stay on the strict form, which spells and rewrites nothing.
  */
 import { articleTable, foldSpokenLatin, latinRules, normalizeLenientLatin } from "./base";
+import REPAIR_PHRASES from "./repair-phrases.json";
 import type { LanguageRules, NegationRules } from "./types";
 
 const UNITS = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"];
@@ -280,6 +281,7 @@ export const pt: LanguageRules = latinRules(
     normalizeLenient: normalizeLenientPortuguese,
     alignAnswerToKey: (answer, key) => alignWith(TYPED, figuresToWords(politeLikeKey(answer, key), key), key),
     alignWrittenToKey: (answer, key) => alignWith(WRITTEN, answer, key),
+    repair: REPAIR_PHRASES.pt,
     yesNo: { yes: ["sim"], no: ["não"] },
     otherPerson: OTHER_PERSON,
     grammarLabels: {

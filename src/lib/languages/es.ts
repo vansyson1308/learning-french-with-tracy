@@ -13,6 +13,7 @@
  *    "la una".
  * Dictation and conjugation stay on the strict form, which spells nothing.
  */
+import REPAIR_PHRASES from "./repair-phrases.json";
 import { articleTable, foldSpokenLatin, latinRules } from "./base";
 import type { LanguageRules, NegationRules } from "./types";
 
@@ -100,6 +101,7 @@ export const es: LanguageRules = latinRules(
   {
     ...articleTable(["el", "la", "los", "las"]),
     negation: NEGATION,
+    repair: REPAIR_PHRASES.es,
     numberToWords: spanishNumber,
     spellDigits: spellSpanishDigits,
     foldSpoken: (text) => foldSpokenLatin(spokenNumberFormats(text)),

@@ -87,6 +87,8 @@ export const GENERATED_TARGETS = [
   "src/content/courses",
   // P4b stage 2: Hán-Việt runtime tables + their D-10 review sheet (scripts/lib/hanviet.ts).
   "src/content/hanviet",
+  // P5h: bridge links, word pairs of two courses and computed rules (scripts/lib/bridge.ts).
+  "src/content/bridge",
   "content/hanviet/REVIEW.md",
   // P4b stage 5: script primers + their D-10 review sheets (scripts/lib/script-primer.ts).
   "src/content/primer",
@@ -855,6 +857,7 @@ export function validateRegistry(): ValidationResult {
       errors.push(`provenance gap: content/courses/${file} has no registered source`);
     }
   }
+  if (!covered("content/bridge/") || !covered("src/content/bridge/")) errors.push("provenance gap: the language bridge has no registered source");
   if (!covered("assets/audio/")) errors.push("provenance gap: assets/audio/ uncovered");
   errors.push(...scopeErrors(registry.sources, registry.policy));
   errors.push(...lineageErrors(registry.sources));

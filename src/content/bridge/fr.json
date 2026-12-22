@@ -1,0 +1,496 @@
+{
+  "generator": "scripts/compile-content.ts",
+  "language": "fr",
+  "from": "en",
+  "links": {
+    "fr:w:homme": {
+      "match": "false",
+      "pos": "same",
+      "word": "home",
+      "enId": "en:w:home",
+      "sense": "nhà, ở nhà",
+      "note": "homme là người đàn ông; ngôi nhà là maison."
+    },
+    "fr:w:fille": {
+      "match": "false",
+      "pos": "different",
+      "word": "fill",
+      "enId": "en:w:fill",
+      "sense": "đổ đầy; điền",
+      "note": "fille là cô bé, con gái, không phải đổ đầy hay điền (fill)."
+    },
+    "fr:w:pain": {
+      "match": "false",
+      "pos": "same",
+      "word": "pain",
+      "enId": "en:w:pain",
+      "sense": "cơn đau",
+      "note": "pain là bánh mì, không phải cơn đau (pain)."
+    },
+    "fr:w:manger": {
+      "match": "false",
+      "pos": "different",
+      "word": "manager",
+      "enId": "en:w:manager",
+      "sense": "người quản lý",
+      "note": "manger là ăn, không phải người quản lý (manager)."
+    },
+    "fr:w:non": {
+      "match": "same",
+      "pos": "same",
+      "word": "no",
+      "enId": "en:w:no",
+      "sense": "không"
+    },
+    "fr:w:cafe": {
+      "match": "same",
+      "pos": "same",
+      "word": "coffee",
+      "enId": "en:w:coffee",
+      "sense": "cà phê"
+    },
+    "fr:w:the": {
+      "match": "same",
+      "pos": "same",
+      "word": "tea",
+      "enId": "en:w:tea",
+      "sense": "trà"
+    },
+    "fr:w:riz": {
+      "match": "same",
+      "pos": "same",
+      "word": "rice",
+      "enId": "en:w:rice",
+      "sense": "cơm, gạo"
+    },
+    "fr:w:fruit": {
+      "match": "same",
+      "pos": "same",
+      "word": "fruit",
+      "enId": "en:w:fruit",
+      "sense": "trái cây"
+    },
+    "fr:w:jus": {
+      "match": "same",
+      "pos": "same",
+      "word": "juice",
+      "enId": "en:w:juice",
+      "sense": "nước ép"
+    },
+    "fr:w:chien": {
+      "match": "false",
+      "pos": "same",
+      "word": "chicken",
+      "enId": "en:w:chicken",
+      "sense": "thịt gà; con gà",
+      "note": "chien là con chó; thịt gà là poulet."
+    },
+    "fr:w:souris": {
+      "match": "false",
+      "pos": "different",
+      "word": "sorry",
+      "enId": "en:w:sorry",
+      "sense": "xin lỗi",
+      "note": "souris là con chuột; nghe gần giống sorry nhưng xin lỗi là pardon."
+    },
+    "fr:w:mouton": {
+      "match": "false",
+      "pos": "same",
+      "word": "mountain",
+      "enId": "en:w:mountain",
+      "sense": "núi",
+      "note": "mouton là con cừu, không phải ngọn núi (mountain)."
+    },
+    "fr:w:poule": {
+      "match": "false",
+      "pos": "same",
+      "word": "pool",
+      "enId": "en:w:pool",
+      "sense": "hồ bơi",
+      "note": "poule đọc gần giống pool nhưng là con gà mái, không phải hồ bơi."
+    },
+    "fr:w:ville": {
+      "match": "false",
+      "pos": "same",
+      "word": "village",
+      "enId": "en:w:village",
+      "sense": "làng",
+      "note": "ville là thành phố, không phải làng (village)."
+    },
+    "fr:w:gare": {
+      "match": "false",
+      "pos": "same",
+      "word": "gate",
+      "enId": "en:w:gate",
+      "sense": "cổng",
+      "note": "gare là nhà ga, không phải cổng (gate)."
+    },
+    "fr:w:aeroport": {
+      "match": "same",
+      "pos": "same",
+      "word": "airport",
+      "enId": "en:w:airport",
+      "sense": "sân bay"
+    },
+    "fr:w:hotel": {
+      "match": "same",
+      "pos": "same",
+      "word": "hotel",
+      "enId": "en:w:hotel",
+      "sense": "khách sạn"
+    },
+    "fr:w:musee": {
+      "match": "same",
+      "pos": "same",
+      "word": "museum",
+      "enId": "en:w:museum",
+      "sense": "bảo tàng"
+    },
+    "fr:w:billet": {
+      "match": "false",
+      "pos": "same",
+      "word": "bill",
+      "enId": "en:w:bill",
+      "sense": "hóa đơn",
+      "note": "billet là vé, không phải hóa đơn (bill)."
+    },
+    "fr:w:carte": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "card",
+      "enId": "en:w:card",
+      "sense": "thẻ",
+      "note": "carte ở đây là bản đồ; từ này cũng có nghĩa là thẻ."
+    },
+    "fr:w:taxi": {
+      "match": "same",
+      "pos": "same",
+      "word": "taxi",
+      "enId": "en:w:taxi",
+      "sense": "taxi"
+    },
+    "fr:w:question": {
+      "match": "same",
+      "pos": "same",
+      "word": "question",
+      "enId": "en:w:question",
+      "sense": "câu hỏi"
+    },
+    "fr:w:message": {
+      "match": "same",
+      "pos": "same",
+      "word": "message",
+      "enId": "en:w:message",
+      "sense": "tin nhắn"
+    },
+    "fr:w:moment": {
+      "match": "same",
+      "pos": "same",
+      "word": "moment",
+      "enId": "en:w:moment",
+      "sense": "lát, khoảnh khắc"
+    },
+    "fr:w:raison": {
+      "match": "same",
+      "pos": "same",
+      "word": "reason",
+      "enId": "en:w:reason",
+      "sense": "lý do",
+      "note": "raison là lý do; avoir raison là nói đúng: Tu as raison."
+    },
+    "fr:w:papier": {
+      "match": "same",
+      "pos": "same",
+      "word": "paper",
+      "enId": "en:w:paper",
+      "sense": "giấy"
+    },
+    "fr:w:attention": {
+      "match": "same",
+      "pos": "same",
+      "word": "attention",
+      "enId": "en:w:attention",
+      "sense": "sự chú ý"
+    },
+    "fr:w:musique": {
+      "match": "same",
+      "pos": "same",
+      "word": "music",
+      "enId": "en:w:music",
+      "sense": "âm nhạc"
+    },
+    "fr:w:librairie": {
+      "match": "false",
+      "pos": "same",
+      "word": "library",
+      "enId": "en:w:library",
+      "sense": "thư viện",
+      "note": "librairie là hiệu sách; thư viện là bibliothèque."
+    },
+    "fr:w:monnaie": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "money",
+      "enId": "en:w:money",
+      "sense": "tiền",
+      "note": "monnaie thường là tiền lẻ, tiền trả lại; tiền nói chung là argent."
+    },
+    "fr:w:rester": {
+      "match": "false",
+      "pos": "same",
+      "word": "rest",
+      "enId": "en:w:rest",
+      "sense": "nghỉ ngơi",
+      "note": "rester là ở lại, không phải nghỉ ngơi (rest)."
+    },
+    "fr:w:jour": {
+      "match": "false",
+      "pos": "same",
+      "word": "hour",
+      "enId": "en:w:hour",
+      "sense": "giờ",
+      "note": "jour là ngày; giờ là heure."
+    },
+    "fr:w:heure": {
+      "match": "same",
+      "pos": "same",
+      "word": "hour",
+      "enId": "en:w:hour",
+      "sense": "giờ"
+    },
+    "fr:w:minute": {
+      "match": "same",
+      "pos": "same",
+      "word": "minute",
+      "enId": "en:w:minute",
+      "sense": "phút"
+    },
+    "fr:w:histoire": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "story",
+      "enId": "en:w:story",
+      "sense": "câu chuyện",
+      "note": "histoire là câu chuyện, nhưng cũng là lịch sử."
+    },
+    "fr:w:train": {
+      "match": "same",
+      "pos": "same",
+      "word": "train",
+      "enId": "en:w:train",
+      "sense": "tàu hỏa"
+    },
+    "fr:w:prix": {
+      "match": "same",
+      "pos": "same",
+      "word": "price",
+      "enId": "en:w:price",
+      "sense": "giá"
+    },
+    "fr:w:soir": {
+      "match": "false",
+      "pos": "same",
+      "word": "sir",
+      "enId": "en:w:sir",
+      "sense": "thưa ông",
+      "note": "soir là buổi tối; \"thưa ông\" là monsieur."
+    },
+    "fr:w:fermer": {
+      "match": "false",
+      "pos": "different",
+      "word": "farmer",
+      "enId": "en:w:farmer",
+      "sense": "nông dân",
+      "note": "fermer là đóng, không phải nông dân (farmer)."
+    },
+    "fr:w:couter": {
+      "match": "same",
+      "pos": "same",
+      "word": "cost",
+      "enId": "en:w:cost",
+      "sense": "có giá"
+    },
+    "fr:w:payer": {
+      "match": "same",
+      "pos": "same",
+      "word": "pay",
+      "enId": "en:w:pay",
+      "sense": "trả tiền"
+    },
+    "fr:w:travailler": {
+      "match": "false",
+      "pos": "same",
+      "word": "travel",
+      "enId": "en:w:travel",
+      "sense": "đi du lịch",
+      "note": "travailler là làm việc; đi du lịch (travel) là voyager."
+    },
+    "fr:w:restaurant": {
+      "match": "same",
+      "pos": "same",
+      "word": "restaurant",
+      "enId": "en:w:restaurant",
+      "sense": "nhà hàng"
+    },
+    "fr:w:place": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "place",
+      "enId": "en:w:place",
+      "sense": "nơi, chỗ",
+      "note": "place ở đây là quảng trường; từ này còn chỉ chỗ ngồi, chỗ trống."
+    },
+    "fr:w:table": {
+      "match": "same",
+      "pos": "same",
+      "word": "table",
+      "enId": "en:w:table",
+      "sense": "cái bàn"
+    },
+    "fr:w:plage": {
+      "match": "false",
+      "pos": "same",
+      "word": "place",
+      "enId": "en:w:place",
+      "sense": "nơi, chỗ",
+      "note": "plage là bãi biển; chỉ khác place một chữ cái."
+    },
+    "fr:w:entree": {
+      "match": "same",
+      "pos": "same",
+      "word": "entrance",
+      "enId": "en:w:entrance",
+      "sense": "lối vào"
+    }
+  },
+  "near": {
+    "fr:w:non": [
+      "en:w:no",
+      "it:w:no"
+    ],
+    "fr:w:cafe": [
+      "de:w:kaffee",
+      "en:w:coffee",
+      "es:w:cafe",
+      "it:w:caffe"
+    ],
+    "fr:w:the": [
+      "de:w:tee",
+      "en:w:tea",
+      "es:w:te",
+      "it:w:te"
+    ],
+    "fr:w:riz": [
+      "de:w:reis",
+      "en:w:rice",
+      "it:w:riso"
+    ],
+    "fr:w:fruit": [
+      "en:w:fruit",
+      "es:w:fruta",
+      "it:w:frutta"
+    ],
+    "fr:w:jus": [
+      "en:w:juice",
+      "es:w:jugo"
+    ],
+    "fr:w:aeroport": [
+      "en:w:airport",
+      "es:w:aeropuerto",
+      "it:w:aeroporto"
+    ],
+    "fr:w:hotel": [
+      "de:w:hotel",
+      "en:w:hotel",
+      "es:w:hotel"
+    ],
+    "fr:w:musee": [
+      "de:w:museum",
+      "en:w:museum",
+      "es:w:museo",
+      "it:w:museo"
+    ],
+    "fr:w:taxi": [
+      "de:w:taxi",
+      "en:w:taxi",
+      "es:w:taxi",
+      "it:w:taxi"
+    ],
+    "fr:w:question": [
+      "en:w:question"
+    ],
+    "fr:w:message": [
+      "en:w:message",
+      "es:w:mensaje",
+      "it:w:messaggio"
+    ],
+    "fr:w:moment": [
+      "de:w:moment",
+      "en:w:moment",
+      "es:w:momento"
+    ],
+    "fr:w:raison": [
+      "en:w:reason",
+      "es:w:razon"
+    ],
+    "fr:w:papier": [
+      "de:w:papier",
+      "en:w:paper"
+    ],
+    "fr:w:attention": [
+      "en:w:attention",
+      "es:w:atencion"
+    ],
+    "fr:w:musique": [
+      "de:w:musik",
+      "en:w:music",
+      "es:w:musica",
+      "it:w:musica"
+    ],
+    "fr:w:heure": [
+      "en:w:hour",
+      "es:w:hora"
+    ],
+    "fr:w:minute": [
+      "de:w:minute",
+      "en:w:minute",
+      "es:w:minuto",
+      "it:w:minuto"
+    ],
+    "fr:w:train": [
+      "en:w:train",
+      "es:w:tren",
+      "it:w:treno"
+    ],
+    "fr:w:prix": [
+      "de:w:preis",
+      "en:w:price",
+      "es:w:precio",
+      "it:w:prezzo"
+    ],
+    "fr:w:couter": [
+      "de:w:kosten",
+      "en:w:cost",
+      "es:w:costar",
+      "it:w:costare"
+    ],
+    "fr:w:payer": [
+      "en:w:pay",
+      "es:w:pagar"
+    ],
+    "fr:w:restaurant": [
+      "de:w:restaurant",
+      "en:w:restaurant",
+      "es:w:restaurante",
+      "it:w:ristorante"
+    ],
+    "fr:w:table": [
+      "en:w:table",
+      "it:w:tavolo"
+    ],
+    "fr:w:entree": [
+      "en:w:entrance"
+    ]
+  },
+  "rules": []
+}
