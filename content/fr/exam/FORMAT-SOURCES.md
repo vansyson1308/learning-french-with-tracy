@@ -100,7 +100,9 @@ HTTP 200; no page refused. "Read" means the full text was read on that date.
   (name, nationality, work, family, weekend), a train announcement, notices
   with opening times, a home and a dinner. The flower shop and the bike hire
   are not among the ten subjects of document 8, and none of our eight word
-  cards is on its sheet of cards.
+  cards is on its sheet of cards. One of the four activities inside its
+  subject 3 (a holiday club) is a bike hire, "Location de vélo, 20 € pour 1
+  journée". Our scene is another one: two bikes for a day, an opening time, cash.
 - **The points of one question** inside a reading exercise. The papers mix 1
   and 1.5 or 2 points; the app gives every question of an exercise the same
   share of that exercise's points.

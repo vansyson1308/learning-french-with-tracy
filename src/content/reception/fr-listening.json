@@ -4263,7 +4263,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Bonjour, c'est Sophie, pour l'appartement de vacances. Demain, vous prenez la clé à la boulangerie, en bas de l'immeuble. Votre porte est bleue. Le code du wifi est sur la table de la cuisine. Et attention : ne fumez pas dans l'appartement, s'il vous plaît. Bonnes vacances !"
+          "text": "Bonjour, c'est Sophie, pour l'appartement de vacances. Demain, vous prenez la clé à la boulangerie, en bas de l'immeuble. Votre porte est bleue. Le code du wi-fi est sur la table de la cuisine. Et attention : ne fumez pas dans l'appartement, s'il vous plaît. Bonnes vacances !"
         }
       ],
       "objectiveRefs": [
@@ -4282,7 +4282,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "3c36b3da99d627446f01",
+      "assetKey": "956cd5b32cc1744e4408",
       "durationSec": null
     },
     "fr.clip.delf_a_h4_01": {
@@ -4499,7 +4499,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Votre attention, s'il vous plaît. Le train de quatorze heures dix pour Lille partira aujourd'hui voie six. Attention : voie six, et pas voie deux. Les voyageurs avec un vélo montent dans la première voiture. Merci, et bon voyage !"
+          "text": "Votre attention, s'il vous plaît. Le train de quatorze heures dix, à destination de Lille, partira aujourd'hui voie six. Attention : voie six, et pas voie deux. Les voyageurs avec un vélo montent dans la première voiture. Merci, et bon voyage !"
         }
       ],
       "objectiveRefs": [
@@ -4517,7 +4517,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "76165978725ccb2b15ee",
+      "assetKey": "d18375e8597317b054b2",
       "durationSec": null
     },
     "fr.clip.delf_b_h3": {
@@ -4650,7 +4650,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Deux places pour le film de vingt heures, s'il vous plaît."
+          "text": "Deux places pour le film de dix-neuf heures, s'il vous plaît."
         },
         {
           "speaker": "B",
@@ -4680,7 +4680,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "cd092f6a563149cd3ff3",
+      "assetKey": "c5cbc6633ac1e2e69d53",
       "durationSec": null
     },
     "fr.clip.delf_b_h5": {
@@ -4689,7 +4689,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Bonjour, monsieur Pham. Ici l'hôtel du Port. Vous avez oublié des affaires dans votre chambre : un parapluie, un livre et des lunettes. Il y a aussi un téléphone sur la table. Vous pouvez passer à l'hôtel avant vingt heures. Bonne journée !"
+          "text": "Bonjour, monsieur Pham. Ici l'hôtel du Port. Vous avez oublié des affaires dans votre chambre : un parapluie, un livre et des lunettes. Il y a aussi un téléphone sur la table. Vous pouvez passer à l'hôtel avant dix-neuf heures. Bonne journée !"
         }
       ],
       "objectiveRefs": [
@@ -4708,7 +4708,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "1f570f38994206c9ea33",
+      "assetKey": "a12c7b66f69a6fa435bc",
       "durationSec": null
     },
     "fr.clip.ix_delf_miss_exam": {
@@ -5606,13 +5606,14 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Vous voulez acheter quoi ?"
+          "text": "Qu'est-ce que vous voulez acheter ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
+        "fr:w:etre",
         "fr:w:vouloir",
         "fr:w:acheter"
       ],
@@ -5620,7 +5621,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "0f6031f5fa68987ab892",
+      "assetKey": "15d7f53783e71c5e45fb",
       "durationSec": null
     },
     "fr.clip.ix_delf_a_fleurs_1": {
@@ -5758,7 +5759,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Merci ! Voilà votre bouquet. Bonne journée !"
+          "text": "Merci ! Bonne journée, au revoir !"
         }
       ],
       "objectiveRefs": [
@@ -5772,7 +5773,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "1ba996fed8fc9d61f80e",
+      "assetKey": "cb96fcce0e1c82731dba",
       "durationSec": null
     },
     "fr.clip.ix_delf_b_velos_miss": {
@@ -5965,21 +5966,22 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Vous pouvez venir samedi à neuf heures ?"
+          "text": "D'accord pour neuf heures ? Vous avez une question ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "fr:w:samedi",
-        "fr:w:heure"
+        "fr:w:heure",
+        "fr:w:avoir",
+        "fr:w:question"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "f478b5c0226266c89a09",
+      "assetKey": "521f286c34ebe75cc403",
       "durationSec": null
     },
     "fr.clip.ix_delf_b_velos_4": {

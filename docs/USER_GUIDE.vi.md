@@ -35,7 +35,7 @@ Những điều nên biết:
 - Kỳ thi có hai dạng đề đang dùng song song. Ứng dụng làm theo dạng mà mọi câu nghe và đọc đều là câu chọn đáp án.
 - Câu hỏi hiện bằng tiếng Việt; trong kỳ thi thật, câu hỏi bằng tiếng Pháp.
 - Khoá chỉ dạy 126 từ, nên đề có nhiều từ ngoài khoá. Nghĩa của chúng hiện ra sau khi bạn trả lời.
-- Phiếu được chấm từng ô, mỗi ô 1 điểm. Với tin nhắn, ứng dụng xem đủ ý, lời chào, lời kết và độ dài. Tin nhắn dưới 20 từ được 0 điểm, như trong kỳ thi thật. Ứng dụng không chấm được ngữ pháp.
+- Phiếu được chấm từng ô, mỗi ô 1 điểm. Với tin nhắn, ứng dụng chỉ tìm xem có đủ ý, lời chào, lời kết và độ dài không; nó không biết câu viết đúng hay sai. Tin nhắn dưới 20 từ được 0 điểm, như trong kỳ thi thật. Tin nhắn lạc đề gần như không có điểm.
 - Ở phần Nói, ứng dụng đóng vai giám khảo và tìm những từ cần có trong câu trả lời. Điểm mỗi phần chia đều cho các lượt: lượt nào bạn trả lời được ngay lần đầu thì có điểm; nếu ứng dụng không hiểu bạn hai lần, giám khảo hỏi tiếp câu sau. Ứng dụng không chấm phát âm hay ngữ pháp. Phần 2 có bốn thẻ từ, kỳ thi thật có sáu.
 
 Đây không phải điểm thi thật, không do France Éducation international cấp và không dự đoán kết quả. Mọi câu hỏi đều do khóa học tự soạn.

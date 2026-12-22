@@ -336,12 +336,14 @@ itself.
      listening and reading answer is ticked. Which one a session uses is not
      published.
   2. **The questions are in Vietnamese or English**; in the exam they are in French.
-  3. **224 words of the track are beyond the 126 the course teaches.** Their
+  3. **225 words of the track are beyond the 126 the course teaches.** Their
      meaning appears after the answer. Finishing the course is not enough for
      the format.
   4. **The message is not marked on the five official criteria.** The app
-     counts the points of the task, greeting, closing, length and known French words. A
-     text with wrong grammar keeps its points. The form is compared letter by
+     looks for the points of the task, greeting, closing, length and known French words. It
+     cannot tell whether the French is correct: a text with wrong grammar keeps its points.
+     Without one point of the task, the other four earn almost nothing. About one natural
+     sentence in ten may still be refused as a point (7.5 % in the last new test set). The form is compared letter by
      letter (accents and capitals aside, a few common slips accepted), where the
      exam forgives spelling that can be understood. As in the exam, a message of
      fewer than 20 words earns 0. A plain list of the right words still gets its

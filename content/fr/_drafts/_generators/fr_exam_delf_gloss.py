@@ -224,7 +224,8 @@ voisine | người hàng xóm | neighbour
 voiture | ô tô | car
 vélo/vélos | xe đạp | bike
 vêtements | quần áo | clothes
-wifi | wifi | wifi
+wi-fi | wifi | wifi
+à destination de | đi (đến) | going to
 église | nhà thờ | church
 âge | tuổi | age
 école | trường học | school

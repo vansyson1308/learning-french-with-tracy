@@ -119,7 +119,7 @@ CO = {
    ("Ngày mai, ở đây mở cửa lúc nào?", "When is it open tomorrow?", ("Từ 9 giờ đến 13 giờ", "From 9 a.m. to 1 p.m."), ("Từ 9 giờ đến 19 giờ", "From 9 a.m. to 7 p.m."), ("Từ 13 giờ đến 19 giờ", "From 1 p.m. to 7 p.m.")),
    ("Ngày mai, thứ gì được giảm giá?", "What is cheaper tomorrow?", ("Giày", "Shoes"), ("Áo khoác", "Coats"), ("Túi xách", "Bags"))]),
  ("a", 3): ("instruction", "A", INFO,
-  "Bonjour, c'est Sophie, pour l'appartement de vacances. Demain, vous prenez la clé à la boulangerie, en bas de l'immeuble. Votre porte est bleue. Le code du wifi est sur la table de la cuisine. Et attention : ne fumez pas dans l'appartement, s'il vous plaît. Bonnes vacances !",
+  "Bonjour, c'est Sophie, pour l'appartement de vacances. Demain, vous prenez la clé à la boulangerie, en bas de l'immeuble. Votre porte est bleue. Le code du wi-fi est sur la table de la cuisine. Et attention : ne fumez pas dans l'appartement, s'il vous plaît. Bonnes vacances !",
   [("Bạn lấy chìa khoá ở đâu?", "Where do you get the key?", ("Ở tiệm bánh mì", "At the bakery"), ("Ở nhà Sophie", "At Sophie's home"), ("Ở bưu điện", "At the post office")),
    ("Cửa căn hộ của bạn màu gì?", "What colour is your door?", ("Màu xanh dương", "Blue"), ("Màu trắng", "White"), ("Màu đỏ", "Red")),
    ("Mã wifi ở đâu?", "Where is the wifi code?", ("Trên bàn bếp", "On the kitchen table"), ("Trên cửa ra vào", "On the front door"), ("Trong phòng ngủ", "In the bedroom")),
@@ -131,7 +131,7 @@ CO = {
    ("Bà Trần phải trả bao nhiêu tiền?", "How much must Ms Tran pay?", "180 €", "80 €", "124 €"),
    ("Bà Trần có thể trả tiền thế nào?", "How can Ms Tran pay?", ("Bằng thẻ hoặc tiền mặt", "By card or in cash"), ("Bằng thẻ hoặc séc", "By card or by cheque"), ("Bằng tiền mặt hoặc séc", "In cash or by cheque"))]),
  ("b", 2): ("announcement", "A", ANN,
-  "Votre attention, s'il vous plaît. Le train de quatorze heures dix pour Lille partira aujourd'hui voie six. Attention : voie six, et pas voie deux. Les voyageurs avec un vélo montent dans la première voiture. Merci, et bon voyage !",
+  "Votre attention, s'il vous plaît. Le train de quatorze heures dix, à destination de Lille, partira aujourd'hui voie six. Attention : voie six, et pas voie deux. Les voyageurs avec un vélo montent dans la première voiture. Merci, et bon voyage !",
   [("Tàu chạy lúc mấy giờ?", "What time does the train leave?", "14:10", "14:06", "4:10"),
    ("Tàu đi đâu?", "Where does the train go?", "Lille", "Lyon", "Nice"),
    ("Hôm nay, tàu chạy ở đường ray số mấy?", "Which platform does the train leave from today?", ("Số 6", "Platform 6"), ("Số 2", "Platform 2"), ("Số 10", "Platform 10")),
@@ -153,12 +153,12 @@ CO4 = {
   [(4, [("A", "Elles sont belles, vos oranges ! C'est combien ?"), ("B", "Trois euros le kilo."), ("A", "Alors, un kilo, s'il vous plaît.")]),
    (5, [("B", "Bonjour ! Où allez-vous ?"), ("A", "À l'aéroport, s'il vous plaît. Mon avion part à midi."), ("B", "Pas de problème, on arrive dans vingt minutes.")]),
    (2, [("A", "Bonjour, monsieur. Où avez-vous mal ?"), ("B", "J'ai mal à la gorge."), ("A", "D'accord. Ouvrez la bouche, s'il vous plaît.")]),
-   (1, [("A", "Deux places pour le film de vingt heures, s'il vous plaît."), ("B", "Vous êtes étudiantes ?"), ("A", "Oui, voilà nos cartes."), ("B", "Alors, ça fait quatorze euros.")])]),
+   (1, [("A", "Deux places pour le film de dix-neuf heures, s'il vous plaît."), ("B", "Vous êtes étudiantes ?"), ("A", "Oui, voilà nos cartes."), ("B", "Alors, ça fait quatorze euros.")])]),
 }
 CO5 = {
  "a": ("B", "Salut, c'est Thomas ! Je suis au travail. Tu peux aller au marché, s'il te plaît ? Pour ce soir, il faut du riz, des tomates et un poulet. Achète aussi du fromage pour demain. Et prends un grand sac ! Merci, à ce soir.",
   [("gạo", "rice", "🍚", 1), ("trứng", "eggs", "🥚", 0), ("cà chua", "tomatoes", "🍅", 1), ("phô mai", "cheese", "🧀", 1), ("sữa", "milk", "🥛", 0)]),
- "b": ("A", "Bonjour, monsieur Pham. Ici l'hôtel du Port. Vous avez oublié des affaires dans votre chambre : un parapluie, un livre et des lunettes. Il y a aussi un téléphone sur la table. Vous pouvez passer à l'hôtel avant vingt heures. Bonne journée !",
+ "b": ("A", "Bonjour, monsieur Pham. Ici l'hôtel du Port. Vous avez oublié des affaires dans votre chambre : un parapluie, un livre et des lunettes. Il y a aussi un téléphone sur la table. Vous pouvez passer à l'hôtel avant dix-neuf heures. Bonne journée !",
   [("chìa khoá", "a key", "🔑", 0), ("cái ô", "an umbrella", "☂️", 1), ("kính", "glasses", "👓", 1), ("túi xách", "a bag", "👜", 0), ("điện thoại", "a phone", "📱", 1)]),
 }
 for form in "ab":
@@ -282,7 +282,7 @@ for form in "ab":
 # =====================================================================
 def T(vi, en): return {"vi": vi, "en": en}
 def write(form, task, tid, fam, instr, cue, slots, mn, mx, models, obj, fields=None, also=None):
-    rubric = {"requiredSlots": [{"id": s[0], "description": T(*s[1]), "variants": s[2], "cueProvided": s[3], **({"repeatable": True} if fields is None else {}), **({"refused": s[4]} if len(s) > 4 else {})} for s in slots], "minTokens": mn, "maxTokens": mx,
+    rubric = {"requiredSlots": [{"id": s[0], "description": T(*s[1]), "variants": s[2], "cueProvided": s[3], **({"repeatable": True} if fields is None else {}), **({"refused": s[4]} if len(s) > 4 and s[4] else {}), **({"sentences": s[5]} if len(s) > 5 else {})} for s in slots], "minTokens": mn, "maxTokens": mx,
               **({"alsoKnown": also} if also else {})}
     rec = {"id": tid, "taskFamily": fam, "mode": "guided", "instruction": T(*instr), **({"cueFacts": [{"label": T(*l), "value": v} for l, v in cue]} if cue else {}),
            **({"formFields": [{"id": i, "label": l, "slotId": i} for i, l in fields]} if fields else {}), "rubric": rubric, "modelAnswers": models, "objectiveRefs": [obj],
@@ -294,21 +294,22 @@ def write(form, task, tid, fam, instr, cue, slots, mn, mx, models, obj, fields=N
           **({"cueFacts": [{"label": l[0], "value": v} for l, v in cue]} if cue else {}), **({"fields": rec["formFields"]} if fields else {}), "rubric": vi_rubric, "modelAnswers": models}
     item(form, "s", task, ex, en, obj)
 
+OTHER_DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "dimanche"]
 def phone(n):
     short = n.replace(" ", "")
-    return [n, short, f"06 {short[2:]}", f"+33{short[1:]}", f"+33 {n[1:]}", f"0033 {n[1:]}", f"+33 (0){n[1:]}", f"0033{short[1:]}"]
+    return [n, short, n.replace(" ", "/"), f"06 {short[2:]}", f"+33{short[1:]}", f"+33 {n[1:]}", f"0033 {n[1:]}", f"+33 (0){n[1:]}", f"0033{short[1:]}"]
 FORMF, SMSG = O("writing.form_filling"), O("writing.short_message")
 C = {"nom": ("Họ", "Surname"), "prenom": ("Tên", "First name"), "ne": ("Ngày sinh", "Born on"), "age": ("Tuổi", "Age"), "adr": ("Địa chỉ", "Address"), "tel": ("Điện thoại", "Phone"), "mail": ("Email", "Email")}
-VIETNAMESE = ["vietnamienne", "vietnamien", "vietnamiene", "vietnamyenne"]  # the country earns nothing in the exam; a slip that sounds the same counts
+VIETNAMESE = ["vietnamienne", "vietnamien", "vietnamiene", "vietnamyenne", "viet-namienne", "viet-namien"]  # the country earns nothing in the exam; a slip that sounds the same counts
 write("a", 1, "fr.write.delf_a_fiche", "simple_form",
   ("Exercice 1 — Bạn muốn học bơi ở bể bơi thành phố và phải điền phiếu đăng ký. Bạn là phụ nữ Việt Nam, làm y tá ở Lyon. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả: ứng dụng so từng chữ, còn giám khảo thật bỏ qua lỗi chính tả nếu vẫn đọc ra từ đó.",
    "Exercise 1 — You want to take swimming lessons at the city pool and must fill in the registration form. You are a Vietnamese woman, and you work as a nurse in Lyon. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter, while a real examiner forgives a slip if the word still sounds right."),
   [(C["nom"], "NGUYEN"), (C["prenom"], "Mai"), (C["ne"], "14/03/1992"), (C["adr"], "25 rue Pasteur, 69007 Lyon"), (C["tel"], "06 39 98 14 25"), (C["mail"], "mai.nguyen@exemple.fr")],
-  [("nom", ("họ của bạn", "the surname"), ["Nguyen"], True), ("prenom", ("tên của bạn", "the first name"), ["Mai"], True, ["Nguyen Mai", "Mai Nguyen"]),
-   ("naissance", ("ngày sinh", "the date of birth"), ["14/03/1992", "14 mars 1992", "14/03/92", "14-03-1992", "14/3/1992", "14-03-92", "14/3/92", "14 mars 92", "14 mar 1992"], True),
+  [("nom", ("họ của bạn", "the surname"), ["Nguyen", "N'Guyen"], True), ("prenom", ("tên của bạn", "the first name"), ["Mai"], True, ["Nguyen Mai", "Mai Nguyen"]),
+   ("naissance", ("ngày sinh", "the date of birth"), ["14/03/1992", "14 mars 1992", "14/03/92", "14-03-1992", "14/3/1992", "14-03-92", "14/3/92", "14 mars 92", "14 mar 1992", "14 / 03 / 1992"], True),
    ("nationalite", ("quốc tịch", "the nationality"), VIETNAMESE, False),
    ("profession", ("nghề nghiệp", "the job"), ["infirmière", "infirmier", "infermière", "infermier", "infirmiaire"], False),
-   ("adresse", ("số nhà và tên đường", "the house number and street"), ["25 rue Pasteur"], True),
+   ("adresse", ("số nhà và tên đường", "the house number and street"), ["25 rue Pasteur", "25 r Pasteur"], True),
    ("code", ("mã bưu chính", "the postcode"), ["69007", "69 007"], True), ("ville", ("thành phố", "the city"), ["Lyon"], True),
    ("telephone", ("số điện thoại", "the phone number"), phone("06 39 98 14 25"), True),
    ("courriel", ("địa chỉ email", "the email address"), ["mai.nguyen@exemple.fr"], True)],
@@ -320,29 +321,29 @@ write("b", 1, "fr.write.delf_b_fiche", "simple_form",
   [(C["nom"], "PHAM"), (C["prenom"], "Duc"), (C["age"], "35"), (C["adr"], "8 avenue Mozart, 44000 Nantes"), (C["tel"], "06 39 98 52 70"), (C["mail"], "duc.pham@exemple.fr")],
   [("nom", ("họ của bạn", "the surname"), ["Pham"], True), ("prenom", ("tên của bạn", "the first name"), ["Duc"], True, ["Pham Duc", "Duc Pham"]), ("age", ("tuổi", "the age"), ["35"], True),
    ("nationalite", ("quốc tịch", "the nationality"), VIETNAMESE, False),
-   ("profession", ("nghề nghiệp", "the job"), ["professeur", "professeure", "prof", "enseignant", "enseignante", "instituteur", "institutrice", "maître d'école", "proffesseur", "profeseur", "proffeseur"], False),
-   ("adresse", ("số nhà và tên đường", "the house number and street"), ["8 avenue Mozart", "8 av Mozart"], True, [f"{n}8 {a} Mozart" for n in range(1, 10) for a in ("avenue", "av")]),
+   ("profession", ("nghề nghiệp", "the job"), ["professeur", "professeure", "prof", "enseignant", "enseignante", "instituteur", "institutrice", "maître d'école", "maître", "proffesseur", "profeseur", "proffeseur"], False),
+   ("adresse", ("số nhà và tên đường", "the house number and street"), ["8 avenue Mozart", "8 av Mozart", "8 ave Mozart"], True, [f"{n}8 {a} Mozart" for n in range(1, 10) for a in ("avenue", "av", "ave")]),
    ("ville", ("mã bưu chính và thành phố", "the postcode and city"), ["44000 Nantes", "Nantes 44000", "44 000 Nantes"], True),
    ("telephone", ("số điện thoại", "the phone number"), phone("06 39 98 52 70"), True),
    ("courriel", ("địa chỉ email", "the email address"), ["duc.pham@exemple.fr"], True),
-   ("jour", ("ngày học đã chọn", "the chosen day"), ["samedi", "samedis", "samdi", "sammedi"], False)],
+   ("jour", ("ngày học đã chọn", "the chosen day"), ["samedi", "samedis", "samdi", "sammedi"], False, ["sauf samedi", "avant samedi", "après samedi", "pas samedi", "samedi ou", "ou samedi"] + [x for d in OTHER_DAYS for x in (f"samedi et {d}", f"{d} et samedi", f"samedi {d}", f"{d} samedi")])],
   10, 60, ["Pham | Duc | 35 ans | vietnamien | professeur | 8 avenue Mozart | 44000 Nantes | 06 39 98 52 70 | duc.pham@exemple.fr | samedi"], FORMF,
   [("nom", "Nom"), ("prenom", "Prénom"), ("age", "Âge"), ("nationalite", "Nationalité"), ("profession", "Profession"), ("adresse", "Adresse (numéro et rue)"), ("ville", "Code postal et ville"), ("telephone", "Téléphone"), ("courriel", "Courriel"), ("jour", "Jour du cours")])
 
 write("a", 2, "fr.write.delf_a_message", "short_message",
-  ("Exercice 2 — Bạn vừa chuyển đến nhà mới. Hãy viết cho một người bạn Pháp là Camille: nói rằng bạn có nhà mới, tả ngôi nhà, và mời Camille đến ăn tối. Có lời chào và lời chào kết. Viết ít nhất 40 từ; dưới 20 từ thì được 0 điểm, như trong kỳ thi thật.",
-   "Exercise 2 — You have just moved. Write to your French friend Camille: say that you have a new home, describe it, and invite Camille to dinner. Start with a greeting and end with a closing. Write at least 40 words; fewer than 20 words earn 0 points, as in the real exam."),
+  ("Exercice 2 — Bạn vừa chuyển đến nhà mới. Hãy viết cho một người bạn Pháp là Camille: nói rằng bạn có nhà mới, tả ngôi nhà, và mời Camille đến ăn tối. Có lời chào và lời chào kết. Viết ít nhất 40 từ; dưới 20 từ thì được 0 điểm, như trong kỳ thi thật. Ứng dụng chỉ tìm xem bạn đã nói đủ các ý chưa; nó không biết câu viết đúng hay sai.",
+   "Exercise 2 — You have just moved. Write to your French friend Camille: say that you have a new home, describe it, and invite Camille to dinner. Start with a greeting and end with a closing. Write at least 40 words; fewer than 20 words earn 0 points, as in the real exam. The app only looks for these points; it cannot tell whether your French is correct."),
   [],
-  [("greeting", ("lời chào", "a greeting"), GREET, False), ("home", ("tin bạn có nhà mới", "the news of your new home"), HOME, False), ("describe", ("một câu tả ngôi nhà", "something that describes it"), DESCRIBE, False),
-   ("invite", ("lời mời ăn tối", "the invitation to dinner"), INVITE, False), ("closing", ("lời chào kết", "a closing"), CLOSE, False)],
+  [("greeting", ("lời chào", "a greeting"), GREET, False), ("home", ("tin bạn có nhà mới", "the news of your new home"), HOME, False, [], HOME_S), ("describe", ("một câu tả ngôi nhà", "something that describes it"), DESCRIBE, False, [], DESCRIBE_S),
+   ("invite", ("lời mời ăn tối", "the invitation to dinner"), INVITE, False, NOT_INVITING, INVITE_S), ("closing", ("lời chào kết", "a closing"), CLOSE, False, [], CLOSE_AT_END)],
   40, 120, ["Salut Camille ! Comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est petit mais très calme. Il y a une chambre, une cuisine et un beau balcon. Il est à côté du parc. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. À bientôt ! Mai",
             "Chère Camille, je t'écris de ma nouvelle maison ! Elle est grande et elle a un jardin avec des fleurs. J'ai deux chambres et une grande cuisine. Est-ce que tu es libre dimanche ? Je t'invite à dîner à dix-neuf heures. J'habite au 12 rue du Port. Bises, Duc"], SMSG, None, KNOWN_A1)
 write("b", 2, "fr.write.delf_b_message", "short_message",
-  ("Exercice 2 — Hôm nay bạn bị ốm. Hãy viết cho Julien, bạn cùng lớp tiếng Pháp: nói rằng bạn không đến lớp được, tả bạn thấy trong người thế nào, và hỏi bài tập về nhà. Có lời chào và lời chào kết. Viết ít nhất 40 từ; dưới 20 từ thì được 0 điểm, như trong kỳ thi thật.",
-   "Exercise 2 — You are ill today. Write to Julien, who is in your French class: say that you cannot come to class, describe how you feel, and ask what the homework is. Start with a greeting and end with a closing. Write at least 40 words; fewer than 20 words earn 0 points, as in the real exam."),
+  ("Exercice 2 — Hôm nay bạn bị ốm. Hãy viết cho Julien, bạn cùng lớp tiếng Pháp: nói rằng bạn không đến lớp được, tả bạn thấy trong người thế nào, và hỏi bài tập về nhà. Có lời chào và lời chào kết. Viết ít nhất 40 từ; dưới 20 từ thì được 0 điểm, như trong kỳ thi thật. Ứng dụng chỉ tìm xem bạn đã nói đủ các ý chưa; nó không biết câu viết đúng hay sai.",
+   "Exercise 2 — You are ill today. Write to Julien, who is in your French class: say that you cannot come to class, describe how you feel, and ask what the homework is. Start with a greeting and end with a closing. Write at least 40 words; fewer than 20 words earn 0 points, as in the real exam. The app only looks for these points; it cannot tell whether your French is correct."),
   [],
-  [("greeting", ("lời chào", "a greeting"), GREET, False), ("absent", ("tin bạn không đến lớp", "that you are not coming to class"), ABSENT, False), ("health", ("bạn thấy trong người thế nào", "how you feel"), HEALTH, False),
-   ("homework", ("câu hỏi về bài tập", "the question about the homework"), HOMEWORK, False, NOT_ASKED), ("closing", ("lời chào kết", "a closing"), CLOSE, False)],
+  [("greeting", ("lời chào", "a greeting"), GREET, False), ("absent", ("tin bạn không đến lớp", "that you are not coming to class"), ABSENT, False, [], ABSENT_S), ("health", ("bạn thấy trong người thế nào", "how you feel"), HEALTH, False, NOT_ME, HEALTH_S),
+   ("homework", ("câu hỏi về bài tập", "the question about the homework"), HOMEWORK, False, NOT_ASKED, HOMEWORK_S), ("closing", ("lời chào kết", "a closing"), CLOSE, False, [], CLOSE_AT_END)],
   40, 120, ["Bonjour Julien ! Aujourd'hui, je ne peux pas venir au cours de français. Je suis malade : j'ai mal à la tête et j'ai de la fièvre. Je reste au lit et je bois du thé. Qu'est-ce que nous avons comme devoirs ? Merci beaucoup et à lundi ! Mai",
             "Salut Julien, ça va ? Moi, ça ne va pas bien. J'ai un gros rhume et j'ai mal à la gorge. Je ne vais pas en classe ce soir, je reste à la maison. Tu peux m'envoyer les exercices, s'il te plaît ? J'espère revenir mardi. Bonne soirée, Duc"], SMSG, None, KNOWN_A1)
 
@@ -395,7 +396,7 @@ scenario("a", 1, "entretien", "conversation", CONV, ("Phần 1 — Phỏng vấn
    {"say": "Qu'est-ce que vous faites dans la vie ?", "again": "Vous travaillez ? Vous faites des études ?", "do": ("Hãy nói nghề nghiệp hoặc việc học của bạn.", "Say what your job is, or what you study."), "intent": "give_job",
     "ok": ["Je suis infirmière.", "Je suis étudiant.", "Je suis étudiante.", "Je travaille dans un restaurant.", "Je suis professeur.", "Je ne travaille pas.", "Je suis retraité.", "J'étudie le français.", "Informaticien.", "Je n'ai pas de travail."],
     "need": [JOB_FRAMES],
-    "also": [("Je suis serveuse.", [["je suis"], JOBS], ["je suis marié avec", "je suis mariée avec"]), ("Coiffeuse.", [JOBS], OTHERS + ["j'aime", "je voudrais", "je cherche un"]),
+    "also": [("Je suis serveuse.", [["je suis"], JOBS], ["marié avec", "mariée avec"]), ("Coiffeuse.", [JOBS], OTHERS + ["marié avec", "mariée avec", "j'aime", "je voudrais", "je cherche un"]),
              ("Je suis fleuriste.", [["je suis"]], NATIONS + STATES + GIVEN + SURNAMES + WEST)]},
    {"say": "Et le week-end, qu'est-ce que vous aimez faire ?", "again": "Que faites-vous le samedi et le dimanche ?", "do": ("Hãy nói bạn thích làm gì vào cuối tuần.", "Say what you like doing at the weekend."), "intent": "give_leisure",
     "ok": ["J'aime lire et écouter de la musique.", "Le week-end, je vais au parc.", "Je fais du sport.", "J'aime cuisiner.", "Je me promène avec mes enfants.", "Je regarde des films.", "Je dors !", "Du sport.", "Voir des amis."],
@@ -404,22 +405,25 @@ scenario("a", 1, "entretien", "conversation", CONV, ("Phần 1 — Phỏng vấn
   NEXT_PART, MISS_EXAM)
 scenario("b", 1, "entretien", "conversation", CONV, ("Phần 1 — Phỏng vấn (entretien dirigé)", "Part 1 — Guided interview (entretien dirigé)"), EXAMINER, "A",
   [{"say": "Bonjour ! On commence. Vous avez quel âge ?", "again": "Quel âge avez-vous ?", "do": ("Hãy nói tuổi của bạn.", "Say how old you are."), "intent": "give_age",
-    "ok": ["J'ai trente-deux ans.", "J'ai vingt-cinq ans.", "Trente-deux ans.", "J'ai 45 ans.", "J'ai soixante ans."], "need": [AGES],
-    "also": [("Bientôt quarante ans.", [["ans"]], OTHERS + [f"je suis {n}" for n in ("dix", "vingt", "trente", "quarante", "cinquante", "soixante", "quatre-vingt")] + ["depuis", "il a", "elle a", "il y a", "pendant", "un fils", "une fille", "un enfant", "deux enfants", "j'habite", "dans"])]},
+    "ok": ["J'ai trente-deux ans.", "J'ai vingt-cinq ans.", "Trente-deux ans.", "J'ai 45 ans.", "J'ai soixante ans."] + BARE_AGES, "need": [AGES], "not": NOT_AGE,
+    "also": [("Bientôt quarante ans.", [["ans"]], OTHERS + NOT_AGE + [f"je suis {n}" for n in ("dix", "vingt", "trente", "quarante", "cinquante", "soixante", "quatre-vingt")] + ["depuis", "il a", "elle a", "il y a", "pendant", "un fils", "une fille", "un enfant", "deux enfants", "j'habite", "dans"])]},
    {"say": "Vous habitez où ?", "again": "Dans quelle ville habitez-vous ?", "do": ("Hãy nói bạn sống ở đâu.", "Say where you live."), "intent": "give_home",
-    "ok": ["J'habite à Lyon.", "J'habite à Hanoï, au Vietnam.", "Je vis à Paris.", "J'habite dans un petit village.", "J'habite près de Nantes.", "À Hanoï.", "Bordeaux.", "Chez mes parents."],
-    "need": [["j'habite", "je vis", "nous habitons", "nous vivons", "on habite", "on vit", "ma maison est", "mon appartement est", "chez mes parents", "chez ma", "chez mon", "chez un ami", "chez une amie"]],
-    "also": [("À Colmar.", [TOWNS + ["au vietnam", "en france", "vietnam", "en ville", "au centre", "centre-ville", "dans le centre", "en banlieue", "banlieue", "à", "près de", "près du", "près d'", "à côté de", "à côté du", "dans le nord", "dans le sud", "dans un village", "dans une petite ville", "dans une ville", "dans le quartier"]],
-              OTHERS + ["je travaille", "je vais", "j'étudie", "je suis né", "je suis née", "je viens", "j'aime", "heure", "heures", "pied", "vélo", "midi", "bientôt", "demain", "samedi", "dimanche", "lundi", "il habite", "elle habite", "vous", "je pars", "ans"])]},
+    "ok": ["J'habite à Lyon.", "J'habite à Hanoï, au Vietnam.", "Je vis à Paris.", "J'habite dans un petit village.", "J'habite près de Nantes.", "À Hanoï.", "Bordeaux."],
+    "need": [["j'habite", "je vis", "nous habitons", "nous vivons", "on habite", "on vit", "ma maison est", "mon appartement est", "notre maison est", "je loge"], PLACE], "not": ["à la maison"],
+    "also": [("Chez mes parents.", [["chez mes parents", "chez ma", "chez mon", "chez un ami", "chez une amie", "chez des amis", "chez mes beaux-parents"]], ["je vais", "je suis", "je mange", "hier", "vous", "il habite", "elle habite"]),
+             ("À Colmar.", [TOWNS + REGIONS + ["dans un petit village", "dans une grande ville", "dans la ville", "foyer", "résidence", "cité universitaire", "village", "à la campagne", "à la montagne", "rue", "arrondissement", "au vietnam", "en france", "vietnam", "en ville", "au centre", "centre-ville", "dans le centre", "en banlieue", "banlieue", "à", "près de", "près du", "près d'", "à côté de", "à côté du", "dans le nord", "dans le sud", "dans un village", "dans une petite ville", "dans une ville", "dans le quartier"]],
+              OTHERS_LIVE + ["à la maison", "je travaille", "je vais", "j'étudie", "je suis né", "je suis née", "je viens", "j'aime", "heure", "heures", "pied", "vélo", "midi", "bientôt", "demain", "samedi", "dimanche", "lundi", "il habite", "elle habite", "vous", "je pars", "ans"])]},
    {"say": "Parlez-moi de votre famille.", "again": "Vous avez des enfants, des frères ou des sœurs ?", "do": ("Hãy nói một câu về gia đình bạn.", "Say something about your family."), "intent": "give_family",
-    "ok": ["J'ai deux enfants.", "J'ai un frère et une sœur.", "Je suis mariée et j'ai un fils.", "Je n'ai pas d'enfants.", "Ma famille est au Vietnam.", "Nous sommes cinq.", "J'habite avec mes parents.", "Je suis célibataire.", "Je n'ai pas de famille en France.", "Je n'ai pas de frère.", "Je n'ai pas de sœur.", "Je n'ai pas de frères et sœurs.", "Je ne suis pas marié.", "Je ne suis pas mariée."],
-    "okb": ["Oui.", "Oui, un.", "Oui, une.", "Oui, deux.", "Oui, trois.", "Oui, quatre.", "Oui, j'en ai deux.", "Oui, j'en ai un.", "J'en ai deux.", "Non.", "Non, je n'en ai pas.", "Non, pas d'enfants.", "Non, pas encore."],
+    "ok": ["J'ai deux enfants.", "J'ai un frère et une sœur.", "Je suis mariée et j'ai un fils.", "Je n'ai pas d'enfants.", "Ma famille est au Vietnam.", "Nous sommes cinq.", "J'habite avec mes parents.", "Je suis célibataire.", "Je n'ai pas de famille en France.", "Je n'ai pas de frère.", "Je n'ai pas de sœur.", "Je n'ai pas de frères et sœurs.", "Je ne suis pas marié.", "Je ne suis pas mariée.",
+           "Oui, un.", "Oui, une.", "Oui, deux.", "Oui, trois.", "Oui, quatre.", "Oui, j'en ai deux.", "Oui, j'en ai un.", "J'en ai deux.", "Non, je n'en ai pas.", "Non, pas d'enfants.", "Non, pas encore.", "Pas encore."],
+    "okb": ["Oui.", "Non."],
     "need": [FAMILY]},
    {"say": "Quelles langues parlez-vous ?", "again": "Vous parlez vietnamien ? Anglais ?", "do": ("Hãy nói bạn nói được những thứ tiếng nào.", "Say which languages you speak."), "intent": "give_languages",
-    "ok": ["Je parle vietnamien et un peu français.", "Je parle vietnamien.", "Vietnamien et anglais.", "Je parle anglais et j'apprends le français."],
-    "okb": ["Oui, les deux.", "Les deux.", "Oui, je parle les deux."],
+    "ok": ["Je parle vietnamien et un peu français.", "Je parle vietnamien.", "Vietnamien et anglais.", "Je parle anglais et j'apprends le français.",
+           "Oui, les deux.", "Les deux.", "Oui, je parle les deux.", "Oui, un peu.", "Un peu."],
     "need": [["je parle", "on parle", "nous parlons", "je comprends", "j'apprends", "j'étudie", "je connais", "ma langue", "langue maternelle", "je sais parler"], LANGS],
-    "also": [("Vietnamien, bien sûr.", [LANGS], OTHERS + ["je suis", "j'aime", "j'adore", "je mange", "cuisine", "restaurant", "plat"])]}],
+    "also": [("Vietnamien, bien sûr.", [LANGS], OTHERS + ["je suis", "j'aime", "j'adore", "je mange", "cuisine", "restaurant", "plat", "livre", "livres", "film", "films", "voiture", "chanson"]),
+             ("Je parle trois langues.", [["je parle", "on parle", "nous parlons", "je connais"], ["2 langues", "3 langues", "4 langues", "5 langues", "plusieurs langues"]], OTHERS)]}],
   NEXT_PART, MISS_EXAM)
 
 def card(vi, en): return (f"Thẻ từ: « {vi[0]} » ({vi[1]}). Hãy hỏi giám khảo một câu về chủ đề này.", f"Word card: \"{vi[0]}\" ({en}). Ask the examiner a question about it.")
@@ -440,7 +444,7 @@ scenario("a", 2, "echange", "information_exchange", CONV, ("Phần 2 — Trao đ
    question("J'habite dans une petite maison avec un jardin. Dernière carte : petit déjeuner.", "Et une question avec les mots petit déjeuner ?", ("petit déjeuner", "bữa sáng"), "breakfast", "ask_breakfast",
      ["Qu'est-ce que vous mangez au petit déjeuner ?", "Vous prenez un petit déjeuner ?", "À quelle heure prenez-vous le petit déjeuner ?", "Que mangez-vous le matin ?", "Vous buvez du café le matin ?", "Au petit déjeuner, thé ou café ?"], "Vous préparez le petit déjeuner ?", BREAKFAST,
      extra=[("Que buvez-vous le matin ?", [["matin"], EATING, ASK], STATEMENT + ["le soir", "à midi", "travaillez"]), ("Le matin, thé ou café ?", [["matin"], ["thé ou café", "café ou thé"]], STATEMENT + ["le soir"]),
-            ("Vous mangez du pain ?", [["vous mangez", "mangez-vous", "vous buvez", "buvez-vous", "vous prenez", "prenez-vous"], BREAKFAST_FOOD], STATEMENT + ["le soir", "à midi", "au dîner"])])],
+            ("Vous mangez du pain ?", [["vous mangez", "mangez-vous", "vous buvez", "buvez-vous", "vous prenez", "prenez-vous", "vous aimez", "aimez-vous", "vous préférez", "préférez-vous"], BREAKFAST_FOOD], STATEMENT + ["le soir", "à midi", "au dîner"])])],
   "Le matin, je prends un café et du pain. Merci pour vos questions !", MISS_EXAM)
 scenario("b", 2, "echange", "information_exchange", CONV, ("Phần 2 — Trao đổi thông tin (échange d'informations)", "Part 2 — Exchange of information (échange d'informations)"), CARDS, "A",
   [question("Maintenant, vous me posez des questions. Première carte : musique.", "Posez-moi une question avec le mot musique.", ("musique", "âm nhạc"), "music", "ask_music",
@@ -453,31 +457,37 @@ scenario("b", 2, "echange", "information_exchange", CONV, ("Phần 2 — Trao đ
      ["Où allez-vous en vacances ?", "Vous partez en vacances cet été ?", "Quand est-ce que vous partez en vacances ?", "Vous aimez les vacances à la mer ?", "Avec qui partez-vous en vacances ?", "On part en vacances ?"], "Vous adorez les vacances ?", HOLIDAYS)],
   "En août, je vais à la mer. Merci pour vos questions !", MISS_EXAM)
 
-PRICE_NOT = ["combien de temps", "combien de fleurs", "combien de vélos", "combien de jours", "combien d'heures", "combien de", "le prix est"]
+PRICE_NOT = ["combien êtes-vous", "vous êtes combien", "combien de temps", "combien de fleurs", "combien de vélos", "combien de jours", "combien d'heures", *[f"combien de {n}" for n in ("roses", "bouquets", "tulipes", "couleurs", "personnes", "minutes", "places", "vélo", "magasins", "kilomètres")], "le prix est"]
 scenario("a", 3, "fleurs", "transaction", PRAC, ("Phần 3 — Đóng vai: ở tiệm hoa (dialogue simulé)", "Part 3 — Role play: at the flower shop (dialogue simulé)"),
   ("Bạn ở tiệm hoa. Hãy mua một bó hoa màu vàng, hỏi giá và trả bằng thẻ." + POLITE[0], "You are in a flower shop. Buy a yellow bouquet, ask the price and pay by card." + POLITE[1]), "B",
-  [{"say": "Bonjour ! Je vous écoute.", "again": "Vous voulez acheter quoi ?", "do": ("💐 Hãy chào và nói bạn muốn mua một bó hoa.", "💐 Say hello and say that you want to buy a bunch of flowers."), "intent": "ask_flowers",
-    "ok": ["Bonjour, je voudrais un bouquet, s'il vous plaît.", "Je voudrais des fleurs, s'il vous plaît.", "Un bouquet de fleurs, s'il vous plaît.", "Je cherche des fleurs pour une amie."], "need": [["bouquet", "bouquets", "fleur", "fleurs", "roses", "rose", "tulipes"]], "not": ["je n'aime pas"]},
+  [{"say": "Bonjour ! Je vous écoute.", "again": "Qu'est-ce que vous voulez acheter ?", "do": ("💐 Hãy chào và nói bạn muốn mua một bó hoa.", "💐 Say hello and say that you want to buy a bunch of flowers."), "intent": "ask_flowers",
+    "ok": ["Bonjour, je voudrais un bouquet, s'il vous plaît.", "Je voudrais des fleurs, s'il vous plaît.", "Un bouquet de fleurs, s'il vous plaît.", "Je cherche des fleurs pour une amie."], "need": [FLOWERS], "not": MINE,
+    "also": [("Je voudrais un bouquet pas trop cher.", [CHEAP], MINE)]},
    {"say": "Nous avons des fleurs rouges et des fleurs jaunes. Vous préférez quelle couleur ?", "again": "Quelle couleur ? Rouge ou jaune ?", "do": ("🟡 Hãy nói bạn muốn hoa màu vàng.", "🟡 Say that you want the yellow ones."), "intent": "choose_colour",
-    "ok": ["Jaune, s'il vous plaît.", "Je préfère les jaunes.", "Les fleurs jaunes, s'il vous plaît.", "Je voudrais des fleurs jaunes.", "Le jaune.", "Je préfère les jaunes aux rouges."], "need": [["jaune", "jaunes"]], "not": ["rouge", "rouges"]},
+    "ok": ["Jaune, s'il vous plaît.", "Je préfère les jaunes.", "Les fleurs jaunes, s'il vous plaît.", "Je voudrais des fleurs jaunes.", "Le jaune.", "Je préfère les jaunes aux rouges."], "need": [["jaune", "jaunes"]], "not": ["rouge", "rouges", "je déteste", "ne sont pas", "n'est pas", "je n'aime pas"],
+    "also": [("Les jaunes sont plus belles que les rouges.", [["jaune", "jaunes"], ["plus belles", "plus beaux", "plus jolies", "plus beau", "plus joli", "mieux", "mais les jaunes", "mais le jaune", "mais jaune", "mais je prends les jaunes", "mais je préfère les jaunes", "mais je préfère le jaune", "mais je voudrais les jaunes", "rouge non", "rouges non", "non jaune", "pas rouge", "pas les rouges", "pas le rouge", "pas de rouges", "pas de rouge"]],
+              ["que les jaunes", "que le jaune", "aux jaunes", "au jaune", "mais les rouges", "mais le rouge", "mais rouge", "mais je prends les rouges", "mais je préfère les rouges", "mais je préfère le rouge", "mais je voudrais les rouges", "les deux", "je déteste"])]},
    {"say": "Voilà un beau bouquet. Vous voulez autre chose ?", "again": "Et avec ça ?", "do": ("💶 Hãy nói thế là đủ, và hỏi giá tiền.", "💶 Say that is all, and ask how much it is."), "intent": "ask_price",
     "ok": ["C'est tout, merci. Ça fait combien ?", "Non merci. C'est combien ?", "Combien ça coûte ?", "Je vous dois combien ?", "Quel est le prix du bouquet ?", "Le prix est de combien ?", "Je voudrais payer, s'il vous plaît."], "need": [HOWMUCH], "not": PRICE_NOT},
    {"say": "Ça fait dix-huit euros. Vous payez comment ?", "again": "Dix-huit euros. Par carte ou en espèces ?", "do": ("💳 Hãy nói bạn trả bằng thẻ.", "💳 Say that you are paying by card."), "intent": "pay_card",
-    "ok": ["Je paie par carte, s'il vous plaît.", "Par carte.", "Voilà ma carte.", "Je peux payer par carte ?", "Avec ma carte, merci.", "Carte bancaire."], "need": [["carte", "carte bancaire", "carte bleue"]], "not": ["je voudrais une carte", "une carte de", "une carte pour", "une petite carte", "carte postale", "en espèces", "en liquide"]}],
-  "Merci ! Voilà votre bouquet. Bonne journée !", MISS_SHOP)
-OTHER_DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "dimanche"]
+    "ok": ["Je paie par carte, s'il vous plaît.", "Par carte.", "Voilà ma carte.", "Je peux payer par carte ?", "Avec ma carte, merci.", "Carte bancaire."], "need": [CARD], "not": NO_CARD}],
+  "Merci ! Bonne journée, au revoir !", MISS_SHOP)
+NOT_SATURDAY = ["je travaille samedi", "je travaille le samedi", "après samedi", "avant samedi", "sauf samedi", "fermé", "fermés"]
 scenario("b", 3, "velos", "transaction", PRAC, ("Phần 3 — Đóng vai: thuê xe đạp (dialogue simulé)", "Part 3 — Role play: hiring bikes (dialogue simulé)"),
   ("Bạn ở cửa hàng cho thuê xe đạp. Hãy thuê hai xe đạp cho cả ngày thứ Bảy, hỏi giá và trả bằng tiền mặt." + POLITE[0], "You are at a bike hire shop. Hire two bikes for the whole day on Saturday, ask the price and pay in cash." + POLITE[1]), "B",
   [{"say": "Bonjour ! Je peux vous aider ?", "again": "Qu'est-ce que vous voulez louer ?", "do": ("🚲🚲 Hãy chào và nói bạn muốn thuê hai chiếc xe đạp.", "🚲🚲 Say hello and say that you want to hire two bikes."), "intent": "ask_bikes",
-    "ok": ["Bonjour, je voudrais louer deux vélos, s'il vous plaît.", "Je voudrais deux vélos, s'il vous plaît.", "Deux vélos, s'il vous plaît."], "need": [["vélo", "vélos", "bicyclette", "bicyclettes"], ["deux"]], "not": ["j'ai deux vélos"]},
+    "ok": ["Bonjour, je voudrais louer deux vélos, s'il vous plaît.", "Je voudrais deux vélos, s'il vous plaît.", "Deux vélos, s'il vous plaît."], "need": [BIKES, ["deux"]], "not": NOT_HIRE,
+    "also": [("Un vélo pour moi et un vélo pour ma femme.", [[f"{b} pour" for b in BIKES], ["et un vélo pour", "et un pour", "et un autre pour", "et une bicyclette pour", "et une pour", "et un autre vélo pour"]], NOT_HIRE)]},
    {"say": "Très bien. C'est pour une heure ou pour la journée ?", "again": "Vous voulez les vélos une heure ou toute la journée ?", "do": ("☀️ Hãy nói bạn thuê cả ngày.", "☀️ Say that it is for the whole day."), "intent": "whole_day",
-    "ok": ["Pour la journée, s'il vous plaît.", "Toute la journée.", "Une journée.", "Pour un jour.", "Je voudrais les vélos toute la journée."], "need": [["journée", "un jour", "le jour entier", "tout le jour", "du matin au soir"]], "not": ["demi-journée", "une heure", "bonne journée"]},
+    "ok": ["Pour la journée, s'il vous plaît.", "Toute la journée.", "Une journée.", "Pour un jour.", "Je voudrais les vélos toute la journée."], "need": [WHOLE_DAY], "not": ["demi-journée", "une heure", "bonne journée"],
+    "also": [("De neuf heures à dix-huit heures.", [EARLY, LATE], ["une heure", "bonne journée", "ou"])]},
    {"say": "D'accord. Vous venez quel jour ?", "again": "Les vélos sont pour quel jour ?", "do": ("📅 Hãy nói bạn đến vào thứ Bảy.", "📅 Say that you are coming on Saturday."), "intent": "choose_day",
-    "ok": ["Samedi, s'il vous plaît.", "Ce samedi.", "Je viens samedi matin.", "Pour samedi."], "need": [["samedi"]], "not": OTHER_DAYS},
-   {"say": "Le samedi, nous ouvrons à neuf heures. Ça vous va ?", "again": "Vous pouvez venir samedi à neuf heures ?", "do": ("💶 Hãy đồng ý và hỏi giá tiền.", "💶 Agree and ask how much it is."), "intent": "ask_price",
-    "ok": ["Oui, c'est parfait. C'est combien ?", "D'accord. Combien ça coûte ?", "Oui, très bien. Quel est le prix ?", "Ça va. Ça fait combien ?", "Le prix est de combien ?"], "need": [HOWMUCH], "not": PRICE_NOT},
+    "ok": ["Samedi, s'il vous plaît.", "Ce samedi.", "Je viens samedi matin.", "Pour samedi."], "need": [["samedi"]], "not": OTHER_DAYS + NOT_SATURDAY,
+    "also": [("Samedi, parce que je travaille vendredi.", [["samedi"], ["parce que", "car", "je travaille", "nous travaillons"]], ["travaille samedi", "travaille le samedi", "travaillons samedi", "travaillons le samedi"] + NOT_SATURDAY)]},
+   {"say": "Le samedi, nous ouvrons à neuf heures. Ça vous va ?", "again": "D'accord pour neuf heures ? Vous avez une question ?", "do": ("💶 Hãy đồng ý và hỏi giá tiền.", "💶 Agree and ask how much it is."), "intent": "ask_price",
+    "ok": ["Oui, c'est parfait. C'est combien ?", "D'accord. Combien ça coûte ?", "Oui, très bien. Quel est le prix ?", "Ça va. Ça fait combien ?", "Le prix est de combien ?", "Oui. C'est cher ?", "D'accord. C'est cher ?", "Oui, d'accord. C'est cher ?", "Très bien. C'est cher ?"], "need": [HOWMUCH], "not": PRICE_NOT},
    {"say": "Ça fait trente euros pour les deux vélos. Vous payez comment ?", "again": "Trente euros. Par carte ou en espèces ?", "do": ("💵 Hãy nói bạn trả bằng tiền mặt.", "💵 Say that you are paying in cash."), "intent": "pay_cash",
-    "ok": ["En espèces, s'il vous plaît.", "Je paie en espèces.", "Je paie en liquide.", "Voilà trente euros.", "J'ai trente euros."], "need": [["espèces", "espèce", "liquide", "cash", "billet", "billets", "voilà 30 euros", "voici 30 euros", "tenez 30 euros", "voilà", "voici", "tenez"]], "not": ["carte", "chèque"]}],
+    "ok": ["En espèces, s'il vous plaît.", "Je paie en espèces.", "Je paie en liquide.", "Voilà trente euros.", "J'ai trente euros."] + HERE + ["Trente euros, voilà.", "Voilà les trente euros."], "need": [CASH], "not": ["carte", "chèque"]}],
   "Merci ! À samedi, et bonne promenade !", MISS_SHOP)
 
 # =====================================================================
@@ -515,7 +525,7 @@ track = {
     task(4, ("Exercice 4 — Một bài báo ngắn", "Exercise 4 — A short article"), (f"Đọc bài báo và {TICK[0]}.", f"Read the article and {TICK[1]}."), "mcq3", 5, points=7)]},
   {"id": "writing", "skill": "writing", "title": T("Production écrite — Viết", "Production écrite — Writing"), "minutes": 30, "maxPoints": 25, "tasks": [
     task(1, ("Exercice 1 — Điền phiếu", "Exercise 1 — Fill in a form"), ("Điền mười ô của phiếu. Mỗi ô đúng được 1 điểm.", "Fill in the ten fields of the form. Each right field earns 1 point."), "form", 1, points=10, pointsPerField=True),
-    task(2, ("Exercice 2 — Viết một tin nhắn", "Exercise 2 — Write a message"), ("Viết tin nhắn ít nhất 40 từ; dưới 20 từ thì được 0 điểm. Điểm ở đây là ước tính: ứng dụng xem đủ ý, lời chào, lời kết và độ dài, không chấm ngữ pháp.", "Write a message of at least 40 words; fewer than 20 words earn 0. The points are an estimate: the app checks the points of the task, the greeting, the closing and the length, not the grammar."), "short_text", 1, answerWords={"min": 40, "max": 110}, points=15, noPointsBelowWords=20)]},
+    task(2, ("Exercice 2 — Viết một tin nhắn", "Exercise 2 — Write a message"), ("Viết tin nhắn ít nhất 40 từ; dưới 20 từ thì được 0 điểm. Điểm ở đây là ước tính: ứng dụng chỉ tìm xem có đủ ý, lời chào, lời kết và độ dài không; nó không biết câu viết đúng hay sai. Tin nhắn lạc đề, không có ý nào của bài, gần như không có điểm.", "Write a message of at least 40 words; fewer than 20 words earn 0. The points are an estimate: the app only looks for the points of the task, the greeting, the closing and the length; it cannot tell whether your French is correct. A message off the subject, with none of the points, earns almost nothing."), "short_text", 1, answerWords={"min": 40, "max": 110}, points=15, noPointsBelowWords=20, offSubjectRule=True)]},
   {"id": "speaking", "skill": "speaking", "title": T("Production orale — Nói", "Production orale — Speaking"), "minutes": 7, "preparationMinutes": 10, "maxPoints": 25, "simulatedIndividually": True, "tasks": [
     task(1, ("Partie 1 — Phỏng vấn", "Part 1 — Guided interview"), ("Trả lời câu hỏi của giám khảo về bản thân. Phần này không có thời gian chuẩn bị.", "Answer the examiner's questions about yourself. There is no preparation for this part."), "conversation", 1, pointsPerTurn=True, speakingMinutes={"min": 1, "max": 1.5}),
     task(2, ("Partie 2 — Trao đổi thông tin", "Part 2 — Exchange of information"), ("Đặt câu hỏi cho giám khảo với các thẻ từ.", "Ask the examiner questions with the word cards."), "conversation", 1, pointsPerTurn=True, speakingMinutes={"min": 1.5, "max": 2}),

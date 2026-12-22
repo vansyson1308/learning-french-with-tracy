@@ -67,14 +67,16 @@ Profile `fr-vi` chỉ được ghi `review: { kind: "ai-simulated", … }` sau k
 đánh ☑ dòng `ai-review:fr-vi` trong `plan/OWNER-FINAL-CHECKLIST.md` B. Gate biên
 dịch kiểm tra điều đó (`reviewGateErrors`).
 
-## DELF A1 (P5k, 22/12/2026): AI đã duyệt hai lượt, chưa có người bản ngữ đọc
+## DELF A1 (P5k, 22/12/2026): AI đã duyệt ba lượt, chưa có người bản ngữ đọc
 
-Kết quả ở trên không gồm phần luyện thi DELF A1. Phần này do agent viết nội dung soạn. Hai agent khác đã đọc trong ngữ cảnh mới, cả tiếng Pháp lẫn tiếng Việt và tiếng Anh:
+Kết quả ở trên không gồm phần luyện thi DELF A1. Phần này do agent viết nội dung soạn. Ba agent khác đã đọc trong ngữ cảnh mới, cả tiếng Pháp lẫn tiếng Việt và tiếng Anh:
 
 - Lượt đáp án: 67 phát hiện (35 P0, 14 P1, 18 P2). Cả 82 đáp án nghe và đọc đều khớp. Mọi P0 là câu trả lời đúng mà ứng dụng từ chối, ở phần Nói và Viết.
 - Lượt ngôn ngữ: 45 phát hiện (9 P1, 35 P2, 1 chưa chắc). Bốn bài quá gần đề mẫu chính thức đã được thay bằng bài mới.
-- Phát hiện, quyết định từng dòng và 736 câu thử lại nằm trong `content/fr/_drafts/review/{findings,decisions,answers}/`. Câu thử chạy trong `scripts/__tests__/fr-review-answers.test.ts`.
-- **Bốn bài mới và những câu sửa sau lượt duyệt chưa có agent thứ hai đọc lại.** Chưa chạy lượt audit mẫu ngẫu nhiên.
+- Lượt đọc lại sau khi sửa, gồm cả bốn bài mới: 53 phát hiện (24 P0, 20 P1, 8 P2, 1 chưa chắc), sửa 52. Bốn đoạn nghe được viết lại vì máy đọc sai "dix", "wifi" và "vingt heures". Các ý của tin nhắn nay được nhận theo nhóm nghĩa trong cùng một câu.
+- Sau đó agent viết nội dung thử thêm 762 câu mới. Ở bộ câu cuối cùng, chưa chỉnh theo, ứng dụng từ chối 7,5 % câu đúng của tin nhắn và nhận 6,7 % câu sai; phần Nói từ chối 1,7 % và không nhận câu sai nào. Người viết câu thử cũng là người sửa bộ chấm, nên tỉ lệ thật có thể cao hơn.
+- Phát hiện, quyết định từng dòng và 2.948 câu thử lại nằm trong `content/fr/_drafts/review/{findings,decisions,answers}/`. Câu thử chạy trong `scripts/__tests__/fr-review-answers.test.ts`.
+- **Những câu sửa sau lượt đọc lại chưa có agent khác đọc.** Đoạn ghi âm cũ `fr.clip.a1cap_cinema` ("vingt heures") nằm ngoài phần này và cần nghe lại. Chưa chạy lượt audit mẫu ngẫu nhiên.
 
 Nội dung nằm ở:
 

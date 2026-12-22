@@ -1802,3 +1802,11 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 
 - compile: changed  src/content/interaction/fr-scenarios.json
 - compile: changed  src/content/interaction/fr-vi-scenarios.json
+
+## 2026-12-22 — P5k: DELF A1 after the second reading (four recordings, answers, message points)
+
+- compile: changed  src/content/exam/fr-exam-tracks.json
+- compile: changed  src/content/exam/fr-vi-exam-tracks.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-listening.json
