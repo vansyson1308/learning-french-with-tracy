@@ -16,11 +16,13 @@ export type BridgeLink = {
   /** What `word` means today, in Vietnamese. */
   sense: string;
   note?: string;
+  /** The course sentence shows the word in an idiom: no guess is asked with it. */
+  ask?: false;
 };
 export type RuleCase = { id: string; from: string; to: string; char?: string; shown?: string; wrong?: string[] };
 export type BridgeRule = {
   id: string;
-  part: "final" | "initial" | "tone" | "ending";
+  part: "final" | "initial" | "tone" | "toneOpen";
   from: string;
   to: string;
   hits: number;

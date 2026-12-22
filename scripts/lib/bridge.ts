@@ -34,7 +34,8 @@ const vi = (max: number) => z.strictObject({ vi: z.string().min(1).max(max) });
 const link = { status: z.literal("link"), match: z.enum(["same", "shifted", "false"]), pos: z.enum(["same", "different"]), sense: vi(80), note: vi(NOTE_MAX).optional() };
 const HanLink = z.strictObject({ id: z.string(), chars: z.string().min(1), reading: z.string().min(1), ...link, word: z.string().min(1) });
 const HanNone = z.strictObject({ id: z.string(), chars: z.string().min(1).optional(), reading: z.string().min(1).optional(), status: z.literal("none"), why: z.string().min(3) });
-const EnglishLink = z.strictObject({ id: z.string(), ...link, enId: z.string().startsWith("en:w:") });
+/** `ask: false`: the course sentence uses the word in an idiom, so no guess is asked with it. */
+const EnglishLink = z.strictObject({ id: z.string(), ...link, enId: z.string().startsWith("en:w:"), ask: z.literal(false).optional() });
 
 const HanFile = z.strictObject({ version: z.literal(1), language: z.enum(HAN_BRIDGES), from: z.literal("vi"), entries: z.array(z.union([HanLink, HanNone])) });
 const EnglishFile = z.strictObject({ version: z.literal(1), language: z.enum(ENGLISH_BRIDGES), from: z.literal("en"), entries: z.array(EnglishLink) });
@@ -216,8 +217,8 @@ type Side = { lang: BridgeLang; file: BridgeFile; lexemes: BridgeLexeme[] };
 
 /**
  * lexeme id → ids of the same word in the other languages. Han courses: the same characters AND a shared Vietnamese
- * gloss (both glosses are reviewed). English bridges: the English word of a `same` link, and the words of the other
- * courses that are a `same` link of that English word.
+ * gloss (both glosses are reviewed). English bridges: the English word of a `same` link with the same part of speech, and
+ * the words of the other courses with such a link to that English word (die Idee is not idear, "nghĩ ra").
  */
 export function nearWords(sides: readonly Side[], unihan: UnihanReadings): Map<string, string[]> {
   const groups = new Map<string, { id: string; lang: string; senses: string[] | null }[]>();
@@ -226,7 +227,7 @@ export function nearWords(sides: readonly Side[], unihan: UnihanReadings): Map<s
     const byId = new Map(lexemes.map((l) => [l.id, l]));
     for (const e of file.entries as (HanEntry | EnglishEntry)[]) {
       if ("enId" in e) {
-        if (e.match === "same") add(`en ${e.enId}`, { id: e.id, lang, senses: null });
+        if (e.match === "same" && e.pos === "same") add(`en ${e.enId}`, { id: e.id, lang, senses: null });
       } else if (e.chars !== undefined) {
         const key = [...e.chars].map((c) => canonicalChar(c, unihan)).join("");
         add(`han ${key}`, { id: e.id, lang, senses: glossSenses(byId.get(e.id)?.glosses?.vi) });
@@ -252,7 +253,7 @@ export type CompiledBridge = {
   generator: string;
   language: string;
   from: "vi" | "en";
-  links: Record<string, { match: string; pos: string; word: string; enId?: string; reading?: string; chars?: string; sense: string; note?: string }>;
+  links: Record<string, { match: string; pos: string; word: string; enId?: string; reading?: string; chars?: string; sense: string; note?: string; ask?: false }>;
   near: Record<string, string[]>;
   rules: BridgeRule[];
 };
@@ -268,6 +269,7 @@ export function compileBridge(side: Side, english: readonly BridgeLexeme[], near
       ...("enId" in e ? { word: en.get(e.enId)!, enId: e.enId } : { word: e.word, reading: e.reading, chars: e.chars }),
       sense: e.sense.vi,
       ...(e.note !== undefined ? { note: e.note.vi } : {}),
+      ...("ask" in e && e.ask === false ? { ask: false as const } : {}),
     };
   }
   return {
@@ -276,7 +278,7 @@ export function compileBridge(side: Side, english: readonly BridgeLexeme[], near
     from: side.file.from,
     links,
     near: Object.fromEntries(side.lexemes.flatMap((l) => (near.has(l.id) ? [[l.id, near.get(l.id)!]] : []))),
-    rules: bridgeRules(side.file, side.lexemes, en, unihan),
+    rules: bridgeRules(side.file, side.lexemes, unihan),
   };
 }
 

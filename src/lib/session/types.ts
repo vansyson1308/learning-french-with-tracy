@@ -153,6 +153,11 @@ export type SessionDefinition = {
    */
   feedbackPolicy?: "full" | "minimal";
   /**
+   * P5h: a check of words that were never taught. Only a right first answer gives such a word its card; after a wrong
+   * one it stays new and is taught like any other, with its example and note.
+   */
+  untaughtWords?: boolean;
+  /**
    * Present for checkpoint sessions (§104): the step→objective scoring plan.
    * Placement sessions resolve scoring from the compiled placement plan in
    * the route instead, so they carry no per-session plan here.

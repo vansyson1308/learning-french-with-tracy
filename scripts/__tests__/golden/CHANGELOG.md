@@ -1751,3 +1751,17 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — memory: merge of ko-vi and the bridge; default scheduling unchanged
 
 - no golden changed (manifest and snapshots identical)
+## 2026-12-22 — bridge: refuter findings (tone rules state their condition, near pairs need one part of speech, source registered)
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/bridge/de.json
+- compile: changed  src/content/bridge/es.json
+- compile: changed  src/content/bridge/fr.json
+- compile: changed  src/content/bridge/it.json
+- compile: changed  src/content/bridge/ja.json
+- compile: changed  src/content/bridge/zh.json
+
+## 2026-12-22 — memory: merge of the bridge after its review
+
+- no golden changed (manifest and snapshots identical)

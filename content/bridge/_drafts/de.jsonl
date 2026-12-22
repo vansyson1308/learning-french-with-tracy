@@ -96,7 +96,7 @@
 {"id": "de:w:wort", "enId": "en:w:word", "match": "same", "pos": "same", "enSense": "từ", "rule": "t ~ d"}
 {"id": "de:w:tur", "enId": "en:w:door", "match": "same", "pos": "same", "enSense": "cửa ra vào", "rule": "t ~ d"}
 {"id": "de:w:setzen", "enId": "en:w:set", "match": "shifted", "pos": "different", "enSense": "bộ; đặt", "note": "setzen là động từ đặt; sich setzen là ngồi xuống.", "rule": "z, tz ~ t"}
-{"id": "de:w:rede", "enId": "en:w:read", "match": "false", "pos": "different", "enSense": "đọc", "note": "die Rede là bài phát biểu, không phải đọc (read).", "rule": null}
+{"id": "de:w:rede", "enId": "en:w:read", "match": "false", "pos": "different", "enSense": "đọc", "note": "die Rede là bài phát biểu, không phải đọc (read).", "rule": null, "ask": false}
 {"id": "de:w:lesen", "enId": "en:w:listen", "match": "false", "pos": "same", "enSense": "nghe, lắng nghe", "note": "lesen là đọc, không phải nghe (listen); nghe là hören.", "rule": null}
 {"id": "de:w:jung", "enId": "en:w:young", "match": "same", "pos": "same", "enSense": "trẻ", "rule": "j ~ y"}
 {"id": "de:w:erste", "enId": "en:w:first", "match": "same", "pos": "same", "enSense": "thứ nhất, đầu tiên", "rule": null}
@@ -116,7 +116,7 @@
 {"id": "de:w:legen", "enId": "en:w:leg", "match": "false", "pos": "different", "enSense": "chân, cẳng chân", "note": "legen là đặt nằm xuống, không phải cái chân (leg); chân là Bein.", "rule": null}
 {"id": "de:w:spiel", "enId": "en:w:spell", "match": "false", "pos": "different", "enSense": "đánh vần", "note": "das Spiel là trò chơi, trận đấu, không phải đánh vần (spell).", "rule": null}
 {"id": "de:w:oben", "enId": "en:w:open", "match": "false", "pos": "different", "enSense": "mở; đang mở", "note": "oben là ở trên, không phải mở (open); đang mở là offen.", "rule": null}
-{"id": "de:w:fall", "enId": "en:w:fall", "match": "false", "pos": "different", "enSense": "ngã, rơi; (danh từ) mùa thu", "note": "der Fall là trường hợp, vụ việc; ngã, rơi (fall) là fallen.", "rule": null}
+{"id": "de:w:fall", "enId": "en:w:fall", "match": "false", "pos": "different", "enSense": "ngã, rơi; (danh từ) mùa thu", "note": "der Fall là trường hợp, vụ việc; ngã, rơi (fall) là fallen.", "rule": null, "ask": false}
 {"id": "de:w:frei", "enId": "en:w:free", "match": "shifted", "pos": "same", "enSense": "miễn phí; rảnh", "note": "frei là tự do, rảnh, còn trống; miễn phí (free) là kostenlos.", "rule": null}
 {"id": "de:w:sorge", "enId": "en:w:sorry", "match": "false", "pos": "different", "enSense": "xin lỗi; tiếc", "note": "die Sorge là nỗi lo, không phải xin lỗi (sorry).", "rule": null}
 {"id": "de:w:bett", "enId": "en:w:bed", "match": "same", "pos": "same", "enSense": "giường", "rule": "t ~ d"}

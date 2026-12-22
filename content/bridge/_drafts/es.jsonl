@@ -75,7 +75,7 @@
 {"id": "es:w:formar", "enId": "en:w:form", "match": "shifted", "pos": "different", "enSense": "mẫu đơn; (động từ) tạo thành", "note": "formar là tạo thành (to form), đào tạo; mẫu đơn (a form) là formulario.", "rule": null}
 {"id": "es:w:idea", "enId": "en:w:idea", "match": "same", "pos": "same", "enSense": "ý tưởng, ý kiến", "rule": null}
 {"id": "es:w:beber", "enId": "en:w:beer", "match": "false", "pos": "different", "enSense": "bia", "note": "beber là uống, uống gì cũng được; bia (beer) là cerveza.", "rule": null}
-{"id": "es:w:armar", "enId": "en:w:arm", "match": "false", "pos": "different", "enSense": "cánh tay", "note": "armar là lắp ráp hoặc trang bị; cánh tay (arm) là brazo.", "rule": null}
+{"id": "es:w:armar", "enId": "en:w:arm", "match": "false", "pos": "different", "enSense": "cánh tay", "note": "armar là lắp ráp hoặc trang bị; cánh tay (arm) là brazo.", "rule": null, "ask": false}
 {"id": "es:w:telefono", "enId": "en:w:phone", "match": "same", "pos": "same", "enSense": "điện thoại", "rule": "f ~ ph"}
 {"id": "es:w:salvar", "enId": "en:w:save", "match": "shifted", "pos": "same", "enSense": "cứu; tiết kiệm; lưu", "note": "salvar là cứu như save a life; tiết kiệm tiền là ahorrar, lưu tệp là guardar.", "rule": null}
 {"id": "es:w:posible", "enId": "en:w:possible", "match": "same", "pos": "same", "enSense": "có thể", "rule": null}
@@ -115,7 +115,7 @@
 {"id": "es:w:pena", "enId": "en:w:pen", "match": "false", "pos": "same", "enSense": "bút mực, bút", "note": "pena là nỗi buồn hoặc hình phạt; cái bút (pen) là bolígrafo.", "rule": null}
 {"id": "es:w:resto", "enId": "en:w:rest", "match": "shifted", "pos": "same", "enSense": "phần còn lại; nghỉ ngơi", "note": "resto chỉ là phần còn lại (the rest); nghỉ ngơi (rest) là descanso, descansar.", "rule": null}
 {"id": "es:w:marido", "enId": "en:w:married", "match": "shifted", "pos": "different", "enSense": "đã kết hôn", "note": "marido là danh từ \"người chồng\"; đã kết hôn (married) là casado.", "rule": null}
-{"id": "es:w:juicio", "enId": "en:w:juice", "match": "false", "pos": "same", "enSense": "nước ép", "note": "juicio là phán đoán hoặc phiên tòa; nước ép (juice) là jugo, zumo.", "rule": null}
+{"id": "es:w:juicio", "enId": "en:w:juice", "match": "false", "pos": "same", "enSense": "nước ép", "note": "juicio là phán đoán hoặc phiên tòa; nước ép (juice) là jugo, zumo.", "rule": null, "ask": false}
 {"id": "es:w:miembro", "enId": "en:w:member", "match": "same", "pos": "same", "enSense": "thành viên", "rule": "-ro ~ -er"}
 {"id": "es:w:movimiento", "enId": "en:w:move", "match": "shifted", "pos": "different", "enSense": "di chuyển; chuyển (nhà)", "note": "movimiento là danh từ: sự chuyển động, phong trào; động từ move là mover.", "rule": null}
 {"id": "es:w:ordenar", "enId": "en:w:order", "match": "shifted", "pos": "same", "enSense": "gọi món, đặt hàng; (danh từ) đơn hàng", "note": "ordenar trước hết là sắp xếp, ra lệnh; gọi món thường nói pedir.", "rule": null}
@@ -131,7 +131,7 @@
 {"id": "es:w:entrada", "enId": "en:w:entrance", "match": "shifted", "pos": "same", "enSense": "lối vào", "note": "entrada là lối vào, còn là vé vào cửa.", "rule": null}
 {"id": "es:w:musica", "enId": "en:w:music", "match": "same", "pos": "same", "enSense": "âm nhạc", "rule": "-o/-a ~ ∅/-e"}
 {"id": "es:w:apartar", "enId": "en:w:apartment", "match": "false", "pos": "different", "enSense": "căn hộ", "note": "apartar là tách ra, tránh sang bên; căn hộ (apartment) là apartamento, piso.", "rule": null}
-{"id": "es:w:fallar", "enId": "en:w:fall", "match": "false", "pos": "same", "enSense": "ngã, rơi; (danh từ) mùa thu", "note": "fallar là hỏng, thất bại; ngã (fall) là caer, mùa thu là otoño.", "rule": null}
+{"id": "es:w:fallar", "enId": "en:w:fall", "match": "false", "pos": "same", "enSense": "ngã, rơi; (danh từ) mùa thu", "note": "fallar là hỏng, thất bại; ngã (fall) là caer, mùa thu là otoño.", "rule": null, "ask": false}
 {"id": "es:w:placer", "enId": "en:w:place", "match": "false", "pos": "same", "enSense": "nơi, chỗ", "note": "placer là niềm vui, hân hạnh; nơi, chỗ (place) là lugar.", "rule": null}
 {"id": "es:w:simple", "enId": "en:w:simple", "match": "same", "pos": "same", "enSense": "đơn giản", "rule": null}
 {"id": "es:w:pieza", "enId": "en:w:piece", "match": "same", "pos": "same", "enSense": "mảnh, miếng", "rule": null}
@@ -140,7 +140,7 @@
 {"id": "es:w:centrar", "enId": "en:w:center", "match": "same", "pos": "different", "enSense": "trung tâm", "note": "centrar là động từ: đặt vào giữa, tập trung; trung tâm (center) là centro.", "rule": null}
 {"id": "es:w:interes", "enId": "en:w:interested", "match": "shifted", "pos": "different", "enSense": "quan tâm, thích thú", "note": "interés là danh từ: sự quan tâm, còn là tiền lãi; interested là interesado.", "rule": null}
 {"id": "es:w:diferencia", "enId": "en:w:different", "match": "same", "pos": "different", "enSense": "khác", "note": "diferencia là danh từ \"sự khác biệt\"; tính từ different là diferente.", "rule": null}
-{"id": "es:w:vista", "enId": "en:w:visit", "match": "false", "pos": "different", "enSense": "thăm", "note": "vista là thị lực hoặc quang cảnh; chuyến thăm (visit) là visita.", "rule": null}
+{"id": "es:w:vista", "enId": "en:w:visit", "match": "false", "pos": "different", "enSense": "thăm", "note": "vista là thị lực hoặc quang cảnh; chuyến thăm (visit) là visita.", "rule": null, "ask": false}
 {"id": "es:w:sala", "enId": "en:w:sale", "match": "false", "pos": "same", "enSense": "việc bán", "note": "sala là phòng, phòng khách; việc bán (sale) là venta.", "rule": null}
 {"id": "es:w:banco", "enId": "en:w:bank", "match": "shifted", "pos": "same", "enSense": "ngân hàng", "note": "banco là ngân hàng, còn là ghế dài ở công viên.", "rule": null}
 {"id": "es:w:ingles", "enId": "en:w:english", "match": "same", "pos": "same", "enSense": "tiếng Anh; thuộc nước Anh", "rule": null}

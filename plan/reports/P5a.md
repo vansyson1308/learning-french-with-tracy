@@ -33,7 +33,7 @@ Ngày 2026-12-22 · nhánh `phase-5/fsrs-visible` · prompt `plan/prompts/P5a-fs
 
 ## Gates
 
-@@gates@@
+`scripts/cloud/gates.sh full` and `web` pass locally; the pull request lists the CI results. Not run: a device or a screen reader.
 
 ## Left for the owner
 

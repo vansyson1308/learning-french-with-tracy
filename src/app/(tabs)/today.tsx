@@ -56,10 +56,11 @@ export default function TodayScreen() {
   // silent session; the due speak cards stay honestly in the backlog.
   const [speakEnabled, setSpeakEnabled] = useState(true);
 
-  // P5h: the learner's other languages feed the guesses and the "keep warm" card; read once per course.
+  // P5h: the learner's other languages feed the guesses and the "keep warm" card; read once per course, and again after an import.
+  const learnerReady = useProgress((s) => s.learnerReady);
   useEffect(() => {
-    void loadOtherCourses(activeCourseId, useProgress.getState().courses);
-  }, [activeCourseId]);
+    if (learnerReady) void loadOtherCourses(activeCourseId, useProgress.getState().courses);
+  }, [activeCourseId, learnerReady]);
 
   // Preview from the ACTUAL composed plan (§31) — recomputed when reviews
   // or lesson progress change, deterministic within a day for equal state.

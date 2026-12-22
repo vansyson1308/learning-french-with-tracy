@@ -727,7 +727,8 @@
       "word": "read",
       "enId": "en:w:read",
       "sense": "đọc",
-      "note": "die Rede là bài phát biểu, không phải đọc (read)."
+      "note": "die Rede là bài phát biểu, không phải đọc (read).",
+      "ask": false
     },
     "de:w:lesen": {
       "match": "false",
@@ -877,7 +878,8 @@
       "word": "fall",
       "enId": "en:w:fall",
       "sense": "ngã, rơi; (danh từ) mùa thu",
-      "note": "der Fall là trường hợp, vụ việc; ngã, rơi (fall) là fallen."
+      "note": "der Fall là trường hợp, vụ việc; ngã, rơi (fall) là fallen.",
+      "ask": false
     },
     "de:w:frei": {
       "match": "shifted",
@@ -3370,7 +3372,6 @@
     ],
     "de:w:neu": [
       "en:w:new",
-      "es:w:nueva",
       "es:w:nuevo"
     ],
     "de:w:mutter": [
@@ -3449,9 +3450,6 @@
     "de:w:sitzen": [
       "en:w:sit"
     ],
-    "de:w:hilfe": [
-      "en:w:help"
-    ],
     "de:w:vergessen": [
       "en:w:forget"
     ],
@@ -3480,7 +3478,6 @@
     "de:w:idee": [
       "en:w:idea",
       "es:w:idea",
-      "es:w:idear",
       "it:w:idea"
     ],
     "de:w:monat": [
@@ -3503,23 +3500,14 @@
     "de:w:job": [
       "en:w:job"
     ],
-    "de:w:liebe": [
-      "en:w:love"
-    ],
     "de:w:bett": [
       "en:w:bed"
-    ],
-    "de:w:enden": [
-      "en:w:end"
     ],
     "de:w:oft": [
       "en:w:often"
     ],
     "de:w:lachen": [
       "en:w:laugh"
-    ],
-    "de:w:gefuhl": [
-      "en:w:feel"
     ],
     "de:w:beginnen": [
       "en:w:begin"
@@ -3597,9 +3585,6 @@
     "de:w:team": [
       "en:w:team"
     ],
-    "de:w:beenden": [
-      "en:w:end"
-    ],
     "de:w:klasse": [
       "en:w:class",
       "es:w:clase",
@@ -3634,8 +3619,7 @@
       "it:w:te"
     ],
     "de:w:kochen": [
-      "en:w:cook",
-      "it:w:cuoco"
+      "en:w:cook"
     ],
     "de:w:haar": [
       "en:w:hair"
@@ -3874,9 +3858,6 @@
     "de:w:allein": [
       "en:w:alone"
     ],
-    "de:w:antworten": [
-      "en:w:answer"
-    ],
     "de:w:banane": [
       "en:w:banana",
       "it:w:banana"
@@ -3898,9 +3879,6 @@
     "de:w:denken": [
       "en:w:think"
     ],
-    "de:w:durst": [
-      "en:w:thirsty"
-    ],
     "de:w:fieber": [
       "en:w:fever",
       "es:w:fiebre",
@@ -3908,9 +3886,6 @@
     ],
     "de:w:formular": [
       "en:w:form"
-    ],
-    "de:w:getrank": [
-      "en:w:drink"
     ],
     "de:w:gro-mutter": [
       "en:w:grandmother"
@@ -3924,9 +3899,6 @@
     ],
     "de:w:hobby": [
       "en:w:hobby"
-    ],
-    "de:w:hunger": [
-      "en:w:hungry"
     ],
     "de:w:information": [
       "en:w:information",
@@ -3948,8 +3920,7 @@
       "en:w:cost",
       "es:w:costar",
       "fr:w:couter",
-      "it:w:costare",
-      "it:w:quanto-costa"
+      "it:w:costare"
     ],
     "de:w:kurs": [
       "en:w:course",
@@ -3976,13 +3947,7 @@
       "fr:w:prix",
       "it:w:prezzo"
     ],
-    "de:w:regen": [
-      "en:w:rain"
-    ],
     "de:w:reparieren": [
-      "en:w:repair"
-    ],
-    "de:w:reparatur": [
       "en:w:repair"
     ],
     "de:w:restaurant": [
@@ -4086,10 +4051,6 @@
     "de:w:nachbar": [
       "en:w:neighbor"
     ],
-    "de:w:koch": [
-      "en:w:cook",
-      "it:w:cuoco"
-    ],
     "de:w:weg-adverb": [
       "en:w:away"
     ],
@@ -4098,170 +4059,5 @@
       "it:w:passaporto"
     ]
   },
-  "rules": [
-    {
-      "id": "ending:-er",
-      "part": "ending",
-      "from": "-er",
-      "to": "-er",
-      "hits": 24,
-      "total": 30,
-      "examples": [
-        {
-          "id": "de:w:wasser",
-          "from": "water",
-          "to": "das Wasser"
-        },
-        {
-          "id": "de:w:vater",
-          "from": "father",
-          "to": "der Vater"
-        },
-        {
-          "id": "de:w:mutter",
-          "from": "mother",
-          "to": "die Mutter"
-        },
-        {
-          "id": "de:w:bruder",
-          "from": "brother",
-          "to": "der Bruder"
-        },
-        {
-          "id": "de:w:schwester",
-          "from": "sister",
-          "to": "die Schwester"
-        },
-        {
-          "id": "de:w:tochter",
-          "from": "daughter",
-          "to": "die Tochter"
-        },
-        {
-          "id": "de:w:bier",
-          "from": "beer",
-          "to": "das Bier"
-        },
-        {
-          "id": "de:w:sommer",
-          "from": "summer",
-          "to": "der Sommer"
-        },
-        {
-          "id": "de:w:theater",
-          "from": "movie theater",
-          "to": "das Theater"
-        },
-        {
-          "id": "de:w:winter",
-          "from": "winter",
-          "to": "der Winter"
-        },
-        {
-          "id": "de:w:uber",
-          "from": "over",
-          "to": "über"
-        },
-        {
-          "id": "de:w:unter",
-          "from": "under",
-          "to": "unter"
-        },
-        {
-          "id": "de:w:nummer",
-          "from": "number",
-          "to": "die Nummer"
-        },
-        {
-          "id": "de:w:fieber",
-          "from": "fever",
-          "to": "das Fieber"
-        },
-        {
-          "id": "de:w:geschwister",
-          "from": "sister",
-          "to": "die Geschwister"
-        },
-        {
-          "id": "de:w:gro-mutter",
-          "from": "grandmother",
-          "to": "die Großmutter"
-        },
-        {
-          "id": "de:w:gro-vater",
-          "from": "grandfather",
-          "to": "der Großvater"
-        },
-        {
-          "id": "de:w:wetter",
-          "from": "weather",
-          "to": "das Wetter"
-        },
-        {
-          "id": "de:w:november",
-          "from": "November",
-          "to": "der November"
-        },
-        {
-          "id": "de:w:dezember",
-          "from": "December",
-          "to": "der Dezember"
-        }
-      ],
-      "heldOut": [
-        {
-          "id": "de:w:papier",
-          "from": "paper",
-          "to": "das Papier"
-        },
-        {
-          "id": "de:w:computer",
-          "from": "computer",
-          "to": "der Computer"
-        },
-        {
-          "id": "de:w:september",
-          "from": "September",
-          "to": "der September"
-        },
-        {
-          "id": "de:w:oktober",
-          "from": "October",
-          "to": "der Oktober"
-        }
-      ],
-      "exceptions": [
-        {
-          "id": "de:w:ordnung",
-          "from": "order",
-          "to": "die Ordnung"
-        },
-        {
-          "id": "de:w:unten",
-          "from": "under",
-          "to": "unten"
-        },
-        {
-          "id": "de:w:antwort",
-          "from": "answer",
-          "to": "die Antwort"
-        },
-        {
-          "id": "de:w:ander",
-          "from": "another",
-          "to": "andere"
-        },
-        {
-          "id": "de:w:antworten",
-          "from": "answer",
-          "to": "antworten"
-        },
-        {
-          "id": "de:w:kasse",
-          "from": "cashier",
-          "to": "die Kasse"
-        }
-      ]
-    }
-  ]
+  "rules": []
 }

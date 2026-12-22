@@ -38,6 +38,12 @@ export function senses(gloss: string): string[] {
 
 const overlap = (a: string, b: string) => senses(a).some((s) => senses(b).includes(s));
 
+/** Looser, for a wrong choice: every word of one sense is in the other ("vui" and "vui vẻ" would both be right). */
+const close = (a: string, b: string) => {
+  const inside = (x: string[], y: string[]) => x.every((w) => y.includes(w));
+  return senses(a).some((s) => senses(b).some((t) => inside(s.split(" "), t.split(" ")) || inside(t.split(" "), s.split(" "))));
+};
+
 function withChoices(right: string, wrong: readonly string[], shuffle: <T>(items: T[]) => T[]): { options: PredictOption[]; correct: number } | null {
   const options = shuffle([right, ...wrong]).map((text) => ({ text }));
   return wrong.length === 0 ? null : { options, correct: options.findIndex((o) => o.text === right) };
@@ -58,7 +64,7 @@ export function meaningQuestion(args: {
 }): PredictQuestion | null {
   const { bridge, word } = args;
   const link = bridge.links[args.itemId];
-  if (link === undefined) return null;
+  if (link === undefined || link.ask === false) return null;
   if (link.enId !== undefined && !args.holds(link.enId)) return null;
   if (bridge.from === "vi" && overlap(word.native, link.word)) return null;
   const example = exampleTexts(args.courseId, lexemeMetaFor(args.courseId, args.itemId)?.example);
@@ -66,7 +72,7 @@ export function meaningQuestion(args: {
   // The sense the learner would guess wrongly. A shifted sense overlaps the answer, so it is explained, never offered.
   const trap = link.match === "false" && !overlap(link.sense, word.native) ? [link.sense] : [];
   if (link.match === "false" && trap.length === 0) return null;
-  const others = args.distractors.filter((d) => !overlap(d, word.native) && !trap.some((s) => overlap(d, s)) && !overlap(d, link.sense));
+  const others = args.distractors.filter((d) => !close(d, word.native) && !close(d, link.sense));
   const choices = withChoices(word.native, [...trap, ...new Set(others)].slice(0, 3), args.shuffle);
   if (choices === null) return null;
   return { kind: "meaning", target: word.target, sentence: example.target, translation: example.native, from: bridge.from, link, ...choices };

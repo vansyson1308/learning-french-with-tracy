@@ -12,6 +12,7 @@ import { speakTarget, useSfx } from "../audio";
 import { behaviorFor } from "../exercise-registry";
 import { evaluateWrittenAnswer, isSpokenAnswer, readingOnlyAnswer } from "../grading";
 import { haptics } from "../haptics";
+import { serializeCardKey } from "../learning/card-key";
 import { useProgress, XP_PER_LESSON } from "../store";
 
 import { buildCheckpointAttempt } from "../assessment/checkpoint";
@@ -205,7 +206,12 @@ export function useSessionController(definition: SessionDefinition): SessionCont
       answer: state.answer,
       readingOnly: correct && readingOnlyAnswer(step.exercise, state.answer, definition.courseId),
     });
-    if (evidence) {
+    const untaught =
+      definition.untaughtWords === true &&
+      evidence !== null &&
+      !(correct && evidence.attemptIndex === 0) &&
+      progress.courses[definition.courseId]?.cards?.[serializeCardKey(evidence.cardKey)] === undefined;
+    if (evidence && !untaught) {
       const mutated = progress.submitEvidence(evidence, definition.courseId);
       setLastMutated(mutated);
       if (mutated) setAssessmentsCompleted((n) => n + 1);
