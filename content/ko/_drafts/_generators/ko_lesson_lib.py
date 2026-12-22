@@ -155,6 +155,14 @@ def Y(vi, ko, *alts, plain=False):
         if fold(x) not in seen:
             seen.add(fold(x))
             more.append(x)
+    # A rule that feeds itself shows as a word said twice or as a list that explodes (2026-12-22: 가 줘 줘 주세요).
+    for x in more:
+        toks = re.sub(r"[.,?!]", "", x).split()
+        if any(a == b for a, b in zip(toks, toks[1:])):
+            PROBLEMS.append(f"{ko}: accepted answer {x[:60]!r} repeats a word")
+            break
+    if len(more) > 480:
+        PROBLEMS.append(f"{ko}: {len(more)} accepted answers; a variant rule runs away")
     e = {"type": "typeAnswer", "mode": "produceTarget", "prompt": vi, "audioTarget": ko, "answer": ko, "alternatives": more}
     return _mark(e, plain)
 
@@ -183,7 +191,8 @@ def W(vi, ko, extra, alts=(), plain=False, end=None):
     alts = list(alts)
     # Every other line the tiles build that is a rendering of the key or of a given alternative (a tile left out, another
     # order: D-10 P0 family) is right too.
-    fair = closure(vi, " ".join(ans), INDEX).union(*(closure(vi, " ".join(a.split("|")), INDEX) for a in alts))
+    mark = punct if punct == "?" else ""
+    fair = closure(vi, " ".join(ans) + mark, INDEX).union(*(closure(vi, " ".join(a.split("|")) + mark, INDEX) for a in alts))
     given = {"|".join(ans), *alts}
     for n in range(1, min(len(e["tokens"]), 6) + 1):
         for line in itertools.permutations(e["tokens"], n):

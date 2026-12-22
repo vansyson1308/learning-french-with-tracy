@@ -16,7 +16,7 @@ import { gradeSpokenAttempt } from "../../src/lib/speech/grader";
 
 export type ReviewGrader = { show: (id: string) => unknown; grade: (id: string, answer: string) => string };
 
-/** "true" / "false" for exercises and speech, the intent (or "no match") for a scenario node, the verdict for writing. */
+/** "true" / "false" for exercises and speech, the intent (or "no match") for a scenario node, "true" for a written answer that meets the rubric. */
 export async function reviewGrader(courseId: string): Promise<ReviewGrader> {
   await loadCourse(courseId);
   const [target, native] = courseId.split("-");
@@ -47,17 +47,19 @@ export async function reviewGrader(courseId: string): Promise<ReviewGrader> {
     if (r.kind === "speech") return String(gradeSpokenAttempt({ finalTranscript: a, alternatives: [] }, { acceptedVariants: r.item.acceptedVariants, requiredConcepts: r.item.requiredConcepts }, rules).correct);
     if (r.kind === "node") return matchIntent(r.node, { finalTranscript: a, alternatives: [] }, rules)?.intent ?? "no match";
     if (r.kind === "writing") {
-      const t = r.item; const form = !!t.fields;
-      const ex: any = form ? { type: "simpleForm", ...t } : { type: "guidedWriting", writingMode: t.mode, ...t, instruction: t.instruction?.[native] ?? t.instruction, cueFacts: (t.cueFacts ?? []).map((c: any) => ({ label: c.label?.[native] ?? c.label, value: c.value?.[native] ?? c.value })) };
-      const v = evaluateWrittenAnswer(ex, (form ? { kind: "form", values: JSON.parse(a) } : { kind: "text", text: a }) as any, C);
-      return JSON.stringify(v);
+      const t = r.item; const form = !!t.formFields;
+      const ex: any = form ? { type: "simpleForm", ...t, fields: t.formFields.map((f: any) => ({ ...f, label: f.label?.[native] ?? f.label })) } : { type: "guidedWriting", writingMode: t.mode, ...t, instruction: t.instruction?.[native] ?? t.instruction, cueFacts: (t.cueFacts ?? []).map((c: any) => ({ label: c.label?.[native] ?? c.label, value: c.value?.[native] ?? c.value })) };
+      const v = evaluateWrittenAnswer(ex, (form ? { written: true, kind: "form", values: Object.fromEntries(t.formFields.map((f: any, i: number) => [f.id, JSON.parse(a)[i] ?? ""])) } : { written: true, kind: "text", text: a }) as any, C);
+      return String(v?.verdict === "meets_rubric");
     }
     const e = r.ex;
     if (Array.isArray(e.options)) { const i = e.options.findIndex((o: any) => (o.text ?? o) === a); return i < 0 ? "not an option" : String(i === e.correct); }
     if (e.type === "wordBank") {
-      const left = [...e.tokens.keys()]; const idx: number[] = []; let rest = a.replace(/\s+/g, "");
-      while (rest) { const cands = left.filter((i) => rest.startsWith(e.tokens[i].replace(/\s+/g, ""))).sort((x, y) => e.tokens[y].length - e.tokens[x].length); if (!cands.length) return "cannot be built from the tiles: " + rest; idx.push(cands[0]); left.splice(left.indexOf(cands[0]), 1); rest = rest.slice(e.tokens[cands[0]].replace(/\s+/g, "").length); }
-      return String(checkAnswer(e, idx as any, C));
+      const words = e.tokens.map((t: string) => t.replace(/\s+/g, ""));
+      const build = (rest: string, used: number[]): number[][] =>
+        rest === "" ? [used] : words.flatMap((w: string, i: number) => (used.includes(i) || !rest.startsWith(w) ? [] : build(rest.slice(w.length), [...used, i])));
+      const lines = build(a.replace(/\s+/g, ""), []);
+      return lines.length ? String(lines.some((idx) => checkAnswer(e, idx as any, C))) : "cannot be built from the tiles";
     }
     return String(checkAnswer(e, a as any, C));
   }

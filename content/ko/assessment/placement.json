@@ -625,7 +625,17 @@
                 "target": "안녕하세요.",
                 "acceptedVariants": [
                   "안녕하세요",
-                  "안녕하십니까"
+                  "안녕하십니까",
+                  "반갑습니다",
+                  "반가워요"
+                ],
+                "requiredConcepts": [
+                  [
+                    "안녕하세요",
+                    "안녕하십니까",
+                    "오랜만이에요",
+                    "오랜만입니다"
+                  ]
                 ],
                 "evidenceLexemeRefs": [
                   "ko:w:annyeonghaseyo"
@@ -653,7 +663,7 @@
                 "type": "speakProduction",
                 "id": "ko-plx-s4-name",
                 "speechItemId": "ko.speak.pl_name_minh",
-                "instruction": "Hãy nói tên của bạn.",
+                "instruction": "Bạn tên là Minh. Hãy nói tên của bạn.",
                 "cueFacts": [
                   {
                     "label": "Tên",
@@ -670,6 +680,16 @@
                   "이름은 민이에요",
                   "제 이름은 민입니다",
                   "이름은 민입니다"
+                ],
+                "requiredConcepts": [
+                  [
+                    "민이에요",
+                    "민입니다",
+                    "민이라고 해요",
+                    "민이라고 합니다",
+                    "민인데요",
+                    "미니예요"
+                  ]
                 ],
                 "evidenceLexemeRefs": [],
                 "revealTargetAfterAttempts": null,
@@ -688,7 +708,7 @@
                 "type": "speakProduction",
                 "id": "ko-plx-s4-age",
                 "speechItemId": "ko.speak.pl_age",
-                "instruction": "Hãy nói tuổi của bạn.",
+                "instruction": "Bạn 30 tuổi. Hãy nói tuổi của bạn.",
                 "cueFacts": [
                   {
                     "label": "Tuổi",
@@ -701,6 +721,17 @@
                   "서른 살입니다",
                   "저는 서른 살이에요",
                   "저는 서른 살입니다"
+                ],
+                "requiredConcepts": [
+                  [
+                    "서른 살이에요",
+                    "서른 살입니다",
+                    "서른 살이요",
+                    "서른이에요",
+                    "서른입니다",
+                    "삼십 세예요",
+                    "삼십 세입니다"
+                  ]
                 ],
                 "evidenceLexemeRefs": [],
                 "revealTargetAfterAttempts": null,
@@ -737,9 +768,20 @@
                   "자동차 큽니다",
                   "자동차는 큽니다",
                   "큰 자동차예요",
-                  "큰 자동차입니다",
-                  "커요",
-                  "큽니다"
+                  "큰 자동차입니다"
+                ],
+                "requiredConcepts": [
+                  [
+                    "자동차",
+                    "차"
+                  ],
+                  [
+                    "커요",
+                    "큽니다",
+                    "큰",
+                    "크네요",
+                    "크고"
+                  ]
                 ],
                 "evidenceLexemeRefs": [
                   "ko:w:jadongcha",

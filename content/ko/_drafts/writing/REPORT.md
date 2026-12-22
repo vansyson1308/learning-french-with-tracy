@@ -1,6 +1,6 @@
 # writing — ingest report (ko-vi)
 
-Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 0
+Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 1
 
 ## Records
 
@@ -47,7 +47,7 @@ Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 0
 
 ## Validator errors (fix these records and ingest again)
 
-- none
+- speech: ko-vi:um-l2-e8: acceptedVariants differ from item ko.speak.m_tickets
 
 ## Written
 

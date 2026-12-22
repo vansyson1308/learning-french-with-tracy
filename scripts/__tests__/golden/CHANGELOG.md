@@ -1527,3 +1527,25 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      lexicon-db:ko:ko-lexicon-v3-3070525450929ed0.db
 - compile: missing  lexicon-db:ko-en:ko-en-lexicon-v3-b583f092bc93f588.db
 - compile: missing  lexicon-db:ko:ko-lexicon-v3-c6707f097d5bd0f1.db
+
+## 2026-12-22 — ko-vi review pass 2: accepted-answer rules, writing rubrics, speech concepts and scenario slots; story names; no other course touched
+
+- compile: changed  content/reports/ko/context-coverage.json
+- compile: changed  content/reports/ko/lexicon-quality.json
+- compile: changed  content/reports/ko/reception-audio-census.json
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/ko-index.json
+- compile: changed  src/content/lexicon/ko-web-fallback.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/reception/ko-listening.json
+- compile: changed  src/content/reception/ko-reading.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/stories/ko-stories.json
+- compile: changed  src/content/writing/ko-writing.json
+- compile: new      lexicon-db:ko:ko-lexicon-v3-bfee78548e9183f0.db
+- compile: missing  lexicon-db:ko:ko-lexicon-v3-3070525450929ed0.db

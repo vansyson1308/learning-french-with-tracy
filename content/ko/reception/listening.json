@@ -2838,15 +2838,16 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "몇 명이에요?"
+          "text": "모두 몇 분이세요?"
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
+        "ko:w:modu",
         "ko:w:myeot",
-        "ko:w:myeong"
+        "ko:w:bun"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -2892,7 +2893,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "뭐 먹을 거예요?"
+          "text": "뭐 드시겠어요?"
         }
       ],
       "objectiveRefs": [
@@ -2900,7 +2901,7 @@
       ],
       "lexemeRefs": [
         "ko:w:mwo",
-        "ko:w:meokda"
+        "ko:w:deulda"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -3361,7 +3362,7 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "이 약이에요."
+          "text": "이 약이에요. 질문 있으세요?"
         }
       ],
       "objectiveRefs": [
@@ -3369,7 +3370,9 @@
       ],
       "lexemeRefs": [
         "ko:w:i",
-        "ko:w:yak"
+        "ko:w:yak",
+        "ko:w:jilmun",
+        "ko:w:itda"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -3545,19 +3548,17 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "이 약을 하루에 세 번 드세요."
+          "text": "처방전을 드릴게요. 약국에 가세요."
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "ko:w:i",
-        "ko:w:yak",
-        "ko:w:haru",
-        "ko:w:se",
-        "ko:w:beon",
-        "ko:w:deulda"
+        "ko:w:cheobangjeon",
+        "ko:w:deurida",
+        "ko:w:yakguk",
+        "ko:w:gada"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -4076,7 +4077,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "안녕하세요. 이름이 뭐예요?"
+          "text": "안녕하세요. 이름이 어떻게 되세요?"
         }
       ],
       "objectiveRefs": [
@@ -4085,7 +4086,8 @@
       "lexemeRefs": [
         "ko:w:annyeonghaseyo",
         "ko:w:ireum",
-        "ko:w:mwo"
+        "ko:w:eotteoke",
+        "ko:w:doeda"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -4130,7 +4132,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "한국어를 할 수 있어요?"
+          "text": "한국어 하세요?"
         }
       ],
       "objectiveRefs": [
@@ -4138,8 +4140,7 @@
       ],
       "lexemeRefs": [
         "ko:w:han-gugeo",
-        "ko:w:hada",
-        "ko:w:itda"
+        "ko:w:hada"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -4736,13 +4737,14 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "공장입니다."
+          "text": "네, 안산 공장입니다. 말씀하세요."
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
+        "ko:w:ne",
         "ko:w:gongjang"
       ],
       "sourceRef": "original-project",
@@ -4901,7 +4903,7 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "주말에 쉬었어요?"
+          "text": "주말에 어디 갔어요?"
         }
       ],
       "objectiveRefs": [
@@ -4909,7 +4911,8 @@
       ],
       "lexemeRefs": [
         "ko:w:jumal",
-        "ko:w:swida"
+        "ko:w:eodi",
+        "ko:w:gada"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -5273,14 +5276,15 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "안전모요."
+          "text": "안전모가 있어요?"
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "ko:w:anjeonmo"
+        "ko:w:anjeonmo",
+        "ko:w:itda"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -5352,7 +5356,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "안녕하세요. 옆 방 사람이에요?"
+          "text": "안녕하세요. 옆방에 사세요?"
         }
       ],
       "objectiveRefs": [
@@ -5360,9 +5364,8 @@
       ],
       "lexemeRefs": [
         "ko:w:annyeonghaseyo",
-        "ko:w:yeop",
         "ko:w:bang",
-        "ko:w:saram"
+        "ko:w:sada"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -5380,14 +5383,14 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "옆에 살아요?"
+          "text": "옆방에 살아요?"
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "ko:w:yeop",
+        "ko:w:bang",
         "ko:w:salda"
       ],
       "sourceRef": "original-project",
@@ -5406,7 +5409,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "마이 씨는 무슨 일을 해요?"
+          "text": "마이 씨는 무슨 일을 하세요?"
         }
       ],
       "objectiveRefs": [
@@ -5434,7 +5437,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "어디에서 일해요?"
+          "text": "어디에서 일하세요?"
         }
       ],
       "objectiveRefs": [
@@ -5541,7 +5544,7 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "일요일에 바빠요?"
+          "text": "일요일에 시간 괜찮아요?"
         }
       ],
       "objectiveRefs": [
@@ -5549,7 +5552,8 @@
       ],
       "lexemeRefs": [
         "ko:w:iryoil",
-        "ko:w:bappeuda"
+        "ko:w:sigan",
+        "ko:w:gwaenchanayo"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {

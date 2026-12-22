@@ -300,6 +300,9 @@ ANSWER_ONLY = [
     # spoken answers (ko-speech-s4.py, ko-scenarios-s6.py)
     ("태어나다", "verb"), ("다니다", "verb"), ("아뇨", "interjection"), ("아니오", "interjection"), ("진심", "noun"), ("녹차", "noun"), ("티켓", "noun"), ("복통", "noun"), ("배탈", "noun"),
     ("부탁하다", "verb"), ("부탁드리다", "verb"), ("축하하다", "verb"), ("축하드리다", "verb"), ("감사하다", "adjective"), ("감기약", "noun"), ("약속", "noun"),
+    # typed answers of the second review pass
+    ("연차", "noun"), ("이체", "noun"), ("이체하다", "verb"), ("계좌", "noun"), ("꺾다", "verb"), ("전철역", "noun"), ("접속", "noun"), ("접속하다", "verb"), ("연결", "noun"),
+    ("연결하다", "verb"), ("연결되다", "verb"), ("도보", "noun"), ("지각하다", "verb"), ("출근하다", "verb"), ("요리", "noun"), ("계속", "adverb"), ("두통", "noun"), ("그러나", "conjunction"), ("데", "noun"),
 ]
 
 
@@ -313,10 +316,12 @@ def _answer_forms(lemma, adjective):
     drop = with_final(s, 0) if final(s[-1]) == T_L and lemma not in IRREG_D else s
     out = {s + "겠습니다": "formal", s + "겠습니까": "formal", s + "겠어요": "haeyo", drop + "네요": "haeyo", _past(lemma) + "는데": "connective"}
     out[_eu(lemma, "ㄴ") + "데" if adjective else drop + "는데"] = "connective"
+    if not adjective or lemma in ("있다", "없다"):
+        out[drop + "나요"] = "haeyo"
     return out
 
 
-ANSWER_FORMS.update({"호아라고": "connective", "마이라고": "connective"})  # the names of two scenarios, with -(이)라고 하다
+ANSWER_FORMS.update({"누구십니까": "formal", "만납시다": "formal", "봅시다": "formal", "몇이에요": "haeyo", "몇이세요": "haeyo", "몇입니까": "formal", "몇이십니까": "formal", "있으세요": "haeyo", "있으십니까": "formal", "호아라고": "connective", "마이라고": "connective"})  # the names of two scenarios, with -(이)라고 하다
 
 
 class Index:
@@ -428,6 +433,8 @@ class Index:
         c = self.copula_ok(w)
         if c is not None:
             return c
+        if self.course is not self and w.endswith("인가요") and (self.nounish(w[:-3]) or w[:-3] in self.words or w[:-3] in COUNTER_NAMES):
+            return ""  # 얼마인가요: a question ending of accepted answers only
         if depth > 1:
             return f"{w!r} is not a lexicon word, a form of one, or a noun with its particles"
         # particles, up to two (에서는, 까지도 …), after a noun, a number, an adverb or a name; 요 after any word (저도요)
@@ -752,7 +759,7 @@ def _subject_forms(vi, ko, index):
     # 저는 added in front: never before a set phrase or an interjection (알겠습니다, 여보세요, 네), never twice
     first = re.sub(r"[,.?!]+$", "", toks[0]) if toks else ""
     set_phrase = re.sub(r"[.?!]+$", "", ko) in index.lex or (first in index.lex and index.lex[first]["partOfSpeech"] in ("expression", "interjection"))
-    if states_i and toks and not set_phrase and not re.search(r"(반갑습니다|뵙겠습니다|안녕하세요)[.,!]? ", ko) and not re.search(r"(^|\s)(저는|나는|제가|저도|저희|우리|제 \S+[은는] )", ko) and not re.search(r"[.?!]\s", ko):
+    if states_i and toks and not set_phrase and not re.search(r"(반갑습니다|뵙겠습니다|안녕하세요)[.,!]? ", ko) and not re.search(r"(^|\s)(저는|나는|제가|저도|저희[는가도]|우리[는가도]|제 \S+[은는] )", ko) and not re.search(r"[.?!]\s", ko):
         out.append("저는 " + ko)
     # 저는 after a leading interjection or greeting (네, 저는 …), and in the second sentence (… 저는 스물다섯 살이에요)
     for i, t in enumerate(toks[1:], 1):
@@ -854,6 +861,8 @@ def _predicate_start(toks, index):
     i = n - 1
     if last in GRAMMAR and i > 0 and (last not in ("있어요", "있었어요") or re.search(r"(고|수|수가)$", toks[i - 1])):
         i -= 1
+    elif re.match(r"^[있없]", last) and i > 1 and re.match(r"^수[가는도]?$", toks[i - 1]):
+        i -= 2  # 갈 수가 없어요
     elif last == "주세요" and i > 0 and index.forms.get(toks[i - 1], ("", ""))[1] == "aeo":
         i -= 1
     while i > 0 and toks[i - 1] in ("안", "못", "잘", "좀", "더"):
@@ -903,9 +912,9 @@ def _particle_drop_forms(ko, index):
         prev = toks[-2]
         if prev == "좀":
             out.append(" ".join(toks[:-2] + toks[-1:]))
-            if len(toks) >= 3 and toks[-3] in index.nouns:
+            if len(toks) >= 3 and toks[-3] in index.nouns and not any(t[-1:] in ("을", "를") for t in toks[:-3]):
                 out.append(" ".join(toks[:-3] + [obj(toks[-3])] + toks[-2:]))
-        elif prev in index.nouns or prev in COUNTER_NAMES:
+        elif (prev in index.nouns or prev in COUNTER_NAMES) and index.forms.get(prev, ("", ""))[1] != "aeo":
             counted = prev in COUNTER_NAMES and len(toks) >= 3 and index.number_word(toks[-3])
             if prev in index.nouns or counted:
                 if not any(t[-1:] in ("을", "를") for t in toks[:-2]):
@@ -982,8 +991,10 @@ def _order_forms(ko, index):
         mark = next((p for p in MARKS if t.endswith(p) and len(t) > len(p) and index.nounish(t[: -len(p)])), None)
         if mark in ("하고", "이랑", "랑", "와", "과") and index.nounish(nxt):
             continue  # 물하고 빵
-        if i + 2 < len(toks) and mark in ("을", "를", "이", "가", None) and (index.number_word(nxt) or nxt == "몇") and AMOUNT.match(toks[i + 2]):
+        if i + 2 < len(toks) and mark in ("을", "를", "이", "가", "은", "는", None) and (index.number_word(nxt) or nxt == "몇") and AMOUNT.match(toks[i + 2]):
             continue  # 사과(를) 두 개
+        if re.match(r"^(하나|둘|셋|넷)(을|를|이|가)?$", nxt) and i + 2 < len(toks):
+            continue  # 사과 둘
         if t in TIME_NOUNS or re.search(r"(시|분|주|날|요일|말|침|녁|밤|월|일)에$", t) or (mark in ("은", "는", "에") and t[:-1] in TIME_NOUNS | SEASONS) or t.endswith("에는"):
             kind = "time"
         elif t in MOVABLE:
@@ -1060,7 +1071,9 @@ def _swap_forms(ko, index):
                 if tail == "":
                     # bare 이거 is spoken; written, it takes its particle: 이것은 얼마예요? / 이것을 주세요.
                     nxt = toks[i + 1] if i + 1 < len(toks) else ""
-                    tail = "은" if re.match(r"^(얼마|뭐|누구|무엇|제|우리|저희)", nxt) or nxt.endswith("예요") or nxt.endswith("이에요") else "을"
+                    lem = index.forms.get(re.sub(r"[.?!]+$", "", nxt), ("", ""))[0]
+                    describes = index.lex.get(lem, {}).get("partOfSpeech") == "adjective" or lem in ("있다", "없다")  # 이것은 매워요
+                    tail = "은" if describes or re.match(r"^(얼마|뭐|누구|무엇|제|우리|저희)", nxt) or nxt.endswith("예요") or nxt.endswith("이에요") else "을"
                 tail = {"는": "은", "를": "을", "가": "이", "예요": "이에요", "예요?": "이에요?"}.get(tail, tail)
                 out.append(" ".join(toks[:i] + [b + tail] + toks[i + 1:]))
             if t.startswith(b) and t[len(b):] in ("은", "을", "도", "이에요", "이"):
@@ -1135,7 +1148,7 @@ def _formal_forms(vi, ko, index):
         elif last == "마세요" and not q:
             new = "마십시오"
         elif info and info[0] in index.lex and info[1] == "haeyo":
-            lemma = info[0]
+            lemma = "걸다" if info[0] == "걷다" and re.search(r"전화[를도]? ", body) else info[0]  # 전화를 걸어요 → 겁니다, not 걷습니다
             if last == aeo(lemma) + "요" and lemma != "아니다":
                 new = _formal(lemma, q)
             elif last == _past(lemma) + "어요":
@@ -1154,7 +1167,7 @@ def _formal_forms(vi, ko, index):
     return [" ".join(out)] if changed else []
 
 
-TIME_NOUNS = {"오늘", "내일", "어제", "지금", "요즘", "주말", "아침", "저녁", "밤", "오전", "오후", "매일"}
+TIME_NOUNS = {"오늘", "내일", "어제", "지금", "요즘", "요즈음", "요새", "주말", "아침", "저녁", "밤", "오전", "오후", "매일"}
 SEASONS = {"봄", "여름", "가을", "겨울"}
 INTENSIFIERS = ["정말", "아주", "너무", "진짜", "매우", "참", "무척"]
 
@@ -1216,6 +1229,24 @@ def _ongoing_forms(vi, ko, index):
     return [f"{m.group(1)}{lemma[:-1]}고 있어요{m.group(3)}"]
 
 
+def _request_forms(vi, ko, index):
+    """"Hãy …": 가세요 ⇄ 가 주세요. "Cho tôi …": N 주세요 ⇄ N 주시겠어요? ⇄ N 부탁해요 / 부탁드려요."""
+    if re.search(r"[.?!]\s", ko.strip()):
+        return []
+    m = re.match(r"^(.*?)(\S+?)([.]?)$", ko)
+    pre, last, end = m.groups()
+    lemma, kind = index.forms.get(last, ("", ""))
+    if vi.startswith("Hãy") and lemma in index.lex and lemma != "주다" and last == _eu(lemma, "세요") and index.lex[lemma]["partOfSpeech"] == "verb":
+        return [f"{pre}{aeo(lemma)} 주세요{end}"]
+    if vi.startswith("Cho tôi") and last == "주세요" and pre:
+        prev = pre.split()[-1]
+        out = [f"{pre}주시겠어요?"]
+        if index.forms.get(prev, ("", ""))[1] != "aeo" and not re.search(r"(에게|한테) ", pre):
+            out += [f"{pre}{x}{end}" for x in ("부탁해요", "부탁합니다", "부탁드려요", "부탁드립니다")]
+        return out
+    return []
+
+
 def _topic_subject_forms(ko, index):
     """The one noun of a simple adjective or 있다 / 없다 sentence with 은/는 or with 이/가 (제 방은 깨끗해요 ⇄ 제 방이
     깨끗해요, 봄은 따뜻해요 ⇄ 봄이 따뜻해요). Only a sentence with a single marked noun; never a time word, a counter,
@@ -1223,8 +1254,8 @@ def _topic_subject_forms(ko, index):
     if re.search(r"[.?!]\s", ko.strip()):
         return []
     toks = ko.split(" ")
-    if len(toks) < 2:
-        return []
+    if len(toks) < 2 or re.search(r"(^| )수[가는도]? [있없]", ko):
+        return []  # 매운 음식은 먹을 수 없어요: the noun is an object
     last = re.sub(r"[.?!]+$", "", toks[-1])
     info = index.forms.get(last)
     if not info or info[0] not in index.lex or info[0] == "아니다":
@@ -1274,7 +1305,7 @@ def variants(vi, ko, index, limit=240, key=fold):
         for k in frontier:
             for x in (_subject_forms(vi, k, index) + _formal_forms(vi, k, index) + _particle_drop_forms(k, index) + _hada_forms(k, index) + _topic_subject_forms(k, index)
                       + _where_forms(k, index) + _order_forms(k, index) + _vocative_forms(k) + _negation_forms(k, index) + _topic_object_forms(k, index)
-                      + _swap_forms(k, index) + _intensity_forms(vi, k, index) + _asking_forms(k, index) + _ongoing_forms(vi, k, index) + _counted_object_forms(k, index) + number_spellings(k)):
+                      + _swap_forms(k, index) + _intensity_forms(vi, k, index) + _asking_forms(k, index) + _ongoing_forms(vi, k, index) + _request_forms(vi, k, index) + _counted_object_forms(k, index) + number_spellings(k)):
                 x = re.sub(r"\s+", " ", x).strip()
                 if x and key(x) not in seen:
                     seen.add(key(x))
@@ -1317,6 +1348,8 @@ def cloze_forms(verb, cell, ans, question=False):
     out = []
     if cell == "haeyo:pre":
         out = [_formal(verb, question)] + [x + "요" for x in open_forms(verb)]
+        if verb in ONGOING and not question:
+            out += [f"{verb[:-1]}고 있어요", f"{verb[:-1]}고 있습니다"]
     elif cell == "haeyo:pas":
         end = "습니까" if question else "습니다"
         opened = [with_final(x, T_SS) for x in open_forms(verb)]
