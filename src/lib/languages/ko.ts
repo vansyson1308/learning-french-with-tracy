@@ -405,8 +405,9 @@ const NUMBER_TOKEN = /^(?:[일이삼사오육칠팔구십백천만영]+|0\d+)$/;
 
 /**
  * P4e review: what a learner may put between two words of a writing slot without changing what it says — a particle
- * (침대가 있어요 for 침대 있어요), a degree or frequency adverb (음악을 아주 좋아해요, 버스가 아직 안 와요), a counted
- * amount (침대가 한 개 있어요). Token boundaries do not count. Never 안 / 못, never a content word.
+ * (침대가 있어요 for 침대 있어요), a degree or frequency adverb (음악을 아주 좋아해요, 버스가 아직 안 와요), one of
+ * the thing (침대가 한 개 있어요; another number says something else, so 침대가 두 개 있어요 is not 침대가 있어요). Token
+ * boundaries do not count. Never 안 / 못, never a content word.
  */
 const SLOT_RUNS: SlotRunRules = {
   joinTokens: true,
@@ -415,7 +416,7 @@ const SLOT_RUNS: SlotRunRules = {
       "은", "는", "이", "가", "을", "를", "도", "좀", "아주", "정말", "진짜", "너무", "매우", "조금", "많이", "잘", "아직", "벌써", "이미", "빨리", "천천히",
       "자주", "가끔", "항상", "보통", "같이", "함께", "꼭", "다시", "계속", "조금만",
     ],
-    numerals: ["한", "두", "세", "네"],
+    numerals: ["한"],
     measures: ["개", "명", "마리", "장", "병", "잔", "권", "대", "시간", "그릇", "번", "분"],
   },
 };
@@ -457,6 +458,7 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
     utteranceReading: (normalized) => normalized.replace(/ /g, ""),
     knownReading: (token) => NUMBER_TOKEN.test(token),
     slotRuns: SLOT_RUNS,
+    formFieldWhole: true,
     utteranceFrame: UTTERANCE_FRAME,
     fold: (text) => collapseSpaces(koreanKeystrokes(widthFold(text))),
     charsPerSecBand: KO_READING_SPEED,

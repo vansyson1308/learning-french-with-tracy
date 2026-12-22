@@ -122,6 +122,12 @@ export type LanguageRules = {
   negation?: NegationRules;
   /** Answer-key review pass 2: insertions and joined tokens inside a writing slot. Absent = exact contiguous runs. */
   slotRuns?: SlotRunRules;
+  /**
+   * D-10 review pass 2 (ko-vi): a form field must BE one of its slot's variants, apart from spacing and what the
+   * normalizer folds; the frames a course accepts (안산이에요) are listed as variants. Absent = the value is found
+   * inside the field, for courses whose forms list a bare value and let the learner write around it (22 años).
+   */
+  formFieldWhole?: true;
   /** Answer-key review pass 2: the optional frame of a whole spoken answer. Absent = the variant exactly. */
   utteranceFrame?: UtteranceFrame;
   /** Device TTS locale (BCP-47). */
