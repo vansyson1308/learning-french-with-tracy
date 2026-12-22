@@ -464,3 +464,11 @@ itself.
 - The app does not say that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`).
 - A "Giữ ấm" review runs in the other course. If the app is closed in the middle, it opens in that course.
 - No bridge for Portuguese until its course for Vietnamese speakers ships.
+
+## Trials on the learner's own words (P5j, 2026-12-22)
+
+- A trial sees large differences only. In simulation a real difference of 5 points was found in about a fifth of the trials, 10 points in about 70 %, 20 points always. "No clear difference" is the most likely end.
+- With no real difference the app still names a winner in 2–4 % of simulated trials; the screen says "up to 5 of 100".
+- The schedule goes on as usual, and it asks well-remembered words later. That makes the two groups look more alike than they are, so a real difference can be missed. The screen shows after how many days each group was asked again.
+- The words of different languages are mixed in one trial. A trial says nothing about another learner.
+- Nobody has run a trial to its end yet.
