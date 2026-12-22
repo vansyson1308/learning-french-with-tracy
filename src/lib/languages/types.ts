@@ -177,10 +177,12 @@ export type LanguageRules = {
    */
   yesNo?: { yes: readonly string[]; no: readonly string[] };
   /**
-   * "Yes, but I can't come": in an answer that holds one of `refusals`, a word of `words` alone fills no concept slot.
-   * Other words still do ("Yes. I can't pay cash, can I pay by card?"), and whole variants are not touched. Absent = not checked.
+   * "Yes, but I can't come": where the whole answer is made of words of `words`, `around` and one of `refusals` (or, behind
+   * a word of `but`, `days` and one of `excuses`), its yes fills no concept slot. An answer that says anything else is not touched:
+   * "Yes, I can't wait!" and "좋아요. 그런데 매운 거 못 먹어요" are right. So is "Ja, gern. Heute kann
+   * ich nicht", which speaks of another day: no weekday is listed. Absent = not checked.
    */
-  agreement?: { words: readonly string[]; refusals: readonly string[] };
+  agreement?: { words: readonly string[]; but: readonly string[]; around: readonly string[]; days: readonly string[]; refusals: readonly string[]; excuses: readonly string[] };
   repair?: RepairPhrases;
   /** Answer-key review pass 2: the optional frame of a whole spoken answer. Absent = the variant exactly. */
   utteranceFrame?: UtteranceFrame;
