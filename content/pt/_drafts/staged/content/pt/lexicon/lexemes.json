@@ -3606,8 +3606,8 @@
       "lookupForm": "seu",
       "partOfSpeech": "determiner",
       "glosses": {
-        "en": "your (masculine)",
-        "vi": "của bạn (giống đực)"
+        "en": "your (masculine); Mr (before a first name)",
+        "vi": "của bạn (giống đực); ông, bác (trước tên riêng)"
       },
       "pronunciation": {
         "value": "sew",
@@ -4384,8 +4384,8 @@
       "lookupForm": "mesmo",
       "partOfSpeech": "determiner",
       "glosses": {
-        "en": "same",
-        "vi": "cùng, giống"
+        "en": "same; right (aqui mesmo: right here)",
+        "vi": "cùng, giống; ngay, chính (aqui mesmo: ngay đây)"
       },
       "topic": "everyday",
       "examples": [
@@ -6708,8 +6708,8 @@
       "lookupForm": "tem",
       "partOfSpeech": "expression",
       "glosses": {
-        "en": "there is, there are",
-        "vi": "có (ở đâu đó có cái gì)"
+        "en": "there is, there are; has",
+        "vi": "có (ở đâu đó có cái gì); có (đồ vật, tuổi)"
       },
       "topic": "everyday",
       "examples": [
@@ -12795,8 +12795,8 @@
       "lookupForm": "claro",
       "partOfSpeech": "adjective",
       "glosses": {
-        "en": "light, clear",
-        "vi": "sáng, nhạt màu"
+        "en": "light, clear; of course (Claro!)",
+        "vi": "sáng, nhạt màu; tất nhiên rồi (Claro!)"
       },
       "pronunciation": {
         "value": "ˈkla.ɾu",
@@ -13509,8 +13509,8 @@
       "lookupForm": "alto",
       "partOfSpeech": "adjective",
       "glosses": {
-        "en": "tall, high",
-        "vi": "cao"
+        "en": "tall, high; loud",
+        "vi": "cao; to (tiếng)"
       },
       "pronunciation": {
         "value": "ˈaw.tu",
@@ -13556,8 +13556,8 @@
       "lookupForm": "baixo",
       "partOfSpeech": "adjective",
       "glosses": {
-        "en": "short, low",
-        "vi": "thấp"
+        "en": "short, low; low, quiet (sound)",
+        "vi": "thấp; nhỏ, khẽ (tiếng)"
       },
       "pronunciation": {
         "value": "ˈbaj.ʃu",
@@ -29381,8 +29381,8 @@
       "lookupForm": "ficar",
       "partOfSpeech": "verb",
       "glosses": {
-        "en": "to be located, to stay",
-        "vi": "nằm ở, ở lại"
+        "en": "to be located, to stay; to become",
+        "vi": "nằm ở, ở lại; trở nên"
       },
       "pronunciation": {
         "value": "fiˈka(ʁ)",
@@ -29757,8 +29757,8 @@
       "lookupForm": "dever",
       "partOfSpeech": "verb",
       "glosses": {
-        "en": "should, must",
-        "vi": "nên, phải"
+        "en": "should, must; to owe",
+        "vi": "nên, phải; nợ"
       },
       "pronunciation": {
         "value": "deˈve(ʁ)",
@@ -42804,6 +42804,692 @@
           "source": "frequencywords",
           "key": "durante"
         },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:caixa-noun",
+      "surface": "a caixa",
+      "lemma": "caixa",
+      "lookupForm": "caixa",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "glosses": {
+        "en": "box",
+        "vi": "cái hộp, thùng"
+      },
+      "pronunciation": {
+        "value": "ˈkaj.ʃɐ",
+        "notation": "ipa",
+        "source": "original-lexicon-etl"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 140.4521,
+        "rank": 439,
+        "band": "common"
+      },
+      "topic": "everyday",
+      "examples": [
+        {
+          "target": "A caixa está cheia de fotos.",
+          "translations": {
+            "en": "The box is full of photos.",
+            "vi": "Cái hộp đầy ảnh."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "caixa|noun"
+        },
+        {
+          "source": "frequencywords",
+          "key": "caixa"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:dona",
+      "surface": "a dona",
+      "lemma": "dona",
+      "lookupForm": "dona",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "glosses": {
+        "en": "Mrs (before a first name)",
+        "vi": "bà, chị (trước tên riêng)"
+      },
+      "topic": "people",
+      "examples": [
+        {
+          "target": "Dona Rosa mora aqui.",
+          "translations": {
+            "en": "Dona Rosa lives here.",
+            "vi": "Bà Rosa sống ở đây."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:vo",
+      "surface": "a vó",
+      "lemma": "vó",
+      "lookupForm": "vó",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "glosses": {
+        "en": "grandma",
+        "vi": "bà (cách gọi thân mật)"
+      },
+      "topic": "family",
+      "examples": [
+        {
+          "target": "Vó, quem é este?",
+          "translations": {
+            "en": "Grandma, who is this?",
+            "vi": "Bà ơi, ai đây ạ?"
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:molhado",
+      "surface": "molhado",
+      "lemma": "molhado",
+      "lookupForm": "molhado",
+      "partOfSpeech": "adjective",
+      "glosses": {
+        "en": "wet",
+        "vi": "ướt"
+      },
+      "topic": "weather",
+      "examples": [
+        {
+          "target": "A minha camisa está molhada.",
+          "translations": {
+            "en": "My shirt is wet.",
+            "vi": "Áo sơ mi của tôi ướt rồi."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:alianca",
+      "surface": "a aliança",
+      "lemma": "aliança",
+      "lookupForm": "aliança",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "glosses": {
+        "en": "wedding ring",
+        "vi": "nhẫn cưới"
+      },
+      "pronunciation": {
+        "value": "a.liˈɐ̃.sɐ",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 18.7414,
+        "rank": 2639,
+        "band": "less-common"
+      },
+      "topic": "clothing",
+      "examples": [
+        {
+          "target": "Ele perdeu a aliança na praia.",
+          "translations": {
+            "en": "He lost his wedding ring on the beach.",
+            "vi": "Anh ấy đánh mất nhẫn cưới ở bãi biển."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "aliança|noun"
+        },
+        {
+          "source": "frequencywords",
+          "key": "aliança"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:polvilho",
+      "surface": "o polvilho",
+      "lemma": "polvilho",
+      "lookupForm": "polvilho",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "glosses": {
+        "en": "cassava starch",
+        "vi": "tinh bột sắn"
+      },
+      "topic": "food",
+      "examples": [
+        {
+          "target": "O pão de queijo leva polvilho.",
+          "translations": {
+            "en": "Cheese bread is made with cassava starch.",
+            "vi": "Bánh mì phô mai làm từ tinh bột sắn."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:cheiro",
+      "surface": "o cheiro",
+      "lemma": "cheiro",
+      "lookupForm": "cheiro",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "glosses": {
+        "en": "smell",
+        "vi": "mùi"
+      },
+      "pronunciation": {
+        "value": "ˈʃe(j).ɾu",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 30.1515,
+        "rank": 1854,
+        "band": "less-common"
+      },
+      "topic": "food",
+      "examples": [
+        {
+          "target": "Que cheiro bom!",
+          "translations": {
+            "en": "What a good smell!",
+            "vi": "Mùi thơm quá!"
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "cheiro|noun"
+        },
+        {
+          "source": "frequencywords",
+          "key": "cheiro"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:pisar",
+      "surface": "pisar",
+      "lemma": "pisar",
+      "lookupForm": "pisar",
+      "partOfSpeech": "verb",
+      "glosses": {
+        "en": "to step on",
+        "vi": "giẫm lên"
+      },
+      "pronunciation": {
+        "value": "piˈza(ʁ)",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 34.1704,
+        "rank": 1674,
+        "band": "less-common"
+      },
+      "topic": "everyday",
+      "examples": [
+        {
+          "target": "Ele vai pisar na água.",
+          "translations": {
+            "en": "He is going to step in the water.",
+            "vi": "Anh ấy sắp giẫm vào nước."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "pisar|verb"
+        },
+        {
+          "source": "frequencywords",
+          "key": "pisar"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:apagar",
+      "surface": "apagar",
+      "lemma": "apagar",
+      "lookupForm": "apagar",
+      "partOfSpeech": "verb",
+      "glosses": {
+        "en": "to turn off, to go out",
+        "vi": "tắt (đèn)"
+      },
+      "pronunciation": {
+        "value": "a.paˈɡa(ʁ)",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 56.1604,
+        "rank": 1099,
+        "band": "less-common"
+      },
+      "topic": "home",
+      "examples": [
+        {
+          "target": "Pode apagar a luz, por favor?",
+          "translations": {
+            "en": "Can you turn off the light, please?",
+            "vi": "Bạn tắt đèn giúp tôi được không?"
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "apagar|verb"
+        },
+        {
+          "source": "frequencywords",
+          "key": "apagar"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:reconhecer",
+      "surface": "reconhecer",
+      "lemma": "reconhecer",
+      "lookupForm": "reconhecer",
+      "partOfSpeech": "verb",
+      "glosses": {
+        "en": "to recognize",
+        "vi": "nhận ra"
+      },
+      "pronunciation": {
+        "value": "ʁe.kõ.ɲeˈse(ʁ)",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 92.0419,
+        "rank": 692,
+        "band": "common"
+      },
+      "topic": "people",
+      "examples": [
+        {
+          "target": "Eu vou reconhecer a sua voz.",
+          "translations": {
+            "en": "I will recognize your voice.",
+            "vi": "Tôi sẽ nhận ra giọng bạn."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "reconhecer|verb"
+        },
+        {
+          "source": "frequencywords",
+          "key": "reconhecer"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:despachar",
+      "surface": "despachar",
+      "lemma": "despachar",
+      "lookupForm": "despachar",
+      "partOfSpeech": "verb",
+      "glosses": {
+        "en": "to check in (luggage)",
+        "vi": "gửi (hành lý)"
+      },
+      "topic": "travel",
+      "examples": [
+        {
+          "target": "Preciso despachar esta mala.",
+          "translations": {
+            "en": "I need to check in this suitcase.",
+            "vi": "Tôi cần gửi chiếc va li này."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:piloto",
+      "surface": "o piloto",
+      "lemma": "piloto",
+      "lookupForm": "piloto",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "glosses": {
+        "en": "pilot",
+        "vi": "phi công"
+      },
+      "pronunciation": {
+        "value": "piˈlo.tu",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 33.7034,
+        "rank": 1693,
+        "band": "less-common"
+      },
+      "topic": "travel",
+      "examples": [
+        {
+          "target": "O piloto falou com os passageiros.",
+          "translations": {
+            "en": "The pilot spoke to the passengers.",
+            "vi": "Phi công đã nói chuyện với hành khách."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "piloto|noun"
+        },
+        {
+          "source": "frequencywords",
+          "key": "piloto"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:filhote",
+      "surface": "o filhote",
+      "lemma": "filhote",
+      "lookupForm": "filhote",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "glosses": {
+        "en": "young animal, kitten, puppy",
+        "vi": "con non (của thú)"
+      },
+      "topic": "animals",
+      "examples": [
+        {
+          "target": "A gata tem cinco filhotes.",
+          "translations": {
+            "en": "The cat has five kittens.",
+            "vi": "Con mèo có năm mèo con."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:corajoso",
+      "surface": "corajoso",
+      "lemma": "corajoso",
+      "lookupForm": "corajoso",
+      "partOfSpeech": "adjective",
+      "glosses": {
+        "en": "brave",
+        "vi": "dũng cảm"
+      },
+      "pronunciation": {
+        "value": "ko.ɾaˈʒo.zu",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 36.1223,
+        "rank": 1595,
+        "band": "less-common"
+      },
+      "topic": "feelings",
+      "examples": [
+        {
+          "target": "Você foi muito corajoso!",
+          "translations": {
+            "en": "You were very brave!",
+            "vi": "Bạn dũng cảm lắm!"
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "corajoso|adj"
+        },
+        {
+          "source": "frequencywords",
+          "key": "corajoso"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:retrovisor",
+      "surface": "o retrovisor",
+      "lemma": "retrovisor",
+      "lookupForm": "retrovisor",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "glosses": {
+        "en": "rear-view mirror",
+        "vi": "gương chiếu hậu"
+      },
+      "topic": "travel",
+      "examples": [
+        {
+          "target": "Olhe o retrovisor antes de virar.",
+          "translations": {
+            "en": "Look in the mirror before you turn.",
+            "vi": "Hãy nhìn gương chiếu hậu trước khi rẽ."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:instrutor",
+      "surface": "o instrutor",
+      "lemma": "instrutor",
+      "lookupForm": "instrutor",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "glosses": {
+        "en": "instructor",
+        "vi": "người hướng dẫn, thầy dạy lái"
+      },
+      "topic": "school",
+      "examples": [
+        {
+          "target": "O instrutor chega às nove.",
+          "translations": {
+            "en": "The instructor arrives at nine.",
+            "vi": "Thầy dạy lái đến lúc chín giờ."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:peso",
+      "surface": "o peso",
+      "lemma": "peso",
+      "lookupForm": "peso",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "glosses": {
+        "en": "weight",
+        "vi": "trọng lượng, tạ"
+      },
+      "pronunciation": {
+        "value": "ˈpe.zu",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 31.2329,
+        "rank": 1806,
+        "band": "less-common"
+      },
+      "topic": "leisure",
+      "examples": [
+        {
+          "target": "Ele levanta peso na academia.",
+          "translations": {
+            "en": "He lifts weights at the gym.",
+            "vi": "Anh ấy nâng tạ ở phòng tập."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "peso|noun"
+        },
+        {
+          "source": "frequencywords",
+          "key": "peso"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:melhoras",
+      "surface": "melhoras",
+      "lemma": "melhoras",
+      "lookupForm": "melhoras",
+      "partOfSpeech": "expression",
+      "glosses": {
+        "en": "get well soon",
+        "vi": "chúc mau khỏe"
+      },
+      "topic": "greetings",
+      "examples": [
+        {
+          "target": "Você está doente? Melhoras!",
+          "translations": {
+            "en": "Are you ill? Get well soon!",
+            "vi": "Bạn ốm à? Chúc mau khỏe!"
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
         {
           "source": "original-lexicon-etl"
         }

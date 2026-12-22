@@ -24,7 +24,7 @@ with open(f"{STAGED}/lexicon/lexemes.json", encoding="utf-8") as f:
 # Contractions and forms that are no lexeme of their own.
 FUNCTION = ("deste desta destes destas desse dessa desses dessas disso disto daquele daquela daqueles daquelas neste nesta nestes nestas nesse nessa nesses nessas "
             "nisso nisto naquele naquela naqueles naquelas aos às pelos pelas uns umas dum duma nuns numas lo la los las si consigo conosco àquele àquela "
-            "nele nela neles nelas quê dona duzentos duzentas daqui dali trezentos novecentos deles delas ai ah oh ei opa uau ué").split()
+            "nele nela neles nelas quê duzentos duzentas daqui dali trezentos novecentos deles delas ai ah oh ei opa uau ué").split()
 MAP = {"meses": "pt:w:mes", "ponto": "pt:w:ponto-de-onibus", "ajuda": "pt:w:ajudar", "compra": "pt:w:comprar", "convidados": "pt:w:convidado", "foi": "pt:w:ser", "vira": "pt:w:virar"}
 MICRO = {w: "function" for w in "é são sou está estão estou tem têm tenho temos".split()}
 

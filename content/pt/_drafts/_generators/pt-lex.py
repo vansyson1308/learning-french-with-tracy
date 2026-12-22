@@ -35,7 +35,7 @@ PROPER = {"Brasil", "Portugal", "Vietnã"}
 # pool gender differs from the course's for a stated reason
 GENDER_NOTES = {
     "guia": "both in Wiktionary: o guia is a man or the book, a guia a woman",
-    "turista": "both: the article follows the person", "colega": "both: the article follows the person",
+    "turista": "both: the article follows the person", "colega": "both: the article follows the person", "piloto": "both: the article follows the person",
     "cliente": "both: the article follows the person", "motorista": "both: the article follows the person",
     "estudante": "both: the article follows the person", "dentista": "both: the article follows the person", "chefe": "both: the article follows the person",
     "caixa": "o caixa is the checkout (and the cashier); a caixa is a box", "mapa": "the pool entry merges two genders; o mapa is the standard one",

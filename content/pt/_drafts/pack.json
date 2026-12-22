@@ -17170,8 +17170,8 @@
                   "type": "select",
                   "id": "pt-vi:uh-l1-e0",
                   "mode": "targetToNative",
-                  "prompt": "o papel",
-                  "audioTarget": "o papel",
+                  "prompt": "o caixa",
+                  "audioTarget": "o caixa",
                   "options": [
                     {
                       "text": "trạm xe buýt"
@@ -17183,7 +17183,7 @@
                       "text": "tháng Năm"
                     },
                     {
-                      "text": "tờ giấy, giấy"
+                      "text": "quầy tính tiền"
                     }
                   ],
                   "correct": 3
@@ -17192,20 +17192,20 @@
                   "type": "select",
                   "id": "pt-vi:uh-l1-e1",
                   "mode": "targetToNative",
-                  "prompt": "leve",
-                  "audioTarget": "leve",
+                  "prompt": "o papel",
+                  "audioTarget": "o papel",
                   "options": [
                     {
-                      "text": "nhẹ"
+                      "text": "tờ giấy, giấy"
                     },
                     {
-                      "text": "nặng"
+                      "text": "quầy tính tiền"
                     },
                     {
-                      "text": "chậm"
+                      "text": "chữ cái, chữ viết"
                     },
                     {
-                      "text": "nhanh"
+                      "text": "trạm xe buýt"
                     }
                   ],
                   "correct": 0
@@ -17303,27 +17303,49 @@
                   "type": "select",
                   "id": "pt-vi:uh-l1-e6",
                   "mode": "nativeToTarget",
-                  "prompt": "chữ cái, chữ viết",
-                  "audioTarget": "a letra",
+                  "prompt": "nhẹ",
+                  "audioTarget": "leve",
                   "options": [
                     {
-                      "text": "o papel"
+                      "text": "lento"
                     },
                     {
-                      "text": "a letra"
+                      "text": "leve"
                     },
                     {
-                      "text": "o ponto de ônibus"
+                      "text": "rápido"
                     },
                     {
-                      "text": "junho"
+                      "text": "atrasado"
                     }
                   ],
                   "correct": 1
                 },
                 {
-                  "type": "listeningComprehension",
+                  "type": "select",
                   "id": "pt-vi:uh-l1-e7",
+                  "mode": "targetToNative",
+                  "prompt": "a letra",
+                  "audioTarget": "a letra",
+                  "options": [
+                    {
+                      "text": "trạm xe buýt"
+                    },
+                    {
+                      "text": "tháng Sáu"
+                    },
+                    {
+                      "text": "chữ cái, chữ viết"
+                    },
+                    {
+                      "text": "tháng Năm"
+                    }
+                  ],
+                  "correct": 2
+                },
+                {
+                  "type": "listeningComprehension",
+                  "id": "pt-vi:uh-l1-e8",
                   "clipId": "pt.clip.uh_oferta",
                   "question": "Loại quả nào giá sáu real một cân?",
                   "options": [
@@ -17344,7 +17366,7 @@
                 },
                 {
                   "type": "listeningComprehension",
-                  "id": "pt-vi:uh-l1-e8",
+                  "id": "pt-vi:uh-l1-e9",
                   "clipId": "pt.clip.uh_mala",
                   "question": "Cái va li này thế nào?",
                   "options": [
@@ -17365,7 +17387,7 @@
                 },
                 {
                   "type": "fillBlank",
-                  "id": "pt-vi:uh-l1-e9",
+                  "id": "pt-vi:uh-l1-e10",
                   "sentence": "A bolsa está ___.",
                   "translation": "Cái túi này nặng.",
                   "audioTarget": "A bolsa está pesada.",
@@ -17395,28 +17417,6 @@
                   "audioTarget": "o aluno",
                   "options": [
                     {
-                      "text": "trang sách"
-                    },
-                    {
-                      "text": "bài tập"
-                    },
-                    {
-                      "text": "học sinh"
-                    },
-                    {
-                      "text": "cái bảng, bức tranh"
-                    }
-                  ],
-                  "correct": 2
-                },
-                {
-                  "type": "select",
-                  "id": "pt-vi:uh-l2-e1",
-                  "mode": "targetToNative",
-                  "prompt": "a aluna",
-                  "audioTarget": "a aluna",
-                  "options": [
-                    {
                       "text": "trường học"
                     },
                     {
@@ -17426,10 +17426,32 @@
                       "text": "trang sách"
                     },
                     {
-                      "text": "học sinh (nữ)"
+                      "text": "học sinh"
                     }
                   ],
                   "correct": 3
+                },
+                {
+                  "type": "select",
+                  "id": "pt-vi:uh-l2-e1",
+                  "mode": "targetToNative",
+                  "prompt": "a aluna",
+                  "audioTarget": "a aluna",
+                  "options": [
+                    {
+                      "text": "học sinh (nữ)"
+                    },
+                    {
+                      "text": "buổi học, tiết học"
+                    },
+                    {
+                      "text": "trang sách"
+                    },
+                    {
+                      "text": "bài tập"
+                    }
+                  ],
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -17466,13 +17488,13 @@
                       "text": "trang 50"
                     },
                     {
-                      "text": "trang 15"
+                      "text": "trang 16"
                     },
                     {
-                      "text": "trang 16"
+                      "text": "trang 15"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "listeningComprehension",
@@ -17481,6 +17503,9 @@
                   "question": "Sau đó bạn làm gì?",
                   "options": [
                     {
+                      "text": "đọc bài"
+                    },
+                    {
                       "text": "viết câu trả lời"
                     },
                     {
@@ -17488,12 +17513,9 @@
                     },
                     {
                       "text": "đóng sách"
-                    },
-                    {
-                      "text": "đọc bài"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "listeningComprehension",
@@ -17502,10 +17524,10 @@
                   "question": "Bạn viết câu trả lời vào đâu?",
                   "options": [
                     {
-                      "text": "vào vở"
+                      "text": "lên bảng"
                     },
                     {
-                      "text": "lên bảng"
+                      "text": "vào vở"
                     },
                     {
                       "text": "vào sách"
@@ -17514,7 +17536,7 @@
                       "text": "vào điện thoại"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -17546,19 +17568,19 @@
                   "audioTarget": "o estudante",
                   "options": [
                     {
-                      "text": "sinh viên, học sinh"
-                    },
-                    {
-                      "text": "buổi học, tiết học"
-                    },
-                    {
                       "text": "trang sách"
                     },
                     {
+                      "text": "sinh viên, học sinh"
+                    },
+                    {
                       "text": "bài tập"
+                    },
+                    {
+                      "text": "cái bảng, bức tranh"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -17568,19 +17590,19 @@
                   "audioTarget": "o exercício",
                   "options": [
                     {
-                      "text": "o aluno"
+                      "text": "a escola"
+                    },
+                    {
+                      "text": "a aula"
                     },
                     {
                       "text": "o exercício"
                     },
                     {
-                      "text": "a página"
-                    },
-                    {
-                      "text": "o quadro"
+                      "text": "o aluno"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "dictation",
@@ -17600,11 +17622,11 @@
                   "audioTarget": "Hoje não tem aula.",
                   "options": [
                     "escola",
-                    "aula",
                     "aluno",
+                    "aula",
                     "página"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -17768,19 +17790,19 @@
                   "audioTarget": "a resposta",
                   "options": [
                     {
-                      "text": "câu hỏi"
-                    },
-                    {
                       "text": "bài kiểm tra"
                     },
                     {
-                      "text": "câu trả lời"
+                      "text": "ví dụ"
                     },
                     {
-                      "text": "ví dụ"
+                      "text": "trường đại học"
+                    },
+                    {
+                      "text": "câu trả lời"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -17790,7 +17812,7 @@
                   "audioTarget": "o exemplo",
                   "options": [
                     {
-                      "text": "câu trả lời"
+                      "text": "ví dụ"
                     },
                     {
                       "text": "bài kiểm tra"
@@ -17799,10 +17821,10 @@
                       "text": "trường đại học"
                     },
                     {
-                      "text": "ví dụ"
+                      "text": "khóa học"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -17843,13 +17865,13 @@
                       "text": "thứ Hai"
                     },
                     {
-                      "text": "thứ Sáu"
+                      "text": "thứ Bảy"
                     },
                     {
-                      "text": "thứ Bảy"
+                      "text": "thứ Sáu"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "listeningComprehension",
@@ -17858,6 +17880,9 @@
                   "question": "Bài kiểm tra bắt đầu lúc mấy giờ?",
                   "options": [
                     {
+                      "text": "9 giờ sáng"
+                    },
+                    {
                       "text": "9 giờ tối"
                     },
                     {
@@ -17865,12 +17890,9 @@
                     },
                     {
                       "text": "10 giờ sáng"
-                    },
-                    {
-                      "text": "9 giờ sáng"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "listeningComprehension",
@@ -17879,10 +17901,10 @@
                   "question": "Bạn phải làm gì?",
                   "options": [
                     {
-                      "text": "nghe câu hỏi rồi nhắc lại câu"
+                      "text": "đọc câu hỏi rồi viết câu"
                     },
                     {
-                      "text": "đọc câu hỏi rồi viết câu"
+                      "text": "nghe câu hỏi rồi nhắc lại câu"
                     },
                     {
                       "text": "nghe câu hỏi rồi trả lời"
@@ -17891,7 +17913,7 @@
                       "text": "viết câu hỏi vào vở"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -17901,19 +17923,19 @@
                   "audioTarget": "a universidade",
                   "options": [
                     {
+                      "text": "a pergunta"
+                    },
+                    {
                       "text": "a universidade"
                     },
                     {
+                      "text": "a resposta"
+                    },
+                    {
                       "text": "a prova"
-                    },
-                    {
-                      "text": "o exemplo"
-                    },
-                    {
-                      "text": "o curso"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "articleSelect",
@@ -17967,11 +17989,11 @@
                   "audioTarget": "O aluno faz uma pergunta.",
                   "options": [
                     "resposta",
-                    "pergunta",
                     "prova",
+                    "pergunta",
                     "frase"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "typeAnswer",
@@ -18164,13 +18186,13 @@
                       "text": "thỉnh thoảng"
                     },
                     {
-                      "text": "mọi thứ ổn"
+                      "text": "lúc mấy giờ"
                     },
                     {
-                      "text": "lúc mấy giờ"
+                      "text": "mọi thứ ổn"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -18180,7 +18202,7 @@
                   "audioTarget": "como vai",
                   "options": [
                     {
-                      "text": "còn bạn"
+                      "text": "bạn khỏe không"
                     },
                     {
                       "text": "thỉnh thoảng"
@@ -18189,10 +18211,10 @@
                       "text": "lúc mấy giờ"
                     },
                     {
-                      "text": "bạn khỏe không"
+                      "text": "chúc mừng"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -18226,16 +18248,16 @@
                       "text": "buồn"
                     },
                     {
-                      "text": "mệt"
+                      "text": "vui"
                     },
                     {
-                      "text": "vui"
+                      "text": "mệt"
                     },
                     {
                       "text": "ốm"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "listeningComprehension",
@@ -18250,13 +18272,13 @@
                       "text": "Ana"
                     },
                     {
-                      "text": "Mai"
+                      "text": "Carla"
                     },
                     {
-                      "text": "Carla"
+                      "text": "Mai"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "listeningComprehension",
@@ -18265,6 +18287,9 @@
                   "question": "Tại sao người đàn ông buồn?",
                   "options": [
                     {
+                      "text": "Con chó của anh ấy bị ốm."
+                    },
+                    {
                       "text": "Anh ấy bị ốm."
                     },
                     {
@@ -18272,12 +18297,9 @@
                     },
                     {
                       "text": "Anh ấy mất con chó."
-                    },
-                    {
-                      "text": "Con chó của anh ấy bị ốm."
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -18309,10 +18331,10 @@
                   "audioTarget": "Tudo bem, e você?",
                   "options": [
                     {
-                      "text": "Tudo bem, e você?"
+                      "text": "Tudo bem, até logo."
                     },
                     {
-                      "text": "Tudo bem, até logo."
+                      "text": "Tudo bem, e você?"
                     },
                     {
                       "text": "Obrigado, de nada."
@@ -18321,7 +18343,7 @@
                       "text": "Sim, por favor."
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "typeAnswer",
@@ -18468,11 +18490,11 @@
                   "audioTarget": "Estou feliz com a notícia.",
                   "options": [
                     "felizes",
-                    "feliz",
                     "triste",
+                    "feliz",
                     "cansado"
                   ],
-                  "correct": 1
+                  "correct": 2
                 }
               ]
             },
@@ -18492,19 +18514,23 @@
                   "audioTarget": "está bem",
                   "options": [
                     {
-                      "text": "bạn khỏe không"
+                      "text": "tất nhiên rồi",
+                      "emoji": "💯"
                     },
                     {
-                      "text": "được, đồng ý"
+                      "text": "còn bạn",
+                      "emoji": "↩️"
                     },
                     {
-                      "text": "mọi thứ ổn"
+                      "text": "được, đồng ý",
+                      "emoji": "🆗"
                     },
                     {
-                      "text": "thỉnh thoảng"
+                      "text": "bạn khỏe không",
+                      "emoji": "🤝"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -18520,13 +18546,13 @@
                       "text": "được, đồng ý"
                     },
                     {
-                      "text": "vậy thì"
+                      "text": "ốm"
                     },
                     {
-                      "text": "ốm"
+                      "text": "vậy thì"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -18561,10 +18587,10 @@
                   "question": "Khách gọi gì?",
                   "options": [
                     {
-                      "text": "cà phê và bánh phô mai nhỏ"
+                      "text": "hai cốc cà phê"
                     },
                     {
-                      "text": "hai cốc cà phê"
+                      "text": "cà phê và bánh phô mai nhỏ"
                     },
                     {
                       "text": "trà và bánh phô mai nhỏ"
@@ -18573,7 +18599,7 @@
                       "text": "cà phê và bánh ngọt"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "listeningComprehension",
@@ -18585,16 +18611,16 @@
                       "text": "2 real"
                     },
                     {
-                      "text": "12 real"
+                      "text": "10 real"
                     },
                     {
-                      "text": "10 real"
+                      "text": "12 real"
                     },
                     {
                       "text": "20 real"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "listeningComprehension",
@@ -18609,13 +18635,13 @@
                       "text": "ở ngoài trời"
                     },
                     {
-                      "text": "gần cửa sổ"
+                      "text": "gần quầy"
                     },
                     {
-                      "text": "gần quầy"
+                      "text": "gần cửa sổ"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "listeningComprehension",
@@ -18624,6 +18650,9 @@
                   "question": "Khách đi mấy người?",
                   "options": [
                     {
+                      "text": "hai người"
+                    },
+                    {
                       "text": "một người"
                     },
                     {
@@ -18631,12 +18660,9 @@
                     },
                     {
                       "text": "mười hai người"
-                    },
-                    {
-                      "text": "hai người"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "wordBank",
@@ -18666,12 +18692,12 @@
                   "translation": "Con gái tôi bị ốm.",
                   "audioTarget": "Minha filha está doente.",
                   "options": [
-                    "doente",
                     "doentes",
+                    "doente",
                     "doenta",
                     "triste"
                   ],
-                  "correct": 0
+                  "correct": 1
                 }
               ]
             },
@@ -18691,19 +18717,19 @@
                   "audioTarget": "está chovendo",
                   "options": [
                     {
-                      "text": "trời đang mưa"
-                    },
-                    {
-                      "text": "trời lạnh"
-                    },
-                    {
                       "text": "được, đồng ý"
                     },
                     {
+                      "text": "trời đang mưa"
+                    },
+                    {
                       "text": "tất nhiên rồi"
+                    },
+                    {
+                      "text": "còn bạn"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -18713,19 +18739,19 @@
                   "audioTarget": "o calor",
                   "options": [
                     {
-                      "text": "câu"
+                      "text": "từ điển"
+                    },
+                    {
+                      "text": "bài đọc, đoạn văn"
                     },
                     {
                       "text": "cái nóng"
                     },
                     {
-                      "text": "khóa học"
-                    },
-                    {
-                      "text": "trường đại học"
+                      "text": "câu"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -18756,6 +18782,9 @@
                   "question": "Tại sao ngày mai họ không đi biển?",
                   "options": [
                     {
+                      "text": "vì trời sẽ mưa nhiều"
+                    },
+                    {
                       "text": "vì trời lạnh"
                     },
                     {
@@ -18763,12 +18792,9 @@
                     },
                     {
                       "text": "vì biển xa"
-                    },
-                    {
-                      "text": "vì trời sẽ mưa nhiều"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "listeningComprehension",
@@ -18777,10 +18803,10 @@
                   "question": "Họ quyết định đi đâu?",
                   "options": [
                     {
-                      "text": "rạp chiếu phim"
+                      "text": "bãi biển"
                     },
                     {
-                      "text": "bãi biển"
+                      "text": "rạp chiếu phim"
                     },
                     {
                       "text": "nhà hàng"
@@ -18789,7 +18815,7 @@
                       "text": "công viên"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "listeningComprehension",
@@ -18801,16 +18827,16 @@
                       "text": "rất nóng"
                     },
                     {
-                      "text": "rất lạnh"
+                      "text": "đang mưa"
                     },
                     {
-                      "text": "đang mưa"
+                      "text": "rất lạnh"
                     },
                     {
                       "text": "nhiều gió"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -18847,13 +18873,13 @@
                       "text": "mũ"
                     },
                     {
-                      "text": "áo khoác"
+                      "text": "nước"
                     },
                     {
-                      "text": "nước"
+                      "text": "áo khoác"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -18862,12 +18888,12 @@
                   "translation": "Súp đang nóng.",
                   "audioTarget": "A sopa está quente.",
                   "options": [
+                    "quente",
                     "frio",
                     "fria",
-                    "calor",
-                    "quente"
+                    "calor"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "typeAnswer",
@@ -18908,29 +18934,7 @@
                   "audioTarget": "nervoso",
                   "options": [
                     {
-                      "text": "yên tĩnh, bình tĩnh"
-                    },
-                    {
-                      "text": "nóng"
-                    },
-                    {
-                      "text": "lạnh"
-                    },
-                    {
                       "text": "hồi hộp, căng thẳng"
-                    }
-                  ],
-                  "correct": 3
-                },
-                {
-                  "type": "select",
-                  "id": "pt-vi:ui-l3-e1",
-                  "mode": "targetToNative",
-                  "prompt": "tranquilo",
-                  "audioTarget": "tranquilo",
-                  "options": [
-                    {
-                      "text": "yên tĩnh, bình tĩnh"
                     },
                     {
                       "text": "nóng"
@@ -18943,6 +18947,28 @@
                     }
                   ],
                   "correct": 0
+                },
+                {
+                  "type": "select",
+                  "id": "pt-vi:ui-l3-e1",
+                  "mode": "targetToNative",
+                  "prompt": "tranquilo",
+                  "audioTarget": "tranquilo",
+                  "options": [
+                    {
+                      "text": "lạnh"
+                    },
+                    {
+                      "text": "yên tĩnh, bình tĩnh"
+                    },
+                    {
+                      "text": "lo lắng"
+                    },
+                    {
+                      "text": "ốm"
+                    }
+                  ],
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -18979,13 +19005,13 @@
                       "text": "3 giờ"
                     },
                     {
-                      "text": "3 giờ 30"
+                      "text": "4 giờ 30"
                     },
                     {
-                      "text": "4 giờ 30"
+                      "text": "3 giờ 30"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "listeningComprehension",
@@ -18994,6 +19020,9 @@
                   "question": "Người đàn ông có gì?",
                   "options": [
                     {
+                      "text": "một chỗ đã đặt trước"
+                    },
+                    {
                       "text": "một câu hỏi"
                     },
                     {
@@ -19001,12 +19030,9 @@
                     },
                     {
                       "text": "một căn hộ"
-                    },
-                    {
-                      "text": "một chỗ đã đặt trước"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "listeningComprehension",
@@ -19015,10 +19041,10 @@
                   "question": "Người đàn ông tên là gì?",
                   "options": [
                     {
-                      "text": "Paulo Lima"
+                      "text": "Pedro Lima"
                     },
                     {
-                      "text": "Pedro Lima"
+                      "text": "Paulo Lima"
                     },
                     {
                       "text": "Paulo Silva"
@@ -19027,7 +19053,7 @@
                       "text": "Bruno Lima"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "dictation",
@@ -19054,16 +19080,16 @@
                       "text": "Desculpe, quantas horas tem?"
                     },
                     {
-                      "text": "Desculpe, que horas são?"
+                      "text": "Desculpe, a que horas?"
                     },
                     {
-                      "text": "Desculpe, a que horas?"
+                      "text": "Desculpe, que horas são?"
                     },
                     {
                       "text": "Desculpe, qual hora?"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -19079,13 +19105,13 @@
                       "text": "O senhor tem uma ajuda?"
                     },
                     {
-                      "text": "O senhor precisa de ajuda?"
+                      "text": "O senhor precisa ajuda-me?"
                     },
                     {
-                      "text": "O senhor precisa ajuda-me?"
+                      "text": "O senhor precisa de ajuda?"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 }
               ]
             }
@@ -19145,19 +19171,19 @@
                   "audioTarget": "antes",
                   "options": [
                     {
+                      "text": "luôn luôn"
+                    },
+                    {
+                      "text": "không bao giờ"
+                    },
+                    {
                       "text": "muộn"
                     },
                     {
-                      "text": "sớm"
-                    },
-                    {
                       "text": "trước, trước khi"
-                    },
-                    {
-                      "text": "sau đó, sau"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -19167,7 +19193,7 @@
                   "audioTarget": "acordar",
                   "options": [
                     {
-                      "text": "đứng dậy, ra khỏi giường"
+                      "text": "thức dậy"
                     },
                     {
                       "text": "ngủ"
@@ -19176,10 +19202,10 @@
                       "text": "kết thúc"
                     },
                     {
-                      "text": "thức dậy"
+                      "text": "bắt đầu"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -19217,16 +19243,16 @@
                       "text": "xe buýt"
                     },
                     {
-                      "text": "tàu điện ngầm"
+                      "text": "xe đạp"
                     },
                     {
-                      "text": "xe đạp"
+                      "text": "tàu điện ngầm"
                     },
                     {
                       "text": "ô tô"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "readingComprehension",
@@ -19241,13 +19267,13 @@
                       "text": "đi làm"
                     },
                     {
-                      "text": "học tiếng Anh"
+                      "text": "ngủ"
                     },
                     {
-                      "text": "ngủ"
+                      "text": "học tiếng Anh"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "readingComprehension",
@@ -19256,6 +19282,9 @@
                   "question": "Beatriz đi ngủ lúc mấy giờ?",
                   "options": [
                     {
+                      "text": "11 giờ"
+                    },
+                    {
                       "text": "6 giờ"
                     },
                     {
@@ -19263,12 +19292,9 @@
                     },
                     {
                       "text": "12 giờ"
-                    },
-                    {
-                      "text": "11 giờ"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -19303,10 +19329,10 @@
                   "question": "Chủ nhật người nói ngủ đến mấy giờ?",
                   "options": [
                     {
-                      "text": "9 giờ"
+                      "text": "7 giờ"
                     },
                     {
-                      "text": "7 giờ"
+                      "text": "9 giờ"
                     },
                     {
                       "text": "6 giờ"
@@ -19315,7 +19341,7 @@
                       "text": "10 giờ"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "fillBlank",
@@ -19325,11 +19351,11 @@
                   "audioTarget": "Eu nunca bebo cerveja.",
                   "options": [
                     "sempre",
-                    "nunca",
                     "antes",
+                    "nunca",
                     "ontem"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "wordBank",
@@ -19443,19 +19469,19 @@
                   "audioTarget": "o Natal",
                   "options": [
                     {
-                      "text": "cái nóng"
+                      "text": "từ điển"
+                    },
+                    {
+                      "text": "bài đọc, đoạn văn"
                     },
                     {
                       "text": "Giáng sinh"
                     },
                     {
-                      "text": "từ điển"
-                    },
-                    {
-                      "text": "bài đọc, đoạn văn"
+                      "text": "câu"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -19465,19 +19491,19 @@
                   "audioTarget": "limpar",
                   "options": [
                     {
+                      "text": "rửa, giặt"
+                    },
+                    {
+                      "text": "nghỉ ngơi"
+                    },
+                    {
                       "text": "ngủ"
                     },
                     {
-                      "text": "đứng dậy, ra khỏi giường"
-                    },
-                    {
                       "text": "lau, dọn sạch"
-                    },
-                    {
-                      "text": "thức dậy"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -19508,10 +19534,10 @@
                   "question": "Ana có mấy anh chị em?",
                   "options": [
                     {
-                      "text": "hai"
+                      "text": "một"
                     },
                     {
-                      "text": "một"
+                      "text": "hai"
                     },
                     {
                       "text": "ba"
@@ -19520,7 +19546,7 @@
                       "text": "không có"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "readingComprehension",
@@ -19532,16 +19558,16 @@
                       "text": "bố của Ana"
                     },
                     {
-                      "text": "mẹ của Ana"
+                      "text": "Ana"
                     },
                     {
-                      "text": "Ana"
+                      "text": "mẹ của Ana"
                     },
                     {
                       "text": "các anh em của Ana"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "readingComprehension",
@@ -19556,13 +19582,13 @@
                       "text": "cùng nhà với Ana"
                     },
                     {
-                      "text": "ở nông thôn"
+                      "text": "ở gần biển"
                     },
                     {
-                      "text": "ở gần biển"
+                      "text": "ở nông thôn"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -19593,6 +19619,9 @@
                   "question": "Thứ Bảy người nói rửa gì?",
                   "options": [
                     {
+                      "text": "ô tô"
+                    },
+                    {
                       "text": "quần áo"
                     },
                     {
@@ -19600,12 +19629,9 @@
                     },
                     {
                       "text": "bát đĩa"
-                    },
-                    {
-                      "text": "ô tô"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -19614,12 +19640,12 @@
                   "translation": "Ngân hàng vẫn còn mở cửa.",
                   "audioTarget": "O banco ainda está aberto.",
                   "options": [
-                    "ainda",
                     "nunca",
+                    "ainda",
                     "ontem",
                     "antes"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "wordBank",
@@ -19678,19 +19704,19 @@
                   "audioTarget": "a chuva",
                   "options": [
                     {
-                      "text": "cơn mưa"
-                    },
-                    {
-                      "text": "mặt trời, nắng"
-                    },
-                    {
                       "text": "gió"
                     },
                     {
+                      "text": "cơn mưa"
+                    },
+                    {
                       "text": "đám mây"
+                    },
+                    {
+                      "text": "bầu trời"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -19700,19 +19726,19 @@
                   "audioTarget": "a primavera",
                   "options": [
                     {
-                      "text": "cơn mưa"
+                      "text": "gió"
+                    },
+                    {
+                      "text": "đám mây"
                     },
                     {
                       "text": "mùa xuân"
                     },
                     {
-                      "text": "gió"
-                    },
-                    {
-                      "text": "đám mây"
+                      "text": "bầu trời"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -19743,6 +19769,9 @@
                   "question": "Mùa hè ở Brazil vào những tháng nào?",
                   "options": [
                     {
+                      "text": "từ tháng Mười Hai đến tháng Ba"
+                    },
+                    {
                       "text": "từ tháng Sáu đến tháng Chín"
                     },
                     {
@@ -19750,12 +19779,9 @@
                     },
                     {
                       "text": "cả năm"
-                    },
-                    {
-                      "text": "từ tháng Mười Hai đến tháng Ba"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "readingComprehension",
@@ -19764,10 +19790,10 @@
                   "question": "Mùa đông ở miền nam thế nào?",
                   "options": [
                     {
-                      "text": "lạnh, đôi khi có tuyết"
+                      "text": "nóng và mưa nhiều"
                     },
                     {
-                      "text": "nóng và mưa nhiều"
+                      "text": "lạnh, đôi khi có tuyết"
                     },
                     {
                       "text": "nóng cả năm"
@@ -19776,7 +19802,7 @@
                       "text": "lạnh, ngày nào cũng có tuyết"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "listeningComprehension",
@@ -19788,16 +19814,16 @@
                       "text": "nắng"
                     },
                     {
-                      "text": "mưa và gió mạnh"
+                      "text": "lạnh và có tuyết"
                     },
                     {
-                      "text": "lạnh và có tuyết"
+                      "text": "mưa và gió mạnh"
                     },
                     {
                       "text": "nắng và gió nhẹ"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -19807,19 +19833,19 @@
                   "audioTarget": "o outono",
                   "options": [
                     {
+                      "text": "o sol"
+                    },
+                    {
+                      "text": "a chuva"
+                    },
+                    {
                       "text": "o vento"
                     },
                     {
-                      "text": "a nuvem"
-                    },
-                    {
                       "text": "o outono"
-                    },
-                    {
-                      "text": "o céu"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -19852,10 +19878,10 @@
                   "options": [
                     "Chuva",
                     "Vento",
-                    "Chove",
-                    "Neve"
+                    "Neve",
+                    "Chove"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "wordBank",
@@ -19891,6 +19917,9 @@
                   "audioTarget": "Tem uma nuvem preta no céu.",
                   "options": [
                     {
+                      "text": "Trên trời có một đám mây đen."
+                    },
+                    {
                       "text": "Trên trời có mặt trời."
                     },
                     {
@@ -19898,12 +19927,9 @@
                     },
                     {
                       "text": "Trời đen và có mưa."
-                    },
-                    {
-                      "text": "Trên trời có một đám mây đen."
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -19945,19 +19971,19 @@
                   "audioTarget": "o lago",
                   "options": [
                     {
-                      "text": "cái hồ"
-                    },
-                    {
-                      "text": "dòng sông"
-                    },
-                    {
                       "text": "biển"
                     },
                     {
+                      "text": "cái hồ"
+                    },
+                    {
                       "text": "hòn đảo"
+                    },
+                    {
+                      "text": "ngọn núi"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -19967,19 +19993,19 @@
                   "audioTarget": "agosto",
                   "options": [
                     {
-                      "text": "cái hồ"
+                      "text": "biển"
+                    },
+                    {
+                      "text": "hòn đảo"
                     },
                     {
                       "text": "tháng Tám"
                     },
                     {
-                      "text": "biển"
-                    },
-                    {
-                      "text": "hòn đảo"
+                      "text": "ngọn núi"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -19989,19 +20015,19 @@
                   "audioTarget": "setembro",
                   "options": [
                     {
+                      "text": "o rio"
+                    },
+                    {
+                      "text": "o lago"
+                    },
+                    {
                       "text": "o mar"
                     },
                     {
-                      "text": "a ilha"
-                    },
-                    {
                       "text": "setembro"
-                    },
-                    {
-                      "text": "a montanha"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -20036,6 +20062,9 @@
                   "question": "Paulo và Júlia đi ra đảo bằng gì?",
                   "options": [
                     {
+                      "text": "thuyền"
+                    },
+                    {
                       "text": "máy bay"
                     },
                     {
@@ -20043,12 +20072,9 @@
                     },
                     {
                       "text": "ô tô"
-                    },
-                    {
-                      "text": "thuyền"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "readingComprehension",
@@ -20057,10 +20083,10 @@
                   "question": "Trên đảo có gì?",
                   "options": [
                     {
-                      "text": "một ngọn núi và một con sông nhỏ"
+                      "text": "một cái hồ và một con sông lớn"
                     },
                     {
-                      "text": "một cái hồ và một con sông lớn"
+                      "text": "một ngọn núi và một con sông nhỏ"
                     },
                     {
                       "text": "hai ngọn núi"
@@ -20069,7 +20095,7 @@
                       "text": "một thành phố nhỏ"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "readingComprehension",
@@ -20081,16 +20107,16 @@
                       "text": "đi bộ trong rừng"
                     },
                     {
-                      "text": "bơi"
+                      "text": "ngủ"
                     },
                     {
-                      "text": "ngủ"
+                      "text": "bơi"
                     },
                     {
                       "text": "chụp ảnh"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -20100,7 +20126,7 @@
                   "audioTarget": "outubro",
                   "options": [
                     {
-                      "text": "dòng sông"
+                      "text": "tháng Mười"
                     },
                     {
                       "text": "cái hồ"
@@ -20109,10 +20135,10 @@
                       "text": "biển"
                     },
                     {
-                      "text": "tháng Mười"
+                      "text": "hòn đảo"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -20122,19 +20148,19 @@
                   "audioTarget": "novembro",
                   "options": [
                     {
-                      "text": "novembro"
-                    },
-                    {
-                      "text": "o lago"
-                    },
-                    {
                       "text": "o mar"
                     },
                     {
+                      "text": "novembro"
+                    },
+                    {
                       "text": "a ilha"
+                    },
+                    {
+                      "text": "a montanha"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -20144,19 +20170,19 @@
                   "audioTarget": "dezembro",
                   "options": [
                     {
-                      "text": "biển"
+                      "text": "dòng sông"
+                    },
+                    {
+                      "text": "cái hồ"
                     },
                     {
                       "text": "tháng Mười Hai"
                     },
                     {
-                      "text": "hòn đảo"
-                    },
-                    {
-                      "text": "ngọn núi"
+                      "text": "biển"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -20193,13 +20219,13 @@
                       "text": "tháng Một"
                     },
                     {
-                      "text": "tháng Bảy"
+                      "text": "tháng Mười Hai"
                     },
                     {
-                      "text": "tháng Mười Hai"
+                      "text": "tháng Bảy"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -20208,12 +20234,12 @@
                   "translation": "Biển lặng.",
                   "audioTarget": "O mar está calmo.",
                   "options": [
+                    "mar",
                     "ilha",
                     "montanha",
-                    "árvore",
-                    "mar"
+                    "árvore"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "typeAnswer",
