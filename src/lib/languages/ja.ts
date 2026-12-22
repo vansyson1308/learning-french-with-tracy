@@ -49,7 +49,7 @@ import {
   type CjkDictionary,
 } from "./cjk";
 import { furiganaFromKana, japaneseInflections } from "./ja-inflection";
-import type { CourseLexicon, LanguageRules, NegationRules } from "./types";
+import type { CourseLexicon, LanguageRules, NegationRules, RepairPhrases } from "./types";
 
 const KANJI_DIGITS = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
@@ -252,6 +252,12 @@ const NEGATION: NegationRules = {
   },
 };
 
+const REPAIR: RepairPhrases = {
+  again: ["もう一度", "もう一度お願いします", "もう一度言ってください", "もう一度話してください", "もう一回お願いします", "もう一回言ってください", "もう一回", "もう一度いいですか", "もう一度おっしゃってください", "もう一度言ってもらえますか", "もう一度お願いできますか", "聞き取れませんでした"],
+  simpler: ["ゆっくり", "ゆっくりお願いします", "ゆっくり話してください", "ゆっくり言ってください", "もう少しゆっくりお願いします", "もう少しゆっくり話してください", "もっとゆっくりお願いします", "もっとゆっくり話してください", "わかりません", "よくわかりません", "わかりませんでした", "もう少しゆっくり", "もっとゆっくり", "ゆっくりしゃべってください", "ゆっくり話してもらえますか", "分かりません", "よく分かりません", "分かりませんでした"],
+  polite: ["すみません", "ごめんなさい", "あの", "すいません", "あのう"],
+};
+
 export function createJapaneseRules(lexicon?: CourseLexicon): LanguageRules {
   const bound = lexicon && lexicon.entries.length > 0 ? bind(lexicon) : null;
   const fallback = tokenizeCjk("ja-JP", true);
@@ -265,6 +271,7 @@ export function createJapaneseRules(lexicon?: CourseLexicon): LanguageRules {
 
   return {
     code: "ja",
+    repair: REPAIR,
     ttsLocale: "ja-JP",
     recognitionLocale: "ja-JP",
     negation: NEGATION,

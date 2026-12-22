@@ -97,7 +97,7 @@ function compact(reading: string): string {
 }
 
 /** The reading a whole variant or transcript is compared by: the plugin's utterance reading (ja: inflected forms too), else the compacted spoken reading. */
-function wholeReading(normalized: string, rules: LanguageRules): string | null {
+export function wholeReading(normalized: string, rules: LanguageRules): string | null {
   if (rules.utteranceReading) return rules.utteranceReading(normalized);
   const reading = readingOf(normalized, rules);
   return reading === null ? null : compact(reading);
