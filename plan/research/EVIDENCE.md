@@ -2,7 +2,7 @@
 
 One row per claim a feature rests on. A feature may not enter the queue without a row here. Strength:
 **A** meta-analysis or several controlled studies · **B** one controlled study close to our case · **C** indirect, small, or no control group · **–** no evidence found (say so).
-Source of rows E1–E24: Undermind deep searches R1–R3, 2026-12-22, workspace <https://app.undermind.ai/projects/31b55add-5389-4604-83ac-8af8c4115fe3>. Rows come from the search reports, checked against the abstracts of the papers behind E4, E5, E7–E9, E11–E17, E20 and E22–E24; two report statements were stronger than the paper and were corrected (E20, E23). Before a number appears in the app or in store text, open the paper itself.
+Source of rows E1–E43: Undermind deep searches R1–R6, 2026-12-22, workspace <https://app.undermind.ai/projects/31b55add-5389-4604-83ac-8af8c4115fe3>. Rows come from the search reports, checked against the abstracts of the papers behind E4, E5, E7–E9, E11–E17, E20, E22–E24 and E25–E43; two report statements were stronger than the paper and were corrected (E20, E23). Before a number appears in the app or in store text, open the paper itself.
 
 ## R1 — Training the ear (high-variability phonetic training)
 
@@ -44,9 +44,46 @@ Source of rows E1–E24: Undermind deep searches R1–R3, 2026-12-22, workspace 
 | E23 | Contrasting words that **look** alike helps (words alike in meaning: no gain). Related words cause more mix-ups, and spacing did not remove that | B | [Baxter 2022](https://doi.org/10.1016/j.learninstruc.2022.101582), [Nakata 2018](https://doi.org/10.1017/S0272263118000219) | A contrast exercise when the log shows a real confusion; no blanket "similar" penalty |
 | E24 | Different contexts give a small later benefit, slow the first learning, and may hurt weaker learners | B | [Pagán 2019](https://doi.org/10.1111/cogs.12705), [Oikawa 2026](https://doi.org/10.1017/s0272263126101818) | Same sentence while a word is new; other sentences only once the card is stable |
 
+## R4 — From A1 to C2 through input
+
+| # | Claim | Strength | Source | What we do with it |
+|---|---|---|---|---|
+| E25 | Extensive reading helps every skill, small to medium effects; more when the choice of texts is guided and something checks that you read | A | [Sangers 2025](https://doi.org/10.1007/s10648-025-10068-6) | Offer a short list of fitting stories, not the whole shelf; keep the comprehension check |
+| E26 | A corpus model puts 9,000 words through novels at about **2 hours a day for 3 years** | C (a model, English) | [Green 2022](https://doi.org/10.64152/10125/67424) | C1–C2 is a matter of years and volume. Never suggest otherwise; the app must lead the learner out to real books and audio |
+| E27 | Comprehension rises steadily with the share of known words; there is no cliff at 95 or 98 % | B (661 readers) | [Schmitt 2011](https://doi.org/10.1111/J.1540-4781.2011.01146.X) | Rank stories by coverage as a slope, never lock one |
+| E28 | Glosses raise learning (45 % against 27 % right after, 33 % against 20 % later); glosses in the mother tongue and with choices work best | A | [Yanagisawa 2020](https://doi.org/10.1017/S0272263119000688) | Vietnamese gloss on tap; try a two-choice gloss |
+| E29 | Over 39 weeks, listening with and without the text built listening; reading alone did not | B (69 students) | [Chang 2019](https://doi.org/10.1177/0033688217751468) | Each story ends with one listen without text |
+| E30 | More encounters of a word in generated texts, more words learned (1, 3, 6 times; 80 students) | B | [Teng 2026](https://doi.org/10.64152/10125/67545) | From A2, plan ≥ 6 encounters of each target word across stories |
+| – | A learner taken from A1 to C1–C2 by input or an app alone | – | not found in R4 | The ladder of `plan/10` is a bet: say "đồng hành tới C2", not "đạt C2" |
+
+## R5 — Speaking and grammar without a partner
+
+| # | Claim | Strength | Source | What we do with it |
+|---|---|---|---|---|
+| E31 | To produce, learners must practise producing; comprehension practice alone is not better for production | A | [Shintani 2015](https://doi.org/10.1093/APPLIN/AMU067) | Every grammar point ends in a typed or spoken answer |
+| E32 | Mixing grammar points costs errors during practice and wins a week later, above all for weaker learners | B | [Nakata 2019](https://doi.org/10.1111/MODL.12581) | Mix rules in review; tell the learner that more mistakes now is normal |
+| E33 | Spacing helps (medium to large); for rules used in speech 3-day gaps beat 7-day gaps | A / B | [Kim 2022](https://doi.org/10.1111/lang.12479), [Suzuki 2017](https://doi.org/10.1111/LANG.12236) | A new rule card comes back within about 3 days at first |
+| E34 | Correcting early beat correcting at the end | B (pupils) | [Fu 2020](https://doi.org/10.1017/S0272263120000388) | Correct at once, then ask for the right form again |
+| E35 | Explaining how the **mother tongue** says it helped speech, still 6 weeks later | B (English speakers, French) | [McManus 2019](https://doi.org/10.1111/MODL.12567) | Rule cards show the Vietnamese way next to the target way |
+| E36 | Shadowing helps fluency, rhythm and being understood; unclear for single sounds; mostly tested on controlled speech | B (44 studies, weak designs) | [Whitworth 2025](https://doi.org/10.1080/29984475.2025.2546827) | Good for P5d practice; claim fluency at most |
+| E37 | Pronunciation feedback right 66 % of the time helped as much as 100 %; 33 % did not | B (30 learners, one study) | [Silpachai 2024](https://doi.org/10.64152/10125/73582) | P5d: no sound gets feedback unless our scorer is right ≥ 75 % for it; otherwise only model and shadowing |
+| E38 | Telling the same story six times in a row gives fewer pauses but slower, copied speech; little after a week | B | [Suzuki 2021](https://doi.org/10.1017/S0272263121000358) | At most three repeats, then a new picture |
+
+## R6 — Staying, and honest progress
+
+| # | Claim | Strength | Source | What we do with it |
+|---|---|---|---|---|
+| E39 | Adults who last also pause more often, and come back sooner (3,670 users) | B (observational) | [Hwang 2024](https://doi.org/10.1017/S0272263124000354) | Pausing is normal: a warm way back, a small first session, nothing "lost" |
+| E40 | App-timed notifications raised practice and it fell when they stopped; the study's authors warn of dependence | B (150 adults, 9 weeks) | [Aliakbari 2026](https://doi.org/10.61838/kman.aitech.4724) | Only reminders the learner sets, off by default |
+| E41 | Over six months, how often and how far in the course went with gains more than total minutes | B (observational) | [Sudina 2023](https://doi.org/10.1075/jsls.00021.plo) | Show days and course progress, not minutes; no "X giờ = trình độ Y" |
+| E42 | 12 weeks of an app at about 10 minutes a day gave measurable gains, speech included | B (54 learners, no control group) | [Loewen 2020](https://doi.org/10.1111/flan.12454) | 10 minutes a day is a fair default goal |
+| E43 | Repeating sentences you hear tracks general proficiency (r = .66) | A | [Kostromitina 2021](https://doi.org/10.1017/S0272263121000395) | Candidate for a monthly speaking check; needs a test of the phone's recogniser first |
+
 ## Ideas the evidence killed (do not reopen without new evidence)
 - A graph- or embedding-based scheduler to replace FSRS (E19).
 - Counting story reading as a correct review: nothing was answered, so nothing was observed.
 - "Quizzing inside a story makes you remember more than reading it" (E20).
 - "Cognate awareness" lessons as text to read (E13).
+- App-timed notifications, minutes as a measure of progress, and any hours-to-level table (E40, E41).
+- "Học hết app là đạt C2" (E26).
 - "Người Việt có thanh điệu nên học tiếng Trung dễ" as a design assumption or marketing line (E7).

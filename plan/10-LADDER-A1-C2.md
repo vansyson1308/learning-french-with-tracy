@@ -69,6 +69,8 @@ v1.0 không đổi: hoàn toàn offline, không tải gì.
 
 ## 6. Trung thực ở cấp cao
 
+**Bổ sung 22/12/2026 (EVIDENCE E25–E30).** Chưa có nghiên cứu nào cho thấy một app, hay chỉ đọc và nghe, đưa được người học từ A1 lên C2. Một mô hình tính khoảng 2 giờ đọc mỗi ngày trong 3 năm để tới 9.000 từ tiếng Anh. Vì vậy app nói "đồng hành từ số 0 tới C2", không nói "học xong là đạt C2". Từ B2, việc chính của app là dẫn người học ra sách, phim và âm thanh thật (bộ nhập P5c) và giữ những gì đã học. Khi soạn A2: mỗi từ mục tiêu gặp lại ít nhất 6 lần qua các truyện, chọn truyện theo độ phủ liên tục, chú giải tiếng Việt khi chạm, mỗi truyện kết thúc bằng một lượt nghe không nhìn chữ.
+
 Kết quả vẫn là "ước tính theo khung CEFR", do claim gate quyết định. Ở C1–C2, phần kỹ năng sản sinh (nói, viết) có ghi chú rõ: chấm offline không đánh giá đầy đủ được.
 
 ## 7. Việc làm ngay (rẻ, tránh làm lại)

@@ -2,8 +2,8 @@
 
 > **CHẠY TIẾP TRÊN CLOUD (2026-12-22, D-17).** `main` 564f5c7d xanh. Vị trí hiện tại và hàng đợi nằm ở `plan/harness/STATE.json`; cách làm ở `plan/harness/LOOP.md`; quyết định mới ở `plan/prompts/QC-2026-12-22.md`; prompt để dán ở `plan/prompts/00-MASTER-PROMPT-v3.md`.
 > - Mọi gate đã chạy thử trên máy cloud và đều đạt. Xuất bản web cần giới hạn số file mở cùng lúc (`gates.sh web`).
-> - Có bốn đột phá mới dựa trên bằng chứng (`plan/11-BREAKTHROUGHS.md`, prompt P5g–P5j). Ba lượt research Undermind đã xong, ba lượt còn chờ (`plan/research/QUEUE.md`).
-> - Việc đầu tiên: làm nốt ko-vi trên `phase-4/ko-vi`.
+> - Có bốn đột phá mới dựa trên bằng chứng (`plan/11-BREAKTHROUGHS.md`, prompt P5g–P5j). Sáu lượt research Undermind đã xong; 43 dòng bằng chứng ở `plan/research/EVIDENCE.md`.
+> - `phase-4/ko-vi` đã trộn `main` (có #67 và harness), mọi gate đạt trên máy cloud. Việc đầu tiên: chạy lại `ko-pipeline.sh` rồi promote.
 >
 > Các ghi chú bên dưới là lịch sử tới ngày 05/11/2026.
 

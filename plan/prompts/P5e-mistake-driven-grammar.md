@@ -9,5 +9,11 @@ Read `CLAUDE.md`, `plan/05-RESEARCH-MARKET.md` §4.9, `plan/07-PRODUCT-SPEC.md` 
 4. UI: "Lỗi thường gặp của bạn / Your common mistakes" in Practice with the top rules and a short Vietnamese explanation; concept card link.
 5. Tests with fixtures of real learner-like answers (owner provides 30 examples per language as an Owner action).
 
+## Added 2026-12-22 (EVIDENCE E31–E35)
+- After a correction the learner produces the right form again, at once; a tapped choice does not close a rule.
+- Rule cards show how Vietnamese says it next to how the target language says it, when the mistake comes from Vietnamese.
+- Review mixes at least three rules once each has been met twice; a new rule comes back within about 3 days. One line tells the learner that mixed practice feels harder and why.
+- The 30 owner examples per language are no longer needed to start: build fixtures from the review findings in `content/<lang>/REVIEW-AI.md` and leave the owner's as optional.
+
 ## Definition of Done
 Detectors precision-tested (no false positives on model answers); rule scheduling tests; UI; docs; CI green; `plan/STATUS.md`.
