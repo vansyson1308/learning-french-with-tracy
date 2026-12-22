@@ -6,30 +6,29 @@
  *    and developers.openai.com/api/docs/guides/structured-outputs (strict schemas: every key required,
  *    additionalProperties false). It is also the interface that other services call "OpenAI-compatible". Default model:
  *    the one in the page's example.
- *  - Google, Gemini API generateContent: aistudio.google.com/api-reference/generate-content and
- *    aistudio.google.com/docs/structured-output?generate-content=true (generationConfig.responseFormat.text). Default
- *    model: the one in the page's example.
  *  - Anthropic, Messages API: platform.claude.com/docs/en/build-with-claude/structured-outputs (output_config.format;
  *    anthropic-version 2026-10-21, which accepts no sampling parameters). Default model: the one in the page's example.
  *
  * No SDK: three small POST requests do not need three client libraries in the app, and a request built here can be read
  * and tested whole. Effort and thinking settings are left out, because the learner may type any model and not all accept
  * them. No retry: the learner's text is sent once per press.
+ *
+ * Google's Gemini API is left out on purpose: its terms ask for users of 18 or older and forbid apps that younger people
+ * are likely to use; this app is offered from 13. The two providers here are not cleared for it either (release/TUTOR.md).
  */
 import type { TutorFailure, TutorOutcome, TutorProvider, TutorTask } from "./provider";
-import { promptFor, readFeedback, type Prompt } from "./tasks";
+import { promptFor, readFeedback, tooLong, type Prompt } from "./tasks";
 
-export type Vendor = "openai" | "gemini" | "anthropic";
+export type Vendor = "openai" | "anthropic";
 /** `baseUrl` can be changed for "openai" only: a compatible service has its own address. */
 export type RemoteConfig = { vendor: Vendor; baseUrl: string; model: string };
 export type HttpRequest = { url: string; headers: Record<string, string>; body: string };
 export type HttpReply = { status: number; body: string };
 export type Transport = (request: HttpRequest, signal: AbortSignal) => Promise<HttpReply>;
 
-export const VENDORS: Readonly<Record<Vendor, { name: string; baseUrl: string; model: string }>> = {
-  openai: { name: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-6.2-sol" },
-  gemini: { name: "Google Gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-helium" },
-  anthropic: { name: "Anthropic", baseUrl: "https://api.anthropic.com/v1", model: "claude-opus-5-6" },
+export const VENDORS: Readonly<Record<Vendor, { name: string; baseUrl: string; model: string; note: "tutor.vendor.noTraining" | "tutor.vendor.keeps" }>> = {
+  openai: { name: "OpenAI", baseUrl: "https://api.openai.com/v1", model: "gpt-6.2-sol", note: "tutor.vendor.noTraining" },
+  anthropic: { name: "Anthropic", baseUrl: "https://api.anthropic.com/v1", model: "claude-opus-5-6", note: "tutor.vendor.keeps" },
 };
 export const TIMEOUT_MS = 30_000;
 /** Room for the model's own thinking, which counts as output. */
@@ -49,7 +48,7 @@ export function readSetup(input: { vendor: Vendor; baseUrl: string; model: strin
   const baseUrl = input.vendor === "openai" ? safeBaseUrl(input.baseUrl) : VENDORS[input.vendor].baseUrl;
   if (baseUrl === null) return "address";
   const model = input.model.trim();
-  if (!/^[\w][\w.:@/-]{0,99}$/.test(model) || (input.vendor === "gemini" && model.includes("/"))) return "model";
+  if (!/^[\w][\w.:@/-]{0,99}$/.test(model)) return "model";
   const key = input.key.trim();
   if (!/^[\x21-\x7e]{8,400}$/.test(key)) return "key";
   return { config: { vendor: input.vendor, baseUrl, model }, key };
@@ -75,16 +74,6 @@ export function buildRequest({ vendor, baseUrl, model }: RemoteConfig, key: stri
         }),
       };
     }
-    case "gemini":
-      return {
-        url: `${baseUrl}/models/${encodeURIComponent(model)}:generateContent`,
-        headers: { ...json, "x-goog-api-key": key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: prompt.system }] },
-          contents: [{ role: "user", parts: [{ text: prompt.user }] }],
-          generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS, responseFormat: { text: { mimeType: "APPLICATION_JSON", schema: prompt.schema } } },
-        }),
-      };
     case "anthropic":
       return {
         url: `${baseUrl}/messages`,
@@ -111,10 +100,6 @@ function answerText(vendor: Vendor, reply: Json): string | null {
       const choice = reply.choices?.[0];
       const content: unknown = choice?.message?.content;
       return (choice?.finish_reason as unknown) === "stop" && !choice?.message?.refusal && typeof content === "string" ? content : null;
-    }
-    case "gemini": {
-      const candidate = reply.candidates?.[0];
-      return (candidate?.finishReason as unknown) === "STOP" ? texts(candidate?.content?.parts, (p) => (p.thought as unknown) !== true) : null;
     }
     case "anthropic":
       return (reply.stop_reason as unknown) === "end_turn" ? texts(reply.content, (p) => (p.type as unknown) === "text") : null;
@@ -152,6 +137,7 @@ export class RemoteByoKeyProvider implements TutorProvider {
   ) {}
 
   async ask(task: TutorTask, signal?: AbortSignal): Promise<TutorOutcome> {
+    if (tooLong(task)) return { ok: false, reason: "tooLong" };
     const stop = new AbortController();
     const onStop = () => stop.abort();
     let timer: ReturnType<typeof setTimeout> | undefined;

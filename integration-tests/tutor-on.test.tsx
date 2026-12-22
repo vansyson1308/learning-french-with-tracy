@@ -12,12 +12,18 @@ import { useProgress } from "../src/lib/store";
 import type { Exercise } from "../src/lib/types";
 import { writingTasks } from "../src/lib/writing/content";
 
-const mockBox: { value: string | null } = { value: null };
+const mockBox: { value: string | null; stuck: boolean } = { value: null, stuck: false };
 jest.mock("../src/lib/tutor/vault", () => ({
   deviceVault: () => ({
     read: async () => mockBox.value,
-    write: async (value: string) => void (mockBox.value = value),
-    clear: async () => void (mockBox.value = null),
+    write: async (value: string) => {
+      if (mockBox.stuck) throw new Error("keystore");
+      mockBox.value = value;
+    },
+    clear: async () => {
+      if (mockBox.stuck) throw new Error("keystore");
+      mockBox.value = null;
+    },
   }),
 }));
 
@@ -48,6 +54,7 @@ const turnOn = () => act(async () => void (await tutorClient.turnOn({ vendor: "a
 
 beforeEach(async () => {
   fetchSpy.mockReset();
+  mockBox.stuck = false;
   globalThis.fetch = fetchSpy as never;
   await act(async () => void (await tutorClient.turnOff()));
   useProgress.setState({
@@ -68,15 +75,15 @@ test("until the learner turns it on there is no button and no request", () => {
 });
 
 test.each([
-  ["vi", /Những gì rời khỏi máy bạn/, /Ai nhận/, /Ai trả tiền/, /Cách dừng/, /từ 18 tuổi/],
-  ["en", /What leaves your phone/, /Who gets it/, /Who pays/, /How to stop/, /18 or older/],
+  ["vi", /Những gì rời khỏi máy bạn/, /Ai nhận/, /Ai trả tiền/, /Cách dừng/, /hãy dùng một cái tên tự đặt/, /không dành cho người tiêu dùng cá nhân/],
+  ["en", /What leaves your phone/, /Who gets it/, /Who pays/, /How to stop/, /use an invented name/, /not for private consumers/],
 ] as const)("the opt-in screen says what, to whom, who pays and how to stop (%s)", async (lang, ...facts) => {
   useProgress.setState({ uiLanguage: lang });
   renderRouter("./src/app", { initialUrl: "/tutor" });
-  await waitFor(() => expect(screen.getByTestId("tutor-vendor-gemini")).toBeTruthy());
-  fireEvent.press(screen.getByTestId("tutor-vendor-gemini"));
+  await waitFor(() => expect(screen.getByTestId("tutor-vendor-anthropic")).toBeTruthy());
+  fireEvent.press(screen.getByTestId("tutor-vendor-anthropic"));
   for (const fact of facts) expect(screen.getByTestId("tutor-disclosure")).toHaveTextContent(fact);
-  expect(screen.getByTestId("tutor-disclosure")).toHaveTextContent(/generativelanguage\.googleapis\.com/);
+  expect(screen.getByTestId("tutor-disclosure")).toHaveTextContent(/api\.anthropic\.com/);
   expect(screen.queryByTestId("tutor-address")).toBeNull();
 });
 
@@ -176,6 +183,30 @@ test("the profile's switch: off leads to the opt-in screen, on is the kill switc
   fireEvent(screen.getByTestId("tutor-switch"), "valueChange", true);
   await waitFor(() => expect(screen.getPathname()).toBe("/tutor"));
   expect(mockBox.value).toBeNull();
+});
+
+test("a key the phone will not delete is named in the profile and on the screen, and can be deleted there later", async () => {
+  renderRouter("./src/app", { initialUrl: "/profile" });
+  await waitFor(() => expect(screen.getByTestId("tutor-card")).toBeTruthy());
+  await turnOn();
+  mockBox.stuck = true;
+  await act(async () => void fireEvent(screen.getByTestId("tutor-switch"), "valueChange", false));
+  expect(screen.getByTestId("tutor-key-left")).toHaveTextContent(/khóa của bạn vẫn còn trong máy/);
+  expect(mockBox.value).not.toBeNull();
+  mockBox.stuck = false;
+  await act(async () => void fireEvent.press(screen.getByTestId("tutor-delete-key")));
+  expect(mockBox.value).toBeNull();
+  expect(screen.queryByTestId("tutor-key-left")).toBeNull();
+});
+
+test("a text that is too long is not sent, and the learner is told", async () => {
+  await turnOn();
+  open(session(writing()));
+  fireEvent.changeText(screen.getByTestId("writing-input"), "I am Lan and I like tea. ".repeat(30));
+  fireEvent.press(screen.getByTestId("session-check"));
+  await act(async () => void fireEvent.press(screen.getByTestId("tutor-hints-ask")));
+  expect(screen.getByTestId("tutor-hints-failed")).toHaveTextContent(/600 ký tự nên chưa có gì được gửi/);
+  expect(fetchSpy).not.toHaveBeenCalled();
 });
 
 test("the privacy screen shows the policy of this build", async () => {

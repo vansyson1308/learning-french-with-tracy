@@ -10,7 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CloseButton } from "@/components/close-button";
 import { DuoButton } from "@/components/duo-button";
-import { tutorClient, useTurnOff, useTutor } from "@/components/tutor/surface";
+import { KeyLeft, tutorClient, useTurnOff, useTutor } from "@/components/tutor/surface";
 import { useT } from "@/lib/i18n";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 import { TUTOR_BUILT } from "@/lib/tutor/flag";
@@ -52,7 +52,7 @@ function Setup({ vendor }: { vendor: Vendor }) {
           </View>
         ))}
         <Text style={styles.text} testID="tutor-vendor-note">
-          {t(own ? `tutor.vendor.${vendor}` : "tutor.vendor.other", { host })}
+          {own ? t(VENDORS[vendor].note, { name }) : t("tutor.vendor.other", { host })}
         </Text>
       </View>
       {vendor === "openai" ? (
@@ -117,6 +117,7 @@ export default function TutorScreen() {
           </Text>
           <Text style={styles.text}>{t("tutor.intro")}</Text>
           {tutor.status === "noVault" ? <Text style={styles.text}>{t("tutor.noVault")}</Text> : null}
+          <KeyLeft />
           {tutor.status === "on" ? (
             <View style={styles.card} testID="tutor-on">
               <Text style={styles.text}>{t("tutor.cardOn", { name: tutor.name, host: tutor.host, model: tutor.model })}</Text>
@@ -135,7 +136,7 @@ export default function TutorScreen() {
                   accessibilityState={{ checked: vendor === id }}
                   testID={`tutor-vendor-${id}`}
                 >
-                  <Text style={styles.choiceText}>{id === "openai" ? t("tutor.setup.openaiOrOther") : VENDORS[id].name}</Text>
+                  <Text style={styles.choiceText}>{id === "openai" ? t("tutor.setup.orOther", { name: VENDORS[id].name }) : VENDORS[id].name}</Text>
                 </Pressable>
               ))}
               {vendor ? <Setup key={vendor} vendor={vendor} /> : null}

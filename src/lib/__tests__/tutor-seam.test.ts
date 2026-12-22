@@ -87,8 +87,9 @@ describe("§69: the import graph makes tutor grading impossible", () => {
     "src/app/(tabs)/profile.tsx -> src/components/tutor/gate.tsx",
     "src/components/exercises/guided-writing.tsx -> src/components/tutor/gate.tsx",
     "src/components/session/session-screen.tsx -> src/components/tutor/gate.tsx",
-    // The policy shown is the one of this build.
+    // The policy shown is the one of this build: a constant and a text.
     "src/lib/privacy-policy.ts -> src/lib/tutor/flag.ts",
+    "src/lib/privacy-policy.ts -> src/lib/tutor/policy.ts",
   ];
 
   test("no grading, assessment, learning, session, exam or store file can load the tutor, by any chain of imports", () => {

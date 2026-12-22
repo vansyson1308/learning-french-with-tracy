@@ -79,7 +79,7 @@ describe("privacy policy source and Markdown", () => {
     expect(privacyPolicySections("en", true).flatMap((s) => s.paragraphs).filter((p) => !base.has(p)).length).toBe(6 + 4);
     expect(privacyPolicySections("vi", true).flatMap((s) => s.paragraphs).filter((p) => !baseVi.has(p)).length).toBe(6 + 4);
     // What leaves, to whom, who pays, how to stop.
-    for (const must of [/straight to the provider you chose/, /OpenAI.*Google Gemini.*Anthropic/, /bills you, not us/, /turn AI help off at any time/, /deletes the key/, /no AI is ever involved in checking or scoring/]) expect(en).toMatch(must);
+    for (const must of [/straight to the provider you chose/, /OpenAI.*Anthropic/, /bills you, not us/, /turn AI help off at any time/, /deletes the key/, /no AI is ever involved in checking or scoring/]) expect(en).toMatch(must);
     for (const must of [/thẳng đến nhà cung cấp bạn chọn/, /tính tiền với bạn, không phải chúng tôi/, /tắt trợ giúp bằng AI bất cứ lúc nào/, /xóa khóa/, /không có AI nào tham gia kiểm tra hay chấm điểm/]) expect(vi).toMatch(must);
     for (const pattern of FORBIDDEN_PROMISES) expect({ pattern, hit: pattern.test(en) || pattern.test(vi) }).toEqual({ pattern, hit: false });
   });
@@ -158,7 +158,7 @@ describe("privacy policy source and Markdown", () => {
     const catalogues = ["src/lib/i18n/catalog/en.json", "src/lib/i18n/catalog/vi.json"];
     for (const file of [...sourceFiles("src/app"), ...sourceFiles("src/components"), ...sourceFiles("src/lib"), ...catalogues]) {
       // The policy source necessarily names the promises it refuses to make.
-      if (file.endsWith("privacy-policy.ts")) continue;
+      if (file.endsWith("privacy-policy.ts") || file.endsWith("tutor/policy.ts")) continue;
       const source = readFileSync(file, "utf8");
       for (const pattern of OFFLINE_PROMISES) {
         expect({ file, pattern: String(pattern), hit: pattern.test(source) }).toEqual({

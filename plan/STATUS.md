@@ -2,9 +2,10 @@
 
 > **P5f trợ giúp bằng AI (22/12/2026): viết xong trên `phase-5/tutor`, nhưng không nằm trong app phát hành.**
 > - AI chạy ngay trên máy bị loại: Qwen3-1.7B giải thích đúng 6 trong 48 lỗi, sai 37. App đã tự giải thích các lỗi này, miễn phí.
-> - Phần còn lại dùng khoá riêng của người học (OpenAI, Gemini hoặc Anthropic): nút "Tại sao?" khi sai quy tắc, nút "Gợi ý" cho bài viết. Không bao giờ chấm điểm.
+> - Phần còn lại dùng khoá riêng của người học (OpenAI hoặc Anthropic; Gemini đã bỏ vì chỉ cho người từ 18 tuổi): nút "Tại sao?" khi sai quy tắc, nút "Gợi ý" cho bài viết. Không bao giờ chấm điểm.
 > - Công tắc lúc build đang tắt: không có nút, không có màn hình, không gửi gì. Chính sách quyền riêng tư giữ nguyên.
-> - Chưa thử với AI thật vì không có khoá. Bật hay không là việc của anh: checklist C4.
+> - Chưa nhà cung cấp nào phù hợp với app 13+ dùng khoá riêng. Đề xuất để tắt trong v1.0: checklist C4.
+> - Chưa thử với AI thật vì không có khoá.
 > - Báo cáo: `plan/reports/P5f.md`.
 
 > **P5c học từ văn bản của mình, P5j app tự chứng minh (22/12/2026): xong, chung một PR từ `phase-5/self-trial`.**

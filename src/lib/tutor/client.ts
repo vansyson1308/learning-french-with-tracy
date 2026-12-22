@@ -16,6 +16,8 @@ export type TutorState =
   /** This phone or browser has no safe place for a key. */
   | { status: "noVault" }
   | { status: "off" }
+  /** Off, but a key may still be in the phone: it could not be deleted, or the store could not be read. */
+  | { status: "keyLeft" }
   | { status: "on"; vendor: Vendor; name: string; host: string; model: string };
 
 type Saved = { config: RemoteConfig; key: string };
@@ -53,12 +55,14 @@ export function createTutorClient(vault: Vault | null, transport: Transport) {
   /** Delete the record; when the phone refuses, at least empty it, so that nothing comes back at the next start. */
   const forget = async (): Promise<boolean> => {
     if (!vault) return true;
+    const mine = turn;
     try {
       await vault.clear().catch(() => vault.write(""));
-      return true;
     } catch {
+      if (mine === turn) set({ status: "keyLeft" }, null);
       return false;
     }
+    return true;
   };
 
   return {
@@ -71,8 +75,18 @@ export function createTutorClient(vault: Vault | null, transport: Transport) {
     async load(): Promise<void> {
       if (!vault || state.status !== "unknown") return;
       const mine = turn;
-      const saved = readSaved(await vault.read().catch(() => null));
-      if (mine === turn) set(saved ? stateOf(saved.config) : { status: "off" }, saved?.config ?? null);
+      let text: string | null;
+      try {
+        text = await vault.read();
+      } catch {
+        if (mine === turn) set({ status: "keyLeft" }, null);
+        return;
+      }
+      if (mine !== turn) return;
+      const saved = readSaved(text);
+      set(saved ? stateOf(saved.config) : { status: "off" }, saved?.config ?? null);
+      // A record nobody can use, or an agreement to an older text: its key has no business in the phone.
+      if (!saved && text) await forget();
     },
 
     /** The learner has read the screen for this provider and agreed. Returns what is wrong, or null. */
@@ -95,7 +109,7 @@ export function createTutorClient(vault: Vault | null, transport: Transport) {
       return null;
     },
 
-    /** The kill switch: stops a request under way, then deletes the key. False when the phone could not delete it. */
+    /** The kill switch: stops a request under way, then deletes the key. False when the phone could not delete it; call it again to try again. */
     async turnOff(): Promise<boolean> {
       turn += 1;
       running?.abort();

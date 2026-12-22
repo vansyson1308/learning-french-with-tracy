@@ -5,7 +5,7 @@
  *   bun --preload ./src/lib/__tests__/setup.ts benchmark/tutor/run.ts --dry
  *   TUTOR_KEY=... TUTOR_VENDOR=anthropic bun --preload ./src/lib/__tests__/setup.ts benchmark/tutor/run.ts
  *
- * TUTOR_VENDOR: openai | gemini | anthropic. TUTOR_MODEL and TUTOR_BASE_URL (openai only): default as in the app.
+ * TUTOR_VENDOR: openai | anthropic. TUTOR_MODEL and TUTOR_BASE_URL (openai only): default as in the app.
  * The key is read from the environment, is sent to the provider and is written nowhere. The result goes to
  * benchmark/tutor/results/<vendor>-<model>.json; score it with RUBRIC.md. --dry prints the first requests and sends none.
  */
@@ -66,7 +66,7 @@ if (import.meta.main) {
   const vendor = (process.env.TUTOR_VENDOR ?? "") as Vendor;
   const key = process.env.TUTOR_KEY;
   if (!key || !Object.keys(VENDORS).includes(vendor)) {
-    console.error("set TUTOR_KEY and TUTOR_VENDOR (openai, gemini or anthropic); --dry sends nothing");
+    console.error("set TUTOR_KEY and TUTOR_VENDOR (openai or anthropic); --dry sends nothing");
     process.exit(2);
   }
   const setup = readSetup({ vendor, key, baseUrl: process.env.TUTOR_BASE_URL ?? VENDORS[vendor].baseUrl, model: process.env.TUTOR_MODEL ?? VENDORS[vendor].model });

@@ -738,6 +738,7 @@ export type MessageKey =
   | "tutor.cardOn"
   | "tutor.caveatExplain"
   | "tutor.caveatHints"
+  | "tutor.deleteKey"
   | "tutor.exampleRight"
   | "tutor.exampleWrong"
   | "tutor.fact.key"
@@ -761,9 +762,11 @@ export type MessageKey =
   | "tutor.fail.refusedKey"
   | "tutor.fail.stopped"
   | "tutor.fail.timeout"
+  | "tutor.fail.tooLong"
   | "tutor.fail.unusable"
   | "tutor.hints"
   | "tutor.intro"
+  | "tutor.keyLeft"
   | "tutor.noVault"
   | "tutor.notDeleted"
   | "tutor.problem.address"
@@ -779,13 +782,12 @@ export type MessageKey =
   | "tutor.setup.model"
   | "tutor.setup.modelHint"
   | "tutor.setup.noHost"
-  | "tutor.setup.openaiOrOther"
+  | "tutor.setup.orOther"
   | "tutor.setup.turnOn"
   | "tutor.title"
   | "tutor.turnOff"
-  | "tutor.vendor.anthropic"
-  | "tutor.vendor.gemini"
-  | "tutor.vendor.openai"
+  | "tutor.vendor.keeps"
+  | "tutor.vendor.noTraining"
   | "tutor.vendor.other"
   | "tutor.why"
   | "variety.latam"
@@ -846,4 +848,4 @@ export type MessageKey =
   | "weekdayFull.5"
   | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 844;
+export const MESSAGE_KEY_COUNT = 846;

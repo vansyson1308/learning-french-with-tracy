@@ -68,7 +68,8 @@ A build with it needs new answers before it is uploaded:
 | Encrypted in transit | Yes (https only) |
 | Deletion | the key: in the app. A message already sent: only at the provider |
 
-Also needed: privacy policy 2.0, the terms of each provider on age (this app: 13+) and use. See `TUTOR.md`.
+Also needed: privacy policy 2.0, the terms settled with each provider (none allows
+this app's 13+ audience as it is) and an 18+ gate. See `TUTOR.md`, "Terms".
 
 ## Owner-supplied items
 

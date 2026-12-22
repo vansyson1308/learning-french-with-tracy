@@ -48,7 +48,7 @@ export type Hints = { kind: "hints"; hints: { quote: string; hint: string }[] };
 export type TutorFeedback = Explanation | Hints;
 
 /** Why there is no answer. A provider's own words and the key are never part of it. */
-export type TutorFailure = "off" | "busy" | "stopped" | "offline" | "timeout" | "refusedKey" | "quota" | "badModel" | "provider" | "unusable";
+export type TutorFailure = "off" | "tooLong" | "busy" | "stopped" | "offline" | "timeout" | "refusedKey" | "quota" | "badModel" | "provider" | "unusable";
 export type TutorOutcome = { ok: true; feedback: TutorFeedback } | { ok: false; reason: TutorFailure };
 
 export interface TutorProvider {

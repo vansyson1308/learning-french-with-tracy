@@ -512,8 +512,11 @@ itself.
 ## AI help with the learner's own key (P5f, 2026-12-22)
 
 - It is in no build. The points below are about a build with the switch on.
-- The app can check the form of an answer, not its truth. Of 37 false explanations of a small model it refuses 3.
+- The app filters an answer by words; it cannot check its truth. Of 37 false explanations of a small model it refuses 3, and of twelve sentences written to get round the filter it let eleven through.
+- No provider's terms are cleared for an app offered from 13 with the learner's own key. Gemini was taken out for that reason; the other two need an agreement and an 18+ gate first (`release/TUTOR.md`).
+- If the phone refuses to delete the key and the app is closed, the help is on again at the next start.
+- Where a platform gives no stream, the size limit of an answer works only after the download.
 - No answer of a real provider has been seen yet: there was no key. The request shapes come from the vendors' pages and were tested against made-up answers only.
-- There is no AI on the phone itself. The model that would fit (Qwen3-1.7B) explained 6 of 48 mistakes correctly (`benchmark/tutor/`).
+- There is no AI on the phone itself. The model that would fit (Qwen3-1.7B) explained 6 of 48 mistakes correctly, with a shorter prompt than the app's (`benchmark/tutor/README.md`).
 - It works in the Android and iOS app only: a browser has no safe place for a key.
 - The app's own rule text explains the same mistakes, free and offline.

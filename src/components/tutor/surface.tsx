@@ -152,6 +152,22 @@ export function WritingHelp({ targetLanguage, exercise, text, missing }: { targe
   return <Ask task={task} label={t("tutor.hints")} testID="tutor-hints" />;
 }
 
+/** Off, but the key may still be in the phone: said in plain words, with a way to try again. */
+export function KeyLeft() {
+  const styles = useStyles();
+  const { t } = useT();
+  const turnOff = useTurnOff();
+  if (useTutor().status !== "keyLeft") return null;
+  return (
+    <View style={styles.box} testID="tutor-key-left" accessibilityLiveRegion="polite">
+      <Text style={styles.text}>{t("tutor.keyLeft")}</Text>
+      <Pressable onPress={turnOff} style={styles.button} accessibilityRole="button" testID="tutor-delete-key">
+        <Text style={styles.buttonText}>{t("tutor.deleteKey")}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 export function TutorSettings(): React.ReactElement | null {
   const styles = useStyles();
   const colors = useThemeColors();
@@ -167,12 +183,13 @@ export function TutorSettings(): React.ReactElement | null {
         <Text style={styles.cardTitle}>{t("tutor.title")}</Text>
         <Switch
           value={on}
-          disabled={tutor.status === "unknown" || tutor.status === "noVault"}
+          disabled={tutor.status === "unknown" || tutor.status === "noVault" || tutor.status === "keyLeft"}
           onValueChange={(next) => (next ? router.push("/tutor") : turnOff())}
           accessibilityLabel={t("tutor.title")}
           testID="tutor-switch"
         />
       </View>
+      <KeyLeft />
       <Text style={styles.text}>{on ? t("tutor.cardOn", { name: tutor.name, host: tutor.host, model: tutor.model }) : t(tutor.status === "noVault" ? "tutor.noVault" : "tutor.cardOff")}</Text>
     </View>
   );

@@ -32,6 +32,8 @@ describe("tutor gate (scripts/lib/tutor-gate.js)", () => {
     const from = (originModulePath: string) => ({ originModulePath, resolveRequest: () => "metro" });
     expect(resolve(from("/w/lft/src/components/tutor/gate.tsx"), "./surface", "android")).toEqual({ type: "empty" });
     expect(resolve(from("C:\\src\\lft\\src\\components\\tutor\\gate.tsx"), "./surface", "android")).toEqual({ type: "empty" });
+    expect(resolve(from("/w/lft/src/lib/privacy-policy.ts"), "./tutor/policy", "android")).toEqual({ type: "empty" });
+    expect(resolve(from("/w/lft/src/lib/privacy-policy.ts"), "./tutor/flag", "android")).toBe("metro");
     expect(resolve(from("/w/lft/src/components/tutor/gate.tsx"), "react", "android")).toBe("metro");
     expect(resolve(from("/w/lft/src/components/other/gate.tsx"), "./surface", "android")).toBe("metro");
   });
@@ -39,6 +41,7 @@ describe("tutor gate (scripts/lib/tutor-gate.js)", () => {
   test("the files the gate names are the ones the app has", () => {
     expect(existsSync(path.join(ROOT, gate.TUTOR_ROUTE))).toBe(true);
     expect(read(gate.TUTOR_GATE)).toContain('require("./surface")');
+    expect(read("src/lib/privacy-policy.ts")).toContain('from "./tutor/policy"');
   });
 
   // metro.config.js reads the flag when it loads: each case runs in its own process.
@@ -59,10 +62,12 @@ describe("tutor gate (scripts/lib/tutor-gate.js)", () => {
 
 describe("check-diagnostics-export knows the AI help", () => {
   test("its markers are strings of the AI help and of nothing else in the app", () => {
-    const own = read("src/lib/tutor/remote.ts") + read(gate.TUTOR_ROUTE);
+    const own = read("src/lib/tutor/remote.ts") + read("src/lib/tutor/policy.ts") + read(gate.TUTOR_ROUTE);
     for (const m of TUTOR_MARKERS) expect(own).toContain(m);
     for (const file of ["src/lib/i18n/catalog/en.json", "src/lib/i18n/catalog/vi.json", "src/lib/privacy-policy.ts", gate.TUTOR_GATE]) {
       for (const m of TUTOR_MARKERS) expect({ file, m, hit: read(file).includes(m) }).toEqual({ file, m, hit: false });
+      // The texts of these files are in every build, so they name no provider.
+      expect({ file, names: read(file).match(/openai|anthropic|gemini/gi) }).toEqual({ file, names: null });
     }
     expect(scanForDiagnostics([{ rel: "index.android.bundle", bytes: new Uint8Array(Buffer.from("\u0000https://api.anthropic.com/v1")) }], "", TUTOR_MARKERS)).toEqual([{ file: "index.android.bundle", kind: "marker api.anthropic.com" }]);
   });

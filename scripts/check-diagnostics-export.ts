@@ -25,8 +25,8 @@ export const FIXTURE_PATH = "assets/diagnostics/opus/story-sentence-16k.opus";
 /** Strings only the diagnostics route contains. */
 export const ROUTE_MARKERS = ["diag-opus-screen", "LFT_DIAG_OPUS"] as const;
 
-/** Strings only the optional AI help contains (src/lib/tutor/remote.ts, src/app/tutor.tsx). */
-export const TUTOR_MARKERS = ["api.openai.com", "generativelanguage.googleapis.com", "api.anthropic.com", "tutor-screen"] as const;
+/** Strings only the optional AI help contains (src/lib/tutor/remote.ts, src/app/tutor.tsx, src/lib/tutor/policy.ts). */
+export const TUTOR_MARKERS = ["api.openai.com", "api.anthropic.com", "tutor-screen", "AI help (off until you turn it on)"] as const;
 
 export type Finding = { file: string; kind: "fixture bytes" | `marker ${string}` };
 

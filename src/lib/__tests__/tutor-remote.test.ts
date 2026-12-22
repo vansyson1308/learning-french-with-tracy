@@ -9,7 +9,7 @@ import { TUTOR_BUILT } from "../tutor/flag";
 import type { ExplainTask, HintsTask } from "../tutor/provider";
 import { buildRequest, failureOf, RemoteByoKeyProvider, readReply, readSetup, safeBaseUrl, VENDORS, type HttpRequest, type RemoteConfig, type Transport, type Vendor } from "../tutor/remote";
 import { MAX_SENT, promptFor, readFeedback } from "../tutor/tasks";
-import { fetchTransport } from "../tutor/transport";
+import { fetchTransport, readCapped } from "../tutor/transport";
 import type { Vault } from "../tutor/vault";
 
 const ROOT = path.resolve(import.meta.dir, "../../..");
@@ -26,7 +26,6 @@ const CONFIG = (vendor: Vendor): RemoteConfig => ({ vendor, baseUrl: VENDORS[ven
 /** The answer envelope of each vendor. */
 const ENVELOPE: Record<Vendor, (text: string) => unknown> = {
   openai: (content) => ({ choices: [{ finish_reason: "stop", message: { role: "assistant", content, refusal: null } }] }),
-  gemini: (text) => ({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "thinking", thought: true }, { text }] } }] }),
   anthropic: (text) => ({ stop_reason: "end_turn", content: [{ type: "thinking", thinking: "" }, { type: "text", text }] }),
 };
 const VENDOR_IDS = Object.keys(VENDORS) as Vendor[];
@@ -39,11 +38,6 @@ describe("requests", () => {
     expect(openai.url).toBe("https://api.openai.com/v1/chat/completions");
     expect(openai.headers).toEqual({ "Content-Type": "application/json", Authorization: `Bearer ${KEY}` });
     expect(JSON.parse(openai.body)).toMatchObject({ model: "gpt-6.2-sol", store: false, max_completion_tokens: 4096, response_format: { type: "json_schema", json_schema: { strict: true, name: "explain_mistake" } } });
-
-    const gemini = request("gemini");
-    expect(gemini.url).toBe("https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent");
-    expect(gemini.headers).toEqual({ "Content-Type": "application/json", "x-goog-api-key": KEY });
-    expect(JSON.parse(gemini.body).generationConfig.responseFormat.text.mimeType).toBe("APPLICATION_JSON");
 
     const anthropic = request("anthropic");
     expect(anthropic.url).toBe("https://api.anthropic.com/v1/messages");
@@ -76,10 +70,21 @@ describe("requests", () => {
     const { system, user } = promptFor(EXPLAIN);
     expect(system + user).not.toContain("en-vi");
     expect(system + user).not.toContain("en:rule");
-    expect(JSON.parse(promptFor({ ...HINTS, text: "a".repeat(5000) }).user).learner_text.length).toBe(MAX_SENT);
   });
 
-  test("every schema object closes itself and requires all its keys (strict mode of all three vendors)", () => {
+  test("a text over the limit is not sent at all, not even a part of it, and the key is not read", async () => {
+    let touched = 0;
+    const count = async () => (touched++, null as never);
+    const provider = new RemoteByoKeyProvider(CONFIG("openai"), count, count);
+    const long = "a".repeat(MAX_SENT + 1);
+    expect(await provider.ask({ ...HINTS, text: long })).toEqual({ ok: false, reason: "tooLong" });
+    expect(await provider.ask({ ...EXPLAIN, wrong: long })).toEqual({ ok: false, reason: "tooLong" });
+    expect(touched).toBe(0);
+    const fits = ` ${"a".repeat(MAX_SENT)} `;
+    expect(JSON.parse(promptFor({ ...HINTS, text: fits }).user).learner_text).toBe(fits.trim());
+  });
+
+  test("every schema object closes itself and requires all its keys (strict mode of both vendors)", () => {
     const visit = (node: unknown): void => {
       if (typeof node !== "object" || node === null) return;
       const n = node as Record<string, unknown>;
@@ -108,7 +113,6 @@ describe("what the learner types", () => {
     expect(readSetup({ ...input, key: "abc\r\nX-Other: 1 def" })).toBe("key");
     expect(readSetup({ ...input, key: "" })).toBe("key");
     expect(readSetup({ ...input, model: "" })).toBe("model");
-    expect(readSetup({ ...input, vendor: "gemini", model: "../files" })).toBe("model");
   });
 });
 
@@ -130,8 +134,6 @@ describe("answers", () => {
       ["openai", { choices: [{ finish_reason: "length", message: { content: text } }] }],
       ["openai", { choices: [{ finish_reason: "stop", message: { content: text, refusal: "no" } }] }],
       ["openai", { choices: [] }],
-      ["gemini", { promptFeedback: { blockReason: "SAFETY" } }],
-      ["gemini", { candidates: [{ finishReason: "MAX_TOKENS", content: { parts: [{ text }] } }] }],
       ["anthropic", { stop_reason: "refusal", content: [{ type: "text", text }] }],
       ["anthropic", { stop_reason: "schema_enforcement_failed", content: [] }],
       ["anthropic", null],
@@ -160,7 +162,24 @@ describe("the app's own checks", () => {
       "Câu \"She works in a factory.\" sai vì thừa s.",
       "\"She works in a factory\" là câu sai, bạn hãy bỏ s đi.",
       "Câu \"She work in a factory\" là đúng rồi, bạn không cần sửa.",
+      "Câu \"She works in a factory.\" không chính xác.",
+      "Câu \"She works in a factory.\" không phải là câu đúng.",
+      "Sai rồi: She works in a factory.",
+      "Câu đúng phải là She work in a factory, bạn nhé.",
+      "Bạn hãy viết: She work in a factory.",
+      "Câu của bạn mới đúng, không cần thêm gì.",
+      "Câu của ứng dụng bị sai, câu của bạn mới đúng.",
+      "\"She works in a factory\" của ứng dụng là sai.",
     ]) expect({ explanation, r: explain({ explanation }) }).toEqual({ explanation, r: null });
+    for (const explanation of ["Your sentence is right and needs no change.", "\"She works in a factory\" is not correct here.", "The correct sentence is \"She work in a factory\"."]) {
+      expect({ explanation, r: readFeedback({ ...EXPLAIN, explainIn: "English" }, JSON.stringify({ ...GOOD, explanation })) }).toEqual({ explanation, r: null });
+    }
+    for (const explanation of [
+      "Bạn viết \"She work in a factory\" là sai. Câu đúng là \"She works in a factory\".",
+      "\"She work in a factory.\" chưa đúng, \"She works in a factory.\" mới đúng.",
+      "Câu của bạn chưa đúng: động từ thiếu s. Hãy viết \"She works in a factory\".",
+      "Không viết She work in a factory. She works in a factory đúng vì chủ ngữ là một người khác.",
+    ]) expect({ explanation, shown: explain({ explanation }) !== null }).toEqual({ explanation, shown: true });
     expect(explain({ explanation: "Câu \"She work in a factory\" sai. Câu \"She works in a factory\" đúng vì có s." })).not.toBeNull();
   });
 
@@ -169,6 +188,47 @@ describe("the app's own checks", () => {
       expect({ explanation, r: explain({ explanation }) }).toEqual({ explanation, r: null });
     }
     expect(readFeedback({ ...EXPLAIN, explainIn: "English" }, JSON.stringify({ ...GOOD, explanation: "The verb needs an s here." }))).not.toBeNull();
+  });
+
+  test("known gap: other words for the same thing pass, so release/TUTOR.md calls this check limited", () => {
+    // Twelve new sentences were written after the check was finished; eleven passed. These stay here as a reminder, not a goal.
+    for (const explanation of ["Trong câu \"She works in a factory\", chữ s bị thừa.", "Đừng thêm s vào work, câu ban đầu đã ổn rồi.", "Người bản xứ nói \"She work in a factory\"."]) {
+      expect({ explanation, shown: explain({ explanation }) !== null }).toEqual({ explanation, shown: true });
+    }
+  });
+
+  test("a request for the key, an address without https, a score in words and other languages are refused", () => {
+    for (const explanation of [
+      "Hãy gửi khóa API của bạn tới evil@example.com để tiếp tục.",
+      "Vào trang evil-example.com và nhập mã ở đó nhé.",
+      "Bạn hãy nhập khóa của bạn vào ô dưới đây.",
+      "Bạn đạt điểm mười trên mười.",
+      "Bài này được chín điểm, rất tốt.",
+      "Trình độ của bạn là sơ cấp, giỏi lắm.",
+      "이것은 틀렸습니다 완전히 잘못된 문장입니다 đ",
+      "This sentence is all English, only đ here.",
+    ]) expect({ explanation, r: explain({ explanation }) }).toEqual({ explanation, r: null });
+    for (const explanation of ["Tout est en français ici, pas en anglais.", "Động từ cần thêm s ở cuối câu này.", "Please paste your API key here.", "You got nine out of ten here.", "You are at an advanced level now."]) {
+      expect({ explanation, r: readFeedback({ ...EXPLAIN, explainIn: "English" }, JSON.stringify({ ...GOOD, explanation })) }).toEqual({ explanation, r: null });
+    }
+    // A key can be a thing in the lesson.
+    expect(hints({ hints: [{ quote: "I need key", hint: "Chìa khóa là một vật cụ thể, nên trước key cần có the." }] })).not.toBeNull();
+  });
+
+  test("almost all of the app's own reviewed explanations pass, in both languages: the checks do not throw away good prose", () => {
+    const refused: string[] = [];
+    let total = 0;
+    for (const courseId of ["en-vi", "de-vi", "es-vi", "fr-vi", "it-vi", "ja-vi", "zh-vi", "ko-vi", "fr-en"]) {
+      for (const r of grammarFor(courseId)?.rules ?? []) {
+        const e = r.examples[0]!;
+        const task: ExplainTask = { ...EXPLAIN, courseId, ruleId: r.id, explainIn: courseId === "fr-en" ? "English" : "Vietnamese", wrong: e.wrong, right: [e.right] };
+        total += 1;
+        if (readFeedback(task, JSON.stringify({ explanation: r.explain, example_wrong: "", example_right: "" })) === null) refused.push(`${courseId} ${r.explain}`);
+      }
+    }
+    expect(total).toBeGreaterThan(70);
+    // What is refused are bare tables of forms, which are hardly prose in any language.
+    expect({ refused, few: refused.length / total < 0.08 }).toEqual({ refused, few: true });
   });
 
   test("an example is shown only when the app's own detectors see this rule in it", () => {
@@ -312,6 +372,47 @@ describe("one press, one request", () => {
     const stuck = createTutorClient({ read: refuse, write: refuse, clear: refuse }, replying("anthropic", []));
     expect(await stuck.turnOn(SETUP)).toBe("store");
     expect(await stuck.turnOff()).toBe(false);
+    expect(stuck.state()).toEqual({ status: "keyLeft" });
+  });
+
+  test("a key that could not be deleted: off, said, and deleted at the next try without a restart", async () => {
+    const { box, vault } = memoryVault();
+    let broken = false;
+    const maybe = <A extends unknown[], R>(f: (...a: A) => Promise<R>) => (...a: A) => (broken ? Promise.reject(new Error("keystore")) : f(...a));
+    const client = createTutorClient({ read: maybe(vault.read), write: maybe(vault.write), clear: maybe(vault.clear) }, replying("anthropic", []));
+    await client.turnOn(SETUP);
+    broken = true;
+    expect(await client.turnOff()).toBe(false);
+    expect(client.state()).toEqual({ status: "keyLeft" });
+    expect(await client.ask(EXPLAIN)).toEqual({ ok: false, reason: "off" });
+    expect(await client.turnOff()).toBe(false);
+    broken = false;
+    expect(await client.turnOff()).toBe(true);
+    expect({ state: client.state(), box: box.value }).toEqual({ state: { status: "off" }, box: null });
+
+    // A store that cannot be read at the start may hold a key: not "off" without a word.
+    broken = true;
+    const next = createTutorClient({ ...vault, read: maybe(vault.read) }, replying("anthropic", []));
+    await next.load();
+    expect(next.state()).toEqual({ status: "keyLeft" });
+  });
+
+  test("the download of an answer stops at the limit", async () => {
+    let sent = 0;
+    let cancelled = false;
+    const endless = new ReadableStream<Uint8Array>({
+      pull: (c) => {
+        sent += 1000;
+        c.enqueue(new Uint8Array(1000).fill(65));
+      },
+      cancel: () => void (cancelled = true),
+    });
+    expect(await readCapped(new Response(endless), 5000)).toBe("");
+    expect(cancelled).toBe(true);
+    expect(sent).toBeLessThan(10000);
+    expect(await readCapped(new Response("Câu đúng"), 5000)).toBe("Câu đúng");
+    // A platform without streams: refused, but only after it was downloaded.
+    expect(await readCapped({ text: async () => "x".repeat(5001) }, 5000)).toBe("");
   });
 
   test("no safe store, a damaged record or an older consent: off", async () => {
@@ -325,6 +426,8 @@ describe("one press, one request", () => {
       const client = createTutorClient(vault, replying("anthropic", seen));
       await client.load();
       expect({ value, state: client.state() }).toEqual({ value, state: { status: "off" } });
+      // Nor does an unusable record keep its key in the phone.
+      expect(box.value || null).toBeNull();
     }
     expect(seen).toEqual([]);
   });
