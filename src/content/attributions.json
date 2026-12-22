@@ -462,6 +462,21 @@
       ]
     },
     {
+      "id": "original-ear-lab",
+      "name": "Learning French with Tracy — authored ear lab (contrasts, explanations, word pairs)",
+      "kind": "authored listening contrasts with Vietnamese explanations and word pairs",
+      "license": "MIT",
+      "url": "https://github.com/vansyson1308/learning-french-with-tracy",
+      "attribution": "Ear lab contrasts, explanations and word pairs authored by the Learning French with Tracy project.",
+      "covers": [
+        "content/en/ear/",
+        "content/ja/ear/",
+        "content/ko/ear/",
+        "content/zh/ear/",
+        "src/content/ear/"
+      ]
+    },
+    {
       "id": "tts-engine-kokoro",
       "name": "Kokoro-82M (hexgrad) — neural TTS engine and model",
       "kind": "TTS engine used at pipeline time (never shipped)",
@@ -609,7 +624,8 @@
       "attribution": "Course audio for en (no course yet) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_michael.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
       "covers": [
         "assets/audio/en/",
-        "content/audio/model-cards/en/kokoro-am_michael.card.txt"
+        "content/audio/model-cards/en/kokoro-am_michael.card.txt",
+        "assets/audio/en-ear/"
       ]
     },
     {
@@ -621,7 +637,8 @@
       "attribution": "Course audio for en (no course yet) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_heart.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
       "covers": [
         "assets/audio/en/",
-        "content/audio/model-cards/en/kokoro-af_heart.card.txt"
+        "content/audio/model-cards/en/kokoro-af_heart.card.txt",
+        "assets/audio/en-ear/"
       ]
     },
     {
@@ -706,6 +723,93 @@
       "covers": [
         "assets/audio/fr/",
         "content/audio/model-cards/fr/parler-fr-daniel.card.txt"
+      ]
+    },
+    {
+      "id": "kokoro-voice-af_bella",
+      "name": "Kokoro-82M voice kokoro-af_bella",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_bella.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "covers": [
+        "assets/audio/en-ear/",
+        "content/audio/model-cards/en/kokoro-af_bella.card.txt"
+      ]
+    },
+    {
+      "id": "kokoro-voice-am_fenrir",
+      "name": "Kokoro-82M voice kokoro-am_fenrir",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_fenrir.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "covers": [
+        "assets/audio/en-ear/",
+        "content/audio/model-cards/en/kokoro-am_fenrir.card.txt"
+      ]
+    },
+    {
+      "id": "kokoro-voice-af_sarah",
+      "name": "Kokoro-82M voice kokoro-af_sarah",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_sarah.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "covers": [
+        "assets/audio/en-ear/",
+        "content/audio/model-cards/en/kokoro-af_sarah.card.txt"
+      ]
+    },
+    {
+      "id": "kokoro-voice-am_echo",
+      "name": "Kokoro-82M voice kokoro-am_echo",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_echo.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "covers": [
+        "assets/audio/en-ear/",
+        "content/audio/model-cards/en/kokoro-am_echo.card.txt"
+      ]
+    },
+    {
+      "id": "kokoro-voice-af_kore",
+      "name": "Kokoro-82M voice kokoro-af_kore",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_kore.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "covers": [
+        "assets/audio/en-ear/",
+        "content/audio/model-cards/en/kokoro-af_kore.card.txt"
+      ]
+    },
+    {
+      "id": "kokoro-voice-am_puck",
+      "name": "Kokoro-82M voice kokoro-am_puck",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_puck.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "covers": [
+        "assets/audio/en-ear/",
+        "content/audio/model-cards/en/kokoro-am_puck.card.txt"
+      ]
+    },
+    {
+      "id": "zeroth-korean",
+      "name": "Zeroth-Korean",
+      "kind": "recordings of people reading aloud, used as listening clips in the ear lab",
+      "license": "CC-BY-4.0",
+      "url": "https://www.openslr.org/40/",
+      "attribution": "Zeroth-Korean speech corpus by the Zeroth Project (Lucas Jo, Atlas Guide Inc.; Wonkyum Lee, Gridspace Inc.), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: short sentences were chosen, brought to one loudness and re-encoded as Opus; one word of a sentence is hidden or changed in the exercise.",
+      "covers": [
+        "assets/audio/ko-ear/",
+        "content/ko/ear/clips.json",
+        "content/ko/ear/sentences.json",
+        "src/content/ear/ko-ear.json",
+        "content/reports/ear-source.json"
       ]
     }
   ]

@@ -155,6 +155,53 @@ describe("§69: the import graph makes tutor grading impossible", () => {
   });
 });
 
+describe("P5g: the ear lab stays beside the course", () => {
+  const all = (dir: string): string[] =>
+    readdirSync(dir).flatMap((name) => {
+      const path = join(dir, name);
+      return statSync(path).isDirectory() ? (name === "__tests__" || name === "__fixtures__" ? [] : all(path)) : /\.tsx?$/.test(name) ? [path] : [];
+    });
+  const importsOf = (file: string): string[] => [...readFileSync(file, "utf8").matchAll(/(?:from|import|require)\s*\(?\s*["']([^"']+)["']/g)].map((m) => m[1]!);
+  const isEar = (from: string) => /(^|\/)ear(\/|$)/.test(from);
+  /** They keep and move the results; none of them computes a review, a score, a trial or a level. */
+  const KEEPERS = /^src\/lib\/(ear\/|persistence\/|store\.ts$|backup\.ts$)/;
+
+  test("no other module of src/lib can read an ear result: not the schedule, XP, trials, exams or the level estimate", () => {
+    const files = all("src/lib").filter((f) => !KEEPERS.test(f));
+    expect(files.length).toBeGreaterThan(100);
+    expect(files.filter((f) => importsOf(f).some(isEar))).toEqual([]);
+  });
+
+  /** `state.ear`, `{ ear } = state`, `state["ear"]`, `pick<…, "ear">`: the ways to the slice that need no import. */
+  const readsEar = (source: string): boolean => {
+    const code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    return /\??\.\s*ear\b/.test(code) || /["'`]ear["'`]/.test(code) || /\{[^{}]*\bear\b[^{}]*\}\s*(?::[^=]+)?=/.test(code);
+  };
+
+  test("nor can one read it through the store", () => {
+    for (const code of ['Object.keys(useProgress.getState().ear.contrasts)', "const { ear, streak } = useProgress.getState();", "const { ear: e } = s;", 's["ear"]', "s?.ear", 'type P = Pick<ProgressState, "ear">;', "useProgress((s) => s\n  .ear)", "function f({ ear }: ProgressState = x) {}"]) {
+      expect({ code, reads: readsEar(code) }).toEqual({ code, reads: true });
+    }
+    for (const code of ["// s.ear is off limits", "year.earlier", 'from "../earth"', "const { year } = d;"]) expect({ code, reads: readsEar(code) }).toEqual({ code, reads: false });
+    const files = all("src/lib").filter((f) => !KEEPERS.test(f));
+    // Content and capability: that a course HAS an ear lab, not what somebody scored in it.
+    const names = new Set(["src/lib/course-profile.ts", "src/lib/content-registry.ts"]);
+    expect(files.filter((f) => !names.has(f) && readsEar(readFileSync(f, "utf8")))).toEqual([]);
+    for (const f of names) expect(/getState|ProgressState|useProgress/.test(readFileSync(f, "utf8"))).toBe(false);
+    // The screens and parts of a session, lesson, story, checkpoint or trial neither.
+    const screens = [...all("src/app"), ...all("src/components")].filter((f) => !/^src\/(app|components)\/ear\//.test(f) && readsEar(readFileSync(f, "utf8")));
+    // Today suggests it on one day a week; Practice asks only whether the course has one.
+    expect(screens.sort()).toEqual(["src/app/(tabs)/practice.tsx", "src/app/(tabs)/today.tsx"]);
+  });
+
+  test("the ear lab knows days, content and the seeded dice, and nothing that grades", () => {
+    const allowed = new Set(["../dates", "../review-builder", "../content-registry", "react", "react-native", "expo-audio"]);
+    for (const file of all("src/lib/ear")) {
+      expect({ file, other: importsOf(file).filter((from) => !from.startsWith("./") && !allowed.has(from)) }).toEqual({ file, other: [] });
+    }
+  });
+});
+
 describe("practice entries (§62-§63)", () => {
   test("writing practice serves only taught writing steps, capped and deterministic", () => {
     const pack = getPack("fr-en");

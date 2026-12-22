@@ -1,6 +1,6 @@
 /**
  * Bundled-audio size budget (P3f; total gate QC 2026-10-29b §2.2). Every
- * language's bundled speech (assets/audio/<lang> + assets/audio/<lang>-reception)
+ * language's bundled speech (assets/audio/<lang>, <lang>-reception, <lang>-ear)
  * must stay within a per-language budget, and the sum over all languages
  * within a total budget derived from the 150 MB phone APK:
  *
@@ -42,14 +42,17 @@ export function loadAudioBudget(rel = AUDIO_SIZE_BUDGET): AudioBudget {
   return { perLanguageBytes: positive(doc.perLanguageBytes, "perLanguageBytes"), totalBytes: positive(doc.totalBytes, "totalBytes") };
 }
 
-/** Per-language bundled audio under assets/audio (`<lang>` and `<lang>-reception` count together). */
+/** `ko`, `ko-reception` (listening, stories) and `ko-ear` (P5g ear lab) are one language and one budget. */
+export const languageOfAudioDir = (dir: string): string => dir.replace(/-(reception|ear)$/, "");
+
+/** Per-language bundled audio under assets/audio, every folder of a language together. */
 export function measureAudioSizes(audioRoot = safeResolve("assets/audio")): LanguageAudioSize[] {
   if (!existsSync(audioRoot)) return [];
   const byLang = new Map<string, LanguageAudioSize>();
   for (const dir of readdirSync(audioRoot).sort()) {
     const full = path.join(audioRoot, dir);
     if (!statSync(full).isDirectory()) continue;
-    const language = dir.replace(/-reception$/, "");
+    const language = languageOfAudioDir(dir);
     const row = byLang.get(language) ?? { language, files: 0, bytes: 0 };
     for (const f of readdirSync(full)) {
       if (!isAudioFile(f)) continue;

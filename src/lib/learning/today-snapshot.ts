@@ -7,7 +7,7 @@ import { todayRuleSteps } from "../grammar/practice";
 import { heldElsewhere } from "../bridge/other-courses";
 import { listenWordClipIndex } from "../reception/content";
 import { speakExerciseIndex } from "../speech/content";
-import { lookedUpWords } from "../stories/encounters";
+import { justLookedUp, lookedUpWords } from "../stories/encounters";
 import { assessmentFor, useProgress } from "../store";
 import { returning } from "../streak";
 import type { Pack } from "../types";
@@ -47,6 +47,7 @@ export function todayPlanOf(
     heldElsewhere: heldElsewhere(courseId),
     predictTrial: state.trials.predict,
     lookedUp: lookedUpWords(state.encounters ?? [], courseId, course?.cards, Date.now()),
+    justLookedUp: justLookedUp(state.encounters ?? [], courseId, Date.now()),
     confusion: confusionToContrast(state.reviewLog, courseId),
     // P5e: grammar rules wait while the learner finds the way back.
     ruleSteps: comeback ? undefined : todayRuleSteps({ courseId, cards: course?.cards, notes: state.grammar, now: Date.now() }),

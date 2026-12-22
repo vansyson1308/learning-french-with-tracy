@@ -122,6 +122,8 @@ export type TodayPlanInput = {
   predictTrial?: Trial;
   /** P5i: well-known words looked up in a story since their last review: asked first, due or not. */
   lookedUp?: readonly string[];
+  /** Due words looked up within the last hours: they wait in the backlog. */
+  justLookedUp?: ReadonlySet<string>;
   /** P5i: two look-alike words the learner mixed up twice: one more exercise with both (confusions.ts). */
   confusion?: Confusion | null;
   /** P5e: sentences of due grammar rules the learner keeps breaking (grammar/practice.ts). They are no word reviews. */
@@ -301,6 +303,8 @@ export function composeTodayFromSnapshot(args: {
   heldElsewhere?: ReadonlySet<string>;
   predictTrial?: Trial;
   lookedUp?: readonly string[];
+  /** Due words looked up within the last hours: they wait in the backlog. */
+  justLookedUp?: ReadonlySet<string>;
   confusion?: Confusion | null;
   ruleSteps?: readonly ExerciseStep[];
   day?: string;
@@ -329,6 +333,7 @@ export function composeTodayFromSnapshot(args: {
     heldElsewhere: args.heldElsewhere,
     predictTrial: args.predictTrial,
     lookedUp: args.lookedUp,
+    justLookedUp: args.justLookedUp,
     confusion: args.confusion,
     ruleSteps: args.ruleSteps,
     preset: args.preset,
@@ -471,6 +476,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
     const word = wordBySurface.get(due.surface);
     if (!word) continue; // unrenderable stays safely in the backlog
     const itemId = due.key.slice(0, due.key.lastIndexOf("|"));
+    if (input.justLookedUp?.has(itemId)) continue;
     warmupItems.push({ itemId, word });
   }
   for (const item of warmupItems) {

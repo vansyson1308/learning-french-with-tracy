@@ -64,6 +64,7 @@ function snapshotFromStore(): PersistedProgress {
     encounters: s.encounters,
     storyRecall: s.storyRecall,
     trials: s.trials,
+    ear: s.ear,
     grammar: s.grammar,
     courses: stripLearnerData({ courses: s.courses } as PersistedProgress).courses,
     activeDays: s.activeDays,

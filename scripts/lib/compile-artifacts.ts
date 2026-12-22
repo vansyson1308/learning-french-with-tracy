@@ -48,6 +48,7 @@ import { validateEnglishFields } from "./english-fields";
 import { validateCjkPoolReadings } from "./cjk-readings/pool";
 import { compileFormsFiles } from "./forms";
 import { compileBridgeFiles, validateBridge } from "./bridge";
+import { compileEarFiles, validateEar } from "./ear-lab";
 import { compileGrammarFile, hasTaxonomy, loadTaxonomy, validateGrammar } from "./grammar";
 import { compileHanVietFiles, validateHanViet } from "./hanviet";
 import { compileScriptPrimerFiles, validateScriptPrimers } from "./script-primer";
@@ -613,6 +614,8 @@ export function validateAllSources(): string[] {
   errors.push(...validateHanViet());
   // P5h: the bridge files: every Han word decided, links with notes, readings against Unihan.
   errors.push(...validateBridge());
+  // P5g: the ear lab: explanations, word pairs, and every committed clip against its contrast.
+  errors.push(...validateEar());
   // P5e: grammar rules: no detector may read a right sentence of its language as a mistake.
   errors.push(...validateGrammar(grammarCourses(packs).map(({ lang, courses }) => ({ lang, courseIds: courses.map((c) => c.courseId) }))));
   // P4b stage 4: every ja/zh/ko candidate-pool entry has a confirmed reading or a listed reason.
@@ -988,6 +991,8 @@ export function compileAllArtifacts(): CompiledArtifacts {
 
   // P5h: the bridge of each language (src/content/bridge/<lang>.json), read by its Vietnamese course's profile.
   files.push(...compileBridgeFiles());
+  // P5g: ear lab contrasts with enough clips (src/content/ear/<lang>-ear.json) and the report on all of them.
+  files.push(...compileEarFiles());
   // P5e: the grammar rules of each full course, with the learner's language resolved.
   for (const { lang, courses } of grammarCourses(loaded)) {
     const file = loadTaxonomy(lang);

@@ -32,6 +32,8 @@ import { examTracksFor } from "../../src/lib/exam/content";
 import { buildExamSectionSession, selectMockForm } from "../../src/lib/exam/engine";
 import { checkAnswer } from "../../src/lib/grading";
 import { lexemeMetaFor } from "../../src/lib/learning/lexicon-index";
+import { DIAGNOSTIC_TRIALS } from "../../src/lib/ear/checks";
+import { earContrasts } from "../../src/lib/ear/content";
 import { optionTestId, sessionResultTestId } from "../../src/lib/option-test-id";
 import { storyAudioSourceFor, storyFor, storyList } from "../../src/lib/stories/content";
 import { storyCheckLexemes } from "../../src/lib/stories/word-check";
@@ -349,6 +351,43 @@ export function storiesFlow(): { yaml: string; unsupported: string[] } {
   unsupported.push(...deviceVoice.unsupported);
   lines.push(...deviceVoice.lines, `- stopApp`, ``);
   return { yaml: lines.join("\n"), unsupported };
+}
+
+/**
+ * P5g: one contrast of the ear lab: the list, the short check (always the first spelling: nobody can hear in a script,
+ * and the check must not say right or wrong) and what follows it. Then back to the walk course.
+ */
+export function earFlow(courseId: string, contrastId: string): string {
+  return [
+    ...header(`Ear lab: the short check of ${contrastId} (${courseId}), to the explanation or "you hear it".`),
+    ...switchCourse(courseId),
+    ...openLink("ear"),
+    ...waitId("ear-screen"),
+    ...shot("ear-list"),
+    ...scrollTo(literal(`ear-contrast-${contrastId}`)),
+    ...tapId(literal(`ear-contrast-${contrastId}`)),
+    ...waitId("ear-contrast-screen"),
+    ...scrollTo("ear-start"),
+    ...tapId("ear-start"),
+    ...waitId("ear-question"),
+    ...tapId("ear-replay"),
+    ...shot("ear-question"),
+    ...Array.from({ length: DIAGNOSTIC_TRIALS }, () => tapId("ear-option-0")).flat(),
+    ...waitId("ear-explain-.*|ear-status"),
+    ...shot("ear-after-check"),
+    ...switchCourse(WALK_COURSE),
+    `- stopApp`,
+    ``,
+  ].join("\n");
+}
+
+/** The first contrast any shipped course offers; none before its clips are committed. */
+export function earWalk(): { courseId: string; contrastId: string } | null {
+  for (const { id } of ALL_COURSE_BUNDLES) {
+    const first = earContrasts(id)[0];
+    if (first) return { courseId: id, contrastId: first.id };
+  }
+  return null;
 }
 
 /** QC 2026-10-29b ?2.4: the course whose stories have no bundled audio (device voice). */
@@ -717,6 +756,8 @@ export function buildSuite(): { files: Record<string, string>; problems: string[
   const stories = storiesFlow();
   if (stories.unsupported.length) problems.push(`stories: not automatable — ${stories.unsupported.join(", ")}`);
   files["stories.yaml"] = stories.yaml;
+  const ear = earWalk();
+  if (ear) files["ear.yaml"] = earFlow(ear.courseId, ear.contrastId);
   files["speech-unavailable.yaml"] = speechUnavailableFlow();
   const exam = examMockFlow();
   if (exam.unsupported.length) problems.push(`exam mock: not automatable — ${exam.unsupported.join(", ")}`);

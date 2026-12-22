@@ -13,10 +13,12 @@ import { audioServiceStarts, maxPiid, sessionPlays } from "../device/audio-evide
 import { MIN_SENTENCES, playable, shadowPool } from "../../src/lib/shadowing/sentences";
 import { learnerSummary, rawWordCounts, seedRc3Envelope } from "../device/backup-tools";
 import { stageImport } from "../../src/lib/persistence/backup-core";
-import { APP_ID, asciiFold, buildSuite, literal, PICKER_LABELS, TODAY_REVIEW_MAX, todayReviewAnswers } from "../device/maestro-flows";
+import { APP_ID, asciiFold, buildSuite, earFlow, earWalk, literal, PICKER_LABELS, TODAY_REVIEW_MAX, todayReviewAnswers } from "../device/maestro-flows";
 import { optionTestId, sessionResultTestId } from "../../src/lib/option-test-id";
 
-const { files, problems } = buildSuite();
+const { files: suite, problems } = buildSuite();
+/** P5g: written for a contrast even while no course offers one, so the flow is checked before its clips arrive. */
+const files: Record<string, string> = { "ear.yaml": earFlow("ko-vi", "ko.s-ss"), ...suite };
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -42,6 +44,11 @@ describe("maestro suite", () => {
     ]) {
       expect(files[name]).toBeDefined();
     }
+  });
+
+  test("the ear lab is walked only when a shipped course offers a contrast", () => {
+    expect(suite["ear.yaml"] !== undefined).toBe(earWalk() !== null);
+    expect(files["ear.yaml"].match(/id: "ear-option-0"/g)).toHaveLength(12);
   });
 
   test("Today answers leading reviews by option id, then still demands a teach card (QC 2026-10-30)", () => {

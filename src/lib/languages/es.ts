@@ -101,6 +101,10 @@ export const es: LanguageRules = latinRules(
   {
     ...articleTable(["el", "la", "los", "las"]),
     negation: NEGATION,
+    agreement: {
+      words: ["sí", "si", "claro", "vale", "perfecto", "de acuerdo", "muy bien", "bueno"],
+      refusals: ["no puedo", "no quiero", "no voy", "no tengo tiempo", "no es posible", "imposible"],
+    },
     repair: REPAIR_PHRASES.es,
     numberToWords: spanishNumber,
     beforeNoun: {

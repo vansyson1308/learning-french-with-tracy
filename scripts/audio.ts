@@ -13,7 +13,10 @@
  * languages it generated into src/content/audio-manifest.ts (never the
  * whole manifest), re-blessing that language's baseline file.
  *
- * Subcommands (all take --lang <code>; --layer pack|reception|lexicon|all):
+ * P5g: --layer ear is the synthetic side of the ear lab (scripts/lib/ear-synth.ts). It has its own voices, folder and
+ * reports, is never part of "all", and has no canary: recon, then generate.
+ *
+ * Subcommands (all take --lang <code>; --layer pack|reception|lexicon|ear|all):
  *   download-list --mode recon|generate [--layer] [--courses a,b]
  *   recon         --downloads DIR [--layer] [--courses a,b]
  *   verify        --downloads DIR [--layer] [--courses a,b]
@@ -27,7 +30,7 @@
  *   qa            --plan FILE --outdir DIR --report FILE [--asr FILE] [--strict true]
  *   owner-checklist --report FILE   (clips still flagged after a re-synthesis, for plan/OWNER-FINAL-CHECKLIST.md)
  *   select        --report FILE [--layer] [--courses a,b]
- *   apply         --plan FILE --outdir DIR [--sfx DIR]
+ *   apply         --plan FILE --outdir DIR [--sfx DIR] [--asr FILE]   (--asr: layer ear)
  *   baseline      --write
  */
 
@@ -37,6 +40,8 @@ import path from "path";
 import { listeningSchema, storiesSchema } from "../content/schema";
 
 import { writeLanguageBaseline, writeManifestBaseline, writeSfxBaseline } from "./lib/audio";
+import { clipsPath, earAssetsDir, loadContrasts } from "./lib/ear-lab";
+import { asPipelineVoice, earPlan, earPlanProblems, earVoicesPath, judgedClips, loadEarVoices, type EarPlanClip, type EarVoices } from "./lib/ear-synth";
 import { buildPlugin } from "./lib/languages";
 import { licenseGate, packAssetKey, parseModelCard, registryLicenseFor, sfxScript, sha256File, technicalQa, type TechnicalQa } from "./lib/piper-audio";
 import { courseRolesFor, loadPacks, readJson } from "./lib/pipeline";
@@ -65,7 +70,7 @@ const AUDIO_MANIFEST_TS = path.join(ROOT, "src/content/audio-manifest.ts");
 const MODEL_CARDS_DIR = path.join(ROOT, "content/audio/model-cards");
 const REPORTS_DIR = path.join(ROOT, "content/reports");
 
-type Layer = "pack" | "reception" | "lexicon" | "all";
+type Layer = "pack" | "reception" | "lexicon" | "ear" | "all";
 
 type GeneratedCourse = { policy: "generated"; language: string; voiceId: string | null; candidates: string[]; voiceCast?: { A: string | null; B: string | null } };
 type DeviceTtsCourse = { policy: "device-tts"; language: string; reason: string; candidates?: string[]; voiceCast?: { A: string | null; B: string | null } };
@@ -103,7 +108,7 @@ type VoiceCasts = {
 
 export type PlanClip = {
   clipId: string;
-  layer: "pack" | "lexicon" | "reception";
+  layer: "pack" | "lexicon" | "reception" | "ear";
   courseId: string | null;
   language: string;
   text: string;
@@ -130,7 +135,7 @@ const DRY_RUN = process.argv.includes("--dry-run");
 const LANG = arg("lang") ?? "fr";
 if (!/^[a-z]{2,3}$/.test(LANG)) fail(`--lang must be a language code, got "${LANG}"`);
 const LAYER = (arg("layer") ?? "all") as Layer;
-if (!["pack", "reception", "lexicon", "all"].includes(LAYER)) fail(`--layer must be pack|reception|lexicon|all`);
+if (!["pack", "reception", "lexicon", "ear", "all"].includes(LAYER)) fail(`--layer must be pack|reception|lexicon|ear|all`);
 const RECEPTION_DIR = path.join(ROOT, `content/${LANG}/reception`);
 const RECEPTION_MANIFEST_PATH = path.join(RECEPTION_DIR, "audio-source-manifest.json");
 const CANARY_PATH = path.join(RECEPTION_DIR, "audio-canary.json");
@@ -140,6 +145,8 @@ const STORIES_PATH = path.join(ROOT, `content/${LANG}/stories/stories.json`);
 const engines: EnginesDoc = loadEngines();
 const wantsPack = LAYER === "pack" || LAYER === "all" || LAYER === "lexicon";
 const wantsReception = LAYER === "reception" || LAYER === "all";
+/** Only when asked for: the clips of the ear lab never change with a run of the course audio. */
+const wantsEar = LAYER === "ear";
 
 function loadPackManifest(): PackManifest {
   const m = JSON.parse(readFileSync(PACK_MANIFEST_PATH, "utf8")) as PackManifest;
@@ -155,6 +162,9 @@ function loadReceptionManifest(): ReceptionManifest | null {
 }
 function saveReceptionManifest(m: ReceptionManifest) {
   writeFileSync(RECEPTION_MANIFEST_PATH, `${JSON.stringify(m, null, 2)}\n`);
+}
+function saveEarVoices(doc: EarVoices) {
+  writeFileSync(path.join(ROOT, earVoicesPath(LANG)), `${JSON.stringify(doc, null, 2)}\n`);
 }
 function loadCasts(): VoiceCasts {
   return JSON.parse(readFileSync(CASTS_PATH, "utf8")) as VoiceCasts;
@@ -248,6 +258,7 @@ function voicesInScope(mode: "recon" | "generate", courses?: string): Voice[] {
     const r = loadReceptionManifest();
     if (r) for (const v of r.voices) out.set(v.id, v);
   }
+  if (wantsEar) for (const v of loadEarVoices(LANG)?.voices ?? fail(`${LANG}: no ${earVoicesPath(LANG)}`)) out.set(v.id, asPipelineVoice(v));
   return [...out.values()];
 }
 
@@ -319,9 +330,21 @@ function recon(downloads: string, courses?: string) {
       saveReceptionManifest(r);
     }
   }
+  if (wantsEar) {
+    const doc = loadEarVoices(LANG) ?? fail(`${LANG}: no ${earVoicesPath(LANG)}`);
+    for (const v of doc.voices) {
+      const voice = asPipelineVoice(v);
+      const selected = voice.status === "selected";
+      pinFiles(voice, downloads, true);
+      report.push(gateVoice(voice, downloads));
+      if (voice.status === "excluded") fail(`${voice.id}: an ear lab voice failed the licence gate — ${voice.gateReason}`);
+      if (selected) voice.status = "selected";
+    }
+    saveEarVoices(doc);
+  }
   mkdirSync(reportsDirFor(), { recursive: true });
-  writeFileSync(path.join(reportsDirFor(), "audio-recon.json"), `${JSON.stringify({ generator: "scripts/audio.ts recon", language: LANG, layers: LAYER, engines: Object.fromEntries(Object.entries(engines.engines).map(([k, v]) => [k, { pinnedVersion: (v as { pinnedVersion?: string }).pinnedVersion ?? (v as { pinnedCommit?: string }).pinnedCommit }])), voices: report }, null, 2)}\n`);
-  console.log(`recon complete (${LANG}): pins written, cards under content/audio/model-cards/${LANG}/, report at ${path.relative(ROOT, reportsDirFor())}/audio-recon.json`);
+  writeFileSync(path.join(reportsDirFor(), `audio-recon${wantsEar ? "-ear" : ""}.json`), `${JSON.stringify({ generator: "scripts/audio.ts recon", language: LANG, layers: LAYER, engines: Object.fromEntries(Object.entries(engines.engines).map(([k, v]) => [k, { pinnedVersion: (v as { pinnedVersion?: string }).pinnedVersion ?? (v as { pinnedCommit?: string }).pinnedCommit }])), voices: report }, null, 2)}\n`);
+  console.log(`recon complete (${LANG}): pins written, cards under content/audio/model-cards/${LANG}/, report in ${path.relative(ROOT, reportsDirFor())}/`);
 }
 
 function verify(downloads: string, courses?: string) {
@@ -505,7 +528,17 @@ function plan(mode: "canary" | "generate", out: string | undefined, courses?: st
       }
     } else if (LAYER === "reception") problems.push(`no reception voice manifest for ${LANG}`);
   }
-  if (resynthesis !== null && mode === "generate") {
+  // ---- ear lab layer (content/<lang>/ear/contrasts.json + voices.json) ----
+  if (wantsEar) {
+    if (mode === "canary") problems.push(`${LANG}: the ear layer has no canary; run recon, then generate`);
+    problems.push(...earPlanProblems(LANG));
+    const voices = loadEarVoices(LANG);
+    if (problems.length === 0 && voices) {
+      layers.push("ear");
+      clips.push(...earPlan(LANG, loadContrasts(LANG), voices, engines.encoding));
+    }
+  }
+  if (resynthesis !== null && mode === "generate" && !wantsEar) {
     const planned = clips.filter((c) => c.synthesis);
     const engineOf = new Map(allVoices().map((v) => [v.id, v.engine]));
     for (const c of planned) for (const s of c.segments) if (engineOf.get(s.voiceId) !== "piper") problems.push(`resynthesis: ${c.clipId} uses ${s.voiceId} (${engineOf.get(s.voiceId) ?? "unknown"}), only Piper voices take a noise scale`);
@@ -544,6 +577,8 @@ function allVoices(): Voice[] {
   if (existsSync(PACK_MANIFEST_PATH)) out.push(...loadPackManifest().voices);
   const r = loadReceptionManifest();
   if (r) out.push(...r.voices);
+  // Last, so that the pins of its own file count for the ear layer.
+  if (wantsEar) out.push(...(loadEarVoices(LANG)?.voices ?? []).map(asPipelineVoice));
   return out;
 }
 
@@ -646,7 +681,7 @@ function qa(planPath: string, outdir: string, reportPath: string, asrPath?: stri
   const codecOf = new Map(doc.clips.map((c) => [c.clipId, c.codec]));
   const assetPathOf = (clipId: string) => {
     const r = keyOf.get(clipId);
-    return r ? `assets/audio/${LANG}${r.layer === "reception" ? "-reception" : ""}/${assetFileName(r.assetKey, codecOf.get(clipId))}` : undefined;
+    return r ? `assets/audio/${LANG}${r.layer === "reception" || r.layer === "ear" ? `-${r.layer}` : ""}/${assetFileName(r.assetKey, codecOf.get(clipId))}` : undefined;
   };
   writeFileSync(
     reportPath,
@@ -942,10 +977,50 @@ function dedupeManifest() {
   console.log(`audio manifest: ${merged.entries.length} entries`);
 }
 
-function apply(planPath: string, outdir: string, sfxDir?: string) {
+/** P5g: the synthetic clips of the ear lab: files, clip list with what the recogniser heard, voices, attribution. */
+function applyEar(doc: PlanDoc, outdir: string, asrPath: string | undefined) {
+  if (!asrPath) fail("the ear layer needs --asr: a clip heard as the other word must not ship");
+  const asr = JSON.parse(readFileSync(asrPath, "utf8")) as Record<string, { text: string; wer: number }>;
+  const plan = doc.clips as unknown as EarPlanClip[];
+  const voices = loadEarVoices(LANG) ?? fail(`${LANG}: no ${earVoicesPath(LANG)}`);
+  const registryId = (id: string) => `kokoro-voice-${id.replace(/^kokoro-/, "")}`;
+  const measured = (clip: EarPlanClip) => {
+    const t = technicalQa(path.join(outdir, assetFileName(clip.assetKey, clip.codec)), clip.text, LANG, doc.charsPerSecBand, {});
+    return { durationSec: t.durationSec, bytes: t.bytes, heard: asr[clip.clipId]?.text ?? null };
+  };
+  const { clips, dropped } = judgedClips(LANG, plan, measured, voices.voices.map((v) => registryId(v.id)));
+  const dir = path.join(ROOT, earAssetsDir(LANG));
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  for (const c of clips.clips) copyFileSync(path.join(outdir, `${c.key}.opus`), path.join(dir, `${c.key}.opus`));
+  writeFileSync(path.join(ROOT, clipsPath(LANG)), `${JSON.stringify(clips, null, 2)}\n`);
+  const registry = JSON.parse(readFileSync(REGISTRY_PATH, "utf8")) as { sources: { id: string; covers: string[] }[] };
+  for (const v of voices.voices) {
+    const licence = registryLicenseFor(v.gateReason?.replace(/^matched /, "") ?? "");
+    if (!licence) fail(`${v.id}: cannot map licence gate match to a registry licence`);
+    const existing = registry.sources.find((s) => s.id === registryId(v.id));
+    if (existing) existing.covers = [...new Set([...existing.covers, `${earAssetsDir(LANG)}/`])];
+    else {
+      const entry = registryEntryFor(asPipelineVoice(v), licence, `the ear lab (${LANG})`, { meanWer: 0, clips: 0, technicalFailures: 0 }, new Date().toISOString().slice(0, 10));
+      registry.sources.push({ ...entry, covers: [`${earAssetsDir(LANG)}/`, ...entry.covers.slice(1)], notes: "P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed." } as (typeof registry.sources)[number]);
+    }
+    v.status = "selected";
+  }
+  writeFileSync(REGISTRY_PATH, `${JSON.stringify(registry, null, 2)}\n`);
+  saveEarVoices(voices);
+  writeAudioSizeReport();
+  writeLanguageBaseline(LANG);
+  writeManifestBaseline();
+  const heard = clips.clips.filter((c) => c.heard === "target").length;
+  console.log(`applied ${clips.clips.length} ear clips for ${LANG}: the recogniser heard ${heard} as the word asked, ${clips.clips.length - heard} as neither word; ${dropped.length} heard as the other word and dropped with their partner`);
+  for (const id of dropped) console.log(`  dropped ${id}`);
+}
+
+function apply(planPath: string, outdir: string, sfxDir?: string, asrPath?: string) {
   const doc = loadPlan(planPath);
   if (doc.mode !== "generate") fail("apply needs a generate plan");
   for (const clip of doc.clips) if (!existsSync(path.join(outdir, assetFileName(clip.assetKey, clip.codec)))) fail(`missing synthesized clip for ${clip.clipId}`);
+  if (doc.layers.includes("ear")) return applyEar(doc, outdir, asrPath);
   const m = loadPackManifest();
   const languageCourseIds = new Set(Object.entries(m.courses).filter(([, c]) => c.language === LANG).map(([id]) => id));
   const packClips = doc.clips.filter((c) => c.layer !== "reception");
@@ -1039,7 +1114,7 @@ else if (cmd === "tech-qa") techQa(arg("plan") ?? fail("--plan required"), arg("
 else if (cmd === "asr-cache") asrCache(process.argv[3] ?? "");
 else if (cmd === "owner-checklist") ownerChecklist(arg("report") ?? fail("--report required"));
 else if (cmd === "select") select(arg("report") ?? fail("--report required"), arg("courses"));
-else if (cmd === "apply") apply(arg("plan") ?? fail("--plan required"), arg("outdir") ?? fail("--outdir required"), arg("sfx"));
+else if (cmd === "apply") apply(arg("plan") ?? fail("--plan required"), arg("outdir") ?? fail("--outdir required"), arg("sfx"), arg("asr"));
 else if (cmd === "manifest-dedupe") dedupeManifest();
 else if (cmd === "engines-needed") {
   const voices = voicesInScope((arg("mode") ?? "generate") as "recon" | "generate", arg("courses"));

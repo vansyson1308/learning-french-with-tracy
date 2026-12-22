@@ -44,6 +44,10 @@ export const fr: LanguageRules = latinRules(
   {
     ...ARTICLES,
     negation: NEGATION,
+    agreement: {
+      words: ["oui", "d'accord", "super", "parfait", "ça va", "bien sûr", "volontiers", "avec plaisir"],
+      refusals: ["je ne peux pas", "je peux pas", "je ne veux pas", "je veux pas", "je ne viens pas", "je viens pas", "je n'ai pas le temps", "j'ai pas le temps", "ce n'est pas possible", "c'est pas possible", "impossible"],
+    },
     numberToWords: (value) => frenchNumber(value).traditional,
     beforeNoun: {
       clear: ["un", "une", "des", "du", "au", "aux", "cet", "cette", "ces", "mon", "ton", "son", "ma", "ta", "sa", "mes", "tes", "ses", "notre", "votre", "nos", "vos", "leurs"],

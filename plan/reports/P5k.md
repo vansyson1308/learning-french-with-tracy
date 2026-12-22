@@ -8,7 +8,7 @@ Branch `phase-5/fr-delf`. Track `content/fr/exam/delf-a1.json`, written by `cont
 | Official format read (2026-12-22) | done |
 | Track, two forms, practice bank | done |
 | Engine additions, tests, guides | done |
-| Audio: 75 new recordings | **not run**; texts are final. Voice A is Kokoro, so the pin of `fix/kokoro-torch` is merged here |
+| Audio: 75 new recordings | in, by runs 51084502476, 51098028470 and 51102486114. The recogniser's text of every new clip was read: three clips went on with made-up words and one lost its last two sentences; all four were made again and are right. No person has listened |
 | Review | four passes by other agents, 172 findings, 167 carried out, 5 declined; the changes after the last pass and the audit sample are **not yet read by a second agent**; no native speaker |
 | Pull request | not opened |
 
@@ -71,6 +71,8 @@ A script compared every changed JSON file with `main`: records are added, none i
 
 ## Limits
 `release/KNOWN_LIMITATIONS.md`, entry "DELF A1 practice".
+
+The older recording `fr.clip.a1cap_cinema` has "vingt heures" said without liaison by the same voice. It is understood as 20 heures and was left; make it again with the next change of French audio.
 
 ## Gates (local, before the audio run)
 - `gates.sh quick`: all green. Integration tests: 169 of 169. `content:validate`: passes with `LFT_AUDIO_PENDING=fr`, which defers 74 missing-audio errors.

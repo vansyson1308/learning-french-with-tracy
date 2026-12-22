@@ -21,7 +21,7 @@ import type { ExerciseStep, SessionDefinition } from "../session/types";
 import { useProgress } from "../store";
 import { STORY_BANDS } from "../stories/bands";
 import { storyList } from "../stories/content";
-import { appendEncounters, ENCOUNTERS_MAX, inTextEvidence, lookedUpWords, sentenceRanges, storiesReadLately, type Encounter, type InTextAnswer, type PassiveEncounter } from "../stories/encounters";
+import { appendEncounters, ENCOUNTERS_MAX, inTextEvidence, justLookedUp, lookedUpWords, sentenceRanges, storiesReadLately, type Encounter, type InTextAnswer, type PassiveEncounter } from "../stories/encounters";
 import { sentenceFor } from "../stories/other-sentence";
 import { initialStoryPlayback, storyPlaybackReducer } from "../stories/playback";
 import { initialReadAlong, readAlongCommand, readAlongReducer } from "../stories/read-along";
@@ -315,6 +315,12 @@ describe("Today asks a well-known word that was looked up", () => {
     const due = warm(compose([ids[2]!]));
     expect(due[0]).toBe(ids[2]!);
     expect(new Set(due).size).toBe(due.length);
+    // Looked up an hour ago, a due word waits: the answer was just on the screen.
+    const first = warm(compose())[0]!;
+    const tapped = [{ kind: "gloss-tap", courseId: C, lexeme: first, story: "s", at: NOW - 3_600_000 }] as Encounter[];
+    const waiting = composeTodayFromSnapshot({ courseId: C, pack, completedLessons: {}, cards, preset: "regular", lexiconWords: syllabusWords(C), now: NOW, day: "2026-12-22", justLookedUp: justLookedUp(tapped, C, NOW) });
+    expect(warm(waiting)).not.toContain(first);
+    expect([...justLookedUp(tapped, C, NOW + 20 * 3_600_000)]).toEqual([]);
   });
 });
 

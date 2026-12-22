@@ -271,6 +271,10 @@ export function createJapaneseRules(lexicon?: CourseLexicon): LanguageRules {
     ttsLocale: "ja-JP",
     recognitionLocale: "ja-JP",
     negation: NEGATION,
+    agreement: {
+      words: ["はい", "ええ", "うん", "いい", "そう", "大丈夫", "大丈夫です"],
+      refusals: ["食べません", "食べられません", "行きません", "行けません", "できません", "しません", "来ません", "来られません", "会えません", "だめです", "無理です"],
+    },
     articleCue: () => undefined,
     splitArticle: (surface) => ({ bare: surface }),
     numberToWords: japaneseNumber,
