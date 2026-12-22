@@ -8419,6 +8419,32 @@
         "rate": 1
       },
       "use": "exam"
+    },
+    {
+      "id": "ko.clip.cp3_dict_close",
+      "kind": "announcement",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "문을 닫으세요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.listening.announcements"
+      ],
+      "lexemeRefs": [
+        "ko:w:mun",
+        "ko:w:datda"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
     }
   ]
 }

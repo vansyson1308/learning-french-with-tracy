@@ -276,7 +276,8 @@
     "ko.clip.topik_b_l5_05",
     "ko.clip.topik_b_l5_06",
     "ko.clip.topik_b_l5_07",
-    "ko.clip.topik_b_l5_08"
+    "ko.clip.topik_b_l5_08",
+    "ko.clip.cp3_dict_close"
   ],
   "byId": {
     "ko.clip.uf_nalssi": {
@@ -7800,6 +7801,29 @@
         "rate": 1
       },
       "assetKey": "98758fb0e82f01a319e3",
+      "durationSec": null
+    },
+    "ko.clip.cp3_dict_close": {
+      "id": "ko.clip.cp3_dict_close",
+      "kind": "announcement",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "문을 닫으세요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.listening.announcements"
+      ],
+      "lexemeRefs": [
+        "ko:w:mun",
+        "ko:w:datda"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "ab40652a5548888b2b60",
       "durationSec": null
     }
   }

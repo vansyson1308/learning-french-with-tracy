@@ -1606,6 +1606,23 @@
           "essential": true
         },
         {
+          "id": "ko.cpi.s3.dict_door",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "dictation",
+            "id": "ko-cpx-s3-dict_door",
+            "clipId": "ko.clip.cp3_dict_close",
+            "answer": "문을 닫으세요.",
+            "alternatives": [
+              "문을닫으세요."
+            ]
+          },
+          "objectiveTargets": [
+            "ko.obj.listening.announcements"
+          ],
+          "essential": true
+        },
+        {
           "id": "ko.cpi.s3.word_bus",
           "itemVersion": 1,
           "exercise": {
@@ -2557,9 +2574,9 @@
           "itemIds": [
             "ko.cpi.s3.dict_work",
             "ko.cpi.s3.word_bus",
-            "ko.cpi.s3.ann_helmet",
-            "ko.cpi.s3.ann_bus",
-            "ko.cpi.s3.ann_floor",
+            "ko.cpi.s3.dict_door",
+            "ko.cpi.s3.ann_train",
+            "ko.cpi.s3.ann_mart",
             "ko.cpi.s3.info_price",
             "ko.cpi.s3.info_party",
             "ko.cpi.s3.dlg_drink",
@@ -2580,8 +2597,9 @@
           "itemIds": [
             "ko.cpi.s3.dict_station",
             "ko.cpi.s3.word_milk",
-            "ko.cpi.s3.ann_train",
-            "ko.cpi.s3.ann_mart",
+            "ko.cpi.s3.ann_helmet",
+            "ko.cpi.s3.ann_bus",
+            "ko.cpi.s3.ann_floor",
             "ko.cpi.s3.info_class",
             "ko.cpi.s3.info_meeting",
             "ko.cpi.s3.dlg_live",

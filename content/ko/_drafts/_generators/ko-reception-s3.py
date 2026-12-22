@@ -162,6 +162,7 @@ CLIPS += [
  C("cp3_dict_work", "message", A("매일 공장에서 일해요."), [FW], 1),
  C("cp3_dict_station", "message", B("역은 가까워요."), [FW], 1),
  C("cp3_dict_door", "announcement", A("안전모를 쓰세요."), [ANN], 1),
+ C("cp3_dict_close", "announcement", B("문을 닫으세요."), [ANN], 1),
  # Capstone: 4 listening items across two forms. Placement: 3.
  C("a1cap_bank", "factual", A("은행은 아홉 시에 문을 열어요."), [INFO, NUM], 2),
  C("a1cap_bus", "announcement", B("5번 버스는 병원 앞에 섭니다."), [ANN, INFO, NUM], 2),

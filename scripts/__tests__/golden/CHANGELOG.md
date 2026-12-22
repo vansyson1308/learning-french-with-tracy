@@ -1488,3 +1488,42 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — P4e ko-vi: D-10 pass 1 fixes to lessons, stories, checkpoints and exam; one announcement dictation in checkpoint 3
+
+- compile: changed  content/hanviet/REVIEW.md
+- compile: changed  content/ko/primer/REVIEW.md
+- compile: changed  content/reports/ko/cefr-claim-gate.json
+- compile: changed  content/reports/ko/checkpoint-coverage.json
+- compile: changed  content/reports/ko/context-coverage.json
+- compile: changed  content/reports/ko/course-objective-coverage.json
+- compile: changed  content/reports/ko/lexicon-quality.json
+- compile: changed  content/reports/ko/lexicon-source-audit.json
+- compile: changed  content/reports/ko/placement-coverage.json
+- compile: changed  content/reports/ko/reception-audio-census.json
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-objectives.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/concepts/ko-concepts.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/exam/ko-exam-tracks.json
+- compile: changed  src/content/ids/ko.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/ko-daily.json
+- compile: changed  src/content/lexicon/ko-en-index.json
+- compile: changed  src/content/lexicon/ko-en-web-fallback.json
+- compile: changed  src/content/lexicon/ko-index.json
+- compile: changed  src/content/lexicon/ko-web-fallback.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/primer/ko.json
+- compile: changed  src/content/reception/ko-listening.json
+- compile: changed  src/content/reception/ko-reading.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/stories/ko-stories.json
+- compile: changed  src/content/writing/ko-writing.json
+- compile: new      lexicon-db:ko-en:ko-en-lexicon-v3-35f4fac7dbfb88d0.db
+- compile: new      lexicon-db:ko:ko-lexicon-v3-3070525450929ed0.db
+- compile: missing  lexicon-db:ko-en:ko-en-lexicon-v3-b583f092bc93f588.db
+- compile: missing  lexicon-db:ko:ko-lexicon-v3-c6707f097d5bd0f1.db

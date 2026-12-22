@@ -276,6 +276,7 @@ RM, RN, RT, RQ = O("reading.short_messages"), O("reading.notices_info"), O("read
 s3 = items("s3", [
  ("dict_work", (dict_("cp3_dict_work"), LF)),
  ("dict_station", (dict_("cp3_dict_station"), LF)),
+ ("dict_door", (dict_("cp3_dict_close"), LA)),
  ("word_bus", (lc("cp3_word_bus", "Bạn nghe thấy gì?", "xe buýt", ["tàu điện", "xe đạp", "máy bay"]), LF)),
  ("word_milk", (lc("cp3_word_milk", "Bạn nghe thấy gì?", "sữa", ["nước", "trà", "cà phê"]), LF)),
  ("ann_helmet", (lc("cp3_dict_door", "Bạn phải làm gì?", "đội mũ bảo hộ", ["đeo găng tay", "tắt máy", "rửa tay"]), LA)),
