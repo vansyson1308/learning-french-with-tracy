@@ -40,7 +40,7 @@ cat content/pt/_drafts/lessons/parts/s[1-6].jsonl > content/pt/_drafts/lessons/O
 rm -f content/pt/_drafts/{checkpoints,placement}/OUTPUT.jsonl
 python3 -I "$G/pt-assessment.py" .
 # The exam track with its own inputs.
-python3 -I "$G/pt-exam-acesso.py" .
+python3 -I "$G/pt-exam-a1.py" .
 for step in readings listening speech writing scenarios lessons checkpoints placement exam; do ingest "$step"; done
 bun scripts/course-draft.ts syllabus --target pt
 python3 -I "$G/pt-lex.py" . split

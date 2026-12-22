@@ -176,9 +176,15 @@ class Index:
         # Names written with a capital inside a sentence are no words of the course (São Paulo, Rua das Flores, Lia).
         raw = [(m.group(), re.search(r"(^|[.!?:;|(\"“—–/])\s*$", text[:m.start()]) is not None) for m in re.finditer(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+", text)]
         names = {k for k, (w, starts) in enumerate(raw) if w[0].isupper() and (not starts and not any(self.lex[s]["lookupForm"][:1].isupper() for s in self.forms.get(w.lower(), ()))
-                 or w == "São" and k + 1 < len(raw) and raw[k + 1][0][0].isupper())}
+                 or w == "Caio" or w == "São" and k + 1 < len(raw) and raw[k + 1][0][0].isupper())}
         toks, out, i = [w.lower() for w, _ in raw], set(), 0
         while i < len(toks):
+            # "de segunda a sábado", "na segunda": the day, not the ordinal ("na segunda aula").
+            day = {"segunda": "segunda-feira", "terça": "terca-feira", "quarta": "quarta-feira", "quinta": "quinta-feira", "sexta": "sexta-feira"}.get(toks[i])
+            if day in self.lex and (i and toks[i - 1] in ("de", "na", "até", "a", "à", "toda", "nesta", "e", "ou") and (i + 1 == len(toks) or toks[i + 1] in ("a", "à", "às", "e", "ou", "até", "de", "eu", "não", "tem", "vou")) or toks[i + 1:i + 2] == ["a"] and toks[i + 2:i + 3] in (["sexta"], ["sábado"], ["domingo"], ["quinta"])):
+                out.add(day)
+                i += 1
+                continue
             n = next((n for n in range(6, 1, -1) if tuple(toks[i:i + n]) in self.runs), 0)
             if n:
                 out.add(self.runs[tuple(toks[i:i + n])])

@@ -11,10 +11,10 @@ Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or 
 | Units | 6 sections, 27 units, 108 lessons, guidebooks in Vietnamese; syllabus of 864 A1 lexemes by unit | `pt-units.py` |
 | Concept cards | 20 cards, each shown by a lesson; 36 paradigm tables | `pt-concepts.py` |
 | Lessons | 108 lessons, 1,307 exercises. All 864 A1 lexemes are taught, with their meaning shown, and met at least twice | `pt_lesson_lib.py`, `pt_text.py`, `pt-lessons-s1…s6.py`; proof and gate: `pt-lessons-check.py` |
-| Reception and production | 29 readings, 288 clips, 56 speech items, 37 writing tasks, 22 conversations (exam included) | `pt-reception-s3.py`, `pt-speech-s4.py`, `pt-writing-s5.py`, `pt-scenarios-s6.py`, `pt-assessment.py`, `pt-exam-acesso.py` |
+| Reception and production | 29 readings, 288 clips, 56 speech items, 37 writing tasks, 22 conversations (exam included) | `pt-reception-s3.py`, `pt-speech-s4.py`, `pt-writing-s5.py`, `pt-scenarios-s6.py`, `pt-assessment.py`, `pt-exam-a1.py` |
 | Checkpoints and placement | 6 checkpoints and the capstone, two forms each; 25 placement items in 4 stages | `pt-assessment.py` |
 | Stories | 41 original stories, 615 sentences: 6 micro, 6 A1-1, 15 A1-2, 14 A2-1; at least 95 % known words in each | `stories-*.txt`, `pt-stories.py` |
-| Exam track | ACESSO, two forms of 25 items that share nothing, `formatFidelity: "partial"` | `pt-exam-acesso.py`, `_drafts/exam/FORMAT-SOURCES.md` |
+| Exam track | `pt.exam.a1_brasil`, "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)": the structure of ACESSO, two forms of 25 items that share nothing, `formatFidelity: "partial"` | `pt-exam-a1.py`, `_drafts/exam/FORMAT-SOURCES.md` |
 | Answers | 6,301 right and wrong answers of every graded type, run through the app's graders | `_drafts/review/answers/*.jsonl`, `scripts/__tests__/pt-answers.test.ts` |
 
 `course-draft validate --target pt` lists only what promotion and the audio run clear: clips without audio and generated files that do not exist yet.

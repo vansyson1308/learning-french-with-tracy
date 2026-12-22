@@ -2519,6 +2519,8 @@ export const examTrackSchema = (lang: string) =>
      */
     formatFidelity: z.enum(["full", "partial"]).optional(),
     title: nativeText(),
+    /** One or two sentences for the Practice card, in place of the usual line: what a learner must know before opening the track. */
+    cardNote: nativeText().optional(),
     description: nativeText(),
     formatSource: z.strictObject({
       publisher: z.string().min(2),

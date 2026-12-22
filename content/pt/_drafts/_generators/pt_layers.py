@@ -64,14 +64,16 @@ def surface_ids(slugs):
 # ---- what a free answer has to hold, shared by the lessons and the checks
 VIETNAM = ["Vietnã", "Vietnam", "Vietname", "Viet Nam"]
 # "I am from Vietnam": the country in any spelling and a word that makes it one's origin; living there is another sentence.
-FROM = [VIETNAM + ["vietnamita"], ["sou", "venho", "vim", "nasci", "meu país é", "vietnamita"]]
+# "Falo vietnamita" and "sou casada com um vietnamita" say something else.
+CITIZEN = ["sou vietnamita", "nacionalidade é vietnamita", "nacionalidade vietnamita", "somos vietnamitas"]
+FROM = [VIETNAM + CITIZEN, ["sou", "venho", "vim", "nasci", "meu país é", "país é", "nacionalidade", "origem é"]]
 FROM_NO = [f"{v} no {c}" for v in ("moro", "vivo", "trabalho", "morava") for c in VIETNAM]
 THANKS = ["brigado", "brigada", "agradecido", "agradecida", "obrigado", "obrigada", "valeu", "agradeço", "obrigadão"]
 # Saying yes to an offer.
 ACCEPT = ["quero", "sim", "claro", "com certeza", "prazer", "aceito", "adoraria", "gostaria", "pode ser", "vamos", "posso", "está bem", "está bom", "tá bom", "tá bem", "tudo bem", "ótimo", "ótima", "legal", "boa ideia", "que bom", "beleza", "eu vou", "vou sim", "combinado", "perfeito", "bora", "por que não"]
 # Saying goodbye; the forms with a day are the item's own.
-GOODBYE = ["tchau", "até logo", "até mais", "até a próxima", "até breve", "até já", "vejo você", "te vejo", "a gente se vê", "nos vemos", "adeus", "falou", "tenha um", "tenham um", "tenha uma", "tenham uma", "fui"]
-CARD = ["cartão", "débito", "crédito"]
+GOODBYE = ["tchau", "até logo", "até mais", "até a próxima", "até a volta", "até a próxima semana", "até semana que vem", "até a semana que vem", "um beijão", "um abração", "fico à sua espera", "fico à tua espera", "saudades", "saudade", "até breve", "até já", "vejo você", "te vejo", "a gente se vê", "nos vemos", "adeus", "falou", "tenha um", "tenham um", "tenha uma", "tenham uma", "fui"]
+CARD = ["cartão", "débito", "crédito", "maquininha", "maquininha de cartão", "multibanco"]
 MINUTES = ["meia", "um quarto", "cinco", "dez", "quinze", "vinte", "trinta", "quarenta", "quarenta e cinco", "cinquenta"]
 
 
@@ -162,8 +164,8 @@ def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(),
 
 
 # ---- writing
-GREET = ["fala", "opa", "oi", "olá", "bom dia", "boa tarde", "boa noite", "caro", "cara", "querido", "querida", "prezado", "prezada", "e aí"]
-CLOSE = [f"até {d}" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + [f"até {d} feira" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + ["a gente se vê", "nos vemos", "nos vemos lá", "te vejo lá", "tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "abração", "beijão", "beijinho", "beijinhos", "bjs", "bj", "abs", "saudações", "cumprimentos", "com carinho", "te espero", "espero você", "espero por você", "nos falamos", "a gente se fala", "até a próxima", "fica bem", "fique bem", "se cuida", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "valeu", "atenciosamente", "cordialmente"]
+GREET = ["fala", "opa", "oi", "oii", "oiii", "oie", "alô", "salve", "olá", "bom dia", "boa tarde", "boa noite", "caro", "cara", "querido", "querida", "prezado", "prezada", "e aí"]
+CLOSE = [f"até {d}" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + [f"até {d} feira" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + ["a gente se vê", "nos vemos", "nos vemos lá", "te vejo lá", "te vejo", "vejo você", "a gente se encontra", "tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "abração", "saudades", "saudade", "fico à sua espera", "fico à tua espera", "beijão", "beijinho", "beijinhos", "bjs", "bj", "abs", "saudações", "cumprimentos", "com carinho", "te espero", "espero você", "espero por você", "nos falamos", "a gente se fala", "até a próxima", "fica bem", "fique bem", "se cuida", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "valeu", "falou", "a gente conversa", "me escreve", "me escreva", "me responde", "me responda", "me avisa", "me avise", "me liga", "me ligue", "atenciosamente", "cordialmente"]
 
 
 def forms(*parts):
@@ -174,7 +176,12 @@ def forms(*parts):
     return list(dict.fromkeys(out))
 
 
-def slot(sid, vi, en, variants, cue=False, repeatable=True, refused=None):
+def pattern(*groups, none=(), **flags):
+    """One sentence that holds a wording of every group and none of `none` (WritingSentencePatternSchema)."""
+    return {"all": [list(dict.fromkeys(g)) for g in groups], **({"none": list(none)} if none else {}), **flags}
+
+
+def slot(sid, vi, en, variants, cue=False, repeatable=True, refused=None, sentences=None):
     """repeatable: the wordings of a slot are one fact, so a note may say it twice ("Vamos ao bar? O bar é bom.")."""
     # estar + gerund also as Portugal says it: está trabalhando, está a trabalhar
     variants = list(variants) + [re.sub(r"\b(est\w+) (\w+)ndo\b", r"\1 a \2r", v) for v in variants if re.search(r"\best\w+ \w+ndo\b", v)]
@@ -183,6 +190,8 @@ def slot(sid, vi, en, variants, cue=False, repeatable=True, refused=None):
         s["repeatable"] = True
     if refused:
         s["refused"] = refused
+    if sentences:
+        s["sentences"] = sentences
     return s
 
 
@@ -215,10 +224,11 @@ def writing(slug, family, objs, instruction, slots, model, facts=(), size=(3, 30
 
 
 # ---- conversations
-def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reserved=False):
+def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reserved=False, goes_on=False):
     """A conversation: every step is the partner's line, a simpler wording of it, what the learner has to say (vi, en), the
     accepted answers, and the things a freer answer has to hold. A wrong answer brings the simpler wording once, then the
-    conversation ends. Returns the scenario and its clips."""
+    conversation ends; goes_on: an examiner asks the next question, so that one turn never costs the rest. Returns the scenario
+    and its clips."""
     base, clips, nodes = f"ix_{slug}", [], {}
 
     def say(suffix, text):
@@ -243,10 +253,12 @@ def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reser
                     seen.add(pt_text.fold(x))
                     accepted.append(x)
         expected = {"intent": intent, "acceptedVariants": accepted[:30], **({"requiredConcepts": concepts} if concepts else {}), **({"refusedConcepts": refused} if refused else {}), "next": nxt}
+        # A looser reading of the same answer, which refuses what answers another question: (one variant, concepts, refused).
+        wide = [{"intent": f"{intent}_{k + 2}", "acceptedVariants": [say_], "requiredConcepts": [digits(wider(c)) for c in need], "refusedConcepts": no, "next": nxt} for k, (say_, need, no) in enumerate(step[7] if len(step) > 7 else [])]
         nodes[f"p{i}"] = {"kind": "partner", "id": f"p{i}", "text": line, "clipId": first, "rephraseText": simple, "rephraseClipId": again, "next": f"l{i}"}
-        nodes[f"l{i}"] = {"kind": "learner", "id": f"l{i}", "prompt": pair(*prompt), "expected": [expected], "noMatchNext": f"r{i}", "scored": True}
+        nodes[f"l{i}"] = {"kind": "learner", "id": f"l{i}", "prompt": pair(*prompt), "expected": [expected, *wide], "noMatchNext": f"r{i}", "scored": True}
         nodes[f"r{i}"] = {"kind": "partner", "id": f"r{i}", "text": simple, "clipId": again, "next": f"l{i}b"}
-        nodes[f"l{i}b"] = {"kind": "learner", "id": f"l{i}b", "prompt": pair(*prompt), "expected": [expected], "noMatchNext": "t_miss", "scored": False}
+        nodes[f"l{i}b"] = {"kind": "learner", "id": f"l{i}b", "prompt": pair(*prompt), "expected": [expected, *wide], "noMatchNext": nxt if goes_on and nxt != "t_ok" else "t_miss", "scored": False}
     nodes["t_ok"] = {"kind": "terminal", "id": "t_ok", "outcome": "goal_met", "text": end, "clipId": say("end", end)}
     return {"id": f"pt.scenario.{slug}", "title": pair(*title), "goal": pair(*goal), "taskFamily": family, "objectiveRefs": [f"pt.obj.{o}" for o in objs], "startNodeId": "p0", "nodes": nodes,
             "support": {"allowRepeat": True, "allowRephrase": True}, "reserved": reserved, "sourceRef": "original-project"}, clips

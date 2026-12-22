@@ -1,6 +1,6 @@
 # writing — ingest report (pt-vi)
 
-Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 0
+Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 3
 
 ## Records
 
@@ -37,14 +37,16 @@ Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 0
 - ✅ line 31 `pt.write.cap_note_market`
 - ✅ line 32 `pt.write.cap_note_cafe`
 - ✅ line 33 `pt.write.cap_note_ill`
-- ✅ line 34 `pt.write.acesso_a_ficha`
-- ✅ line 35 `pt.write.acesso_a_mensagem`
-- ✅ line 36 `pt.write.acesso_b_ficha`
-- ✅ line 37 `pt.write.acesso_b_mensagem`
+- ✅ line 34 `pt.write.simulado_a_ficha`
+- ✅ line 35 `pt.write.simulado_a_mensagem`
+- ✅ line 36 `pt.write.simulado_b_ficha`
+- ✅ line 37 `pt.write.simulado_b_mensagem`
 
 ## Validator errors (fix these records and ingest again)
 
-- none
+- writing: pt.write.simulado_a_ficha/age: duplicate variants after normalization
+- writing: pt.write.simulado_a_mensagem/time: duplicate variants after normalization
+- writing: pt.write.simulado_b_ficha/phone: duplicate variants after normalization
 
 ## Written
 

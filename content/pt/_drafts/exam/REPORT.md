@@ -1,10 +1,10 @@
 # exam — ingest report (pt-vi)
 
-Records: 1 · schema-valid: 1 · failed: 0 · validator errors after merge: 298
+Records: 1 · schema-valid: 1 · failed: 0 · validator errors after merge: 304
 
 ## Records
 
-- ✅ line 1 `pt.exam.acesso_a1`
+- ✅ line 1 `pt.exam.a1_brasil`
 
 ## Validator errors (fix these records and ingest again)
 
@@ -242,60 +242,60 @@ Records: 1 · schema-valid: 1 · failed: 0 · validator errors after merge: 298
 - reception: pt.clip.pl_leite: generated asset fd4d1c1569e19ce78ecd.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.pl_trem: generated asset 6b1e39836f4d060ae087.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.pl_loja: generated asset 53e2d7d7bb8db693d37e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a1_01: generated asset d658da90178582aca269.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a1_02: generated asset 2e5df19dcbe7f51af192.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a1_03: generated asset c184da4f20238ad7e775.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a1_04: generated asset f3f21380cc8a2f7a371e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a1_05: generated asset b38dd538025b371334d0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a1_06: generated asset 6a150d869e44571960ee.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a2_01: generated asset eb6d6f431e9af3a32153.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a2_02: generated asset ad7301bdf5d9e933e524.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a2_03: generated asset 69ea5a952bdcc70820e6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a2_04: generated asset b893ec86904cbbd68b94.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_a_a2_05: generated asset 4776ffd3ea52f094fd68.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a1_01: generated asset 7a52c7bbbc8183cc869a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a1_02: generated asset e123a1c7604a55509d07.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a1_03: generated asset 787febbaa832cb8d84e4.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a1_04: generated asset 6001a18c57bbb5f74854.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a1_05: generated asset 6316a1c20b98231becae.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a1_06: generated asset 55dfa458196da9d9877c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a2_01: generated asset 85a5742b69bf9acde748.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a2_02: generated asset 00b12563007e51163414.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a2_03: generated asset 61ba55f4422c1a3fbb03.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a2_04: generated asset 6ac42f8e34435db33a78.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.acesso_b_a2_05: generated asset 398768244e4d5e383471.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p1_miss: generated asset 3627d0abe0bc894ee08a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p1_0: generated asset 9563af315ca440a26c69.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p1_0_s: generated asset 3c8a66702876bded9ccd.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p1_1: generated asset 8e3a1d3d480276bf18a5.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p1_1_s: generated asset 79093c1555e5ad42b5e1.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p1_2: generated asset 8589043734c12c661211.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p1_2_s: generated asset bc265dfe3b604d87316a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p1_end: generated asset 139d46533bbb3c2fcc53.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p2_miss: generated asset aca13c7f779692a6af84.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p2_0: generated asset 6ba04e652199f615761c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p2_0_s: generated asset 7dceced424a48be325c1.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p2_1: generated asset 56c2f9695cd23fd22392.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p2_1_s: generated asset a9b199d7ad4a1c9a1528.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p2_2: generated asset 2c70570003c26d5e4832.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p2_2_s: generated asset 00411c2cb0d2fbdb07cb.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_a_p2_end: generated asset 4d60f0aa5e60fe4a3628.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p1_miss: generated asset bc637e50e630da7438e1.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p1_0: generated asset 393ca71292e58a7aa92b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p1_0_s: generated asset 3d8965234fcb060af722.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p1_1: generated asset f33ba6cbfb44fccdc867.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p1_1_s: generated asset d0ca3d803274a0542d77.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p1_2: generated asset fa488cdcb3b9c7096b65.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p1_2_s: generated asset 8137933d2562c1ee4d99.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p1_end: generated asset 7a6e1c5e4f89cef782f8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p2_miss: generated asset 95fcbc243a4fad7390e0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p2_0: generated asset 7c93fce8937cb801b8e6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p2_0_s: generated asset b8ab3e3f64a5da5453b3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p2_1: generated asset 5eee762acc8536c5bb87.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p2_1_s: generated asset e0c25c0f35bb589fa6e0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p2_2: generated asset 02203d0a951e677bde0b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p2_2_s: generated asset 8fd2ae361337e61496f2.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ix_acesso_b_p2_end: generated asset 2e2fb9cd5265b2b35960.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a1_01: generated asset d658da90178582aca269.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a1_02: generated asset 2e5df19dcbe7f51af192.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a1_03: generated asset c184da4f20238ad7e775.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a1_04: generated asset f3f21380cc8a2f7a371e.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a1_05: generated asset b38dd538025b371334d0.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a1_06: generated asset 6a150d869e44571960ee.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a2_01: generated asset eb6d6f431e9af3a32153.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a2_02: generated asset ad7301bdf5d9e933e524.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a2_03: generated asset 69ea5a952bdcc70820e6.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a2_04: generated asset b893ec86904cbbd68b94.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_a_a2_05: generated asset 4776ffd3ea52f094fd68.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a1_01: generated asset 7a52c7bbbc8183cc869a.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a1_02: generated asset e123a1c7604a55509d07.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a1_03: generated asset 787febbaa832cb8d84e4.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a1_04: generated asset 6001a18c57bbb5f74854.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a1_05: generated asset 6316a1c20b98231becae.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a1_06: generated asset 55dfa458196da9d9877c.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a2_01: generated asset 85a5742b69bf9acde748.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a2_02: generated asset 00b12563007e51163414.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a2_03: generated asset 61ba55f4422c1a3fbb03.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a2_04: generated asset 6ac42f8e34435db33a78.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.simulado_b_a2_05: generated asset 398768244e4d5e383471.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p1_miss: generated asset 3627d0abe0bc894ee08a.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p1_0: generated asset 9563af315ca440a26c69.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p1_0_s: generated asset 3c8a66702876bded9ccd.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p1_1: generated asset 8e3a1d3d480276bf18a5.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p1_1_s: generated asset 79093c1555e5ad42b5e1.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p1_2: generated asset 8589043734c12c661211.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p1_2_s: generated asset bc265dfe3b604d87316a.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p1_end: generated asset 139d46533bbb3c2fcc53.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p2_miss: generated asset aca13c7f779692a6af84.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p2_0: generated asset 36a06085e2e291aaeb13.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p2_0_s: generated asset 7dceced424a48be325c1.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p2_1: generated asset 56c2f9695cd23fd22392.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p2_1_s: generated asset a9b199d7ad4a1c9a1528.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p2_2: generated asset 2c70570003c26d5e4832.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p2_2_s: generated asset 00411c2cb0d2fbdb07cb.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_a_p2_end: generated asset 4d60f0aa5e60fe4a3628.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p1_miss: generated asset bc637e50e630da7438e1.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p1_0: generated asset 393ca71292e58a7aa92b.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p1_0_s: generated asset 3d8965234fcb060af722.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p1_1: generated asset f33ba6cbfb44fccdc867.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p1_1_s: generated asset d0ca3d803274a0542d77.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p1_2: generated asset fa488cdcb3b9c7096b65.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p1_2_s: generated asset 8137933d2562c1ee4d99.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p1_end: generated asset 7a6e1c5e4f89cef782f8.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p2_miss: generated asset 95fcbc243a4fad7390e0.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p2_0: generated asset 7c93fce8937cb801b8e6.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p2_0_s: generated asset b8ab3e3f64a5da5453b3.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p2_1: generated asset 5eee762acc8536c5bb87.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p2_1_s: generated asset 5be699a84fd048187227.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p2_2: generated asset 02203d0a951e677bde0b.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p2_2_s: generated asset 8fd2ae361337e61496f2.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_simulado_b_p2_end: generated asset 2e2fb9cd5265b2b35960.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - speech: pt.speak.l_name: prompt text "Bạn là Minh. Hãy nói tên của bạn." exposes the target answer "Minh" before the attempt
 - speech: pt.speak.l_name: prompt text "You are Minh. Say your name." exposes the target answer "Minh" before the attempt
 - speech: pt.speak.l_name: prompt text "Minh" exposes the target answer "Minh" before the attempt
@@ -306,7 +306,13 @@ Records: 1 · schema-valid: 1 · failed: 0 · validator errors after merge: 298
 - speech: pt.speak.cp4_live: prompt text "Santos" exposes the target answer "Santos" before the attempt
 - writing: pt.write.r_hotel/country: prompt (vi) exposes un-cued answer "viet nam"
 - writing: pt.write.cp5_form_hotel/country: prompt (vi) exposes un-cued answer "viet nam"
+- writing: pt.write.simulado_a_ficha/age: duplicate variants after normalization
+- writing: pt.write.simulado_a_mensagem/time: duplicate variants after normalization
+- writing: pt.write.simulado_a_mensagem/greeting: prompt (vi) exposes un-cued answer "joão"
+- writing: pt.write.simulado_b_ficha/phone: duplicate variants after normalization
+- writing: pt.write.simulado_b_ficha/country: prompt (vi) exposes un-cued answer "viet nam"
+- writing: pt.write.simulado_b_mensagem/greeting: prompt (vi) exposes un-cued answer "lia"
 
 ## Written
 
-- content/pt/exam/acesso-a1.json
+- content/pt/exam/a1-brasil.json

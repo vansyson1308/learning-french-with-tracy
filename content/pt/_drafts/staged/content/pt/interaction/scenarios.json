@@ -183,7 +183,10 @@
                   "Vietnam",
                   "Vietname",
                   "Viet Nam",
-                  "vietnamita"
+                  "sou vietnamita",
+                  "nacionalidade é vietnamita",
+                  "nacionalidade vietnamita",
+                  "somos vietnamitas"
                 ],
                 [
                   "sou",
@@ -191,7 +194,9 @@
                   "vim",
                   "nasci",
                   "meu país é",
-                  "vietnamita"
+                  "país é",
+                  "nacionalidade",
+                  "origem é"
                 ]
               ],
               "refusedConcepts": [
@@ -258,7 +263,10 @@
                   "Vietnam",
                   "Vietname",
                   "Viet Nam",
-                  "vietnamita"
+                  "sou vietnamita",
+                  "nacionalidade é vietnamita",
+                  "nacionalidade vietnamita",
+                  "somos vietnamitas"
                 ],
                 [
                   "sou",
@@ -266,7 +274,9 @@
                   "vim",
                   "nasci",
                   "meu país é",
-                  "vietnamita"
+                  "país é",
+                  "nacionalidade",
+                  "origem é"
                 ]
               ],
               "refusedConcepts": [
@@ -2473,7 +2483,10 @@
                 [
                   "cartão",
                   "débito",
-                  "crédito"
+                  "crédito",
+                  "maquininha",
+                  "maquininha de cartão",
+                  "multibanco"
                 ]
               ],
               "next": "t_ok"
@@ -2544,7 +2557,10 @@
                 [
                   "cartão",
                   "débito",
-                  "crédito"
+                  "crédito",
+                  "maquininha",
+                  "maquininha de cartão",
+                  "multibanco"
                 ]
               ],
               "next": "t_ok"
@@ -4187,7 +4203,10 @@
                   "Vietnam",
                   "Vietname",
                   "Viet Nam",
-                  "vietnamita"
+                  "sou vietnamita",
+                  "nacionalidade é vietnamita",
+                  "nacionalidade vietnamita",
+                  "somos vietnamitas"
                 ],
                 [
                   "sou",
@@ -4195,7 +4214,9 @@
                   "vim",
                   "nasci",
                   "meu país é",
-                  "vietnamita"
+                  "país é",
+                  "nacionalidade",
+                  "origem é"
                 ]
               ],
               "refusedConcepts": [
@@ -4260,7 +4281,10 @@
                   "Vietnam",
                   "Vietname",
                   "Viet Nam",
-                  "vietnamita"
+                  "sou vietnamita",
+                  "nacionalidade é vietnamita",
+                  "nacionalidade vietnamita",
+                  "somos vietnamitas"
                 ],
                 [
                   "sou",
@@ -4268,7 +4292,9 @@
                   "vim",
                   "nasci",
                   "meu país é",
-                  "vietnamita"
+                  "país é",
+                  "nacionalidade",
+                  "origem é"
                 ]
               ],
               "refusedConcepts": [
@@ -5340,7 +5366,10 @@
                 [
                   "cartão",
                   "débito",
-                  "crédito"
+                  "crédito",
+                  "maquininha",
+                  "maquininha de cartão",
+                  "multibanco"
                 ]
               ],
               "refusedConcepts": [
@@ -5392,7 +5421,10 @@
                 [
                   "cartão",
                   "débito",
-                  "crédito"
+                  "crédito",
+                  "maquininha",
+                  "maquininha de cartão",
+                  "multibanco"
                 ]
               ],
               "refusedConcepts": [
@@ -7303,7 +7335,7 @@
       "sourceRef": "original-project"
     },
     {
-      "id": "pt.scenario.acesso_a_p1",
+      "id": "pt.scenario.simulado_a_p1",
       "title": {
         "vi": "Phần nói 1",
         "en": "Speaking 1"
@@ -7323,15 +7355,15 @@
           "id": "t_miss",
           "outcome": "goal_not_met",
           "text": "Está bem. Vamos para a segunda parte.",
-          "clipId": "pt.clip.ix_acesso_a_p1_miss"
+          "clipId": "pt.clip.ix_simulado_a_p1_miss"
         },
         "p0": {
           "kind": "partner",
           "id": "p0",
           "text": "Bom dia! Como você se chama?",
-          "clipId": "pt.clip.ix_acesso_a_p1_0",
+          "clipId": "pt.clip.ix_simulado_a_p1_0",
           "rephraseText": "Qual é o seu nome?",
-          "rephraseClipId": "pt.clip.ix_acesso_a_p1_0_s",
+          "rephraseClipId": "pt.clip.ix_simulado_a_p1_0_s",
           "next": "l0"
         },
         "l0": {
@@ -7356,12 +7388,92 @@
                 "Sou a Lan",
                 "Oi, eu sou Lan",
                 "Oi sou Lan",
+                "Lan",
+                "Lan, prazer",
+                "Lan, muito prazer",
+                "É Lan",
+                "Bom dia, Lan",
+                "Boa tarde, Lan"
+              ],
+              "requiredConcepts": [
+                [
+                  "nome é",
+                  "nome completo é",
+                  "me chamo",
+                  "chamo-me",
+                  "me chamar de",
+                  "me chamam",
+                  "sou",
+                  "sou o",
+                  "sou a",
+                  "é o",
+                  "é a",
+                  "aqui é",
+                  "é"
+                ],
+                [
+                  "Lan"
+                ]
+              ],
+              "refusedConcepts": [
+                "você se chama",
+                "você é",
+                "o senhor é",
+                "a senhora é",
+                "se chama",
+                "amigo",
+                "amiga",
+                "irmão",
+                "irmã",
+                "marido",
+                "esposa",
+                "filho",
+                "filha",
+                "professor",
+                "professora",
+                "não"
+              ],
+              "next": "p1"
+            },
+            {
+              "intent": "name_2",
+              "acceptedVariants": [
                 "Lan"
               ],
               "requiredConcepts": [
                 [
                   "Lan"
                 ]
+              ],
+              "refusedConcepts": [
+                "você se chama",
+                "você é",
+                "o senhor é",
+                "a senhora é",
+                "se chama",
+                "amigo",
+                "amiga",
+                "irmão",
+                "irmã",
+                "marido",
+                "esposa",
+                "filho",
+                "filha",
+                "professor",
+                "professora",
+                "não",
+                "ele",
+                "ela",
+                "conheço",
+                "mora",
+                "moro",
+                "viet",
+                "vietnã",
+                "gosto",
+                "tenho",
+                "trabalho",
+                "onde",
+                "quem"
               ],
               "next": "p1"
             }
@@ -7373,7 +7485,7 @@
           "kind": "partner",
           "id": "r0",
           "text": "Qual é o seu nome?",
-          "clipId": "pt.clip.ix_acesso_a_p1_0_s",
+          "clipId": "pt.clip.ix_simulado_a_p1_0_s",
           "next": "l0b"
         },
         "l0b": {
@@ -7398,6 +7510,56 @@
                 "Sou a Lan",
                 "Oi, eu sou Lan",
                 "Oi sou Lan",
+                "Lan",
+                "Lan, prazer",
+                "Lan, muito prazer",
+                "É Lan",
+                "Bom dia, Lan",
+                "Boa tarde, Lan"
+              ],
+              "requiredConcepts": [
+                [
+                  "nome é",
+                  "nome completo é",
+                  "me chamo",
+                  "chamo-me",
+                  "me chamar de",
+                  "me chamam",
+                  "sou",
+                  "sou o",
+                  "sou a",
+                  "é o",
+                  "é a",
+                  "aqui é",
+                  "é"
+                ],
+                [
+                  "Lan"
+                ]
+              ],
+              "refusedConcepts": [
+                "você se chama",
+                "você é",
+                "o senhor é",
+                "a senhora é",
+                "se chama",
+                "amigo",
+                "amiga",
+                "irmão",
+                "irmã",
+                "marido",
+                "esposa",
+                "filho",
+                "filha",
+                "professor",
+                "professora",
+                "não"
+              ],
+              "next": "p1"
+            },
+            {
+              "intent": "name_2",
+              "acceptedVariants": [
                 "Lan"
               ],
               "requiredConcepts": [
@@ -7405,19 +7567,49 @@
                   "Lan"
                 ]
               ],
+              "refusedConcepts": [
+                "você se chama",
+                "você é",
+                "o senhor é",
+                "a senhora é",
+                "se chama",
+                "amigo",
+                "amiga",
+                "irmão",
+                "irmã",
+                "marido",
+                "esposa",
+                "filho",
+                "filha",
+                "professor",
+                "professora",
+                "não",
+                "ele",
+                "ela",
+                "conheço",
+                "mora",
+                "moro",
+                "viet",
+                "vietnã",
+                "gosto",
+                "tenho",
+                "trabalho",
+                "onde",
+                "quem"
+              ],
               "next": "p1"
             }
           ],
-          "noMatchNext": "t_miss",
+          "noMatchNext": "p1",
           "scored": false
         },
         "p1": {
           "kind": "partner",
           "id": "p1",
           "text": "Prazer! De onde você é?",
-          "clipId": "pt.clip.ix_acesso_a_p1_1",
+          "clipId": "pt.clip.ix_simulado_a_p1_1",
           "rephraseText": "Você é de que país?",
-          "rephraseClipId": "pt.clip.ix_acesso_a_p1_1_s",
+          "rephraseClipId": "pt.clip.ix_simulado_a_p1_1_s",
           "next": "l1"
         },
         "l1": {
@@ -7437,7 +7629,19 @@
                 "Sou vietnamita",
                 "Eu sou vietnamita",
                 "Eu venho do Vietnã",
-                "Venho do Vietnã"
+                "Venho do Vietnã",
+                "Do Vietnã, de Hanói",
+                "De Hanói, no Vietnã",
+                "No Vietnã de Hanói",
+                "Vietnã",
+                "Vietnamita",
+                "Do Vietnã, e você",
+                "De Hanói",
+                "De Huế",
+                "De Da Nang",
+                "De Saigon",
+                "Da cidade de Hanói",
+                "Da cidade de Ho Chi Minh"
               ],
               "requiredConcepts": [
                 [
@@ -7445,7 +7649,10 @@
                   "Vietnam",
                   "Vietname",
                   "Viet Nam",
-                  "vietnamita"
+                  "sou vietnamita",
+                  "nacionalidade é vietnamita",
+                  "nacionalidade vietnamita",
+                  "somos vietnamitas"
                 ],
                 [
                   "sou",
@@ -7453,12 +7660,21 @@
                   "vim",
                   "nasci",
                   "meu país é",
-                  "vietnamita"
+                  "país é",
+                  "nacionalidade",
+                  "origem é"
                 ]
               ],
               "refusedConcepts": [
                 "não sou do Vietnã",
                 "não sou vietnamita",
+                "casada com",
+                "casado com",
+                "professora de",
+                "professor de",
+                "meu marido",
+                "minha esposa",
+                "sou do Brasil",
                 "moro no Vietnã",
                 "moro no Vietnam",
                 "moro no Vietname",
@@ -7477,6 +7693,45 @@
                 "morava no Viet Nam"
               ],
               "next": "p2"
+            },
+            {
+              "intent": "from_2",
+              "acceptedVariants": [
+                "Eu? Do Vietnã"
+              ],
+              "requiredConcepts": [
+                [
+                  "do Vietnã",
+                  "de Hanói",
+                  "do Vietnam",
+                  "do Viet Nam"
+                ]
+              ],
+              "refusedConcepts": [
+                "não",
+                "pai",
+                "pais",
+                "mãe",
+                "amigo",
+                "amiga",
+                "marido",
+                "esposa",
+                "irmão",
+                "irmã",
+                "professor",
+                "professora",
+                "moro",
+                "mora",
+                "moram",
+                "gosto",
+                "gosta",
+                "comida",
+                "ele",
+                "ela",
+                "longe",
+                "perto"
+              ],
+              "next": "p2"
             }
           ],
           "noMatchNext": "r1",
@@ -7486,7 +7741,7 @@
           "kind": "partner",
           "id": "r1",
           "text": "Você é de que país?",
-          "clipId": "pt.clip.ix_acesso_a_p1_1_s",
+          "clipId": "pt.clip.ix_simulado_a_p1_1_s",
           "next": "l1b"
         },
         "l1b": {
@@ -7506,7 +7761,19 @@
                 "Sou vietnamita",
                 "Eu sou vietnamita",
                 "Eu venho do Vietnã",
-                "Venho do Vietnã"
+                "Venho do Vietnã",
+                "Do Vietnã, de Hanói",
+                "De Hanói, no Vietnã",
+                "No Vietnã de Hanói",
+                "Vietnã",
+                "Vietnamita",
+                "Do Vietnã, e você",
+                "De Hanói",
+                "De Huế",
+                "De Da Nang",
+                "De Saigon",
+                "Da cidade de Hanói",
+                "Da cidade de Ho Chi Minh"
               ],
               "requiredConcepts": [
                 [
@@ -7514,7 +7781,10 @@
                   "Vietnam",
                   "Vietname",
                   "Viet Nam",
-                  "vietnamita"
+                  "sou vietnamita",
+                  "nacionalidade é vietnamita",
+                  "nacionalidade vietnamita",
+                  "somos vietnamitas"
                 ],
                 [
                   "sou",
@@ -7522,12 +7792,21 @@
                   "vim",
                   "nasci",
                   "meu país é",
-                  "vietnamita"
+                  "país é",
+                  "nacionalidade",
+                  "origem é"
                 ]
               ],
               "refusedConcepts": [
                 "não sou do Vietnã",
                 "não sou vietnamita",
+                "casada com",
+                "casado com",
+                "professora de",
+                "professor de",
+                "meu marido",
+                "minha esposa",
+                "sou do Brasil",
                 "moro no Vietnã",
                 "moro no Vietnam",
                 "moro no Vietname",
@@ -7546,18 +7825,57 @@
                 "morava no Viet Nam"
               ],
               "next": "p2"
+            },
+            {
+              "intent": "from_2",
+              "acceptedVariants": [
+                "Eu? Do Vietnã"
+              ],
+              "requiredConcepts": [
+                [
+                  "do Vietnã",
+                  "de Hanói",
+                  "do Vietnam",
+                  "do Viet Nam"
+                ]
+              ],
+              "refusedConcepts": [
+                "não",
+                "pai",
+                "pais",
+                "mãe",
+                "amigo",
+                "amiga",
+                "marido",
+                "esposa",
+                "irmão",
+                "irmã",
+                "professor",
+                "professora",
+                "moro",
+                "mora",
+                "moram",
+                "gosto",
+                "gosta",
+                "comida",
+                "ele",
+                "ela",
+                "longe",
+                "perto"
+              ],
+              "next": "p2"
             }
           ],
-          "noMatchNext": "t_miss",
+          "noMatchNext": "p2",
           "scored": false
         },
         "p2": {
           "kind": "partner",
           "id": "p2",
           "text": "E o que você faz no Brasil?",
-          "clipId": "pt.clip.ix_acesso_a_p1_2",
+          "clipId": "pt.clip.ix_simulado_a_p1_2",
           "rephraseText": "Você trabalha ou estuda?",
-          "rephraseClipId": "pt.clip.ix_acesso_a_p1_2_s",
+          "rephraseClipId": "pt.clip.ix_simulado_a_p1_2_s",
           "next": "l2"
         },
         "l2": {
@@ -7587,14 +7905,62 @@
                 "Sou garçonete num restaurante",
                 "Eu sou garçonete num restaurante",
                 "Num restaurante sou garçonete",
-                "Num restaurante eu sou garçonete"
+                "Num restaurante eu sou garçonete",
+                "Num restaurante",
+                "No restaurante",
+                "Num restaurante vietnamita",
+                "Num restaurante brasileiro"
               ],
               "requiredConcepts": [
                 [
-                  "restaurante"
+                  "restaurante",
+                  "restaurantes",
+                  "lanchonete"
+                ],
+                [
+                  "trabalho",
+                  "trabalhar",
+                  "trabalhando",
+                  "emprego",
+                  "tenho um",
+                  "sou dona",
+                  "sou dono",
+                  "garçom",
+                  "garçonete",
+                  "cozinheiro",
+                  "cozinheira",
+                  "chef",
+                  "chefe",
+                  "gerente",
+                  "caixa",
+                  "funcionário",
+                  "funcionária",
+                  "atendente",
+                  "ajudante",
+                  "auxiliar",
+                  "lavo",
+                  "cozinho"
                 ]
               ],
               "refusedConcepts": [
+                "quero trabalhar",
+                "queria trabalhar",
+                "gostaria de trabalhar",
+                "vou trabalhar",
+                "marido",
+                "irmão",
+                "irmã trabalha",
+                "meu pai",
+                "minha mãe",
+                "meu amigo",
+                "não trabalho num",
+                "não trabalho em",
+                "não trabalho no",
+                "gosto de trabalhar",
+                "perto de um restaurante",
+                "perto do restaurante",
+                "ao lado do restaurante",
+                "ao lado de um restaurante",
                 "não trabalho num restaurante",
                 "não trabalho em um restaurante",
                 "não trabalho no restaurante"
@@ -7609,7 +7975,7 @@
           "kind": "partner",
           "id": "r2",
           "text": "Você trabalha ou estuda?",
-          "clipId": "pt.clip.ix_acesso_a_p1_2_s",
+          "clipId": "pt.clip.ix_simulado_a_p1_2_s",
           "next": "l2b"
         },
         "l2b": {
@@ -7639,14 +8005,62 @@
                 "Sou garçonete num restaurante",
                 "Eu sou garçonete num restaurante",
                 "Num restaurante sou garçonete",
-                "Num restaurante eu sou garçonete"
+                "Num restaurante eu sou garçonete",
+                "Num restaurante",
+                "No restaurante",
+                "Num restaurante vietnamita",
+                "Num restaurante brasileiro"
               ],
               "requiredConcepts": [
                 [
-                  "restaurante"
+                  "restaurante",
+                  "restaurantes",
+                  "lanchonete"
+                ],
+                [
+                  "trabalho",
+                  "trabalhar",
+                  "trabalhando",
+                  "emprego",
+                  "tenho um",
+                  "sou dona",
+                  "sou dono",
+                  "garçom",
+                  "garçonete",
+                  "cozinheiro",
+                  "cozinheira",
+                  "chef",
+                  "chefe",
+                  "gerente",
+                  "caixa",
+                  "funcionário",
+                  "funcionária",
+                  "atendente",
+                  "ajudante",
+                  "auxiliar",
+                  "lavo",
+                  "cozinho"
                 ]
               ],
               "refusedConcepts": [
+                "quero trabalhar",
+                "queria trabalhar",
+                "gostaria de trabalhar",
+                "vou trabalhar",
+                "marido",
+                "irmão",
+                "irmã trabalha",
+                "meu pai",
+                "minha mãe",
+                "meu amigo",
+                "não trabalho num",
+                "não trabalho em",
+                "não trabalho no",
+                "gosto de trabalhar",
+                "perto de um restaurante",
+                "perto do restaurante",
+                "ao lado do restaurante",
+                "ao lado de um restaurante",
                 "não trabalho num restaurante",
                 "não trabalho em um restaurante",
                 "não trabalho no restaurante"
@@ -7662,7 +8076,7 @@
           "id": "t_ok",
           "outcome": "goal_met",
           "text": "Muito bem, obrigado. Agora vamos para a segunda parte.",
-          "clipId": "pt.clip.ix_acesso_a_p1_end"
+          "clipId": "pt.clip.ix_simulado_a_p1_end"
         }
       },
       "support": {
@@ -7673,7 +8087,7 @@
       "sourceRef": "original-project"
     },
     {
-      "id": "pt.scenario.acesso_a_p2",
+      "id": "pt.scenario.simulado_a_p2",
       "title": {
         "vi": "Phần nói 2",
         "en": "Speaking 2"
@@ -7693,15 +8107,15 @@
           "id": "t_miss",
           "outcome": "goal_not_met",
           "text": "Desculpe, não entendi. Obrigado, terminamos aqui.",
-          "clipId": "pt.clip.ix_acesso_a_p2_miss"
+          "clipId": "pt.clip.ix_simulado_a_p2_miss"
         },
         "p0": {
           "kind": "partner",
           "id": "p0",
-          "text": "Bom dia! O que você quer hoje?",
-          "clipId": "pt.clip.ix_acesso_a_p2_0",
+          "text": "Bom dia! O que vai querer hoje?",
+          "clipId": "pt.clip.ix_simulado_a_p2_0",
           "rephraseText": "Posso ajudar? O que você procura?",
-          "rephraseClipId": "pt.clip.ix_acesso_a_p2_0_s",
+          "rephraseClipId": "pt.clip.ix_simulado_a_p2_0_s",
           "next": "l0"
         },
         "l0": {
@@ -7748,6 +8162,12 @@
                 "não quero tomates",
                 "não quero um quilo",
                 "meio quilo",
+                "quilo e meio",
+                "quanto custa",
+                "quanto é",
+                "quanto está",
+                "qual é o preço",
+                "não tem tomate",
                 "vinte e um quilo",
                 "trinta e um quilo",
                 "quarenta e um quilo",
@@ -7771,7 +8191,7 @@
           "kind": "partner",
           "id": "r0",
           "text": "Posso ajudar? O que você procura?",
-          "clipId": "pt.clip.ix_acesso_a_p2_0_s",
+          "clipId": "pt.clip.ix_simulado_a_p2_0_s",
           "next": "l0b"
         },
         "l0b": {
@@ -7818,6 +8238,12 @@
                 "não quero tomates",
                 "não quero um quilo",
                 "meio quilo",
+                "quilo e meio",
+                "quanto custa",
+                "quanto é",
+                "quanto está",
+                "qual é o preço",
+                "não tem tomate",
                 "vinte e um quilo",
                 "trinta e um quilo",
                 "quarenta e um quilo",
@@ -7834,16 +8260,16 @@
               "next": "p1"
             }
           ],
-          "noMatchNext": "t_miss",
+          "noMatchNext": "p1",
           "scored": false
         },
         "p1": {
           "kind": "partner",
           "id": "p1",
           "text": "Aqui está. Mais alguma coisa?",
-          "clipId": "pt.clip.ix_acesso_a_p2_1",
+          "clipId": "pt.clip.ix_simulado_a_p2_1",
           "rephraseText": "Você quer outra coisa?",
-          "rephraseClipId": "pt.clip.ix_acesso_a_p2_1_s",
+          "rephraseClipId": "pt.clip.ix_simulado_a_p2_1_s",
           "next": "l1"
         },
         "l1": {
@@ -7876,12 +8302,29 @@
                   "quanto",
                   "qual é o preço",
                   "qual o preço",
-                  "preço"
+                  "preço",
+                  "qual é o total",
+                  "qual o total",
+                  "o total",
+                  "qual é o valor",
+                  "qual o valor"
                 ]
               ],
               "refusedConcepts": [
                 "quero mais",
-                "quero sim"
+                "quero sim",
+                "também quero",
+                "quero também",
+                "sim quanto",
+                "sim um",
+                "sim uma",
+                "sim dois",
+                "sim quero",
+                "sim também",
+                "sim mais",
+                "e também",
+                "mais um quilo",
+                "mais uma"
               ],
               "next": "p2"
             }
@@ -7893,7 +8336,7 @@
           "kind": "partner",
           "id": "r1",
           "text": "Você quer outra coisa?",
-          "clipId": "pt.clip.ix_acesso_a_p2_1_s",
+          "clipId": "pt.clip.ix_simulado_a_p2_1_s",
           "next": "l1b"
         },
         "l1b": {
@@ -7926,26 +8369,43 @@
                   "quanto",
                   "qual é o preço",
                   "qual o preço",
-                  "preço"
+                  "preço",
+                  "qual é o total",
+                  "qual o total",
+                  "o total",
+                  "qual é o valor",
+                  "qual o valor"
                 ]
               ],
               "refusedConcepts": [
                 "quero mais",
-                "quero sim"
+                "quero sim",
+                "também quero",
+                "quero também",
+                "sim quanto",
+                "sim um",
+                "sim uma",
+                "sim dois",
+                "sim quero",
+                "sim também",
+                "sim mais",
+                "e também",
+                "mais um quilo",
+                "mais uma"
               ],
               "next": "p2"
             }
           ],
-          "noMatchNext": "t_miss",
+          "noMatchNext": "p2",
           "scored": false
         },
         "p2": {
           "kind": "partner",
           "id": "p2",
           "text": "São oito reais.",
-          "clipId": "pt.clip.ix_acesso_a_p2_2",
+          "clipId": "pt.clip.ix_simulado_a_p2_2",
           "rephraseText": "Custa oito reais.",
-          "rephraseClipId": "pt.clip.ix_acesso_a_p2_2_s",
+          "rephraseClipId": "pt.clip.ix_simulado_a_p2_2_s",
           "next": "l2"
         },
         "l2": {
@@ -7967,18 +8427,61 @@
                 "Pode ser no cartão",
                 "No cartão pode ser",
                 "Você aceita cartão",
-                "Aceitas cartão"
+                "Aceitas cartão",
+                "Cartão",
+                "Cartão pode",
+                "E cartão"
               ],
               "requiredConcepts": [
                 [
                   "cartão",
                   "débito",
-                  "crédito"
+                  "crédito",
+                  "maquininha",
+                  "maquininha de cartão",
+                  "multibanco",
+                  "máquina",
+                  "máquina de cartão"
+                ],
+                [
+                  "posso",
+                  "podia",
+                  "poderia",
+                  "pode",
+                  "aceita",
+                  "aceitam",
+                  "aceitas",
+                  "dá",
+                  "passa",
+                  "tem",
+                  "têm",
+                  "trabalha com",
+                  "trabalham com",
+                  "pagar",
+                  "pago",
+                  "no cartão",
+                  "com cartão",
+                  "no débito",
+                  "no crédito",
+                  "por cartão",
+                  "podemos",
+                  "poderíamos",
+                  "consigo",
+                  "conseguiria",
+                  "gostaria de",
+                  "queria"
                 ]
               ],
               "refusedConcepts": [
-                "não tenho cartão",
-                "sem cartão"
+                "não tenho",
+                "sem cartão",
+                "perdi",
+                "onde está",
+                "aniversário",
+                "de visita",
+                "em dinheiro",
+                "quero um cartão",
+                "esqueci"
               ],
               "next": "t_ok"
             }
@@ -7990,7 +8493,7 @@
           "kind": "partner",
           "id": "r2",
           "text": "Custa oito reais.",
-          "clipId": "pt.clip.ix_acesso_a_p2_2_s",
+          "clipId": "pt.clip.ix_simulado_a_p2_2_s",
           "next": "l2b"
         },
         "l2b": {
@@ -8012,18 +8515,61 @@
                 "Pode ser no cartão",
                 "No cartão pode ser",
                 "Você aceita cartão",
-                "Aceitas cartão"
+                "Aceitas cartão",
+                "Cartão",
+                "Cartão pode",
+                "E cartão"
               ],
               "requiredConcepts": [
                 [
                   "cartão",
                   "débito",
-                  "crédito"
+                  "crédito",
+                  "maquininha",
+                  "maquininha de cartão",
+                  "multibanco",
+                  "máquina",
+                  "máquina de cartão"
+                ],
+                [
+                  "posso",
+                  "podia",
+                  "poderia",
+                  "pode",
+                  "aceita",
+                  "aceitam",
+                  "aceitas",
+                  "dá",
+                  "passa",
+                  "tem",
+                  "têm",
+                  "trabalha com",
+                  "trabalham com",
+                  "pagar",
+                  "pago",
+                  "no cartão",
+                  "com cartão",
+                  "no débito",
+                  "no crédito",
+                  "por cartão",
+                  "podemos",
+                  "poderíamos",
+                  "consigo",
+                  "conseguiria",
+                  "gostaria de",
+                  "queria"
                 ]
               ],
               "refusedConcepts": [
-                "não tenho cartão",
-                "sem cartão"
+                "não tenho",
+                "sem cartão",
+                "perdi",
+                "onde está",
+                "aniversário",
+                "de visita",
+                "em dinheiro",
+                "quero um cartão",
+                "esqueci"
               ],
               "next": "t_ok"
             }
@@ -8036,7 +8582,7 @@
           "id": "t_ok",
           "outcome": "goal_met",
           "text": "Pode, sim. Obrigado e bom dia!",
-          "clipId": "pt.clip.ix_acesso_a_p2_end"
+          "clipId": "pt.clip.ix_simulado_a_p2_end"
         }
       },
       "support": {
@@ -8047,7 +8593,7 @@
       "sourceRef": "original-project"
     },
     {
-      "id": "pt.scenario.acesso_b_p1",
+      "id": "pt.scenario.simulado_b_p1",
       "title": {
         "vi": "Phần nói 1",
         "en": "Speaking 1"
@@ -8067,15 +8613,15 @@
           "id": "t_miss",
           "outcome": "goal_not_met",
           "text": "Está bem. Vamos para a segunda parte.",
-          "clipId": "pt.clip.ix_acesso_b_p1_miss"
+          "clipId": "pt.clip.ix_simulado_b_p1_miss"
         },
         "p0": {
           "kind": "partner",
           "id": "p0",
           "text": "Boa tarde! Qual é o seu nome?",
-          "clipId": "pt.clip.ix_acesso_b_p1_0",
+          "clipId": "pt.clip.ix_simulado_b_p1_0",
           "rephraseText": "Como você se chama?",
-          "rephraseClipId": "pt.clip.ix_acesso_b_p1_0_s",
+          "rephraseClipId": "pt.clip.ix_simulado_b_p1_0_s",
           "next": "l0"
         },
         "l0": {
@@ -8100,12 +8646,92 @@
                 "Sou a Nam",
                 "Oi, eu sou Nam",
                 "Oi sou Nam",
+                "Nam",
+                "Nam, prazer",
+                "Nam, muito prazer",
+                "É Nam",
+                "Bom dia, Nam",
+                "Boa tarde, Nam"
+              ],
+              "requiredConcepts": [
+                [
+                  "nome é",
+                  "nome completo é",
+                  "me chamo",
+                  "chamo-me",
+                  "me chamar de",
+                  "me chamam",
+                  "sou",
+                  "sou o",
+                  "sou a",
+                  "é o",
+                  "é a",
+                  "aqui é",
+                  "é"
+                ],
+                [
+                  "Nam"
+                ]
+              ],
+              "refusedConcepts": [
+                "você se chama",
+                "você é",
+                "o senhor é",
+                "a senhora é",
+                "se chama",
+                "amigo",
+                "amiga",
+                "irmão",
+                "irmã",
+                "marido",
+                "esposa",
+                "filho",
+                "filha",
+                "professor",
+                "professora",
+                "não"
+              ],
+              "next": "p1"
+            },
+            {
+              "intent": "name_2",
+              "acceptedVariants": [
                 "Nam"
               ],
               "requiredConcepts": [
                 [
                   "Nam"
                 ]
+              ],
+              "refusedConcepts": [
+                "você se chama",
+                "você é",
+                "o senhor é",
+                "a senhora é",
+                "se chama",
+                "amigo",
+                "amiga",
+                "irmão",
+                "irmã",
+                "marido",
+                "esposa",
+                "filho",
+                "filha",
+                "professor",
+                "professora",
+                "não",
+                "ele",
+                "ela",
+                "conheço",
+                "mora",
+                "moro",
+                "viet",
+                "vietnã",
+                "gosto",
+                "tenho",
+                "trabalho",
+                "onde",
+                "quem"
               ],
               "next": "p1"
             }
@@ -8117,7 +8743,7 @@
           "kind": "partner",
           "id": "r0",
           "text": "Como você se chama?",
-          "clipId": "pt.clip.ix_acesso_b_p1_0_s",
+          "clipId": "pt.clip.ix_simulado_b_p1_0_s",
           "next": "l0b"
         },
         "l0b": {
@@ -8142,6 +8768,56 @@
                 "Sou a Nam",
                 "Oi, eu sou Nam",
                 "Oi sou Nam",
+                "Nam",
+                "Nam, prazer",
+                "Nam, muito prazer",
+                "É Nam",
+                "Bom dia, Nam",
+                "Boa tarde, Nam"
+              ],
+              "requiredConcepts": [
+                [
+                  "nome é",
+                  "nome completo é",
+                  "me chamo",
+                  "chamo-me",
+                  "me chamar de",
+                  "me chamam",
+                  "sou",
+                  "sou o",
+                  "sou a",
+                  "é o",
+                  "é a",
+                  "aqui é",
+                  "é"
+                ],
+                [
+                  "Nam"
+                ]
+              ],
+              "refusedConcepts": [
+                "você se chama",
+                "você é",
+                "o senhor é",
+                "a senhora é",
+                "se chama",
+                "amigo",
+                "amiga",
+                "irmão",
+                "irmã",
+                "marido",
+                "esposa",
+                "filho",
+                "filha",
+                "professor",
+                "professora",
+                "não"
+              ],
+              "next": "p1"
+            },
+            {
+              "intent": "name_2",
+              "acceptedVariants": [
                 "Nam"
               ],
               "requiredConcepts": [
@@ -8149,19 +8825,49 @@
                   "Nam"
                 ]
               ],
+              "refusedConcepts": [
+                "você se chama",
+                "você é",
+                "o senhor é",
+                "a senhora é",
+                "se chama",
+                "amigo",
+                "amiga",
+                "irmão",
+                "irmã",
+                "marido",
+                "esposa",
+                "filho",
+                "filha",
+                "professor",
+                "professora",
+                "não",
+                "ele",
+                "ela",
+                "conheço",
+                "mora",
+                "moro",
+                "viet",
+                "vietnã",
+                "gosto",
+                "tenho",
+                "trabalho",
+                "onde",
+                "quem"
+              ],
               "next": "p1"
             }
           ],
-          "noMatchNext": "t_miss",
+          "noMatchNext": "p1",
           "scored": false
         },
         "p1": {
           "kind": "partner",
           "id": "p1",
           "text": "Em que cidade você mora?",
-          "clipId": "pt.clip.ix_acesso_b_p1_1",
+          "clipId": "pt.clip.ix_simulado_b_p1_1",
           "rephraseText": "Onde você mora?",
-          "rephraseClipId": "pt.clip.ix_acesso_b_p1_1_s",
+          "rephraseClipId": "pt.clip.ix_simulado_b_p1_1_s",
           "next": "l1"
         },
         "l1": {
@@ -8182,6 +8888,9 @@
                 "Vivo em Santos",
                 "Estou morando em Santos",
                 "Em Santos",
+                "Santos",
+                "Na cidade de Santos",
+                "Aqui em Santos",
                 "Agora moro em Santos",
                 "Agora eu moro em Santos",
                 "Agora vivo em Santos",
@@ -8190,11 +8899,74 @@
               "requiredConcepts": [
                 [
                   "Santos"
+                ],
+                [
+                  "moro",
+                  "vivo",
+                  "morando",
+                  "vivendo",
+                  "resido",
+                  "minha cidade",
+                  "cidade é",
+                  "casa é",
+                  "minha casa",
+                  "morar"
                 ]
               ],
               "refusedConcepts": [
                 "não moro em Santos",
-                "não vivo em Santos"
+                "não vivo em Santos",
+                "perto de Santos",
+                "longe de Santos",
+                "quero morar",
+                "queria morar",
+                "vou morar",
+                "gostaria de morar",
+                "morava",
+                "não é Santos"
+              ],
+              "next": "p2"
+            },
+            {
+              "intent": "city_2",
+              "acceptedVariants": [
+                "Em Santos, no estado de São Paulo"
+              ],
+              "requiredConcepts": [
+                [
+                  "Santos"
+                ]
+              ],
+              "refusedConcepts": [
+                "não",
+                "trabalho",
+                "trabalhar",
+                "estudo",
+                "quero",
+                "queria",
+                "gosto",
+                "gostaria",
+                "adoro",
+                "vou",
+                "vamos",
+                "fui",
+                "vim",
+                "viajo",
+                "conheço",
+                "conhecer",
+                "perto de Santos",
+                "longe",
+                "mora",
+                "moram",
+                "morar",
+                "morava",
+                "irmão",
+                "irmã",
+                "amigo",
+                "amiga",
+                "time",
+                "jogo",
+                "dos Santos"
               ],
               "next": "p2"
             }
@@ -8206,7 +8978,7 @@
           "kind": "partner",
           "id": "r1",
           "text": "Onde você mora?",
-          "clipId": "pt.clip.ix_acesso_b_p1_1_s",
+          "clipId": "pt.clip.ix_simulado_b_p1_1_s",
           "next": "l1b"
         },
         "l1b": {
@@ -8227,6 +8999,9 @@
                 "Vivo em Santos",
                 "Estou morando em Santos",
                 "Em Santos",
+                "Santos",
+                "Na cidade de Santos",
+                "Aqui em Santos",
                 "Agora moro em Santos",
                 "Agora eu moro em Santos",
                 "Agora vivo em Santos",
@@ -8235,25 +9010,88 @@
               "requiredConcepts": [
                 [
                   "Santos"
+                ],
+                [
+                  "moro",
+                  "vivo",
+                  "morando",
+                  "vivendo",
+                  "resido",
+                  "minha cidade",
+                  "cidade é",
+                  "casa é",
+                  "minha casa",
+                  "morar"
                 ]
               ],
               "refusedConcepts": [
                 "não moro em Santos",
-                "não vivo em Santos"
+                "não vivo em Santos",
+                "perto de Santos",
+                "longe de Santos",
+                "quero morar",
+                "queria morar",
+                "vou morar",
+                "gostaria de morar",
+                "morava",
+                "não é Santos"
+              ],
+              "next": "p2"
+            },
+            {
+              "intent": "city_2",
+              "acceptedVariants": [
+                "Em Santos, no estado de São Paulo"
+              ],
+              "requiredConcepts": [
+                [
+                  "Santos"
+                ]
+              ],
+              "refusedConcepts": [
+                "não",
+                "trabalho",
+                "trabalhar",
+                "estudo",
+                "quero",
+                "queria",
+                "gosto",
+                "gostaria",
+                "adoro",
+                "vou",
+                "vamos",
+                "fui",
+                "vim",
+                "viajo",
+                "conheço",
+                "conhecer",
+                "perto de Santos",
+                "longe",
+                "mora",
+                "moram",
+                "morar",
+                "morava",
+                "irmão",
+                "irmã",
+                "amigo",
+                "amiga",
+                "time",
+                "jogo",
+                "dos Santos"
               ],
               "next": "p2"
             }
           ],
-          "noMatchNext": "t_miss",
+          "noMatchNext": "p2",
           "scored": false
         },
         "p2": {
           "kind": "partner",
           "id": "p2",
           "text": "Você tem irmãos?",
-          "clipId": "pt.clip.ix_acesso_b_p1_2",
+          "clipId": "pt.clip.ix_simulado_b_p1_2",
           "rephraseText": "Você tem irmãos ou irmãs?",
-          "rephraseClipId": "pt.clip.ix_acesso_b_p1_2_s",
+          "rephraseClipId": "pt.clip.ix_simulado_b_p1_2_s",
           "next": "l2"
         },
         "l2": {
@@ -8276,7 +9114,18 @@
                 "Tenho uma irmã mais velha",
                 "Eu tenho uma irmã mais velha",
                 "Uma irmã",
-                "Uma irmã mais velha"
+                "Uma irmã mais velha",
+                "Sim, uma",
+                "Sim, tenho uma",
+                "Sim eu tenho uma",
+                "Tenho uma",
+                "Eu tenho uma",
+                "Só uma",
+                "Somente uma",
+                "Apenas uma",
+                "Sim, só uma",
+                "Sim somente uma",
+                "Sim apenas uma"
               ],
               "requiredConcepts": [
                 [
@@ -8291,10 +9140,52 @@
                 "não tenho irmã",
                 "não tenho irmãs",
                 "não tenho nenhuma irmã",
+                "irmã não",
+                "não não tenho",
+                "quero uma irmã",
+                "queria uma irmã",
+                "mais nova",
+                "irmã menor",
+                "amigo tem",
+                "amiga tem",
+                "meu irmão tem",
+                "vinte e uma irmã",
+                "amigo",
+                "amiga",
                 "vinte e uma irmã",
                 "trinta e uma irmã",
                 "quarenta e uma irmã",
                 "cinquenta e uma irmã"
+              ],
+              "next": "t_ok"
+            },
+            {
+              "intent": "sister_2",
+              "acceptedVariants": [
+                "Sim, tenho uma mais velha"
+              ],
+              "requiredConcepts": [
+                [
+                  "uma mais velha",
+                  "1 mais velha",
+                  "ela é mais velha",
+                  "uma e ela",
+                  "1 e ela",
+                  "uma só",
+                  "1 só",
+                  "só uma",
+                  "uma ela",
+                  "1 ela"
+                ]
+              ],
+              "refusedConcepts": [
+                "não",
+                "amiga",
+                "prima",
+                "filha",
+                "mãe",
+                "avó",
+                "tia"
               ],
               "next": "t_ok"
             }
@@ -8306,7 +9197,7 @@
           "kind": "partner",
           "id": "r2",
           "text": "Você tem irmãos ou irmãs?",
-          "clipId": "pt.clip.ix_acesso_b_p1_2_s",
+          "clipId": "pt.clip.ix_simulado_b_p1_2_s",
           "next": "l2b"
         },
         "l2b": {
@@ -8329,7 +9220,18 @@
                 "Tenho uma irmã mais velha",
                 "Eu tenho uma irmã mais velha",
                 "Uma irmã",
-                "Uma irmã mais velha"
+                "Uma irmã mais velha",
+                "Sim, uma",
+                "Sim, tenho uma",
+                "Sim eu tenho uma",
+                "Tenho uma",
+                "Eu tenho uma",
+                "Só uma",
+                "Somente uma",
+                "Apenas uma",
+                "Sim, só uma",
+                "Sim somente uma",
+                "Sim apenas uma"
               ],
               "requiredConcepts": [
                 [
@@ -8344,10 +9246,52 @@
                 "não tenho irmã",
                 "não tenho irmãs",
                 "não tenho nenhuma irmã",
+                "irmã não",
+                "não não tenho",
+                "quero uma irmã",
+                "queria uma irmã",
+                "mais nova",
+                "irmã menor",
+                "amigo tem",
+                "amiga tem",
+                "meu irmão tem",
+                "vinte e uma irmã",
+                "amigo",
+                "amiga",
                 "vinte e uma irmã",
                 "trinta e uma irmã",
                 "quarenta e uma irmã",
                 "cinquenta e uma irmã"
+              ],
+              "next": "t_ok"
+            },
+            {
+              "intent": "sister_2",
+              "acceptedVariants": [
+                "Sim, tenho uma mais velha"
+              ],
+              "requiredConcepts": [
+                [
+                  "uma mais velha",
+                  "1 mais velha",
+                  "ela é mais velha",
+                  "uma e ela",
+                  "1 e ela",
+                  "uma só",
+                  "1 só",
+                  "só uma",
+                  "uma ela",
+                  "1 ela"
+                ]
+              ],
+              "refusedConcepts": [
+                "não",
+                "amiga",
+                "prima",
+                "filha",
+                "mãe",
+                "avó",
+                "tia"
               ],
               "next": "t_ok"
             }
@@ -8360,7 +9304,7 @@
           "id": "t_ok",
           "outcome": "goal_met",
           "text": "Muito bem, obrigada. Agora vamos para a segunda parte.",
-          "clipId": "pt.clip.ix_acesso_b_p1_end"
+          "clipId": "pt.clip.ix_simulado_b_p1_end"
         }
       },
       "support": {
@@ -8371,7 +9315,7 @@
       "sourceRef": "original-project"
     },
     {
-      "id": "pt.scenario.acesso_b_p2",
+      "id": "pt.scenario.simulado_b_p2",
       "title": {
         "vi": "Phần nói 2",
         "en": "Speaking 2"
@@ -8391,15 +9335,15 @@
           "id": "t_miss",
           "outcome": "goal_not_met",
           "text": "Tudo bem, outro dia. Obrigada, terminamos aqui.",
-          "clipId": "pt.clip.ix_acesso_b_p2_miss"
+          "clipId": "pt.clip.ix_simulado_b_p2_miss"
         },
         "p0": {
           "kind": "partner",
           "id": "p0",
           "text": "Oi! Você quer ir ao cinema comigo no sábado?",
-          "clipId": "pt.clip.ix_acesso_b_p2_0",
+          "clipId": "pt.clip.ix_simulado_b_p2_0",
           "rephraseText": "Vamos ao cinema no sábado?",
-          "rephraseClipId": "pt.clip.ix_acesso_b_p2_0_s",
+          "rephraseClipId": "pt.clip.ix_simulado_b_p2_0_s",
           "next": "l0"
         },
         "l0": {
@@ -8453,6 +9397,13 @@
                   "perfeito",
                   "bora",
                   "por que não",
+                  "topo",
+                  "eu topo",
+                  "tô dentro",
+                  "estou dentro",
+                  "fechado",
+                  "ótima ideia",
+                  "adoro",
                   "certamente",
                   "com prazer",
                   "sem problema",
@@ -8470,6 +9421,15 @@
                 ]
               ],
               "refusedConcepts": [
+                "quero ficar",
+                "prefiro ficar",
+                "quero dormir",
+                "quero descansar",
+                "quero estudar",
+                "quero trabalhar",
+                "quero outro",
+                "domingo é melhor",
+                "outro dia",
                 "não quero",
                 "não posso",
                 "não dá",
@@ -8487,7 +9447,7 @@
           "kind": "partner",
           "id": "r0",
           "text": "Vamos ao cinema no sábado?",
-          "clipId": "pt.clip.ix_acesso_b_p2_0_s",
+          "clipId": "pt.clip.ix_simulado_b_p2_0_s",
           "next": "l0b"
         },
         "l0b": {
@@ -8541,6 +9501,13 @@
                   "perfeito",
                   "bora",
                   "por que não",
+                  "topo",
+                  "eu topo",
+                  "tô dentro",
+                  "estou dentro",
+                  "fechado",
+                  "ótima ideia",
+                  "adoro",
                   "certamente",
                   "com prazer",
                   "sem problema",
@@ -8558,6 +9525,15 @@
                 ]
               ],
               "refusedConcepts": [
+                "quero ficar",
+                "prefiro ficar",
+                "quero dormir",
+                "quero descansar",
+                "quero estudar",
+                "quero trabalhar",
+                "quero outro",
+                "domingo é melhor",
+                "outro dia",
                 "não quero",
                 "não posso",
                 "não dá",
@@ -8568,16 +9544,16 @@
               "next": "p1"
             }
           ],
-          "noMatchNext": "t_miss",
+          "noMatchNext": "p1",
           "scored": false
         },
         "p1": {
           "kind": "partner",
           "id": "p1",
           "text": "Que bom! A que horas?",
-          "clipId": "pt.clip.ix_acesso_b_p2_1",
-          "rephraseText": "Que horas é bom para você?",
-          "rephraseClipId": "pt.clip.ix_acesso_b_p2_1_s",
+          "clipId": "pt.clip.ix_simulado_b_p2_1",
+          "rephraseText": "Qual é o melhor horário para você?",
+          "rephraseClipId": "pt.clip.ix_simulado_b_p2_1_s",
           "next": "l1"
         },
         "l1": {
@@ -8611,6 +9587,11 @@
               "refusedConcepts": [
                 "não às sete",
                 "da manhã",
+                "pessoas",
+                "dezenove e trinta",
+                "dezenove e meia",
+                "dezenove e quinze",
+                "dezessete",
                 "sete e meia",
                 "sete e um quarto",
                 "sete e cinco",
@@ -8643,8 +9624,8 @@
         "r1": {
           "kind": "partner",
           "id": "r1",
-          "text": "Que horas é bom para você?",
-          "clipId": "pt.clip.ix_acesso_b_p2_1_s",
+          "text": "Qual é o melhor horário para você?",
+          "clipId": "pt.clip.ix_simulado_b_p2_1_s",
           "next": "l1b"
         },
         "l1b": {
@@ -8678,6 +9659,11 @@
               "refusedConcepts": [
                 "não às sete",
                 "da manhã",
+                "pessoas",
+                "dezenove e trinta",
+                "dezenove e meia",
+                "dezenove e quinze",
+                "dezessete",
                 "sete e meia",
                 "sete e um quarto",
                 "sete e cinco",
@@ -8704,16 +9690,16 @@
               "next": "p2"
             }
           ],
-          "noMatchNext": "t_miss",
+          "noMatchNext": "p2",
           "scored": false
         },
         "p2": {
           "kind": "partner",
           "id": "p2",
           "text": "Perfeito. E onde a gente se encontra?",
-          "clipId": "pt.clip.ix_acesso_b_p2_2",
+          "clipId": "pt.clip.ix_simulado_b_p2_2",
           "rephraseText": "Em que lugar nos encontramos?",
-          "rephraseClipId": "pt.clip.ix_acesso_b_p2_2_s",
+          "rephraseClipId": "pt.clip.ix_simulado_b_p2_2_s",
           "next": "l2"
         },
         "l2": {
@@ -8732,19 +9718,39 @@
                 "Na porta do cinema",
                 "Pode ser em frente ao cinema",
                 "Vamos nos encontrar em frente ao cinema",
-                "Na entrada do cinema"
+                "Na entrada do cinema",
+                "Na frente",
+                "Em frente",
+                "Na entrada",
+                "Na porta",
+                "Na porta de entrada"
               ],
               "requiredConcepts": [
+                [
+                  "cinema",
+                  "lá",
+                  "ali"
+                ],
                 [
                   "frente",
                   "porta",
                   "entrada",
-                  "cinema"
+                  "diante",
+                  "fora do cinema"
                 ]
               ],
               "refusedConcepts": [
                 "dentro",
-                "atrás do cinema"
+                "atrás",
+                "longe",
+                "banco",
+                "casa",
+                "escola",
+                "restaurante",
+                "estação",
+                "farmácia",
+                "hotel",
+                "é grande"
               ],
               "next": "t_ok"
             }
@@ -8756,7 +9762,7 @@
           "kind": "partner",
           "id": "r2",
           "text": "Em que lugar nos encontramos?",
-          "clipId": "pt.clip.ix_acesso_b_p2_2_s",
+          "clipId": "pt.clip.ix_simulado_b_p2_2_s",
           "next": "l2b"
         },
         "l2b": {
@@ -8775,19 +9781,39 @@
                 "Na porta do cinema",
                 "Pode ser em frente ao cinema",
                 "Vamos nos encontrar em frente ao cinema",
-                "Na entrada do cinema"
+                "Na entrada do cinema",
+                "Na frente",
+                "Em frente",
+                "Na entrada",
+                "Na porta",
+                "Na porta de entrada"
               ],
               "requiredConcepts": [
+                [
+                  "cinema",
+                  "lá",
+                  "ali"
+                ],
                 [
                   "frente",
                   "porta",
                   "entrada",
-                  "cinema"
+                  "diante",
+                  "fora do cinema"
                 ]
               ],
               "refusedConcepts": [
                 "dentro",
-                "atrás do cinema"
+                "atrás",
+                "longe",
+                "banco",
+                "casa",
+                "escola",
+                "restaurante",
+                "estação",
+                "farmácia",
+                "hotel",
+                "é grande"
               ],
               "next": "t_ok"
             }
@@ -8800,7 +9826,7 @@
           "id": "t_ok",
           "outcome": "goal_met",
           "text": "Combinado! Até sábado! Muito bem, terminamos.",
-          "clipId": "pt.clip.ix_acesso_b_p2_end"
+          "clipId": "pt.clip.ix_simulado_b_p2_end"
         }
       },
       "support": {

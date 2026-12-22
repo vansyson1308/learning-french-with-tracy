@@ -341,6 +341,7 @@ export function compileExamTracksArtifact(tracks: ExamTrack[], lang: string, nat
     level: track.level,
     ...(track.formatFidelity !== undefined ? { formatFidelity: track.formatFidelity } : {}),
     title: text(track.title, `${track.id}.title`),
+    ...(track.cardNote !== undefined ? { cardNote: text(track.cardNote, `${track.id}.cardNote`) } : {}),
     description: text(track.description, `${track.id}.description`),
     formatSource: {
       publisher: track.formatSource.publisher,

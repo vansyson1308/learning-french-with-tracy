@@ -262,7 +262,7 @@ itself.
   which were then done again. The owner's acceptance `ai-review:pt-vi` is pending. What is limited:
   - **Brazilian Portuguese is the model** in text and audio. Portugal's forms are shown in
     notes and accepted where the engine knows them, not taught;
-  - **the ACESSO track is partial**: ACESSO is held in European Portuguese, and its board
+  - **the A1 practice is not ACESSO**: ACESSO is held in European Portuguese, and its board
     publishes no sample paper, so the kinds and numbers of questions are the course's own
     (`content/pt/exam/FORMAT-SOURCES.md`). Speaking has the app as examiner, not two candidates;
   - **graded answers**: writing is judged by its ideas, so a small slip can pass, and a rare

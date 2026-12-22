@@ -14,6 +14,11 @@ A row with a lexeme is shown as a note on the teach card of the Brazilian word (
 |---|---|---|
 | o ônibus | o autocarro | `pt:w:autocarro` → `pt:w:onibus` |
 | o trem | o comboio | `pt:w:comboio` → `pt:w:trem` |
+| o sobrenome | o apelido | none: in Brazil *o apelido* is a nickname, so the two never stand for each other; the exam note says it |
+| o endereço | a morada | none; the exam note says it |
+| o CEP | o código postal | none; the exam note says it |
+| o térreo | o rés-do-chão | none; the exam note says it |
+| entender | perceber | none: in Brazil *perceber* is to notice; the exam note says it |
 | o celular | o telemóvel | `pt:w:telemovel` → `pt:w:celular` |
 | o café da manhã | o pequeno-almoço | `pt:w:pequeno-almoco` → `pt:w:cafe-da-manha` |
 | o banheiro | a casa de banho | `pt:w:casa-de-banho` → `pt:w:banheiro` |
@@ -60,6 +65,10 @@ A learner may answer *Chamo-me Lan* or *estou a comer*: the lessons list these a
 ### Sound (what the learner will hear in this course)
 
 *ti* and *di*, and final *te* and *de*, sound close to Vietnamese "chi" and to the j of English "jeans" in much of Brazil (*tia*, *dia*, *noite*); final *-l* sounds like "u" (*Brasil*, *hotel*). In Portugal *t* and *d* stay hard and weak vowels almost disappear. The app plays Brazilian audio only and says so.
+
+## If a learner plans to take ACESSO (the exam note)
+
+The A1 practice (`pt.exam.a1_brasil`) is in Brazilian Portuguese and borrows only the structure of ACESSO, which is held in European Portuguese. Its description gives the learner the words of forms, signs and shops in both varieties: *apelido, morada, código postal, rés-do-chão, telemóvel, autocarro, comboio, paragem, bilhete, pequeno-almoço, casa de banho, ementa, empregado, sumo, frigorífico, talho, desporto, perceber*; and the forms *tu falas, estou a comer, chamo-me, há*. More words that a learner in Portugal meets and the course does not teach: *os correios* (o correio), *a camisola* (o suéter; in Brazil a nightdress), *a T-shirt* (a camiseta), *o fato* (o terno; in Brazil a fact), *a propina* (the tuition fee; in Brazil a bribe). CAPLE does not say how a Brazilian form is marked, so the app does not say that it is safe or that it is wrong.
 
 ## How the rule is enforced
 

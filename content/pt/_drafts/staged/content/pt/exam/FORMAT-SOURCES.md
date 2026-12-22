@@ -1,12 +1,20 @@
-# ACESSO (A1): official format sources
+# The A1 exam practice (Brazilian Portuguese): sources of its structure
 
-The pt track is modelled on the pages of the exam board only. Every text and question is original; nothing
+The track `pt.exam.a1_brasil` borrows the structure of ACESSO from the pages of the exam board only. It is not preparation
+for ACESSO by itself, and no text of the app calls it that. Every text and question is original; nothing
 here copies or paraphrases an item of an official paper.
 
-**Why this exam.** Celpe-Bras, the Brazilian exam, has no A1. The only public A1 exam of Portuguese for adults
+**Why this structure.** Celpe-Bras, the Brazilian exam, has no A1: its certificates start at Intermediário
+([Inep, Perguntas frequentes](https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/celpe-bras)). The only public A1 exam of Portuguese for adults
 that we found is ACESSO, by CAPLE (Centro de Avaliação e Certificação de Português Língua Estrangeira, Universidade de Lisboa).
-It is held in European Portuguese. The course and its audio are Brazilian (D-12, `content/pt/VARIETY.md`), so the track is
-`formatFidelity: "partial"`, and its description says so in Vietnamese in the second sentence.
+**Variety.** We found no page of CAPLE that names a variety as a rule. We infer European Portuguese: the board is the University of
+Lisbon, and the texts and recordings of its CIPLE sample are European. The pages do not say how a Brazilian form is marked, so the
+app does not say either. The course and its audio are Brazilian (D-12, `content/pt/VARIETY.md`). So the title of the track says
+"Brazilian Portuguese", the Practice card and the first sentence of the description say that ACESSO is held in European Portuguese,
+the description lists the words and forms that differ, and the track is `formatFidelity: "partial"`.
+
+**Nationality.** Perguntas Frequentes: Portuguese nationality asks for at least CIPLE (A2). The description says so in one line,
+because a learner may choose ACESSO for that purpose by mistake.
 
 ## Read (2026-12-22; the ACESSO page also on 2026-10-31)
 
@@ -39,6 +47,9 @@ It is held in European Portuguese. The course and its audio are Brazilian (D-12,
 - **The course's own design**, and named as such in the description: 10 reading items, 2 writing tasks, 11 listening items, 2 conversations; three options; two plays; the split of points inside a part.
 - **Writing** has the two things the page names: a form, and a short informal message.
 - **Speaking** starts with personal identification as the page says. The real exam puts two candidates together; the app plays the examiner for one (`simulatedIndividually`).
-- **Language of the questions.** They are in Vietnamese; the real paper is in Portuguese. The description says that the real one is usually harder for that reason.
+- **Marks inside a task.** A share per field of the form and per turn of a conversation answered at the first try; a message without
+  the task's points, or under eight words, earns nothing. The course's own rule: the pages say nothing about it.
+- **Length.** Our recordings are short messages and dialogues; 25 minutes for 11 items leaves more time than the real paper probably does.
+- **Language of the questions.** They are in Vietnamese; the real paper is in Portuguese. The description says that the real one is very likely harder.
 - **No copying.** CAPLE reserves all rights in its papers.
 - Read the pages again before a release that changes the track, and look for an ACESSO sample.

@@ -105,7 +105,7 @@ export default function PracticeScreen() {
               <MaterialCommunityIcons name="clipboard-text-clock-outline" size={24} color={colors.skyDark} />
               <Text style={styles.cardTitle}>{track.title}</Text>
             </View>
-            <Text style={styles.cardSubtitle}>{t("practice.examSubtitle", { name: track.name })}</Text>
+            <Text style={styles.cardSubtitle}>{track.cardNote ?? t("practice.examSubtitle", { name: track.name })}</Text>
             <DuoButton
               label={t("practice.openExam")}
               testID="practice-open-exam"

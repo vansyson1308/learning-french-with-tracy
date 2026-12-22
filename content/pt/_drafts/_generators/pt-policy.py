@@ -146,9 +146,9 @@ within its stated scope (evidence notes say what is NOT assessed); everything el
 The *QuaREPE* framework (Portugal) and the *Referencial Camões PLE* describe Portuguese per level. They are copyrighted
 publications. This project uses their existence as context only and copies no inventory, table, item list or exercise.
 
-## Exam-track boundary (CAPLE ACESSO)
+## Exam-track boundary (structure of CAPLE ACESSO)
 
-The planned practice track reproduces the *public format* of ACESSO with original items only. No official item, sample
+The A1 practice in Brazilian Portuguese borrows the *public structure* of ACESSO with original items only. No official item, sample
 paper or model answer is copied. The exam is **European Portuguese** and the course is Brazilian, so the track is marked
 `formatFidelity: "partial"` and says this in Vietnamese before the learner starts. Results are worded as an estimated
 readiness ("mức sẵn sàng ước tính"), never as a prediction of passing. Celpe-Bras has no A1 certificate; no track is
