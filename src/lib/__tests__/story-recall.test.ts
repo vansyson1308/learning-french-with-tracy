@@ -12,6 +12,9 @@ import { lexemeMetaFor } from "../learning/lexicon-index";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
 import { composeTodayFromSnapshot } from "../learning/today";
+import { createEnvelope, stageImport } from "../persistence/backup-core";
+import { learnerDataFromBlob } from "../persistence/learner";
+import { migrateProgress, PERSIST_VERSION } from "../persistence/migrations";
 import { buildCheckEvidence } from "../session/evidence";
 import type { ExerciseStep, SessionDefinition } from "../session/types";
 import { useProgress } from "../store";
@@ -271,6 +274,21 @@ describe("two words mixed up", () => {
     expect(evidence("s", 1).chosen).toBe("de:w:bein");
     expect("chosen" in evidence("s", 0)).toBe(false);
     expect(chosenWord(G, "de:w:wein", step("de:w:wein").exercise, 1)).toBe("de:w:bein");
+  });
+
+  test("the note survives a backup, and an undo takes it away with its review", () => {
+    const cards = { "de:w:wein|recognize": { ...strong(), last_review: Date.now() - 3 * DAY } };
+    useProgress.setState({ activeCourseId: G, courses: { [G]: { xp: 0, completedLessons: {}, mistakes: [], wordStats: {}, cards } } as never, reviewLog: [] });
+    expect(useProgress.getState().submitEvidence(evidence("s", 1), G)).toBe(true);
+    const { reviewLog, courses } = useProgress.getState();
+    expect(reviewLog[0]!.chosen).toBe("de:w:bein");
+    const state = { ...migrateProgress({} as never, 0, new Date()), activeCourseId: G, courses, reviewLog };
+    const staged = stageImport(JSON.stringify(createEnvelope(state as never, learnerDataFromBlob(state as never), PERSIST_VERSION, new Date())), new Date());
+    expect(staged.ok && staged.learner.reviewLog[0]!.chosen).toBe("de:w:bein");
+    expect(useProgress.getState().undoLastReview(G)).toBe(true);
+    expect(useProgress.getState().reviewLog).toEqual([]);
+    expect(useProgress.getState().courses[G]!.cards).toEqual(cards);
+    useProgress.setState({ courses: {}, reviewLog: [] });
   });
 
   test("after the second time: one practice question with both; after it, none until they are mixed up twice again", () => {
