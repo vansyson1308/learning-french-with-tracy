@@ -5,6 +5,8 @@ import { fsrsScheduler } from "../learning/fsrs-adapter";
 import { FR_LEXEME_IDS, FR_SURFACE_FOR_ID } from "../learning/ids-fr";
 import type { FsrsCardState } from "../learning/scheduler";
 import {
+  COMEBACK_BUDGET,
+  COMEBACK_MIN_DUE,
   composeTodaySession,
   pathFrontierLesson,
   TODAY_FINALE_MAX_PAIRS,
@@ -388,5 +390,28 @@ describe("TODAY composer: determinism (§46)", () => {
     composeTodaySession(input({ cards, completedLessons: completed }));
     expect(cards).toEqual(snapshotCards);
     expect(completed).toEqual(snapshotDone);
+  });
+});
+
+describe("coming back after a pause (P5a)", () => {
+  const ids = Object.values(FR_LEXEME_IDS).slice(0, 60);
+  const daily = { dailyWords: ids.slice(50).map((itemId) => ({ itemId, word: { target: FR_SURFACE_FOR_ID[itemId]!, native: itemId, emoji: "" } })), dailyNewWords: 5 };
+
+  test("about five minutes of reviews, no new word, the best remembered first", () => {
+    const cards = cardsFor(ids.slice(0, 40));
+    const plan = composeTodaySession(input({ cards, comeback: true, preset: "short", ...daily }));
+    expect(plan.reviewCount).toBe(COMEBACK_BUDGET.review);
+    expect(plan.newCount).toBe(0);
+    expect(plan.estimatedMinutes).toBeLessThanOrEqual(5);
+    // cardsFor makes each card a day more overdue than the one before: the first ten are the best remembered.
+    const asked = new Set(assessments(plan.steps).map((s) => s.evidence!.itemId));
+    const best = new Set(composeTodaySession(input({ cards: cardsFor(ids.slice(0, 10)), comeback: true, preset: "short" })).steps.flatMap((s) => (s.type === "exercise" && s.evidence?.srsRole === "assessment" ? [s.evidence.itemId] : [])));
+    expect(asked).toEqual(best);
+    expect(plan.backlogRemaining).toBe(30);
+  });
+
+  test("with next to nothing due it is the ordinary short session", () => {
+    const cards = cardsFor(ids.slice(0, COMEBACK_MIN_DUE - 1));
+    expect(composeTodaySession(input({ cards, comeback: true, preset: "short", ...daily }))).toEqual(composeTodaySession(input({ cards, preset: "short", ...daily })));
   });
 });

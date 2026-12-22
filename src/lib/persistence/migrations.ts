@@ -39,6 +39,9 @@
  *       a v9 build could be on a device (RC5); see V10_REKEYED_TARGETS.
  *   v11 P5h: `keepWarm` arrives — whether Today offers a few reviews of the
  *       learner's other language. Every existing learner starts with it on.
+ *   v12 P5a: `memoryFits` arrives — the review schedule fitted to the
+ *       learner, per target language (absent = the default schedule). Every
+ *       existing learner starts with none; no card and no date moves.
  *   v5  P2b: assessment becomes PER TARGET LANGUAGE (`assessmentByTarget`,
  *       decision D-4; attempts and placement record their courseId).
  *   v4  P1d: assessment becomes PER COURSE (`assessmentByCourse`, the v3
@@ -63,6 +66,7 @@ import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
 import { normalizeDailyNewWords } from "../learning/daily-words-setting";
 import { normalizeKeepWarm } from "../learning/keep-warm-setting";
+import { normalizeMemoryFits, type MemoryFits } from "../learning/memory-fit";
 import { normalizePrimerPassed, type PrimerPassedRecord } from "../learning/primer-progress";
 import { normalizeReadingAid, type ReadingAidSettings } from "../learning/reading-aid";
 import { estimateFsrsCardFromSm2 } from "../learning/sm2-migration";
@@ -72,7 +76,7 @@ import {
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 11;
+export const PERSIST_VERSION = 12;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -150,6 +154,8 @@ export type PersistedProgress = {
   primerPassed?: PrimerPassedRecord;
   /** Offer reviews of the other language in Today (v11, P5h). */
   keepWarm?: boolean;
+  /** v12 (P5a). */
+  memoryFits?: MemoryFits;
 } & Record<string, unknown>;
 
 /** Route ids that practice sessions historically wrote into completedLessons. */
@@ -557,6 +563,11 @@ function migrateV10toV11(persisted: PersistedProgress): PersistedProgress {
   return { ...persisted, keepWarm: normalizeKeepWarm(persisted.keepWarm) };
 }
 
+/** v11 → v12 (P5a): add `memoryFits` (valid entries already present are kept). Idempotent. */
+function migrateV11toV12(persisted: PersistedProgress): PersistedProgress {
+  return { ...persisted, memoryFits: normalizeMemoryFits(persisted.memoryFits) };
+}
+
 /** Run every step from `fromVersion` up to `toVersion` (default: latest). */
 export function migrateProgress(
   persisted: unknown,
@@ -608,6 +619,10 @@ export function migrateProgress(
   if (fromVersion < 11 && toVersion >= 11) {
     checkFailureSeam(11);
     state = migrateV10toV11(state as PersistedProgress);
+  }
+  if (fromVersion < 12 && toVersion >= 12) {
+    checkFailureSeam(12);
+    state = migrateV11toV12(state as PersistedProgress);
   }
   return state as PersistedProgress;
 }

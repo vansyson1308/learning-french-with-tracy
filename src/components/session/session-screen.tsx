@@ -49,7 +49,10 @@ import {
 } from "@/lib/session/reducer";
 import type { SessionDefinition } from "@/lib/session/types";
 import { useSpeechSession } from "@/lib/speech/use-speech-session";
-import { currentStreak, useProgress } from "@/lib/store";
+import { whyNow } from "@/lib/learning/memory-view";
+import { lastMutationIndex } from "@/lib/learning/review-log";
+import { dueInDaysAt } from "@/lib/srs";
+import { currentStreak, memoryWeightsFor, useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 import { useReadingAid } from "@/lib/use-reading-aid";
 
@@ -132,6 +135,17 @@ export function SessionScreen({
   const progressBarStyle = useAnimatedStyle(() => ({
     width: `${progressBar.get()}%`,
   }));
+
+  /** P5a: the review that this answer just was, in words; nothing for a word met for the first time. */
+  const whyText = (courseId: string, itemId: string): string | undefined => {
+    const entry = progress.reviewLog[lastMutationIndex(progress.reviewLog, courseId)];
+    if (!entry?.mutation || !entry.cardKey.startsWith(`${itemId}|`)) return undefined;
+    const why = whyNow(entry.mutation.prevCard, entry.at, memoryWeightsFor(progress, courseId));
+    const card = progress.courses[courseId]?.cards?.[entry.cardKey];
+    if (!why || !card) return undefined;
+    const back = t("memory.comesBack", { n: dueInDaysAt(card.due, entry.at) });
+    return why.daysSince === 0 ? back : `${t("memory.why", { days: why.daysSince, percent: why.recallPercent })} ${back}`;
+  };
 
   const isPractice = definition.completion !== "lesson";
   // Confirm abandon only when a TODAY session actually has progress (§55).
@@ -342,6 +356,7 @@ export function SessionScreen({
               itemId={panelItemId}
               correct={state.status === "correct"}
               note={grammarNote ? tm(grammarNote) : undefined}
+              why={controller.lastMutated ? whyText(definition.courseId, panelItemId) : undefined}
             />
           ) : null}
           {step.type === "teach" || step.type === "concept" ? (

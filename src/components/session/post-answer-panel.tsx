@@ -22,12 +22,15 @@ export function PostAnswerPanel({
   courseId,
   itemId,
   note,
+  why,
 }: {
   courseId: string;
   itemId: string;
   correct: boolean;
   /** Phase 5B: one derived grammar note (articleSelect/conjugationCloze). */
   note?: string;
+  /** P5a: why this word was asked now, and when it comes back. */
+  why?: string;
 }) {
   const styles = useStyles();
   const { t, tm } = useT();
@@ -66,6 +69,7 @@ export function PostAnswerPanel({
         </View>
       ) : null}
       {note ? <Text style={styles.note}>{note}</Text> : null}
+      {why ? <Text style={styles.moreDetail} testID="panel-why">{why}</Text> : null}
       {expanded ? (
         <Text style={styles.moreDetail}>
           {[

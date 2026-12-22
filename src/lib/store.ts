@@ -14,6 +14,8 @@ import { dayString, localWeek } from "./dates";
 import { serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
 import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
+import { historiesOf, type FitResult } from "./learning/fsrs-fit";
+import { memoryFitOf, runFit, type MemoryFits } from "./learning/memory-fit";
 import type { PrimerPassedRecord } from "./learning/primer-progress";
 import type { ReadingAidSettings } from "./learning/reading-aid";
 import { applyEvidence } from "./learning/engine";
@@ -25,6 +27,7 @@ import type { FsrsCardState } from "./learning/scheduler";
 import {
   bootstrapLearner,
   flushLearnerWrites,
+  loadWholeReviewLog,
   loadCourseLearnerSlice,
   mergeCourseSlice,
   recordLearnerDelta,
@@ -114,6 +117,8 @@ type ProgressState = {
   primerPassed: PrimerPassedRecord;
   /** P5h (v11): Today offers a few reviews of the other language. */
   keepWarm: boolean;
+  /** P5a (v12): the review schedule fitted to the learner, per TARGET language; absent key = the default schedule. */
+  memoryFits: MemoryFits;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -194,6 +199,13 @@ type ProgressState = {
    */
   markPrimerPassed: (courseId: string) => void;
   setKeepWarm: (on: boolean) => void;
+  /**
+   * P5a: fit the schedule of a course's language to the whole stored review history. Only ever called from the Profile
+   * screen, so the weights never change inside a session. Reviews already planned keep their dates.
+   */
+  fitMemory: (courseId: string) => Promise<FitResult>;
+  /** Back to the default schedule for a course's language. */
+  resetMemoryFit: (courseId: string) => void;
   finishOnboarding: (courseId: string, goal: number) => void;
   /** Commit the pending learner-store buffer (one transaction); safe when empty. */
   flushLearner: () => Promise<void>;
@@ -223,6 +235,11 @@ export function assessmentFor(
     return emptyAssessmentState();
   }
   return a;
+}
+
+/** The weights in use for a course's language; undefined = the defaults. */
+export function memoryWeightsFor(state: Pick<ProgressState, "memoryFits">, courseId: string): readonly number[] | undefined {
+  return state.memoryFits?.[targetCodeOfCourse(courseId)]?.w;
 }
 
 function bumpDailyXp(state: ProgressState, amount: number, today: string) {
@@ -301,6 +318,7 @@ export const useProgress = create<ProgressState>()(
       readingAid: {},
       primerPassed: {},
       keepWarm: KEEP_WARM_DEFAULT,
+      memoryFits: {},
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -479,6 +497,7 @@ export const useProgress = create<ProgressState>()(
             reviewLog: state.reviewLog,
             ev,
             now: Date.now(),
+            weights: memoryWeightsFor(state, courseId),
           });
           mutated = out.mutated;
           // The delta the learner store must eventually commit: the log entry
@@ -553,6 +572,22 @@ export const useProgress = create<ProgressState>()(
       setReadingAid: (courseId, on) => set((s) => ({ readingAid: { ...s.readingAid, [courseId]: on } })),
       markPrimerPassed: (courseId) => set((s) => ({ primerPassed: { ...s.primerPassed, [courseId]: true } })),
       setKeepWarm: (on) => set({ keepWarm: on }),
+      fitMemory: async (courseId) => {
+        const target = targetCodeOfCourse(courseId);
+        const log = await loadWholeReviewLog();
+        const result = await runFit(historiesOf(log, (id) => targetCodeOfCourse(id) === target));
+        if (result.kind === "too_few") return result;
+        set((s) => {
+          const { [target]: _old, ...others } = s.memoryFits;
+          return { memoryFits: result.kind === "fitted" ? { ...others, [target]: memoryFitOf(result, Date.now()) } : others };
+        });
+        return result;
+      },
+      resetMemoryFit: (courseId) =>
+        set((s) => {
+          const { [targetCodeOfCourse(courseId)]: _old, ...others } = s.memoryFits;
+          return { memoryFits: others };
+        }),
 
       finishOnboarding: (courseId, goal) => {
         set({ activeCourseId: courseId, dailyGoal: goal, onboardingDone: true });

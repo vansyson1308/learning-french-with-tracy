@@ -24,8 +24,8 @@ const v8 = () => clone(v8Fixture.state) as Parameters<typeof migrateProgress>[0]
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v8 → v9: script primer passed", () => {
-  test("PERSIST_VERSION is 11 (v9: primerPassed; v10: ko and zh re-key)", () => {
-    expect(PERSIST_VERSION).toBe(11);
+  test("PERSIST_VERSION is 12 (v9: primerPassed; v10: ko and zh re-key)", () => {
+    expect(PERSIST_VERSION).toBe(12);
   });
 
   test("an existing learner gets an empty map; nothing else changes", () => {
@@ -33,7 +33,7 @@ describe("v8 → v9: script primer passed", () => {
     const out = migrateProgress(v8(), 8, NOW);
     expect(out.primerPassed).toEqual({});
     expect(primerPassedFor(out.primerPassed, "ja-vi")).toBe(false);
-    const { primerPassed: _p, keepWarm: _k, ...rest } = out; // keepWarm: v11
+    const { primerPassed: _p, keepWarm: _k, memoryFits: _m, ...rest } = out; // keepWarm: v11, memoryFits: v12
     expect(JSON.stringify(rest)).toBe(JSON.stringify(before));
   });
 

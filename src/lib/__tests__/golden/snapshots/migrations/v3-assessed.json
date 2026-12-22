@@ -167,10 +167,11 @@
         "dailyNewWords",
         "readingAid",
         "primerPassed",
-        "keepWarm"
+        "keepWarm",
+        "memoryFits"
       ]
     },
-    "persistVersion": 11
+    "persistVersion": 12
   },
   "fromVersion": 3,
   "invariants": [],
@@ -374,6 +375,7 @@
     "heartsUpdatedAt": 1767000000000,
     "keepWarm": true,
     "lastActiveDay": "2026-01-10",
+    "memoryFits": {},
     "onboardingDone": true,
     "primerPassed": {},
     "readingAid": {},
@@ -744,6 +746,7 @@
       "heartsUpdatedAt": 1767000000000,
       "keepWarm": true,
       "lastActiveDay": "2026-01-10",
+      "memoryFits": {},
       "onboardingDone": true,
       "primerPassed": {},
       "readingAid": {},
@@ -753,5 +756,5 @@
       "uiLanguage": "system"
     }
   },
-  "toVersion": 11
+  "toVersion": 12
 }

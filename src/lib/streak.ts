@@ -80,3 +80,27 @@ export function daysAway(lastActiveDay: string | null, now: Date): number | null
   if (!lastActiveDay) return null;
   return Math.max(0, Math.round((noonOf(dayString(now)).getTime() - noonOf(lastActiveDay).getTime()) / 86_400_000));
 }
+
+/** Three days off or more is a pause (E39): the way back is small and counts nothing that was missed. */
+export const PAUSE_DAYS = 3;
+/** For how many days after a pause the words that waited stay spread out. */
+const SETTLING_DAYS = 7;
+
+/** "back": a pause just ends with today's first session; "settling": it ended within the last week; null: neither. */
+export function returning(s: Pick<StreakState, "lastActiveDay" | "activeDays">, now: Date): "back" | "settling" | null {
+  const away = daysAway(s.lastActiveDay, now);
+  if (away === null) return null;
+  if (away > PAUSE_DAYS) return "back";
+  const days = Object.keys(s.activeDays).filter((d) => practised(s.activeDays[d])).sort();
+  for (let i = days.length - 1; i > 0 && daysAway(days[i]!, now)! < SETTLING_DAYS; i--) {
+    if (daysAway(days[i - 1]!, noonOf(days[i]!))! > PAUSE_DAYS) return "settling";
+  }
+  return null;
+}
+
+/** Days practised among the last `span`, today included. */
+export function daysPractised(s: Pick<StreakState, "activeDays">, now: Date, span = 30): number {
+  const from = dayString(addDays(noonOf(dayString(now)), 1 - span));
+  const today = dayString(now);
+  return Object.keys(s.activeDays).filter((d) => d >= from && d <= today && practised(s.activeDays[d])).length;
+}

@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useT } from "@/lib/i18n";
 import { DuoButton } from "@/components/duo-button";
 import { Flag } from "@/components/flag";
+import { ReviewOutlook } from "@/components/memory-cards";
 import { SpeakerButton } from "@/components/speaker-button";
 import { useCourseContent } from "@/lib/content";
 import { courseProfile } from "@/lib/course-profile";
@@ -16,10 +17,12 @@ import {
   dueReviewQueue,
   memoryStrengthPercent,
 } from "@/lib/learning/engine";
+import { BACKLOG_SHOWN_MAX } from "@/lib/learning/memory-view";
 import { dueInDaysAt } from "@/lib/srs";
+import { returning } from "@/lib/streak";
 import { srsEntryFor, wordStatFor } from "@/lib/learning/word-progress";
 import { dueListeningReviewCount, dueSpeakingReviewCounts } from "@/lib/session/sources";
-import { dailyQuests, dueSrsWords, useProgress, type Quest } from "@/lib/store";
+import { dailyQuests, dueSrsWords, memoryWeightsFor, useProgress, type Quest } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 
 export default function PracticeScreen() {
@@ -38,6 +41,8 @@ export default function PracticeScreen() {
   const dueCount = caps.fsrs
     ? dueReviewQueue(activeCourseId, courseProgress.cards).length
     : dueSrsWords(courseProgress.srs ?? {}).length;
+  // P5a: words that waited through a pause, or that no session could hold, are spread out and not counted.
+  const spread = dueCount > BACKLOG_SHOWN_MAX || returning(progress, new Date()) !== null;
   // Listening review (P7 §79-81): due listen cards whose word clip has a
   // bundled asset. Capability-gated; zero for every other course.
   const dueListenCount = caps.listening
@@ -64,7 +69,7 @@ export default function PracticeScreen() {
         dueAt: caps.fsrs ? card?.due : srsEntryFor(activeCourseId, courseProgress.srs, w.target)?.dueAt,
         // FSRS strength = real retrievability (memory model); legacy
         // courses keep their correctness-ratio semantics untouched.
-        memory: caps.fsrs ? memoryStrengthPercent(card) : null,
+        memory: caps.fsrs ? memoryStrengthPercent(card, undefined, memoryWeightsFor(progress, activeCourseId)) : null,
       };
     })
     .filter((w) => w.stat);
@@ -114,8 +119,9 @@ export default function PracticeScreen() {
             <Text style={styles.cardTitle}>{t("practice.spacedReview")}</Text>
           </View>
           <Text style={styles.cardSubtitle}>
-            {dueCount === 0 ? t("practice.noWordsDue") : t("practice.wordsDue", { n: dueCount })}
+            {dueCount === 0 ? t("practice.noWordsDue") : spread ? t("practice.wordsDueMany") : t("practice.wordsDue", { n: dueCount })}
           </Text>
+          {caps.fsrs ? <ReviewOutlook courseId={activeCourseId} cards={courseProgress.cards} spread={spread} /> : null}
           <DuoButton
             label={t("practice.reviewWords")}
             testID="practice-review-words"
