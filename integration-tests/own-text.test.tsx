@@ -150,6 +150,41 @@ test("the learner's words are reviewed in a session of their own; the course see
   expect(courseState()).toBe(before);
 });
 
+test("a word that may be another one says so, and the learner can write that one down", async () => {
+  await start("/text");
+  const before = courseState();
+  await paste("La comida estaba fría.");
+  expect(screen.queryByTestId("own-text-unreadable")).toBeNull();
+  await userEvent.press(await screen.findByTestId("story-word-?es:w:comer"));
+  expect(screen.getByText("It can be this word, or another one the app does not have.")).toBeOnTheScreen();
+  await userEvent.press(screen.getByTestId("own-text-other-word"));
+  fireEvent.changeText(screen.getByTestId("own-word-gloss"), "món ăn");
+  await userEvent.press(screen.getByTestId("own-word-save"));
+  expect(await screen.findByTestId("story-word-user:es:comida")).toBeOnTheScreen();
+  expect(courseState()).toBe(before);
+  // Not sure which word it was: nothing is noted as looked up.
+  expect(useProgress.getState().encounters).toEqual([]);
+});
+
+test("a damaged file is read, and says that some characters are missing", async () => {
+  await start("/text");
+  const bytes = new TextEncoder().encode("El niño come pan. La señora está aquí. ¿Dónde está mamá? Mañana es sábado. El perro xcome.");
+  bytes[bytes.lastIndexOf(0x78)] = 0xff;
+  await openFile("roto.txt", bytes);
+  expect(await screen.findByTestId("own-text-unreadable")).toBeOnTheScreen();
+  expect(screen.getByText("roto")).toBeOnTheScreen();
+});
+
+test("a chapter above the size of a text is offered in parts", async () => {
+  await start("/text");
+  await openFile("largo.epub", epubOf({ title: "Largo", chapters: [{ title: "Uno", body: Array.from({ length: 8000 }, (_, i) => `<p>El perro ${i} come pan con queso.</p>`).join("") }] }));
+  await userEvent.press(await screen.findByTestId("own-text-part-1"));
+  expect(await screen.findByText("Largo – Uno")).toBeOnTheScreen();
+  await userEvent.press(screen.getByTestId("own-text-part-2"));
+  expect(await screen.findByTestId("own-text-reader")).toBeOnTheScreen();
+  expect(screen.getByText("Largo – Uno – Part 2")).toBeOnTheScreen();
+});
+
 test("a book: the learner picks a chapter; the picker's copy is deleted", async () => {
   await start("/text");
   await openFile("libro.epub", epubOf({ title: "Mi libro", language: "fr", chapters: [{ title: "Uno", body: "<p>La casa es grande.</p>" }, { title: "Dos", body: "<p>El perro come pan.</p>" }] }));

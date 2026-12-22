@@ -81,6 +81,9 @@ jest.mock("expo-speech-recognition", () => {
     },
   };
 });
+// An icon renders as an empty text until its font has loaded, which a snapshot may or may not wait for: here every font
+// is there from the first render.
+jest.mock("expo-font", () => ({ ...jest.requireActual("expo-font"), isLoaded: () => true, loadAsync: async () => {} }));
 jest.mock("expo-haptics", () => ({
   impactAsync: async () => {},
   notificationAsync: async () => {},

@@ -1,6 +1,7 @@
 /**
  * P5c: the words of one text, counted. Independent of what the learner knows, so that adding a word only changes the
- * figures, never the text. Names, numbers and small function words are no vocabulary and are left out of every figure.
+ * figures, never the text. Numbers, small function words and what is plainly a name are no vocabulary and are
+ * left out of every figure; a name that cannot be told from a word stays in and makes the known share lower, not higher.
  */
 import type { TextReader, TextToken } from "./tokens";
 
@@ -80,9 +81,16 @@ export function countWords(sentences: TextToken[][], nounsCapitalised: boolean):
 /** The key a token is counted under; undefined for what is no vocabulary. An unsure word is counted apart. */
 export const wordKeyOf = (t: TextToken): string | undefined => (t.kind === "outside" ? t.key : t.unsure ? `?${t.ids!.join(" ")}` : t.ids?.join(" "));
 
-/** Words outside the lexicon with a capital inside a sentence and never without one. */
+/** So often at the start of sentences and nowhere in small letters, a word is a name; "Aunque" comes in small letters too. */
+const NAME_AT_START = 3;
+
+/**
+ * Words outside the lexicon with a capital inside a sentence and never without one. A capital at the start of a
+ * sentence says nothing by itself: a word is counted there rather than taken for a name and hidden from the figure.
+ */
 function namesIn(sentences: readonly TextToken[][]): Set<string> {
   const capital = new Set<string>();
+  const opening = new Map<string, number>();
   const small = new Set<string>();
   for (const tokens of sentences) {
     let start = true;
@@ -95,10 +103,12 @@ function namesIn(sentences: readonly TextToken[][]): Set<string> {
       if (t.kind === "outside") {
         if (!NAME.test(t.text)) small.add(t.key!);
         else if (!start) capital.add(t.key!);
+        else opening.set(t.key!, (opening.get(t.key!) ?? 0) + 1);
       }
       start = false;
     }
   }
+  for (const [key, times] of opening) if (times >= NAME_AT_START) capital.add(key);
   return new Set([...capital].filter((k) => !small.has(k)));
 }
 

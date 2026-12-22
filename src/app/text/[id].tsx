@@ -20,6 +20,7 @@ import { useT } from "@/lib/i18n";
 import { lexemeMetaFor } from "@/lib/learning/lexicon-index";
 import { exitScreen } from "@/lib/navigation";
 import { marksOf, ownTextsOffered, PAGE_SENTENCES, pageOf, piecesOf, wordMarks } from "@/lib/own-text/course-text";
+import { UNREADABLE } from "@/lib/own-text/decode";
 import { saveOwnWord, setOwnTextPlace, useOwnLibrary } from "@/lib/own-text/library";
 import { newOwnWord } from "@/lib/own-text/own-words";
 import { WORDS_PER_SESSION } from "@/lib/own-text/review";
@@ -73,6 +74,8 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
   const first5 = toLearn.filter((w) => w.maybe === undefined).slice(0, 5);
   const outside = missing.filter((w) => w.kind === "outside").length;
 
+  const unreadable = useMemo(() => text.sentences.some((s) => s.includes(UNREADABLE)), [text]);
+
   const count = text.sentences.length;
   const pages = Math.ceil(count / PAGE_SENTENCES);
   const [page, setPage] = useState(() => (text.readTo >= count ? 0 : pageOf(text.readTo, count)));
@@ -85,6 +88,8 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
 
   const [tab, setTab] = useState<"read" | "words">("read");
   const [selected, setSelected] = useState<{ key: string; sentence: number } | null>(null);
+  /** The learner says that a word shown as unsure is another one. */
+  const [other, setOther] = useState(false);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const pickedSet = useMemo(() => new Set(picked), [picked]);
 
@@ -129,6 +134,7 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
     router.push({ pathname: "/session/own", params: { text: text.id, picked: ids.join(",") } });
   };
   const openWord = (key: string, sentence: number) => {
+    setOther(false);
     if (selected?.key === key) {
       setSelected(null);
       return;
@@ -140,7 +146,7 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
   };
 
   const token = selected === null ? undefined : words.sentences[selected.sentence]?.find((x) => x.kind !== "text" && wordKeyOf(x) === selected.key);
-  const metas = token?.kind === "word" ? token.ids!.flatMap((id) => lexemeMetaFor(courseId, id) ?? []) : [];
+  const metas = token?.kind === "word" && !other ? token.ids!.flatMap((id) => lexemeMetaFor(courseId, id) ?? []) : [];
   const own = token?.kind === "own" ? ownWords.find((w) => w.id === token.ids![0]) : undefined;
   const saveWord = async (lemma: string, gloss: string) => {
     const word = newOwnWord({ lang: targetCode, lemma, gloss, form: own?.form ?? token?.text, textId: text.id, sentence: text.sentences[selected?.sentence ?? 0] });
@@ -179,6 +185,11 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
           {words.otherLanguage ? (
             <Text style={styles.note} testID="own-text-other-language">
               {t("ownText.otherLanguage", { language })}
+            </Text>
+          ) : null}
+          {unreadable ? (
+            <Text style={styles.note} testID="own-text-unreadable">
+              {t("ownText.unreadable")}
             </Text>
           ) : null}
           {share.total > 0 && (tab === "words" || page === 0) ? (
@@ -255,7 +266,7 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
         </ScrollView>
         {metas.length > 0 && selected !== null ? (
           <ScrollView style={styles.sheet} testID="own-text-sheet">
-            {metas.length > 1 ? <Text style={styles.sheetNote}>{t("ownText.twoWords")}</Text> : null}
+            {token?.unsure || metas.length > 1 ? <Text style={styles.sheetNote}>{t(token?.unsure ? "ownText.unsure" : "ownText.twoWords")}</Text> : null}
             {metas.map((meta) => (
               <WordSheet
                 key={meta.id}
@@ -268,9 +279,10 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
                 reading={storyReading?.word(meta.surface)}
               />
             ))}
+            {token?.unsure ? <DuoButton label={t("ownText.otherWord")} variant="white" onPress={() => setOther(true)} style={styles.sheetButton} testID="own-text-other-word" /> : null}
           </ScrollView>
-        ) : token !== undefined && selected !== null && token.kind !== "word" ? (
-          <OwnWordSheet key={selected.key} surface={token.text} lemma={own?.lemma ?? token.key ?? token.text} gloss={own?.gloss} onSave={saveWord} onClose={() => setSelected(null)} />
+        ) : token !== undefined && selected !== null && (token.kind !== "word" || other) ? (
+          <OwnWordSheet key={selected.key} surface={token.text} lemma={own?.lemma ?? token.key ?? token.text.toLowerCase()} gloss={own?.gloss} onSave={saveWord} onClose={() => setSelected(null)} />
         ) : null}
         {pickCount > 0 ? (
           <View style={styles.footer}>
@@ -307,6 +319,7 @@ const useStyles = makeThemedStyles((colors) => ({
   wordMain: { flex: 1, gap: 2 },
   wordText: { fontSize: 18, fontWeight: "700" as const, color: colors.text },
   sheet: { flexGrow: 0, maxHeight: "50%" as const },
+  sheetButton: { marginHorizontal: 20, marginBottom: 14 },
   sheetNote: { fontSize: 14, color: colors.textMuted, paddingHorizontal: 20, paddingTop: 10, borderTopWidth: 2, borderColor: colors.neutral200, backgroundColor: colors.surface },
   footer: { paddingHorizontal: 16, paddingVertical: 10, gap: 6, borderTopWidth: 2, borderColor: colors.neutral200, backgroundColor: colors.background },
 }));

@@ -158,6 +158,17 @@ describe("figures of a text", () => {
     expect(unknownWords(w.words, known).some((x) => x.ids.includes("es:w:libro"))).toBe(false);
   });
 
+  test("a name that only opens sentences is one from the third time on; a word there once is counted", async () => {
+    const keys = async (s: string[]) => (await words("es", s)).words.filter((w) => w.kind === "outside").map((w) => w.key);
+    expect(await keys(["Marta come pan.", "Marta bebe agua.", "Marta trabaja."])).toEqual([]);
+    expect(await keys(["Marta come pan.", "Marta bebe agua."])).toEqual(["marta"]);
+    expect(await keys(["Aunque come.", "Aunque bebe.", "Aunque trabaja, aunque come."])).toEqual(["aunque"]);
+  });
+
+  test("a word with an unreadable character is not named and not counted", async () => {
+    expect((await words("es", ["El ni\ufffdo come pan."])).words.map((w) => w.text)).toEqual(["come", "pan"]);
+  });
+
   test("100 % needs every word; a word of two entries is known by either", async () => {
     const w = await words("es", ["Fuimos al río."]);
     expect(knownShare(w.words, new Set(["es:w:ir", "es:w:rio"])).percent).toBe(100);

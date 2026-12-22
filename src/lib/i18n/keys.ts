@@ -307,6 +307,7 @@ export type MessageKey =
   | "ownText.nothingDue"
   | "ownText.open"
   | "ownText.otherLanguage"
+  | "ownText.otherWord"
   | "ownText.outside"
   | "ownText.outsideCount"
   | "ownText.page"
@@ -336,6 +337,8 @@ export type MessageKey =
   | "ownText.tapHint"
   | "ownText.title"
   | "ownText.twoWords"
+  | "ownText.unreadable"
+  | "ownText.unsure"
   | "ownText.voiceHint"
   | "ownText.voiceHintIos"
   | "ownText.wordsIntro"
@@ -733,4 +736,4 @@ export type MessageKey =
   | "weekdayFull.5"
   | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 731;
+export const MESSAGE_KEY_COUNT = 734;
