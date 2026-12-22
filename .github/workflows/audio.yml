@@ -71,7 +71,7 @@ permissions:
 # One audio run at a time across languages: every run edits the shared voice-casts /
 # pack manifest / registry / ATTRIBUTIONS files, and concurrent pushes conflicted on rebase.
 concurrency:
-  group: audio
+  group: audio-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
