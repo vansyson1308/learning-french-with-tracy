@@ -19,6 +19,7 @@ import {
   selectMockForm,
   type CompiledExamTrack,
 } from "../exam/engine";
+import { emptySessionState, sessionReducer } from "../session/reducer";
 import { buildWeakAreaSessionDefinition } from "../session/sources";
 import { useCourseContent } from "../content";
 
@@ -197,6 +198,34 @@ describe("scoring and estimated readiness", () => {
     expect(scoreExam(track, rows).sections.find((s) => s.id === "writing")!.points).toBe(21.7);
     // Without a credit the item stays all-or-nothing, as before (DELE results unchanged).
     expect(itemResultsFor(ids, Object.fromEntries(ids.map((id) => [id, true]))).every((r) => !("credit" in r))).toBe(true);
+  });
+
+  test("P5k: a form with pointsPerField earns one share per right field; without the flag it stays all-or-nothing", () => {
+    const step = (perField: boolean) => {
+      const track = JSON.parse(JSON.stringify(TRACK)) as CompiledExamTrack;
+      const writing = track.sections.find((s) => s.id === "writing")!;
+      Object.assign(writing.tasks.find((t) => t.id === "t1")!, { points: 10, ...(perField ? { pointsPerField: true } : {}) });
+      writing.tasks.find((t) => t.id === "t2")!.points = 15;
+      return buildExamSectionSession({ courseId: "es-vi", track, sectionId: "writing", formId: "a", mode: "mock", attemptSeed: 0 }).steps[0];
+    };
+    const form = step(true);
+    if (form.type !== "exercise" || form.exercise.type !== "simpleForm") throw new Error("the first writing item is a form");
+    const { fields, modelAnswers } = form.exercise;
+    expect(form.writingPoints).toEqual({ fieldSlotIds: fields.map((f) => f.slotId), maxPoints: 10 });
+    const values = modelAnswers[0].split(" | ");
+    const credit = (s: typeof form, right: number) => {
+      const started = sessionReducer(emptySessionState(), { type: "start", sessionId: "s", courseId: "es-vi", steps: [s] });
+      const answered = sessionReducer(started, { type: "answer", value: { written: true, kind: "form", values: Object.fromEntries(fields.map((f, i) => [f.id, i < right ? values[i] : "zzz"])) } });
+      const checked = sessionReducer(answered, { type: "check" });
+      return [checked.firstCredits?.[s.stepId], checked.firstResults[s.stepId]];
+    };
+    expect(credit(form, fields.length)).toEqual([1, true]);
+    expect(credit(form, fields.length - 1)).toEqual([(fields.length - 1) / fields.length, false]);
+    expect(credit(form, 0)).toEqual([0, false]);
+    const whole = step(false);
+    if (whole.type !== "exercise") throw new Error("exercise");
+    expect(whole.writingPoints).toBeUndefined();
+    expect(credit(whole as typeof form, fields.length - 1)).toEqual([undefined, false]);
   });
 
   test("a points-weighted short_text part carries its rubric spec on the session step; DELE's do not", () => {

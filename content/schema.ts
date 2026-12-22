@@ -193,6 +193,13 @@ function writingRubricSchema<D extends z.ZodTypeAny>(description: D) {
      * allowlist (the engine never invents grammar judgment, §18).
      */
     requireSentenceVerbs: z.array(z.string().min(1)).min(1).optional(),
+    /**
+     * P5k: everyday words of the target language that also count as known in
+     * this task (the recognised-vocabulary share), for a task whose natural
+     * answer is wider than the course lexicon (a 40-word DELF A1 message in a
+     * course of 126 words). Checked like the lexicon's tokens; never a slot.
+     */
+    alsoKnown: z.array(z.string().min(1)).min(1).optional(),
   });
 }
 
@@ -2368,6 +2375,12 @@ export const examTaskSchema = z.strictObject({
    * maxPoints is shared by task points instead of equally per item.
    */
   points: z.number().positive().optional(),
+  /**
+   * P5k: a form task marked one share of its points per right answer (DELF A1
+   * exercise 1: 10 fields, 10 points). Needs `points`; without it a form is
+   * right or wrong as a whole (DELE, Goethe).
+   */
+  pointsPerField: z.literal(true).optional(),
   /**
    * Listening parts with their own play count (QC 2026-10-29 §1.4: Goethe
    * Hören Teil 2 is heard once); otherwise the section's playsPerRecording.

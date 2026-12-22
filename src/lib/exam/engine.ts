@@ -11,7 +11,7 @@
  * derived at read time from `itemResults` + the compiled track.
  */
 
-import { messagePointsSpecFor, type MessagePointsSpec } from "../writing/message-points";
+import { messagePointsSpecFor, type WritingPointsSpec } from "../writing/message-points";
 import { administrationSeed, shuffleScoredOptions } from "../assessment/option-order";
 import type { ListeningSkips } from "../assessment/listening-skips";
 import type { AssessmentItemResult, CheckpointAttempt } from "../assessment/types";
@@ -31,6 +31,8 @@ export type CompiledExamTask = {
   speakingMinutes?: { min: number; max: number };
   /** The format's raw points for this task; when set, the section's maxPoints is shared by task points. */
   points?: number;
+  /** P5k: a form whose points are given per right field, not for the whole form. */
+  pointsPerField?: true;
   /** Listening: this part's own play count (Goethe Hören Teil 2: once); otherwise the section's. */
   playsPerRecording?: number;
   /** The format's time for this part, when it times parts separately. */
@@ -131,10 +133,14 @@ export function sectionItems(track: CompiledExamTrack, sectionId: string, formId
  * record too, but feedback is full so the learner sees what was right.
  * Completion "exam": the route records the attempt itself.
  */
-/** The rubric spec of a points-weighted short_text part (Goethe Schreiben Teil 2), else null. */
-function writingSpecFor(section: CompiledExamSection | undefined, item: CompiledExamItem): MessagePointsSpec | null {
+/** The rubric spec of a points-weighted short_text part (Goethe Schreiben Teil 2) or of a form marked per field (DELF A1), else null. */
+function writingSpecFor(section: CompiledExamSection | undefined, item: CompiledExamItem): WritingPointsSpec | null {
   const task = section?.tasks.find((t) => t.id === item.taskId);
-  if (!section || section.skill !== "writing" || !task || task.format !== "short_text" || task.points === undefined) return null;
+  if (!section || section.skill !== "writing" || !task || task.points === undefined) return null;
+  if (task.format === "form" && task.pointsPerField === true && item.exercise.type === "simpleForm") {
+    return { fieldSlotIds: item.exercise.fields.map((f) => f.slotId), maxPoints: task.points };
+  }
+  if (task.format !== "short_text") return null;
   return item.exercise.type === "guidedWriting" ? messagePointsSpecFor(item.exercise.rubric, task.points) : null;
 }
 

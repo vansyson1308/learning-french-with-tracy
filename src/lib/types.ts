@@ -231,6 +231,7 @@ export type WritingRubricSpec = {
   minTokens: number;
   maxTokens: number;
   requireSentenceVerbs?: string[];
+  alsoKnown?: string[];
 };
 
 export type GuidedWritingExercise = {

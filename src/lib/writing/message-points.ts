@@ -23,6 +23,10 @@ export type MessagePointsSpec = {
   maxPoints: number;
 };
 
+/** P5k: a form marked per right answer (DELF A1 exercise 1): the slots of its fields and the points they share. */
+export type FormPointsSpec = { fieldSlotIds: string[]; maxPoints: number };
+export type WritingPointsSpec = MessagePointsSpec | FormPointsSpec;
+
 export type MessageCriterion = { id: "points" | "greeting" | "closing" | "length" | "comprehensible"; earned: number; max: number };
 export type MessagePoints = { points: number; maxPoints: number; criteria: MessageCriterion[] };
 
@@ -43,6 +47,13 @@ export function messagePointsSpecFor(rubric: WritingRubric, maxPoints: number): 
     maxTokens: rubric.maxTokens,
     maxPoints,
   };
+}
+
+/** Share (0..1) of a form's points: right fields over fields. Nothing filled in is no evidence: null. */
+export function formShare(evaluation: WritingEvaluation, spec: FormPointsSpec): number | null {
+  if (evaluation.verdict === "insufficiently_scorable") return null;
+  const matched = new Set(evaluation.matchedSlotIds);
+  return spec.fieldSlotIds.filter((id) => matched.has(id)).length / spec.fieldSlotIds.length;
 }
 
 const r2 = (n: number) => Math.round(n * 100) / 100;

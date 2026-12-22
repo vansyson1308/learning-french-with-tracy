@@ -66,4 +66,13 @@ describe("Schreiben Teil 2 rubric points", () => {
     expect(score("")).toBeNull();
     expect(score("Chào Paul, thứ Bảy mình tổ chức sinh nhật, bạn đến nhé")).toBeNull();
   });
+
+  test("P5k: alsoKnown words count as known for the task that lists them, and fill no slot", () => {
+    const text = "Lieber Paul, Party! Kommst du? Hoffentlich regnet es übermorgen nirgendwo. Viele Grüße";
+    const run = (r: WritingRubric) => evaluateGuidedWriting({ rules: languageRules("de"), targetLanguage: "German", text, rubric: r, promptText: "Schreiben Sie an Paul", knownVocabulary: KNOWN });
+    const plain = run(rubric);
+    const wider = run({ ...rubric, alsoKnown: ["hoffentlich", "regnet", "übermorgen", "nirgendwo"] });
+    expect(wider.knownShare).toBeGreaterThan(plain.knownShare);
+    expect(wider.matchedSlotIds).toEqual(plain.matchedSlotIds);
+  });
 });

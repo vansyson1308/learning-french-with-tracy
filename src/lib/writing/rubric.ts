@@ -58,6 +58,8 @@ export type WritingRubric = {
   minTokens: number;
   maxTokens: number;
   requireSentenceVerbs?: string[];
+  /** P5k: further target-language words this task counts as known (its natural answer is wider than the course lexicon). */
+  alsoKnown?: string[];
 };
 
 export type WritingEvaluation = {
@@ -235,6 +237,7 @@ export function evaluateGuidedWriting(input: {
       for (const t of tokensOf(authoredWritten(rules)(v))) taskTokens.add(t);
     }
   }
+  for (const word of rubric.alsoKnown ?? []) for (const t of tokensOf(authoredWritten(rules)(word))) taskTokens.add(t);
   // P4c: a slot realized only through the reading notation counts with the words it stands for, and a token
   // spelling a course word in that notation (ja kana, zh pinyin) is the target language too. Latin plugins
   // have neither, so their share is computed exactly as before.
