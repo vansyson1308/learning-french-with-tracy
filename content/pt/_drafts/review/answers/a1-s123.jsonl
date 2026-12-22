@@ -1,0 +1,217 @@
+{"id": "pt-vi:u0-l0-e5", "key": "o menino", "say": "o garoto", "expect": true}
+{"id": "pt-vi:u0-l0-e5", "key": "o menino", "say": "um menino", "expect": true}
+{"id": "pt-vi:u0-l0-e5", "key": "o menino", "say": "a menina", "expect": false}
+{"id": "pt-vi:u0-l0-e5", "key": "o menino", "say": "o homem", "expect": false}
+{"id": "pt-vi:u0-l0-e7", "key": "cô bé và cậu bé", "say": "cậu bé và cô bé", "expect": true}
+{"id": "pt-vi:u0-l0-e7", "key": "cô bé và cậu bé", "say": "cô bé và người", "expect": false}
+{"id": "pt-vi:u0-l0-e7", "key": "cô bé và cậu bé", "say": "phụ và cậu bé", "expect": false}
+{"id": "pt-vi:u0-l2-e10", "key": "Bà hàng xóm làm bánh ngọt", "say": "hàng xóm làm bánh ngọt", "expect": true}
+{"id": "pt-vi:u0-l2-e10", "key": "Bà hàng xóm làm bánh ngọt", "say": "Bà hàng xóm ăn bánh ngọt", "expect": false}
+{"id": "pt-vi:u0-l2-e10", "key": "Bà hàng xóm làm bánh ngọt", "say": "Bà trai làm bánh ngọt", "expect": false}
+{"id": "pt-vi:u1-l1-e9", "key": "Água, por favor.", "say": "Me dá uma água, por favor", "expect": true}
+{"id": "pt-vi:u1-l1-e9", "key": "Água, por favor.", "say": "Pode me dar água, por favor", "expect": true}
+{"id": "pt-vi:u1-l1-e9", "key": "Água, por favor.", "say": "Um pouco de água, por favor", "expect": true}
+{"id": "pt-vi:u1-l1-e9", "key": "Água, por favor.", "say": "Eu gostaria de água, por favor", "expect": true}
+{"id": "pt-vi:u1-l1-e9", "key": "Água, por favor.", "say": "Me vê uma água, por favor", "expect": true}
+{"id": "pt-vi:u1-l1-e9", "key": "Água, por favor.", "say": "Me dá um pão, por favor", "expect": false}
+{"id": "pt-vi:u1-l1-e9", "key": "Água, por favor.", "say": "Eu gostaria água, por favor", "expect": false}
+{"id": "pt-vi:u1-l2-e8", "key": "Desculpe, senhora.", "say": "Desculpe-me, senhora", "expect": true}
+{"id": "pt-vi:u1-l2-e8", "key": "Desculpe, senhora.", "say": "Desculpe, minha senhora", "expect": true}
+{"id": "pt-vi:u1-l2-e8", "key": "Desculpe, senhora.", "say": "Sinto muito, senhora", "expect": true}
+{"id": "pt-vi:u1-l2-e8", "key": "Desculpe, senhora.", "say": "Desculpe, senhor", "expect": false}
+{"id": "pt-vi:u1-l2-e8", "key": "Desculpe, senhora.", "say": "Obrigado, senhora", "expect": false}
+{"id": "pt-vi:u1-l3-e7", "key": "Tchau, bom fim de semana!", "say": "Tchau, bom final de semana!", "expect": true}
+{"id": "pt-vi:u1-l3-e7", "key": "Tchau, bom fim de semana!", "say": "Tchau, um bom fim de semana!", "expect": true}
+{"id": "pt-vi:u1-l3-e7", "key": "Tchau, bom fim de semana!", "say": "Até logo, bom fim de semana!", "expect": true}
+{"id": "pt-vi:u1-l3-e7", "key": "Tchau, bom fim de semana!", "say": "Adeus, bom fim de semana!", "expect": true}
+{"id": "pt-vi:u1-l3-e7", "key": "Tchau, bom fim de semana!", "say": "Tchau, bom dia!", "expect": false}
+{"id": "pt-vi:u1-l3-e7", "key": "Tchau, bom fim de semana!", "say": "Tchau, boa semana!", "expect": false}
+{"id": "pt-vi:u2-l0-e4", "key": "Um copo de água, por favor.", "say": "Pode me dar um copo de água?", "expect": true}
+{"id": "pt-vi:u2-l0-e4", "key": "Um copo de água, por favor.", "say": "Me dê um copo de água, por favor", "expect": true}
+{"id": "pt-vi:u2-l0-e4", "key": "Um copo de água, por favor.", "say": "Gostaria de um copo de água", "expect": true}
+{"id": "pt-vi:u2-l0-e4", "key": "Um copo de água, por favor.", "say": "Me vê um copo de água", "expect": true}
+{"id": "pt-vi:u2-l0-e4", "key": "Um copo de água, por favor.", "say": "Um copo com água, por favor", "expect": true}
+{"id": "pt-vi:u2-l0-e4", "key": "Um copo de água, por favor.", "say": "Me dá um copo de leite", "expect": false}
+{"id": "pt-vi:u2-l0-e4", "key": "Um copo de água, por favor.", "say": "Gostaria de uma copo de água", "expect": false}
+{"id": "pt-vi:u2-l2-e5", "key": "Um sanduíche de queijo por favor", "say": "sanduíche de queijo por favor", "expect": true}
+{"id": "pt-vi:u2-l2-e5", "key": "Um sanduíche de queijo por favor", "say": "Um sanduíche de queijo", "expect": true}
+{"id": "pt-vi:u2-l2-e5", "key": "Um sanduíche de queijo por favor", "say": "Um sanduíche queijo por favor", "expect": false}
+{"id": "pt-vi:u2-l2-e6", "key": "Um sorvete de manga, por favor.", "say": "Um picolé de manga, por favor", "expect": true}
+{"id": "pt-vi:u2-l2-e6", "key": "Um sorvete de manga, por favor.", "say": "Me dá um sorvete de manga", "expect": true}
+{"id": "pt-vi:u2-l2-e6", "key": "Um sorvete de manga, por favor.", "say": "Um suco de manga, por favor", "expect": false}
+{"id": "pt-vi:u2-l2-e6", "key": "Um sorvete de manga, por favor.", "say": "Me dá um sorvete de limão", "expect": false}
+{"id": "pt-vi:u2-l2-e10", "key": "Cái bánh sô cô la là của tôi", "say": "bánh sô cô la là của tôi", "expect": true}
+{"id": "pt-vi:u2-l2-e10", "key": "Cái bánh sô cô la là của tôi", "say": "Cái bánh trứng là của tôi", "expect": false}
+{"id": "pt-vi:u3-l1-e5", "key": "Minha avó faz pão.", "say": "Minha avó está fazendo pão", "expect": true}
+{"id": "pt-vi:u3-l1-e5", "key": "Minha avó faz pão.", "say": "Minha avó tá fazendo pão", "expect": true}
+{"id": "pt-vi:u3-l1-e5", "key": "Minha avó faz pão.", "say": "Minha avó faz bolo", "expect": false}
+{"id": "pt-vi:u3-l1-e5", "key": "Minha avó faz pão.", "say": "Minha avó está faz pão", "expect": false}
+{"id": "pt-vi:u3-l2-e9", "key": "O cavalo é um animal grande.", "say": "Cavalo é um animal grande", "expect": true}
+{"id": "pt-vi:u3-l2-e9", "key": "O cavalo é um animal grande.", "say": "Um cavalo é um animal grande", "expect": true}
+{"id": "pt-vi:u3-l2-e9", "key": "O cavalo é um animal grande.", "say": "O cavalo é um bicho grande", "expect": true}
+{"id": "pt-vi:u3-l2-e9", "key": "O cavalo é um animal grande.", "say": "Os cavalos são animais grandes", "expect": true}
+{"id": "pt-vi:u3-l2-e9", "key": "O cavalo é um animal grande.", "say": "Os cavalos é animais grandes", "expect": false}
+{"id": "pt-vi:u3-l2-e9", "key": "O cavalo é um animal grande.", "say": "O cavalo é um animal pequeno", "expect": false}
+{"id": "pt-vi:u3-l2-e11", "key": "Con gà trống gáy sớm", "say": "gà trống gáy sớm", "expect": true}
+{"id": "pt-vi:u3-l2-e11", "key": "Con gà trống gáy sớm", "say": "Con vịt gáy sớm", "expect": false}
+{"id": "pt-vi:u3-l3-e8", "key": "Minha irmã tem um filho.", "say": "Minha irmã mais velha tem um filho", "expect": true}
+{"id": "pt-vi:u3-l3-e8", "key": "Minha irmã tem um filho.", "say": "Minha irmã mais nova tem um filho", "expect": false}
+{"id": "pt-vi:u3-l3-e8", "key": "Minha irmã tem um filho.", "say": "Minha irmã mais velha tem uma filha", "expect": false}
+{"id": "pt-vi:u3-l3-e8", "key": "Minha irmã tem um filho.", "say": "Meu irmão mais velho tem um filho", "expect": false}
+{"id": "pt-vi:u4-l0-e8", "key": "Eu vou de metrô.", "say": "Eu estou indo de metrô", "expect": true}
+{"id": "pt-vi:u4-l0-e8", "key": "Eu vou de metrô.", "say": "Eu tomo o metrô", "expect": true}
+{"id": "pt-vi:u4-l0-e8", "key": "Eu vou de metrô.", "say": "Eu viajo de metrô", "expect": true}
+{"id": "pt-vi:u4-l0-e8", "key": "Eu vou de metrô.", "say": "Eu vou de ônibus", "expect": false}
+{"id": "pt-vi:u4-l0-e8", "key": "Eu vou de metrô.", "say": "Eu vou em metrô de", "expect": false}
+{"id": "pt-vi:u4-l3-e6", "key": "Eu vou de bicicleta.", "say": "Estou indo de bicicleta", "expect": true}
+{"id": "pt-vi:u4-l3-e6", "key": "Eu vou de bicicleta.", "say": "Estou ir de bicicleta", "expect": false}
+{"id": "pt-vi:u4-l2-e5", "key": "Tenho uma reserva para hoje", "say": "Tenho reserva para hoje", "expect": true}
+{"id": "pt-vi:u4-l2-e5", "key": "Tenho uma reserva para hoje", "say": "Tenho um reserva para hoje", "expect": false}
+{"id": "pt-vi:u4-l2-e7", "key": "Tenho uma reserva no hotel.", "say": "Tenho uma reserva de hotel", "expect": true}
+{"id": "pt-vi:u4-l2-e7", "key": "Tenho uma reserva no hotel.", "say": "Fiz reserva no hotel", "expect": true}
+{"id": "pt-vi:u4-l2-e7", "key": "Tenho uma reserva no hotel.", "say": "Tenho um quarto reservado no hotel", "expect": true}
+{"id": "pt-vi:u4-l2-e7", "key": "Tenho uma reserva no hotel.", "say": "Eu reservei um quarto no hotel", "expect": true}
+{"id": "pt-vi:u4-l2-e7", "key": "Tenho uma reserva no hotel.", "say": "Tenho um quarto no hotel", "expect": false}
+{"id": "pt-vi:u4-l2-e7", "key": "Tenho uma reserva no hotel.", "say": "Tenho uma reserva no restaurante", "expect": false}
+{"id": "pt-vi:u4-l3-e9", "key": "Thuyền đi ra đảo", "say": "Thuyền ra đảo", "expect": true}
+{"id": "pt-vi:u4-l3-e9", "key": "Thuyền đi ra đảo", "say": "máy bay ra đảo", "expect": false}
+{"id": "pt-vi:ua-l0-e13", "key": "A casa tem um quarto.", "say": "Na casa tem um quarto", "expect": true}
+{"id": "pt-vi:ua-l0-e13", "key": "A casa tem um quarto.", "say": "Tem um quarto na casa", "expect": true}
+{"id": "pt-vi:ua-l0-e13", "key": "A casa tem um quarto.", "say": "A casa tem um dormitório", "expect": true}
+{"id": "pt-vi:ua-l0-e13", "key": "A casa tem um quarto.", "say": "A casa tem uma quarto", "expect": false}
+{"id": "pt-vi:ua-l0-e13", "key": "A casa tem um quarto.", "say": "A casa é um quarto", "expect": false}
+{"id": "pt-vi:ua-l0-e15", "key": "Ở đây thiếu một cái ghế", "say": "thiếu một cái ghế Ở đây", "expect": true}
+{"id": "pt-vi:ua-l0-e15", "key": "Ở đây thiếu một cái ghế", "say": "Ở đây thiếu hai cái ghế", "expect": false}
+{"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "As crianças estão no colégio", "expect": true}
+{"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "As crianças estão na colégio", "expect": false}
+{"id": "pt-vi:ua-l2-e12", "key": "Món quà này dành cho bạn", "say": "Món quà này cho bạn", "expect": true}
+{"id": "pt-vi:ua-l2-e12", "key": "Món quà này dành cho bạn", "say": "quà này dành cho bạn", "expect": true}
+{"id": "pt-vi:ua-l2-e12", "key": "Món quà này dành cho bạn", "say": "Món quà này dành cho tôi", "expect": false}
+{"id": "pt-vi:ua-l2-e13", "key": "Nós andamos pela praia", "say": "Nós andamos pela praia", "expect": true}
+{"id": "pt-vi:ua-l2-e13", "key": "Nós andamos pela praia", "say": "Nós andamos pelo praia", "expect": false}
+{"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "Nosso cachorro come bastante", "expect": true}
+{"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "Nosso cachorro come pouco", "expect": false}
+{"id": "pt-vi:ub-l2-e10", "key": "Você pode me ajudar", "say": "Você pode ajudar me", "expect": true}
+{"id": "pt-vi:ub-l2-e10", "key": "Você pode me ajudar", "say": "Você quero me ajudar", "expect": false}
+{"id": "pt-vi:ub-l2-e11", "key": "Eu quero aprender português.", "say": "Eu gostaria de aprender português", "expect": true}
+{"id": "pt-vi:ub-l2-e11", "key": "Eu quero aprender português.", "say": "Eu gostaria aprender português", "expect": false}
+{"id": "pt-vi:ub-l2-e11", "key": "Eu quero aprender português.", "say": "Eu quero ensinar português", "expect": false}
+{"id": "pt-vi:ub-l2-e13", "key": "O que é isso", "say": "isso é O que", "expect": true}
+{"id": "pt-vi:ub-l2-e13", "key": "O que é isso", "say": "que é isso", "expect": true}
+{"id": "pt-vi:ub-l2-e13", "key": "O que é isso", "say": "isso que O é", "expect": false}
+{"id": "pt-vi:ub-l3-e11", "key": "Eu falei com ela ontem", "say": "Eu falei ontem com ela", "expect": true}
+{"id": "pt-vi:ub-l3-e11", "key": "Eu falei com ela ontem", "say": "Eu ontem falei com ela", "expect": true}
+{"id": "pt-vi:ub-l3-e11", "key": "Eu falei com ela ontem", "say": "Eu falei com ontem ela", "expect": false}
+{"id": "pt-vi:ub-l3-e12", "key": "Eu comi uma maçã.", "say": "Eu já comi uma maçã", "expect": true}
+{"id": "pt-vi:ub-l3-e12", "key": "Eu comi uma maçã.", "say": "Eu já como uma maçã", "expect": false}
+{"id": "pt-vi:ub-l3-e12", "key": "Eu comi uma maçã.", "say": "Eu já comi uma banana", "expect": false}
+{"id": "pt-vi:uc-l0-e8", "key": "O hotel tem internet.", "say": "Tem wi-fi no hotel", "expect": true}
+{"id": "pt-vi:uc-l0-e8", "key": "O hotel tem internet.", "say": "O hotel tem wifi", "expect": true}
+{"id": "pt-vi:uc-l0-e8", "key": "O hotel tem internet.", "say": "O hotel tem televisão", "expect": false}
+{"id": "pt-vi:uc-l0-e8", "key": "O hotel tem internet.", "say": "O hotel é internet", "expect": false}
+{"id": "pt-vi:uc-l0-e11", "key": "Nhà hàng mở cửa lúc mười hai giờ trưa", "say": "Nhà hàng mở lúc mười hai giờ trưa", "expect": true}
+{"id": "pt-vi:uc-l0-e11", "key": "Nhà hàng mở cửa lúc mười hai giờ trưa", "say": "Nhà hàng đóng cửa lúc mười hai giờ trưa", "expect": false}
+{"id": "pt-vi:uc-l1-e10", "key": "O irmão dele mora em Hanói.", "say": "O irmão mais velho dele mora em Hanói", "expect": true}
+{"id": "pt-vi:uc-l1-e10", "key": "O irmão dele mora em Hanói.", "say": "O irmão mais velho dele vive em Hanói", "expect": true}
+{"id": "pt-vi:uc-l1-e10", "key": "O irmão dele mora em Hanói.", "say": "O irmão mais novo dele mora em Hanói", "expect": false}
+{"id": "pt-vi:uc-l1-e10", "key": "O irmão dele mora em Hanói.", "say": "O irmão dela mora em Hanói", "expect": false}
+{"id": "pt-vi:uc-l2-e12", "key": "Tenho uma ideia.", "say": "Tive uma ideia", "expect": true}
+{"id": "pt-vi:uc-l2-e12", "key": "Tenho uma ideia.", "say": "Eu tive uma ideia", "expect": true}
+{"id": "pt-vi:uc-l2-e12", "key": "Tenho uma ideia.", "say": "Tenho um ideia", "expect": false}
+{"id": "pt-vi:uc-l2-e12", "key": "Tenho uma ideia.", "say": "Tive uma dúvida", "expect": false}
+{"id": "pt-vi:uc-l3-e8", "key": "Cada bilhete custa dez reais", "say": "Cada bilhete custa dez reais", "expect": true}
+{"id": "pt-vi:uc-l3-e8", "key": "Cada bilhete custa dez reais", "say": "uma bilhete custa dez reais", "expect": false}
+{"id": "pt-vi:uc-l3-e9", "key": "Eu trabalho todo dia.", "say": "Todo dia eu trabalho", "expect": true}
+{"id": "pt-vi:uc-l3-e9", "key": "Eu trabalho todo dia.", "say": "Todo dia trabalho", "expect": true}
+{"id": "pt-vi:uc-l3-e9", "key": "Eu trabalho todo dia.", "say": "Todos os dias trabalho", "expect": true}
+{"id": "pt-vi:uc-l3-e9", "key": "Eu trabalho todo dia.", "say": "Eu trabalho diariamente", "expect": true}
+{"id": "pt-vi:uc-l3-e9", "key": "Eu trabalho todo dia.", "say": "Todo dia eu trabalha", "expect": false}
+{"id": "pt-vi:uc-l3-e9", "key": "Eu trabalho todo dia.", "say": "Eu trabalho cada dia", "expect": false}
+{"id": "pt-vi:uc-l3-e9", "key": "Eu trabalho todo dia.", "say": "Eu trabalho hoje", "expect": false}
+{"id": "pt-vi:ud-l2-e8", "key": "O almoço custa trinta reais.", "say": "O almoço custa R$ 30", "expect": true}
+{"id": "pt-vi:ud-l2-e8", "key": "O almoço custa trinta reais.", "say": "O almoço são trinta reais", "expect": true}
+{"id": "pt-vi:ud-l2-e8", "key": "O almoço custa trinta reais.", "say": "O almoço custa treze reais", "expect": false}
+{"id": "pt-vi:ud-l2-e8", "key": "O almoço custa trinta reais.", "say": "O almoço custa R$ 13", "expect": false}
+{"id": "pt-vi:ud-l2-e8", "key": "O almoço custa trinta reais.", "say": "O jantar custa R$ 30", "expect": false}
+{"id": "pt-vi:ud-l2-e9", "key": "Tenho trinta anos.", "say": "Estou com trinta anos", "expect": true}
+{"id": "pt-vi:ud-l2-e9", "key": "Tenho trinta anos.", "say": "Sou trinta anos", "expect": false}
+{"id": "pt-vi:ud-l2-e9", "key": "Tenho trinta anos.", "say": "Estou trinta anos", "expect": false}
+{"id": "pt-vi:ud-l2-e12", "key": "Tuần sau tôi đi xa", "say": "tôi đi xa Tuần sau", "expect": true}
+{"id": "pt-vi:ud-l2-e12", "key": "Tuần sau tôi đi xa", "say": "Tuần sau đi xa", "expect": true}
+{"id": "pt-vi:ud-l2-e12", "key": "Tuần sau tôi đi xa", "say": "năm sau tôi đi xa", "expect": false}
+{"id": "pt-vi:ud-l2-e12", "key": "Tuần sau tôi đi xa", "say": "Tuần trước tôi đi xa", "expect": false}
+{"id": "pt-vi:ue-l0-e13", "key": "A maçã é da minha irmã.", "say": "A maçã é da minha irmã mais velha", "expect": true}
+{"id": "pt-vi:ue-l0-e13", "key": "A maçã é da minha irmã.", "say": "A maçã é da minha irmã mais nova", "expect": false}
+{"id": "pt-vi:ue-l0-e13", "key": "A maçã é da minha irmã.", "say": "A maçã é do meu irmão mais velho", "expect": false}
+{"id": "pt-vi:ue-l1-e11", "key": "Aquele homem é meu tio.", "say": "Aquele senhor é meu tio", "expect": true}
+{"id": "pt-vi:ue-l1-e11", "key": "Aquele homem é meu tio.", "say": "Aquela senhora é meu tio", "expect": false}
+{"id": "pt-vi:ue-l1-e11", "key": "Aquele homem é meu tio.", "say": "Este senhor é meu tio", "expect": false}
+{"id": "pt-vi:ue-l2-e9", "key": "Eu estudo duas horas por dia", "say": "por dia Eu estudo duas horas", "expect": true}
+{"id": "pt-vi:ue-l2-e9", "key": "Eu estudo duas horas por dia", "say": "por dia estudo duas horas", "expect": true}
+{"id": "pt-vi:ue-l2-e9", "key": "Eu estudo duas horas por dia", "say": "Eu estudo dia por duas horas", "expect": false}
+{"id": "pt-vi:ue-l2-e12", "key": "Sao mà ồn thế", "say": "Sao ồn thế", "expect": true}
+{"id": "pt-vi:ue-l2-e12", "key": "Sao mà ồn thế", "say": "Sao mà ít thế", "expect": false}
+{"id": "pt-vi:ue-l3-e8", "key": "Você mora no meu coração.", "say": "No meu coração você mora", "expect": true}
+{"id": "pt-vi:ue-l3-e8", "key": "Você mora no meu coração.", "say": "Você mora dentro do meu coração", "expect": true}
+{"id": "pt-vi:ue-l3-e8", "key": "Você mora no meu coração.", "say": "Eu moro no seu coração", "expect": false}
+{"id": "pt-vi:ue-l3-e8", "key": "Você mora no meu coração.", "say": "Você mora na minha casa", "expect": false}
+{"id": "pt-vi:ue-l3-e9", "key": "O café é para você e para mim", "say": "O café é para você e mim", "expect": true}
+{"id": "pt-vi:ue-l3-e9", "key": "O café é para você e para mim", "say": "O café é para mim e você", "expect": true}
+{"id": "pt-vi:ue-l3-e9", "key": "O café é para você e para mim", "say": "O café é você e para mim", "expect": false}
+{"id": "pt-vi:uf-l1-e7", "key": "à tarde", "say": "à tarde", "expect": true}
+{"id": "pt-vi:uf-l1-e7", "key": "à tarde", "say": "a tarde", "expect": true}
+{"id": "pt-vi:uf-l1-e7", "key": "à tarde", "say": "a tarde toda", "expect": false}
+{"id": "pt-vi:uf-l1-e7", "key": "à tarde", "say": "à noite", "expect": false}
+{"id": "pt-vi:ug-l1-e8", "key": "Onde fica a saída?", "say": "Cadê a saída?", "expect": true}
+{"id": "pt-vi:ug-l1-e8", "key": "Onde fica a saída?", "say": "Cadê a entrada?", "expect": false}
+{"id": "pt-vi:ug-l1-e8", "key": "Onde fica a saída?", "say": "Onde fica o saída?", "expect": false}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "A loja abre a que horas?", "expect": true}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "A loja abre que horas?", "expect": true}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Qual é o horário de funcionamento da loja?", "expect": true}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Qual é o horário de abertura da loja?", "expect": true}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Quando a loja abre?", "expect": true}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Qual é a hora de abertura da loja?", "expect": true}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "A loja fecha a que horas?", "expect": false}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Quando a loja fecha?", "expect": false}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Onde a loja abre?", "expect": false}
+{"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Qual é o dia da viagem?", "expect": true}
+{"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Em que dia é a viagem?", "expect": true}
+{"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Qual é a data da partida?", "expect": true}
+{"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Que dia é a partida?", "expect": true}
+{"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "A viagem é que dia?", "expect": true}
+{"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "A viagem é quando?", "expect": true}
+{"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Qual é a data da festa?", "expect": false}
+{"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Onde é a viagem?", "expect": false}
+{"id": "pt-vi:uh-l2-e12", "key": "Você tem uma caneta", "say": "Você tem caneta", "expect": true}
+{"id": "pt-vi:uh-l2-e12", "key": "Você tem uma caneta", "say": "tem caneta", "expect": true}
+{"id": "pt-vi:uh-l2-e12", "key": "Você tem uma caneta", "say": "Você tem um caneta", "expect": false}
+{"id": "pt-vi:uh-l2-e14", "key": "A escola fica perto de casa.", "say": "A escola fica próxima de casa", "expect": true}
+{"id": "pt-vi:uh-l2-e14", "key": "A escola fica perto de casa.", "say": "A escola fica próximo de casa", "expect": true}
+{"id": "pt-vi:uh-l2-e14", "key": "A escola fica perto de casa.", "say": "A escola fica pertinho de casa", "expect": true}
+{"id": "pt-vi:uh-l2-e14", "key": "A escola fica perto de casa.", "say": "A escola fica longe de casa", "expect": false}
+{"id": "pt-vi:uh-l2-e14", "key": "A escola fica perto de casa.", "say": "A escola fica perto em casa", "expect": false}
+{"id": "pt-vi:ui-l0-e8", "key": "Eu estou bem, e você?", "say": "Vou bem, e você?", "expect": true}
+{"id": "pt-vi:ui-l0-e8", "key": "Eu estou bem, e você?", "say": "Tudo bem, e com você?", "expect": true}
+{"id": "pt-vi:ui-l0-e8", "key": "Eu estou bem, e você?", "say": "Tudo bem, e contigo?", "expect": true}
+{"id": "pt-vi:ui-l0-e8", "key": "Eu estou bem, e você?", "say": "Estou bem, obrigado, e você?", "expect": true}
+{"id": "pt-vi:ui-l0-e8", "key": "Eu estou bem, e você?", "say": "Estou mal, e você?", "expect": false}
+{"id": "pt-vi:ui-l0-e8", "key": "Eu estou bem, e você?", "say": "Eu sou bem, e você?", "expect": false}
+{"id": "pt-vi:ui-l0-e8", "key": "Eu estou bem, e você?", "say": "Estou bem.", "expect": false}
+{"id": "pt-vi:ui-l2-e9", "key": "Está frio hoje.", "say": "Hoje o tempo está frio", "expect": true}
+{"id": "pt-vi:ui-l2-e9", "key": "Está frio hoje.", "say": "O dia está frio hoje", "expect": true}
+{"id": "pt-vi:ui-l2-e9", "key": "Está frio hoje.", "say": "Hoje está quente", "expect": false}
+{"id": "pt-vi:ui-l2-e9", "key": "Está frio hoje.", "say": "Hoje é frio dia", "expect": false}
+{"id": "pt-vi:uj-l0-e10", "key": "Eu acordo cedo.", "say": "Levanto-me cedo", "expect": true}
+{"id": "pt-vi:uj-l0-e10", "key": "Eu acordo cedo.", "say": "Eu levanto-me cedo", "expect": true}
+{"id": "pt-vi:uj-l0-e10", "key": "Eu acordo cedo.", "say": "Eu levanto tarde", "expect": false}
+{"id": "pt-vi:uj-l0-e10", "key": "Eu acordo cedo.", "say": "Eu acorda cedo", "expect": false}
+{"id": "pt-vi:uj-l1-e9", "key": "Hoje eu descanso", "say": "eu Hoje descanso", "expect": true}
+{"id": "pt-vi:uj-l1-e9", "key": "Hoje eu descanso", "say": "eu Hoje limpo", "expect": false}
+{"id": "pt-vi:uj-l1-e9", "key": "Hoje eu descanso", "say": "ontem eu descanso", "expect": false}
+{"id": "pt-vi:uj-l2-e9", "key": "Hoje tem sol", "say": "tem sol Hoje", "expect": true}
+{"id": "pt-vi:uj-l2-e9", "key": "Hoje tem sol", "say": "Hoje tem chuva", "expect": false}
+{"id": "pt-vi:uj-l3-e13", "key": "Tem neve na montanha.", "say": "Tem neve nas montanhas", "expect": true}
+{"id": "pt-vi:uj-l3-e13", "key": "Tem neve na montanha.", "say": "Nas montanhas tem neve", "expect": true}
+{"id": "pt-vi:uj-l3-e13", "key": "Tem neve na montanha.", "say": "A montanha tem neve", "expect": true}
+{"id": "pt-vi:uj-l3-e13", "key": "Tem neve na montanha.", "say": "Tem chuva na montanha", "expect": false}
+{"id": "pt-vi:uj-l3-e13", "key": "Tem neve na montanha.", "say": "Tem neve no montanha", "expect": false}

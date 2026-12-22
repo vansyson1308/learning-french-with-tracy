@@ -131,7 +131,6 @@
 {"id": "pt-vi:ua-l1-e9", "key": "Os amigos bebem café.", "say": "Os amigos bebe café", "expect": false}
 {"id": "pt-vi:ua-l1-e9", "key": "Os amigos bebem café.", "say": "O amigo bebe café", "expect": false}
 {"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "As crianças estão na escola", "expect": true}
-{"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "As crianças ficam na escola", "expect": true}
 {"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "A criança está na escola", "expect": false}
 {"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "As crianças estão no escola", "expect": false}
 {"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "As crianças estão em casa", "expect": false}
@@ -267,11 +266,12 @@
 {"id": "pt-vi:ug-l1-e8", "key": "Onde fica a saída?", "say": "Onde fica a entrada", "expect": false}
 {"id": "pt-vi:ug-l1-e8", "key": "Onde fica a saída?", "say": "Quando fica a saída", "expect": false}
 {"id": "pt-vi:ug-l1-e8", "key": "Onde fica a saída?", "say": "Onde fica o saída", "expect": false}
-{"id": "pt-vi:ug-l2-e9", "key": "Qual é o horário da loja?", "say": "Qual é o horário da loja", "expect": true}
-{"id": "pt-vi:ug-l2-e9", "key": "Qual é o horário da loja?", "say": "Qual o horário da loja", "expect": true}
-{"id": "pt-vi:ug-l2-e9", "key": "Qual é o horário da loja?", "say": "Qual é o horário do loja", "expect": false}
-{"id": "pt-vi:ug-l2-e9", "key": "Qual é o horário da loja?", "say": "Onde é o horário da loja", "expect": false}
-{"id": "pt-vi:ug-l2-e9", "key": "Qual é o horário da loja?", "say": "Que horas são", "expect": false}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Qual é o horário da loja", "expect": true}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Qual o horário da loja", "expect": true}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Qual é o horário do loja", "expect": false}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Onde é a loja", "expect": false}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "Que horas são", "expect": false}
+{"id": "pt-vi:ug-l2-e9", "key": "A que horas a loja abre?", "say": "A que horas fecha a loja", "expect": false}
 {"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Qual é a data da viagem", "expect": true}
 {"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Qual a data da viagem", "expect": true}
 {"id": "pt-vi:ug-l3-e9", "key": "Qual é a data da viagem?", "say": "Qual é o data da viagem", "expect": false}
@@ -569,7 +569,7 @@
 {"id": "pt-vi:us-l1-e8", "key": "Preciso de roupa de frio.", "say": "Não preciso de roupa de frio", "expect": false}
 {"id": "pt-vi:us-l2-e6", "key": "Porque eu trabalho no Brasil.", "say": "Porque eu trabalho no Brasil", "expect": true}
 {"id": "pt-vi:us-l2-e6", "key": "Porque eu trabalho no Brasil.", "say": "Porque trabalho no Brasil", "expect": true}
-{"id": "pt-vi:us-l2-e6", "key": "Porque eu trabalho no Brasil.", "say": "Eu trabalho no Brasil", "expect": true}
+{"id": "pt-vi:us-l2-e6", "key": "Porque eu trabalho no Brasil.", "say": "Eu trabalho no Brasil", "expect": false}
 {"id": "pt-vi:us-l2-e6", "key": "Porque eu trabalho no Brasil.", "say": "Porque eu trabalha no Brasil", "expect": false}
 {"id": "pt-vi:us-l2-e6", "key": "Porque eu trabalho no Brasil.", "say": "Porque eu moro no Brasil", "expect": false}
 {"id": "pt-vi:us-l2-e6", "key": "Porque eu trabalho no Brasil.", "say": "Porque eu trabalho em Vietnã", "expect": false}

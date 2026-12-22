@@ -66,7 +66,7 @@ f A sopa está [salgada]. | Súp bị mặn. | salgado, doce, fresca
 f Quero [mais] arroz. | Tôi muốn thêm cơm. | mas, menos, demais
 w O feijão está gostoso. | Món đậu ngon. | gostosa são
 y O jantar está ótimo! | Bữa tối tuyệt vời! | O jantar é ótimo!; O jantar está excelente!
-y Você trabalha demais! | Bạn làm việc quá nhiều! | Você trabalha muito demais!
+y Você trabalha demais! | Bạn làm việc quá nhiều! | Você está trabalhando demais!; Você trabalha muito!
 """)
 lesson("up-l3", "juntos ocupado pronto funcionar lhe mais-ou-menos dentro fora", """
 WR p_scene

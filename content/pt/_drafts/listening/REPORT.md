@@ -252,7 +252,7 @@ Records: 234 · schema-valid: 234 · failed: 0 · validator errors after merge: 
 - reception: pt.clip.uf_hoje: generated asset 8557dfcc5b74df30f20d.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.uf_ontem: generated asset 80014c23853b0517dbd6.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.uf_momento: generated asset 83cfad7e0e83b05dfc13.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.uf_primeiro: generated asset 5dc2ddfeaf31c57baa43.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.uf_primeiro: generated asset a66d566349bc09c9671e.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.uf_segundo: generated asset 23b9d7add8648d1aff09.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.uf_terceiro: generated asset aacd1d3f8c9f525f761f.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.uh_onibus: generated asset a4be8c1bbeda31e597e6.mp3 missing — run the reception-audio generate workflow (P7 §26)

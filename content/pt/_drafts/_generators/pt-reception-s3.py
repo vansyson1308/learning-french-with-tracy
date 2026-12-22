@@ -29,7 +29,7 @@ READINGS = [
 ]
 CLIPS = [clip(f"uf_{k}", "word_phrase", [(v, t)], [FW]) for k, v, t in (
     ("manha", "A", "de manhã"), ("noite", "B", "à noite"), ("palavra", "A", "uma palavra"), ("repita", "B", "Repita, por favor."), ("escute", "A", "Escute!"), ("olhe", "B", "Olhe o mapa."), ("tarde", "A", "à tarde"),
-    ("amanha", "B", "amanhã de manhã"), ("hoje", "A", "Hoje eu não tenho tempo."), ("ontem", "B", "Ontem eu vi um filme."), ("momento", "A", "Um momento, por favor."), ("primeiro", "B", "o primeiro andar"), ("segundo", "A", "a segunda vez"), ("terceiro", "B", "o terceiro dia"))]
+    ("amanha", "B", "amanhã de manhã"), ("hoje", "A", "Hoje eu não tenho tempo."), ("ontem", "B", "Ontem eu vi um filme."), ("momento", "A", "Um momento, por favor."), ("primeiro", "B", "o primeiro dia"), ("segundo", "A", "a segunda vez"), ("terceiro", "B", "o terceiro dia"))]
 CLIPS += [
     clip("uh_onibus", "announcement", [("A", "Atenção: o ônibus para Campinas sai às dez horas.")], [AN, INFO, NUM], 2),
     clip("uh_atraso", "announcement", [("B", "O trem do Rio está atrasado. Ele chega em vinte minutos.")], [AN, INFO, NUM], 2),

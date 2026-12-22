@@ -8,9 +8,9 @@ from pt_lesson_lib import finish, lesson  # noqa: E402
 lesson("u0-l0", "homem mulher menino menina eu", """
 f Eu sou a [menina]. | Tôi là cô bé. | mulher, homem, menino
 w O homem e a mulher. | Người đàn ông và người phụ nữ. | um menina
-y o menino | cậu bé (kèm mạo từ)
+y o menino | cậu bé (kèm mạo từ) | um menino; (o/um) garoto
 h a mulher | o homem; o menino; a menina
-v a menina e o menino | cô bé và cậu bé | người phụ
+v a menina e o menino | cô bé và cậu bé | người phụ | cậu bé và cô bé
 """)
 lesson("u0-l1", "maca pao agua leite comer beber", """
 c gender-endings
@@ -28,7 +28,7 @@ f A [criança] bebe água. | Đứa trẻ uống nước. | maçã, leite, pão
 x @bebe | Em bé uống sữa.; Em bé ăn nhiều.; Cô gái ngủ nhiều.
 w A moça e o rapaz bebem água. | Cô gái và chàng trai uống nước. | comem uma
 y Eu bebo leite. | Tôi uống sữa.
-v @vizinha | ăn trai
+v @vizinha | ăn trai | hàng xóm làm bánh ngọt
 """)
 lesson("u0-l3", "senhor senhora ingles grupo nacionalidade", """
 x @senhora | Bà có nói tiếng Việt không ạ?; Ông có nói tiếng Anh không ạ?; Bà có uống nước không ạ?
@@ -54,8 +54,8 @@ s Bạn là nữ. Bạn cảm ơn người bán hàng. | Obrigada! | Obrigado!; 
 s Người ta cảm ơn bạn. Bạn đáp lại. | De nada. | Por favor.; Desculpe.; Bom dia.
 f Uma água, por [favor]. | Cho tôi một chai nước ạ. | nada, noite, sim
 w Não, obrigado. | Không, cảm ơn. (nam nói) | sim obrigada
-w Sim, por favor. | Vâng, làm ơn. | não nada
-y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor.; Uma água, por favor.; Eu quero água, por favor.
+w Sim, por favor. | Vâng, làm ơn. | não nada | Por favor, sim
+y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor.; Uma água, por favor.; Eu quero água, por favor.; Um pouco de água, por favor.
 f Eu [não] falo inglês. | Tôi không nói tiếng Anh. | sim, de, oi
 """)
 lesson("u1-l2", "desculpe nao-faz-mal sinto-muito com-certeza pois-nao", """
@@ -64,26 +64,26 @@ s Người ta xin lỗi bạn. Bạn nói không sao. | Não faz mal. | Sinto mu
 x @sinto-muito | Vâng, có bàn ạ.; Rất tiếc, hết bánh mì rồi ạ.; Cảm ơn, tôi không cần bàn.
 f [Pois] não, senhora? | Dạ, bà cần gì ạ? | Com, Sinto, Boa
 w Com certeza, senhor. | Vâng, chắc chắn rồi thưa ông. | não de
-y Desculpe, senhora. | Xin lỗi bà ạ. | Desculpa, senhora.; Perdão, senhora.; Com licença, senhora.
+y Desculpe, senhora. | Xin lỗi bà ạ. | (Desculpe/Desculpa/Me desculpe/Me desculpa/Desculpe-me/Perdão/Sinto muito/Mil desculpas), (minha/) senhora; Com licença, senhora
 """)
 lesson("u1-l3", "bom-fim-de-semana parabens", """
 s Chiều thứ Sáu, bạn chào đồng nghiệp ra về. | Tchau e bom fim de semana! | Bom dia e obrigado!; Oi, tudo bem?; Desculpe, bom dia!
 s Bạn của bạn có việc mới. | Parabéns! | Desculpe!; Sinto muito!; De nada!
 w Muito obrigada, senhora. | Cảm ơn bà nhiều ạ. (nữ nói) | sim obrigado
 f Obrigado pela [ajuda]. | Cảm ơn bạn đã giúp. | noite, maçã, senhora
-y Tchau, bom fim de semana! | Tạm biệt, cuối tuần vui vẻ! | Tchau e bom fim de semana!; Tchau, tenha um bom fim de semana!
+y Tchau, bom fim de semana! | Tạm biệt, cuối tuần vui vẻ! | (Tchau/Até logo/Até mais/Adeus) (e/) (um/tenha um/) bom (fim/final) de semana!
 m oi tchau sim nao de-nada
-v @de-nada | cảm ơn
+v @de-nada | cảm ơn | Hẹn gặp lại không có gì
 """)
 # ---- unit 3: food and drink
 lesson("u2-l0", "cafe cha suco cerveja vinho bebida refrigerante copo garrafa sede acucar cafe-da-manha manteiga", """
 f Eu bebo [café] sem açúcar. | Tôi uống cà phê không đường. | pão, garrafa, manteiga
-y Um copo de água, por favor. | Cho tôi một cốc nước. | Um copo d'água, por favor.; Quero um copo de água.; Eu quero um copo de água, por favor.; Eu quero um copo d'água, por favor.; Me dá um copo de água, por favor.
+y Um copo de água, por favor. | Cho tôi một cốc nước. | Um copo d'água, por favor.; Quero um copo de água.; Eu quero um copo de água, por favor.; Eu quero um copo d'água, por favor.; Me dá um copo de água, por favor.; Um copo com água, por favor.; Água, por favor.
 f As crianças estão com [sede]. | Bọn trẻ đang khát. | suco, copo, vinho
 x @cafe-da-manha | Bữa sáng có bảy món.; Cà phê lúc bảy giờ.; Bữa tối lúc bảy giờ.
 w @refrigerante | sim come
 f Compro uma [garrafa] de vinho. | Tôi mua một chai rượu vang. | manteiga, xícara, sede
-v @manteiga | uống sữa
+v @manteiga | uống sữa | Tôi ăn bánh mì bơ
 """)
 lesson("u2-l1", "arroz feijao carne frango peixe ovo queijo salada sopa batata tomate", """
 c articles
@@ -96,11 +96,11 @@ f Gosto de [batata] frita. | Tôi thích khoai tây chiên. | sopa, sal, queijo
 lesson("u2-l2", "fruta banana laranja-noun manga bolo chocolate sorvete sobremesa pizza pao-de-queijo fome comida", """
 f Um suco de [laranja], por favor. | Cho tôi một ly nước cam ạ. | arroz, bolo, pizza {laranja-noun}
 f Estou com [fome]. | Tôi đói. | sede, sal, café
-w Um sanduíche de queijo, por favor. | Cho tôi một bánh mì kẹp phô mai ạ. | carne uma
-y Um sorvete de manga, por favor. | Cho tôi một cây kem xoài. | Eu quero um sorvete de manga, por favor.; Sorvete de manga, por favor.
+w Um sanduíche de queijo, por favor. | Cho tôi một bánh mì kẹp phô mai ạ. | carne uma | Um sanduíche de queijo; Sanduíche de queijo, por favor; Sanduíche de queijo
+y Um sorvete de manga, por favor. | Cho tôi một ly kem xoài. | Eu quero um sorvete de manga, por favor.; Sorvete de manga, por favor.; Um picolé de manga, por favor.
 x @sobremesa | Tôi muốn ăn trái cây trước.; Tráng miệng tôi muốn kem.; Tôi không ăn tráng miệng.
 w Ela come fruta no lanche. | Cô ấy ăn trái cây vào bữa phụ. | bebe na
-v @bolo | trứng cam
+v @bolo | trứng cam | (Cái/) bánh sô cô la (là/) của tôi
 f A [comida] do hotel é boa. | Đồ ăn của khách sạn ngon. | banana, manga, água
 n laranja-noun: banana manga fruta
 y Eu como uma banana. | Tôi ăn một quả chuối.
@@ -139,9 +139,9 @@ lesson("u3-l2", "cachorro gato passaro cavalo vaca porco galinha galo pato coelh
 f O [gato] dorme no sofá. | Con mèo ngủ trên ghế sofa. | pato, cavalo, cachorro
 f A [vaca] dá leite. | Con bò cho sữa. | galinha, ovelha, coelho
 w O cachorro corre no parque. | Con chó chạy trong công viên. | gato na
-y O cavalo é um animal grande. | Ngựa là một con vật to.
+y O cavalo é um animal grande. | Ngựa là một con vật to. | (O/Um/) cavalo é um (animal/bicho) grande; (Os/) cavalos são (animais/bichos) grandes
 x @coelho | Con thỏ uống nước.; Con vịt ăn cà rốt.; Con thỏ ngủ nhiều.
-v @galo | vịt ngủ
+v @galo | vịt ngủ | Gà trống gáy sớm
 w O pássaro canta de manhã. | Con chim hót vào buổi sáng. | noite um
 """)
 lesson("u3-l3", "namorado namorada", """
@@ -161,7 +161,7 @@ f Eu vou de [ônibus]. | Tôi đi bằng xe buýt. | rua, cidade, sinal
 f Eu moro nesta [rua]. | Tôi sống ở phố này. | trem, sinal, ônibus
 w O trem sai às oito. | Tàu chạy lúc tám giờ. | na rua
 x @sinal | Rẽ trái ở chỗ đèn giao thông.; Đi thẳng ở chỗ đèn giao thông.; Rẽ phải ở bến xe buýt.
-y Eu vou de metrô. | Tôi đi bằng tàu điện ngầm. | Eu pego o metrô.; Pego o metrô.; Eu ando de metrô.
+y Eu vou de metrô. | Tôi đi bằng tàu điện ngầm. | (Eu/) (pego/tomo/uso) o metrô; (Eu/) (ando/viajo) de metrô; (Eu/) (estou/tô) indo de metrô
 v @cidade | hai người
 a trem cidade caminho
 """)
@@ -172,14 +172,14 @@ f A [mala] está pesada. | Va li nặng. | rua, passagem, cidade
 w O aeroporto fica longe. | Sân bay ở xa. | voo na
 x @atraso | Tàu chạy lúc mười giờ.; Tàu đến sớm mười phút.; Chuyến bay trễ mười phút.
 y Eu tenho um passaporte. | Tôi có một quyển hộ chiếu. | Eu tenho passaporte.
-v A viagem dura duas horas. | Chuyến đi mất hai tiếng | ngày máy
+v A viagem dura duas horas. | Chuyến đi mất hai tiếng | ngày máy | Chuyến đi hai tiếng
 """)
 lesson("u4-l2", "hotel reserva recepcao guia turista mapa", """
 c contractions
 f A chave está [na] recepção. | Chìa khóa ở quầy lễ tân. | no, em, do
 f O hotel fica [no] centro. | Khách sạn ở trung tâm. | na, da, em
-w Tenho uma reserva para hoje. | Tôi có đặt phòng cho hôm nay. | um reservas
-y Tenho uma reserva no hotel. | Tôi có đặt chỗ ở khách sạn. | Tenho reserva no hotel.; Eu fiz uma reserva no hotel.; Tenho uma reserva em um hotel.
+w Tenho uma reserva para hoje. | Tôi có đặt phòng cho hôm nay. | um ontem
+y Tenho uma reserva no hotel. | Tôi có đặt chỗ ở khách sạn. | (Eu/) (tenho/fiz) (uma/) reserva (no/de/em um/num) hotel; (Eu/) tenho um quarto reservado (no/num/em um) hotel; (Eu/) reservei um quarto (no/num/em um) hotel
 x @mapa | Bản đồ thành phố đắt lắm.; Tôi mua bản đồ thành phố.; Hướng dẫn viên miễn phí.
 f O [guia] fala inglês. | Hướng dẫn viên nói tiếng Anh. | mapa, hotel, reserva
 f O [turista] tira muitas fotos. | Khách du lịch chụp nhiều ảnh. | mapa, hotel, sinal
@@ -188,9 +188,9 @@ lesson("u4-l3", "estacao rodoviaria bilhete bicicleta moto barco transito", """
 f Quero dois [bilhetes] de metrô. | Tôi muốn hai vé tàu điện ngầm. | barcos, trânsitos, mapas
 f O táxi vai para a [rodoviária]. | Xe taxi đi đến bến xe. | bicicleta, moto, estação
 w Ela vai de bicicleta à escola. | Cô ấy đi xe đạp đến trường. | moto ao
-y Eu vou de bicicleta. | Tôi đi bằng xe đạp.
+y Eu vou de bicicleta. | Tôi đi bằng xe đạp. | (Eu/) (estou/tô) indo de (bicicleta/bike); (Eu/) ando de (bicicleta/bike)
 x @transito | Sáu giờ thì đường vắng.; Sáu giờ thì có nhiều xe buýt.; Bảy giờ thì kẹt xe nhiều.
-v @barco | máy bay
+v @barco | máy bay | Thuyền ra đảo; Thuyền đi đảo
 w Vou ao aeroporto de táxi. | Tôi đi taxi ra sân bay. | na moto
 m onibus trem aviao metro mala
 """)

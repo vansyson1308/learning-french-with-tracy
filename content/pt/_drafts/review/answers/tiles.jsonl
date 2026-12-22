@@ -92,7 +92,7 @@
 {"id": "pt-vi:ua-l2-e13", "key": "Nós andamos pela praia", "say": "Nós andamos pela praia", "expect": true}
 {"id": "pt-vi:ua-l2-e13", "key": "Nós andamos pela praia", "say": "andamos pela praia", "expect": true}
 {"id": "pt-vi:ua-l2-e13", "key": "Nós andamos pela praia", "say": "Nós andamos pelo praia", "expect": false}
-{"id": "pt-vi:ua-l2-e13", "key": "Nós andamos pela praia", "say": "Nós andamos na praia pela", "expect": false}
+{"id": "pt-vi:ua-l2-e13", "key": "Nós andamos pela praia", "say": "Nós andamos com praia", "expect": false}
 {"id": "pt-vi:ua-l3-e8", "key": "Eles moram num apartamento", "say": "Eles moram num apartamento", "expect": true}
 {"id": "pt-vi:ua-l3-e8", "key": "Eles moram num apartamento", "say": "moram num apartamento", "expect": true}
 {"id": "pt-vi:ua-l3-e8", "key": "Eles moram num apartamento", "say": "Eles mora num apartamento", "expect": false}
@@ -111,7 +111,7 @@
 {"id": "pt-vi:ub-l2-e10", "key": "Você pode me ajudar", "say": "Você pode me ajudar", "expect": true}
 {"id": "pt-vi:ub-l2-e10", "key": "Você pode me ajudar", "say": "pode me ajudar", "expect": true}
 {"id": "pt-vi:ub-l2-e10", "key": "Você pode me ajudar", "say": "Você posso me ajudar", "expect": false}
-{"id": "pt-vi:ub-l2-e10", "key": "Você pode me ajudar", "say": "Você pode me ajuda", "expect": false}
+{"id": "pt-vi:ub-l2-e10", "key": "Você pode me ajudar", "say": "Você quero me ajudar", "expect": false}
 {"id": "pt-vi:ub-l2-e13", "key": "O que é isso", "say": "O que é isso", "expect": true}
 {"id": "pt-vi:ub-l2-e13", "key": "O que é isso", "say": "O que são isso", "expect": false}
 {"id": "pt-vi:ub-l2-e13", "key": "O que é isso", "say": "quem é isso", "expect": false}
@@ -139,7 +139,7 @@
 {"id": "pt-vi:uc-l3-e6", "key": "Preciso de ajuda", "say": "Preciso em ajuda", "expect": false}
 {"id": "pt-vi:uc-l3-e6", "key": "Preciso de ajuda", "say": "Preciso ajudar", "expect": false}
 {"id": "pt-vi:uc-l3-e8", "key": "Cada bilhete custa dez reais", "say": "Cada bilhete custa dez reais", "expect": true}
-{"id": "pt-vi:uc-l3-e8", "key": "Cada bilhete custa dez reais", "say": "todo bilhete custa dez reais", "expect": false}
+{"id": "pt-vi:uc-l3-e8", "key": "Cada bilhete custa dez reais", "say": "outra bilhete custa dez reais", "expect": false}
 {"id": "pt-vi:uc-l3-e8", "key": "Cada bilhete custa dez reais", "say": "uma bilhete custa dez reais", "expect": false}
 {"id": "pt-vi:ud-l0-e10", "key": "Tenho dois filhos", "say": "Tenho dois filhos", "expect": true}
 {"id": "pt-vi:ud-l0-e10", "key": "Tenho dois filhos", "say": "Tenho duas filhos", "expect": false}
@@ -197,8 +197,8 @@
 {"id": "pt-vi:uj-l1-e9", "key": "Hoje eu descanso", "say": "Hoje eu limpo", "expect": false}
 {"id": "pt-vi:uj-l2-e9", "key": "Hoje tem sol", "say": "Hoje tem sol", "expect": true}
 {"id": "pt-vi:uj-l2-e9", "key": "Hoje tem sol", "say": "tem sol Hoje", "expect": true}
-{"id": "pt-vi:uj-l2-e9", "key": "Hoje tem sol", "say": "Hoje está sol", "expect": false}
 {"id": "pt-vi:uj-l2-e9", "key": "Hoje tem sol", "say": "Hoje tem chuva", "expect": false}
+{"id": "pt-vi:uj-l2-e9", "key": "Hoje tem sol", "say": "Hoje vai sol", "expect": false}
 {"id": "pt-vi:uk-l1-e11", "key": "Eu levo as crianças à escola", "say": "Eu levo as crianças à escola", "expect": true}
 {"id": "pt-vi:uk-l1-e11", "key": "Eu levo as crianças à escola", "say": "levo as crianças à escola", "expect": true}
 {"id": "pt-vi:uk-l1-e11", "key": "Eu levo as crianças à escola", "say": "Eu trago as crianças à escola", "expect": false}

@@ -26,7 +26,7 @@ lesson("us-l2", "bolsa mochila oculos", """
 f Como você se [chama]? | Bạn tên là gì? | chamo, nome, chamas
 s Bạn được hỏi "De onde você é?". | Eu sou do Vietnã. | Eu tenho vinte anos.; Meu nome é Minh.; Eu moro sozinho.
 w Eu uso óculos para ler. | Tôi đeo kính để đọc. | por leio | Para ler eu uso óculos.
-y Porque eu trabalho no Brasil. | Vì tôi làm việc ở Brazil. | Eu trabalho no Brasil.; Porque trabalho aqui no Brasil.
+y Porque eu trabalho no Brasil. | Vì tôi làm việc ở Brazil. | (Porque/Pois/É porque/É que) (eu/) trabalho (aqui/) no Brasil
 IX aula
 """)
 lesson("us-l3", "quero biscoito xicara lanche", """

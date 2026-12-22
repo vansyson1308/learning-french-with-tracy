@@ -218,7 +218,11 @@
                   "prompt": "cậu bé (kèm mạo từ)",
                   "audioTarget": "o menino",
                   "answer": "o menino",
-                  "alternatives": []
+                  "alternatives": [
+                    "um menino",
+                    "o garoto",
+                    "um garoto"
+                  ]
                 },
                 {
                   "type": "select",
@@ -263,6 +267,15 @@
                     "và",
                     "cậu",
                     "bé"
+                  ],
+                  "alternatives": [
+                    [
+                      "cậu",
+                      "bé",
+                      "và",
+                      "cô",
+                      "bé"
+                    ]
                   ]
                 }
               ]
@@ -470,9 +483,7 @@
                     "O homem tá bebendo leite",
                     "O homem está a beber leite",
                     "O homem tá tomando leite",
-                    "O homem está a tomar leite",
-                    "O homem tá a beber leite",
-                    "O homem tá a tomar leite"
+                    "O homem está a tomar leite"
                   ]
                 },
                 {
@@ -770,12 +781,8 @@
                     "Estou a beber leite",
                     "Eu tô tomando leite",
                     "Eu estou a tomar leite",
-                    "Eu tô a beber leite",
                     "Tô tomando leite",
-                    "Estou a tomar leite",
-                    "Tô a beber leite",
-                    "Eu tô a tomar leite",
-                    "Tô a tomar leite"
+                    "Estou a tomar leite"
                   ]
                 },
                 {
@@ -801,6 +808,15 @@
                     "làm",
                     "bánh",
                     "ngọt"
+                  ],
+                  "alternatives": [
+                    [
+                      "hàng",
+                      "xóm",
+                      "làm",
+                      "bánh",
+                      "ngọt"
+                    ]
                   ]
                 }
               ]
@@ -990,8 +1006,7 @@
                   "alternatives": [
                     "A criança está comendo uma maçã",
                     "A criança tá comendo uma maçã",
-                    "A criança está a comer uma maçã",
-                    "A criança tá a comer uma maçã"
+                    "A criança está a comer uma maçã"
                   ]
                 },
                 {
@@ -1496,42 +1511,86 @@
                     "Um copo de água, por favor.",
                     "Uma água, por favor.",
                     "Eu quero água, por favor.",
+                    "Um pouco de água, por favor.",
+                    "Quero água por favor",
+                    "Quero um copo de água por favor",
+                    "Quero uma água por favor",
+                    "Quero um pouco de água por favor",
+                    "Eu quero um copo de água por favor",
+                    "Eu quero uma água por favor",
+                    "Queria água por favor",
+                    "Eu quero um pouco de água por favor",
+                    "Queria um copo de água por favor",
+                    "Queria uma água por favor",
+                    "Eu queria água por favor",
+                    "Queria um pouco de água por favor",
+                    "Eu queria um copo de água por favor",
+                    "Eu queria uma água por favor",
+                    "Eu gostaria de água",
+                    "Eu queria um pouco de água por favor",
+                    "Eu gostaria de um copo de água",
+                    "Eu gostaria de uma água",
+                    "Eu gostaria de água por favor",
+                    "Eu gostaria de um pouco de água",
+                    "Eu gostaria de um copo de água por favor",
+                    "Eu gostaria de uma água por favor",
+                    "Gostaria de água",
+                    "Eu gostaria de um pouco de água por favor",
+                    "Gostaria de um copo de água",
+                    "Gostaria de uma água",
+                    "Gostaria de água por favor",
+                    "Gostaria de um pouco de água",
+                    "Gostaria de um copo de água por favor",
+                    "Gostaria de uma água por favor",
+                    "Vou querer água por favor",
+                    "Gostaria de um pouco de água por favor",
+                    "Vou querer um copo de água por favor",
+                    "Vou querer uma água por favor",
+                    "Eu vou querer água por favor",
+                    "Vou querer um pouco de água por favor",
+                    "Eu vou querer um copo de água por favor",
+                    "Eu vou querer uma água por favor",
+                    "Me dá água por favor",
+                    "Eu vou querer um pouco de água por favor",
+                    "Me dá um copo de água por favor",
+                    "Me dá uma água por favor",
+                    "Me dê água por favor",
+                    "Me dá um pouco de água por favor",
+                    "Me dê um copo de água por favor",
+                    "Me dê uma água por favor",
+                    "Me vê água por favor",
+                    "Me dê um pouco de água por favor",
+                    "Me vê um copo de água por favor",
+                    "Me vê uma água por favor",
+                    "Pode me dar água por favor",
+                    "Me vê um pouco de água por favor",
+                    "Pode me dar um copo de água por favor",
+                    "Pode me dar uma água por favor",
+                    "Você pode me dar água por favor",
+                    "Pode me dar um pouco de água por favor",
+                    "Você pode me dar um copo de água por favor",
+                    "Você pode me dar uma água por favor",
+                    "Poderia me dar água por favor",
+                    "Você pode me dar um pouco de água por favor",
+                    "Poderia me dar um copo de água por favor",
+                    "Poderia me dar uma água por favor",
+                    "Por favor eu quero água",
+                    "Poderia me dar um pouco de água por favor",
                     "Por favor água",
                     "Por favor um copo de água",
+                    "Por favor uma água",
+                    "Por favor quero água",
+                    "Por favor um pouco de água",
                     "Um copo d'água por favor",
-                    "Quero um copo de água por favor",
-                    "Queria um copo de água por favor",
-                    "Eu quero um copo de água por favor",
-                    "Eu queria um copo de água por favor",
                     "Por favor um copo d'água",
                     "Quero um copo d'água por favor",
                     "Queria um copo d'água por favor",
                     "Eu quero um copo d'água por favor",
                     "Eu queria um copo d'água por favor",
-                    "Por favor quero um copo de água",
-                    "Por favor queria um copo de água",
-                    "Por favor eu quero um copo de água",
-                    "Por favor eu queria um copo de água",
                     "Por favor quero um copo d'água",
                     "Por favor queria um copo d'água",
                     "Por favor eu quero um copo d'água",
-                    "Por favor eu queria um copo d'água",
-                    "Por favor uma água",
-                    "Quero uma água por favor",
-                    "Queria uma água por favor",
-                    "Eu quero uma água por favor",
-                    "Eu queria uma água por favor",
-                    "Por favor quero uma água",
-                    "Por favor queria uma água",
-                    "Por favor eu quero uma água",
-                    "Por favor eu queria uma água",
-                    "Quero água por favor",
-                    "Por favor eu quero água",
-                    "Eu queria água por favor",
-                    "Por favor quero água",
-                    "Queria água por favor",
-                    "Por favor eu queria água",
-                    "Por favor queria água"
+                    "Por favor eu queria um copo d'água"
                   ]
                 },
                 {
@@ -1773,11 +1832,24 @@
                   "audioTarget": "Desculpe, senhora.",
                   "answer": "Desculpe, senhora.",
                   "alternatives": [
-                    "Desculpa, senhora.",
-                    "Perdão, senhora.",
-                    "Com licença, senhora.",
-                    "Me desculpe senhora",
-                    "Me desculpa senhora"
+                    "Desculpe, minha senhora",
+                    "Desculpa, minha senhora",
+                    "Desculpa, senhora",
+                    "Me desculpe, minha senhora",
+                    "Me desculpe, senhora",
+                    "Me desculpa, minha senhora",
+                    "Me desculpa, senhora",
+                    "Desculpe-me, minha senhora",
+                    "Desculpe-me, senhora",
+                    "Perdão, minha senhora",
+                    "Perdão, senhora",
+                    "Sinto muito, minha senhora",
+                    "Sinto muito, senhora",
+                    "Mil desculpas, minha senhora",
+                    "Mil desculpas, senhora",
+                    "Com licença, senhora",
+                    "Desculpa-me senhora",
+                    "Desculpa-me minha senhora"
                   ]
                 }
               ]
@@ -1941,8 +2013,53 @@
                   "audioTarget": "Tchau, bom fim de semana!",
                   "answer": "Tchau, bom fim de semana!",
                   "alternatives": [
+                    "Tchau e um bom fim de semana!",
+                    "Tchau e um bom final de semana!",
+                    "Tchau e tenha um bom fim de semana!",
+                    "Tchau e tenha um bom final de semana!",
                     "Tchau e bom fim de semana!",
-                    "Tchau, tenha um bom fim de semana!"
+                    "Tchau e bom final de semana!",
+                    "Tchau um bom fim de semana!",
+                    "Tchau um bom final de semana!",
+                    "Tchau tenha um bom fim de semana!",
+                    "Tchau tenha um bom final de semana!",
+                    "Tchau bom final de semana!",
+                    "Até logo e um bom fim de semana!",
+                    "Até logo e um bom final de semana!",
+                    "Até logo e tenha um bom fim de semana!",
+                    "Até logo e tenha um bom final de semana!",
+                    "Até logo e bom fim de semana!",
+                    "Até logo e bom final de semana!",
+                    "Até logo um bom fim de semana!",
+                    "Até logo um bom final de semana!",
+                    "Até logo tenha um bom fim de semana!",
+                    "Até logo tenha um bom final de semana!",
+                    "Até logo bom fim de semana!",
+                    "Até logo bom final de semana!",
+                    "Até mais e um bom fim de semana!",
+                    "Até mais e um bom final de semana!",
+                    "Até mais e tenha um bom fim de semana!",
+                    "Até mais e tenha um bom final de semana!",
+                    "Até mais e bom fim de semana!",
+                    "Até mais e bom final de semana!",
+                    "Até mais um bom fim de semana!",
+                    "Até mais um bom final de semana!",
+                    "Até mais tenha um bom fim de semana!",
+                    "Até mais tenha um bom final de semana!",
+                    "Até mais bom fim de semana!",
+                    "Até mais bom final de semana!",
+                    "Adeus e um bom fim de semana!",
+                    "Adeus e um bom final de semana!",
+                    "Adeus e tenha um bom fim de semana!",
+                    "Adeus e tenha um bom final de semana!",
+                    "Adeus e bom fim de semana!",
+                    "Adeus e bom final de semana!",
+                    "Adeus um bom fim de semana!",
+                    "Adeus um bom final de semana!",
+                    "Adeus tenha um bom fim de semana!",
+                    "Adeus tenha um bom final de semana!",
+                    "Adeus bom fim de semana!",
+                    "Adeus bom final de semana!"
                   ]
                 },
                 {
@@ -1994,6 +2111,16 @@
                     "hẹn",
                     "gặp",
                     "lại"
+                  ],
+                  "alternatives": [
+                    [
+                      "hẹn",
+                      "gặp",
+                      "lại",
+                      "Không",
+                      "có",
+                      "gì"
+                    ]
                   ]
                 }
               ]
@@ -2173,36 +2300,137 @@
                     "Eu quero um copo de água, por favor.",
                     "Eu quero um copo d'água, por favor.",
                     "Me dá um copo de água, por favor.",
-                    "Por favor um copo de água",
+                    "Um copo com água, por favor.",
+                    "Água, por favor.",
+                    "Quero um copo d'água",
                     "Quero um copo de água por favor",
-                    "Queria um copo de água por favor",
-                    "Eu queria um copo de água por favor",
-                    "Um copo de água",
-                    "Por favor um copo d'água",
+                    "Por favor me dá um copo de água",
+                    "Quero um copo com água",
+                    "Quero água",
                     "Quero um copo d'água por favor",
+                    "Eu quero um copo de água",
+                    "Dá-me um copo de água por favor",
+                    "Quero um copo com água por favor",
+                    "Quero água por favor",
+                    "Eu quero um copo d'água",
+                    "Me dá um copo d'água por favor",
+                    "Eu quero um copo com água",
+                    "Eu quero água",
+                    "Queria um copo de água",
+                    "Queria um copo d'água",
+                    "Me dá um copo de água",
+                    "Eu quero um copo com água por favor",
+                    "Eu quero água por favor",
+                    "Queria um copo de água por favor",
                     "Queria um copo d'água por favor",
+                    "Por favor me dá um copo d'água",
+                    "Queria um copo com água",
+                    "Queria água",
+                    "Eu queria um copo de água",
+                    "Eu queria um copo d'água",
+                    "Por favor dá-me um copo de água",
+                    "Queria um copo com água por favor",
+                    "Queria água por favor",
+                    "Eu queria um copo de água por favor",
                     "Eu queria um copo d'água por favor",
+                    "Dá-me um copo d'água por favor",
+                    "Eu queria um copo com água",
+                    "Eu queria água",
+                    "Eu gostaria de um copo de água",
+                    "Eu gostaria de um copo d'água",
+                    "Dá-me um copo de água",
+                    "Eu queria um copo com água por favor",
+                    "Eu queria água por favor",
+                    "Eu gostaria de um copo de água por favor",
+                    "Eu gostaria de um copo d'água por favor",
+                    "Me dá um copo d'água",
+                    "Eu gostaria de um copo com água",
+                    "Eu gostaria de água",
+                    "Gostaria de um copo de água",
+                    "Gostaria de um copo d'água",
+                    "Por favor dá-me um copo d'água",
+                    "Eu gostaria de um copo com água por favor",
+                    "Eu gostaria de água por favor",
+                    "Gostaria de um copo de água por favor",
+                    "Gostaria de um copo d'água por favor",
+                    "Dá-me um copo d'água",
+                    "Gostaria de um copo com água",
+                    "Gostaria de água",
+                    "Vou querer um copo de água",
+                    "Vou querer um copo d'água",
+                    "Gostaria de um copo com água por favor",
+                    "Gostaria de água por favor",
+                    "Vou querer um copo de água por favor",
+                    "Vou querer um copo d'água por favor",
+                    "Vou querer um copo com água",
+                    "Vou querer água",
+                    "Eu vou querer um copo de água",
+                    "Eu vou querer um copo d'água",
+                    "Vou querer um copo com água por favor",
+                    "Vou querer água por favor",
+                    "Eu vou querer um copo de água por favor",
+                    "Eu vou querer um copo d'água por favor",
+                    "Eu vou querer um copo com água",
+                    "Eu vou querer água",
+                    "Eu vou querer um copo com água por favor",
+                    "Eu vou querer água por favor",
+                    "Me dá um copo com água",
+                    "Me dá água",
+                    "Me dê um copo de água",
+                    "Me dê um copo d'água",
+                    "Me dá um copo com água por favor",
+                    "Me dá água por favor",
+                    "Me dê um copo de água por favor",
+                    "Me dê um copo d'água por favor",
+                    "Me dê um copo com água",
+                    "Me dê água",
+                    "Me vê um copo de água",
+                    "Me vê um copo d'água",
+                    "Me dê um copo com água por favor",
+                    "Me dê água por favor",
+                    "Me vê um copo de água por favor",
+                    "Me vê um copo d'água por favor",
+                    "Me vê um copo com água",
+                    "Me vê água",
+                    "Pode me dar um copo de água",
+                    "Pode me dar um copo d'água",
+                    "Me vê um copo com água por favor",
+                    "Me vê água por favor",
+                    "Pode me dar um copo de água por favor",
+                    "Pode me dar um copo d'água por favor",
+                    "Pode me dar um copo com água",
+                    "Pode me dar água",
+                    "Você pode me dar um copo de água",
+                    "Você pode me dar um copo d'água",
+                    "Pode me dar um copo com água por favor",
+                    "Pode me dar água por favor",
+                    "Você pode me dar um copo de água por favor",
+                    "Você pode me dar um copo d'água por favor",
+                    "Você pode me dar um copo com água",
+                    "Você pode me dar água",
+                    "Poderia me dar um copo de água",
+                    "Poderia me dar um copo d'água",
+                    "Você pode me dar um copo com água por favor",
+                    "Você pode me dar água por favor",
+                    "Poderia me dar um copo de água por favor",
+                    "Poderia me dar um copo d'água por favor",
+                    "Poderia me dar um copo com água",
+                    "Poderia me dar água",
+                    "Por favor eu quero um copo de água",
+                    "Por favor eu quero um copo d'água",
+                    "Poderia me dar um copo com água por favor",
+                    "Poderia me dar água por favor",
+                    "Por favor um copo de água",
+                    "Por favor um copo d'água",
+                    "Por favor quero um copo d'água",
+                    "Por favor um copo com água",
+                    "Por favor água",
                     "Um copo d'água",
                     "Por favor quero um copo de água",
-                    "Por favor queria um copo de água",
-                    "Queria um copo de água",
-                    "Por favor eu quero um copo de água",
-                    "Eu quero um copo de água",
-                    "Por favor eu queria um copo de água",
-                    "Eu queria um copo de água",
-                    "Por favor quero um copo d'água",
-                    "Quero um copo d'água",
-                    "Por favor queria um copo d'água",
-                    "Queria um copo d'água",
-                    "Por favor eu quero um copo d'água",
-                    "Eu quero um copo d'água",
+                    "Um copo com água",
+                    "Um copo de água",
                     "Por favor eu queria um copo d'água",
-                    "Eu queria um copo d'água",
-                    "Por favor me dá um copo de água",
-                    "Me dá um copo d'água por favor",
-                    "Me dá um copo de água",
-                    "Por favor me dá um copo d'água",
-                    "Me dá um copo d'água"
+                    "Por favor queria um copo d'água"
                   ]
                 },
                 {
@@ -2372,6 +2600,15 @@
                     "mì",
                     "với",
                     "bơ"
+                  ],
+                  "alternatives": [
+                    [
+                      "Tôi",
+                      "ăn",
+                      "bánh",
+                      "mì",
+                      "bơ"
+                    ]
                   ]
                 },
                 {
@@ -2633,9 +2870,7 @@
                     "Eu tô comendo um ovo",
                     "Eu estou a comer um ovo",
                     "Tô comendo um ovo",
-                    "Estou a comer um ovo",
-                    "Eu tô a comer um ovo",
-                    "Tô a comer um ovo"
+                    "Estou a comer um ovo"
                   ]
                 },
                 {
@@ -2845,6 +3080,31 @@
                   ],
                   "alternatives": [
                     [
+                      "Um",
+                      "sanduíche",
+                      "de",
+                      "queijo"
+                    ],
+                    [
+                      "sanduíche",
+                      "de",
+                      "queijo",
+                      "por",
+                      "favor"
+                    ],
+                    [
+                      "sanduíche",
+                      "de",
+                      "queijo"
+                    ],
+                    [
+                      "por",
+                      "favor",
+                      "sanduíche",
+                      "de",
+                      "queijo"
+                    ],
+                    [
                       "por",
                       "favor",
                       "Um",
@@ -2858,27 +3118,76 @@
                   "type": "typeAnswer",
                   "id": "pt-vi:u2-l2-e6",
                   "mode": "produceTarget",
-                  "prompt": "Cho tôi một cây kem xoài.",
+                  "prompt": "Cho tôi một ly kem xoài.",
                   "audioTarget": "Um sorvete de manga, por favor.",
                   "answer": "Um sorvete de manga, por favor.",
                   "alternatives": [
                     "Eu quero um sorvete de manga, por favor.",
                     "Sorvete de manga, por favor.",
-                    "Por favor um sorvete de manga",
-                    "Quero um sorvete de manga por favor",
-                    "Queria um sorvete de manga por favor",
-                    "Eu queria um sorvete de manga por favor",
-                    "Um sorvete de manga",
-                    "Por favor quero um sorvete de manga",
+                    "Um picolé de manga, por favor.",
                     "Quero um sorvete de manga",
-                    "Por favor queria um sorvete de manga",
-                    "Queria um sorvete de manga",
-                    "Por favor eu quero um sorvete de manga",
-                    "Eu quero um sorvete de manga",
-                    "Por favor eu queria um sorvete de manga",
-                    "Eu queria um sorvete de manga",
                     "Por favor sorvete de manga",
-                    "Sorvete de manga"
+                    "Quero um picolé de manga",
+                    "Quero um sorvete de manga por favor",
+                    "Sorvete de manga",
+                    "Quero um picolé de manga por favor",
+                    "Eu quero um sorvete de manga",
+                    "Eu quero um picolé de manga",
+                    "Queria um sorvete de manga",
+                    "Eu quero um picolé de manga por favor",
+                    "Queria um sorvete de manga por favor",
+                    "Queria um picolé de manga",
+                    "Eu queria um sorvete de manga",
+                    "Queria um picolé de manga por favor",
+                    "Eu queria um sorvete de manga por favor",
+                    "Eu queria um picolé de manga",
+                    "Eu gostaria de um sorvete de manga",
+                    "Eu queria um picolé de manga por favor",
+                    "Eu gostaria de um sorvete de manga por favor",
+                    "Eu gostaria de um picolé de manga",
+                    "Gostaria de um sorvete de manga",
+                    "Eu gostaria de um picolé de manga por favor",
+                    "Gostaria de um sorvete de manga por favor",
+                    "Gostaria de um picolé de manga",
+                    "Vou querer um sorvete de manga",
+                    "Gostaria de um picolé de manga por favor",
+                    "Vou querer um sorvete de manga por favor",
+                    "Vou querer um picolé de manga",
+                    "Eu vou querer um sorvete de manga",
+                    "Vou querer um picolé de manga por favor",
+                    "Eu vou querer um sorvete de manga por favor",
+                    "Eu vou querer um picolé de manga",
+                    "Me dá um sorvete de manga",
+                    "Eu vou querer um picolé de manga por favor",
+                    "Me dá um sorvete de manga por favor",
+                    "Me dá um picolé de manga",
+                    "Me dê um sorvete de manga",
+                    "Me dá um picolé de manga por favor",
+                    "Me dê um sorvete de manga por favor",
+                    "Me dê um picolé de manga",
+                    "Me vê um sorvete de manga",
+                    "Me dê um picolé de manga por favor",
+                    "Me vê um sorvete de manga por favor",
+                    "Me vê um picolé de manga",
+                    "Pode me dar um sorvete de manga",
+                    "Me vê um picolé de manga por favor",
+                    "Pode me dar um sorvete de manga por favor",
+                    "Pode me dar um picolé de manga",
+                    "Você pode me dar um sorvete de manga",
+                    "Pode me dar um picolé de manga por favor",
+                    "Você pode me dar um sorvete de manga por favor",
+                    "Você pode me dar um picolé de manga",
+                    "Poderia me dar um sorvete de manga",
+                    "Você pode me dar um picolé de manga por favor",
+                    "Poderia me dar um sorvete de manga por favor",
+                    "Poderia me dar um picolé de manga",
+                    "Por favor eu quero um sorvete de manga",
+                    "Poderia me dar um picolé de manga por favor",
+                    "Por favor um sorvete de manga",
+                    "Por favor quero um sorvete de manga",
+                    "Por favor um picolé de manga",
+                    "Um sorvete de manga",
+                    "Um picolé de manga"
                   ]
                 },
                 {
@@ -2984,6 +3293,34 @@
                     "là",
                     "của",
                     "tôi"
+                  ],
+                  "alternatives": [
+                    [
+                      "Cái",
+                      "bánh",
+                      "sô",
+                      "cô",
+                      "la",
+                      "của",
+                      "tôi"
+                    ],
+                    [
+                      "bánh",
+                      "sô",
+                      "cô",
+                      "la",
+                      "là",
+                      "của",
+                      "tôi"
+                    ],
+                    [
+                      "bánh",
+                      "sô",
+                      "cô",
+                      "la",
+                      "của",
+                      "tôi"
+                    ]
                   ]
                 },
                 {
@@ -3036,9 +3373,7 @@
                     "Eu tô comendo uma banana",
                     "Eu estou a comer uma banana",
                     "Tô comendo uma banana",
-                    "Estou a comer uma banana",
-                    "Eu tô a comer uma banana",
-                    "Tô a comer uma banana"
+                    "Estou a comer uma banana"
                   ]
                 },
                 {
@@ -3278,23 +3613,19 @@
                   "alternatives": [
                     "Eu bebo café sem açúcar.",
                     "Tomo café sem açúcar",
-                    "Eu estou tomando café sem açúcar",
                     "Bebo café sem açúcar",
-                    "Estou tomando café sem açúcar",
+                    "Eu estou tomando café sem açúcar",
                     "Eu estou bebendo café sem açúcar",
-                    "Eu tô tomando café sem açúcar",
-                    "Eu estou a tomar café sem açúcar",
+                    "Estou tomando café sem açúcar",
                     "Estou bebendo café sem açúcar",
-                    "Tô tomando café sem açúcar",
-                    "Estou a tomar café sem açúcar",
+                    "Eu tô tomando café sem açúcar",
                     "Eu tô bebendo café sem açúcar",
+                    "Eu estou a tomar café sem açúcar",
                     "Eu estou a beber café sem açúcar",
-                    "Eu tô a tomar café sem açúcar",
+                    "Tô tomando café sem açúcar",
                     "Tô bebendo café sem açúcar",
-                    "Estou a beber café sem açúcar",
-                    "Tô a tomar café sem açúcar",
-                    "Eu tô a beber café sem açúcar",
-                    "Tô a beber café sem açúcar"
+                    "Estou a tomar café sem açúcar",
+                    "Estou a beber café sem açúcar"
                   ]
                 },
                 {
@@ -3568,14 +3899,20 @@
                   "answer": "Meu filho come pão.",
                   "alternatives": [
                     "O meu filho come pão",
+                    "Meu filho come pães",
                     "Meu filho está comendo pão",
+                    "O meu filho come pães",
                     "O meu filho está comendo pão",
+                    "Meu filho está comendo pães",
                     "Meu filho tá comendo pão",
                     "Meu filho está a comer pão",
+                    "O meu filho está comendo pães",
                     "O meu filho tá comendo pão",
                     "O meu filho está a comer pão",
-                    "Meu filho tá a comer pão",
-                    "O meu filho tá a comer pão"
+                    "Meu filho tá comendo pães",
+                    "Meu filho está a comer pães",
+                    "O meu filho tá comendo pães",
+                    "O meu filho está a comer pães"
                   ]
                 },
                 {
@@ -3754,11 +4091,35 @@
                   "alternatives": [
                     "Minha avó faz pães.",
                     "A minha avó faz pão",
-                    "Minha vó faz pão",
-                    "A minha vó faz pão",
                     "A minha avó faz pães",
                     "Minha vó faz pães",
-                    "A minha vó faz pães"
+                    "Minha vó faz pão",
+                    "Minha avó está fazendo pães",
+                    "Minha avó está fazendo pão",
+                    "A minha vó faz pães",
+                    "A minha avó está fazendo pães",
+                    "A minha vó faz pão",
+                    "Minha vó está fazendo pães",
+                    "A minha avó está fazendo pão",
+                    "Minha avó tá fazendo pães",
+                    "Minha avó está a fazer pães",
+                    "A minha vó está fazendo pães",
+                    "Minha vó está fazendo pão",
+                    "A minha avó tá fazendo pães",
+                    "Minha avó tá fazendo pão",
+                    "A minha avó está a fazer pães",
+                    "Minha avó está a fazer pão",
+                    "Minha vó tá fazendo pães",
+                    "Minha vó está a fazer pães",
+                    "A minha vó tá fazendo pães",
+                    "A minha vó está fazendo pão",
+                    "A minha vó está a fazer pães",
+                    "A minha avó tá fazendo pão",
+                    "A minha avó está a fazer pão",
+                    "Minha vó tá fazendo pão",
+                    "Minha vó está a fazer pão",
+                    "A minha vó tá fazendo pão",
+                    "A minha vó está a fazer pão"
                   ]
                 },
                 {
@@ -4120,7 +4481,17 @@
                   "prompt": "Ngựa là một con vật to.",
                   "audioTarget": "O cavalo é um animal grande.",
                   "answer": "O cavalo é um animal grande.",
-                  "alternatives": []
+                  "alternatives": [
+                    "O cavalo é um bicho grande",
+                    "Um cavalo é um animal grande",
+                    "Um cavalo é um bicho grande",
+                    "cavalo é um animal grande",
+                    "cavalo é um bicho grande",
+                    "Os cavalos são animais grandes",
+                    "Os cavalos são bichos grandes",
+                    "cavalos são animais grandes",
+                    "cavalos são bichos grandes"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4165,6 +4536,14 @@
                     "trống",
                     "gáy",
                     "sớm"
+                  ],
+                  "alternatives": [
+                    [
+                      "gà",
+                      "trống",
+                      "gáy",
+                      "sớm"
+                    ]
                   ]
                 },
                 {
@@ -4414,7 +4793,9 @@
                   "audioTarget": "Minha irmã tem um filho.",
                   "answer": "Minha irmã tem um filho.",
                   "alternatives": [
-                    "A minha irmã tem um filho"
+                    "A minha irmã tem um filho",
+                    "Minha irmã mais velha tem um filho",
+                    "A minha irmã mais velha tem um filho"
                   ]
                 },
                 {
@@ -4603,10 +4984,10 @@
                       "text": "đường phố"
                     },
                     {
-                      "text": "con đường, lối đi"
+                      "text": "đèn giao thông, dấu hiệu"
                     },
                     {
-                      "text": "đèn giao thông, dấu hiệu"
+                      "text": "tàu điện ngầm"
                     }
                   ],
                   "correct": 1
@@ -4745,11 +5126,39 @@
                   "audioTarget": "Eu vou de metrô.",
                   "answer": "Eu vou de metrô.",
                   "alternatives": [
-                    "Eu pego o metrô.",
-                    "Pego o metrô.",
-                    "Eu ando de metrô.",
+                    "Eu pego o metrô",
+                    "Eu tomo o metrô",
+                    "Eu uso o metrô",
+                    "pego o metrô",
+                    "tomo o metrô",
+                    "uso o metrô",
+                    "Eu ando de metrô",
+                    "Eu viajo de metrô",
+                    "ando de metrô",
+                    "viajo de metrô",
+                    "Eu estou indo de metrô",
+                    "Eu tô indo de metrô",
+                    "estou indo de metrô",
+                    "tô indo de metrô",
                     "Vou de metrô",
-                    "Ando de metrô"
+                    "Eu estou tomando o metrô",
+                    "Eu estou usando o metrô",
+                    "Eu estou viajando de metrô",
+                    "Estou viajando de metrô",
+                    "Estou tomando o metrô",
+                    "Estou usando o metrô",
+                    "Eu estou a ir de metrô",
+                    "Estou a ir de metrô",
+                    "Eu tô tomando o metrô",
+                    "Eu tô usando o metrô",
+                    "Eu tô viajando de metrô",
+                    "Tô viajando de metrô",
+                    "Eu estou a tomar o metrô",
+                    "Eu estou a usar o metrô",
+                    "Eu estou a viajar de metrô",
+                    "Estou a viajar de metrô",
+                    "Tô tomando o metrô",
+                    "Tô usando o metrô"
                   ]
                 },
                 {
@@ -5038,6 +5447,14 @@
                     "mất",
                     "hai",
                     "tiếng"
+                  ],
+                  "alternatives": [
+                    [
+                      "Chuyến",
+                      "đi",
+                      "hai",
+                      "tiếng"
+                    ]
                   ]
                 }
               ]
@@ -5157,7 +5574,7 @@
                     "hoje",
                     "Tenho",
                     "para",
-                    "reservas"
+                    "ontem"
                   ],
                   "answer": [
                     "Tenho",
@@ -5165,6 +5582,14 @@
                     "reserva",
                     "para",
                     "hoje"
+                  ],
+                  "alternatives": [
+                    [
+                      "Tenho",
+                      "reserva",
+                      "para",
+                      "hoje"
+                    ]
                   ]
                 },
                 {
@@ -5197,25 +5622,65 @@
                   "audioTarget": "Tenho uma reserva no hotel.",
                   "answer": "Tenho uma reserva no hotel.",
                   "alternatives": [
-                    "Tenho reserva no hotel.",
-                    "Eu fiz uma reserva no hotel.",
-                    "Tenho uma reserva em um hotel.",
                     "Eu tenho uma reserva no hotel",
-                    "No hotel tenho uma reserva",
-                    "No hotel eu tenho uma reserva",
-                    "Eu tenho reserva no hotel",
-                    "No hotel tenho reserva",
-                    "No hotel eu tenho reserva",
-                    "Fiz uma reserva no hotel",
-                    "No hotel eu fiz uma reserva",
-                    "No hotel fiz uma reserva",
+                    "Eu tenho uma reserva de hotel",
                     "Eu tenho uma reserva em um hotel",
-                    "Tenho uma reserva num hotel",
                     "Eu tenho uma reserva num hotel",
-                    "Num hotel tenho uma reserva",
+                    "Eu tenho reserva no hotel",
+                    "Eu tenho reserva de hotel",
+                    "Eu tenho reserva em um hotel",
+                    "Eu tenho reserva num hotel",
+                    "Eu fiz uma reserva no hotel",
+                    "Eu fiz uma reserva de hotel",
+                    "Eu fiz uma reserva em um hotel",
+                    "Eu fiz uma reserva num hotel",
+                    "Eu fiz reserva no hotel",
+                    "Eu fiz reserva de hotel",
+                    "Eu fiz reserva em um hotel",
+                    "Eu fiz reserva num hotel",
+                    "tenho uma reserva de hotel",
+                    "tenho uma reserva em um hotel",
+                    "tenho uma reserva num hotel",
+                    "tenho reserva no hotel",
+                    "tenho reserva de hotel",
+                    "tenho reserva em um hotel",
+                    "tenho reserva num hotel",
+                    "fiz uma reserva no hotel",
+                    "fiz uma reserva de hotel",
+                    "fiz uma reserva em um hotel",
+                    "fiz uma reserva num hotel",
+                    "fiz reserva no hotel",
+                    "fiz reserva de hotel",
+                    "fiz reserva em um hotel",
+                    "fiz reserva num hotel",
+                    "Eu tenho um quarto reservado no hotel",
+                    "Eu tenho um quarto reservado num hotel",
+                    "Eu tenho um quarto reservado em um hotel",
+                    "tenho um quarto reservado no hotel",
+                    "tenho um quarto reservado num hotel",
+                    "tenho um quarto reservado em um hotel",
+                    "Eu reservei um quarto no hotel",
+                    "Eu reservei um quarto num hotel",
+                    "Eu reservei um quarto em um hotel",
+                    "reservei um quarto no hotel",
+                    "reservei um quarto num hotel",
+                    "reservei um quarto em um hotel",
+                    "No hotel tenho uma reserva",
+                    "No hotel eu tenho um quarto reservado",
+                    "No hotel tenho um quarto reservado",
+                    "No hotel eu reservei um quarto",
+                    "No hotel reservei um quarto",
+                    "No hotel eu tenho uma reserva",
+                    "Num hotel eu tenho um quarto reservado",
+                    "Num hotel eu reservei um quarto",
                     "Num hotel eu tenho uma reserva",
-                    "Em um hotel tenho uma reserva",
-                    "Em um hotel eu tenho uma reserva"
+                    "No hotel tenho reserva",
+                    "Num hotel tenho um quarto reservado",
+                    "Num hotel reservei um quarto",
+                    "No hotel eu tenho reserva",
+                    "Num hotel tenho uma reserva",
+                    "Em um hotel eu tenho um quarto reservado",
+                    "Em um hotel eu reservei um quarto"
                   ]
                 },
                 {
@@ -5453,13 +5918,25 @@
                   "audioTarget": "Eu vou de bicicleta.",
                   "answer": "Eu vou de bicicleta.",
                   "alternatives": [
-                    "Vou de bicicleta",
+                    "Eu estou indo de bicicleta",
+                    "Eu estou indo de bike",
+                    "Eu tô indo de bicicleta",
+                    "Eu tô indo de bike",
+                    "estou indo de bicicleta",
+                    "estou indo de bike",
+                    "tô indo de bicicleta",
+                    "tô indo de bike",
                     "Eu ando de bicicleta",
-                    "Eu vou de bike",
-                    "Ando de bicicleta",
-                    "Vou de bike",
                     "Eu ando de bike",
-                    "Ando de bike"
+                    "ando de bicicleta",
+                    "ando de bike",
+                    "Vou de bicicleta",
+                    "Eu vou de bike",
+                    "Eu estou a ir de bicicleta",
+                    "Eu estou a ir de bike",
+                    "Vou de bike",
+                    "Estou a ir de bike",
+                    "Estou a ir de bicicleta"
                   ]
                 },
                 {
@@ -5525,6 +6002,18 @@
                     "đi",
                     "ra",
                     "đảo"
+                  ],
+                  "alternatives": [
+                    [
+                      "Thuyền",
+                      "ra",
+                      "đảo"
+                    ],
+                    [
+                      "Thuyền",
+                      "đi",
+                      "đảo"
+                    ]
                   ]
                 },
                 {
@@ -5914,7 +6403,17 @@
                   "prompt": "Ngôi nhà có một phòng ngủ.",
                   "audioTarget": "A casa tem um quarto.",
                   "answer": "A casa tem um quarto.",
-                  "alternatives": []
+                  "alternatives": [
+                    "A casa tem um dormitório",
+                    "Na casa tem um quarto",
+                    "Na casa tem um dormitório",
+                    "Na casa há um quarto",
+                    "Na casa há um dormitório",
+                    "Tem um quarto na casa",
+                    "Tem um dormitório na casa",
+                    "Há um quarto na casa",
+                    "Há um dormitório na casa"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5961,6 +6460,80 @@
                     "một",
                     "cái",
                     "ghế"
+                  ],
+                  "alternatives": [
+                    [
+                      "Ở",
+                      "đây",
+                      "thiếu",
+                      "một",
+                      "ghế"
+                    ],
+                    [
+                      "Ở",
+                      "đây",
+                      "thiếu",
+                      "cái",
+                      "ghế"
+                    ],
+                    [
+                      "Ở",
+                      "đây",
+                      "thiếu",
+                      "ghế"
+                    ],
+                    [
+                      "đây",
+                      "thiếu",
+                      "một",
+                      "cái",
+                      "ghế"
+                    ],
+                    [
+                      "đây",
+                      "thiếu",
+                      "một",
+                      "ghế"
+                    ],
+                    [
+                      "đây",
+                      "thiếu",
+                      "cái",
+                      "ghế"
+                    ],
+                    [
+                      "đây",
+                      "thiếu",
+                      "ghế"
+                    ],
+                    [
+                      "thiếu",
+                      "một",
+                      "cái",
+                      "ghế",
+                      "Ở",
+                      "đây"
+                    ],
+                    [
+                      "thiếu",
+                      "một",
+                      "ghế",
+                      "Ở",
+                      "đây"
+                    ],
+                    [
+                      "thiếu",
+                      "cái",
+                      "ghế",
+                      "Ở",
+                      "đây"
+                    ],
+                    [
+                      "thiếu",
+                      "ghế",
+                      "Ở",
+                      "đây"
+                    ]
                   ]
                 },
                 {
@@ -6238,12 +6811,8 @@
                     "As amigas estão a beber café",
                     "Os amigos tão tomando café",
                     "Os amigos estão a tomar café",
-                    "Os amigos tão a beber café",
                     "As amigas tão tomando café",
-                    "As amigas estão a tomar café",
-                    "As amigas tão a beber café",
-                    "Os amigos tão a tomar café",
-                    "As amigas tão a tomar café"
+                    "As amigas estão a tomar café"
                   ]
                 },
                 {
@@ -6536,7 +7105,6 @@
                     "Eu",
                     "família",
                     "São",
-                    "{em,com}",
                     "minha",
                     "em",
                     "do",
@@ -6593,9 +7161,9 @@
                   "audioTarget": "As crianças estão na escola.",
                   "answer": "As crianças estão na escola.",
                   "alternatives": [
+                    "As crianças estão no colégio.",
                     "As crianças tão na escola",
-                    "As crianças ficam na escola",
-                    "Na escola ficam as crianças"
+                    "As crianças tão no colégio"
                   ]
                 },
                 {
@@ -6610,29 +7178,51 @@
                     "quà",
                     "cho",
                     "Món",
-                    "là",
-                    "anh"
+                    "dành",
+                    "tôi"
                   ],
                   "answer": [
                     "Món",
                     "quà",
                     "này",
-                    "là",
+                    "dành",
                     "cho",
                     "bạn"
+                  ],
+                  "alternatives": [
+                    [
+                      "Món",
+                      "quà",
+                      "này",
+                      "cho",
+                      "bạn"
+                    ],
+                    [
+                      "quà",
+                      "này",
+                      "dành",
+                      "cho",
+                      "bạn"
+                    ],
+                    [
+                      "quà",
+                      "này",
+                      "cho",
+                      "bạn"
+                    ]
                   ]
                 },
                 {
                   "type": "wordBank",
                   "id": "pt-vi:ua-l2-e13",
                   "direction": "nativeToTarget",
-                  "prompt": "Chúng tôi đi dạo qua bãi biển.",
+                  "prompt": "Chúng tôi đi dạo dọc bãi biển.",
                   "audioTarget": "Nós andamos pela praia.",
                   "tokens": [
                     "Nós",
                     "praia",
                     "pela",
-                    "na",
+                    "com",
                     "andamos",
                     "pelo"
                   ],
@@ -6950,6 +7540,11 @@
                       "loja",
                       "Eu",
                       "trabalho"
+                    ],
+                    [
+                      "numa",
+                      "loja",
+                      "trabalho"
                     ]
                   ]
                 },
@@ -6975,24 +7570,36 @@
                   "answer": "Nosso cachorro come muito.",
                   "alternatives": [
                     "O nosso cachorro come muito",
+                    "Nosso cachorro come bastante",
                     "Nosso cão come muito",
                     "Nosso cachorro está comendo muito",
+                    "O nosso cachorro come bastante",
                     "O nosso cão come muito",
                     "O nosso cachorro está comendo muito",
+                    "Nosso cão come bastante",
+                    "Nosso cachorro está comendo bastante",
                     "Nosso cão está comendo muito",
                     "Nosso cachorro tá comendo muito",
                     "Nosso cachorro está a comer muito",
+                    "O nosso cão come bastante",
+                    "O nosso cachorro está comendo bastante",
                     "O nosso cão está comendo muito",
                     "O nosso cachorro tá comendo muito",
                     "O nosso cachorro está a comer muito",
+                    "Nosso cão está comendo bastante",
+                    "Nosso cachorro tá comendo bastante",
+                    "Nosso cachorro está a comer bastante",
                     "Nosso cão tá comendo muito",
                     "Nosso cão está a comer muito",
-                    "Nosso cachorro tá a comer muito",
+                    "O nosso cão está comendo bastante",
+                    "O nosso cachorro tá comendo bastante",
+                    "O nosso cachorro está a comer bastante",
                     "O nosso cão tá comendo muito",
                     "O nosso cão está a comer muito",
-                    "O nosso cachorro tá a comer muito",
-                    "Nosso cão tá a comer muito",
-                    "O nosso cão tá a comer muito"
+                    "Nosso cão tá comendo bastante",
+                    "Nosso cão está a comer bastante",
+                    "O nosso cão tá comendo bastante",
+                    "O nosso cão está a comer bastante"
                   ]
                 },
                 {
@@ -7348,10 +7955,10 @@
                   "alternatives": [
                     "Eu estou na minha casa.",
                     "Estou em casa",
-                    "Eu tô em casa",
-                    "Tô em casa",
                     "Estou na minha casa",
+                    "Eu tô em casa",
                     "Eu tô na minha casa",
+                    "Tô em casa",
                     "Eu estou em minha casa",
                     "Tô na minha casa",
                     "Estou em minha casa",
@@ -7664,23 +8271,19 @@
                   "alternatives": [
                     "Eu estou escrevendo meu nome.",
                     "Escrevo meu nome",
-                    "Eu escrevo o meu nome",
-                    "Escrevo o meu nome",
                     "Estou escrevendo meu nome",
-                    "Eu estou escrevendo o meu nome",
+                    "Eu escrevo o meu nome",
                     "Eu tô escrevendo meu nome",
                     "Eu estou a escrever meu nome",
-                    "Estou escrevendo o meu nome",
+                    "Escrevo o meu nome",
+                    "Eu estou escrevendo o meu nome",
                     "Tô escrevendo meu nome",
                     "Estou a escrever meu nome",
+                    "Estou escrevendo o meu nome",
                     "Eu tô escrevendo o meu nome",
                     "Eu estou a escrever o meu nome",
-                    "Eu tô a escrever meu nome",
                     "Tô escrevendo o meu nome",
-                    "Estou a escrever o meu nome",
-                    "Tô a escrever meu nome",
-                    "Eu tô a escrever o meu nome",
-                    "Tô a escrever o meu nome"
+                    "Estou a escrever o meu nome"
                   ]
                 },
                 {
@@ -7974,7 +8577,7 @@
                     "Você",
                     "ajudar",
                     "me",
-                    "ajuda",
+                    "quero",
                     "pode"
                   ],
                   "answer": [
@@ -7988,6 +8591,17 @@
                       "pode",
                       "me",
                       "ajudar"
+                    ],
+                    [
+                      "Você",
+                      "pode",
+                      "ajudar",
+                      "me"
+                    ],
+                    [
+                      "pode",
+                      "ajudar",
+                      "me"
                     ]
                   ]
                 },
@@ -8001,11 +8615,19 @@
                   "alternatives": [
                     "Eu quero estudar português.",
                     "Quero aprender português",
-                    "Eu queria aprender português",
-                    "Queria aprender português",
                     "Quero estudar português",
+                    "Queria aprender português",
+                    "Queria estudar português",
+                    "Eu queria aprender português",
                     "Eu queria estudar português",
-                    "Queria estudar português"
+                    "Eu gostaria de aprender português",
+                    "Eu gostaria de estudar português",
+                    "Gostaria de aprender português",
+                    "Gostaria de estudar português",
+                    "Vou querer aprender português",
+                    "Vou querer estudar português",
+                    "Eu vou querer aprender português",
+                    "Eu vou querer estudar português"
                   ]
                 },
                 {
@@ -8049,6 +8671,19 @@
                     "que",
                     "é",
                     "isso"
+                  ],
+                  "alternatives": [
+                    [
+                      "isso",
+                      "é",
+                      "O",
+                      "que"
+                    ],
+                    [
+                      "que",
+                      "é",
+                      "isso"
+                    ]
                   ]
                 },
                 {
@@ -8063,7 +8698,19 @@
                     "Não quero nada",
                     "Eu não quero nada obrigado",
                     "Não quero nada obrigada",
-                    "Eu não quero nada obrigada"
+                    "Não quero está nadando obrigado",
+                    "Eu não quero nada obrigada",
+                    "Eu não quero está nadando obrigado",
+                    "Não quero está nadando obrigada",
+                    "Não quero tá nadando obrigado",
+                    "Não quero está a nadar obrigado",
+                    "Eu não quero está nadando obrigada",
+                    "Eu não quero tá nadando obrigado",
+                    "Eu não quero está a nadar obrigado",
+                    "Não quero tá nadando obrigada",
+                    "Não quero está a nadar obrigada",
+                    "Eu não quero tá nadando obrigada",
+                    "Eu não quero está a nadar obrigada"
                   ]
                 },
                 {
@@ -8206,10 +8853,10 @@
                       "text": "nói (điều gì)"
                     },
                     {
-                      "text": "cho rằng, thấy"
+                      "text": "cho rằng, thấy, tìm thấy"
                     },
                     {
-                      "text": "tìm thấy, gặp"
+                      "text": "chờ, hy vọng"
                     },
                     {
                       "text": "cho, đưa"
@@ -8321,16 +8968,16 @@
                   "audioTarget": "achar",
                   "options": [
                     {
-                      "text": "cho rằng, thấy"
+                      "text": "cho rằng, thấy, tìm thấy"
                     },
                     {
                       "text": "cho, đưa"
                     },
                     {
-                      "text": "tìm thấy, gặp"
+                      "text": "chờ, hy vọng"
                     },
                     {
-                      "text": "suy nghĩ"
+                      "text": "giúp"
                     }
                   ],
                   "correct": 0
@@ -8343,16 +8990,16 @@
                   "audioTarget": "encontrar",
                   "options": [
                     {
-                      "text": "achar"
+                      "text": "pensar"
                     },
                     {
                       "text": "encontrar"
                     },
                     {
-                      "text": "pensar"
+                      "text": "esperar"
                     },
                     {
-                      "text": "esperar"
+                      "text": "ajudar"
                     }
                   ],
                   "correct": 1
@@ -8404,8 +9051,28 @@
                       "ela"
                     ],
                     [
+                      "Eu",
+                      "falei",
+                      "ontem",
+                      "com",
+                      "ela"
+                    ],
+                    [
+                      "Eu",
                       "ontem",
                       "falei",
+                      "com",
+                      "ela"
+                    ],
+                    [
+                      "ontem",
+                      "falei",
+                      "com",
+                      "ela"
+                    ],
+                    [
+                      "falei",
+                      "ontem",
                       "com",
                       "ela"
                     ]
@@ -8419,7 +9086,9 @@
                   "audioTarget": "Eu comi uma maçã.",
                   "answer": "Eu comi uma maçã.",
                   "alternatives": [
-                    "Comi uma maçã"
+                    "Comi uma maçã",
+                    "Eu já comi uma maçã",
+                    "Já comi uma maçã"
                   ]
                 },
                 {
@@ -8442,7 +9111,7 @@
                   "pairs": [
                     {
                       "target": "achar",
-                      "native": "cho rằng, thấy"
+                      "native": "cho rằng, thấy, tìm thấy"
                     },
                     {
                       "target": "esperar",
@@ -8865,11 +9534,20 @@
                   "audioTarget": "O hotel tem internet.",
                   "answer": "O hotel tem internet.",
                   "alternatives": [
-                    "O hotel tem wi-fi.",
-                    "Tem internet no hotel.",
-                    "No hotel tem internet",
+                    "O hotel tem wi-fi",
+                    "O hotel tem wifi",
+                    "Tem internet no hotel",
+                    "Tem wi-fi no hotel",
+                    "Tem wifi no hotel",
                     "Há internet no hotel",
-                    "No hotel há internet"
+                    "Há wi-fi no hotel",
+                    "Há wifi no hotel",
+                    "No hotel tem internet",
+                    "No hotel tem wi-fi",
+                    "No hotel tem wifi",
+                    "No hotel há internet",
+                    "No hotel há wi-fi",
+                    "No hotel há wifi"
                   ]
                 },
                 {
@@ -8937,6 +9615,58 @@
                     "hai",
                     "giờ",
                     "trưa"
+                  ],
+                  "alternatives": [
+                    [
+                      "Nhà",
+                      "hàng",
+                      "mở",
+                      "cửa",
+                      "lúc",
+                      "mười",
+                      "hai",
+                      "giờ"
+                    ],
+                    [
+                      "Nhà",
+                      "hàng",
+                      "mở",
+                      "lúc",
+                      "mười",
+                      "hai",
+                      "giờ",
+                      "trưa"
+                    ],
+                    [
+                      "Nhà",
+                      "hàng",
+                      "mở",
+                      "lúc",
+                      "mười",
+                      "hai",
+                      "giờ"
+                    ],
+                    [
+                      "lúc",
+                      "mười",
+                      "hai",
+                      "giờ",
+                      "trưa",
+                      "Nhà",
+                      "hàng",
+                      "mở",
+                      "cửa"
+                    ],
+                    [
+                      "lúc",
+                      "mười",
+                      "hai",
+                      "giờ",
+                      "trưa",
+                      "Nhà",
+                      "hàng",
+                      "mở"
+                    ]
                   ]
                 }
               ]
@@ -9165,7 +9895,9 @@
                   "audioTarget": "O irmão dele mora em Hanói.",
                   "answer": "O irmão dele mora em Hanói.",
                   "alternatives": [
-                    "O irmão dele vive em Hanói"
+                    "O irmão dele vive em Hanói",
+                    "O irmão mais velho dele mora em Hanói",
+                    "O irmão mais velho dele vive em Hanói"
                   ]
                 },
                 {
@@ -9455,6 +10187,12 @@
                   "audioTarget": "Tenho uma ideia.",
                   "answer": "Tenho uma ideia.",
                   "alternatives": [
+                    "Eu tive uma ideia",
+                    "tive uma ideia",
+                    "Eu estou com uma ideia",
+                    "Eu tô com uma ideia",
+                    "estou com uma ideia",
+                    "tô com uma ideia",
                     "Eu tenho uma ideia"
                   ]
                 },
@@ -9701,7 +10439,7 @@
                     "dez",
                     "uma",
                     "custa",
-                    "todo",
+                    "outra",
                     "bilhete",
                     "reais"
                   ],
@@ -9721,12 +10459,15 @@
                   "audioTarget": "Eu trabalho todo dia.",
                   "answer": "Eu trabalho todo dia.",
                   "alternatives": [
-                    "Eu trabalho todos os dias.",
-                    "Eu trabalho cada dia.",
+                    "Eu trabalho todos os dias",
+                    "Eu trabalho diariamente",
+                    "trabalho diariamente",
                     "Trabalho todo dia",
                     "Trabalho todos os dias",
+                    "Todo dia eu trabalho",
                     "Todos os dias eu trabalho",
-                    "Trabalho cada dia"
+                    "Todo dia trabalho",
+                    "Todos os dias trabalho"
                   ]
                 },
                 {
@@ -9784,16 +10525,25 @@
                   "prompt": "A primeira parte é fácil.",
                   "audioTarget": "A primeira parte é fácil.",
                   "tokens": [
-                    "đầu",
                     "khó",
-                    "Phần",
+                    "đầu",
                     "cuối",
-                    "dễ"
+                    "Phần",
+                    "dễ",
+                    "thì"
                   ],
                   "answer": [
                     "Phần",
                     "đầu",
+                    "thì",
                     "dễ"
+                  ],
+                  "alternatives": [
+                    [
+                      "Phần",
+                      "đầu",
+                      "dễ"
+                    ]
                   ]
                 }
               ]
@@ -10107,15 +10857,15 @@
                     "Já são onze horas.",
                     "São 11 horas",
                     "São 11 horas agora",
+                    "Já são 11 horas",
                     "São onze agora",
+                    "Já são onze",
                     "Agora são onze",
+                    "Já são 11",
                     "São 11 agora",
                     "Agora são 11",
                     "Agora são onze horas",
-                    "Agora são 11 horas",
-                    "Já são 11 horas",
-                    "Já são onze",
-                    "Já são 11"
+                    "Agora são 11 horas"
                   ]
                 },
                 {
@@ -10780,9 +11530,25 @@
                   "audioTarget": "O almoço custa trinta reais.",
                   "answer": "O almoço custa trinta reais.",
                   "alternatives": [
-                    "O almoço é trinta reais.",
-                    "O almoço custa 30 reais.",
-                    "O almoço é 30 reais"
+                    "O almoço custa 30 reais",
+                    "O almoço custa R$ 30",
+                    "O almoço custa R$ 30,00",
+                    "O almoço é trinta reais",
+                    "O almoço é 30 reais",
+                    "O almoço é R$ 30",
+                    "O almoço é R$ 30,00",
+                    "O almoço são trinta reais",
+                    "O almoço são 30 reais",
+                    "O almoço são R$ 30",
+                    "O almoço são R$ 30,00",
+                    "O almoço fica trinta reais",
+                    "O almoço fica 30 reais",
+                    "O almoço fica R$ 30",
+                    "O almoço fica R$ 30,00",
+                    "O almoço sai por trinta reais",
+                    "O almoço sai por 30 reais",
+                    "O almoço sai por R$ 30",
+                    "O almoço sai por R$ 30,00"
                   ]
                 },
                 {
@@ -10793,9 +11559,17 @@
                   "audioTarget": "Tenho trinta anos.",
                   "answer": "Tenho trinta anos.",
                   "alternatives": [
-                    "Tenho 30 anos.",
                     "Eu tenho trinta anos",
-                    "Eu tenho 30 anos"
+                    "Eu tenho 30 anos",
+                    "Eu estou com trinta anos",
+                    "Eu estou com 30 anos",
+                    "Eu tô com trinta anos",
+                    "Eu tô com 30 anos",
+                    "tenho 30 anos",
+                    "estou com trinta anos",
+                    "estou com 30 anos",
+                    "tô com trinta anos",
+                    "tô com 30 anos"
                   ]
                 },
                 {
@@ -10864,6 +11638,34 @@
                     "tôi",
                     "đi",
                     "xa"
+                  ],
+                  "alternatives": [
+                    [
+                      "Tuần",
+                      "sau",
+                      "đi",
+                      "xa"
+                    ],
+                    [
+                      "tôi",
+                      "đi",
+                      "xa",
+                      "Tuần",
+                      "sau"
+                    ],
+                    [
+                      "đi",
+                      "xa",
+                      "Tuần",
+                      "sau"
+                    ],
+                    [
+                      "tôi",
+                      "Tuần",
+                      "sau",
+                      "đi",
+                      "xa"
+                    ]
                   ]
                 }
               ]
@@ -11131,13 +11933,13 @@
                     "São duas horas agora.",
                     "São duas da tarde.",
                     "São 2 horas",
-                    "Agora são 2 horas",
-                    "Agora são duas",
                     "São 2 horas agora",
+                    "São 2 da tarde",
+                    "Agora são 2 horas",
                     "São duas agora",
-                    "Agora são 2",
+                    "Agora são duas",
                     "São 2 agora",
-                    "São 2 da tarde"
+                    "Agora são 2"
                   ]
                 },
                 {
@@ -11609,7 +12411,9 @@
                   "audioTarget": "A maçã é da minha irmã.",
                   "answer": "A maçã é da minha irmã.",
                   "alternatives": [
-                    "A maçã é de minha irmã"
+                    "A maçã é de minha irmã",
+                    "A maçã é da minha irmã mais velha",
+                    "A maçã é de minha irmã mais velha"
                   ]
                 },
                 {
@@ -11942,6 +12746,8 @@
                   "audioTarget": "Aquele homem é meu tio.",
                   "answer": "Aquele homem é meu tio.",
                   "alternatives": [
+                    "Aquele senhor é o meu tio",
+                    "Aquele senhor é meu tio",
                     "Aquele homem é o meu tio"
                   ]
                 },
@@ -12253,6 +13059,21 @@
                       "horas",
                       "por",
                       "dia"
+                    ],
+                    [
+                      "por",
+                      "dia",
+                      "Eu",
+                      "estudo",
+                      "duas",
+                      "horas"
+                    ],
+                    [
+                      "por",
+                      "dia",
+                      "estudo",
+                      "duas",
+                      "horas"
                     ]
                   ]
                 },
@@ -12299,7 +13120,7 @@
                   "prompt": "Por que tanto barulho?",
                   "audioTarget": "Por que tanto barulho?",
                   "tokens": [
-                    "lại",
+                    "đông",
                     "Sao",
                     "thế",
                     "ồn",
@@ -12311,6 +13132,13 @@
                     "mà",
                     "ồn",
                     "thế"
+                  ],
+                  "alternatives": [
+                    [
+                      "Sao",
+                      "ồn",
+                      "thế"
+                    ]
                   ]
                 }
               ]
@@ -12483,17 +13311,41 @@
                   "audioTarget": "Você mora no meu coração.",
                   "answer": "Você mora no meu coração.",
                   "alternatives": [
+                    "Você mora dentro do meu coração",
+                    "Você vive dentro do meu coração",
+                    "No meu coração você mora",
+                    "No meu coração mora você",
+                    "No meu coração você vive",
+                    "Dentro do meu coração você mora",
+                    "Dentro do meu coração mora você",
+                    "Dentro do meu coração você vive",
                     "Tu moras no meu coração",
+                    "Tu moras dentro do meu coração",
+                    "Tu vives dentro do meu coração",
+                    "Em meu coração você mora",
+                    "Em meu coração mora você",
+                    "Em meu coração você vive",
+                    "Dentro de meu coração você mora",
                     "Você vive no meu coração",
-                    "Você mora em meu coração",
-                    "Tu moras em meu coração",
+                    "Você vive dentro de meu coração",
                     "No meu coração tu moras",
-                    "Tu vives no meu coração",
-                    "Você vive em meu coração",
-                    "Em meu coração tu moras",
-                    "Tu vives em meu coração",
+                    "No meu coração vive você",
                     "No meu coração tu vives",
-                    "Em meu coração tu vives"
+                    "Dentro do meu coração tu moras",
+                    "Você mora em meu coração",
+                    "Você mora dentro de meu coração",
+                    "Tu vives dentro de meu coração",
+                    "Em meu coração vive você",
+                    "Em meu coração tu vives",
+                    "Tu moras em meu coração",
+                    "Tu moras dentro de meu coração",
+                    "Em meu coração tu moras",
+                    "Dentro de meu coração tu moras",
+                    "Dentro de meu coração você vive",
+                    "Tu vives no meu coração",
+                    "Dentro do meu coração tu vives",
+                    "Você vive em meu coração",
+                    "Tu vives em meu coração"
                   ]
                 },
                 {
@@ -12533,6 +13385,24 @@
                       "mim",
                       "e",
                       "para",
+                      "você"
+                    ],
+                    [
+                      "O",
+                      "café",
+                      "é",
+                      "para",
+                      "você",
+                      "e",
+                      "mim"
+                    ],
+                    [
+                      "O",
+                      "café",
+                      "é",
+                      "para",
+                      "mim",
+                      "e",
                       "você"
                     ]
                   ]
@@ -12830,7 +13700,9 @@
                   "id": "pt-vi:uf-l0-e7",
                   "clipId": "pt.clip.uf_noite",
                   "answer": "à noite",
-                  "alternatives": [],
+                  "alternatives": [
+                    "a noite"
+                  ],
                   "objectiveTargets": [
                     "pt.obj.listening.familiar_words"
                   ]
@@ -12868,24 +13740,20 @@
                   "type": "select",
                   "id": "pt-vi:uf-l1-e0",
                   "mode": "targetToNative",
-                  "prompt": "a tarde",
-                  "audioTarget": "a tarde",
+                  "prompt": "ouvir",
+                  "audioTarget": "ouvir",
                   "options": [
                     {
-                      "text": "từ (ngữ)",
-                      "emoji": "🔤"
+                      "text": "nhắc lại"
                     },
                     {
-                      "text": "buổi chiều",
-                      "emoji": "🌇"
+                      "text": "nghe thấy"
                     },
                     {
-                      "text": "trái tim",
-                      "emoji": "🫀"
+                      "text": "đẩy"
                     },
                     {
-                      "text": "xe hơi",
-                      "emoji": "🚗"
+                      "text": "kéo"
                     }
                   ],
                   "correct": 1
@@ -12894,20 +13762,20 @@
                   "type": "select",
                   "id": "pt-vi:uf-l1-e1",
                   "mode": "targetToNative",
-                  "prompt": "amanhã",
-                  "audioTarget": "amanhã",
+                  "prompt": "olhar",
+                  "audioTarget": "olhar",
                   "options": [
                     {
-                      "text": "ở đó (xa)"
-                    },
-                    {
-                      "text": "không"
-                    },
-                    {
-                      "text": "ngày mai"
-                    },
-                    {
                       "text": "nghe thấy"
+                    },
+                    {
+                      "text": "nhắc lại"
+                    },
+                    {
+                      "text": "nhìn"
+                    },
+                    {
+                      "text": "đẩy"
                     }
                   ],
                   "correct": 2
@@ -12925,16 +13793,12 @@
                       "native": "nhìn"
                     },
                     {
-                      "target": "ver",
-                      "native": "xem, nhìn thấy"
+                      "target": "amanhã",
+                      "native": "ngày mai"
                     },
                     {
                       "target": "a tarde",
                       "native": "buổi chiều"
-                    },
-                    {
-                      "target": "amanhã",
-                      "native": "ngày mai"
                     }
                   ]
                 },
@@ -12991,18 +13855,42 @@
                   ]
                 },
                 {
-                  "type": "dictation",
+                  "type": "match",
                   "id": "pt-vi:uf-l1-e6",
+                  "pairs": [
+                    {
+                      "target": "ver",
+                      "native": "xem, nhìn thấy"
+                    },
+                    {
+                      "target": "a tarde",
+                      "native": "buổi chiều"
+                    },
+                    {
+                      "target": "ouvir",
+                      "native": "nghe thấy"
+                    },
+                    {
+                      "target": "amanhã",
+                      "native": "ngày mai"
+                    }
+                  ]
+                },
+                {
+                  "type": "dictation",
+                  "id": "pt-vi:uf-l1-e7",
                   "clipId": "pt.clip.uf_tarde",
                   "answer": "à tarde",
-                  "alternatives": [],
+                  "alternatives": [
+                    "a tarde"
+                  ],
                   "objectiveTargets": [
                     "pt.obj.listening.familiar_words"
                   ]
                 },
                 {
                   "type": "fillBlank",
-                  "id": "pt-vi:uf-l1-e7",
+                  "id": "pt-vi:uf-l1-e8",
                   "sentence": "Você ___ o trem?",
                   "translation": "Bạn có nghe thấy tiếng tàu không?",
                   "audioTarget": "Você ouve o trem?",
@@ -13016,7 +13904,7 @@
                 },
                 {
                   "type": "fillBlank",
-                  "id": "pt-vi:uf-l1-e8",
+                  "id": "pt-vi:uf-l1-e9",
                   "sentence": "Eu ___ um filme hoje.",
                   "translation": "Hôm nay tôi xem một bộ phim.",
                   "audioTarget": "Eu vejo um filme hoje.",
@@ -13201,13 +14089,13 @@
                     "São dez horas agora.",
                     "São dez horas.",
                     "Agora são dez.",
-                    "Agora são 10 horas",
                     "São 10 horas agora",
-                    "São dez agora",
-                    "Agora são 10",
-                    "São 10 agora",
                     "São 10 horas",
-                    "São dez"
+                    "São dez agora",
+                    "Agora são 10 horas",
+                    "São dez",
+                    "Agora são 10",
+                    "São 10 agora"
                   ]
                 }
               ]
@@ -13297,16 +14185,16 @@
                   "question": "Bạn nghe thấy gì?",
                   "options": [
                     {
-                      "text": "tầng một"
-                    },
-                    {
-                      "text": "tầng hai"
-                    },
-                    {
-                      "text": "tầng ba"
-                    },
-                    {
                       "text": "ngày đầu tiên"
+                    },
+                    {
+                      "text": "ngày thứ hai"
+                    },
+                    {
+                      "text": "ngày cuối cùng"
+                    },
+                    {
+                      "text": "lần đầu tiên"
                     }
                   ],
                   "correct": 0
@@ -13378,7 +14266,7 @@
                   "type": "dictation",
                   "id": "pt-vi:uf-l3-e7",
                   "clipId": "pt.clip.uf_primeiro",
-                  "answer": "o primeiro andar",
+                  "answer": "o primeiro dia",
                   "alternatives": [],
                   "objectiveTargets": [
                     "pt.obj.listening.familiar_words"
@@ -13730,6 +14618,12 @@
                       "trabalho",
                       "Eu",
                       "nado"
+                    ],
+                    [
+                      "depois",
+                      "do",
+                      "trabalho",
+                      "nado"
                     ]
                   ]
                 }
@@ -13915,11 +14809,15 @@
                   "audioTarget": "Onde fica a saída?",
                   "answer": "Onde fica a saída?",
                   "alternatives": [
+                    "Por onde é a saída?",
+                    "Por onde fica a saída?",
+                    "Por onde eu saio?",
+                    "Por onde saio?",
                     "Onde é a saída",
                     "Onde está a saída",
+                    "Cadê a saída",
                     "A saída fica onde",
                     "A saída é onde",
-                    "Onde tá a saída",
                     "A saída está onde",
                     "A saída tá onde"
                   ]
@@ -13948,7 +14846,7 @@
                       "text": "xem, nhìn thấy"
                     },
                     {
-                      "text": "nhìn"
+                      "text": "nghe thấy"
                     },
                     {
                       "text": "bắt đầu"
@@ -14135,14 +15033,36 @@
                   "type": "typeAnswer",
                   "id": "pt-vi:ug-l2-e9",
                   "mode": "produceTarget",
-                  "prompt": "Giờ mở cửa của cửa hàng là mấy giờ?",
-                  "audioTarget": "Qual é o horário da loja?",
-                  "answer": "Qual é o horário da loja?",
+                  "prompt": "Cửa hàng mở cửa lúc mấy giờ?",
+                  "audioTarget": "A que horas a loja abre?",
+                  "answer": "A que horas a loja abre?",
                   "alternatives": [
-                    "A que horas a loja abre?",
                     "A que horas abre a loja?",
+                    "A que horas vocês abrem?",
+                    "Que horas a loja abre?",
+                    "Que horas abre a loja?",
+                    "Que horas vocês abrem?",
+                    "Quando a loja abre?",
+                    "Quando abre a loja?",
+                    "A loja abre a que horas?",
+                    "A loja abre que horas?",
+                    "A loja abre quando?",
+                    "Qual é o horário da loja?",
+                    "Qual é o horário de abertura da loja?",
+                    "Qual é o horário de funcionamento da loja?",
+                    "Qual é a hora da loja?",
+                    "Qual é a hora de abertura da loja?",
+                    "Qual é a hora de funcionamento da loja?",
                     "Qual o horário da loja?",
-                    "Que horas a loja abre?"
+                    "Qual o horário de abertura da loja?",
+                    "Qual o horário de funcionamento da loja?",
+                    "Qual a hora da loja?",
+                    "Qual a hora de abertura da loja?",
+                    "Qual a hora de funcionamento da loja?",
+                    "Quando vocês abrem",
+                    "Quando é que a loja abre",
+                    "Vocês abrem quando",
+                    "Quando é que vocês abrem"
                   ]
                 }
               ]
@@ -14350,9 +15270,25 @@
                   "audioTarget": "Qual é a data da viagem?",
                   "answer": "Qual é a data da viagem?",
                   "alternatives": [
+                    "Qual é a data da partida?",
+                    "Qual é o dia da viagem?",
+                    "Qual é o dia da partida?",
                     "Qual a data da viagem?",
+                    "Qual a data da partida?",
+                    "Qual o dia da viagem?",
+                    "Qual o dia da partida?",
+                    "Em que dia é a viagem?",
+                    "Em que dia é a partida?",
                     "Que dia é a viagem?",
-                    "Quando é a viagem?"
+                    "Que dia é a partida?",
+                    "Quando é a viagem?",
+                    "Quando é a partida?",
+                    "A viagem é quando?",
+                    "A viagem é que dia?",
+                    "A viagem é em que dia?",
+                    "A partida é quando?",
+                    "A partida é que dia?",
+                    "A partida é em que dia?"
                   ]
                 }
               ]
@@ -15112,6 +16048,15 @@
                       "tem",
                       "uma",
                       "caneta"
+                    ],
+                    [
+                      "Você",
+                      "tem",
+                      "caneta"
+                    ],
+                    [
+                      "tem",
+                      "caneta"
                     ]
                   ]
                 },
@@ -15145,17 +16090,47 @@
                   "audioTarget": "A escola fica perto de casa.",
                   "answer": "A escola fica perto de casa.",
                   "alternatives": [
-                    "A escola é perto de casa.",
-                    "A escola fica perto da minha casa.",
-                    "A escola está perto de casa",
-                    "A escola tá perto de casa",
-                    "A escola fica perto de minha casa",
-                    "A escola está perto da minha casa",
+                    "A escola fica perto da minha casa",
+                    "A escola fica perto da casa",
+                    "A escola fica próxima de casa",
+                    "A escola fica próxima da minha casa",
+                    "A escola fica próxima da casa",
+                    "A escola fica próximo de casa",
+                    "A escola fica próximo da minha casa",
+                    "A escola fica próximo da casa",
+                    "A escola fica pertinho de casa",
+                    "A escola fica pertinho da minha casa",
+                    "A escola fica pertinho da casa",
+                    "A escola é perto de casa",
                     "A escola é perto da minha casa",
+                    "A escola é perto da casa",
+                    "A escola é próxima de casa",
+                    "A escola é próxima da minha casa",
+                    "A escola é próxima da casa",
+                    "A escola é próximo de casa",
+                    "A escola é próximo da minha casa",
+                    "A escola é próximo da casa",
+                    "A escola é pertinho de casa",
+                    "A escola é pertinho da minha casa",
+                    "A escola é pertinho da casa",
+                    "A escola está perto de casa",
+                    "A escola está perto da minha casa",
+                    "A escola está perto da casa",
+                    "A escola está próxima de casa",
+                    "A escola está próxima da minha casa",
+                    "A escola está próxima da casa",
+                    "A escola está próximo de casa",
+                    "A escola está próximo da minha casa",
+                    "A escola está próximo da casa",
+                    "A escola está pertinho de casa",
+                    "A escola está pertinho da minha casa",
+                    "A escola está pertinho da casa",
+                    "A escola fica perto de minha casa",
+                    "A escola tá perto de casa",
+                    "A escola tá perto da casa",
+                    "A escola fica próximo de minha casa",
                     "A escola está perto de minha casa",
-                    "A escola é perto de minha casa",
-                    "A escola tá perto da minha casa",
-                    "A escola tá perto de minha casa"
+                    "A escola tá próximo de casa"
                   ]
                 }
               ]
@@ -15392,102 +16367,82 @@
                     "Eu leio este texto em casa.",
                     "Leio o texto na minha casa.",
                     "Leio o texto em casa",
-                    "Eu estou lendo o texto em casa",
-                    "Em casa eu leio o texto",
-                    "Estou lendo o texto em casa",
-                    "Em casa leio o texto",
-                    "Eu tô lendo o texto em casa",
-                    "Eu estou a ler o texto em casa",
-                    "Em casa eu estou lendo o texto",
-                    "Tô lendo o texto em casa",
-                    "Estou a ler o texto em casa",
-                    "Em casa estou lendo o texto",
-                    "Em casa eu tô lendo o texto",
-                    "Eu tô a ler o texto em casa",
-                    "Em casa eu estou a ler o texto",
-                    "Em casa tô lendo o texto",
-                    "Tô a ler o texto em casa",
-                    "Em casa estou a ler o texto",
-                    "Em casa eu tô a ler o texto",
-                    "Em casa tô a ler o texto",
                     "Leio este texto em casa",
-                    "Eu leio esse texto em casa",
-                    "Eu estou lendo este texto em casa",
-                    "Em casa eu leio este texto",
-                    "Leio esse texto em casa",
-                    "Estou lendo este texto em casa",
-                    "Em casa leio este texto",
-                    "Eu estou lendo esse texto em casa",
-                    "Em casa eu leio esse texto",
-                    "Eu tô lendo este texto em casa",
-                    "Eu estou a ler este texto em casa",
-                    "Em casa eu estou lendo este texto",
-                    "Estou lendo esse texto em casa",
-                    "Em casa leio esse texto",
-                    "Tô lendo este texto em casa",
-                    "Estou a ler este texto em casa",
-                    "Em casa estou lendo este texto",
-                    "Eu tô lendo esse texto em casa",
-                    "Eu estou a ler esse texto em casa",
-                    "Em casa eu estou lendo esse texto",
-                    "Em casa eu tô lendo este texto",
-                    "Eu tô a ler este texto em casa",
-                    "Em casa eu estou a ler este texto",
-                    "Tô lendo esse texto em casa",
-                    "Estou a ler esse texto em casa",
-                    "Em casa estou lendo esse texto",
-                    "Em casa tô lendo este texto",
-                    "Tô a ler este texto em casa",
-                    "Em casa estou a ler este texto",
-                    "Em casa eu tô lendo esse texto",
-                    "Eu tô a ler esse texto em casa",
-                    "Em casa eu estou a ler esse texto",
-                    "Em casa eu tô a ler este texto",
-                    "Em casa tô lendo esse texto",
-                    "Tô a ler esse texto em casa",
-                    "Em casa estou a ler esse texto",
-                    "Em casa tô a ler este texto",
-                    "Em casa eu tô a ler esse texto",
-                    "Em casa tô a ler esse texto",
                     "Eu leio o texto na minha casa",
+                    "Eu estou lendo o texto em casa",
+                    "Eu leio esse texto em casa",
                     "Leio o texto em minha casa",
+                    "Em casa eu leio o texto",
+                    "Eu estou lendo este texto em casa",
                     "Estou lendo o texto na minha casa",
+                    "Estou lendo o texto em casa",
+                    "Em casa eu leio este texto",
                     "Na minha casa leio o texto",
+                    "Em casa leio o texto",
+                    "Leio esse texto em casa",
                     "Eu leio o texto em minha casa",
+                    "Eu tô lendo o texto em casa",
+                    "Estou lendo este texto em casa",
                     "Eu estou lendo o texto na minha casa",
+                    "Eu estou a ler o texto em casa",
+                    "Em casa leio este texto",
                     "Na minha casa eu leio o texto",
+                    "Em casa eu estou lendo o texto",
+                    "Eu estou lendo esse texto em casa",
                     "Estou lendo o texto em minha casa",
+                    "Tô lendo o texto em casa",
+                    "Em casa eu leio esse texto",
                     "Tô lendo o texto na minha casa",
+                    "Estou a ler o texto em casa",
+                    "Eu tô lendo este texto em casa",
                     "Estou a ler o texto na minha casa",
+                    "Em casa estou lendo o texto",
+                    "Eu estou a ler este texto em casa",
                     "Na minha casa estou lendo o texto",
+                    "Em casa eu tô lendo o texto",
+                    "Em casa eu estou lendo este texto",
                     "Em minha casa leio o texto",
+                    "Em casa eu estou a ler o texto",
+                    "Estou lendo esse texto em casa",
                     "Eu estou lendo o texto em minha casa",
+                    "Em casa tô lendo o texto",
+                    "Em casa leio esse texto",
                     "Eu tô lendo o texto na minha casa",
+                    "Em casa estou a ler o texto",
+                    "Tô lendo este texto em casa",
                     "Eu estou a ler o texto na minha casa",
+                    "Estou a ler este texto em casa",
                     "Na minha casa eu estou lendo o texto",
+                    "Em casa estou lendo este texto",
                     "Em minha casa eu leio o texto",
+                    "Eu tô lendo esse texto em casa",
                     "Tô lendo o texto em minha casa",
+                    "Eu estou a ler esse texto em casa",
                     "Estou a ler o texto em minha casa",
+                    "Em casa eu estou lendo esse texto",
                     "Na minha casa tô lendo o texto",
-                    "Tô a ler o texto na minha casa",
+                    "Em casa eu tô lendo este texto",
                     "Na minha casa estou a ler o texto",
+                    "Em casa eu estou a ler este texto",
                     "Em minha casa estou lendo o texto",
+                    "Tô lendo esse texto em casa",
                     "Eu tô lendo o texto em minha casa",
+                    "Estou a ler esse texto em casa",
                     "Eu estou a ler o texto em minha casa",
+                    "Em casa estou lendo esse texto",
                     "Na minha casa eu tô lendo o texto",
-                    "Eu tô a ler o texto na minha casa",
+                    "Em casa tô lendo este texto",
                     "Na minha casa eu estou a ler o texto",
+                    "Em casa estou a ler este texto",
                     "Em minha casa eu estou lendo o texto",
-                    "Tô a ler o texto em minha casa",
+                    "Em casa eu tô lendo esse texto",
                     "Em minha casa tô lendo o texto",
-                    "Na minha casa tô a ler o texto",
+                    "Em casa eu estou a ler esse texto",
                     "Em minha casa estou a ler o texto",
-                    "Eu tô a ler o texto em minha casa",
+                    "Em casa tô lendo esse texto",
                     "Em minha casa eu tô lendo o texto",
-                    "Na minha casa eu tô a ler o texto",
-                    "Em minha casa eu estou a ler o texto",
-                    "Em minha casa tô a ler o texto",
-                    "Em minha casa eu tô a ler o texto"
+                    "Em casa estou a ler esse texto",
+                    "Em minha casa eu estou a ler o texto"
                   ]
                 },
                 {
@@ -15748,22 +16703,139 @@
                   "audioTarget": "Eu estou bem, e você?",
                   "answer": "Eu estou bem, e você?",
                   "alternatives": [
-                    "Estou bem, e contigo?",
-                    "Tudo bem, e você?",
+                    "Eu estou bem, obrigado, e você?",
+                    "Eu estou bem, obrigado, e com você?",
+                    "Eu estou bem, obrigado, e contigo?",
+                    "Eu estou bem, obrigado, e tu?",
+                    "Eu estou bem, obrigada, e você?",
+                    "Eu estou bem, obrigada, e com você?",
+                    "Eu estou bem, obrigada, e contigo?",
+                    "Eu estou bem, obrigada, e tu?",
+                    "Eu estou bem, e com você?",
+                    "Eu estou bem, e contigo?",
+                    "Eu estou bem, e tu?",
+                    "Eu tô bem, obrigado, e você?",
+                    "Eu tô bem, obrigado, e com você?",
+                    "Eu tô bem, obrigado, e contigo?",
+                    "Eu tô bem, obrigado, e tu?",
+                    "Eu tô bem, obrigada, e você?",
+                    "Eu tô bem, obrigada, e com você?",
+                    "Eu tô bem, obrigada, e contigo?",
+                    "Eu tô bem, obrigada, e tu?",
+                    "Eu tô bem, e você?",
+                    "Eu tô bem, e com você?",
+                    "Eu tô bem, e contigo?",
+                    "Eu tô bem, e tu?",
+                    "Eu vou bem, obrigado, e você?",
+                    "Eu vou bem, obrigado, e com você?",
+                    "Eu vou bem, obrigado, e contigo?",
+                    "Eu vou bem, obrigado, e tu?",
+                    "Eu vou bem, obrigada, e você?",
+                    "Eu vou bem, obrigada, e com você?",
+                    "Eu vou bem, obrigada, e contigo?",
+                    "Eu vou bem, obrigada, e tu?",
+                    "Eu vou bem, e você?",
+                    "Eu vou bem, e com você?",
+                    "Eu vou bem, e contigo?",
+                    "Eu vou bem, e tu?",
+                    "estou bem, obrigado, e você?",
+                    "estou bem, obrigado, e com você?",
+                    "estou bem, obrigado, e contigo?",
+                    "estou bem, obrigado, e tu?",
+                    "estou bem, obrigada, e você?",
+                    "estou bem, obrigada, e com você?",
+                    "estou bem, obrigada, e contigo?",
+                    "estou bem, obrigada, e tu?",
+                    "estou bem, e você?",
+                    "estou bem, e com você?",
+                    "estou bem, e contigo?",
+                    "estou bem, e tu?",
+                    "tô bem, obrigado, e você?",
+                    "tô bem, obrigado, e com você?",
+                    "tô bem, obrigado, e contigo?",
+                    "tô bem, obrigado, e tu?",
+                    "tô bem, obrigada, e você?",
+                    "tô bem, obrigada, e com você?",
+                    "tô bem, obrigada, e contigo?",
+                    "tô bem, obrigada, e tu?",
+                    "tô bem, e você?",
+                    "tô bem, e com você?",
+                    "tô bem, e contigo?",
+                    "tô bem, e tu?",
+                    "vou bem, obrigado, e você?",
+                    "vou bem, obrigado, e com você?",
+                    "vou bem, obrigado, e contigo?",
+                    "vou bem, obrigado, e tu?",
+                    "vou bem, obrigada, e você?",
+                    "vou bem, obrigada, e com você?",
+                    "vou bem, obrigada, e contigo?",
+                    "vou bem, obrigada, e tu?",
+                    "vou bem, e você?",
+                    "vou bem, e com você?",
+                    "vou bem, e contigo?",
+                    "vou bem, e tu?",
+                    "Tudo bem comigo obrigado, e você?",
+                    "Tudo bem comigo obrigado, e com você?",
+                    "Tudo bem comigo obrigado, e contigo?",
+                    "Tudo bem comigo obrigada, e você?",
+                    "Tudo bem comigo obrigada, e com você?",
+                    "Tudo bem comigo obrigada, e contigo?",
+                    "Tudo bem comigo e você?",
+                    "Tudo bem comigo e com você?",
+                    "Tudo bem comigo e contigo?",
+                    "Tudo bem obrigado, e você?",
+                    "Tudo bem obrigado, e com você?",
+                    "Tudo bem obrigado, e contigo?",
+                    "Tudo bem obrigada, e você?",
+                    "Tudo bem obrigada, e com você?",
+                    "Tudo bem obrigada, e contigo?",
+                    "Tudo bem e você?",
+                    "Tudo bem e com você?",
+                    "Tudo bem e contigo?",
+                    "Tudo bom comigo obrigado, e você?",
+                    "Tudo bom comigo obrigado, e com você?",
+                    "Tudo bom comigo obrigado, e contigo?",
+                    "Tudo bom comigo obrigada, e você?",
+                    "Tudo bom comigo obrigada, e com você?",
+                    "Tudo bom comigo obrigada, e contigo?",
+                    "Tudo bom comigo e você?",
+                    "Tudo bom comigo e com você?",
+                    "Tudo bom comigo e contigo?",
+                    "Tudo bom obrigado, e você?",
+                    "Tudo bom obrigado, e com você?",
+                    "Tudo bom obrigado, e contigo?",
+                    "Tudo bom obrigada, e você?",
+                    "Tudo bom obrigada, e com você?",
+                    "Tudo bom obrigada, e contigo?",
+                    "Tudo bom e você?",
+                    "Tudo bom e com você?",
+                    "Tudo bom e contigo?",
+                    "Tudo ótimo comigo obrigado, e você?",
+                    "Tudo ótimo comigo obrigado, e com você?",
+                    "Tudo ótimo comigo obrigado, e contigo?",
+                    "Tudo ótimo comigo obrigada, e você?",
+                    "Tudo ótimo comigo obrigada, e com você?",
+                    "Tudo ótimo comigo obrigada, e contigo?",
+                    "Tudo ótimo comigo e você?",
+                    "Tudo ótimo comigo e com você?",
+                    "Tudo ótimo comigo e contigo?",
+                    "Tudo ótimo obrigado, e você?",
+                    "Tudo ótimo obrigado, e com você?",
+                    "Tudo ótimo obrigado, e contigo?",
+                    "Tudo ótimo obrigada, e você?",
+                    "Tudo ótimo obrigada, e com você?",
+                    "Tudo ótimo obrigada, e contigo?",
+                    "Tudo ótimo e você?",
+                    "Tudo ótimo e com você?",
+                    "Tudo ótimo e contigo?",
+                    "Bem, obrigado, e você?",
+                    "Bem, obrigada, e você?",
                     "Bem, e você?",
-                    "Tudo bem comigo, e com você?",
-                    "Estou bem e você",
-                    "Eu tô bem e você",
-                    "Eu estou bem e tu",
-                    "Tô bem e você",
-                    "Estou bem e tu",
-                    "Eu tô bem e tu",
-                    "Tô bem e tu",
-                    "Eu estou bem e contigo",
-                    "Tô bem e contigo",
-                    "Eu tô bem e contigo",
-                    "Tudo bem e tu",
-                    "Bem e tu"
+                    "Bem e tu",
+                    "Tudo bem comigo obrigado e tu",
+                    "Tudo bem comigo obrigada e tu",
+                    "Bem obrigado e tu",
+                    "Bem obrigada e tu"
                   ]
                 },
                 {
@@ -16187,19 +17259,25 @@
                   "audioTarget": "Está frio hoje.",
                   "answer": "Está frio hoje.",
                   "alternatives": [
-                    "Faz frio hoje.",
-                    "Hoje faz frio.",
-                    "Hoje está fazendo frio.",
-                    "Está fazendo frio hoje.",
+                    "Faz frio hoje",
                     "Tá frio hoje",
                     "Hoje está frio",
+                    "Hoje faz frio",
                     "Hoje tá frio",
+                    "O tempo está frio hoje",
+                    "O dia está frio hoje",
+                    "Hoje o tempo está frio",
+                    "Hoje o dia está frio",
+                    "Hoje está fazendo frio",
+                    "Está fazendo frio hoje",
                     "Hoje tá fazendo frio",
-                    "Hoje está a fazer frio",
                     "Tá fazendo frio hoje",
-                    "Hoje tá a fazer frio",
-                    "Está a fazer frio hoje",
-                    "Tá a fazer frio hoje"
+                    "O tempo tá frio hoje",
+                    "O dia tá frio hoje",
+                    "Hoje o tempo tá frio",
+                    "Hoje o dia tá frio",
+                    "Hoje está a fazer frio",
+                    "Está a fazer frio hoje"
                   ]
                 }
               ]
@@ -16680,6 +17758,13 @@
                       "meia",
                       "Eu",
                       "levanto"
+                    ],
+                    [
+                      "às",
+                      "seis",
+                      "e",
+                      "meia",
+                      "levanto"
                     ]
                   ]
                 },
@@ -16691,10 +17776,14 @@
                   "audioTarget": "Eu acordo cedo.",
                   "answer": "Eu acordo cedo.",
                   "alternatives": [
-                    "Eu levanto cedo.",
-                    "Eu me levanto cedo.",
-                    "Levanto cedo.",
-                    "Me levanto cedo.",
+                    "Eu levanto cedo",
+                    "Eu me levanto cedo",
+                    "Eu levanto-me cedo",
+                    "levanto cedo",
+                    "me levanto cedo",
+                    "levanto-me cedo",
+                    "Eu acordo de manhã cedo",
+                    "acordo de manhã cedo",
                     "Acordo cedo"
                   ]
                 }
@@ -16778,7 +17867,7 @@
                   "type": "readingComprehension",
                   "id": "pt-vi:uj-l1-e3",
                   "readingId": "pt.read.uj_familia",
-                  "question": "Ana có mấy anh em trai?",
+                  "question": "Ana có mấy anh chị em?",
                   "options": [
                     {
                       "text": "hai"
@@ -16921,6 +18010,11 @@
                       "eu",
                       "descanso",
                       "Hoje"
+                    ],
+                    [
+                      "eu",
+                      "Hoje",
+                      "descanso"
                     ],
                     [
                       "descanso",
@@ -17132,7 +18226,7 @@
                   "prompt": "Hôm nay có nắng.",
                   "audioTarget": "Hoje tem sol.",
                   "tokens": [
-                    "está",
+                    "vai",
                     "sol",
                     "tem",
                     "chuva",
@@ -17491,9 +18585,17 @@
                   "audioTarget": "Tem neve na montanha.",
                   "answer": "Tem neve na montanha.",
                   "alternatives": [
-                    "Na montanha tem neve.",
-                    "Na montanha há neve.",
-                    "Há neve na montanha"
+                    "Tem neve nas montanhas",
+                    "Há neve na montanha",
+                    "Há neve nas montanhas",
+                    "Existe neve na montanha",
+                    "Existe neve nas montanhas",
+                    "Na montanha tem neve",
+                    "Na montanha há neve",
+                    "Nas montanhas tem neve",
+                    "Nas montanhas há neve",
+                    "A montanha tem neve",
+                    "As montanhas têm neve"
                   ]
                 },
                 {
@@ -17844,7 +18946,9 @@
                     "O meu colega vem de Goiás.",
                     "O meu colega é de Goiás",
                     "A minha colega é de Goiás",
-                    "Meu colega vem de Goiás"
+                    "Meu colega vem de Goiás",
+                    "A minha colega vem de Goiás",
+                    "Minha colega vem de Goiás"
                   ]
                 }
               ]
@@ -18140,7 +19244,19 @@
                     "Eu tenho um relógio.",
                     "Uso um relógio",
                     "Uso relógio",
-                    "Tenho um relógio"
+                    "Tenho um relógio",
+                    "Eu estou usando um relógio",
+                    "Eu estou usando relógio",
+                    "Estou usando um relógio",
+                    "Estou usando relógio",
+                    "Eu tô usando um relógio",
+                    "Eu tô usando relógio",
+                    "Eu estou a usar um relógio",
+                    "Eu estou a usar relógio",
+                    "Tô usando um relógio",
+                    "Tô usando relógio",
+                    "Estou a usar um relógio",
+                    "Estou a usar relógio"
                   ]
                 }
               ]
@@ -18687,6 +19803,11 @@
                       "almoço",
                       "Nós",
                       "conversamos"
+                    ],
+                    [
+                      "no",
+                      "almoço",
+                      "conversamos"
                     ]
                   ]
                 },
@@ -18697,7 +19818,11 @@
                   "prompt": "Anh ấy dạy tiếng Bồ Đào Nha.",
                   "audioTarget": "Ele ensina português.",
                   "answer": "Ele ensina português.",
-                  "alternatives": []
+                  "alternatives": [
+                    "Ele está ensinando português",
+                    "Ele tá ensinando português",
+                    "Ele está a ensinar português"
+                  ]
                 },
                 {
                   "type": "select",
@@ -18731,7 +19856,12 @@
                   "alternatives": [
                     "Você fala muito bem.",
                     "Tu falas bem",
-                    "Tu falas muito bem"
+                    "Tu falas muito bem",
+                    "Você está falando bem",
+                    "Tu estás falando bem",
+                    "Você tá falando bem",
+                    "Você está a falar bem",
+                    "Tu estás a falar bem"
                   ]
                 }
               ]
@@ -19806,7 +20936,19 @@
                   "alternatives": [
                     "A médica fala lentamente.",
                     "A doutora fala devagar.",
-                    "A doutora fala lentamente"
+                    "A médica está falando devagar",
+                    "A médica está falando lentamente",
+                    "A doutora está falando devagar",
+                    "A médica tá falando lentamente",
+                    "A doutora fala lentamente",
+                    "A médica tá falando devagar",
+                    "A médica está a falar lentamente",
+                    "A doutora tá falando devagar",
+                    "A médica está a falar devagar",
+                    "A doutora está a falar devagar",
+                    "A doutora está falando lentamente",
+                    "A doutora tá falando lentamente",
+                    "A doutora está a falar lentamente"
                   ]
                 },
                 {
@@ -20064,6 +21206,11 @@
                       "férias",
                       "Nós",
                       "viajamos"
+                    ],
+                    [
+                      "nas",
+                      "férias",
+                      "viajamos"
                     ]
                   ]
                 },
@@ -20076,7 +21223,20 @@
                   "answer": "Eu nado no mar.",
                   "alternatives": [
                     "Nado no mar",
-                    "No mar eu nado"
+                    "Eu estou nadando no mar",
+                    "No mar eu nado",
+                    "Estou nadando no mar",
+                    "Eu tô nadando no mar",
+                    "Eu estou a nadar no mar",
+                    "No mar eu estou nadando",
+                    "No mar nado",
+                    "Tô nadando no mar",
+                    "Estou a nadar no mar",
+                    "No mar estou nadando",
+                    "No mar eu tô nadando",
+                    "No mar eu estou a nadar",
+                    "No mar tô nadando",
+                    "No mar estou a nadar"
                   ]
                 },
                 {
@@ -20400,6 +21560,19 @@
                     [
                       "como",
                       "só",
+                      "a",
+                      "metade"
+                    ],
+                    [
+                      "Eu",
+                      "só",
+                      "como",
+                      "a",
+                      "metade"
+                    ],
+                    [
+                      "só",
+                      "como",
                       "a",
                       "metade"
                     ]
@@ -21269,7 +22442,8 @@
                   "answer": "O carnaval é em fevereiro.",
                   "alternatives": [
                     "O carnaval é no mês de fevereiro.",
-                    "O carnaval é sempre em fevereiro."
+                    "O carnaval é sempre em fevereiro.",
+                    "Em fevereiro o carnaval é sempre"
                   ]
                 },
                 {
@@ -22358,6 +23532,11 @@
                       "sofá",
                       "Nós",
                       "sentamos"
+                    ],
+                    [
+                      "no",
+                      "sofá",
+                      "sentamos"
                     ]
                   ]
                 },
@@ -22394,9 +23573,8 @@
                     "O elevador não está funcionando.",
                     "O elevador está quebrado.",
                     "O elevador não tá funcionando",
-                    "O elevador não está a funcionar",
-                    "O elevador não tá a funcionar",
-                    "O elevador tá quebrado"
+                    "O elevador tá quebrado",
+                    "O elevador não está a funcionar"
                   ]
                 }
               ]
@@ -23627,13 +24805,16 @@
                     "Eu me mudo em maio.",
                     "Em maio eu mudo de casa.",
                     "Mudo de casa em maio",
-                    "Em maio mudo de casa",
                     "Eu vou mudar de casa em maio",
-                    "Em maio vou mudar de casa",
-                    "Em maio eu vou mudar de casa",
                     "Me mudo em maio",
+                    "Em maio mudo de casa",
+                    "Em maio vou mudar de casa",
                     "Em maio eu me mudo",
-                    "Em maio me mudo"
+                    "Em maio eu vou mudar de casa",
+                    "Eu mudo-me em maio",
+                    "Em maio me mudo",
+                    "Mudo-me em maio",
+                    "Em maio eu mudo-me"
                   ]
                 },
                 {
@@ -24277,9 +25458,7 @@
                     "Ele está a comer devagar",
                     "Ele está comendo lentamente",
                     "Ele tá comendo lentamente",
-                    "Ele tá a comer devagar",
-                    "Ele está a comer lentamente",
-                    "Ele tá a comer lentamente"
+                    "Ele está a comer lentamente"
                   ]
                 },
                 {
@@ -24306,15 +25485,39 @@
                   "alternatives": [
                     "Eu quero pão com queijo.",
                     "Quero pão e queijo",
-                    "Eu queria pão e queijo",
-                    "Eu quero queijo e pão",
+                    "Quero pão com queijo",
+                    "Quero pão e queijo por favor",
+                    "Quero pão com queijo por favor",
+                    "Eu quero pão e queijo por favor",
+                    "Eu quero pão com queijo por favor",
                     "Queria pão e queijo",
+                    "Queria pão com queijo",
+                    "Queria pão e queijo por favor",
+                    "Queria pão com queijo por favor",
+                    "Eu queria pão e queijo",
+                    "Eu queria pão com queijo",
+                    "Eu queria pão e queijo por favor",
+                    "Eu queria pão com queijo por favor",
+                    "Eu gostaria de pão e queijo",
+                    "Eu gostaria de pão com queijo",
+                    "Eu gostaria de pão e queijo por favor",
+                    "Eu gostaria de pão com queijo por favor",
+                    "Gostaria de pão e queijo",
+                    "Gostaria de pão com queijo",
+                    "Gostaria de pão e queijo por favor",
+                    "Gostaria de pão com queijo por favor",
+                    "Vou querer pão e queijo",
+                    "Vou querer pão com queijo",
+                    "Vou querer pão e queijo por favor",
+                    "Vou querer pão com queijo por favor",
+                    "Eu vou querer pão e queijo",
+                    "Eu vou querer pão com queijo",
+                    "Eu vou querer pão e queijo por favor",
+                    "Eu vou querer pão com queijo por favor",
+                    "Eu quero queijo e pão",
                     "Quero queijo e pão",
                     "Eu queria queijo e pão",
-                    "Queria queijo e pão",
-                    "Quero pão com queijo",
-                    "Eu queria pão com queijo",
-                    "Queria pão com queijo"
+                    "Queria queijo e pão"
                   ]
                 }
               ]
@@ -24711,14 +25914,26 @@
                     "Eu só tenho dez reais.",
                     "Tenho apenas dez reais.",
                     "Eu tenho só dez reais.",
-                    "Tenho só 10 reais",
-                    "Eu tenho só 10 reais",
                     "Só tenho dez reais",
-                    "Eu só tenho 10 reais",
-                    "Só tenho 10 reais",
                     "Eu tenho apenas dez reais",
                     "Tenho apenas 10 reais",
-                    "Eu tenho apenas 10 reais"
+                    "Tenho somente dez reais",
+                    "Eu somente tenho dez reais",
+                    "Eu tenho apenas 10 reais",
+                    "Eu tenho somente dez reais",
+                    "Eu apenas tenho dez reais",
+                    "Tenho só 10 reais",
+                    "Eu só tenho 10 reais",
+                    "Eu tenho só 10 reais",
+                    "Somente tenho dez reais",
+                    "Apenas tenho dez reais",
+                    "Só tenho 10 reais",
+                    "Tenho somente 10 reais",
+                    "Eu somente tenho 10 reais",
+                    "Eu tenho somente 10 reais",
+                    "Eu apenas tenho 10 reais",
+                    "Somente tenho 10 reais",
+                    "Apenas tenho 10 reais"
                   ]
                 }
               ]
@@ -25037,21 +26252,26 @@
                   "audioTarget": "Você trabalha demais!",
                   "answer": "Você trabalha demais!",
                   "alternatives": [
-                    "Você trabalha muito demais!",
+                    "Você está trabalhando demais!",
+                    "Você trabalha muito!",
                     "Tu trabalhas demais",
-                    "Você está trabalhando demais",
                     "Tu estás trabalhando demais",
+                    "Tu trabalhas muito",
                     "Você tá trabalhando demais",
+                    "Você trabalha bastante",
                     "Você está a trabalhar demais",
+                    "Você está trabalhando muito",
                     "Tu estás a trabalhar demais",
-                    "Você tá a trabalhar demais",
-                    "Tu trabalhas muito demais",
-                    "Você está trabalhando muito demais",
-                    "Tu estás trabalhando muito demais",
-                    "Você tá trabalhando muito demais",
-                    "Você está a trabalhar muito demais",
-                    "Tu estás a trabalhar muito demais",
-                    "Você tá a trabalhar muito demais"
+                    "Tu trabalhas bastante",
+                    "Você está trabalhando bastante",
+                    "Tu estás trabalhando muito",
+                    "Você tá trabalhando muito",
+                    "Você está a trabalhar muito",
+                    "Tu estás trabalhando bastante",
+                    "Você tá trabalhando bastante",
+                    "Você está a trabalhar bastante",
+                    "Tu estás a trabalhar muito",
+                    "Tu estás a trabalhar bastante"
                   ]
                 },
                 {
@@ -25318,12 +26538,12 @@
                     "As chaves estão dentro da bolsa.",
                     "A chave tá dentro da bolsa",
                     "A chave tá na bolsa",
-                    "A chave fica na bolsa",
-                    "Na bolsa fica a chave",
                     "As chaves tão na bolsa",
+                    "As chaves tão dentro da bolsa",
+                    "A chave fica na bolsa",
                     "As chaves ficam na bolsa",
-                    "Na bolsa ficam as chaves",
-                    "As chaves tão dentro da bolsa"
+                    "Na bolsa fica a chave",
+                    "Na bolsa ficam as chaves"
                   ]
                 },
                 {
@@ -25651,13 +26871,16 @@
                     "Vou enviar a foto hoje.",
                     "Eu mando a foto hoje.",
                     "Envio a foto hoje",
-                    "Hoje eu envio a foto",
-                    "Hoje envio a foto",
                     "Eu vou enviar a foto hoje",
-                    "Hoje vou enviar a foto",
-                    "Hoje eu vou enviar a foto",
                     "Mando a foto hoje",
+                    "Hoje eu envio a foto",
+                    "Hoje vou enviar a foto",
                     "Hoje eu mando a foto",
+                    "Eu hoje envio a foto",
+                    "Hoje eu vou enviar a foto",
+                    "Eu hoje mando a foto",
+                    "Hoje envio a foto",
+                    "Eu hoje vou enviar a foto",
                     "Hoje mando a foto"
                   ]
                 }
@@ -26050,9 +27273,9 @@
                     "O museu fecha às 5 horas.",
                     "O museu fecha às 17 horas.",
                     "Às cinco o museu fecha",
+                    "Às cinco horas o museu fecha",
                     "O museu fecha às 5",
                     "Às 5 o museu fecha",
-                    "Às cinco horas o museu fecha",
                     "Às 5 horas o museu fecha"
                   ]
                 }
@@ -26412,34 +27635,66 @@
                     "Meu chefe chega às nove.",
                     "O chefe chega às 9 horas.",
                     "O chefe vem às nove.",
-                    "Às nove o chefe chega",
-                    "O chefe chega às 9",
-                    "O chefe chega às nove horas",
-                    "Às 9 o chefe chega",
-                    "Às nove horas o chefe chega",
-                    "Às 9 horas o chefe chega",
+                    "A chefe chega às nove",
                     "O meu chefe chega às nove",
+                    "A chefe chega às 9 horas",
+                    "A chefe vem às nove",
+                    "Às nove o chefe chega",
+                    "Minha chefe chega às nove",
+                    "Às nove o chefe vem",
+                    "O chefe chega às 9",
                     "Às nove meu chefe chega",
+                    "O chefe vem às 9",
+                    "O chefe chega às nove horas",
                     "Meu chefe chega às 9",
+                    "O chefe vem às nove horas",
+                    "Às nove a chefe chega",
                     "Meu chefe chega às nove horas",
+                    "Às nove a chefe vem",
+                    "A chefe chega às 9",
+                    "A minha chefe chega às nove",
+                    "A chefe vem às 9",
+                    "A chefe chega às nove horas",
                     "Às nove o meu chefe chega",
+                    "A chefe vem às nove horas",
+                    "Às 9 o chefe chega",
                     "O meu chefe chega às 9",
+                    "Às 9 o chefe vem",
+                    "Às nove horas o chefe chega",
                     "O meu chefe chega às nove horas",
+                    "Às nove horas o chefe vem",
+                    "Às nove minha chefe chega",
+                    "O chefe vem às 9 horas",
+                    "Às 9 a chefe chega",
+                    "Minha chefe chega às 9",
+                    "Às 9 a chefe vem",
+                    "Às nove horas a chefe chega",
+                    "Minha chefe chega às nove horas",
+                    "Às nove horas a chefe vem",
                     "Às 9 meu chefe chega",
+                    "A chefe vem às 9 horas",
+                    "Às 9 horas o chefe chega",
                     "Às nove horas meu chefe chega",
+                    "Às 9 horas o chefe vem",
+                    "Às 9 horas a chefe chega",
                     "Meu chefe chega às 9 horas",
+                    "Às 9 horas a chefe vem",
+                    "Às nove a minha chefe chega",
+                    "A minha chefe chega às 9",
+                    "A minha chefe chega às nove horas",
                     "Às 9 o meu chefe chega",
                     "Às nove horas o meu chefe chega",
                     "O meu chefe chega às 9 horas",
+                    "Às 9 minha chefe chega",
+                    "Às nove horas minha chefe chega",
+                    "Minha chefe chega às 9 horas",
                     "Às 9 horas meu chefe chega",
+                    "Às 9 a minha chefe chega",
+                    "Às nove horas a minha chefe chega",
+                    "A minha chefe chega às 9 horas",
                     "Às 9 horas o meu chefe chega",
-                    "Às nove o chefe vem",
-                    "O chefe vem às 9",
-                    "O chefe vem às nove horas",
-                    "Às 9 o chefe vem",
-                    "Às nove horas o chefe vem",
-                    "O chefe vem às 9 horas",
-                    "Às 9 horas o chefe vem"
+                    "Às 9 horas minha chefe chega",
+                    "Às 9 horas a minha chefe chega"
                   ]
                 }
               ]
@@ -26697,9 +27952,9 @@
                     "O banco abre às dez horas.",
                     "O banco abre às 10 horas.",
                     "Às dez o banco abre",
+                    "Às dez horas o banco abre",
                     "O banco abre às 10",
                     "Às 10 o banco abre",
-                    "Às dez horas o banco abre",
                     "Às 10 horas o banco abre"
                   ]
                 },
@@ -26713,33 +27968,27 @@
                   "alternatives": [
                     "Ela trabalha num hospital.",
                     "Ela está trabalhando no hospital",
-                    "No hospital ela trabalha",
-                    "Ela tá trabalhando no hospital",
-                    "Ela está a trabalhar no hospital",
-                    "No hospital ela está trabalhando",
-                    "No hospital ela tá trabalhando",
-                    "Ela tá a trabalhar no hospital",
-                    "No hospital ela está a trabalhar",
-                    "No hospital ela tá a trabalhar",
                     "Ela trabalha em um hospital",
+                    "No hospital ela trabalha",
                     "Ela está trabalhando num hospital",
+                    "Ela tá trabalhando no hospital",
                     "Num hospital ela trabalha",
+                    "Ela está a trabalhar no hospital",
                     "Ela está trabalhando em um hospital",
+                    "No hospital ela está trabalhando",
                     "Ela tá trabalhando num hospital",
+                    "No hospital ela tá trabalhando",
                     "Ela está a trabalhar num hospital",
+                    "No hospital ela está a trabalhar",
                     "Num hospital ela está trabalhando",
                     "Em um hospital ela trabalha",
                     "Ela tá trabalhando em um hospital",
                     "Ela está a trabalhar em um hospital",
                     "Num hospital ela tá trabalhando",
-                    "Ela tá a trabalhar num hospital",
                     "Num hospital ela está a trabalhar",
                     "Em um hospital ela está trabalhando",
-                    "Ela tá a trabalhar em um hospital",
                     "Em um hospital ela tá trabalhando",
-                    "Num hospital ela tá a trabalhar",
-                    "Em um hospital ela está a trabalhar",
-                    "Em um hospital ela tá a trabalhar"
+                    "Em um hospital ela está a trabalhar"
                   ]
                 }
               ]
@@ -27047,19 +28296,99 @@
                   "alternatives": [
                     "Escreva seu nome aqui.",
                     "Preencha teu nome aqui",
-                    "Preencha o seu nome aqui",
-                    "Preencha aqui seu nome",
-                    "Preencha o teu nome aqui",
-                    "Preencha aqui teu nome",
-                    "Preencha aqui o seu nome",
-                    "Preencha aqui o teu nome",
                     "Escreva teu nome aqui",
+                    "Preencha o seu nome aqui",
                     "Escreva o seu nome aqui",
+                    "Preencha seu nome aqui por favor",
+                    "Escreva seu nome aqui por favor",
+                    "Preenche seu nome aqui",
+                    "Escreve seu nome aqui",
+                    "Preencha aqui seu nome",
                     "Escreva aqui seu nome",
+                    "Preencha o teu nome aqui",
                     "Escreva o teu nome aqui",
+                    "Preencha teu nome aqui por favor",
+                    "Escreva teu nome aqui por favor",
+                    "Preenche teu nome aqui",
+                    "Escreve teu nome aqui",
+                    "Preencha aqui teu nome",
                     "Escreva aqui teu nome",
+                    "Preencha o seu nome aqui por favor",
+                    "Escreva o seu nome aqui por favor",
+                    "Preenche o seu nome aqui",
+                    "Escreve o seu nome aqui",
+                    "Preencha aqui o seu nome",
                     "Escreva aqui o seu nome",
-                    "Escreva aqui o teu nome"
+                    "Por favor preencha seu nome aqui",
+                    "Por favor escreva seu nome aqui",
+                    "Preenche seu nome aqui por favor",
+                    "Escreve seu nome aqui por favor",
+                    "Preencha aqui seu nome por favor",
+                    "Escreva aqui seu nome por favor",
+                    "Preenche aqui seu nome",
+                    "Escreve aqui seu nome",
+                    "Preencha o teu nome aqui por favor",
+                    "Escreva o teu nome aqui por favor",
+                    "Preenche o teu nome aqui",
+                    "Escreve o teu nome aqui",
+                    "Preencha aqui o teu nome",
+                    "Escreva aqui o teu nome",
+                    "Por favor preencha teu nome aqui",
+                    "Por favor escreva teu nome aqui",
+                    "Preenche teu nome aqui por favor",
+                    "Escreve teu nome aqui por favor",
+                    "Preencha aqui teu nome por favor",
+                    "Escreva aqui teu nome por favor",
+                    "Preenche aqui teu nome",
+                    "Escreve aqui teu nome",
+                    "Por favor preencha o seu nome aqui",
+                    "Por favor escreva o seu nome aqui",
+                    "Preenche o seu nome aqui por favor",
+                    "Escreve o seu nome aqui por favor",
+                    "Preencha aqui o seu nome por favor",
+                    "Escreva aqui o seu nome por favor",
+                    "Preenche aqui o seu nome",
+                    "Escreve aqui o seu nome",
+                    "Por favor preenche seu nome aqui",
+                    "Por favor escreve seu nome aqui",
+                    "Por favor preencha aqui seu nome",
+                    "Por favor escreva aqui seu nome",
+                    "Preenche aqui seu nome por favor",
+                    "Escreve aqui seu nome por favor",
+                    "Por favor preencha o teu nome aqui",
+                    "Por favor escreva o teu nome aqui",
+                    "Preenche o teu nome aqui por favor",
+                    "Escreve o teu nome aqui por favor",
+                    "Preencha aqui o teu nome por favor",
+                    "Escreva aqui o teu nome por favor",
+                    "Preenche aqui o teu nome",
+                    "Escreve aqui o teu nome",
+                    "Por favor preenche teu nome aqui",
+                    "Por favor escreve teu nome aqui",
+                    "Por favor preencha aqui teu nome",
+                    "Por favor escreva aqui teu nome",
+                    "Preenche aqui teu nome por favor",
+                    "Escreve aqui teu nome por favor",
+                    "Por favor preenche o seu nome aqui",
+                    "Por favor escreve o seu nome aqui",
+                    "Por favor preencha aqui o seu nome",
+                    "Por favor escreva aqui o seu nome",
+                    "Preenche aqui o seu nome por favor",
+                    "Escreve aqui o seu nome por favor",
+                    "Por favor preenche aqui seu nome",
+                    "Por favor escreve aqui seu nome",
+                    "Por favor preenche o teu nome aqui",
+                    "Por favor escreve o teu nome aqui",
+                    "Por favor preencha aqui o teu nome",
+                    "Por favor escreva aqui o teu nome",
+                    "Preenche aqui o teu nome por favor",
+                    "Escreve aqui o teu nome por favor",
+                    "Por favor preenche aqui teu nome",
+                    "Por favor escreve aqui teu nome",
+                    "Por favor preenche aqui o seu nome",
+                    "Por favor escreve aqui o seu nome",
+                    "Por favor preenche aqui o teu nome",
+                    "Por favor escreve aqui o teu nome"
                   ]
                 }
               ]
@@ -27302,21 +28631,38 @@
                     "Quero um recibo, por favor.",
                     "Um recibo, por favor.",
                     "Eu quero o recibo por favor",
-                    "Por favor quero o recibo",
-                    "Queria o recibo por favor",
-                    "Por favor eu quero o recibo",
-                    "Eu queria o recibo por favor",
-                    "Por favor queria o recibo",
-                    "Por favor eu queria o recibo",
-                    "Por favor o recibo",
                     "Por favor eu gostaria do recibo",
                     "Eu quero um recibo por favor",
-                    "Por favor quero um recibo",
+                    "Queria o recibo por favor",
                     "Queria um recibo por favor",
-                    "Por favor eu quero um recibo",
+                    "Eu queria o recibo por favor",
                     "Eu queria um recibo por favor",
-                    "Por favor queria um recibo",
-                    "Por favor eu queria um recibo",
+                    "Eu gostaria do recibo",
+                    "Eu gostaria de um recibo",
+                    "Eu gostaria de um recibo por favor",
+                    "Gostaria do recibo",
+                    "Gostaria de um recibo",
+                    "Gostaria do recibo por favor",
+                    "Gostaria de um recibo por favor",
+                    "Vou querer o recibo por favor",
+                    "Vou querer um recibo por favor",
+                    "Eu vou querer o recibo por favor",
+                    "Eu vou querer um recibo por favor",
+                    "Me dá o recibo por favor",
+                    "Me dá um recibo por favor",
+                    "Me dê o recibo por favor",
+                    "Me dê um recibo por favor",
+                    "Me vê o recibo por favor",
+                    "Me vê um recibo por favor",
+                    "Pode me dar o recibo por favor",
+                    "Pode me dar um recibo por favor",
+                    "Você pode me dar o recibo por favor",
+                    "Você pode me dar um recibo por favor",
+                    "Poderia me dar o recibo por favor",
+                    "Poderia me dar um recibo por favor",
+                    "Por favor quero o recibo",
+                    "Por favor quero um recibo",
+                    "Por favor o recibo",
                     "Por favor um recibo"
                   ]
                 },
@@ -27353,12 +28699,14 @@
                     "Vou descer no próximo ponto.",
                     "Eu desço na próxima parada.",
                     "Desço no próximo ponto",
-                    "No próximo ponto eu desço",
                     "Eu vou descer no próximo ponto",
-                    "No próximo ponto vou descer",
-                    "No próximo ponto eu vou descer",
                     "Desço na próxima parada",
-                    "Na próxima parada eu desço"
+                    "No próximo ponto eu desço",
+                    "No próximo ponto vou descer",
+                    "Na próxima parada eu desço",
+                    "No próximo ponto desço",
+                    "No próximo ponto eu vou descer",
+                    "Na próxima parada desço"
                   ]
                 },
                 {
@@ -27667,9 +29015,9 @@
                     "A escola fica perto daqui.",
                     "A escola fica aqui perto.",
                     "A escola está perto",
-                    "A escola tá perto",
                     "A escola está perto daqui",
                     "A escola é perto daqui",
+                    "A escola tá perto",
                     "A escola tá perto daqui"
                   ]
                 },
@@ -27684,7 +29032,10 @@
                     "A padaria é ao lado do cinema.",
                     "A padaria fica do lado do cinema.",
                     "A padaria está ao lado do cinema.",
-                    "A padaria tá ao lado do cinema"
+                    "A padaria é do lado do cinema",
+                    "A padaria tá ao lado do cinema",
+                    "A padaria está do lado do cinema",
+                    "A padaria tá do lado do cinema"
                   ]
                 }
               ]
@@ -27969,10 +29320,10 @@
                   "alternatives": [
                     "Estou com o corpo cansado.",
                     "O meu corpo está cansado",
-                    "Meu corpo tá cansado",
-                    "O meu corpo tá cansado",
                     "Eu estou com o corpo cansado",
+                    "Meu corpo tá cansado",
                     "Tô com o corpo cansado",
+                    "O meu corpo tá cansado",
                     "Eu tô com o corpo cansado"
                   ]
                 },
@@ -27986,12 +29337,19 @@
                   "alternatives": [
                     "O seu cabelo é bonito.",
                     "Teu cabelo está bonito",
+                    "O teu cabelo é bonito",
                     "O seu cabelo está bonito",
+                    "Seu cabelo é bonito",
                     "Seu cabelo tá bonito",
+                    "O seu cabelo é lindo",
                     "Seu cabelo está lindo",
+                    "Teu cabelo é bonito",
                     "O teu cabelo está bonito",
+                    "O teu cabelo é lindo",
                     "Teu cabelo tá bonito",
+                    "Seu cabelo é lindo",
                     "Teu cabelo está lindo",
+                    "Teu cabelo é lindo",
                     "O seu cabelo tá bonito",
                     "O seu cabelo está lindo",
                     "Seu cabelo tá lindo",
@@ -27999,14 +29357,7 @@
                     "O teu cabelo está lindo",
                     "Teu cabelo tá lindo",
                     "O seu cabelo tá lindo",
-                    "O teu cabelo tá lindo",
-                    "O teu cabelo é bonito",
-                    "Seu cabelo é bonito",
-                    "O seu cabelo é lindo",
-                    "Teu cabelo é bonito",
-                    "O teu cabelo é lindo",
-                    "Seu cabelo é lindo",
-                    "Teu cabelo é lindo"
+                    "O teu cabelo tá lindo"
                   ]
                 },
                 {
@@ -28599,6 +29950,12 @@
                       "óculos",
                       "para",
                       "ler"
+                    ],
+                    [
+                      "para",
+                      "ler",
+                      "uso",
+                      "óculos"
                     ]
                   ]
                 },
@@ -28610,12 +29967,33 @@
                   "audioTarget": "Porque eu trabalho no Brasil.",
                   "answer": "Porque eu trabalho no Brasil.",
                   "alternatives": [
-                    "Eu trabalho no Brasil.",
-                    "Porque trabalho aqui no Brasil.",
+                    "Porque eu trabalho aqui no Brasil",
+                    "Porque trabalho aqui no Brasil",
                     "Porque trabalho no Brasil",
-                    "Trabalho no Brasil",
-                    "No Brasil eu trabalho",
-                    "Porque eu trabalho aqui no Brasil"
+                    "Pois eu trabalho aqui no Brasil",
+                    "Pois eu trabalho no Brasil",
+                    "Pois trabalho aqui no Brasil",
+                    "Pois trabalho no Brasil",
+                    "É porque eu trabalho aqui no Brasil",
+                    "É porque eu trabalho no Brasil",
+                    "É porque trabalho aqui no Brasil",
+                    "É porque trabalho no Brasil",
+                    "É que eu trabalho aqui no Brasil",
+                    "É que eu trabalho no Brasil",
+                    "É que trabalho aqui no Brasil",
+                    "É que trabalho no Brasil",
+                    "Porque eu estou trabalhando no Brasil",
+                    "Porque eu estou trabalhando aqui no Brasil",
+                    "Porque estou trabalhando aqui no Brasil",
+                    "Porque estou trabalhando no Brasil",
+                    "Porque eu tô trabalhando no Brasil",
+                    "Porque eu tô trabalhando aqui no Brasil",
+                    "Porque tô trabalhando aqui no Brasil",
+                    "Porque tô trabalhando no Brasil",
+                    "Porque eu estou a trabalhar no Brasil",
+                    "Porque eu estou a trabalhar aqui no Brasil",
+                    "Porque estou a trabalhar aqui no Brasil",
+                    "Porque estou a trabalhar no Brasil"
                   ]
                 },
                 {
@@ -29111,37 +30489,30 @@
                     "Eu gostaria de dois pães.",
                     "Vou querer dois pães.",
                     "Quero dois pães",
-                    "Eu queria dois pães",
-                    "Eu quero 2 pães",
-                    "Queria dois pães",
-                    "Quero 2 pães",
-                    "Eu queria 2 pães",
-                    "Queria 2 pães",
-                    "Por favor dois pães",
-                    "2 pães por favor",
-                    "Quero dois pães por favor",
-                    "Queria dois pães por favor",
-                    "Eu quero dois pães por favor",
-                    "Eu queria dois pães por favor",
-                    "Dois pães",
-                    "Por favor 2 pães",
-                    "2 pães",
-                    "Por favor quero dois pães",
-                    "Quero 2 pães por favor",
-                    "Por favor queria dois pães",
-                    "Queria 2 pães por favor",
-                    "Por favor eu quero dois pães",
-                    "Eu quero 2 pães por favor",
-                    "Por favor eu queria dois pães",
-                    "Eu queria 2 pães por favor",
-                    "Por favor quero 2 pães",
-                    "Por favor queria 2 pães",
-                    "Por favor eu quero 2 pães",
-                    "Por favor eu queria 2 pães",
                     "Eu gostaria de 2 pães",
                     "Eu vou querer dois pães",
+                    "Quero dois pães por favor",
                     "Vou querer 2 pães",
-                    "Eu vou querer 2 pães"
+                    "Eu quero dois pães por favor",
+                    "Eu vou querer 2 pães",
+                    "Queria dois pães",
+                    "Queria dois pães por favor",
+                    "Eu queria dois pães",
+                    "Eu queria dois pães por favor",
+                    "Eu gostaria de dois pães por favor",
+                    "Gostaria de dois pães",
+                    "Gostaria de dois pães por favor",
+                    "Vou querer dois pães por favor",
+                    "Eu vou querer dois pães por favor",
+                    "Eu quero 2 pães",
+                    "Quero 2 pães",
+                    "Por favor dois pães",
+                    "Eu queria 2 pães",
+                    "2 pães por favor",
+                    "Queria 2 pães",
+                    "Dois pães",
+                    "Por favor 2 pães",
+                    "2 pães"
                   ]
                 }
               ]
@@ -29378,21 +30749,21 @@
                     "Pode trazer a conta, por favor?",
                     "Queria pagar a conta, por favor.",
                     "Por favor a conta",
-                    "Queria a conta por favor",
                     "Eu quero a conta por favor",
-                    "Eu queria a conta por favor",
+                    "Por favor pode trazer a conta",
+                    "Por favor queria pagar a conta",
                     "Por favor quero a conta",
+                    "Pode trazer a conta",
+                    "Queria pagar a conta",
+                    "Queria a conta por favor",
                     "Quero a conta",
+                    "Por favor eu quero a conta",
+                    "Eu queria a conta por favor",
+                    "Eu quero a conta",
                     "Por favor queria a conta",
                     "Queria a conta",
-                    "Por favor eu quero a conta",
-                    "Eu quero a conta",
                     "Por favor eu queria a conta",
-                    "Eu queria a conta",
-                    "Por favor pode trazer a conta",
-                    "Pode trazer a conta",
-                    "Por favor queria pagar a conta",
-                    "Queria pagar a conta"
+                    "Eu queria a conta"
                   ]
                 },
                 {
@@ -29659,37 +31030,47 @@
                   "alternatives": [
                     "Queria uma t-shirt branca.",
                     "Eu gostaria de uma camiseta branca.",
-                    "Eu quero uma camiseta branca",
-                    "Queria uma camiseta branca",
+                    "Quero uma camiseta branca por favor",
                     "Quero uma t-shirt branca",
-                    "Uma camiseta branca por favor",
-                    "Eu queria uma camiseta branca",
+                    "Eu gostaria duma camiseta branca",
+                    "Eu quero uma camiseta branca",
+                    "Quero uma t-shirt branca por favor",
+                    "Eu gostaria de uma t-shirt branca",
+                    "Eu quero uma camiseta branca por favor",
                     "Eu quero uma t-shirt branca",
+                    "Eu gostaria duma t-shirt branca",
+                    "Queria uma camiseta branca",
+                    "Eu quero uma t-shirt branca por favor",
+                    "Queria uma camiseta branca por favor",
+                    "Queria uma t-shirt branca por favor",
+                    "Eu queria uma camiseta branca",
+                    "Eu queria uma t-shirt branca",
+                    "Eu queria uma camiseta branca por favor",
+                    "Eu queria uma t-shirt branca por favor",
+                    "Eu gostaria de uma camiseta branca por favor",
+                    "Eu gostaria de uma t-shirt branca por favor",
+                    "Gostaria de uma camiseta branca",
+                    "Gostaria de uma t-shirt branca",
+                    "Gostaria de uma camiseta branca por favor",
+                    "Gostaria de uma t-shirt branca por favor",
+                    "Vou querer uma camiseta branca",
+                    "Vou querer uma t-shirt branca",
+                    "Vou querer uma camiseta branca por favor",
+                    "Vou querer uma t-shirt branca por favor",
+                    "Eu vou querer uma camiseta branca",
+                    "Eu vou querer uma t-shirt branca",
+                    "Eu vou querer uma camiseta branca por favor",
+                    "Eu vou querer uma t-shirt branca por favor",
+                    "Uma camiseta branca por favor",
                     "Uma t-shirt branca por favor",
                     "Por favor uma camiseta branca",
-                    "Quero uma camiseta branca por favor",
-                    "Queria uma camiseta branca por favor",
-                    "Eu quero uma camiseta branca por favor",
-                    "Eu queria uma camiseta branca por favor",
                     "Uma camiseta branca",
-                    "Eu queria uma t-shirt branca",
                     "Por favor uma t-shirt branca",
-                    "Quero uma t-shirt branca por favor",
-                    "Queria uma t-shirt branca por favor",
-                    "Eu quero uma t-shirt branca por favor",
-                    "Eu queria uma t-shirt branca por favor",
                     "Uma t-shirt branca",
-                    "Por favor quero uma camiseta branca",
-                    "Por favor queria uma camiseta branca",
-                    "Por favor eu quero uma camiseta branca",
-                    "Por favor eu queria uma camiseta branca",
                     "Por favor quero uma t-shirt branca",
                     "Por favor queria uma t-shirt branca",
                     "Por favor eu quero uma t-shirt branca",
-                    "Por favor eu queria uma t-shirt branca",
-                    "Eu gostaria duma camiseta branca",
-                    "Eu gostaria de uma t-shirt branca",
-                    "Eu gostaria duma t-shirt branca"
+                    "Por favor eu queria uma t-shirt branca"
                   ]
                 },
                 {
@@ -29731,16 +31112,16 @@
                   "audioTarget": "o supermercado",
                   "options": [
                     {
-                      "text": "chợ phiên"
+                      "text": "cửa hàng thịt"
                     },
                     {
-                      "text": "cửa hàng thịt"
+                      "text": "tất, vớ"
                     },
                     {
                       "text": "siêu thị"
                     },
                     {
-                      "text": "tất, vớ"
+                      "text": "dép xăng đan"
                     }
                   ],
                   "correct": 2
@@ -29792,16 +31173,12 @@
                       "native": "chợ phiên"
                     },
                     {
-                      "target": "o açougue",
-                      "native": "cửa hàng thịt"
-                    },
-                    {
                       "target": "a sandália",
                       "native": "dép xăng đan"
                     },
                     {
-                      "target": "o guarda-chuva",
-                      "native": "cái ô"
+                      "target": "o açougue",
+                      "native": "cửa hàng thịt"
                     }
                   ]
                 },
@@ -29869,10 +31246,10 @@
                       "text": "o mercado"
                     },
                     {
-                      "text": "a feira"
+                      "text": "o açougue"
                     },
                     {
-                      "text": "o supermercado"
+                      "text": "a meia"
                     }
                   ],
                   "correct": 0
@@ -29891,10 +31268,10 @@
                       "text": "o guarda-chuva"
                     },
                     {
-                      "text": "o supermercado"
+                      "text": "o açougue"
                     },
                     {
-                      "text": "o açougue"
+                      "text": "a meia"
                     }
                   ],
                   "correct": 1
@@ -29908,16 +31285,16 @@
                       "native": "chợ, siêu thị nhỏ"
                     },
                     {
-                      "target": "o supermercado",
-                      "native": "siêu thị"
-                    },
-                    {
-                      "target": "a meia",
-                      "native": "tất, vớ"
+                      "target": "o açougue",
+                      "native": "cửa hàng thịt"
                     },
                     {
                       "target": "o chapéu",
                       "native": "cái mũ"
+                    },
+                    {
+                      "target": "vender",
+                      "native": "bán"
                     }
                   ]
                 },
@@ -29961,7 +31338,16 @@
                   "answer": "Eles vendem sapatos.",
                   "alternatives": [
                     "Elas vendem sapatos",
-                    "Vendem sapatos"
+                    "Vendem sapatos",
+                    "Eles estão vendendo sapatos",
+                    "Elas estão vendendo sapatos",
+                    "Estão vendendo sapatos",
+                    "Eles tão vendendo sapatos",
+                    "Eles estão a vender sapatos",
+                    "Elas tão vendendo sapatos",
+                    "Elas estão a vender sapatos",
+                    "Tão vendendo sapatos",
+                    "Estão a vender sapatos"
                   ]
                 },
                 {
@@ -29970,6 +31356,28 @@
                   "scenarioId": "pt.scenario.feira",
                   "objectiveTargets": [
                     "pt.obj.interaction.practical_needs"
+                  ]
+                },
+                {
+                  "type": "match",
+                  "id": "pt-vi:ut-l3-e13",
+                  "pairs": [
+                    {
+                      "target": "o supermercado",
+                      "native": "siêu thị"
+                    },
+                    {
+                      "target": "a meia",
+                      "native": "tất, vớ"
+                    },
+                    {
+                      "target": "o guarda-chuva",
+                      "native": "cái ô"
+                    },
+                    {
+                      "target": "vender",
+                      "native": "bán"
+                    }
                   ]
                 }
               ]
@@ -30217,8 +31625,22 @@
                     "Vira à esquerda.",
                     "Vire para a esquerda.",
                     "Você vira à esquerda.",
+                    "Vire à esquerda por favor",
                     "Vire pra esquerda",
-                    "Tu viras à esquerda"
+                    "Tu viras à esquerda",
+                    "Vire para a esquerda por favor",
+                    "Por favor vire à esquerda",
+                    "Vira para a esquerda",
+                    "Vira à esquerda por favor",
+                    "Vire pra esquerda por favor",
+                    "Por favor vira à esquerda",
+                    "Vira pra esquerda",
+                    "Por favor vire para a esquerda",
+                    "Vira para a esquerda por favor",
+                    "Por favor vire pra esquerda",
+                    "Vira pra esquerda por favor",
+                    "Por favor vira para a esquerda",
+                    "Por favor vira pra esquerda"
                   ]
                 }
               ]
@@ -30642,7 +32064,24 @@
                     "A que horas o próximo ônibus sai?",
                     "A que horas parte o próximo ônibus?",
                     "Que horas parte o próximo ônibus?",
-                    "Quando parte o próximo ônibus?"
+                    "Quando parte o próximo ônibus?",
+                    "Que horas é o próximo ônibus",
+                    "O próximo ônibus sai que horas",
+                    "Quando o próximo ônibus sai",
+                    "Que horas o próximo ônibus sai",
+                    "Quando o próximo ônibus parte",
+                    "O próximo ônibus é a que horas",
+                    "O próximo ônibus sai quando",
+                    "A que horas o próximo ônibus parte",
+                    "Que horas o próximo ônibus parte",
+                    "O próximo ônibus parte quando",
+                    "Quando é o próximo ônibus",
+                    "Quando é que o próximo ônibus sai",
+                    "O próximo ônibus parte a que horas",
+                    "O próximo ônibus parte que horas",
+                    "Quando é que o próximo ônibus parte",
+                    "O próximo ônibus é que horas",
+                    "O próximo ônibus é quando"
                   ]
                 }
               ]
@@ -30871,19 +32310,17 @@
                     "Estou com uma dor de cabeça.",
                     "Eu tenho dor de cabeça.",
                     "Eu estou com dor de cabeça",
-                    "Tô com dor de cabeça",
-                    "Eu tô com dor de cabeça",
                     "A minha cabeça dói",
                     "A minha cabeça está doendo",
-                    "Minha cabeça tá doendo",
-                    "Minha cabeça está a doer",
-                    "A minha cabeça tá doendo",
-                    "A minha cabeça está a doer",
-                    "Minha cabeça tá a doer",
-                    "A minha cabeça tá a doer",
                     "Eu estou com uma dor de cabeça",
+                    "Tô com dor de cabeça",
+                    "Minha cabeça tá doendo",
                     "Tô com uma dor de cabeça",
-                    "Eu tô com uma dor de cabeça"
+                    "Eu tô com dor de cabeça",
+                    "Minha cabeça está a doer",
+                    "Eu tô com uma dor de cabeça",
+                    "A minha cabeça tá doendo",
+                    "A minha cabeça está a doer"
                   ]
                 },
                 {
@@ -31059,8 +32496,35 @@
                   "alternatives": [
                     "Eu trabalho no domingo.",
                     "Domingo eu trabalho.",
+                    "No domingo trabalho",
                     "Trabalho no domingo",
-                    "Eu domingo eu trabalho"
+                    "Domingo trabalho",
+                    "Eu trabalho domingo",
+                    "Eu estou trabalhando no domingo",
+                    "Trabalho domingo",
+                    "Estou trabalhando no domingo",
+                    "Eu estou trabalhando domingo",
+                    "Estou trabalhando domingo",
+                    "Eu tô trabalhando no domingo",
+                    "Eu tô trabalhando domingo",
+                    "Eu estou a trabalhar no domingo",
+                    "Eu estou a trabalhar domingo",
+                    "No domingo eu estou trabalhando",
+                    "Domingo eu estou trabalhando",
+                    "Tô trabalhando no domingo",
+                    "Tô trabalhando domingo",
+                    "Estou a trabalhar no domingo",
+                    "Estou a trabalhar domingo",
+                    "No domingo estou trabalhando",
+                    "Domingo estou trabalhando",
+                    "No domingo eu tô trabalhando",
+                    "Domingo eu tô trabalhando",
+                    "No domingo eu estou a trabalhar",
+                    "Domingo eu estou a trabalhar",
+                    "No domingo tô trabalhando",
+                    "Domingo tô trabalhando",
+                    "No domingo estou a trabalhar",
+                    "Domingo estou a trabalhar"
                   ]
                 },
                 {
@@ -31554,7 +33018,8 @@
                     "Por favor, abra a boca.",
                     "Abre a boca, por favor.",
                     "Abra a boca.",
-                    "Por favor abre a boca"
+                    "Por favor abre a boca",
+                    "Abre a boca"
                   ]
                 }
               ]

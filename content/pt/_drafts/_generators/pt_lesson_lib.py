@@ -7,11 +7,12 @@
   f Eu [como] pão. | vi | w1, w2, w3        fillBlank, the key in brackets
   k falar pre:1s | Eu ___ inglês. | vi      conjugationCloze, the key is the paradigm cell
   w pt | vi | extra tiles | alternatives;   tiles to Portuguese
-  v pt | vi | extra tiles                   tiles to Vietnamese
+  v pt | vi | extra tiles | alternatives;   tiles to Vietnamese
   y pt | vi | alternatives;                 typed Portuguese
   x pt | vi | wrong; wrong; wrong           a sentence: choose its Vietnamese
   s vi | pt | wrong; wrong; wrong           a situation or sentence: choose the Portuguese
   h pt | wrong; wrong; wrong                a sentence heard
+  an alternative may hold choices: (Me dá/Me dê) (uma/) água, por favor
   pt may be @slug: the example sentence of that lexeme (its Vietnamese comes with it). x @slug needs no distractors
   (it takes the Vietnamese of three other examples of the teach list). {slug,slug} at the end names lexemes the sentence
   holds that the index cannot tell from their form (como, casa …).
@@ -60,6 +61,7 @@ for _k in range(1, _ME):
     TAUGHT.update(json.load(open(f"{DRAFTS}/lessons/parts/s{_k}.met.json", encoding="utf-8"))["taught"])
 _EARLIER = len(TAUGHT)
 _here = [""]
+_concepts = []  # the concept cards of the lesson in work
 
 
 def bad(msg):
@@ -81,10 +83,15 @@ def g(slug):
     return lx(slug)["glosses"]["vi"].split(";")[0].strip()
 
 
+# Words whose glosses differ on paper while a learner may take one for the other: never two options of one item.
+NEAR = [set(x.split()) for x in ("achar pensar", "falar dizer", "ver olhar", "ouvir escutar", "bilhete passagem ingresso", "mercado feira supermercado", "terminar acabar", "morar viver",
+                                 "trabalho emprego", "bonito lindo", "ligar chamar", "moca menina", "mulher esposa", "estrada caminho rua")]
+
+
 def senses(slug):
-    """The bare meanings of a gloss, to compare two lexemes: 'uống, dùng (bữa)' → {uống, dùng}."""
+    """The bare meanings of a gloss, to compare two lexemes: 'uống, dùng (bữa)' → {uống, dùng}; and its NEAR group."""
     x = re.sub(r"\([^)]*\)", "", lx(slug)["glosses"]["vi"])
-    return {p.strip().lower() for p in re.split(r"[,;/]", x) if p.strip()}
+    return {p.strip().lower() for p in re.split(r"[,;/]", x) if p.strip()} | {f"~{i}" for i, group in enumerate(NEAR) if slug in group}
 
 
 def place(correct, wrong):
@@ -142,6 +149,9 @@ def match(slugs):
 
 def _tiles(ans, extra):
     toks = ans + extra
+    for x in toks:
+        if re.search(r"[{}()|@\[\]]", x):
+            bad(f"the tile {x!r} holds markup")
     _seed[0] += 1
     order = sorted(range(len(toks)), key=lambda i: ((i * 5 + _seed[0] * 3) % 7, i))
     if order[:len(ans)] == list(range(len(ans))):
@@ -155,6 +165,19 @@ def split(line):
 
 def semi(x):
     return [y.strip() for y in x.split(";") if y.strip()]
+
+
+# Accepted sentences one typed item may hold; the hand list comes first, then the rules in turn.
+MOST = 200
+
+
+def renderings(vi, pt, hand, spoken=False):
+    """The hand alternatives written out, then what the rules make of the key and of the first plain ones, one each in turn."""
+    first = list(dict.fromkeys(x for a in hand for x in pt_text.expand(a)))
+    plain = [pt] + [a for a in hand if "(" not in a]
+    rows = [pt_text.variants(vi, b, IX, pt_text.CAP if b == pt else 60, spoken) for b in plain] + [pt_text.variants(vi, b, IX, 6) for a in hand if "(" in a for b in pt_text.expand(a)[:4]]
+    turn = [r[i] for i in range(max(map(len, rows), default=0)) for r in rows if i < len(r)]
+    return list(dict.fromkeys(first + turn))
 
 
 def example(ref):
@@ -210,13 +233,14 @@ def build(line, teach):
     if op in "wy":
         pt, vi = f[0], f[1]
         alts = semi(f[3] if op == "w" and len(f) > 3 else f[2] if op == "y" and len(f) > 2 else "")
-        every = [a for a in dict.fromkeys(alts + [x for b in [pt] + alts for x in pt_text.variants(vi, b, IX)])]
+        every = renderings(vi, pt, alts, spoken=op == "y" and "contractions" not in _concepts)
         if op == "y":
             seen, keep = {pt_text.fold(pt)}, []
             for a in every:
                 if pt_text.fold(a) not in seen:
                     seen.add(pt_text.fold(a))
                     keep.append(a)
+            keep = keep[:MOST]
             return {"type": "typeAnswer", "mode": "produceTarget", "prompt": vi, "audioTarget": pt, "answer": pt, "alternatives": keep, "_ids": ids | IX.ids(pt)}
         ans = re.sub(r"[.,!?;:…]", " ", pt).split()
         extra = f[2].split() if len(f) > 2 else []
@@ -225,7 +249,8 @@ def build(line, teach):
                 bad(f"tile {x!r} is also in the answer {pt!r}")
         toks = _tiles(ans, extra)
         pool, got, keep = Counter(pt_text.fold(x) for x in toks), {pt_text.fold(pt)}, []
-        for a in every:
+        # tiles hold no hyphen: ajudar-me is built as ajudar + me
+        for a in every + [re.sub(r"-(me|se|te)\b", r" \1", a) for a in every if "-" in a]:
             row = re.sub(r"[.,!?;:…]", " ", a).split()
             if pt_text.fold(a) in got or Counter(pt_text.fold(x) for x in row) - pool:
                 continue
@@ -246,7 +271,24 @@ def build(line, teach):
         for x in extra:
             if x in ans:
                 bad(f"tile {x!r} is also in the answer {f[1]!r}")
-        return {"type": "wordBank", "direction": "targetToNative", "prompt": f[0], "audioTarget": f[0], "tokens": _tiles(ans, extra), "answer": ans, "_ids": ids | IX.ids(f[0])}
+        toks = _tiles(ans, extra)
+        e = {"type": "wordBank", "direction": "targetToNative", "prompt": f[0], "audioTarget": f[0], "tokens": toks, "answer": ans, "_ids": ids | IX.ids(f[0])}
+        keep = []
+        for a in [x for y in semi(f[3] if len(f) > 3 else "") for x in pt_text.expand(y)]:
+            left, real = list(toks), []
+            for x in a.split():
+                t = next((t for t in left if t.lower() == x.lower()), None)
+                if t is None:
+                    bad(f"no tile {x!r} for the Vietnamese alternative {a!r}")
+                    break
+                left.remove(t)
+                real.append(t)
+            else:
+                if real != ans and real not in keep:
+                    keep.append(real)
+        if keep:
+            e["alternatives"] = keep
+        return e
     if op == "x":
         if len(f) > 2:
             wrong = semi(f[2])
@@ -410,6 +452,7 @@ def lesson(lid, teach, text, auto=True, whole=False):
         lx(s)
         if s in TAUGHT:
             bad(f"{s} is already taught in {TAUGHT[s]}")
+    _concepts[:] = re.findall(r"^\s*c (\S+)", text, re.M)
     hand = []
     for line in (x.strip() for x in text.strip().splitlines()):
         if not line or line.startswith("#"):

@@ -11,9 +11,9 @@ a livro casa chave dia problema flor
 f [A] janela está aberta. | Cửa sổ đang mở. | O, Os, As {a}
 f [O] problema é o preço. | Vấn đề là giá cả. | A, As, Os {o}
 w O quarto tem duas camas. | Căn phòng có hai cái giường. | a um
-y A casa tem um quarto. | Ngôi nhà có một phòng ngủ.
+y A casa tem um quarto. | Ngôi nhà có một phòng ngủ. | A casa tem um dormitório; Na casa (tem/há) um (quarto/dormitório); (Tem/Há) um (quarto/dormitório) na casa
 x @porta | Cửa sổ đang đóng.; Cái cửa đang mở.; Cái bàn ở cạnh cửa.
-v @cadeira | bàn hai
+v @cadeira | bàn hai | (Ở/) đây thiếu (một/) (cái/) ghế; thiếu (một/) (cái/) ghế Ở đây
 """)
 lesson("ua-l1", "os as um uma amigo amiga muito pouco este esta", """
 c plurals
@@ -35,10 +35,10 @@ f Vamos [ao] mercado? | Chúng ta đi chợ nhé? | à, do, em {ao}
 f Ela vai [à] praia no domingo. | Chủ nhật cô ấy đi biển. | ao, da, em {a-preposition}
 f O ônibus passa [pelo] centro. | Xe buýt đi qua trung tâm. | pela, por, em {pelo}
 f A porta [da] casa é verde. | Cửa của ngôi nhà màu xanh lá cây. | do, dos, na {da}
-w Eu moro em São Paulo com minha família. | Tôi sống ở São Paulo với gia đình. | na do {em,com} | Eu moro com minha família em São Paulo.
-y As crianças estão na escola. | Bọn trẻ ở trường. | {na}
-v @para | anh
-w Nós andamos pela praia. | Chúng tôi đi dạo qua bãi biển. | pelo na {pela}
+w Eu moro em São Paulo com minha família. | Tôi sống ở São Paulo với gia đình. | na do | Eu moro com minha família em São Paulo. {em,com}
+y As crianças estão na escola. | Bọn trẻ ở trường. | As crianças estão no colégio. {na}
+v @para | tôi | (Món/) quà này (dành/) cho bạn
+w Nós andamos pela praia. | Chúng tôi đi dạo dọc bãi biển. | pelo com {pela}
 """)
 lesson("ua-l3", "meu minha seu sua nosso nossa num numa dos das nas nos-preposition", """
 f Qual é o [seu] nome? | Tên bạn là gì? | sua, minha, nossa {seu}
@@ -91,7 +91,7 @@ k ir pre:1s | Eu ___ à farmácia. | Tôi đi đến hiệu thuốc.
 k poder pre:1s | ___ entrar? | Tôi vào được không?
 k querer pre:3p | As crianças ___ sorvete. | Bọn trẻ muốn ăn kem.
 f O que você [faz] no sábado? | Bạn làm gì vào thứ Bảy? | faço, vai, fazem
-w Você pode me ajudar? | Bạn giúp tôi được không? | posso ajuda
+w Você pode me ajudar? | Bạn giúp tôi được không? | posso quero
 y Eu quero aprender português. | Tôi muốn học tiếng Bồ Đào Nha. | Eu quero estudar português.
 x @dever | Bạn có thể nghỉ ngơi.; Tôi nên nghỉ ngơi.; Bạn không cần nghỉ ngơi.
 c negation-questions
@@ -117,10 +117,10 @@ lesson("uc-l0", "taxi internet computador musica cinema restaurante bar telefone
 f Vamos de [táxi]? | Mình đi taxi nhé? | bar, cinema, telefone
 f O [telefone] do hotel não funciona. | Điện thoại của khách sạn bị hỏng. | táxi, bar, cinema
 w Eu escuto música no ônibus. | Tôi nghe nhạc trên xe buýt. | na internet
-y O hotel tem internet. | Khách sạn có internet. | O hotel tem wi-fi.; Tem internet no hotel.
+y O hotel tem internet. | Khách sạn có internet. | O hotel tem (wi-fi/wifi); (Tem/Há) (internet/wi-fi/wifi) no hotel; No hotel (tem/há) (internet/wi-fi/wifi)
 f Quanto custa [esse] chapéu? | Cái mũ đó bao nhiêu tiền? | essa, isso, esses {esse}
 x @bar | Hôm nay quán bar đóng cửa.; Hôm nay nhà hàng có nhạc.; Quán bar không có nhạc.
-v @restaurante | sáng đóng
+v @restaurante | sáng đóng | Nhà hàng mở (cửa/) lúc mười hai giờ (trưa/); lúc mười hai giờ trưa Nhà hàng mở (cửa/)
 """)
 lesson("uc-l1", "livraria parente puxar empurrar documento carta sem dele dela", """
 c false-friends
@@ -140,7 +140,7 @@ f Preciso de [uma] informação. | Tôi cần một thông tin. | um, o, os {uma
 f Você tem [outro] tamanho? | Bạn có cỡ khác không? | outra, outros, outras {outro}
 w Ela conta uma história. | Cô ấy kể một câu chuyện. | um conto
 w Quero outra camisa. | Tôi muốn một cái áo sơ mi khác. | outro uma
-y Tenho uma ideia. | Tôi có một ý tưởng.
+y Tenho uma ideia. | Tôi có một ý tưởng. | (Eu/) tive uma ideia; (Eu/) (estou/tô) com uma ideia
 x @noticia | Tin tức mới.; Ý tưởng hay.; Thông tin sai.
 """)
 lesson("uc-l3", "coisa vida parte ajuda barulho razao qual cada todo", """
@@ -148,11 +148,11 @@ f Tem muito [barulho] na rua. | Ngoài đường ồn quá. | ajuda, vida, parte
 f Você tem [razão]. | Bạn nói đúng. | ajuda, vida, coisa
 f [Qual] é o seu telefone? | Số điện thoại của bạn là gì? | Quem, Onde, Quando
 w Preciso de ajuda. | Tôi cần sự giúp đỡ. | em ajudar
-w Cada bilhete custa dez reais. | Mỗi vé giá mười real. | todo uma
-y Eu trabalho todo dia. | Ngày nào tôi cũng làm việc. | Eu trabalho todos os dias.; Eu trabalho cada dia.
+w Cada bilhete custa dez reais. | Mỗi vé giá mười real. | outra uma
+y Eu trabalho todo dia. | Ngày nào tôi cũng làm việc. | Eu trabalho todos os dias; (Eu/) trabalho diariamente
 x @vida | Nhà trong thành phố đắt đỏ.; Cuộc sống ở nông thôn đắt đỏ.; Cuộc sống ở thành phố rẻ.
 m foto ideia noticia livraria parente
-v @parte | cuối khó
+v @parte | cuối khó | Phần đầu dễ
 """)
 # ---- unit d: numbers
 lesson("ud-l0", "zero dois duas tres quatro cinco seis sete oito nove dez onze doze treze", """
@@ -182,11 +182,11 @@ f Quantos [anos] você tem? | Bạn bao nhiêu tuổi? | dias, meses, reais
 f [Quantas] pessoas vêm? | Có bao nhiêu người đến? | Quantos, Qual, Quanto
 f O café custa seis [reais]. | Cà phê giá sáu real. | real, anos, horas
 w Eu tenho vinte e cinco anos. | Tôi hai mươi lăm tuổi. | sou ano
-y O almoço custa trinta reais. | Bữa trưa giá ba mươi real. | O almoço é trinta reais.; O almoço custa 30 reais.
-y Tenho trinta anos. | Tôi ba mươi tuổi. | Tenho 30 anos.
+y O almoço custa trinta reais. | Bữa trưa giá ba mươi real. | O almoço (custa/é/são/fica/sai por) (trinta reais/30 reais/R$ 30/R$ 30,00)
+y Tenho trinta anos. | Tôi ba mươi tuổi. | (Eu/) (tenho/estou com/tô com) (trinta/30) anos
 x Quanto custam os ovos? | Trứng bao nhiêu tiền? | Có bao nhiêu quả trứng?; Trứng ở đâu?; Bạn có trứng không?
 w O celular custa mil reais. | Cái điện thoại giá một nghìn real. | cem real
-v @semana | trước năm
+v @semana | trước năm | Tuần sau (tôi/) đi xa; (tôi/) đi xa Tuần sau; tôi Tuần sau đi xa
 """)
 lesson("ud-l3", "hora minuto meio-dia meia-noite ate desde segunda-feira terca-feira quarta-feira quinta-feira sexta-feira domingo", """
 c time-money
@@ -228,7 +228,7 @@ h o vinho | o vidro; vinte; a vizinha
 f O hotel é muito [caro]. | Khách sạn rất đắt. | carro, cara, carta
 f [Aquela] senhora é minha vizinha. | Bà kia là hàng xóm của tôi. | Aquele, Esse, Este
 w Você tem alguma pergunta? | Bạn có câu hỏi nào không? | algum nenhuma
-y Aquele homem é meu tio. | Người đàn ông kia là chú của tôi.
+y Aquele homem é meu tio. | Người đàn ông kia là chú của tôi. | Aquele senhor é (o/) meu tio
 x @algum | Bạn có thời gian vào thứ Bảy không?; Kế hoạch của bạn là gì?; Bạn có kế hoạch nào cho Chủ nhật không?
 f Não tenho [nenhum] problema. | Tôi không có vấn đề nào. | algum, nenhuma, todo
 """)
@@ -241,7 +241,7 @@ w O livro é sobre o Brasil. | Quyển sách viết về Brazil. | contra uma {s
 w Eu estudo duas horas por dia. | Mỗi ngày tôi học hai tiếng. | dois com {por}
 x @mesmo | Chúng tôi sống ở tòa nhà khác.; Họ sống ở cùng một tòa nhà.; Chúng tôi làm việc ở cùng một tòa nhà.
 y O hotel fica na cidade. | Khách sạn ở trong thành phố.
-v @tanto | lại ít
+v @tanto | đông ít | Sao ồn thế
 """)
 lesson("ue-l3", "coracao", """
 c stress-accents
@@ -251,8 +251,8 @@ f Minha [avó] tem setenta anos. | Bà tôi bảy mươi tuổi. | avô, avós, 
 f Meu [avô] acorda cedo. | Ông tôi dậy sớm. | avó, avós, ave
 h o avô | a avó; o ovo; a vó
 m carro caro aquele algum nenhum
-y Você mora no meu coração. | Bạn sống trong trái tim tôi.
-w O café é para você e para mim. | Cà phê là cho bạn và cho tôi. | esta meu | O café é para mim e para você.
+y Você mora no meu coração. | Bạn sống trong trái tim tôi. | Você (mora/vive) dentro do meu coração; (No/Dentro do) meu coração (você mora/mora você/você vive)
+w O café é para você e para mim. | Cà phê là cho bạn và cho tôi. | esta meu | O café é para mim e para você; O café é para (você e mim/mim e você)
 x O pai e a mãe estão no Japão. | Bố và mẹ đang ở Nhật Bản. | Bố là người Nhật Bản.; Bố hay mẹ đang ở Nhật Bản?; Bố và mẹ đến từ Nhật Bản.
 m mundo mau sobre contra sem
 """)

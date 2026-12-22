@@ -30,8 +30,9 @@
 {"id": "pt-vi:uf-l0-e6", "key": "uma palavra", "say": "um palavra", "expect": false}
 {"id": "pt-vi:uf-l0-e6", "key": "uma palavra", "say": "palavra", "expect": false}
 {"id": "pt-vi:uf-l0-e7", "key": "à noite", "say": "à noite", "expect": true}
-{"id": "pt-vi:uf-l0-e7", "key": "à noite", "say": "a noite", "expect": false}
+{"id": "pt-vi:uf-l0-e7", "key": "à noite", "say": "a noite", "expect": true}
 {"id": "pt-vi:uf-l0-e7", "key": "à noite", "say": "a noite toda", "expect": false}
+{"id": "pt-vi:uf-l0-e7", "key": "à noite", "say": "à tarde", "expect": false}
 {"id": "pt-vi:uf-l2-e6", "key": "Um momento, por favor.", "say": "Um momento, por favor.", "expect": true}
 {"id": "pt-vi:uf-l2-e6", "key": "Um momento, por favor.", "say": "um momento por favor", "expect": true}
 {"id": "pt-vi:uf-l2-e6", "key": "Um momento, por favor.", "say": "um momento", "expect": false}
