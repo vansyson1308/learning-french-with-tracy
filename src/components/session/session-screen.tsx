@@ -355,6 +355,7 @@ export function SessionScreen({
               courseId={definition.courseId}
               itemId={panelItemId}
               correct={state.status === "correct"}
+              contrastWith={step.type === "exercise" ? step.contrastWith : undefined}
               note={grammarNote ? tm(grammarNote) : undefined}
               why={controller.lastMutated ? whyText(definition.courseId, panelItemId) : undefined}
             />

@@ -40,7 +40,7 @@ export type ReviewLogEntry = {
   toleranceUsed: boolean;
   latencyMs: number;
   attemptIndex: number;
-  /** P5i: the wrong option chosen, as shown; absent on right answers and on entries older than v13. */
+  /** P5i: item id of the wrong word chosen; absent on right answers, on other exercises and on older entries. */
   chosen?: string;
   mutation?: PersistedMutation;
 };

@@ -202,6 +202,7 @@ export function useSessionController(definition: SessionDefinition): SessionCont
       attemptIndex: state.attempts[step.stepId] ?? 0,
       latencyMs: Math.max(0, latencyNow()),
       assisted: isSpokenAnswer(state.answer) ? state.answer.assisted : false,
+      answer: state.answer,
       readingOnly: correct && readingOnlyAnswer(step.exercise, state.answer, definition.courseId),
     });
     if (evidence) {

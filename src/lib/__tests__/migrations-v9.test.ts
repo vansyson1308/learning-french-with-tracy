@@ -33,7 +33,7 @@ describe("v8 → v9: script primer passed", () => {
     const out = migrateProgress(v8(), 8, NOW);
     expect(out.primerPassed).toEqual({});
     expect(primerPassedFor(out.primerPassed, "ja-vi")).toBe(false);
-    const { primerPassed: _p, keepWarm: _k, memoryFits: _m, ...rest } = out; // keepWarm: v11, memoryFits: v12
+    const { primerPassed: _p, keepWarm: _k, memoryFits: _m, encounters: _e, storyRecall: _s, ...rest } = out; // keepWarm: v11, memoryFits: v12, the last two: v13
     expect(JSON.stringify(rest)).toBe(JSON.stringify(before));
   });
 

@@ -278,6 +278,7 @@ export type MessageKey =
   | "onboarding.welcome"
   | "panel.articleNote"
   | "panel.conjugationNote"
+  | "panel.contrast"
   | "panel.detailsLabel"
   | "panel.dictionaryForm"
   | "panel.frequency"
@@ -656,4 +657,4 @@ export type MessageKey =
   | "weekday.5"
   | "weekday.6";
 
-export const MESSAGE_KEY_COUNT = 654;
+export const MESSAGE_KEY_COUNT = 655;

@@ -27,7 +27,7 @@ export default function StoriesScreen() {
   const cards = useProgress((s) => s.courses[s.activeCourseId]?.cards);
   if (!hasCapability(courseId, "stories")) return <Redirect href="/" />;
   const stories = storyList(courseId);
-  const pick = nextStory(stories, cards);
+  const pick = nextStory(stories, cards, new Date().getTime());
 
   return (
     <SafeAreaView style={styles.safe} testID="stories-screen">

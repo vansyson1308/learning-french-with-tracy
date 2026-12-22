@@ -168,10 +168,12 @@
         "readingAid",
         "primerPassed",
         "keepWarm",
-        "memoryFits"
+        "memoryFits",
+        "encounters",
+        "storyRecall"
       ]
     },
-    "persistVersion": 12
+    "persistVersion": 13
   },
   "fromVersion": 3,
   "invariants": [],
@@ -371,6 +373,7 @@
     "dailyNewWords": 5,
     "dailyXp": 30,
     "dailyXpDay": "2026-01-10",
+    "encounters": [],
     "hearts": 3,
     "heartsUpdatedAt": 1767000000000,
     "keepWarm": true,
@@ -458,6 +461,7 @@
       }
     ],
     "speechNoticeAckAt": 1781265600000,
+    "storyRecall": true,
     "streak": 5,
     "themePreference": "dark",
     "uiLanguage": "system"
@@ -742,6 +746,7 @@
       "dailyNewWords": 5,
       "dailyXp": 30,
       "dailyXpDay": "2026-01-10",
+      "encounters": [],
       "hearts": 3,
       "heartsUpdatedAt": 1767000000000,
       "keepWarm": true,
@@ -751,10 +756,11 @@
       "primerPassed": {},
       "readingAid": {},
       "speechNoticeAckAt": 1781265600000,
+      "storyRecall": true,
       "streak": 5,
       "themePreference": "dark",
       "uiLanguage": "system"
     }
   },
-  "toVersion": 12
+  "toVersion": 13
 }

@@ -32,6 +32,7 @@ import type {
   Word,
 } from "../types";
 
+import { contrastStep, type Confusion } from "./confusions";
 import { pickDistractors, prepareDistractorPool, type DistractorPool } from "./distractors";
 import { dueReviewQueue, type DueItem } from "./engine";
 import { isCuratedItemId, surfaceFor } from "./ids";
@@ -115,6 +116,10 @@ export type TodayPlanInput = {
    */
   bridge?: Bridge | null;
   heldElsewhere?: ReadonlySet<string>;
+  /** P5i: well-known words looked up in a story since their last review: asked first, due or not. */
+  lookedUp?: readonly string[];
+  /** P5i: two look-alike words the learner mixed up twice: one more exercise with both (confusions.ts). */
+  confusion?: Confusion | null;
 };
 
 export type TodayPlan = {
@@ -284,6 +289,8 @@ export function composeTodayFromSnapshot(args: {
   lexiconWords?: Word[];
   bridge?: Bridge | null;
   heldElsewhere?: ReadonlySet<string>;
+  lookedUp?: readonly string[];
+  confusion?: Confusion | null;
   day?: string;
   now?: number;
 }): TodayPlan {
@@ -308,6 +315,8 @@ export function composeTodayFromSnapshot(args: {
     lexiconWords: args.lexiconWords,
     bridge: args.bridge,
     heldElsewhere: args.heldElsewhere,
+    lookedUp: args.lookedUp,
+    confusion: args.confusion,
     preset: args.preset,
     comeback: args.comeback,
     seed,
@@ -414,8 +423,18 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
 
   const dueQueue = comeback ? [...queues.recognize].reverse() : queues.recognize;
   const warmupItems: Item[] = [];
+  for (const itemId of input.lookedUp ?? []) {
+    if (warmupItems.length + listenItems.length + speakPicks.length >= budgets.review) break;
+    if (!isCuratedItemId(input.courseId, itemId) || !input.cards?.[`${itemId}|recognize`]) continue;
+    const surface = surfaceFor(input.courseId, itemId);
+    const word = surface === undefined ? undefined : wordBySurface.get(surface);
+    if (word) warmupItems.push({ itemId, word });
+  }
+  const lookedUp = new Set(warmupItems.map((i) => `${i.itemId}|recognize`));
+  const dueLookedUp = dueQueue.filter((d) => lookedUp.has(d.key)).length;
   for (const due of dueQueue) {
     if (warmupItems.length + listenItems.length + speakPicks.length >= budgets.review) break;
+    if (lookedUp.has(due.key)) continue;
     const word = wordBySurface.get(due.surface);
     if (!word) continue; // unrenderable stays safely in the backlog
     const itemId = due.key.slice(0, due.key.lastIndexOf("|"));
@@ -598,6 +617,10 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
     if (swap > 0) [mixedSteps[0], mixedSteps[swap]] = [mixedSteps[swap], mixedSteps[0]];
   }
   steps.push(...mixedSteps);
+  if (input.confusion && steps.length > 0) {
+    const [target, chosen] = [input.confusion.target, input.confusion.chosen].map((id) => wordBySurface.get(surfaceFor(input.courseId, id) ?? ""));
+    if (target && chosen) steps.push(contrastStep(input.confusion, { target, chosen }, input.seed));
+  }
 
   // ---- 4. FINALE: small match game, reinforcement only (§44) ------------
   const sessionItems = [...newItems, ...warmupItems];
@@ -637,7 +660,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
     backlogRemaining: Math.max(
       0,
       dueQueue.length -
-        warmupItems.length +
+        (warmupItems.length - lookedUp.size + dueLookedUp) +
         allListenDue.length -
         listenItems.length +
         allSpeakDue.length -

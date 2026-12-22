@@ -23,6 +23,11 @@ export const ASK_MIN_RECALL = 0.7;
 export const ASK_EVERY_SENTENCES = 8;
 export const ASK_MAX = 5;
 export const GLOSS_MAX = 8;
+/**
+ * A story must not take more than 1.3 times its plain reading time. No reader was timed: these are assumptions, a slow
+ * beginner's reading speed and generous times for a question and for a shown meaning. They bite in the shortest stories.
+ */
+export const READING_TIME = { wordsPerMinute: 100, askSeconds: 8, glossSeconds: 2, extraShare: 0.3 };
 /** A word looked up or answered in a story this recently is not asked there again: that would test the last minutes. */
 export const ASK_AGAIN_AFTER_MS = 20 * 3_600_000;
 
@@ -67,7 +72,8 @@ export function planStoryRecall(args: {
   // The first reading of a story that is still hard: no questions, the meanings help.
   const hard = unknownLexemes(story, cards).length > STORY_TARGET_MAX_UNKNOWN && !metStory(encounters, courseId, story.id);
   const asks: StoryWordSpot[] = [];
-  const max = hard ? 0 : Math.min(ASK_MAX, Math.floor(story.sentences.length / ASK_EVERY_SENTENCES));
+  const extraSeconds = (story.tokens / READING_TIME.wordsPerMinute) * 60 * READING_TIME.extraShare;
+  const max = hard ? 0 : Math.min(ASK_MAX, Math.floor(story.sentences.length / ASK_EVERY_SENTENCES), Math.floor(extraSeconds / READING_TIME.askSeconds));
   for (const { lexeme } of strong.sort((a, b) => a.recall - b.recall)) {
     if (asks.length >= max) break;
     const sentence = sentencesWith(story, lexeme).find((i) => asks.every((a) => Math.abs(a.sentence - i) >= ASK_EVERY_SENTENCES));
@@ -75,7 +81,7 @@ export function planStoryRecall(args: {
   }
   const glosses = weak
     .sort((a, b) => a.recall - b.recall)
-    .slice(0, GLOSS_MAX)
+    .slice(0, Math.min(GLOSS_MAX, Math.floor((extraSeconds - asks.length * READING_TIME.askSeconds) / READING_TIME.glossSeconds)))
     .flatMap(({ lexeme }) => sentencesWith(story, lexeme).slice(0, 1).map((sentence) => ({ sentence, lexeme })));
   const inOrder = (a: StoryWordSpot, b: StoryWordSpot) => a.sentence - b.sentence;
   return { asks: asks.sort(inOrder), glosses: glosses.sort(inOrder) };

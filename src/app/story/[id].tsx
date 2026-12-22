@@ -25,6 +25,7 @@ import { WordSheet } from "@/components/story/word-sheet";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { dayString } from "@/lib/dates";
 import { useT } from "@/lib/i18n";
+import { chosenWord } from "@/lib/learning/confusions";
 import { syllabusWords } from "@/lib/learning/daily-words";
 import { lexemeMetaFor } from "@/lib/learning/lexicon-index";
 import { exitScreen } from "@/lib/navigation";
@@ -147,7 +148,11 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
 
   const answerAsk = (ask: StoryAsk, option: number) => {
     if (answers[ask.lexeme] !== undefined) return;
-    recordAnswer(at, { sentence: ask.sentence, lexeme: ask.lexeme, correct: option === ask.exercise.correct }, recall);
+    recordAnswer(at, { sentence: ask.sentence, lexeme: ask.lexeme, correct: option === ask.exercise.correct }, {
+      sessionId: recall.sessionId,
+      openedAt: recall.openedAt,
+      chosen: chosenWord(courseId, ask.lexeme, ask.exercise, option),
+    });
     setAnswers((a) => ({ ...a, [ask.lexeme]: option }));
     // The feedback shows this sentence's translation.
     setSeenTranslations((s) => new Set(s).add(ask.sentence));

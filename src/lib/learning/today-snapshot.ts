@@ -6,15 +6,17 @@ import { bridgeFor } from "../bridge/content";
 import { heldElsewhere } from "../bridge/other-courses";
 import { listenWordClipIndex } from "../reception/content";
 import { speakExerciseIndex } from "../speech/content";
+import { lookedUpWords } from "../stories/encounters";
 import { assessmentFor, useProgress } from "../store";
 import { returning } from "../streak";
 import type { Pack } from "../types";
 
+import { confusionToContrast } from "./confusions";
 import { dailyWordCandidates, syllabusWords } from "./daily-words";
 import { composeTodayFromSnapshot, type TodayPlan, type TodayPreset } from "./today";
 
 export function todayPlanOf(
-  state: Pick<ReturnType<typeof useProgress.getState>, "activeCourseId" | "courses" | "assessmentByTarget" | "dailyNewWords" | "lastActiveDay" | "activeDays">,
+  state: Pick<ReturnType<typeof useProgress.getState>, "activeCourseId" | "courses" | "assessmentByTarget" | "dailyNewWords" | "lastActiveDay" | "activeDays" | "encounters" | "reviewLog">,
   pack: Pack,
   options: { preset: TodayPreset; speak: boolean }
 ): TodayPlan {
@@ -41,5 +43,7 @@ export function todayPlanOf(
     // P5h: a guess before a word that Hán-Việt or English already half gives away.
     bridge: bridgeFor(courseId),
     heldElsewhere: heldElsewhere(courseId),
+    lookedUp: lookedUpWords(state.encounters ?? [], courseId, course?.cards, Date.now()),
+    confusion: confusionToContrast(state.reviewLog, courseId),
   });
 }
