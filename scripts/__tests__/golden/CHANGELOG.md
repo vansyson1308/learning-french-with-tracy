@@ -2263,3 +2263,9 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/reception/de-listening.json
 - compile: changed  src/content/stories/de-stories.json
 - compile: changed  src/content/stories/de-story-assets.ts
+
+## 2026-12-22 — audio.yml de generate (all) run 51193200535
+
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/de/audio-quality.json
+- compile: changed  src/content/stories/de-stories.json
