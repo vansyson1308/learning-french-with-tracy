@@ -167,18 +167,25 @@ describe("primer screen", () => {
     expect(screen.getByText("written: bù shì → said: bú shì")).toBeOnTheScreen();
   });
 
-  test("the ko primer has no checkpoint", async () => {
-    seed("ko-en");
+  test("P4e: the ko primer ends with its 20-item Hangul checkpoint; a pass is recorded for the course", async () => {
+    seed("ko-vi");
     renderRouter("./src/app", { initialUrl: "/primer" });
-    await waitFor(() => expect(screen.getByTestId("primer-screen")).toBeOnTheScreen());
-    expect(screen.queryByTestId("primer-checkpoint")).toBeNull();
+    await waitFor(() => expect(screen.getByTestId("primer-checkpoint-start")).toBeOnTheScreen());
+    const user = userEvent.setup();
+    await user.press(screen.getByTestId("primer-checkpoint-start"));
+    for (const item of coursePrimer("ko-vi")!.checkpoint!.items) {
+      await user.press(screen.getByTestId(`primer-checkpoint-option-${item.correct}`));
+      await user.press(screen.getByTestId("primer-checkpoint-next"));
+    }
+    await waitFor(() => expect(screen.getByTestId("primer-checkpoint-passed")).toBeOnTheScreen());
+    expect(useProgress.getState().primerPassed).toEqual({ "ko-vi": true });
   });
 
-  test("ko: 14 consonants, 10 vowels and the blocks with their RR", async () => {
+  test("ko: 14 consonants, 10 vowels, 40 more letters and finals, and the blocks with their RR", async () => {
     seed("ko-en");
     renderRouter("./src/app", { initialUrl: "/primer" });
     await waitFor(() => expect(screen.getByTestId("primer-screen")).toBeOnTheScreen());
-    expect(screen.getAllByTestId(/^primer-jamo-/)).toHaveLength(24);
+    expect(screen.getAllByTestId(/^primer-jamo-/)).toHaveLength(24 + 5 + 11 + 15 + 9);
     expect(screen.getByTestId("primer-block-한")).toBeOnTheScreen();
     expect(screen.getByText("ㅎ + ㅏ + ㄴ = 한")).toBeOnTheScreen();
   });

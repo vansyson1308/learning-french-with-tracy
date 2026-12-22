@@ -40,7 +40,7 @@ describe("committed primers", () => {
     expect(validateScriptPrimers()).toEqual([]);
     for (const lang of PRIMER_LANGS) expect(validateScriptPrimerData(lang, load(lang))).toEqual([]);
   });
-  test("ja: full hiragana and katakana (46 + 25 dakuten + 33 yōon each) with っ and long vowels, and a 20-item checkpoint; zh 4 tones + neutral, 10 minimal pairs, 10 sound contrasts, 3 sandhi rules and a 20-item checkpoint; ko 14 + 10 jamo and 3 blocks", () => {
+  test("ja: full hiragana and katakana (46 + 25 dakuten + 33 yōon each) with っ and long vowels, and a 20-item checkpoint; zh 4 tones + neutral, 10 minimal pairs, 10 sound contrasts, 3 sandhi rules and a 20-item checkpoint; ko 14 + 10 jamo, 3 blocks, 5 sound sections and a 20-item checkpoint", () => {
     const ja = load("ja").sections.filter((s) => s.kind === "kanaTable") as Section<"kanaTable">[];
     const cells = (id: string) => ja.find((s) => s.id === id)!.rows.flatMap((r) => r.cells).filter((c) => c !== null).length;
     for (const script of ["hiragana", "katakana"]) {
@@ -54,8 +54,7 @@ describe("committed primers", () => {
     expect(checkpoint.items).toHaveLength(20);
     expect(checkpoint.passMark).toBe(16);
     expect(new Set(checkpoint.items.map((i) => i.kind))).toEqual(new Set(["kanaToRomaji", "soundToKana"]));
-    expect(load("ko").checkpoint).toBeUndefined();
-    const tones = section(load("zh"), "tones");
+        const tones = section(load("zh"), "tones");
     expect(tones.tones.map((t) => t.tone)).toEqual([1, 2, 3, 4, 5]);
     expect(tones.minimalPairs).toHaveLength(10);
     expect(section(load("zh"), "soundContrasts").contrasts).toHaveLength(10);
@@ -70,6 +69,13 @@ describe("committed primers", () => {
     expect(ko.consonants.map((c) => c.jamo)).toEqual(BASIC_CONSONANTS);
     expect(ko.vowels.map((v) => v.jamo)).toEqual(BASIC_VOWELS);
     expect(ko.blocks).toHaveLength(3);
+    const sounds = load("ko").sections.filter((s) => s.kind === "hangulSounds") as Section<"hangulSounds">[];
+    expect(sounds.map((s) => s.id)).toEqual(["tense-aspirated", "compound-vowels", "final-consonants", "double-finals", "sound-changes"]);
+    expect(sounds.slice(0, 4).map((s) => s.jamo?.length)).toEqual([5, 11, 15, 9]);
+    const koCheckpoint = load("ko").checkpoint!;
+    expect(koCheckpoint.items).toHaveLength(20);
+    expect(koCheckpoint.passMark).toBe(16);
+    expect(new Set(koCheckpoint.items.map((i) => i.kind))).toEqual(new Set(["hangulToRr", "soundToHangul"]));
   });
   test("compiled once per language with a D-10 review sheet listing every Vietnamese text", () => {
     const files = compileScriptPrimerFiles();
