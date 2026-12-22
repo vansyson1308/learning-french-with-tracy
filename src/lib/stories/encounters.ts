@@ -70,9 +70,22 @@ export function sentenceRanges(sentences: Iterable<number>): { from: number; to:
   return out;
 }
 
-/** The learner read this story to the end before. */
-export function metStory(log: readonly Encounter[], courseId: string, story: string): boolean {
-  return log.some((e) => e.courseId === courseId && e.story === story && e.kind === "passive-read");
+/** The learner read this story to the end before, or heard all of it. */
+export function metStory(log: readonly Encounter[], courseId: string, story: { id: string; sentences: readonly unknown[] }): boolean {
+  const heard = new Set<number>();
+  for (const e of log) {
+    if (e.courseId !== courseId || e.story !== story.id) continue;
+    if (e.kind === "passive-read") return true;
+    if (e.kind === "passive-listen") for (let i = e.from; i <= Math.min(e.to, story.sentences.length - 1); i++) heard.add(i);
+  }
+  return story.sentences.length > 0 && heard.size === story.sentences.length;
+}
+
+/** After a word was looked up, answered or read in a story, asking it sooner than this would test the last minutes. */
+export const ASK_AGAIN_AFTER_MS = 20 * 3_600_000;
+
+export function readLately(log: readonly Encounter[], courseId: string, story: string, now: number): boolean {
+  return log.some((e) => e.kind === "passive-read" && e.courseId === courseId && e.story === story && now - e.at < ASK_AGAIN_AFTER_MS);
 }
 
 /** The review an in-text answer is. The parameter type is the rule: no other encounter can be passed in. */
@@ -101,7 +114,9 @@ const LOOKED_UP_DAYS = 30;
 
 /**
  * Well-known words whose meaning was looked up in a story and that were not reviewed since: Today asks them first.
- * Looking a word up is not a failed review; it only says that the word is worth asking soon. Latest first.
+ * Looking a word up is not a failed review; it only says that the word is worth asking soon, though not within
+ * ASK_AGAIN_AFTER_MS: a right answer minutes after reading the meaning would make the word look stronger. A look-up
+ * after the word's question was answered says nothing new. Latest first.
  */
 export function lookedUpWords(log: readonly Encounter[], courseId: string, cards: Record<string, FsrsCardState> | undefined, now: number): string[] {
   const target = targetCodeOfCourse(courseId);
@@ -109,7 +124,8 @@ export function lookedUpWords(log: readonly Encounter[], courseId: string, cards
   for (let i = log.length - 1; i >= 0 && out.length < LOOKED_UP_MAX; i--) {
     const e = log[i]!;
     if (e.kind !== "gloss-tap" || targetCodeOfCourse(e.courseId) !== target || out.includes(e.lexeme)) continue;
-    if (e.at > now || now - e.at > LOOKED_UP_DAYS * 86_400_000) continue;
+    if (now - e.at < ASK_AGAIN_AFTER_MS || now - e.at > LOOKED_UP_DAYS * 86_400_000) continue;
+    if (log.some((a) => a.kind === "in-text-answer" && a.lexeme === e.lexeme && a.at <= e.at && e.at - a.at < ASK_AGAIN_AFTER_MS)) continue;
     const card = cards?.[`${e.lexeme}|recognize`];
     if (!card || card.stability < STABLE_DAYS || (card.last_review ?? 0) >= e.at) continue;
     out.push(e.lexeme);

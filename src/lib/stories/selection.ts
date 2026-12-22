@@ -58,10 +58,12 @@ export function rankStories(stories: readonly CompiledStory[], cards: Cards, now
   return picks
     .sort((a, b) => {
       if (tier[a.reason] !== tier[b.reason]) return tier[a.reason] - tier[b.reason];
+      const band = BAND_ORDER.indexOf(a.story.band) - BAND_ORDER.indexOf(b.story.band);
+      // Longer stories of a higher band hold more due words: where words are still missing, the band goes first.
+      if (a.reason === "target" && band !== 0) return band;
       if (a.due !== b.due) return b.due - a.due;
       if (a.reason === "stretch" && a.unknown.length !== b.unknown.length) return a.unknown.length - b.unknown.length;
       if (a.reason === "easy" && a.unknown.length !== b.unknown.length) return b.unknown.length - a.unknown.length;
-      const band = BAND_ORDER.indexOf(a.story.band) - BAND_ORDER.indexOf(b.story.band);
       return band !== 0 ? band : a.i - b.i;
     })
     .map(({ story, unknown, reason }) => ({ story, unknown, reason }));

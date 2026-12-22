@@ -106,7 +106,7 @@ Mỗi từ tiếng Pháp trong khóa có một mục: từ loại, giống, các
 
 **Lịch ôn theo trí nhớ của bạn.** Lịch mặc định được tính từ lịch sử ôn của rất nhiều người. Khi bạn có đủ 400 lượt ôn cách lượt trước ít nhất một ngày, nút Hồ sơ → **Chỉnh theo trí nhớ của tôi** tính một lịch từ chính lịch sử của bạn, ngay trên máy, trong khoảng hai giây. App chỉ dùng lịch đó nếu nó đoán đúng hơn rõ rệt so với lịch mặc định trên những lượt ôn gần nhất được để riêng ra kiểm tra, và lịch riêng không bao giờ lệch xa lịch mặc định. Các lượt ôn đã xếp vẫn giữ ngày. Nếu app giữ lịch mặc định, bạn có thể thử lại sau khi ôn thêm. **Dùng lại lịch mặc định** để bỏ lịch riêng: từ nào lịch mặc định hỏi sớm hơn thì được dời lên ngày sớm hơn đó. Mỗi ngôn ngữ có một lịch.
 
-**Câu ví dụ khác.** Từ đang học vẫn đi với câu bạn đã học cùng nó. Khi app ước tính bạn nhớ được từ đó ba tuần trở lên, phần giải thích sau câu trả lời sẽ đổi sang câu khác lấy từ truyện, và chỉ lấy câu mà bạn đã biết mọi từ còn lại.
+**Câu ví dụ khác.** Từ đang học vẫn đi với câu bạn đã học cùng nó. Khi app ước tính bạn nhớ được từ đó ba tuần trở lên, phần giải thích sau câu trả lời sẽ đổi sang câu khác lấy từ truyện, và chỉ lấy câu mà bạn đã biết mọi từ khác có trong danh sách từ của khoá. Tên riêng và vài từ nhỏ ngoài danh sách vẫn có thể xuất hiện.
 
 **Hai từ hay nhầm.** Nếu bạn hai lần chọn cùng một từ sai và hai từ viết gần giống nhau (tiếng Đức *Wein* và *Bein*), phiên Hôm nay có thêm một câu đặt hai từ cạnh nhau. Đây là câu luyện tập, không đổi ngày ôn.
 

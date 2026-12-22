@@ -1,11 +1,13 @@
 /**
  * P5i: words the learner takes for each other. The review log notes which wrong option was chosen; when the same wrong
  * word was chosen for a target twice and the two LOOK alike, one exercise puts them side by side. Contrast helps with
- * words that look alike and was not shown to help with words alike in meaning (EVIDENCE E23), so only the spelling counts here.
+ * words that look alike and was not shown to help with words alike in meaning (EVIDENCE E23), so only the spelling counts here. A pair that
+ * shares a meaning is left out, because both answers would be right.
  */
 import { memoByCourse } from "../content-registry";
 import { hashSeed, seededRng } from "../review-builder";
 import type { ExerciseStep } from "../session/types";
+import { shareSense } from "../stories/sense";
 import type { Exercise, Word } from "../types";
 
 import { parseCardKey } from "./card-key";
@@ -40,20 +42,19 @@ function distance(a: readonly string[], b: readonly string[]): number {
 const HAN = /\p{Script=Han}/u;
 const units = (s: string) => [...s.toLowerCase().normalize("NFC")].flatMap((c) => (/[가-힣]/.test(c) ? [...c.normalize("NFD")] : [c]));
 
-/** Two written words look alike: one letter apart, two fifths of the letters at most, or a shared Chinese character. */
+/** Two written words look alike: one letter apart, a third of the letters at most, or half of their Chinese characters shared. */
 export function looksAlike(a: string, b: string): boolean {
   if (a === b || !a || !b) return false;
-  if ([...a].some((c) => HAN.test(c) && b.includes(c))) return true;
-  if (HAN.test(a) || HAN.test(b)) return false;
+  if (HAN.test(a) || HAN.test(b)) return [...a].filter((c) => HAN.test(c) && b.includes(c)).length >= Math.max([...a].length, [...b].length) / 2;
   const [x, y] = [units(a), units(b)];
   const longest = Math.max(x.length, y.length);
   const d = distance(x, y);
-  return longest >= 2 && (d === 1 || d / longest <= 0.4);
+  return longest >= 2 && (d === 1 || d / longest <= 1 / 3);
 }
 
 function lexemesLookAlike(courseId: string, a: string, b: string): boolean {
   const [x, y] = [lexemeMetaFor(courseId, a), lexemeMetaFor(courseId, b)];
-  return x !== undefined && y !== undefined && x.gloss !== y.gloss && looksAlike(x.lookupForm, y.lookupForm);
+  return x !== undefined && y !== undefined && !shareSense(x.gloss, y.gloss) && looksAlike(x.lookupForm, y.lookupForm);
 }
 
 /**

@@ -14,6 +14,8 @@ export type StoryPlaybackState = {
   playing: boolean;
   /** The whole story played through at least once. */
   finishedOnce: boolean;
+  /** Playback stopped by itself after this sentence, for its question; a pause of the learner never sets it. */
+  waitsAfter?: number;
 };
 
 export type StoryPlaybackEvent =
@@ -32,9 +34,9 @@ export function storyPlaybackReducer(count: number, stops: ReadonlySet<number> =
     if (count <= 0) return state;
     switch (event.type) {
       case "play":
-        return { ...state, index: state.index ?? 0, playing: true };
+        return { ...state, index: state.index ?? 0, playing: true, waitsAfter: undefined };
       case "playFrom":
-        return event.index >= 0 && event.index < count ? { ...state, index: event.index, playing: true } : state;
+        return event.index >= 0 && event.index < count ? { ...state, index: event.index, playing: true, waitsAfter: undefined } : state;
       case "pause":
       case "appBackground":
         return state.playing ? { ...state, playing: false } : state;
@@ -42,7 +44,7 @@ export function storyPlaybackReducer(count: number, stops: ReadonlySet<number> =
         if (state.index === null || !state.playing) return state;
         const next = state.index + 1;
         if (next >= count) return { index: null, playing: false, finishedOnce: true };
-        return stops.has(state.index) ? { ...state, index: next, playing: false } : { ...state, index: next };
+        return stops.has(state.index) ? { ...state, index: next, playing: false, waitsAfter: state.index } : { ...state, index: next };
       }
     }
   };

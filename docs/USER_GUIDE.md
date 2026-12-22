@@ -106,7 +106,7 @@ The app schedules review with a spaced-repetition algorithm (FSRS). Every word, 
 
 **A schedule fitted to you.** The default schedule comes from the review histories of many people. Once you have 400 reviews made at least a day after the one before, Profile → **Fit to my memory** works out a schedule from your own history, on your device, in about two seconds. The app keeps it only if it predicts your latest reviews, set aside as a check, clearly better than the default, and it never moves far from the default. Reviews already planned keep their dates. If the default stays, you can ask again after some more reviews. **Back to the default schedule** undoes it: words the default schedule would ask sooner move to that earlier day. Each language has its own.
 
-**Other sentences.** A word you are learning keeps the sentence you learned it with. Once the app estimates that you remember it for three weeks or more, the panel after an answer changes to other sentences from the stories, and only those in which you know every other word.
+**Other sentences.** A word you are learning keeps the sentence you learned it with. Once the app estimates that you remember it for three weeks or more, the panel after an answer changes to other sentences from the stories, and only those in which you know every other word of the course's list. Names and small words outside that list may appear.
 
 **Two words mixed up.** If you choose the same wrong word twice and the two words look alike (German *Wein* and *Bein*), one more question in Today puts them side by side. It is practice and does not change any review date.
 
