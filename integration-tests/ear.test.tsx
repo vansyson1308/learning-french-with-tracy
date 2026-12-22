@@ -208,6 +208,8 @@ test("Today names a contrast after a check said so, on one day a week", async ()
   screen.unmount();
   open("/today", { [ID]: weak });
   const yesterday = new Date(now - DAY);
-  act(() => useProgress.setState({ ear: { ...shown, suggestedDay: `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}` } }));
+  act(() => {
+    useProgress.setState({ ear: { ...shown, suggestedDay: `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}` } });
+  });
   await waitFor(() => expect(screen.queryByTestId("today-ear")).toBeNull());
 });

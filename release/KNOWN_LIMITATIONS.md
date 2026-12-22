@@ -473,3 +473,18 @@ itself.
 - The schedule goes on as usual, and it asks well-remembered words later. That makes the two groups look more alike than they are, so a real difference can be missed. The screen shows after how many days each group was asked again.
 - The words of different languages are mixed in one trial. A trial says nothing about another learner.
 - Nobody has run a trial to its end yet.
+
+## Ear lab (P5g, 2026-12-22)
+
+- **No course shows it yet.** It appears for a language once its clips are committed: Korean needs the recordings of people, English, Mandarin and Japanese the run with synthetic voices.
+- English, Mandarin and Japanese use synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
+- Japanese holds out one woman and no man: the voice model has one Japanese man, and he is needed in training. The result screen says so ("nữ: 1, nam: 0").
+- Which clips a speech recogniser heard as neither of the two words is in `content/reports/ear-lab.json`; those clips stay. No person has listened to the synthetic clips.
+- French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
+- Japanese pitch accent is left out: the voices are not told the accent of a word.
+- A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The rule "better" can still be wrong in about 1 of 20 checks of a learner who did not improve.
+- The check before training comes after the explanation, so what the explanation alone changed is not in "before and after". The checks are the same each time; the app never plays their clips in training, but a learner can remember them.
+- Many wrong options in Korean are spellings and not words. Questions whose wrong option is a real word come first.
+- A session ends when the app is closed by the system; nothing of it is kept then.
+- With TalkBack the options are read by the phone's own voice, in its language. It says the spelling, not which one is right, but the task is about sound and spelling together, so it is harder that way. Not tried on a device.
+- The explanations were written by AI and have not been reviewed by a phonetician or a teacher.
