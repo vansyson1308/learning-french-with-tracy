@@ -203,7 +203,7 @@ export function foldKoreanDigits(text: string): string {
 }
 
 /** Counters that take native numbers (개월 is sino and excluded; 번 is both and left alone). */
-const NATIVE_COUNTER = /(^|[^0-9])([1-9][0-9]?) ?(시간|마리|사람|그릇|송이|켤레|군데|개(?!월)|명|살|시|잔|권|병|장|대|벌)/g;
+const NATIVE_COUNTER = /(^|[^0-9])([1-9][0-9]?) ?(시간|마리|사람|그릇|송이|켤레|군데|개(?!월)|명|살|시|잔|권|병|장|대|벌|봉지)/g;
 
 /** 1개 → 한 개, 3시 → 세 시, 20살 → 스무 살 (digits before native counters, as spoken). */
 export function koreanNativeCounters(text: string): string {
@@ -328,7 +328,7 @@ const NEGATION: NegationRules = {
 const SINO_WORD = /^(?=.*[십백천만])(?:(?:[일이삼사오육칠팔구]?천)?(?:[일이삼사오육칠팔구]?백)?(?:[일이삼사오육칠팔구]?십)?[일이삼사오육칠팔구]?만)?(?:[일이삼사오육칠팔구]?천)?(?:[일이삼사오육칠팔구]?백)?(?:[일이삼사오육칠팔구]?십)?[일이삼사오육칠팔구]?/;
 const SINO_COUNTER = /^(?:원|년|월|일|분|번|층|호|주|개월|세|도|초|인분|퍼센트|킬로|동|과|쪽|학년)/;
 const NATIVE_WORD = /^(?:열|스물|스무|서른|마흔|쉰|예순|일흔|여든|아흔)(?:하나|둘|셋|넷|한|두|세|네|다섯|여섯|일곱|여덟|아홉)?/;
-const NATIVE_COUNTER_WORD = /^(?:시|시간|살|개|명|사람|분|마리|잔|병|장|권|대|번|벌|켤레|송이|그릇|군데|달)/;
+const NATIVE_COUNTER_WORD = /^(?:시|시간|살|개|명|사람|분|마리|잔|병|장|권|대|번|벌|켤레|송이|그릇|봉지|군데|달)/;
 
 /** The number a chunk (text between spaces) opens with, when the rest is nothing, a counter or the copula; "" when none. */
 function leadingNumber(chunk: string, afterMonth: boolean, next: string): string {

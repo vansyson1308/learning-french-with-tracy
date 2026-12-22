@@ -269,7 +269,7 @@ NEEDS_FINAL = {"은": True, "는": False, "이": True, "가": False, "을": True
 COPULA = {"이에요": True, "예요": False, "이었어요": True, "였어요": False, "이세요": True, "세요": False, "입니다": None, "입니까": None,
           "이었습니다": True, "였습니다": False, "이고": None, "고": False, "이지만": None, "지만": False, "일": None, "인": None,
           "이에요?": True, "예요?": False, "이야": True, "야": False}
-NATIVE_COUNTERS = {"시", "명", "살", "개", "병", "잔", "장", "권", "마리", "대", "시간", "그릇", "사람", "달"}
+NATIVE_COUNTERS = {"시", "명", "살", "개", "봉지", "병", "잔", "장", "권", "마리", "대", "시간", "그릇", "사람", "달"}
 SINO_COUNTERS = {"원", "층", "월", "년", "호선", "인분", "일"}
 SINO_NUM = re.compile(r"^[일이삼사오육칠팔구십백천만]+$")
 SINO_COUNTED = re.compile(r"^[일이삼사오육칠팔구십백천만]+(?:월|일|년|층|원|분|번|호선|인분)$")
@@ -291,7 +291,7 @@ def load_lexicon(root):
 # never to the check of a text the course itself shows (Index.problems).
 ANSWER_ONLY = [
     ("이분", "pronoun"), ("그분", "pronoun"), ("저분", "pronoun"), ("전화기", "noun"), ("메뉴판", "noun"), ("기차역", "noun"), ("지하철역", "noun"),
-    ("전철", "noun"), ("연세", "noun"), ("송금", "noun"), ("결제", "noun"), ("분실", "noun"), ("회사 직원", "noun"), ("직원", "noun"),
+    ("전철", "noun"), ("연세", "noun"), ("요새", "noun"), ("송금", "noun"), ("결제", "noun"), ("분실", "noun"), ("회사 직원", "noun"), ("직원", "noun"),
     ("치우다", "verb"), ("정리하다", "verb"), ("분실하다", "verb"), ("직진하다", "verb"), ("좌회전하다", "verb"), ("우회전하다", "verb"),
     ("송금하다", "verb"), ("결제하다", "verb"), ("주의하다", "verb"), ("이해하다", "verb"), ("부치다", "verb"), ("다녀오다", "verb"),
     ("전화드리다", "verb"), ("뵈다", "verb"), ("들어오다", "verb"), ("봉지", "noun"), ("죄송하다", "adjective"), ("미안하다", "adjective"), ("잃다", "verb"), ("걸다", "verb"), ("보이다", "verb"),
@@ -302,7 +302,7 @@ ANSWER_ONLY = [
 
 # Endings the course does not teach yet and a learner may type: -겠습니다, -겠어요, -(으)ㄴ데(요) / -는데(요), -네요.
 ANSWER_FORMS = {"걸": "noun", "건": "noun", "이게": "noun", "이건": "noun", "보여": "aeo", "갔다": "connective", "되십니까": "formal", "되세요": "haeyo",
-                "주시겠어요": "haeyo", "주시겠습니까": "formal", "봬요": "haeyo", "뵈어요": "haeyo", "뵐게요": "haeyo", "뵙겠습니다": "formal", "남이라고": "connective", "남인데요": "haeyo"}
+                "주시겠어요": "haeyo", "주시겠습니까": "formal", "봬요": "haeyo", "뵈어요": "haeyo", "뵐게요": "haeyo", "뵙겠습니다": "formal", "남이라고": "connective", "남인데요": "haeyo", "살이십니까": "formal"}
 
 
 def _answer_forms(lemma, adjective):
@@ -729,7 +729,7 @@ def _subject_forms(vi, ko, index):
     out = []
     v = vi.strip().lstrip("\"“")
     toks = ko.split(" ")
-    states_i = bool(re.match(r"^(?:Tôi|Em|Mình)\b", v)) or bool(re.search(r"[.,!?:] (?:Tôi|tôi) ", v))
+    states_i = bool(re.match(r"^(?:(?:Ngày mai|Mai|Hôm nay|Hôm qua|Tuần này|Tuần sau|Tuần trước|Cuối tuần|Chủ nhật|Buổi (?:sáng|trưa|chiều|tối)|Dạo này|Bây giờ|Tối nay) (?:này )?)?(?:[Tt]ôi|Em|Mình)\b", v)) or bool(re.search(r"[.,!?:] (?:Tôi|tôi) ", v))
     if toks and toks[0] in ("저는", "제가") and len(toks) > 1:
         out.append(" ".join(toks[1:]))
     if toks and toks[0] in ("우리는", "저희는") and len(toks) > 1:
@@ -836,7 +836,7 @@ def _predicate_start(toks, index):
     if last not in index.forms and not index.copula_ok(last) == "" and last != "주세요":
         return None
     i = n - 1
-    if last in GRAMMAR and i > 0:
+    if last in GRAMMAR and i > 0 and (last not in ("있어요", "있었어요") or re.search(r"(고|수|수가)$", toks[i - 1])):
         i -= 1
     elif last == "주세요" and i > 0 and index.forms.get(toks[i - 1], ("", ""))[1] == "aeo":
         i -= 1

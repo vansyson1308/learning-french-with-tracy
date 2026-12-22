@@ -226,7 +226,7 @@ MOTION = re.compile(r"^(가요|가세요|갈|갔|와요|와|왔|올|들어가|�
 TIME_NO_E = ("오늘", "내일", "어제", "지금", "매일", "요즘")
 
 
-def particle_rules(eid, text):
+def particle_rules(eid, text, accepted=False):
     toks = INDEX.tokens(text)
     for a, b in zip(toks, toks[1:]):
         if a.endswith("에서") and re.match(r"^(있|없|계세요)", b):
@@ -238,7 +238,7 @@ def particle_rules(eid, text):
         if a.endswith("에") and not a.endswith("에게") and INDEX.nounish(a[:-1]) and b.startswith(ACTION_STEMS) and not a[:-1] in ("아침", "점심", "저녁", "밤", "오전", "오후", "주말"):
             if not re.search(r"(시|분|반|요일|월|일|년|주|후|전|때)에$", a):
                 flag(eid, "e-action", f"{text!r}: {a} {b}: the place of an action takes 에서")
-        if a in [w + "에" for w in TIME_NO_E]:
+        if a in [w + "에" for w in TIME_NO_E] and not (accepted and a == "요즘에"):  # 요즘에 is said; the course models 요즘
             flag(eid, "time-e", f"{text!r}: {a}: {a[:-1]} takes no 에")
         if re.search(r"[을를]$", a) and INDEX.nounish(a[:-1]) and a[:-1] not in ("길", "휴가") and MOTION.match(b):
             flag(eid, "motion-eul", f"{text!r}: {a} {b}: a destination takes 에")
@@ -458,7 +458,7 @@ for r in records:
         # 반말 recognition: unit k marks its exercises with a "(Nói thân mật" prompt option set (plain=True in the generator)
         plain_ok = e["type"] == "select" and e["mode"] == "targetToNative" and all("Nói thân mật" in o["text"] for o in e["options"])
         for text in key_texts(e):
-            particle_rules(eid, text)
+            particle_rules(eid, text, accepted=text in answers_of(e))
             for p in INDEX.problems(text, answer=text in answers_of(e)):
                 flag(eid, "word" if "is not a lexicon word" in p else "number" if "counts with" in p or "before a counter" in p else "particle", p)
         ambiguity(eid, e)
@@ -490,7 +490,7 @@ for bank, exercises in BANKS.items():
             flag(eid, "duplicate", f"repeats {seen[payload]}")
         seen[payload] = eid
         for text in key_texts(e):
-            particle_rules(eid, text)
+            particle_rules(eid, text, accepted=text in answers_of(e))
             for p in INDEX.problems(text, answer=text in answers_of(e)):
                 flag(eid, "word" if "is not a lexicon word" in p else "number" if "counts with" in p or "before a counter" in p else "particle", p)
         ambiguity(eid, e)
