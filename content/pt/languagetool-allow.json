@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "language": "pt-BR",
+  "disabledRules": [
+    {
+      "rule": "PORTUGUESE_WORD_REPEAT_BEGINNING_RULE",
+      "reason": "A style rule about three sentences in a row that begin with the same word; the strings of a course are checked in batches of unrelated short answers, where it fires on nearly all of them."
+    }
+  ],
+  "allow": [
+    {
+      "rule": "ABREVIATIONS_PUNCTUATION",
+      "match": "minh",
+      "reason": "the given name Minh in lower case in a grading key"
+    },
+    {
+      "rule": "AO90_MONTHS_CASING",
+      "match": "Mai",
+      "reason": "Mai is a person, not a month"
+    },
+    {
+      "rule": "A_WORD",
+      "match": "a lan",
+      "reason": "the article before a woman named Lan"
+    },
+    {
+      "rule": "CONCORDANCIA_DAR_HORAS",
+      "match": "vai",
+      "reason": "vai dar nove horas: usual speech, accepted and never a model"
+    },
+    {
+      "rule": "CRASE_CONFUSION",
+      "match": "à uma",
+      "reason": "à uma: the hour one takes the article and the accent (card time-money)"
+    },
+    {
+      "rule": "CRASE_CONFUSION_2",
+      "match": "visita a",
+      "reason": "visitar takes a direct object, so a avó has no accent"
+    },
+    {
+      "rule": "DUZENTAS_GRAMAS_NUMERAL",
+      "match": "quinhentas gramas",
+      "reason": "quinhentas gramas: common speech, accepted; the model is meio quilo"
+    },
+    {
+      "rule": "FORMAL_PRA_PARA",
+      "match": "Pra",
+      "reason": "pra for para: everyday Brazilian speech, accepted and never a model"
+    },
+    {
+      "rule": "FORMAL_PRA_PARA",
+      "match": "pra",
+      "reason": "pra for para: everyday Brazilian speech, accepted and never a model"
+    },
+    {
+      "rule": "FORMAL_PRA_PARA",
+      "match": "pro",
+      "reason": "pra for para: everyday Brazilian speech, accepted and never a model"
+    },
+    {
+      "rule": "GENERAL_GENDER_AGREEMENT_ERRORS",
+      "match": "Uma t-shirt",
+      "reason": "a t-shirt is feminine in Portugal; accepted from a learner, never a model"
+    },
+    {
+      "rule": "GENERAL_GENDER_AGREEMENT_ERRORS",
+      "match": "um hora",
+      "reason": "deliberate wrong option (the answer is \"É uma hora\")"
+    },
+    {
+      "rule": "GENERAL_GENDER_AGREEMENT_ERRORS",
+      "match": "uma t-shirt",
+      "reason": "a t-shirt is feminine in Portugal; accepted from a learner, never a model"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um quarto",
+      "reason": "refused key: a quarter past, a time the learner was not given"
+    },
+    {
+      "rule": "GENERAL_VERB_AGREEMENT_ERRORS",
+      "match": "Tu pode",
+      "reason": "tu with the verb of você, usual speech in parts of Brazil; accepted, never a model (VARIETY.md)"
+    },
+    {
+      "rule": "GENERAL_VERB_AGREEMENT_ERRORS",
+      "match": "Tu poderia",
+      "reason": "tu with the verb of você, usual speech in parts of Brazil; accepted, never a model (VARIETY.md)"
+    },
+    {
+      "rule": "GENERAL_VERB_AGREEMENT_ERRORS",
+      "match": "Tu vira",
+      "reason": "tu with the verb of você, usual speech in parts of Brazil; accepted, never a model (VARIETY.md)"
+    },
+    {
+      "rule": "GENERAL_VERB_AGREEMENT_ERRORS",
+      "match": "tu poderia",
+      "reason": "tu with the verb of você, usual speech in parts of Brazil; accepted, never a model (VARIETY.md)"
+    },
+    {
+      "rule": "HOMONYM_VIAGEM_2",
+      "match": "viagem",
+      "reason": "the noun viagem alone, in an article exercise"
+    },
+    {
+      "rule": "INTERJECTIONS_PUNTUATION",
+      "match": "bem.",
+      "reason": "a calm greeting or remark ends with a full stop"
+    },
+    {
+      "rule": "INTERJECTIONS_PUNTUATION",
+      "match": "dia.",
+      "reason": "a calm greeting or remark ends with a full stop"
+    },
+    {
+      "rule": "INTERJECTIONS_PUNTUATION",
+      "match": "tarde.",
+      "reason": "a calm greeting or remark ends with a full stop"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Hoa",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Huế",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Vietnam",
+      "reason": "the international spelling of Vietnã, accepted and never a model"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "acúcar",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "ana",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "assúcar",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "açucár",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "coraçao",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "curitiba",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "doenta",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "hanói",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "hoa",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "hoteles",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "hotels",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "hotéus",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "lan",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "lojes",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "nam",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "nang",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "phút",
+      "reason": "the Vietnamese word for minute on a fact card, not Portuguese"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "páo",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "saigon",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "vietnam",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "wifi",
+      "reason": "the spelling many Brazilians type for wi-fi, accepted"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "é lan",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR_DIALECT",
+      "match": "Vietname",
+      "reason": "Portugal's word, accepted from a learner and never shown as a model"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR_DIALECT",
+      "match": "dezasseis",
+      "reason": "Portugal's word, accepted from a learner and never shown as a model"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR_DIALECT",
+      "match": "vietname",
+      "reason": "Portugal's word, accepted from a learner and never shown as a model"
+    },
+    {
+      "rule": "NUMBER_ABREVIATION",
+      "match": "nº",
+      "reason": "the address as a learner types it; a grading key"
+    },
+    {
+      "rule": "PT_BR_SIMPLE_REPLACE_AUTOCARRO",
+      "match": "autocarro",
+      "reason": "Portugal's word, accepted from a learner and never shown as a model"
+    },
+    {
+      "rule": "PT_BR_SIMPLE_REPLACE_CASA_DE_BANHO",
+      "match": "casa de banho",
+      "reason": "a word of Portugal in the lexicon, marked variety: portugal and shown only to be recognised"
+    },
+    {
+      "rule": "PT_BR_SIMPLE_REPLACE_COMBOIO",
+      "match": "comboio",
+      "reason": "Portugal's word, accepted from a learner and never shown as a model"
+    },
+    {
+      "rule": "PT_BR_SIMPLE_REPLACE_DESPORTO",
+      "match": "desporto",
+      "reason": "a word of Portugal in the lexicon, marked variety: portugal and shown only to be recognised"
+    },
+    {
+      "rule": "PT_BR_SIMPLE_REPLACE_PEQUENO_ALMOÇO",
+      "match": "pequeno-almoço",
+      "reason": "a word of Portugal in the lexicon, marked variety: portugal and shown only to be recognised"
+    },
+    {
+      "rule": "PT_BR_SIMPLE_REPLACE_TALHO",
+      "match": "talho",
+      "reason": "a word of Portugal in the lexicon, marked variety: portugal and shown only to be recognised"
+    },
+    {
+      "rule": "PT_BR_SIMPLE_REPLACE_TELEMÓVEL",
+      "match": "telemóvel",
+      "reason": "a word of Portugal in the lexicon, marked variety: portugal and shown only to be recognised"
+    },
+    {
+      "rule": "PT_COMPOUNDS_POST_REFORM_QUARTA_FEIRA",
+      "match": "quarta feira",
+      "reason": "weekday without its hyphen, as a learner types it or a recogniser writes it; a grading key"
+    },
+    {
+      "rule": "PT_COMPOUNDS_POST_REFORM_QUINTA_FEIRA",
+      "match": "quinta feira",
+      "reason": "weekday without its hyphen, as a learner types it or a recogniser writes it; a grading key"
+    },
+    {
+      "rule": "PT_COMPOUNDS_POST_REFORM_SEGUNDA_FEIRA",
+      "match": "segunda feira",
+      "reason": "weekday without its hyphen, as a learner types it or a recogniser writes it; a grading key"
+    },
+    {
+      "rule": "PT_COMPOUNDS_POST_REFORM_SEXTA_FEIRA",
+      "match": "sexta feira",
+      "reason": "weekday without its hyphen, as a learner types it or a recogniser writes it; a grading key"
+    },
+    {
+      "rule": "PT_COMPOUNDS_POST_REFORM_TERÇA_FEIRA",
+      "match": "terça feira",
+      "reason": "weekday without its hyphen, as a learner types it or a recogniser writes it; a grading key"
+    },
+    {
+      "rule": "PT_SIMPLE_REPLACE_ORTHOGRAPHY_CAO",
+      "match": "Cao",
+      "reason": "the Vietnamese family name Cao"
+    },
+    {
+      "rule": "PT_SIMPLE_REPLACE_ORTHOGRAPHY_CAO",
+      "match": "cao",
+      "reason": "the Vietnamese family name Cao"
+    },
+    {
+      "rule": "PT_SIMPLE_REPLACE_ORTHOGRAPHY_PAO",
+      "match": "pao",
+      "reason": "deliberate wrong option of a spelling or form exercise"
+    },
+    {
+      "rule": "PT_WORDINESS_REPLACE_AINDA_ESTÁ",
+      "match": "ainda está",
+      "reason": "a style hint; ainda is the word the sentence teaches"
+    },
+    {
+      "rule": "PT_WORDINESS_REPLACE_MUITO_BOM",
+      "match": "muito bom",
+      "reason": "a style hint; muito bom is right and accepted"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "Obrigada",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "Obrigado",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "abraço",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "abraços",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "agradecido",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "atenciosamente",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "beijo",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "beijos",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "cordialmente",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "obrigada",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "obrigado",
+      "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "SPECIAL_COMPARATIVES",
+      "match": "mais bom",
+      "reason": "Até mais, bom fim de semana typed without its comma"
+    },
+    {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "match": "até",
+      "reason": "a typed alternative written in lower case; grading folds case"
+    },
+    {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "match": "bom",
+      "reason": "a typed alternative written in lower case; grading folds case"
+    },
+    {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "match": "estou",
+      "reason": "a typed alternative written in lower case; grading folds case"
+    },
+    {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "match": "jantar",
+      "reason": "a typed alternative written in lower case; grading folds case"
+    },
+    {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "match": "pode",
+      "reason": "a typed alternative written in lower case; grading folds case"
+    },
+    {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "match": "poderia",
+      "reason": "a typed alternative written in lower case; grading folds case"
+    },
+    {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "match": "vou",
+      "reason": "a typed alternative written in lower case; grading folds case"
+    },
+    {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "match": "ótimo",
+      "reason": "a typed alternative written in lower case; grading folds case"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "Por favor",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "Quero sim",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "Sim",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "Vivo sim",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "morando sim",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "moro sim",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "obrigada",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "quero sim",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    }
+  ]
+}

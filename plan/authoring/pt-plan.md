@@ -1,6 +1,6 @@
 # P3d(pt) — variety decision and working notes
 
-## Status (2026-12-22, after session 3)
+## Status (2026-12-22, after session 4)
 
 Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or compiled, and there is no audio. Rebuild with `bash content/pt/_drafts/_generators/pt-pipeline.sh` (two runs are byte-identical).
 
@@ -10,26 +10,27 @@ Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or 
 | Objectives | 35 (14 required for the estimate), claim policy, attainment, RESEARCH.md | `pt-objectives.py`, `pt-policy.py` |
 | Units | 6 sections, 27 units, 108 lessons, guidebooks in Vietnamese; syllabus of 864 A1 lexemes by unit | `pt-units.py` |
 | Concept cards | 20 cards, each shown by a lesson; 36 paradigm tables | `pt-concepts.py` |
-| Lessons | 108 lessons, 1,307 exercises. All 864 A1 lexemes are taught, with their meaning shown, and met at least twice | `pt_lesson_lib.py`, `pt_text.py`, `pt-lessons-s1…s6.py`; proof and gate: `pt-lessons-check.py` |
+| Lessons | 108 lessons, 1,308 exercises. All 864 A1 lexemes are taught, with their meaning shown, and met at least twice | `pt_lesson_lib.py`, `pt_text.py`, `pt-lessons-s1…s6.py`; proof and gate: `pt-lessons-check.py` |
 | Reception and production | 17 readings, 234 clips, 56 speech items, 33 writing tasks, 18 conversations | `pt-reception-s3.py`, `pt-speech-s4.py`, `pt-writing-s5.py`, `pt-scenarios-s6.py`, `pt-assessment.py` |
 | Checkpoints and placement | 6 checkpoints and the capstone, two forms each; 25 placement items in 4 stages | `pt-assessment.py` |
-| Answers | 3,205 right and wrong answers of every graded type, run through the app's graders | `_drafts/review/answers/*.jsonl`, `scripts/__tests__/pt-answers.test.ts` |
+| Answers | 5,819 right and wrong answers of every graded type, run through the app's graders | `_drafts/review/answers/*.jsonl`, `scripts/__tests__/pt-answers.test.ts` |
 
 `course-draft validate --target pt` lists 1,136 errors and only promotion can clear them: 901 clips without audio, 234 generated files that do not exist yet, and no `pt-vi` entry in `release/KNOWN_LIMITATIONS.md`.
 
-**Review (D-10), first pass done.** 311 findings in `content/pt/_drafts/review/findings/` (answer keys of sections 1 to 6 and of the checks; language of the teaching layers and of the lessons), one decision each in `review/decisions/`, the corrected answers in `review/answers/`.
+**Review (D-10): two answers passes and a language recheck done.** 460 findings in `content/pt/_drafts/review/findings/`, one decision each in `review/decisions/`. A script checked every decision marked fixed against the staged pack; the ones that had claimed too much carry a "correction".
 
-**Next step: a second answers pass**, on what changed most and nobody else has read yet:
-- *The rules in `pt_text.py` and what they generate.* Request frames (`_requests`), a question word at the end, *só* before or after the verb, the progressive, time phrases that move, *fim / final de semana*. Read a new sample of about 200 alternatives (`alternatives` of the typed items) for wrong word order and for tense shifts that change the meaning (*O jantar estava ótimo* for *está*).
-- *Lists that reach the cap.* The list of an item stops at 200; a right form can fall out of the end. The longest are *Um copo de água*, *A prova é muito fácil*, *Estou com dor no corpo*, *Quero o recibo*.
-- *Concepts and refusals of speech items and conversations.* All production items and steps have them now. A transcript has no comma, so *não moro longe* may be yes or no: only *eu não …* is refused. Try polite refusals, answers in two sentences and *não* at the start.
-- *Writing slots:* a slot said twice in different words counts as stuffing unless it is `repeatable`; try natural messages of two or three sentences.
-- *Portugal's words that mean something else in Brazil* (bilhete, renda, empregado, rapariga, ementa): accepted only for a typed answer against the Brazilian key.
+What the second answers pass settled:
+- *Tense.* Vietnamese marks none, so the prompt does (*thường, sẽ, đang, đã*). An unmarked prompt is present; the past is accepted only for one thing just experienced (*O jantar foi ótimo*).
+- *Negation without commas.* A transcript has none; `NegationRules.clauseStarts` (set only in `src/lib/languages/pt.ts`) opens a new clause at a finite verb, a question word or a polite word.
+- *Figures.* `figuresToWords` counts *1 maçã*, *R$ 10*, *às 9h* for the words of the key, except where the key is only a number.
+- *Floors.* A floor is named by the number on the sign: *segundo andar* (2º) = *tầng hai*.
 
-A language reader should look again at the lexicon examples and glosses changed after `l1-teach` and `l1-lessons` (*này* for a definite noun, *tomar café* as *ăn sáng*), and at every `NOT-IN-POOL` row of `_drafts/lexicon/REPORT.md`.
+*Regression cases.* `review/answers/a2-answers.jsonl` holds the reviewer's tried answers that are not in another file (2,614, 632 of them wrong), with the 13 wrong answers that were accepted. Left out are about 280 "right" ones that stay refused: another word or meaning (*mochila, blusa, tênis* for *bolsa, camiseta, sapato*), an article on a mass noun (*bebo o leite*), a missing or added detail (*muito* where the prompt says *lắm*, *de manhã* where it does not), forms a teacher would correct (*é quase nove horas*), and rows whose label looks wrong (*não tenho três irmãos*). The past tense for a prompt now marked *sẽ* or *thường* is kept as a wrong answer.
+
+**Next step: the independent audit** on `content/pt/_drafts/review/audit-sample.jsonl` (`audit-sample.py`, seed 20261222): 10 % of the graded and of the language lines that no pass named, and 30 fixed P0/P1 findings. More than 2 % P0/P1 means another pass. Then `content/pt/REVIEW-AI.md`.
 
 After that:
-1. `content/pt/languagetool-allow.json`, a LanguageTool run over the lessons, and a pt-vi line in the CI job `languagetool`.
+1. At promotion, the CI job `languagetool` needs one step: `bun scripts/languagetool.ts --course pt-vi --server http://localhost:8081`. It cannot be added before, because the script reads `content/courses/pt-vi.json`. `content/pt/languagetool-allow.json` is ready (96 allowances, each with a reason; one rule off). LanguageTool 6.6 ran here on a copy of the tree with the staged pack in place: 8,960 strings, 627 matches, all covered, none of them an error in a model sentence. It costs about 13 minutes on two threads; the job has 30 for all courses, so raise its timeout or give pt its own job.
 2. Audio with `pm_alex` and `pf_dora`, and its audit.
 3. The stories and the ACESSO track, if the course is to have them at promotion.
 4. Promotion: `release/KNOWN_LIMITATIONS.md`, the migration below, goldens.
