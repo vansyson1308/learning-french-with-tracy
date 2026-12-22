@@ -612,8 +612,7 @@
       "attribution": "Course audio for zh-en synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zm_yunjian.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
       "covers": [
         "assets/audio/zh/",
-        "content/audio/model-cards/zh/kokoro-zm_yunjian.card.txt",
-        "assets/audio/zh-ear/"
+        "content/audio/model-cards/zh/kokoro-zm_yunjian.card.txt"
       ]
     },
     {
@@ -796,90 +795,6 @@
       "covers": [
         "assets/audio/en-ear/",
         "content/audio/model-cards/en/kokoro-am_puck.card.txt"
-      ]
-    },
-    {
-      "id": "kokoro-voice-zf_xiaobei",
-      "name": "Kokoro-82M voice kokoro-zf_xiaobei",
-      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
-      "license": "Apache-2.0",
-      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zf_xiaobei.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
-      "covers": [
-        "assets/audio/zh-ear/",
-        "content/audio/model-cards/zh/kokoro-zf_xiaobei.card.txt"
-      ]
-    },
-    {
-      "id": "kokoro-voice-zf_xiaoni",
-      "name": "Kokoro-82M voice kokoro-zf_xiaoni",
-      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
-      "license": "Apache-2.0",
-      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zf_xiaoni.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
-      "covers": [
-        "assets/audio/zh-ear/",
-        "content/audio/model-cards/zh/kokoro-zf_xiaoni.card.txt"
-      ]
-    },
-    {
-      "id": "kokoro-voice-zm_yunxi",
-      "name": "Kokoro-82M voice kokoro-zm_yunxi",
-      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
-      "license": "Apache-2.0",
-      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zm_yunxi.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
-      "covers": [
-        "assets/audio/zh-ear/",
-        "content/audio/model-cards/zh/kokoro-zm_yunxi.card.txt"
-      ]
-    },
-    {
-      "id": "kokoro-voice-zf_xiaoxiao",
-      "name": "Kokoro-82M voice kokoro-zf_xiaoxiao",
-      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
-      "license": "Apache-2.0",
-      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zf_xiaoxiao.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
-      "covers": [
-        "assets/audio/zh-ear/",
-        "content/audio/model-cards/zh/kokoro-zf_xiaoxiao.card.txt"
-      ]
-    },
-    {
-      "id": "kokoro-voice-zm_yunxia",
-      "name": "Kokoro-82M voice kokoro-zm_yunxia",
-      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
-      "license": "Apache-2.0",
-      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zm_yunxia.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
-      "covers": [
-        "assets/audio/zh-ear/",
-        "content/audio/model-cards/zh/kokoro-zm_yunxia.card.txt"
-      ]
-    },
-    {
-      "id": "kokoro-voice-zf_xiaoyi",
-      "name": "Kokoro-82M voice kokoro-zf_xiaoyi",
-      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
-      "license": "Apache-2.0",
-      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zf_xiaoyi.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
-      "covers": [
-        "assets/audio/zh-ear/",
-        "content/audio/model-cards/zh/kokoro-zf_xiaoyi.card.txt"
-      ]
-    },
-    {
-      "id": "kokoro-voice-zm_yunyang",
-      "name": "Kokoro-82M voice kokoro-zm_yunyang",
-      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
-      "license": "Apache-2.0",
-      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
-      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zm_yunyang.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
-      "covers": [
-        "assets/audio/zh-ear/",
-        "content/audio/model-cards/zh/kokoro-zm_yunyang.card.txt"
       ]
     }
   ]

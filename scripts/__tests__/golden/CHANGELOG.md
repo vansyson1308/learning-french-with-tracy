@@ -2063,3 +2063,10 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  content/reports/ear-lab.json
 - compile: changed  src/content/attributions.json
 - compile: new      content/reports/zh/audio-quality-ear.json
+
+## 2026-12-22 — Mandarin ear clips left out: they fail the recogniser gate
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/attributions.json

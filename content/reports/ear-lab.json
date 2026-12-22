@@ -329,115 +329,100 @@
           "id": "zh.tone-2-3",
           "offered": false,
           "missing": [
-            "tone2: the recogniser heard 5 of 48 clips as the word, half are needed",
-            "tone2: heard 5 times as the word and 4 times as the other one",
-            "tone3: the recogniser heard 8 of 48 clips as the word, half are needed"
+            "0 of 24 words",
+            "tone2: 0 of 6 words",
+            "tone2: no pair with both sides in training",
+            "tone2: not in the probe",
+            "tone3: 0 of 6 words",
+            "tone3: no pair with both sides in training",
+            "tone3: not in the probe",
+            "0 of 4 training voices",
+            "no woman in training",
+            "no man in training",
+            "0 of 2 voices with both sounds",
+            "no new voice in the probe",
+            "0 of 16 probe questions"
           ],
-          "words": 32,
-          "clips": 86,
+          "words": 0,
+          "clips": 0,
           "voices": {
-            "training": 6,
-            "heldOut": 2
+            "training": 0,
+            "heldOut": 0
           },
           "probe": {
-            "voices": [
-              "f",
-              "m"
-            ],
-            "questions": 20,
-            "newVoice": 20,
-            "newWord": 14
+            "voices": [],
+            "questions": 0,
+            "newVoice": 0,
+            "newWord": 0
           },
-          "realFoils": 86,
-          "recogniserHeard": {
-            "tone2": {
-              "target": 5,
-              "foil": 4,
-              "unclear": 39
-            },
-            "tone3": {
-              "target": 8,
-              "foil": 1,
-              "unclear": 39
-            }
-          },
-          "bytes": 114694
+          "realFoils": 0,
+          "bytes": 0
         },
         {
           "id": "zh.tone-1-4",
           "offered": false,
           "missing": [
-            "tone1: the recogniser heard 20 of 48 clips as the word, half are needed",
-            "tone4: the recogniser heard 9 of 48 clips as the word, half are needed",
-            "tone4: heard 9 times as the word and 8 times as the other one"
+            "0 of 24 words",
+            "tone1: 0 of 6 words",
+            "tone1: no pair with both sides in training",
+            "tone1: not in the probe",
+            "tone4: 0 of 6 words",
+            "tone4: no pair with both sides in training",
+            "tone4: not in the probe",
+            "0 of 4 training voices",
+            "no woman in training",
+            "no man in training",
+            "0 of 2 voices with both sounds",
+            "no new voice in the probe",
+            "0 of 16 probe questions"
           ],
-          "words": 32,
-          "clips": 74,
+          "words": 0,
+          "clips": 0,
           "voices": {
-            "training": 6,
-            "heldOut": 2
+            "training": 0,
+            "heldOut": 0
           },
           "probe": {
-            "voices": [
-              "f",
-              "m"
-            ],
-            "questions": 20,
-            "newVoice": 20,
-            "newWord": 14
+            "voices": [],
+            "questions": 0,
+            "newVoice": 0,
+            "newWord": 0
           },
-          "realFoils": 74,
-          "recogniserHeard": {
-            "tone1": {
-              "target": 20,
-              "foil": 3,
-              "unclear": 25
-            },
-            "tone4": {
-              "target": 9,
-              "foil": 8,
-              "unclear": 31
-            }
-          },
-          "bytes": 98496
+          "realFoils": 0,
+          "bytes": 0
         },
         {
           "id": "zh.retroflex-dental",
           "offered": false,
           "missing": [
-            "retroflex: the recogniser heard 9 of 48 clips as the word, half are needed",
-            "dental: the recogniser heard 9 of 48 clips as the word, half are needed",
-            "dental: heard 9 times as the word and 4 times as the other one"
+            "0 of 24 words",
+            "retroflex: 0 of 6 words",
+            "retroflex: no pair with both sides in training",
+            "retroflex: not in the probe",
+            "dental: 0 of 6 words",
+            "dental: no pair with both sides in training",
+            "dental: not in the probe",
+            "0 of 4 training voices",
+            "no woman in training",
+            "no man in training",
+            "0 of 2 voices with both sounds",
+            "no new voice in the probe",
+            "0 of 16 probe questions"
           ],
-          "words": 32,
-          "clips": 88,
+          "words": 0,
+          "clips": 0,
           "voices": {
-            "training": 6,
-            "heldOut": 2
+            "training": 0,
+            "heldOut": 0
           },
           "probe": {
-            "voices": [
-              "f",
-              "m"
-            ],
-            "questions": 22,
-            "newVoice": 22,
-            "newWord": 16
+            "voices": [],
+            "questions": 0,
+            "newVoice": 0,
+            "newWord": 0
           },
-          "realFoils": 88,
-          "recogniserHeard": {
-            "retroflex": {
-              "target": 9,
-              "foil": 0,
-              "unclear": 39
-            },
-            "dental": {
-              "target": 9,
-              "foil": 4,
-              "unclear": 35
-            }
-          },
-          "bytes": 122238
+          "realFoils": 0,
+          "bytes": 0
         }
       ]
     }
