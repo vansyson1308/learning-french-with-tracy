@@ -5,6 +5,7 @@
 > - Quy tắc âm (ví dụ "-t cuối Hán-Việt thường thành ㄹ") luôn kèm số đếm thật trong khoá.
 > - Người học hai ngôn ngữ thấy danh sách "từ gần như đã biết", và được gợi ý ôn vài từ của ngôn ngữ kia để giữ ấm.
 > - App không hứa cách này giúp học nhanh hơn, vì bằng chứng chưa thống nhất. Duyệt bằng AI, chưa có người bản ngữ đọc.
+> - Sửa kèm theo: trong hội thoại, nói "xin nhắc lại" bằng ngôn ngữ đang học nay là nhờ giúp, không bị trừ lượt đầu (7 khoá; tiếng Pháp chờ anh quyết, checklist C2).
 > - Báo cáo: `plan/reports/P5h.md`.
 > - Đang làm song song: lịch ôn hiển thị (P5a, chờ PR), giọng người thật (P5g, chờ PR), ôn từ trong truyện (P5i, đang phản biện), học từ văn bản của mình (P5c), khoá Bồ Đào Nha (đang viết bài).
 
