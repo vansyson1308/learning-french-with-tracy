@@ -124,6 +124,8 @@ export type TodayPlanInput = {
   lookedUp?: readonly string[];
   /** P5i: two look-alike words the learner mixed up twice: one more exercise with both (confusions.ts). */
   confusion?: Confusion | null;
+  /** P5e: sentences of due grammar rules the learner keeps breaking (grammar/practice.ts). They are no word reviews. */
+  ruleSteps?: readonly ExerciseStep[];
 };
 
 export type TodayPlan = {
@@ -132,6 +134,8 @@ export type TodayPlan = {
   steps: SessionStep[];
   /** Warm-up reviews included in this session (listening included). */
   reviewCount: number;
+  /** P5e: sentences about due grammar rules. Beside reviewCount, which counts words. */
+  ruleCount?: number;
   /** Listening reviews among reviewCount (bounded share, P7 §135). */
   listenCount: number;
   /** Speaking reviews among reviewCount (bounded share, P8 §17). */
@@ -298,6 +302,7 @@ export function composeTodayFromSnapshot(args: {
   predictTrial?: Trial;
   lookedUp?: readonly string[];
   confusion?: Confusion | null;
+  ruleSteps?: readonly ExerciseStep[];
   day?: string;
   now?: number;
 }): TodayPlan {
@@ -325,6 +330,7 @@ export function composeTodayFromSnapshot(args: {
     predictTrial: args.predictTrial,
     lookedUp: args.lookedUp,
     confusion: args.confusion,
+    ruleSteps: args.ruleSteps,
     preset: args.preset,
     comeback: args.comeback,
     seed,
@@ -650,6 +656,8 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
     if (target && chosen) steps.push(contrastStep(input.confusion, { target, chosen }, input.seed));
   }
 
+  steps.push(...(input.ruleSteps ?? []).map((step) => ({ ...step, phase: "mixed" as const })));
+
   // ---- 4. FINALE: small match game, reinforcement only (§44) ------------
   const sessionItems = [...newItems, ...warmupItems];
   const uniqueByNative = new Map<string, Item>();
@@ -681,6 +689,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
     steps,
     ...(comeback ? { comeback } : {}),
     reviewCount,
+    ...(input.ruleSteps?.length ? { ruleCount: input.ruleSteps.length } : {}),
     listenCount,
     speakCount,
     newCount: newItems.length,

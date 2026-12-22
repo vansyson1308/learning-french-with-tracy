@@ -29,8 +29,8 @@ export function stopSpeechPlayback() {
  * (verified in the pinned provider source — RESEARCH.md §5), which mutes or
  * quiets normal playback; call this after EVERY terminal attempt state.
  */
-export function restorePlaybackAudioMode() {
-  setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false }).catch(() => {});
+export function restorePlaybackAudioMode(): Promise<void> {
+  return setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false }).catch(() => {});
 }
 
 export function speakTarget(courseId: string, text: string) {

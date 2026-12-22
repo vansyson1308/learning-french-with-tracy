@@ -70,12 +70,13 @@ export default function TodayScreen() {
   const encounters = useProgress((s) => s.encounters);
   const reviewLog = useProgress((s) => s.reviewLog);
   const trials = useProgress((s) => s.trials);
+  const grammar = useProgress((s) => s.grammar);
   const others = useOtherCourses((s) => s.forCourse);
   const planWith = useCallback(
-    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog, trials }, pack, { preset, speak }),
+    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog, trials, grammar }, pack, { preset, speak }),
     // `others`: the plan reads the words held in other courses once they are loaded.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog, trials, others]
+    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog, trials, grammar, others]
   );
   const plan = useMemo(() => planWith(speakEnabled), [planWith, speakEnabled]);
   // The toggle appears only when speaking would actually be in the plan.
@@ -130,8 +131,8 @@ export default function TodayScreen() {
             <View style={styles.previewRow}>
               <PreviewStat
                 icon={<MaterialCommunityIcons name="brain" size={20} color={colors.indigo} />}
-                value={plan.reviewCount}
-                label={t("today.reviews", { n: plan.reviewCount })}
+                value={plan.reviewCount + (plan.ruleCount ?? 0)}
+                label={t("today.reviews", { n: plan.reviewCount + (plan.ruleCount ?? 0) })}
               />
               <PreviewStat
                 icon={<Ionicons name="sparkles" size={20} color={colors.green} />}

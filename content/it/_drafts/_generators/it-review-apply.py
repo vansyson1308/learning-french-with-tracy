@@ -42,6 +42,36 @@ SKIP = {
     "it.pli.s4.price": DIGIT_REASON,
     "uc-l1-e3": "Kept: the guidebook of unit c now explains that primo piano is the floor above the ground floor.",
 }
+# Added 2026-12-22 (P5e recheck): an answer accepted without its subject pronoun is accepted with it, in every variant.
+WITH_PRONOUN = {
+    "u0-l2-e7": ["Io bevo del latte."],
+    "u2-l1-e6": ["Io non mangio uova."],
+    "u2-l2-e8": ["Io mangio pasta."],
+    "u4-l2-e6": ["Io ho una cartina."],
+    "ua-l2-e7": ["Io ho un'amica."],
+    "ub-l0-e11": ["Io ho 20 anni."],
+    "ub-l1-e12": ["Io vivo a Hanoi.", "Io abito ad Hanoi."],
+    "ud-l0-e7": ["Io ho 2 cani."],
+    "ud-l1-e8": ["Io ho 16 anni."],
+    "ue-l2-e5": ["Io bevo un caffè.", "Io bevo caffè."],
+    "ul-l3-e4": ["Io vivo a Milano."],
+    "um-l0-e4": ["Io ho tre bambini.", "Io ho 3 figli."],
+    "uo-l1-e4": ["Io ho quarant'anni."],
+    "uo-l2-e4": ["Io vivo in una grande città.", "Io vivo in una città grande."],
+    "uo-l3-e1": ["Io ho trent'anni."],
+    "uq-l0-e4": ["Noi ci vediamo alle quattro.", "Noi ci vediamo alle 4."],
+    "uq-l2-e4": ["Io arrivo tardi oggi.", "Io oggi arrivo in ritardo.", "Io arrivo in ritardo oggi.", "Io oggi sono in ritardo."],
+    "uq-l3-e1": ["Noi ci vediamo sabato."],
+    "ur-l1-e3": ["Io vivo in via Roma."],
+    "ur-l2-e4": ["Io ho bisogno di una stanza."],
+    "ut-l0-e4": ["Io vorrei un tè.", "Io vorrei un tè, per favore.", "Io prendo un tè."],
+    "it.speak.m_age": ["Io ho vent'anni"],
+    "it.speak.m_children": ["Io ho due bambini"],
+    "it.speak.l_speak": ["Io parlo vietnamita e un po' di italiano", "Io parlo italiano e vietnamita"],
+    "it.speak.l_work": ["Io lavoro in albergo", "Io lavoro in un hotel", "Io lavoro in hotel"],
+    "it.speak.cp4_from": ["Io sono del Vietnam"],
+    "it.speak.a1cap_count": ["Io ho due fratelli", "Io ho due sorelle", "Io ho un fratello e una sorella"],
+}
 CLOSINGS = ["a dopo", "a più tardi", "saluti", "baci", "un bacio"]
 SLOTS = {
     "up-l0-e1": {"like": ["mi piace molto il calcio", "a me piace il calcio"]},
@@ -143,6 +173,15 @@ for f in findings:
         else:
             add_answers(e, [p.strip() for p in body.split(" | ")])
     decisions.append({**f, "decision": done})
+
+for i, values in WITH_PRONOUN.items():
+    if i in speech:
+        add_unique(speech[i]["acceptedVariants"], values)
+        for e in ex.values():
+            if e.get("speechItemId") == i:
+                add_unique(e["acceptedVariants"], values)
+    else:
+        add_unique(ex[full(i)]["alternatives"], values)
 
 with open(f"{REVIEW}/decisions-answers.json", "w", encoding="utf-8", newline="\n") as out:
     json.dump(decisions, out, ensure_ascii=False, indent=1)

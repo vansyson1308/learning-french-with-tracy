@@ -191,7 +191,7 @@ mid-dialog; no empty states. Record the RC build number in
 | Does your app collect or share any of the required user data types? | **No** |
 | Encrypted in transit / deletion request | not applicable (nothing collected) |
 | Resulting label | "No data collected" · "No data shared with third parties" |
-| Microphone | `RECORD_AUDIO` is used only after the user taps record; the audio goes to the Android speech recognizer (an OS service), never to the developer. If the Console insists that OS-recognizer audio must be declared, use the recorded fallback in `PRIVACY_FINAL.md` (Audio → "processed ephemerally", app functionality, not shared) and update `DATA_SAFETY.md` the same day. |
+| Microphone | `RECORD_AUDIO` is used only after the user taps record; the audio goes to the Android speech recognizer (an OS service), or in Shadowing only to a temporary file on the device that is deleted after use; never to the developer. If the Console insists that OS-recognizer audio must be declared, use the recorded fallback in `PRIVACY_FINAL.md` (Audio → "processed ephemerally", app functionality, not shared) and update `DATA_SAFETY.md` the same day. |
 
 ## Closed-test track
 

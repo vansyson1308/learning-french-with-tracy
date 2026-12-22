@@ -49,10 +49,11 @@
         "memoryFits",
         "encounters",
         "storyRecall",
-        "trials"
+        "trials",
+        "grammar"
       ]
     },
-    "persistVersion": 15
+    "persistVersion": 16
   },
   "fromVersion": 0,
   "invariants": [],
@@ -179,6 +180,7 @@
     "dailyXp": 65,
     "dailyXpDay": "2026-01-08",
     "encounters": [],
+    "grammar": {},
     "keepWarm": true,
     "lastActiveDay": "2026-01-08",
     "memoryFits": {},
@@ -322,6 +324,7 @@
       "dailyXp": 65,
       "dailyXpDay": "2026-01-08",
       "encounters": [],
+      "grammar": {},
       "keepWarm": true,
       "lastActiveDay": "2026-01-08",
       "memoryFits": {},
@@ -335,5 +338,5 @@
       "uiLanguage": "system"
     }
   },
-  "toVersion": 15
+  "toVersion": 16
 }
