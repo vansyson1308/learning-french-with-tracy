@@ -80,6 +80,10 @@ export const it: LanguageRules = latinRules(
     negation: NEGATION,
     repair: REPAIR_PHRASES.it,
     numberToWords: italianNumber,
+    beforeNoun: {
+      clear: ["il", "i", "un", "uno", "una", "un'", "al", "allo", "alla", "all'", "ai", "agli", "alle", "dal", "dallo", "dalla", "dall'", "dagli", "dalle", "del", "dello", "della", "dell'", "dei", "degli", "delle", "nel", "nello", "nella", "nell'", "nei", "negli", "nelle", "sul", "sullo", "sulla", "sull'", "sui", "sugli", "sulle"],
+      unclear: ["lo", "la", "l'", "gli", "le"],
+    },
     spellDigits: spellItalianDigits,
     foldSpoken: (text) => foldSpokenLatin(spokenNumberFormats(text)),
     grammarLabels: {

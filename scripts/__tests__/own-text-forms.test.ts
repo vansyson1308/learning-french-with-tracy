@@ -6,6 +6,8 @@ import { isKoreanPredicateForm } from "../../src/lib/languages/ko-reading";
 import type { LanguageForms } from "../../src/lib/own-text/forms";
 import { FORMS_LOADERS } from "../../src/content/forms/loaders";
 import { compileForms, FORMS_ARTIFACT_ROOT } from "../lib/forms";
+import { germanPluralForms, germanPluralNote } from "../lib/languages/de-morph";
+import { spanishForms, spanishPlural } from "../lib/languages/es-morph";
 import { koreanStems } from "../lib/languages/ko-stems";
 import { readJson } from "../lib/pipeline";
 
@@ -34,6 +36,19 @@ describe("written forms", () => {
     expect(compileForms(lang)).toEqual(data);
   });
 
+  test.each(LANGUAGES)("%s: only verbs and adjectives have the forms of a predicate", (lang) => {
+    const pos = new Map((readJson(`src/content/lexicon/${lang}-index.json`) as { entries: { id: string; pos: string }[] }).entries.map((e) => [e.id, e.pos]));
+    const { forms, stems } = formsOf(lang);
+    const inflects = (id: string) => pos.get(id) === "verb" || pos.get(id) === "adjective";
+    // Another word has its plural, case and article forms or other spellings; a conjugation has many more.
+    expect(Object.entries(forms).filter(([id, list]) => !inflects(id) && list.split(" ").length > 6).map(([id]) => id)).toEqual([]);
+    expect(Object.keys(stems ?? {}).filter((id) => !inflects(id))).toEqual([]);
+    if (lang !== "ja") return;
+    expect(has("ja", "arigatougozaimasu", "ありがとうございました")).toBe(true);
+    const verbal = /(?:ます|ません|(?<!ござい|し)ました|たい|ない|なければ|ながら|ましょう)$/;
+    expect(Object.entries(forms).filter(([id, list]) => !inflects(id) && list.split(" ").some((f) => verbal.test(f))).map(([id]) => id)).toEqual([]);
+  });
+
   test("irregular forms and plurals that no rule gives", () => {
     for (const [lang, id, form] of [
       ["en", "go", "went"],
@@ -45,6 +60,22 @@ describe("written forms", () => {
       ["it", "uomo", "uomini"],
       ["ja", "yomu", "読みました"],
     ] as const) expect([lang, form, has(lang, id, form)]).toEqual([lang, form, true]);
+  });
+
+  test("Spanish plurals and feminines keep the stress where it was", () => {
+    for (const [word, plural] of [["casa", "casas"], ["lápiz", "lápices"], ["autobús", "autobuses"], ["jardín", "jardines"], ["país", "países"], ["joven", "jóvenes"], ["examen", "exámenes"], ["crimen", "crímenes"], ["tren", "trenes"], ["mes", "meses"], ["lunes", null], ["ley", "leyes"], ["menú", "menús"], ["internet", null]] as const) {
+      expect([word, spanishPlural(word)]).toEqual([word, plural]);
+    }
+    expect(spanishForms("bueno", "adjective").sort()).toEqual(["buen", "buena", "buenas", "buenos"]);
+    expect(spanishForms("mejor", "adjective")).toEqual(["mejores"]);
+    expect(spanishForms("inglés", "adjective").sort()).toEqual(["inglesa", "inglesas", "ingleses"]);
+  });
+
+  test("German plurals the list leaves out: umlauts and foreign words", () => {
+    expect(germanPluralForms("Maus", germanPluralNote("Maus")!)).toEqual(["Mäuse", "Mäusen"]);
+    expect(germanPluralForms("Wort", germanPluralNote("Wort")!)).toEqual(["Wörter", "Wörtern"]);
+    expect(germanPluralForms("Thema", germanPluralNote("Thema")!)).toEqual(["Themen"]);
+    expect(germanPluralNote("Lampe")).toBeUndefined();
   });
 
   test("the forms of all languages together stay small", () => {

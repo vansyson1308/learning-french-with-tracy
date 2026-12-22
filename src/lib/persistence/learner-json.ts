@@ -11,7 +11,7 @@
 import type { ReviewLogEntry } from "../learning/review-log";
 
 import type { OwnWord } from "../own-text/own-words";
-import { headOf, isEmptyOwn, normalizeOwnData, type OwnData, type OwnText, type OwnTextHead } from "../own-text/stored";
+import { headOf, isEmptyOwn, parseStored, readOwnData, type OwnData, type OwnText, type OwnTextHead } from "../own-text/stored";
 
 import {
   LEARNER_LOG_WINDOW,
@@ -36,6 +36,9 @@ export type KeyValueStorage = {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
 };
+
+/** `damaged`: entries that could not be read, set aside as they were; gone when the learner next deletes a text. */
+type OwnDocument = OwnData & { damaged?: unknown[] };
 
 type Document = LearnerData & { meta: Record<string, string> };
 
@@ -108,7 +111,8 @@ export class JsonLearnerStore implements LearnerStore {
 
   async exportAll(): Promise<LearnerData> {
     const doc = await this.read();
-    const own = await this.readOwn();
+    const { texts, words } = await this.readOwn();
+    const own = { texts, words };
     return { cards: doc.cards, reviewLog: doc.reviewLog, ...(isEmptyOwn(own) ? {} : { own }) };
   }
 
@@ -120,12 +124,17 @@ export class JsonLearnerStore implements LearnerStore {
     await this.write({ cards: normalizeLearnerCards(data.cards), reviewLog: data.reviewLog, meta: doc.meta });
   }
 
-  private async readOwn(): Promise<OwnData> {
+  private async readOwn(): Promise<OwnDocument> {
     const raw = await this.storage.getItem(this.ownKey);
-    return normalizeOwnData(raw === null ? null : JSON.parse(raw)) ?? { texts: [], words: [] };
+    if (raw === null) return { texts: [], words: [] };
+    const stored = parseStored(raw) as { damaged?: unknown } | undefined;
+    const { damaged, ...own } = readOwnData(stored);
+    const aside = [...(Array.isArray(stored?.damaged) ? stored.damaged : []), ...(stored === undefined ? [raw] : damaged)];
+    if (aside.length > 0) console.warn(`own texts: ${aside.length} unreadable entries set aside`);
+    return aside.length > 0 ? { ...own, damaged: aside } : own;
   }
 
-  private async writeOwn(own: OwnData): Promise<void> {
+  private async writeOwn(own: OwnDocument): Promise<void> {
     await this.storage.setItem(this.ownKey, JSON.stringify(own));
   }
 
@@ -148,8 +157,9 @@ export class JsonLearnerStore implements LearnerStore {
   }
 
   async deleteOwnText(id: string): Promise<void> {
-    const own = await this.readOwn();
-    await this.writeOwn({ ...own, texts: own.texts.filter((t) => t.id !== id) });
+    const { texts, words } = await this.readOwn();
+    // What was set aside may be this text: nothing of it stays.
+    await this.writeOwn({ texts: texts.filter((t) => t.id !== id), words });
   }
 
   async ownWords(): Promise<OwnWord[]> {

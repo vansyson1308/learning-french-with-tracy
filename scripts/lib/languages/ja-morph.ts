@@ -106,7 +106,7 @@ const GODAN_E_O: Readonly<Record<string, [string, string]>> = { う: ["え", "�
 /** な-adjectives that end in い. */
 const NA_IN_I = new Set(["きれい", "嫌い", "きらい"]);
 
-/** The nine cells by rule: an i-adjective, or a verb whose kana ending tells its group (…eる / …iる: ichidan). */
+/** The nine cells by rule: an i-adjective, or a verb whose kana ending tells its group (…eる / …iる: ichidan). Of the other words only a greeting has a past (ありがとうございました). */
 function cellsByRule(spelling: string, partOfSpeech: string, kana: string): Partial<Record<JaCell, string>> {
   if (partOfSpeech === "adjective") {
     if (!spelling.endsWith("い") || NA_IN_I.has(kana)) return {};
@@ -119,6 +119,7 @@ function cellsByRule(spelling: string, partOfSpeech: string, kana: string): Part
       te: `${stem}くて`,
     };
   }
+  if (partOfSpeech !== "verb") return partOfSpeech === "expression" && /(?:ござい|し)ます$/.test(spelling) ? { "polite:past:aff": `${spelling.slice(0, -1)}した` } : {};
   const ichidan = /[いきぎしじちにひびみりえけげせぜてでねへべめれ]る$/.test(kana);
   return japaneseParadigmCells(spelling, spelling.endsWith("する") || spelling === "来る" ? "irregular" : ichidan ? "ichidan" : "godan") ?? {};
 }
@@ -130,6 +131,9 @@ const KANJI_STEMS: Readonly<Record<string, readonly [string, string]>> = {
   おいしい: ["おいし", "美味し"], おもしろい: ["おもしろ", "面白"], かわいい: ["かわい", "可愛"], うれしい: ["うれし", "嬉し"], さびしい: ["さびし", "寂し"], きれい: ["きれい", "綺麗"], にぎやか: ["にぎ", "賑"], りっぱ: ["りっぱ", "立派"], いろいろ: ["いろいろ", "色々"],
   いちばん: ["いちばん", "一番"], いす: ["いす", "椅子"], かばん: ["かばん", "鞄"], かぎ: ["かぎ", "鍵"], かさ: ["かさ", "傘"], ごみ: ["ごみ", "ゴミ"], りんご: ["りんご", "林檎"], おなか: ["おなか", "お腹"], ほか: ["ほか", "他"], すし: ["すし", "寿司"], しょうゆ: ["しょうゆ", "醤油"],
 };
+
+/** Words the course writes in kanji, in the other usual spelling with kana. */
+const MIXED_SPELLINGS: Readonly<Record<string, string>> = { 子供: "子ども", 友達: "友だち" };
 
 /**
  * P5c: the forms of a verb or i-adjective a text shows: the stated rows, and the endings that go on the stems those
@@ -166,5 +170,6 @@ export function japaneseReadingForms(word: { lemma: string; partOfSpeech: string
   // The course writes these in kana; texts often write them in kanji.
   const kanji = KANJI_STEMS[lemma];
   if (kanji !== undefined) out.push(...[lemma, ...out].filter((f) => f.startsWith(kanji[0])).map((f) => kanji[1] + f.slice(kanji[0].length)));
+  if (MIXED_SPELLINGS[lemma] !== undefined) out.push(MIXED_SPELLINGS[lemma]);
   return out;
 }

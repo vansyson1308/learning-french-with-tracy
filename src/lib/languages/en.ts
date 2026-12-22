@@ -417,6 +417,7 @@ export const en: LanguageRules = latinRules(
     normalizeStrict: (text) => usSpelling(normalizeStrictLatin(text)),
     foldSpoken: foldSpokenEnglish,
     contractionBase: englishContractionBase,
+    beforeNoun: { clear: [], unclear: ["the", "a", "an", "my", "your", "our", "their", "its"] },
     // The Vietnamese wording of the note lives in the i18n catalog; these are the target's own names, as for every language.
     grammarLabels: {
       persons: { "pre:1s": "I", "pre:2s": "you", "pre:3s": "he/she/it", "pre:1p": "we", "pre:2p": "you", "pre:3p": "they" },
