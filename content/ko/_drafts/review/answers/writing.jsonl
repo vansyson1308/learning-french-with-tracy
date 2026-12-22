@@ -1,0 +1,646 @@
+{"id": "ko.write.o_name", "text": "저는 남이에요.", "expect": true}
+{"id": "ko.write.o_name", "text": "제 이름은 남입니다.", "expect": true}
+{"id": "ko.write.o_name", "text": "안녕하세요. 저는 남이라고 합니다. 반갑습니다.", "expect": true}
+{"id": "ko.write.o_name", "text": "저는 남이라고 해요.", "expect": true}
+{"id": "ko.write.o_name", "text": "이름은 남이에요.", "expect": true}
+{"id": "ko.write.o_name", "text": "안녕하세요? 제 이름은 남이에요. 베트남 사람이에요.", "expect": true}
+{"id": "ko.write.o_name", "text": "저 남입니다", "expect": true}
+{"id": "ko.write.o_name", "text": "저는 남이에요. 만나서 반가워요.", "expect": true}
+{"id": "ko.write.o_name", "text": "제이름은 남이에요", "expect": true}
+{"id": "ko.write.o_name", "text": "저의 이름은 남이에요.", "expect": true}
+{"id": "ko.write.o_name", "text": "나는 남이에요.", "expect": true}
+{"id": "ko.write.o_name", "text": "저는 란이에요.", "expect": false}
+{"id": "ko.write.o_name", "text": "저는 남이 아니에요.", "expect": false}
+{"id": "ko.write.o_name", "text": "Bạn là Nam.", "expect": false}
+{"id": "ko.write.o_name", "text": "남", "expect": false}
+{"id": "ko.write.o_name", "text": "저는 남예요.", "expect": false}
+{"id": "ko.write.o_name", "text": "제 친구 이름은 란이에요.", "expect": false}
+{"id": "ko.write.o_name", "text": "저는 남을 좋아해요.", "expect": false}
+{"id": "ko.write.o_age", "text": "저는 스물세 살이에요.", "expect": true}
+{"id": "ko.write.o_age", "text": "저는 23살이에요.", "expect": true}
+{"id": "ko.write.o_age", "text": "스물세 살입니다.", "expect": true}
+{"id": "ko.write.o_age", "text": "제 나이는 스물세살이에요.", "expect": true}
+{"id": "ko.write.o_age", "text": "저는 23세입니다.", "expect": true}
+{"id": "ko.write.o_age", "text": "안녕하세요. 저는 남이에요. 저는 23 살이에요.", "expect": true}
+{"id": "ko.write.o_age", "text": "저는 스물셋이에요.", "expect": true}
+{"id": "ko.write.o_age", "text": "저는 올해 스물세 살이에요.", "expect": true}
+{"id": "ko.write.o_age", "text": "23살이에요", "expect": true}
+{"id": "ko.write.o_age", "text": "저는 23살 입니다.", "expect": true}
+{"id": "ko.write.o_age", "text": "저는 남이고 스물세 살이에요.", "expect": true}
+{"id": "ko.write.o_age", "text": "저는 스물네 살이에요.", "expect": false}
+{"id": "ko.write.o_age", "text": "저는 스물세 살이 아니에요.", "expect": false}
+{"id": "ko.write.o_age", "text": "저는 이십삼 살이에요.", "expect": false}
+{"id": "ko.write.o_age", "text": "23", "expect": false}
+{"id": "ko.write.o_age", "text": "저는 스물세 시예요.", "expect": false}
+{"id": "ko.write.o_age", "text": "저는 스물세 살예요.", "expect": false}
+{"id": "ko.write.o_home", "text": "베트남에서 왔어요. 지금 안산에 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "저는 베트남 사람이에요. 베트남에서 왔어요. 지금 안산에 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "제 고향은 베트남이에요. 지금은 안산에서 살고 있어요.", "expect": true}
+{"id": "ko.write.o_home", "text": "저는 베트남에서 왔습니다. 지금 안산에 삽니다.", "expect": true}
+{"id": "ko.write.o_home", "text": "저는 베트남 하노이에서 왔어요. 지금 안산시에 살아요. 안산이 좋아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "베트남에서 왔고 지금 안산에 살고 있습니다.", "expect": true}
+{"id": "ko.write.o_home", "text": "저는 베트남 사람입니다. 지금 집은 안산이에요.", "expect": true}
+{"id": "ko.write.o_home", "text": "저는 베트남에서 왔어요. 그리고 지금 안산에서 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "고향은 베트남이고 지금은 안산에 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "저는 베트남에서 온 남이에요. 안산에 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "저는 베트남 사람이고 안산에 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "베트남에서 작년에 왔어요. 지금 안산에 친구하고 같이 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "저는 안산에 살아요. 베트남에서 왔어요.", "expect": true}
+{"id": "ko.write.o_home", "text": "베트남에서 왔어요. 지금 한국 안산에 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "제 고향은 베트남이에요. 지금 안산에 살아요.", "expect": true}
+{"id": "ko.write.o_home", "text": "베트남에서 살아요. 안산에서 왔어요.", "expect": false}
+{"id": "ko.write.o_home", "text": "베트남에서 왔어요.", "expect": false}
+{"id": "ko.write.o_home", "text": "베트남에서 왔어요. 지금 수원에 살아요.", "expect": false}
+{"id": "ko.write.o_home", "text": "베트남에서 왔어요. 안산에 안 살아요.", "expect": false}
+{"id": "ko.write.o_home", "text": "중국에서 왔어요. 지금 안산에 살아요.", "expect": false}
+{"id": "ko.write.o_home", "text": "베트남에서 왔어요. 안산에 가요.", "expect": false}
+{"id": "ko.write.o_home", "text": "베트남에 가요. 안산에 살아요.", "expect": false}
+{"id": "ko.write.o_home", "text": "안산에서 왔어요. 베트남에 살아요.", "expect": false}
+{"id": "ko.write.o_family", "text": "여동생이 두 명 있어요. 요리하는 것을 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "저는 여동생이 2명 있어요. 요리를 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "저는 여동생 두 명이 있어요. 그리고 요리하는 걸 아주 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "여동생이 둘 있습니다. 저는 요리하는 것을 좋아합니다.", "expect": true}
+{"id": "ko.write.o_family", "text": "저는 두 명의 여동생이 있어요. 음식을 만드는 것을 좋아해요. 베트남 음식이 맛있어요.", "expect": true}
+{"id": "ko.write.o_family", "text": "여동생 두 명 있어요. 요리하기를 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "저는 여동생이 두명 있어요. 요리하는 것이 좋아요.", "expect": true}
+{"id": "ko.write.o_family", "text": "여동생이 두 명 있고 요리하는 것을 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "저는 여동생 두 명 있습니다. 요리 좋아합니다.", "expect": true}
+{"id": "ko.write.o_family", "text": "저는 요리를 좋아해요. 여동생이 두 명 있어요.", "expect": true}
+{"id": "ko.write.o_family", "text": "여동생은 두 명이에요. 저는 요리하는 것을 정말 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "저는 여동생 두 명이 있어요. 저는 요리하는 것을 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "저는 여동생이 두 명 있어요. 요리를 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "여동생이 둘 있어요. 요리하는 걸 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "두 명의 여동생이 있어요. 요리하는 것을 아주 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "여동생이 두 명이에요. 음식 만드는 것을 좋아해요.", "expect": true}
+{"id": "ko.write.o_family", "text": "여동생이 두 명 없어요. 요리하는 것을 좋아해요.", "expect": false}
+{"id": "ko.write.o_family", "text": "여동생이 두 명 있어요.", "expect": false}
+{"id": "ko.write.o_family", "text": "남동생이 두 명 있어요. 요리하는 것을 좋아해요.", "expect": false}
+{"id": "ko.write.o_family", "text": "여동생이 두 명 있어요. 요리하는 것을 안 좋아해요.", "expect": false}
+{"id": "ko.write.o_family", "text": "여동생이 세 명 있어요. 요리를 좋아해요.", "expect": false}
+{"id": "ko.write.o_family", "text": "여동생이 두 명 있어요. 요리하는 것을 좋아하지 않아요.", "expect": false}
+{"id": "ko.write.o_all", "text": "저는 란이에요. 스물여덟 살이에요. 수원에 살아요.", "expect": true}
+{"id": "ko.write.o_all", "text": "제 이름은 란입니다. 28살입니다. 수원에 삽니다.", "expect": true}
+{"id": "ko.write.o_all", "text": "안녕하세요. 저는 란이라고 해요. 베트남 사람이에요. 스물여덟 살이에요. 지금 수원에서 살고 있어요.", "expect": true}
+{"id": "ko.write.o_all", "text": "저는 란이고 28살이에요. 수원에 살아요.", "expect": true}
+{"id": "ko.write.o_all", "text": "이름은 란이에요. 나이는 스물여덟 살이에요. 집은 수원이에요.", "expect": true}
+{"id": "ko.write.o_all", "text": "저는 란입니다. 저는 28 살입니다. 저는 수원에 삽니다.", "expect": true}
+{"id": "ko.write.o_all", "text": "저는 란이에요. 스물여덟이에요. 수원에 살아요.", "expect": true}
+{"id": "ko.write.o_all", "text": "저는 스물여덟 살 란이에요. 수원에 살아요.", "expect": true}
+{"id": "ko.write.o_all", "text": "제 이름은 란이고 나이는 28살이고 수원에 살아요.", "expect": true}
+{"id": "ko.write.o_all", "text": "저는 란이에요. 스물여덟 살이에요.", "expect": false}
+{"id": "ko.write.o_all", "text": "저는 남이에요. 스물여덟 살이에요. 수원에 살아요.", "expect": false}
+{"id": "ko.write.o_all", "text": "저는 란이에요. 열여덟 살이에요. 수원에 살아요.", "expect": false}
+{"id": "ko.write.o_all", "text": "저는 란이에요. 스물여덟 살이에요. 안산에 살아요.", "expect": false}
+{"id": "ko.write.p_who", "text": "남 씨는 아침에 커피를 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 씨는 아침마다 커피를 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 씨는 매일 아침 커피를 한 잔 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 씨가 커피를 아침에 마십니다.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 형은 아침에 회사에서 커피를 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "아침에 남 씨는 커피를 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 씨는 아침에 커피 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 씨는 보통 아침에 커피를 마십니다.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 형이 매일 아침에 커피를 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "아침에 남 씨가 커피를 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 씨는 오전에 커피를 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남씨는 아침에 커피를 마시고 회사에 가요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 씨는 커피를 아침에 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 씨는 아침에 커피를 한 잔 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "남 형은 매일 아침에 커피를 마셔요.", "expect": true}
+{"id": "ko.write.p_who", "text": "저는 아침에 커피를 마셔요.", "expect": false}
+{"id": "ko.write.p_who", "text": "란 씨는 아침에 커피를 마셔요.", "expect": false}
+{"id": "ko.write.p_who", "text": "남 씨는 저녁에 커피를 마셔요.", "expect": false}
+{"id": "ko.write.p_who", "text": "남 씨는 아침에 커피를 안 마셔요.", "expect": false}
+{"id": "ko.write.p_who", "text": "남 씨는 아침에 차를 마셔요.", "expect": false}
+{"id": "ko.write.p_who", "text": "남 씨는 커피를 마셔요.", "expect": false}
+{"id": "ko.write.p_who", "text": "남 씨는 아침에 커피를 샀어요.", "expect": false}
+{"id": "ko.write.p_neg", "text": "저는 술을 안 마셔요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "술은 안 마셔요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술을 마시지 않습니다.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술을 전혀 안 마셔요. 물을 마셔요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "술 안 먹어요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술을 먹지 않아요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술을 안 마십니다.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술 안 마셔요", "expect": true}
+{"id": "ko.write.p_neg", "text": "술을 마시지 않아요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술을 안 마십니다. 커피를 좋아해요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술을 안 먹어요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술을 전혀 안 마셔요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "요즘 술 안 먹어요.", "expect": true}
+{"id": "ko.write.p_neg", "text": "저는 술을 마셔요.", "expect": false}
+{"id": "ko.write.p_neg", "text": "저는 커피를 안 마셔요.", "expect": false}
+{"id": "ko.write.p_neg", "text": "저는 술을 좋아해요.", "expect": false}
+{"id": "ko.write.p_neg", "text": "안 마셔요.", "expect": false}
+{"id": "ko.write.p_cant", "text": "오늘은 회사에 못 가요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "저는 오늘 몸이 아파서 회사에 못 가요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘은 출근을 못 해요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘 회사에 갈 수 없어요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "저는 오늘 일하러 못 갑니다. 죄송합니다.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘은 공장에 못 가요. 머리가 아파요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘은 일을 못 해요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘 회사에 못 가요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘은 출근 못 해요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘은 일하러 못 가요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "저는 오늘 회사에 가지 못해요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘 감기에 걸려서 출근할 수 없습니다.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘은 회사에 못 갈 것 같아요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "오늘은 회사에 갈 수 없어요.", "expect": true}
+{"id": "ko.write.p_cant", "text": "내일은 회사에 못 가요.", "expect": false}
+{"id": "ko.write.p_cant", "text": "오늘은 회사에 가요.", "expect": false}
+{"id": "ko.write.p_cant", "text": "오늘은 시장에 못 가요.", "expect": false}
+{"id": "ko.write.p_cant", "text": "회사에 못 가요.", "expect": false}
+{"id": "ko.write.p_cant", "text": "오늘은 출근해요.", "expect": false}
+{"id": "ko.write.p_cant", "text": "오늘은 회사에 안 가요.", "expect": false}
+{"id": "ko.write.p_cant", "text": "오늘은 집에 못 가요.", "expect": false}
+{"id": "ko.write.p_ask", "text": "어디에 살아요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "어디에 사세요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "어디 사세요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "집이 어디예요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "어디에 사십니까?", "expect": true}
+{"id": "ko.write.p_ask", "text": "안녕하세요. 지금 어디에서 살고 있어요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "남 씨는 어디에 살아요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "집이 어디에 있어요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "어디 살아요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "어디서 사세요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "지금 어디에 사세요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "선생님은 어디에 사세요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "집은 어디예요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "어디에 살고 계세요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "실례지만 어디 사세요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "어디에 삽니까?", "expect": true}
+{"id": "ko.write.p_ask", "text": "집이 어디세요?", "expect": true}
+{"id": "ko.write.p_ask", "text": "어디에 가요?", "expect": false}
+{"id": "ko.write.p_ask", "text": "저는 안산에 살아요.", "expect": false}
+{"id": "ko.write.p_ask", "text": "어디에 삽니다.", "expect": false}
+{"id": "ko.write.p_ask", "text": "어디에 사십시오.", "expect": false}
+{"id": "ko.write.p_ask", "text": "이름이 뭐예요?", "expect": false}
+{"id": "ko.write.p_ask", "text": "Bạn sống ở đâu?", "expect": false}
+{"id": "ko.write.p_link", "text": "아침을 먹어요. 그리고 회사에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침을 먹었어요. 그리고 회사에 갔어요.", "expect": true}
+{"id": "ko.write.p_link", "text": "저는 아침밥을 먹어요. 그다음에 회사에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침에 밥을 먹어요. 그 후에 공장에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "저는 집에서 아침을 먹습니다. 그리고 출근합니다.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침에 빵을 먹어요. 그리고 버스를 타고 회사에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "저는 아침 식사를 해요. 그다음에 일하러 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "일곱 시에 아침을 먹어요. 그리고 여덟 시에 회사에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침 먹어요. 그리고 출근해요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침을 먹습니다. 그 다음에 공장에 갑니다.", "expect": true}
+{"id": "ko.write.p_link", "text": "저는 아침을 먹어요. 그러고 나서 회사에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침을 먹어요. 그다음에 회사에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침을 먹어요. 그리고 나서 회사에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침밥을 먹어요. 그 후에 일하러 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침을 먹어요. 그 뒤에 직장에 가요.", "expect": true}
+{"id": "ko.write.p_link", "text": "아침을 먹어요. 회사에 가요.", "expect": false}
+{"id": "ko.write.p_link", "text": "아침을 먹어요. 그리고 집에 가요.", "expect": false}
+{"id": "ko.write.p_link", "text": "아침을 안 먹어요. 그리고 회사에 가요.", "expect": false}
+{"id": "ko.write.p_link", "text": "저녁을 먹어요. 그리고 회사에 가요.", "expect": false}
+{"id": "ko.write.p_link", "text": "아침을 먹어요. 하지만 회사에 안 가요.", "expect": false}
+{"id": "ko.write.p_link", "text": "아침을 먹어요. 그래서 회사에 가요.", "expect": false}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 몸이 아파요. 오늘 쉬어도 돼요?", "expect": true}
+{"id": "ko.write.q_sick", "text": "안녕하세요, 반장님. 몸이 안 좋아요. 오늘 쉬어도 될까요?", "expect": true}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하십니까. 감기에 걸렸습니다. 오늘 회사에 못 갑니다. 죄송합니다.", "expect": true}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 오늘 아파요. 회사에 못 가요. 오늘 쉬고 싶어요.", "expect": true}
+{"id": "ko.write.q_sick", "text": "안녕하세요. 저는 남입니다. 어제부터 머리가 아파요. 그래서 오늘은 쉬겠습니다. 감사합니다.", "expect": true}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 배가 너무 아파요. 오늘 쉴 수 있을까요?", "expect": true}
+{"id": "ko.write.q_sick", "text": "안녕하세요 반장님. 열이 나요. 오늘 휴가를 쓰고 싶어요.", "expect": true}
+{"id": "ko.write.q_sick", "text": "안녕하세요 반장님. 저 남이에요. 감기에 걸려서 많이 아파요. 오늘 회사에 갈 수 없어요. 죄송합니다. 내일 갈게요.", "expect": true}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 저는 아파요. 오늘 휴가 신청하고 싶어요.", "expect": true}
+{"id": "ko.write.q_sick", "text": "안녕하세요. 몸이 안 좋아서 오늘 쉬어도 될까요?", "expect": true}
+{"id": "ko.write.q_sick", "text": "반장님 안녕하세요. 열이 있어요. 오늘은 못 갈 것 같아요.", "expect": true}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 몸이 안 좋아요. 오늘 쉬어도 될까요?", "expect": true}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 머리가 아파요. 휴가를 신청하고 싶어요.", "expect": true}
+{"id": "ko.write.q_sick", "text": "몸이 아파요. 오늘 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 몸이 아파요.", "expect": false}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 오늘 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 저는 안 아파요. 오늘 쉬고 싶어요.", "expect": false}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 몸이 아파요. 오늘 회사에 가요.", "expect": false}
+{"id": "ko.write.q_sick", "text": "반장님, 안녕하세요. 아파요. 오늘 쉬어도 됩니다.", "expect": false}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 안 와요. 죄송합니다. 조금 늦어요.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 안 왔어요. 죄송해요. 늦을 것 같아요.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 죄송합니다. 버스가 안 와서 조금 늦을 거예요.", "expect": true}
+{"id": "ko.write.q_late", "text": "안녕하세요, 반장님. 버스가 아직 안 옵니다. 정말 죄송합니다. 회사에 늦겠습니다.", "expect": true}
+{"id": "ko.write.q_late", "text": "버스가 늦게 와요. 죄송합니다. 10분 늦어요. 죄송합니다.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 죄송합니다. 버스가 안 와요. 좀 늦게 갈게요.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 늦어요. 죄송합니다. 저도 조금 늦을 거예요.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 안 와요. 정말 죄송해요. 20분 늦을 것 같습니다.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 안녕하세요. 지금 버스가 안 와요. 그래서 늦어요. 죄송합니다.", "expect": true}
+{"id": "ko.write.q_late", "text": "버스가 아직 오지 않아요. 죄송합니다. 회사에 늦게 도착할 거예요.", "expect": true}
+{"id": "ko.write.q_late", "text": "죄송합니다, 반장님. 버스가 안 와서 늦어요.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 죄송합니다. 버스가 안 와요. 오늘 조금 늦을 거예요. 죄송합니다.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 안 왔어요. 죄송합니다. 늦을 것 같아요.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 아직 안 와요. 죄송해요. 조금 늦을게요.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 없어요. 죄송해요. 늦게 도착할 거예요.", "expect": true}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 안 와요. 죄송합니다.", "expect": false}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 안 와요. 조금 늦어요.", "expect": false}
+{"id": "ko.write.q_late", "text": "반장님, 죄송합니다. 조금 늦어요.", "expect": false}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 늦어요. 죄송합니다.", "expect": false}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 와요. 죄송합니다. 조금 늦어요.", "expect": false}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 안 와요. 미안해요. 조금 늦어요.", "expect": false}
+{"id": "ko.write.q_late", "text": "반장님, 버스가 안 와요. 죄송합니다. 안 늦어요.", "expect": false}
+{"id": "ko.write.q_reply", "text": "네, 알겠습니다. 감사합니다.", "expect": true}
+{"id": "ko.write.q_reply", "text": "네, 알겠어요. 감사해요.", "expect": true}
+{"id": "ko.write.q_reply", "text": "반장님, 알겠습니다. 내일 일곱 시에 가겠습니다. 감사합니다.", "expect": true}
+{"id": "ko.write.q_reply", "text": "알았습니다. 고맙습니다.", "expect": true}
+{"id": "ko.write.q_reply", "text": "네 반장님, 이해했어요. 감사합니다. 내일 봐요.", "expect": true}
+{"id": "ko.write.q_reply", "text": "네, 알겠습니다. 내일 일곱 시에 갈게요. 감사합니다.", "expect": true}
+{"id": "ko.write.q_reply", "text": "네 알겠어요 고맙습니다", "expect": true}
+{"id": "ko.write.q_reply", "text": "네, 감사합니다. 알겠습니다.", "expect": true}
+{"id": "ko.write.q_reply", "text": "네, 알겠어요. 감사합니다.", "expect": true}
+{"id": "ko.write.q_reply", "text": "이해했어요. 감사해요.", "expect": true}
+{"id": "ko.write.q_reply", "text": "감사합니다.", "expect": false}
+{"id": "ko.write.q_reply", "text": "네, 알겠습니다.", "expect": false}
+{"id": "ko.write.q_reply", "text": "몰라요. 감사합니다.", "expect": false}
+{"id": "ko.write.q_reply", "text": "mai làm từ 7 giờ", "expect": false}
+{"id": "ko.write.q_reply", "text": "아니요, 내일 못 가요.", "expect": false}
+{"id": "ko.write.r_note", "text": "기계가 멈췄어요. 반장님을 불러 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 고장 났어요. 반장님께 전화해 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "민수 씨, 기계가 갑자기 멈췄어요. 반장님 좀 불러 주세요. 감사합니다.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 안 돼요. 반장님께 연락해 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 멈췄습니다. 빨리 반장님을 불러 주십시오.", "expect": true}
+{"id": "ko.write.r_note", "text": "지금 기계가 멈췄어요. 반장님에게 전화해 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 멈췄어요. 반장님한테 말해 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계 멈췄어요. 반장님 불러 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 안 움직여요. 반장님께 전화 좀 해 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 멈췄으니까 반장님을 불러 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 갑자기 멈췄어요. 반장님 좀 불러 주세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 섰어요. 반장님을 부르세요.", "expect": true}
+{"id": "ko.write.r_note", "text": "기계가 멈췄어요.", "expect": false}
+{"id": "ko.write.r_note", "text": "반장님을 불러 주세요.", "expect": false}
+{"id": "ko.write.r_note", "text": "기계가 안 멈췄어요. 반장님을 불러 주세요.", "expect": false}
+{"id": "ko.write.r_note", "text": "기계가 멈췄어요. 사장님을 불러 주세요.", "expect": false}
+{"id": "ko.write.r_note", "text": "기계가 멈췄어요. 반장님을 부르지 마세요.", "expect": false}
+{"id": "ko.write.o_open", "text": "저는 호아예요. 하노이에서 왔어요. 음악을 좋아해요.", "expect": true}
+{"id": "ko.write.o_open", "text": "제 이름은 남이에요. 스물세 살이에요. 베트남 사람이에요.", "expect": true}
+{"id": "ko.write.o_open", "text": "저 남입니다. 한국어를 공부합니다.", "expect": true}
+{"id": "ko.write.o_open", "text": "간호사예요. 지금 수원에 살고 있어요.", "expect": true}
+{"id": "ko.write.o_open", "text": "가족이 베트남에 있어요. 보고 싶어요.", "expect": true}
+{"id": "ko.write.o_open", "text": "제 취미는 축구예요. 주말에 친구하고 축구를 해요.", "expect": true}
+{"id": "ko.write.o_open", "text": "저는 여동생이 두 명 있어요.", "expect": true}
+{"id": "ko.write.o_open", "text": "한국 음식을 좋아해요. 매워요.", "expect": true}
+{"id": "ko.write.o_open", "text": "스물세 살이에요.", "expect": true}
+{"id": "ko.write.o_open", "text": "베트남 사람이에요. 공장에서 일합니다.", "expect": true}
+{"id": "ko.write.o_open", "text": "제 이름은 마이예요. 간호사예요. 수원에 살고 있어요.", "expect": true}
+{"id": "ko.write.o_open", "text": "네.", "expect": false}
+{"id": "ko.write.o_open", "text": "Tôi là Nam, tôi sống ở Hà Nội.", "expect": false}
+{"id": "ko.write.o_open", "text": "Hãy viết vài câu về bạn.", "expect": false}
+{"id": "ko.write.p_open", "text": "매일 여섯 시에 일어나요. 저녁에는 기숙사에서 밥을 먹어요.", "expect": true}
+{"id": "ko.write.p_open", "text": "아침에 회사에 가요. 저녁에 집에 와요. 텔레비전을 봐요.", "expect": true}
+{"id": "ko.write.p_open", "text": "저는 6시에 일어났어요. 8시부터 일했어요.", "expect": true}
+{"id": "ko.write.p_open", "text": "일곱 시에 일어납니다. 회사에 갑니다. 열두 시에 점심을 먹습니다. 밤에 잡니다.", "expect": true}
+{"id": "ko.write.p_open", "text": "아침에 일어나서 커피를 마셔요. 그리고 버스를 타고 회사에 가요. 여덟 시부터 일해요. 점심은 식당에서 먹어요. 저녁에 집에 와서 쉬어요. 밤 열한 시에 자요.", "expect": true}
+{"id": "ko.write.p_open", "text": "저는 아침에 운동해요.", "expect": true}
+{"id": "ko.write.p_open", "text": "아침 여섯 시에 일어나고 씻어요. 회사에 가요.", "expect": true}
+{"id": "ko.write.p_open", "text": "오늘 친구를 만났어요. 영화를 봤어요. 재미있었어요.", "expect": true}
+{"id": "ko.write.p_open", "text": "아침에 회사에 가요. 일해요. 저녁에 집에 와요.", "expect": true}
+{"id": "ko.write.p_open", "text": "네.", "expect": false}
+{"id": "ko.write.p_open", "text": "Buổi sáng tôi đi làm.", "expect": false}
+{"id": "ko.write.p_open", "text": "Hãy viết vài câu về một ngày của bạn.", "expect": false}
+{"id": "ko.write.q_open", "text": "란 씨, 안녕하세요. 토요일에 같이 영화 볼까요?", "expect": true}
+{"id": "ko.write.q_open", "text": "남 씨, 지금 뭐 해요? 저는 집에 있어요.", "expect": true}
+{"id": "ko.write.q_open", "text": "남 씨, 생일 축하해요!", "expect": true}
+{"id": "ko.write.q_open", "text": "란 씨, 잘 지내요? 보고 싶어요.", "expect": true}
+{"id": "ko.write.q_open", "text": "안녕! 내일 시간 있어요? 같이 밥 먹어요.", "expect": true}
+{"id": "ko.write.q_open", "text": "남 씨, 뭐 해요?", "expect": true}
+{"id": "ko.write.q_open", "text": "란 씨, 고마워요. 내일 봐요.", "expect": true}
+{"id": "ko.write.q_open", "text": "호아 씨, 미안해요. 오늘 못 가요.", "expect": true}
+{"id": "ko.write.q_open", "text": "지영 씨, 내일 같이 점심 먹을까요?", "expect": true}
+{"id": "ko.write.q_open", "text": "주말에 뭐 했어요?", "expect": true}
+{"id": "ko.write.q_open", "text": "안녕", "expect": false}
+{"id": "ko.write.q_open", "text": "Lan ơi, đi xem phim nhé.", "expect": false}
+{"id": "ko.write.q_open", "text": "Hãy viết một tin nhắn ngắn cho một người bạn.", "expect": false}
+{"id": "ko.write.r_open", "text": "공장에서 일해요. 일은 여덟 시부터예요. 반장님은 아주 친절해요.", "expect": true}
+{"id": "ko.write.r_open", "text": "저는 식당에서 요리해요. 일이 힘들어요. 하지만 재미있어요.", "expect": true}
+{"id": "ko.write.r_open", "text": "저는 간호사예요. 병원에서 근무해요.", "expect": true}
+{"id": "ko.write.r_open", "text": "저는 농장에 가요. 매일 일해요. 토마토를 키워요.", "expect": true}
+{"id": "ko.write.r_open", "text": "저는 편의점에서 일합니다. 밤 열 시에 끝납니다.", "expect": true}
+{"id": "ko.write.r_open", "text": "배에서 일해요. 바다가 좋아요.", "expect": true}
+{"id": "ko.write.r_open", "text": "월급은 매달 10일에 받아요.", "expect": true}
+{"id": "ko.write.r_open", "text": "저는 회사원이에요. 매일 아홉 시에 출근해요.", "expect": true}
+{"id": "ko.write.r_open", "text": "일이 많아요. 힘들어요.", "expect": true}
+{"id": "ko.write.r_open", "text": "저는 농장에 가요. 일해요. 힘들어요.", "expect": true}
+{"id": "ko.write.r_open", "text": "일", "expect": false}
+{"id": "ko.write.r_open", "text": "Tôi làm ở nhà máy.", "expect": false}
+{"id": "ko.write.r_open", "text": "Hãy viết vài câu về công việc của bạn.", "expect": false}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 호아예요. 스물네 살이에요. 수원에 살아요.", "expect": true}
+{"id": "ko.write.cp5_profile_hoa", "text": "안녕하세요. 제 이름은 호아예요. 저는 24살이에요. 지금 수원에서 살고 있어요. 반갑습니다.", "expect": true}
+{"id": "ko.write.cp5_profile_hoa", "text": "제 이름은 호아입니다. 24살입니다. 수원에 삽니다.", "expect": true}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 호아이고 스물네 살이에요. 수원에 살아요.", "expect": true}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 호아라고 해요. 나이는 24살이에요. 집은 수원에 있어요.", "expect": true}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 베트남 사람이에요. 저는 호아예요. 스물네살 이에요. 저는 수원시에 살아요.", "expect": true}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 호아예요. 스물네 살이에요.", "expect": false}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 란이에요. 스물네 살이에요. 수원에 살아요.", "expect": false}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 호아예요. 서른 살이에요. 수원에 살아요.", "expect": false}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 호아예요. 스물네 살이에요. 안산에 살아요.", "expect": false}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 호아예요. 스물네 살이에요. 수원에 안 살아요.", "expect": false}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이예요. 스물두 살이에요. 안산에 살아요.", "expect": true}
+{"id": "ko.write.cp5_profile_mai", "text": "안녕하세요. 제 이름은 마이예요. 저는 22살이에요. 지금 안산에서 살고 있어요. 반갑습니다.", "expect": true}
+{"id": "ko.write.cp5_profile_mai", "text": "제 이름은 마이입니다. 22살입니다. 안산에 삽니다.", "expect": true}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이이고 스물두 살이에요. 안산에 살아요.", "expect": true}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이라고 해요. 나이는 22살이에요. 집은 안산에 있어요.", "expect": true}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 베트남 사람이에요. 저는 마이예요. 스물두살 이에요. 저는 안산시에 살아요.", "expect": true}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이에요. 스물두 살이에요. 안산에 살아요.", "expect": true}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이예요. 스물두 살이에요.", "expect": false}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 란이에요. 스물두 살이에요. 안산에 살아요.", "expect": false}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이예요. 서른 살이에요. 안산에 살아요.", "expect": false}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이예요. 스물두 살이에요. 수원에 살아요.", "expect": false}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이예요. 스물두 살이에요. 안산에 안 살아요.", "expect": false}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남에서 왔어요. 공장에서 일해요.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "안녕하세요. 저는 뚜언입니다. 베트남 사람입니다. 공장에서 일합니다.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "제 이름은 뚜언이에요. 저는 베트남 사람이에요. 베트남에서 왔어요. 지금 공장에서 일하고 있어요.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이고 베트남 사람이에요. 공장에 다녀요.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이라고 해요. 제 나라는 베트남이에요. 공장에서 일해요. 일이 재미있어요.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이고 베트남에서 왔어요. 지금 공장에서 일해요.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "제 이름은 뚜언입니다. 제 고향은 베트남입니다. 저는 공장에서 일을 합니다.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 공장에서 일해요.", "expect": false}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남에서 왔어요. 식당에서 일해요.", "expect": false}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 민이에요. 베트남에서 왔어요. 공장에서 일해요.", "expect": false}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남 사람이 아니에요. 공장에서 일해요.", "expect": false}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이에요. 베트남에서 왔어요. 편의점에서 일해요.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "안녕하세요. 저는 훙입니다. 베트남 사람입니다. 편의점에서 일합니다.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "제 이름은 훙이에요. 저는 베트남 사람이에요. 베트남에서 왔어요. 지금 편의점에서 일하고 있어요.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이고 베트남 사람이에요. 편의점에 다녀요.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이라고 해요. 제 나라는 베트남이에요. 편의점에서 일해요. 일이 재미있어요.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "안녕하세요. 저는 훙이에요. 베트남 사람이에요. 편의점에서 매일 일해요.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "이름은 훙이에요. 베트남에서 왔어요. 직장은 편의점이에요.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이에요. 편의점에서 일해요.", "expect": false}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이에요. 베트남에서 왔어요. 공장에서 일해요.", "expect": false}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 민이에요. 베트남에서 왔어요. 편의점에서 일해요.", "expect": false}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이에요. 베트남 사람이 아니에요. 편의점에서 일해요.", "expect": false}
+{"id": "ko.write.cp5_neg_meat", "text": "저는 고기를 안 먹어요.", "expect": true}
+{"id": "ko.write.cp5_neg_meat", "text": "고기는 안 먹어요.", "expect": true}
+{"id": "ko.write.cp5_neg_meat", "text": "저는 고기를 먹지 않습니다.", "expect": true}
+{"id": "ko.write.cp5_neg_meat", "text": "저는 고기를 안 먹습니다. 채소를 먹어요.", "expect": true}
+{"id": "ko.write.cp5_neg_meat", "text": "저는 고기를 전혀 안 먹어요.", "expect": true}
+{"id": "ko.write.cp5_neg_meat", "text": "저는 고기 안 먹어요.", "expect": true}
+{"id": "ko.write.cp5_neg_meat", "text": "고기를 먹지 않아요.", "expect": true}
+{"id": "ko.write.cp5_neg_meat", "text": "저는 고기를 먹어요.", "expect": false}
+{"id": "ko.write.cp5_neg_meat", "text": "저는 생선을 안 먹어요.", "expect": false}
+{"id": "ko.write.cp5_neg_meat", "text": "저는 고기를 좋아해요.", "expect": false}
+{"id": "ko.write.cp5_neg_meat", "text": "안 먹어요.", "expect": false}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악을 좋아해요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악을 아주 좋아해요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "음악을 좋아합니다.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악 듣는 것을 좋아해요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "음악이 좋아요. 매일 음악을 들어요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 한국 음악을 정말 좋아해요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "음악을 많이 좋아해요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 베트남 음악을 좋아해요. 매일 들어요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악 듣기를 좋아해요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악을 사랑해요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "음악 좋아해요", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악을 안 좋아해요.", "expect": false}
+{"id": "ko.write.cp5_like_music", "text": "저는 영화를 좋아해요.", "expect": false}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악을 좋아하지 않아요.", "expect": false}
+{"id": "ko.write.cp5_like_music", "text": "음악", "expect": false}
+{"id": "ko.write.cp5_like_music", "text": "저는 노래를 불러요.", "expect": false}
+{"id": "ko.write.cp5_sister", "text": "우리 언니는 투이예요. 간호사예요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "우리 언니 이름은 투이예요. 언니는 간호사예요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "제 언니는 투이입니다. 간호사입니다.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "저는 언니가 있어요. 이름은 투이예요. 언니는 병원에서 일해요. 간호사예요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "투이 언니는 간호사예요. 아주 친절해요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "언니 이름은 투이라고 해요. 투이 언니는 간호사예요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "우리 언니 이름은 투이입니다. 언니는 간호사입니다.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "언니가 한 명 있어요. 이름은 투이예요. 간호사예요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "제 언니 이름은 투이이고 간호사예요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "우리 언니는 투이라고 합니다. 병원에서 간호사로 일해요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "우리 언니는 투이예요. 투이 언니는 간호사예요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "우리 언니는 투이에요. 간호사예요.", "expect": true}
+{"id": "ko.write.cp5_sister", "text": "우리 누나는 투이예요. 간호사예요.", "expect": false}
+{"id": "ko.write.cp5_sister", "text": "저는 투이예요. 저는 간호사예요.", "expect": false}
+{"id": "ko.write.cp5_sister", "text": "우리 언니는 투이예요.", "expect": false}
+{"id": "ko.write.cp5_sister", "text": "우리 언니는 란이에요. 간호사예요.", "expect": false}
+{"id": "ko.write.cp5_sister", "text": "우리 언니는 투이예요. 간호사가 아니에요.", "expect": false}
+{"id": "ko.write.cp5_sister", "text": "제 이름은 투이예요. 언니는 간호사예요.", "expect": false}
+{"id": "ko.write.cp5_sister", "text": "우리 언니는 투이예요. 간호사를 좋아해요.", "expect": false}
+{"id": "ko.write.cp5_sister", "text": "저는 투이예요. 언니는 간호사예요.", "expect": false}
+{"id": "ko.write.cp5_room", "text": "방이 작아요. 침대가 하나 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "제 방은 아주 작아요. 방에 침대가 한 개 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방이 작습니다. 침대가 있습니다.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방이 작고 침대가 하나 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방이 작아요. 방 안에 침대 하나가 있어요. 그리고 책상도 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "작은 방이에요. 침대가 1개 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "제 방이 좀 작아요. 침대가 하나 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방은 작지만 침대가 하나 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방이 좁아요. 침대 한 개 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방이 작아요. 침대는 하나예요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "이 방은 작아요. 방에는 침대가 하나 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방이 작아요. 침대가 한 개 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방이 아주 작아요. 침대 한 개가 있어요.", "expect": true}
+{"id": "ko.write.cp5_room", "text": "방이 커요. 침대가 하나 있어요.", "expect": false}
+{"id": "ko.write.cp5_room", "text": "방이 작아요.", "expect": false}
+{"id": "ko.write.cp5_room", "text": "방이 작아요. 침대가 없어요.", "expect": false}
+{"id": "ko.write.cp5_room", "text": "방이 안 작아요. 침대가 하나 있어요.", "expect": false}
+{"id": "ko.write.cp5_room", "text": "방이 작아요. 책상이 하나 있어요.", "expect": false}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 일곱 시에 같이 영화 볼까요?", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 7시에 영화 보러 갈까요?", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 안녕하세요. 오늘 저녁 7시에 같이 영화를 봐요.", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 같이 영화 볼래요? 일곱 시에 만나요.", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 토요일 저녁 일곱시에 시간 있어요? 같이 영화 보고 싶어요.", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 언니, 7:00에 영화 보러 가요.", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 오늘 7시에 시간 있어요? 영화 보러 가요!", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 7시에 영화 어때요?", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨 저녁 7시 영화 같이 볼까요?", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란, 우리 일곱 시에 영화 봐요.", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 안녕하세요. 영화를 좋아해요? 7시에 같이 봐요.", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 7시에 영화 같이 볼래요?", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 7:00에 영화 볼까요?", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 19시에 영화 볼까요?", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 같이 영화 볼까요? 일곱 시에 만나요.", "expect": true}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 여덟 시에 같이 영화 볼까요?", "expect": false}
+{"id": "ko.write.cp5_note_movie", "text": "남 씨, 일곱 시에 같이 영화 볼까요?", "expect": false}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 같이 영화 볼까요?", "expect": false}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 일곱 시에 같이 밥 먹을까요?", "expect": false}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 일곱 시에 영화를 안 봐요.", "expect": false}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 일곱 시 반에 같이 영화 볼까요?", "expect": false}
+{"id": "ko.write.cp5_note_movie", "text": "란 씨, 일곱 시에 영화 봅니다.", "expect": false}
+{"id": "ko.write.cp5_note_sick", "text": "반장님, 안녕하세요. 감기에 걸렸어요. 오늘 쉬어도 돼요?", "expect": true}
+{"id": "ko.write.cp5_note_sick", "text": "안녕하세요, 반장님. 저는 감기에 걸렸습니다. 오늘 쉬어도 됩니까?", "expect": true}
+{"id": "ko.write.cp5_note_sick", "text": "반장님, 안녕하세요. 감기 걸렸어요. 오늘은 회사에 못 가요. 죄송합니다.", "expect": true}
+{"id": "ko.write.cp5_note_sick", "text": "안녕하세요. 감기에 걸려서 오늘 쉬고 싶어요. 죄송합니다.", "expect": true}
+{"id": "ko.write.cp5_note_sick", "text": "반장님, 안녕하세요. 감기예요. 머리가 아파요. 오늘 쉴 수 있어요?", "expect": true}
+{"id": "ko.write.cp5_note_sick", "text": "안녕하세요 반장님. 감기에 걸려서 아파요. 오늘 쉬고 싶습니다.", "expect": true}
+{"id": "ko.write.cp5_note_sick", "text": "반장님 안녕하세요. 저 감기에 걸렸어요. 오늘 휴가를 써도 될까요?", "expect": true}
+{"id": "ko.write.cp5_note_sick", "text": "반장님, 안녕하세요. 감기 때문에 오늘 못 가요. 죄송합니다.", "expect": true}
+{"id": "ko.write.cp5_note_sick", "text": "감기에 걸렸어요. 오늘 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.cp5_note_sick", "text": "반장님, 안녕하세요. 감기에 걸렸어요.", "expect": false}
+{"id": "ko.write.cp5_note_sick", "text": "반장님, 안녕하세요. 오늘 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.cp5_note_sick", "text": "반장님, 안녕하세요. 감기에 안 걸렸어요. 오늘 쉬고 싶어요.", "expect": false}
+{"id": "ko.write.cp5_note_sick", "text": "반장님, 안녕하세요. 감기에 걸렸어요. 오늘 일해요.", "expect": false}
+{"id": "ko.write.cp5_note_late", "text": "죄송합니다. 십오 분 늦어요.", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "반장님, 죄송합니다. 15분 늦을 것 같아요.", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "반장님, 죄송해요. 버스가 안 와요. 15분쯤 늦을 거예요.", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "안녕하세요, 반장님. 오늘 15분 늦겠습니다. 죄송합니다.", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "죄송합니다. 15분 늦게 도착할 거예요. 정말 죄송합니다.", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "반장님, 죄송합니다. 저는 15분 정도 늦을 거예요.", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "정말 죄송합니다. 약 십오 분 늦습니다.", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "반장님 죄송해요 15분 늦을게요", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "죄송하지만 15분쯤 늦을 것 같습니다.", "expect": true}
+{"id": "ko.write.cp5_note_late", "text": "죄송합니다. 25분 늦어요.", "expect": false}
+{"id": "ko.write.cp5_note_late", "text": "15분 늦어요.", "expect": false}
+{"id": "ko.write.cp5_note_late", "text": "죄송합니다. 조금 늦어요.", "expect": false}
+{"id": "ko.write.cp5_note_late", "text": "죄송합니다. 십 분 늦어요.", "expect": false}
+{"id": "ko.write.cp5_note_late", "text": "죄송합니다. 15분 안 늦어요.", "expect": false}
+{"id": "ko.write.cp5_note_late", "text": "죄송합니다. 이십오 분 늦어요.", "expect": false}
+{"id": "ko.write.cp5_note_late", "text": "죄송합니다. 35분 늦어요.", "expect": false}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 쉬어도 돼요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 쉴 수 있어요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "안녕하십니까, 반장님. 이번 주 토요일에 쉬어도 됩니까? 감사합니다.", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 쉬고 싶어요. 쉬어도 될까요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "안녕하세요. 토요일에 친구가 와요. 토요일에 일 안 해도 돼요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "안녕하세요 반장님. 저 토요일에 쉬어도 괜찮아요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 이번 토요일에 휴가 쓸 수 있어요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 안 가도 돼요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 쉬면 안 돼요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 휴가를 쓸 수 있어요?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 쉴 수 있습니까?", "expect": true}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 일요일에 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 토요일에 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 일해요.", "expect": false}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.cp5_mail_shift", "text": "반장님, 안녕하세요. 토요일에 쉬어도 됩니다.", "expect": false}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 다섯 시에 역에서 만나요.", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 5시에 역에서 봐요.", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "안녕하세요, 호아 씨. 오늘 다섯 시에 역 앞에서 만날까요?", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 역에서 5시에 만납시다. 역에서 기다릴게요.", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 내일 시간 있어요? 5시에 수원역에서 만나요. 같이 밥 먹어요.", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 우리 5시에 역에서 만날까요?", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨 다섯시에 역에서 만나요 기다릴게요", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 역 앞에서 5시에 볼까요?", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "호아야, 5시에 기차역에서 봐요.", "expect": true}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 여섯 시에 역에서 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 다섯 시에 공원에서 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_station", "text": "란 씨, 다섯 시에 역에서 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 역에서 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 다섯 시에 역에 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 다섯 시에 역에서 못 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 다섯 시 반에 역에서 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_station", "text": "호아 씨, 다섯 시에 집에서 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 버스는 여섯 시에 도착해요.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 제 버스가 6시에 와요.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 안녕하세요. 저는 버스를 타요. 버스가 여섯 시에 도착합니다.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 버스가 6시에 도착할 거예요. 역에서 만나요.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 형, 버스 도착 시간은 여섯 시예요.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 제가 버스를 탔어요. 버스는 6시에 도착해요.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 여섯 시에 버스가 와요.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨! 저 지금 버스에 있어요. 버스는 여섯 시에 도착해요.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 내 버스는 저녁 6시에 도착할 거예요.", "expect": true}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 버스는 여섯 시에 출발해요.", "expect": false}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 버스는 일곱 시에 도착해요.", "expect": false}
+{"id": "ko.write.a1cap_note_bus", "text": "란 씨, 버스는 여섯 시에 도착해요.", "expect": false}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 버스는 여섯 시에 안 와요.", "expect": false}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 기차는 여섯 시에 도착해요.", "expect": false}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 여섯 시에 만나요.", "expect": false}
+{"id": "ko.write.a1cap_note_bus", "text": "남 씨, 여섯 시에 버스를 타요.", "expect": false}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 지금 마트에 있어요. 다섯 시에 집에 가요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 저는 지금 마트에 있어요. 5시에 집에 갈게요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 저는 마트예요. 과일을 사요. 다섯 시에 집에 돌아갈 거예요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "안녕하세요, 란 씨. 지금 마트에 있습니다. 5시에 집에 갑니다.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 언니, 지금 슈퍼마켓에 있어요. 다섯 시에 집으로 가요. 기다려 주세요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 저 지금 마트에 있어요. 5시에 집에 갈 거예요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 저는 마트에서 장을 봐요. 다섯 시에 집에 돌아가요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 마트에 왔어요. 집에는 5시에 가요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨 저는 마트에 있고 다섯 시에 집에 도착해요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 슈퍼예요. 5시에 집에 돌아갈 거예요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 저는 마트에 있어요. 마트에서 과일을 사요. 5시에 집에 가요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 마트에 왔어요. 다섯 시에 집에 들어가요.", "expect": true}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 지금 마트에 없어요. 다섯 시에 집에 가요.", "expect": false}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 지금 마트에 있어요. 여섯 시에 집에 가요.", "expect": false}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 지금 회사에 있어요. 다섯 시에 집에 가요.", "expect": false}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 지금 마트에 있어요.", "expect": false}
+{"id": "ko.write.a1cap_note_home", "text": "남 씨, 지금 마트에 있어요. 다섯 시에 집에 가요.", "expect": false}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 지금 마트에 있어요. 다섯 시에 집에 안 가요.", "expect": false}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 지금 집에 있어요. 다섯 시에 마트에 가요.", "expect": false}
+{"id": "ko.write.a1cap_note_home", "text": "란 씨, 마트에 없어요. 다섯 시에 집에 가요.", "expect": false}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 안녕하세요. 목요일에 병원에 가요. 목요일에 쉬어도 돼요?", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 안녕하세요. 목요일에 병원에 가야 해요. 그래서 쉬어도 될까요?", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하십니까, 반장님. 저는 목요일에 병원에 갑니다. 그래서 목요일에 회사에 못 갑니다. 죄송합니다.", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하세요. 목요일에 병원에 가요. 그래서 쉬고 싶어요.", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 안녕하세요. 머리가 아파서 목요일에 병원에 가야 해요. 목요일은 쉬겠습니다. 감사합니다.", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하세요 반장님. 목요일에 병원에 가야 해서 쉬고 싶습니다.", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 안녕하세요. 이번 주 목요일에 병원에 가려고 해요. 그날 쉬어도 될까요?", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님 안녕하세요. 목요일에 병원 예약이 있어요. 그래서 회사에 못 가요.", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 안녕하세요. 화요일에 병원에 가요. 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 안녕하세요. 목요일에 병원에 가요.", "expect": false}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 목요일에 병원에 가요. 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 안녕하세요. 목요일에 은행에 가요. 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.a1cap_mail_absent", "text": "반장님, 안녕하세요. 목요일에 병원에 안 가요. 쉬고 싶어요.", "expect": false}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "010-1234-5678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌남", "안산시", "01012345678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산입니다", "010 1234 5678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "010.1234.5678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남입니다", "안산시", "+82 10-1234-5678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "010-12345678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "01012345678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "010 1234 5678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "010)1234-5678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "+82 10-1234-5678"], "expect": true}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "수원", "010-1234-5678"], "expect": false}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "010-1234-5679"], "expect": false}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "", "010-1234-5678"], "expect": false}
+{"id": "ko.write.r_form_center", "fields": ["민수", "안산", "010-1234-5678"], "expect": false}
+{"id": "ko.write.r_form_center", "fields": ["응우옌 남", "안산", "10-1234-5678"], "expect": false}
+{"id": "ko.write.r_form_center", "fields": ["Nguyen Nam", "안산", "010-1234-5678"], "expect": false}
+{"id": "ko.write.r_form_center", "fields": ["남", "안산", "010-1234-5678"], "expect": false}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9월 20일", "010-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9/20", "01087654321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "구월 이십일", "010 8765 4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9. 20.", "010.8765.4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란입니다", "09-20", "+82 10-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9월 20일", "010-87654321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9/20", "010-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "09/20", "010-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9.20", "010-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9. 20.", "010-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "09-20", "010-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "0920", "010-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "구월 이십일", "010-8765-4321"], "expect": true}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9월 21일", "010-8765-4321"], "expect": false}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9월 20일", "010-8765-4329"], "expect": false}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "", "010-8765-4321"], "expect": false}
+{"id": "ko.write.r_form_clinic", "fields": ["민수", "9월 20일", "010-8765-4321"], "expect": false}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9월 20일", "10-8765-4321"], "expect": false}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "9월 2일", "010-8765-4321"], "expect": false}
+{"id": "ko.write.r_form_clinic", "fields": ["란", "19월 20일", "010-8765-4321"], "expect": false}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린", "수원", "010-2222-3333"], "expect": true}
+{"id": "ko.write.cp5_form_center", "fields": ["팜린", "수원시", "01022223333"], "expect": true}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린", "수원입니다", "010 2222 3333"], "expect": true}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린", "수원", "010.2222.3333"], "expect": true}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린입니다", "수원시", "+82 10-2222-3333"], "expect": true}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린", "수원", "010-22223333"], "expect": true}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린", "안산", "010-2222-3333"], "expect": false}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린", "수원", "010-2222-3339"], "expect": false}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린", "", "010-2222-3333"], "expect": false}
+{"id": "ko.write.cp5_form_center", "fields": ["민수", "수원", "010-2222-3333"], "expect": false}
+{"id": "ko.write.cp5_form_center", "fields": ["팜 린", "수원", "10-2222-3333"], "expect": false}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "4월 5일", "010-1111-2222"], "expect": true}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "4/5", "01011112222"], "expect": true}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "사월 오일", "010 1111 2222"], "expect": true}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "4. 5.", "010.1111.2222"], "expect": true}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙입니다", "04-05", "+82 10-1111-2222"], "expect": true}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "4월 5일", "010-11112222"], "expect": true}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "5월 4일", "010-1111-2222"], "expect": false}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "4월 5일", "010-1111-2229"], "expect": false}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "", "010-1111-2222"], "expect": false}
+{"id": "ko.write.cp5_form_clinic", "fields": ["민수", "4월 5일", "010-1111-2222"], "expect": false}
+{"id": "ko.write.cp5_form_clinic", "fields": ["훙", "4월 5일", "10-1111-2222"], "expect": false}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이", "베트남", "010-3333-4444"], "expect": true}
+{"id": "ko.write.cp5_form_work", "fields": ["레마이", "베트남 사람", "01033334444"], "expect": true}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이", "베트남이에요", "010 3333 4444"], "expect": true}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이", "베트남", "010.3333.4444"], "expect": true}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이입니다", "베트남 사람", "+82 10-3333-4444"], "expect": true}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이", "베트남", "010-33334444"], "expect": true}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이", "중국", "010-3333-4444"], "expect": false}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이", "베트남", "010-3333-4449"], "expect": false}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이", "", "010-3333-4444"], "expect": false}
+{"id": "ko.write.cp5_form_work", "fields": ["민수", "베트남", "010-3333-4444"], "expect": false}
+{"id": "ko.write.cp5_form_work", "fields": ["레 마이", "베트남", "10-3333-4444"], "expect": false}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남", "1999년 3월 15일", "010-5555-6666"], "expect": true}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐남", "1999.3.15", "01055556666"], "expect": true}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남", "1999-03-15", "010 5555 6666"], "expect": true}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남", "99년 3월 15일", "010.5555.6666"], "expect": true}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남입니다", "1999/3/15", "+82 10-5555-6666"], "expect": true}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남", "1999년 3월 15일", "010-55556666"], "expect": true}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남", "1999년 5월 13일", "010-5555-6666"], "expect": false}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남", "1999년 3월 15일", "010-5555-6669"], "expect": false}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남", "", "010-5555-6666"], "expect": false}
+{"id": "ko.write.cp5_form_bank", "fields": ["민수", "1999년 3월 15일", "010-5555-6666"], "expect": false}
+{"id": "ko.write.cp5_form_bank", "fields": ["쩐 남", "1999년 3월 15일", "10-5555-6666"], "expect": false}
