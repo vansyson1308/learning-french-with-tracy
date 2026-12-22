@@ -3,8 +3,8 @@
  * keep the other language warm. Neither shows when there is nothing to offer.
  */
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
-import React, { useMemo } from "react";
+import { router, useFocusEffect } from "expo-router";
+import React, { useCallback, useMemo, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { DuoButton } from "@/components/duo-button";
@@ -26,9 +26,9 @@ export function BridgeCards({ steps }: { steps: readonly SessionStep[] }) {
   const cards = useProgress((s) => s.courses[s.activeCourseId]?.cards);
   const keepWarm = useProgress((s) => s.keepWarm);
   const others = useOtherCourses();
-  // Read again when the cards change: words answered on a new day are that day's words.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const now = useMemo(() => Date.now(), [cards, others.cards]);
+  // The tab stays mounted for days: "today" is read again each time the learner comes back to it.
+  const [now, setNow] = useState(() => Date.now());
+  useFocusEffect(useCallback(() => setNow(Date.now()), []));
   const loaded = others.forCourse === courseId;
 
   const near = useMemo(() => (loaded ? nearlyKnown(bridgeFor(courseId), others.held, cards) : []), [loaded, courseId, others.held, cards]);
