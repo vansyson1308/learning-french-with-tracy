@@ -48,7 +48,7 @@ f [Como] você vai ao trabalho? | Bạn đi làm bằng gì? | Quando, Mal, Assi
 w Ela anda depressa. | Cô ấy đi nhanh. | devagar é
 y Ele come devagar. | Anh ấy ăn chậm.
 f Ela [recebe] muitas mensagens. | Cô ấy nhận được nhiều tin nhắn. | recebo, guarda, recebem
-y Eu quero pão e queijo. | Tôi muốn bánh mì và phô mai. | Eu quero pão com queijo.
+y Eu quero pão e queijo. | Tôi muốn bánh mì và phô mai. | (Eu/) quero (um/) pão com queijo; (Me dá/Me vê) (um/) pão (e/com) queijo
 """)
 lesson("up-l1", "mas porque ou se talvez so apenas que colocar procurar", """
 WR p_not
@@ -65,7 +65,7 @@ f Eu [também] gosto de música. | Tôi cũng thích âm nhạc. | mais, menos, 
 f A sopa está [salgada]. | Súp bị mặn. | salgado, doce, fresca
 f Quero [mais] arroz. | Tôi muốn thêm cơm. | mas, menos, demais
 w O feijão está gostoso. | Món đậu này ngon. | gostosa são
-y O jantar está ótimo! | Bữa tối tuyệt vời! | O jantar (está/é/foi/estava) (ótimo/excelente/maravilhoso/uma delícia/delicioso/muito bom/incrível/fantástico/perfeito)!; (Que/Um/) jantar (ótimo/maravilhoso/excelente/delicioso/incrível/fantástico/perfeito)!; (Um/) ótimo jantar!
+y O jantar está ótimo! | Bữa tối tuyệt vời! | O jantar (está/é/foi/estava) (ótimo/excelente/maravilhoso/uma delícia/delicioso/muito bom/incrível/fantástico/perfeito)!; (Que/Um/) jantar (gostoso/bom/ótimo/maravilhoso/excelente/delicioso/incrível/fantástico/perfeito)!; (Um/) ótimo jantar!
 y Você trabalha demais! | Bạn làm việc quá nhiều! | Você está trabalhando demais!; Você trabalha (demasiado/em excesso/muito)!; (O senhor/A senhora) trabalha (demais/demasiado)!; Vocês trabalham demais!
 """)
 lesson("up-l3", "juntos ocupado pronto funcionar lhe mais-ou-menos dentro fora", """
@@ -74,7 +74,7 @@ f O almoço está [pronto]. | Bữa trưa đã xong. | pronta, ocupado, juntos
 f O elevador não [funciona] hoje. | Hôm nay thang máy không chạy. | funcionam, funciono, fica
 w Vamos juntos à festa? | Chúng mình cùng đi dự tiệc nhé? | junto na | Vamos à festa juntos?; Juntos vamos à festa?
 s Bạn bận, không nói chuyện được. | Desculpe, estou ocupado. | Desculpe, estou pronto.; Desculpe, estou livre.; Desculpe, estou feliz.
-y A chave está dentro da bolsa. | Chìa khóa ở trong túi xách. | A chave está na bolsa.; A chave está na bolsa.; As chaves estão na bolsa.; As chaves estão dentro da bolsa.
+y A chave está dentro da bolsa. | Chìa khóa ở trong túi xách. | (A/Minha/A minha) chave está (na/dentro da/na minha/dentro da minha) bolsa; (As/Minhas/As minhas) chaves estão (na/dentro da/na minha/dentro da minha) bolsa
 f Eu [lhe] envio o endereço hoje, senhor. | Hôm nay tôi gửi địa chỉ cho ông ạ. | ele, seu, o
 """)
 # ---- unit q: messages
@@ -100,7 +100,7 @@ f A [reunião] é às três. | Cuộc họp lúc ba giờ. | chefe, escritório,
 f O escritório [é] no quinto andar. | Văn phòng ở tầng năm. | tem, são, estou
 s Trong nhà hàng, bạn gọi trà một cách lịch sự. | Eu gostaria de um chá, por favor. | Eu gosto de um chá, por favor.; Me dá chá!; Eu reservo um chá, por favor.
 w Quero reservar um quarto. | Tôi muốn đặt một phòng. | uma reservo
-y O chefe chega às nove. | Sếp thường đến lúc chín giờ. | (O/A/O meu/A minha/Meu/Minha) (chefe) (chega/vem) às nove (horas/) (da manhã/); (O/A) chefe (sempre/normalmente/geralmente) chega às nove; (O/A) chefe costuma chegar às nove; (Normalmente/Geralmente) (o/a) chefe chega às nove; Às nove (horas/) (o/a) chefe chega
+y O chefe chega às nove. | Sếp thường đến lúc chín giờ. | (O/A/O meu/A minha/Meu/Minha) (chefe) (chega/vem) às nove (horas/) (da manhã/); (O/A/O meu/A minha/Meu/Minha) chefe (sempre/normalmente/geralmente) chega às nove (horas/); (O/A/O meu/A minha/Meu/Minha) chefe costuma (chegar/vir) às nove (horas/); (Normalmente/Geralmente) (o/a/o meu/a minha/meu/minha) chefe chega às nove (horas/); Às nove (horas/) (o/a) chefe chega
 """)
 lesson("uq-l3", "site senha biblioteca correio hospital banco passar", """
 WR q_late

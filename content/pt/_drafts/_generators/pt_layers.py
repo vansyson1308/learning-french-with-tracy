@@ -62,7 +62,7 @@ def surface_ids(slugs):
 
 
 # ---- what a free answer has to hold, shared by the lessons and the checks
-VIETNAM = ["Vietnã", "Vietnam", "Vietname"]
+VIETNAM = ["Vietnã", "Vietnam", "Vietname", "Viet Nam"]
 # "I am from Vietnam": the country in any spelling and a word that makes it one's origin; living there is another sentence.
 FROM = [VIETNAM + ["vietnamita"], ["sou", "venho", "vim", "nasci", "meu país é", "vietnamita"]]
 FROM_NO = [f"{v} no {c}" for v in ("moro", "vivo", "trabalho", "morava") for c in VIETNAM]
@@ -77,12 +77,12 @@ MINUTES = ["meia", "um quarto", "cinco", "dez", "quinze", "vinte", "trinta", "qu
 
 def wrong_minutes(hour):
     """'nove e meia', 'nove e quinze': the hour alone was asked for."""
-    return [f"{hour} e {m}" for m in MINUTES] + [f"para as {hour}", f"vinte e {hour}", f"trinta e {hour}"]
+    return [f"{hour} e {m}" for m in MINUTES] + [f"para as {hour}", f"vinte e {hour}", f"trinta e {hour}"] + [f"{m} para" for m in ("cinco", "dez", "quinze", "vinte", "um quarto")]
 
 
 def clock(hour, evening):
     """The concepts and the refusals of 'it is nine o'clock': clock('nove', 'vinte e uma')."""
-    return {"concepts": [[f"são {hour}", f"{hour} horas", f"{hour} em ponto", f"{hour} da", f"{evening} horas"]], "refused": wrong_minutes(hour)}
+    return {"concepts": [[f"são {hour}", f"{hour} horas", f"{hour} em ponto", f"{hour} da", f"{evening} horas", f"são {evening}"]], "refused": wrong_minutes(hour) + [f"{evening} {m}" for m in [f"e {x}" for x in MINUTES] + (["e um", "e uma", "e dois", "e duas"] + [f"e {x}" for x in UNITS[2:]] if evening == "vinte" else [])]}
 
 
 # A form and its natural neighbours: who may say "posso pagar" may say "poderia pagar" and "consigo pagar".
@@ -92,6 +92,16 @@ NEIGHBOURS = {"posso": ["poderia", "podia", "podemos", "poderíamos", "consigo",
 
 def wider(xs):
     return list(dict.fromkeys(list(xs) + [y for x in xs for y in NEIGHBOURS.get(x, ())]))
+
+
+UNITS = ["um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"]
+
+
+def whole_number(concepts):
+    """"dois filhos" is not "vinte e dois filhos": the refusals for concepts that open with a number of one digit."""
+    said = [c for group in concepts for c in group]
+    one = [c for c in said if c.split()[0] in UNITS + ["uma", "duas"] and not any(o.endswith(f" e {c}") for o in said)]
+    return [f"{t} e {c}" for c in one for t in ("vinte", "trinta", "quarenta", "cinquenta")]
 
 
 def digits(xs):
@@ -119,6 +129,12 @@ def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(),
     concepts = concepts and [digits(wider(slot_)) for slot_ in concepts]
     bare = re.sub(r"[.!]$", "", target)
     accepted = [bare] + list(variants)
+    # "Say that the cat is white": the picture shows it, so "Ele é branco" names it well enough.
+    shown = re.match(r"(O|A|Os|As) \w+ (é|está|são|estão) ", bare)
+    if not rep and shown and kind == "picture_prompt":
+        accepted.insert(1, {"O": "Ele", "A": "Ela", "Os": "Eles", "As": "Elas"}[shown[1]] + bare[shown.start(2) - 1:])
+    if concepts:
+        refused = list(refused or []) + whole_number(concepts) or None
     if not rep:
         for base in [bare] + list(variants)[:3]:
             accepted += pt_text.variants(vi, base, IX, 60)[:10] if vi else []
@@ -147,7 +163,7 @@ def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(),
 
 # ---- writing
 GREET = ["fala", "opa", "oi", "olá", "bom dia", "boa tarde", "boa noite", "caro", "cara", "querido", "querida", "prezado", "prezada", "e aí"]
-CLOSE = [f"até {d}" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + [f"até {d} feira" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + ["a gente se vê", "nos vemos", "nos vemos lá", "te vejo lá", "tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "valeu", "atenciosamente", "cordialmente"]
+CLOSE = [f"até {d}" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + [f"até {d} feira" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + ["a gente se vê", "nos vemos", "nos vemos lá", "te vejo lá", "tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "abração", "beijão", "beijinho", "beijinhos", "bjs", "bj", "abs", "saudações", "cumprimentos", "com carinho", "te espero", "espero você", "espero por você", "nos falamos", "a gente se fala", "até a próxima", "fica bem", "fique bem", "se cuida", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "valeu", "atenciosamente", "cordialmente"]
 
 
 def forms(*parts):
@@ -176,7 +192,7 @@ CLOSING = slot("closing", "lời chào cuối tin nhắn hoặc lời cảm ơn"
 
 NAME = lambda n: slot("name", "tên của bạn", "your name", forms("me chamo|chamo me|me chamam de|nome é|eu sou|eu sou a|eu sou o|sou a|sou o|sou", n) + [f"{n} é meu nome", f"{n} é o meu nome"], repeatable=True)
 AGE = lambda n: slot("age", "tuổi của bạn", "your age", [f"tenho {n} anos", f"{n} anos", f"idade é {n}", f"tenho {n}"], repeatable=True, refused=[f"{n} filhos", f"{n} reais"])
-COUNTRY = slot("from", "bạn đến từ đâu", "where you are from", forms("sou|venho|vim|eu sou|cheguei", "do vietnã|do vietnam|do vietname|de hanói|de huế") + ["vietnamita"] + forms("nasci no|país é o|de hanói no|de huế no", "vietnã|vietnam|vietname") + forms("nasci em|sou de|venho de|vim de", "hanói|huế|saigon|da nang", "vietnã|vietnam|vietname|no vietnã|no vietnam"), repeatable=True)
+COUNTRY = slot("from", "bạn đến từ đâu", "where you are from", forms("sou|venho|vim|eu sou|cheguei", "do vietnã|do vietnam|do vietname|do viet nam|de hanói|de huế") + ["vietnamita"] + forms("nasci no|país é o|de hanói no|de huế no", "vietnã|vietnam|vietname") + forms("nasci em|sou de|venho de|vim de", "hanói|huế|saigon|da nang", "vietnã|vietnam|vietname|no vietnã|no vietnam"), repeatable=True)
 
 
 def CITY(c, article=None):
@@ -216,6 +232,7 @@ def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reser
         if not concepts:
             sys.exit(f"{slug}/l{i}: a step needs concepts, or only the listed sentences pass")
         concepts = [digits(wider(slot_)) for slot_ in concepts]
+        refused = list(refused or []) + whole_number(concepts) or None
         nxt = f"p{i + 1}" if i + 1 < len(steps) else "t_ok"
         first, again = say(str(i), line), say(f"{i}_s", simple)
         seen, accepted = set(), []

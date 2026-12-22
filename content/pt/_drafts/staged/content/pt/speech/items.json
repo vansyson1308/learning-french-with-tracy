@@ -448,6 +448,10 @@
       ],
       "requiredConcepts": [
         [
+          "dá para repetir",
+          "dá pra repetir",
+          "consegue repetir",
+          "quer repetir",
           "pode repetir",
           "poderia repetir",
           "podia repetir",
@@ -466,6 +470,8 @@
         ]
       ],
       "refusedConcepts": [
+        "não dá para repetir",
+        "não quer repetir",
         "não pode repetir",
         "não repita",
         "não repete",
@@ -628,7 +634,8 @@
         "Sou Minh",
         "O meu nome é Minh",
         "Chamo-me Minh",
-        "É Minh"
+        "É Minh",
+        "Minh"
       ],
       "requiredConcepts": [
         [
@@ -701,13 +708,15 @@
         "Meu país é o Vietnã",
         "Vietnã",
         "Vietnam",
-        "Vietname"
+        "Vietname",
+        "Viet Nam"
       ],
       "requiredConcepts": [
         [
           "Vietnã",
           "Vietnam",
           "Vietname",
+          "Viet Nam",
           "vietnamita"
         ],
         [
@@ -723,15 +732,19 @@
         "moro no Vietnã",
         "moro no Vietnam",
         "moro no Vietname",
+        "moro no Viet Nam",
         "vivo no Vietnã",
         "vivo no Vietnam",
         "vivo no Vietname",
+        "vivo no Viet Nam",
         "trabalho no Vietnã",
         "trabalho no Vietnam",
         "trabalho no Vietname",
+        "trabalho no Viet Nam",
         "morava no Vietnã",
         "morava no Vietnam",
-        "morava no Vietname"
+        "morava no Vietname",
+        "morava no Viet Nam"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.self_intro"
@@ -820,7 +833,8 @@
         "Eu vivo em Curitiba",
         "Vivo em Curitiba",
         "Estou morando em Curitiba",
-        "Em Curitiba"
+        "Em Curitiba",
+        "Curitiba"
       ],
       "requiredConcepts": [
         [
@@ -1238,7 +1252,11 @@
         ]
       ],
       "refusedConcepts": [
-        "e oito reais"
+        "e oito reais",
+        "vinte e oito reais",
+        "trinta e oito reais",
+        "quarenta e oito reais",
+        "cinquenta e oito reais"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -1310,6 +1328,52 @@
           "uma menina e um menino",
           "1 menina e um menino"
         ]
+      ],
+      "refusedConcepts": [
+        "vinte e dois filhos",
+        "trinta e dois filhos",
+        "quarenta e dois filhos",
+        "cinquenta e dois filhos",
+        "vinte e duas filhas",
+        "trinta e duas filhas",
+        "quarenta e duas filhas",
+        "cinquenta e duas filhas",
+        "vinte e duas crianças",
+        "trinta e duas crianças",
+        "quarenta e duas crianças",
+        "cinquenta e duas crianças",
+        "vinte e dois meninos",
+        "trinta e dois meninos",
+        "quarenta e dois meninos",
+        "cinquenta e dois meninos",
+        "vinte e duas meninas",
+        "trinta e duas meninas",
+        "quarenta e duas meninas",
+        "cinquenta e duas meninas",
+        "vinte e um casal",
+        "trinta e um casal",
+        "quarenta e um casal",
+        "cinquenta e um casal",
+        "vinte e um casal de filhos",
+        "trinta e um casal de filhos",
+        "quarenta e um casal de filhos",
+        "cinquenta e um casal de filhos",
+        "vinte e um filho e uma filha",
+        "trinta e um filho e uma filha",
+        "quarenta e um filho e uma filha",
+        "cinquenta e um filho e uma filha",
+        "vinte e uma filha e um filho",
+        "trinta e uma filha e um filho",
+        "quarenta e uma filha e um filho",
+        "cinquenta e uma filha e um filho",
+        "vinte e um menino e uma menina",
+        "trinta e um menino e uma menina",
+        "quarenta e um menino e uma menina",
+        "cinquenta e um menino e uma menina",
+        "vinte e uma menina e um menino",
+        "trinta e uma menina e um menino",
+        "quarenta e uma menina e um menino",
+        "cinquenta e uma menina e um menino"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -1461,6 +1525,7 @@
       "acceptedVariants": [
         "São oito horas",
         "São oito",
+        "Oito",
         "Oito horas",
         "São oito em ponto",
         "Agora são oito horas",
@@ -1476,7 +1541,8 @@
           "oito horas",
           "oito em ponto",
           "oito da",
-          "vinte horas"
+          "vinte horas",
+          "são vinte"
         ]
       ],
       "refusedConcepts": [
@@ -1492,7 +1558,45 @@
         "oito e cinquenta",
         "para as oito",
         "vinte e oito",
-        "trinta e oito"
+        "trinta e oito",
+        "cinco para",
+        "dez para",
+        "quinze para",
+        "vinte para",
+        "um quarto para",
+        "vinte e meia",
+        "vinte e um quarto",
+        "vinte e cinco",
+        "vinte e dez",
+        "vinte e quinze",
+        "vinte e vinte",
+        "vinte e trinta",
+        "vinte e quarenta",
+        "vinte e quarenta e cinco",
+        "vinte e cinquenta",
+        "vinte e um",
+        "vinte e uma",
+        "vinte e dois",
+        "vinte e duas",
+        "vinte e três",
+        "vinte e quatro",
+        "vinte e cinco",
+        "vinte e seis",
+        "vinte e sete",
+        "vinte e oito",
+        "vinte e nove",
+        "vinte e oito horas",
+        "trinta e oito horas",
+        "quarenta e oito horas",
+        "cinquenta e oito horas",
+        "vinte e oito em ponto",
+        "trinta e oito em ponto",
+        "quarenta e oito em ponto",
+        "cinquenta e oito em ponto",
+        "vinte e oito da",
+        "trinta e oito da",
+        "quarenta e oito da",
+        "cinquenta e oito da"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -1703,13 +1807,13 @@
       "target": "A casa é grande e bonita.",
       "acceptedVariants": [
         "A casa é grande e bonita",
+        "Ela é grande e bonita",
         "É uma casa grande e bonita",
         "A casa é bonita e grande",
         "Esta casa é grande e bonita",
         "Essa casa é grande e bonita",
         "A casa é grande e linda",
-        "Uma casa grande e bonita",
-        "Ela é grande e bonita"
+        "Uma casa grande e bonita"
       ],
       "requiredConcepts": [
         [
@@ -1766,11 +1870,14 @@
       "target": "O gato é branco e pequeno.",
       "acceptedVariants": [
         "O gato é branco e pequeno",
+        "Ele é branco e pequeno",
         "O gato é pequeno e branco",
         "É um gato branco e pequeno",
         "Este gato é branco e pequeno",
         "O gato branco é pequeno",
-        "É um gato pequeno e branco"
+        "É um gato pequeno e branco",
+        "Ela é branca e pequena",
+        "A gata é branca e pequena"
       ],
       "requiredConcepts": [
         [
@@ -1836,13 +1943,13 @@
       "target": "O carro é vermelho.",
       "acceptedVariants": [
         "O carro é vermelho",
+        "Ele é vermelho",
         "É um carro vermelho",
         "Este carro é vermelho",
         "Esse carro é vermelho",
         "O carro está vermelho",
         "É vermelho",
-        "Um carro vermelho",
-        "Ele é vermelho"
+        "Um carro vermelho"
       ],
       "requiredConcepts": [
         [
@@ -2024,6 +2131,12 @@
         [
           "cozinha"
         ]
+      ],
+      "refusedConcepts": [
+        "vinte e dois quartos",
+        "trinta e dois quartos",
+        "quarenta e dois quartos",
+        "cinquenta e dois quartos"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.describe"
@@ -2360,7 +2473,8 @@
         "Sou Lan",
         "O meu nome é Lan",
         "Chamo-me Lan",
-        "É Lan"
+        "É Lan",
+        "Lan"
       ],
       "requiredConcepts": [
         [
@@ -2424,7 +2538,8 @@
         "Em Santos",
         "Estou morando em Santos",
         "Agora moro em Santos",
-        "Moro na cidade de Santos"
+        "Moro na cidade de Santos",
+        "Santos"
       ],
       "requiredConcepts": [
         [
@@ -2574,7 +2689,8 @@
           "nove horas",
           "nove em ponto",
           "nove da",
-          "vinte e uma horas"
+          "vinte e uma horas",
+          "são vinte e uma"
         ]
       ],
       "refusedConcepts": [
@@ -2590,7 +2706,34 @@
         "nove e cinquenta",
         "para as nove",
         "vinte e nove",
-        "trinta e nove"
+        "trinta e nove",
+        "cinco para",
+        "dez para",
+        "quinze para",
+        "vinte para",
+        "um quarto para",
+        "vinte e uma e meia",
+        "vinte e uma e um quarto",
+        "vinte e uma e cinco",
+        "vinte e uma e dez",
+        "vinte e uma e quinze",
+        "vinte e uma e vinte",
+        "vinte e uma e trinta",
+        "vinte e uma e quarenta",
+        "vinte e uma e quarenta e cinco",
+        "vinte e uma e cinquenta",
+        "vinte e nove horas",
+        "trinta e nove horas",
+        "quarenta e nove horas",
+        "cinquenta e nove horas",
+        "vinte e nove em ponto",
+        "trinta e nove em ponto",
+        "quarenta e nove em ponto",
+        "cinquenta e nove em ponto",
+        "vinte e nove da",
+        "trinta e nove da",
+        "quarenta e nove da",
+        "cinquenta e nove da"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2711,7 +2854,11 @@
         ]
       ],
       "refusedConcepts": [
-        "não tenho três"
+        "não tenho três",
+        "vinte e três irmãos",
+        "trinta e três irmãos",
+        "quarenta e três irmãos",
+        "cinquenta e três irmãos"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2748,6 +2895,7 @@
       "target": "O cachorro é marrom e muito pequeno.",
       "acceptedVariants": [
         "O cachorro é marrom e muito pequeno",
+        "Ele é marrom e muito pequeno",
         "O cachorro é muito pequeno e marrom",
         "É um cachorro marrom e muito pequeno",
         "É um cachorro marrom muito pequeno",
@@ -2755,8 +2903,7 @@
         "O cachorro marrom é muito pequeno",
         "O cachorrinho é marrom e muito pequeno",
         "Esse cachorro é marrom e muito pequeno",
-        "Este cachorro é marrom e muito pequeno",
-        "Ele é marrom e muito pequeno"
+        "Este cachorro é marrom e muito pequeno"
       ],
       "requiredConcepts": [
         [
@@ -2820,13 +2967,13 @@
       "target": "A cidade é grande e bonita.",
       "acceptedVariants": [
         "A cidade é grande e bonita",
+        "Ela é grande e bonita",
         "É uma cidade grande e bonita",
         "A cidade é bonita e grande",
         "É uma cidade bonita e grande",
         "Esta cidade é grande e bonita",
         "Essa cidade é grande e bonita",
-        "A cidade é grande e linda",
-        "Ela é grande e bonita"
+        "A cidade é grande e linda"
       ],
       "requiredConcepts": [
         [
@@ -2880,12 +3027,12 @@
       "target": "A árvore é alta e verde.",
       "acceptedVariants": [
         "A árvore é alta e verde",
+        "Ela é alta e verde",
         "É uma árvore alta e verde",
         "A árvore é verde e alta",
         "Esta árvore é alta e verde",
         "Essa árvore é alta e verde",
-        "A árvore é muito alta e verde",
-        "Ela é alta e verde"
+        "A árvore é muito alta e verde"
       ],
       "requiredConcepts": [
         [
@@ -2965,7 +3112,9 @@
           "dez em ponto",
           "dez da",
           "vinte e duas horas",
-          "vinte e 2 horas"
+          "vinte e 2 horas",
+          "são vinte e duas",
+          "são vinte e 2"
         ]
       ],
       "refusedConcepts": [
@@ -2981,7 +3130,22 @@
         "dez e cinquenta",
         "para as dez",
         "vinte e dez",
-        "trinta e dez"
+        "trinta e dez",
+        "cinco para",
+        "dez para",
+        "quinze para",
+        "vinte para",
+        "um quarto para",
+        "vinte e duas e meia",
+        "vinte e duas e um quarto",
+        "vinte e duas e cinco",
+        "vinte e duas e dez",
+        "vinte e duas e quinze",
+        "vinte e duas e vinte",
+        "vinte e duas e trinta",
+        "vinte e duas e quarenta",
+        "vinte e duas e quarenta e cinco",
+        "vinte e duas e cinquenta"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -3110,7 +3274,19 @@
         ]
       ],
       "refusedConcepts": [
-        "não tenho duas"
+        "não tenho duas",
+        "vinte e duas irmãs",
+        "trinta e duas irmãs",
+        "quarenta e duas irmãs",
+        "cinquenta e duas irmãs",
+        "vinte e uma irmã mais velha e uma irmã mais nova",
+        "trinta e uma irmã mais velha e uma irmã mais nova",
+        "quarenta e uma irmã mais velha e uma irmã mais nova",
+        "cinquenta e uma irmã mais velha e uma irmã mais nova",
+        "vinte e uma irmã mais velha e uma mais nova",
+        "trinta e uma irmã mais velha e uma mais nova",
+        "quarenta e uma irmã mais velha e uma mais nova",
+        "cinquenta e uma irmã mais velha e uma mais nova"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -3353,7 +3529,11 @@
         ]
       ],
       "refusedConcepts": [
-        "e três maçãs"
+        "e três maçãs",
+        "vinte e três maçãs",
+        "trinta e três maçãs",
+        "quarenta e três maçãs",
+        "cinquenta e três maçãs"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -3412,7 +3592,8 @@
           "quatro horas",
           "quatro em ponto",
           "quatro da",
-          "dezesseis horas"
+          "dezesseis horas",
+          "são dezesseis"
         ]
       ],
       "refusedConcepts": [
@@ -3428,7 +3609,34 @@
         "quatro e cinquenta",
         "para as quatro",
         "vinte e quatro",
-        "trinta e quatro"
+        "trinta e quatro",
+        "cinco para",
+        "dez para",
+        "quinze para",
+        "vinte para",
+        "um quarto para",
+        "dezesseis e meia",
+        "dezesseis e um quarto",
+        "dezesseis e cinco",
+        "dezesseis e dez",
+        "dezesseis e quinze",
+        "dezesseis e vinte",
+        "dezesseis e trinta",
+        "dezesseis e quarenta",
+        "dezesseis e quarenta e cinco",
+        "dezesseis e cinquenta",
+        "vinte e quatro horas",
+        "trinta e quatro horas",
+        "quarenta e quatro horas",
+        "cinquenta e quatro horas",
+        "vinte e quatro em ponto",
+        "trinta e quatro em ponto",
+        "quarenta e quatro em ponto",
+        "cinquenta e quatro em ponto",
+        "vinte e quatro da",
+        "trinta e quatro da",
+        "quarenta e quatro da",
+        "cinquenta e quatro da"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"

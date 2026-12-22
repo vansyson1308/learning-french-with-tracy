@@ -231,6 +231,7 @@ PHRASE = [(a.split(), b.split()) for a, b in (x.split("=") for x in (
     "tenho saudade=tenho saudades|tenho saudade=estou com saudade|tenho saudade=estou com saudades|tenho saudade=sinto saudade|tenho saudade=sinto saudades|"
     "com dor de=com dores de|a que horas=que horas|na próxima semana=na semana que vem|na próxima semana=semana que vem").split("|"))]
 PHRASE += [(b, a) for a, b in PHRASE]
+BITCH = {"um": "uma", "nosso": "nossa", "meu": "minha", "o": "a"}
 MARRY = {"caso", "casa", "casam", "casamos", "casei", "casou", "casaram", "casar"}
 # Verbs of an activity: the Vietnamese present without đang is either the simple present or estar + gerund.
 NAMES_F = {"Ana", "Julia", "Júlia", "Lan", "Mai", "Hoa", "Beatriz", "Rafaela", "Maria"}
@@ -320,7 +321,7 @@ def _more(vi, t, ix):
         # a noun without article after the verb: Vietnamese does not say how many
         if low[k + 1] in ix.many and low[k] in BARE and (k + 2 == n or low[k + 2] in IN | {"e", "para"}) and not re.search(r"\d|\b(một|hai|ba|bốn|này|đó|kia)\b", v):
             add(t[:k + 1], [ix.many[low[k + 1]]], t[k + 2:])
-    if low[-1] == "muito" and n > 1 and "quá" not in v:
+    if low[-1] == "muito" and n > 1 and "quá" not in v and low[-2] != "sinto":
         add(t[:-1], ["bastante"])
     # a polite word more or less with an order
     if low[0] in ORDER and not question:
@@ -337,9 +338,13 @@ def _more(vi, t, ix):
             add(t[:i], ["d'água"], t[i + 2:])
         for x in SAME.get(w, ()):
             add(t[:i], [x], t[i + 1:])
+        # con chó: the word for a female dog is cadela as well as cachorra
+        if w == "cachorro" and prev in BITCH and not any(x in ADJ and x.endswith("o") for x in low[i + 1:i + 3]):
+            k = i - 2 if i > 1 and low[i - 2] == "o" else i - 1
+            add(t[:k], ["a"] if k < i - 1 else [], [BITCH[prev], "cadela"], t[i + 1:])
         if w in DRINK and "uống" in v and nxt:
             add(t[:i], [DRINK[w]], t[i + 1:])
-        if w in DOING and nxt and nxt != "a" and not (w == "como" and (prev in ("tem", "há") or nxt.endswith("r"))) and not (w == "nada" and prev and prev not in ("ele", "ela", "eu", "você")) and not (i == 0 and DOING[w][0] == "está") and prev not in {"não", "se", "me", "o", "a", "os", "as", "pro", "pra", "para", "ao"} | DETERMINER and not question and not HABIT & set(low) and not (w in ("falo", "fala", "falam") and nxt in LANGUAGES):
+        if w in DOING and nxt and nxt != "a" and not (w == "como" and (prev in ("tem", "há") or nxt.endswith("r"))) and not (w == "nada" and prev and prev not in ("ele", "ela", "eu", "você")) and not (i == 0 and DOING[w][0] == "está") and not (low[0] in IN and nxt in DETERMINER | set(POSS)) and prev not in {"não", "se", "me", "o", "a", "os", "as", "pro", "pra", "para", "ao"} | DETERMINER and not question and not HABIT & set(low) and not (w in ("falo", "fala", "falam") and nxt in LANGUAGES):
             add(t[:i], list(DOING[w]), t[i + 1:])
         # o hotel fica no centro ⇄ está, é; a chave está na bolsa ⇄ fica
         if not question and w in ("fica", "ficam") and nxt and (nxt in IN or nxt in ("perto", "longe", "ao", "à")):
@@ -443,7 +448,7 @@ def _asked(t, low, n, v, question, add):
     if q and n > len(q) + 1 and low[len(q)] != "que":
         k = len(q)
         add(t[:k], ["é", "que"], t[k:])
-        if low[k] in DETERMINER and q[-1] == "horas":
+        if low[k] in DETERMINER and q[-1] == "horas" or q == ["onde"] and low[k] in ("fica", "é", "está"):
             add(t[:k], ["que"], t[k:])
 
 
@@ -642,7 +647,7 @@ def _step(vi, t, ix):
                         new.insert(0, back[low[k]])
                         k -= 1
                     # an adjective or a name after the person would have to follow: only when nothing after it agrees
-                    if not any(re.search(r"(o|os)$", x) and x in ADJ for x in low[i + 1:]):
+                    if not any(re.search(r"(o|os)$", x) and (x in ADJ or low[i + j] in ("é", "são", "está", "estão")) for j, x in enumerate(low[i + 1:])):
                         add(t[:k + 1], new, t[i + 1:])
         if w in DEICTIC and nxt != "momento":
             add(t[:i], [DEICTIC[w]], t[i + 1:])
@@ -737,7 +742,7 @@ def _requests(vi, pt):
         toks, low = toks[k + 1:], low[k + 1:]
     elif not (polite and low and (low[0] in ("um", "uma", "dois", "duas", "água", "meia", "meio", "o", "a", "meu", "minha"))):
         return []
-    if not low or low[0] in ("que", "ser") or "e" in low[:1]:
+    if not low or low[0] in ("que", "ser", "e") or {"pode", "poderia"} & set(low):
         return []
     drink = {"beber", "tomar"} if "uống" in v or set(low) & DRINKS else {"tomar"} if "sorvete" in low else set()
     act = low[0].endswith("r") and low[0] not in ("lugar",)
@@ -774,6 +779,8 @@ def dangling(vi, toks):
         return True
     if vi.rstrip().endswith("?") or len(low) < 3:
         return False
+    if low[-1] == "sempre" and low[0] in ("às", "de", "no", "na", "aos"):
+        return True
     if low[-1] in ("eu", "por") or low[-1] == "todo" and low[-2] not in ("corpo", "dia") or any(a == "por" and b == "que" for a, b in zip(low[1:], low[2:])):
         return True
     be = ("é", "são", "está", "estão", "estou", "fica", "ficam")

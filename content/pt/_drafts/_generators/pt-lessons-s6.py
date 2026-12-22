@@ -60,7 +60,7 @@ s Bạn muốn mặc thử một cái áo sơ mi. | Posso experimentar a camisa?
 f Qual é o seu [tamanho]? | Bạn mặc cỡ nào? | sapato, casaco, vestido
 f Estes [sapatos] são confortáveis. | Đôi giày này thoải mái. | camisas, sapato, saias
 w Esta calça é comprida demais. | Cái quần này dài quá. | comprido este
-y Quero uma camiseta branca. | Tôi muốn một cái áo phông trắng. | (Eu/) (quero/queria/gostaria de/vou querer) uma (camiseta/t-shirt) branca
+y Quero uma camiseta branca. | Tôi muốn một cái áo phông trắng. | (Eu/) (quero/queria/gostaria de/vou querer/quero comprar/queria comprar/gostaria de comprar) uma (camiseta/t-shirt) branca; (Me vê/Me dá/Me traz) uma camiseta branca(, por favor/)
 """)
 lesson("ut-l3", "vender mercado feira supermercado acougue meia sandalia chapeu guarda-chuva", """
 f A [feira] é na quarta-feira. | Chợ phiên họp vào thứ Tư. | meia, sandália, terça
@@ -130,7 +130,7 @@ s Bạn gọi phòng khám để đặt lịch. | Eu gostaria de uma consulta, p
 f Estou com dor de [dente]. | Tôi bị đau răng. | boca, braço, pé
 f Meu braço [dói]. | Cánh tay tôi đau. | dor, doem, doer
 w Estou com dor nas costas. | Tôi bị đau lưng. | no costa
-y Abra a boca, por favor. | Xin há miệng ra. | (Por favor,/) (abra/abre) (bem/) a boca; (Abra/Abre) (bem/) a boca, por favor; (Você/) (pode/poderia) abrir a boca(, por favor/)?; Abra a sua boca, por favor; Abre a boca (pra/para) mim(, por favor/)
+y Abra a boca, por favor. | Xin há miệng ra. | (Por favor,/) (abra/abre) (bem/) a boca; (Abra/Abre) (bem/) a boca, por favor; (Você/O senhor/A senhora/) (pode/poderia) abrir a boca(, por favor/)?; Abra a sua boca, por favor; Abre a boca (pra/para) mim(, por favor/)
 """)
 lesson("uv-l3", "alo", """
 s Bạn nhấc điện thoại lên. | Alô, quem fala? | Tchau, quem fala?; Oi, onde fica?; Alô, quanto custa?

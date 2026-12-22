@@ -55,7 +55,7 @@ s Người ta cảm ơn bạn. Bạn đáp lại. | De nada. | Por favor.; Descu
 f Um pão, por [favor]. | Cho tôi một cái bánh mì ạ. | nada, noite, sim
 w Não, obrigado. | Không, cảm ơn. (nam nói) | sim obrigada
 w Sim, por favor. | Vâng, cho tôi xin ạ. | não nada | Por favor, sim
-y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor; Uma água, por favor; Eu quero água, por favor; Um pouco de água, por favor; (Quero/Queria) (beber/tomar) água, por favor; Um copo (de/com) água, por favor; Me passa a água, por favor
+y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor; Uma água, por favor; Eu quero água, por favor; Um pouco de água, por favor; (Quero/Queria) (beber/tomar) água, por favor; Um copo (de/com) água, por favor; Me passa a água, por favor; (Uma água/Água/Um copo de água), por gentileza; (Pode/Poderia) me (trazer/dar) (uma água/água/um copo de água)(, por favor/)
 f Eu [não] falo inglês. | Tôi không nói tiếng Anh. | sim, de, oi
 """)
 lesson("u1-l2", "desculpe nao-faz-mal sinto-muito com-certeza pois-nao", """

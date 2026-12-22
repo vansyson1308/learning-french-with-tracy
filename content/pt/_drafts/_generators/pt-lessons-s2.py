@@ -129,7 +129,7 @@ f [Puxe] a porta, por favor. | Kéo cửa giúp tôi với. | Empurre, Abra, Fec
 s Trên cửa có chữ "Empurre". Bạn làm gì? | Eu empurro a porta. | Eu puxo a porta.; Eu fecho a porta.; Eu espero na porta.
 f Comprei este livro na [livraria]. | Tôi đã mua quyển sách này ở hiệu sách. | biblioteca, carta, porta
 w Meus parentes moram em Hanói. | Họ hàng của tôi sống ở Hà Nội. | pais mora
-y O irmão dele mora em Hanói. | Anh trai của anh ấy sống ở Hà Nội. {dele}
+y O irmão dele mora em Hanói. | Anh trai của anh ấy sống ở Hà Nội. | O irmão (mais velho/) dele está (morando/vivendo) em Hanói {dele}
 x O marido dela é médico. | Chồng cô ấy là bác sĩ. | Vợ anh ấy là bác sĩ.; Anh trai cô ấy là bác sĩ.; Chồng cô ấy là giáo viên.
 """)
 lesson("uc-l2", "foto ideia informacao historia noticia outro outra", """

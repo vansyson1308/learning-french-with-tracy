@@ -13,7 +13,7 @@ f [Bem-vindo] ao Brasil! | Chào mừng anh đến Brazil! | Bem-vinda, Bom, Ol�
 f Eu [te] ligo amanhã. | Ngày mai tôi gọi cho bạn. | tu, você, seu
 SP k_bye | greetings.basic
 w O vizinho tem dois gatos. | Người hàng xóm có hai con mèo. | uma é
-y Meu colega é de Goiás. | Đồng nghiệp của tôi là người Goiás. | (O/) (meu) colega (de trabalho/) (é/vem) de Goiás; (A/) (minha) colega (de trabalho/) (é/vem) de Goiás; (O/) meu colega é goiano; (A/) minha colega é goiana
+y Meu colega é de Goiás. | Đồng nghiệp của tôi là người Goiás. | (O/) (meu) colega (de trabalho/) (é/vem) de Goiás; (A/) (minha) colega (de trabalho/) (é/vem) de Goiás; (O/) meu colega (de trabalho/) é goiano; (A/) minha colega (de trabalho/) é goiana
 """)
 lesson("uk-l1", "com-licenca perder esquecer lembrar levar trazer usar relogio entregar", """
 SP k_rep_licenca
@@ -103,7 +103,7 @@ s Bạn ăn xong và muốn trả tiền. | A conta, por favor. | O cardápio, p
 s Bạn muốn trả bằng thẻ. | Posso pagar com cartão? | Posso pagar com dinheiro?; Posso comprar um cartão?; Quanto custa o cartão?
 f Quanto [custa] este vestido? | Cái váy này giá bao nhiêu? | custam, custo, paga
 w Estou sem dinheiro hoje. | Hôm nay tôi không có tiền. | com tenho
-y Este mercado é barato. | Đồ ở chợ này rẻ. | (Este/Esse/O) mercado (é/está) (muito/) barato; (Esta/Essa/A) feira (é/está) (muito/) barata; As coisas (deste/desse/neste/nesse) mercado são baratas; As coisas (desta/dessa/nesta/nessa) feira são baratas; (Neste/Nesse) mercado (as coisas são baratas/os produtos são baratos/tudo é barato/é tudo barato); (Nesta/Nessa) feira (as coisas são baratas/os produtos são baratos/tudo é barato/é tudo barato); (Os produtos/Os preços) (deste/desse/neste) mercado são baratos; (Os produtos/Os preços) (desta/dessa/nesta) feira são baratos; Tudo (neste/nesse) mercado é barato; Tudo (nesta/nessa) feira é barato; Tudo é barato (neste mercado/nesta feira); Os preços (deste mercado/desta feira) são baixos; Este mercado tem preços baixos
+y Este mercado é barato. | Đồ ở chợ này rẻ. | (Este/Esse/O) mercado (é/está) (muito/) barato; (Esta/Essa/A) feira (é/está) (muito/) barata; As coisas (deste/desse/neste/nesse) mercado são baratas; As coisas (desta/dessa/nesta/nessa) feira são baratas; (Neste/Nesse) mercado (as coisas são baratas/os produtos são baratos/tudo é barato/é tudo barato); (Nesta/Nessa) feira (as coisas são baratas/os produtos são baratos/tudo é barato/é tudo barato); (Os produtos/Os preços) (deste/desse/neste) mercado são baratos; (Os produtos/Os preços) (desta/dessa/nesta) feira são baratos; Tudo (neste/nesse) mercado é barato; Tudo (nesta/nessa) feira é barato; Tudo é barato (neste mercado/nesta feira); As coisas são (bem/muito/) baratas (neste mercado/nesta feira); (Os produtos/Os preços) são (bem/muito/) baratos (neste mercado/nesta feira); Os preços (deste mercado/desta feira) são baixos; Este mercado tem preços baixos
 """)
 lesson("um-l2", "chegar sair voltar ultimo proximo passado quase filme jogo", """
 SP m_rep_meia
@@ -112,7 +112,7 @@ SP m_bus
 f O trem [chega] às dez. | Tàu đến lúc mười giờ. | volta, sai, começa
 f O [último] ônibus sai às onze. | Chuyến xe buýt cuối chạy lúc mười một giờ. | próximo, última, primeiro
 w Ela volta às seis. | Cô ấy về lúc sáu giờ. | sai são
-y São quase nove horas. | Gần chín giờ rồi. | (Já/Agora/) são quase nove (horas/); Quase nove (horas/); (Já/) está (perto das/quase nas) nove (horas/); Já vai dar nove horas; Já são quase nove (horas/)
+y São quase nove horas. | Gần chín giờ rồi. | (Já/Agora/) são quase nove (horas/); Quase nove (horas/); (Já/) está (perto das/quase nas) nove (horas/); (Já/) vai dar nove (horas/); Já são quase nove (horas/)
 f Eu cheguei no mês [passado]. | Tôi đến vào tháng trước. | próximo, passada, último
 """)
 lesson("um-l3", "futebol bola esporte televisao sorte medo sono carnaval brincar", """

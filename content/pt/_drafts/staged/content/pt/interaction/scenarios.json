@@ -174,13 +174,15 @@
                 "Do Vietnã, e você",
                 "Vietnã",
                 "Vietnam",
-                "Vietname"
+                "Vietname",
+                "Viet Nam"
               ],
               "requiredConcepts": [
                 [
                   "Vietnã",
                   "Vietnam",
                   "Vietname",
+                  "Viet Nam",
                   "vietnamita"
                 ],
                 [
@@ -196,15 +198,19 @@
                 "moro no Vietnã",
                 "moro no Vietnam",
                 "moro no Vietname",
+                "moro no Viet Nam",
                 "vivo no Vietnã",
                 "vivo no Vietnam",
                 "vivo no Vietname",
+                "vivo no Viet Nam",
                 "trabalho no Vietnã",
                 "trabalho no Vietnam",
                 "trabalho no Vietname",
+                "trabalho no Viet Nam",
                 "morava no Vietnã",
                 "morava no Vietnam",
-                "morava no Vietname"
+                "morava no Vietname",
+                "morava no Viet Nam"
               ],
               "next": "p2"
             }
@@ -243,13 +249,15 @@
                 "Do Vietnã, e você",
                 "Vietnã",
                 "Vietnam",
-                "Vietname"
+                "Vietname",
+                "Viet Nam"
               ],
               "requiredConcepts": [
                 [
                   "Vietnã",
                   "Vietnam",
                   "Vietname",
+                  "Viet Nam",
                   "vietnamita"
                 ],
                 [
@@ -265,15 +273,19 @@
                 "moro no Vietnã",
                 "moro no Vietnam",
                 "moro no Vietname",
+                "moro no Viet Nam",
                 "vivo no Vietnã",
                 "vivo no Vietnam",
                 "vivo no Vietname",
+                "vivo no Viet Nam",
                 "trabalho no Vietnã",
                 "trabalho no Vietnam",
                 "trabalho no Vietname",
+                "trabalho no Viet Nam",
                 "morava no Vietnã",
                 "morava no Vietnam",
-                "morava no Vietname"
+                "morava no Vietname",
+                "morava no Viet Nam"
               ],
               "next": "p2"
             }
@@ -301,6 +313,9 @@
             {
               "intent": "why",
               "acceptedVariants": [
+                "Por causa do trabalho",
+                "Por causa do meu trabalho",
+                "Por causa de meu trabalho",
                 "Porque eu trabalho no Brasil",
                 "Porque trabalho no Brasil",
                 "Porque eu estou trabalhando no Brasil",
@@ -331,7 +346,18 @@
                   "brasileiros",
                   "em São Paulo",
                   "no Rio",
-                  "no Rio de Janeiro"
+                  "no Rio de Janeiro",
+                  "em Curitiba",
+                  "em Santos",
+                  "em Campinas",
+                  "em Salvador",
+                  "em Recife",
+                  "no Recife",
+                  "em Brasília",
+                  "em Belo Horizonte",
+                  "em Porto Alegre",
+                  "em Fortaleza",
+                  "em Goiânia"
                 ]
               ],
               "next": "t_ok"
@@ -358,6 +384,9 @@
             {
               "intent": "why",
               "acceptedVariants": [
+                "Por causa do trabalho",
+                "Por causa do meu trabalho",
+                "Por causa de meu trabalho",
                 "Porque eu trabalho no Brasil",
                 "Porque trabalho no Brasil",
                 "Porque eu estou trabalhando no Brasil",
@@ -388,7 +417,18 @@
                   "brasileiros",
                   "em São Paulo",
                   "no Rio",
-                  "no Rio de Janeiro"
+                  "no Rio de Janeiro",
+                  "em Curitiba",
+                  "em Santos",
+                  "em Campinas",
+                  "em Salvador",
+                  "em Recife",
+                  "no Recife",
+                  "em Brasília",
+                  "em Belo Horizonte",
+                  "em Porto Alegre",
+                  "em Fortaleza",
+                  "em Goiânia"
                 ]
               ],
               "next": "t_ok"
@@ -798,6 +838,7 @@
                 ]
               ],
               "refusedConcepts": [
+                "quero não",
                 "não quero",
                 "não posso"
               ],
@@ -914,6 +955,7 @@
                 ]
               ],
               "refusedConcepts": [
+                "quero não",
                 "não quero",
                 "não posso"
               ],
@@ -1218,6 +1260,12 @@
                   "fecha para mim"
                 ]
               ],
+              "refusedConcepts": [
+                "não quero a conta",
+                "não quero pagar",
+                "ainda não quero",
+                "não vou pagar"
+              ],
               "next": "t_ok"
             }
           ],
@@ -1286,6 +1334,12 @@
                   "fecha pra mim",
                   "fecha para mim"
                 ]
+              ],
+              "refusedConcepts": [
+                "não quero a conta",
+                "não quero pagar",
+                "ainda não quero",
+                "não vou pagar"
               ],
               "next": "t_ok"
             }
@@ -1379,7 +1433,11 @@
                 ]
               ],
               "refusedConcepts": [
-                "um quilo e meio"
+                "um quilo e meio",
+                "vinte e um quilo",
+                "trinta e um quilo",
+                "quarenta e um quilo",
+                "cinquenta e um quilo"
               ],
               "next": "p1"
             }
@@ -1433,7 +1491,11 @@
                 ]
               ],
               "refusedConcepts": [
-                "um quilo e meio"
+                "um quilo e meio",
+                "vinte e um quilo",
+                "trinta e um quilo",
+                "quarenta e um quilo",
+                "cinquenta e um quilo"
               ],
               "next": "p1"
             }
@@ -2551,6 +2613,12 @@
               "acceptedVariants": [
                 "Sim, estou livre",
                 "Sim eu estou livre",
+                "Tenho",
+                "Eu tenho",
+                "Estou",
+                "Eu estou",
+                "Tenho tempo, sim",
+                "Eu tenho tempo sim",
                 "Não trabalho no sábado, estou livre",
                 "Eu não trabalho no sábado estou livre",
                 "Não trabalho no sábado",
@@ -2572,13 +2640,7 @@
                 "Estou, sim",
                 "Eu estou sim",
                 "Sim, estou",
-                "Sim",
-                "Estou livre, sim",
-                "Eu estou livre sim",
-                "Sim, tenho tempo",
-                "Sim eu tenho tempo",
-                "Tenho, sim",
-                "Eu tenho sim"
+                "Sim"
               ],
               "requiredConcepts": [
                 [
@@ -2652,6 +2714,12 @@
               "acceptedVariants": [
                 "Sim, estou livre",
                 "Sim eu estou livre",
+                "Tenho",
+                "Eu tenho",
+                "Estou",
+                "Eu estou",
+                "Tenho tempo, sim",
+                "Eu tenho tempo sim",
                 "Não trabalho no sábado, estou livre",
                 "Eu não trabalho no sábado estou livre",
                 "Não trabalho no sábado",
@@ -2673,13 +2741,7 @@
                 "Estou, sim",
                 "Eu estou sim",
                 "Sim, estou",
-                "Sim",
-                "Estou livre, sim",
-                "Eu estou livre sim",
-                "Sim, tenho tempo",
-                "Sim eu tenho tempo",
-                "Tenho, sim",
-                "Eu tenho sim"
+                "Sim"
               ],
               "requiredConcepts": [
                 [
@@ -2888,7 +2950,20 @@
                 "para as sete",
                 "vinte e sete",
                 "trinta e sete",
-                "da manhã"
+                "cinco para",
+                "dez para",
+                "quinze para",
+                "vinte para",
+                "um quarto para",
+                "da manhã",
+                "vinte e sete horas",
+                "trinta e sete horas",
+                "quarenta e sete horas",
+                "cinquenta e sete horas",
+                "vinte e sete da noite",
+                "trinta e sete da noite",
+                "quarenta e sete da noite",
+                "cinquenta e sete da noite"
               ],
               "next": "t_ok"
             }
@@ -2951,7 +3026,20 @@
                 "para as sete",
                 "vinte e sete",
                 "trinta e sete",
-                "da manhã"
+                "cinco para",
+                "dez para",
+                "quinze para",
+                "vinte para",
+                "um quarto para",
+                "da manhã",
+                "vinte e sete horas",
+                "trinta e sete horas",
+                "quarenta e sete horas",
+                "cinquenta e sete horas",
+                "vinte e sete da noite",
+                "trinta e sete da noite",
+                "quarenta e sete da noite",
+                "cinquenta e sete da noite"
               ],
               "next": "t_ok"
             }
@@ -3189,7 +3277,11 @@
               ],
               "refusedConcepts": [
                 "eu não estou doente",
-                "não não estou doente"
+                "não não estou doente",
+                "vinte e um resfriado",
+                "trinta e um resfriado",
+                "quarenta e um resfriado",
+                "cinquenta e um resfriado"
               ],
               "next": "p2"
             }
@@ -3261,7 +3353,11 @@
               ],
               "refusedConcepts": [
                 "eu não estou doente",
-                "não não estou doente"
+                "não não estou doente",
+                "vinte e um resfriado",
+                "trinta e um resfriado",
+                "quarenta e um resfriado",
+                "cinquenta e um resfriado"
               ],
               "next": "p2"
             }
@@ -3294,6 +3390,16 @@
                 "Não não posso trabalhar hoje",
                 "Não eu não posso trabalhar hoje",
                 "Não",
+                "Não, estou doente",
+                "Não eu estou doente",
+                "Não, estou muito doente",
+                "Não eu estou muito doente",
+                "Não, estou com febre",
+                "Não eu estou com febre",
+                "Não, estou com gripe",
+                "Não eu estou com gripe",
+                "Não, estou de cama",
+                "Não eu estou de cama",
                 "Infelizmente não",
                 "Não, infelizmente não",
                 "Hoje vou faltar",
@@ -3308,17 +3414,7 @@
                 "Não hoje não posso",
                 "Não eu não posso hoje",
                 "Não não posso hoje",
-                "Não, não posso",
-                "Não eu não posso",
-                "Não posso",
-                "Eu não posso",
-                "Não, hoje não vou trabalhar",
-                "Não hoje eu não vou trabalhar",
-                "Não não vou trabalhar hoje",
-                "Não eu não vou trabalhar hoje",
-                "Hoje não vou trabalhar",
-                "Hoje eu não vou trabalhar",
-                "Não vou trabalhar hoje"
+                "Não, não posso"
               ],
               "requiredConcepts": [
                 [
@@ -3370,6 +3466,16 @@
                 "Não não posso trabalhar hoje",
                 "Não eu não posso trabalhar hoje",
                 "Não",
+                "Não, estou doente",
+                "Não eu estou doente",
+                "Não, estou muito doente",
+                "Não eu estou muito doente",
+                "Não, estou com febre",
+                "Não eu estou com febre",
+                "Não, estou com gripe",
+                "Não eu estou com gripe",
+                "Não, estou de cama",
+                "Não eu estou de cama",
                 "Infelizmente não",
                 "Não, infelizmente não",
                 "Hoje vou faltar",
@@ -3384,17 +3490,7 @@
                 "Não hoje não posso",
                 "Não eu não posso hoje",
                 "Não não posso hoje",
-                "Não, não posso",
-                "Não eu não posso",
-                "Não posso",
-                "Eu não posso",
-                "Não, hoje não vou trabalhar",
-                "Não hoje eu não vou trabalhar",
-                "Não não vou trabalhar hoje",
-                "Não eu não vou trabalhar hoje",
-                "Hoje não vou trabalhar",
-                "Hoje eu não vou trabalhar",
-                "Não vou trabalhar hoje"
+                "Não, não posso"
               ],
               "requiredConcepts": [
                 [
@@ -3611,7 +3707,15 @@
                   "universitário",
                   "universitária",
                   "estudando",
-                  "faço"
+                  "faço faculdade",
+                  "faço universidade",
+                  "faço um curso",
+                  "faço curso",
+                  "faço medicina",
+                  "faço engenharia",
+                  "faço direito",
+                  "faço administração",
+                  "faço letras"
                 ]
               ],
               "refusedConcepts": [
@@ -3668,7 +3772,15 @@
                   "universitário",
                   "universitária",
                   "estudando",
-                  "faço"
+                  "faço faculdade",
+                  "faço universidade",
+                  "faço um curso",
+                  "faço curso",
+                  "faço medicina",
+                  "faço engenharia",
+                  "faço direito",
+                  "faço administração",
+                  "faço letras"
                 ]
               ],
               "refusedConcepts": [
@@ -3802,7 +3914,39 @@
                 "não quero obrigado",
                 "não quero obrigada",
                 "não obrigado",
-                "não obrigada"
+                "não obrigada",
+                "vinte e um suco",
+                "trinta e um suco",
+                "quarenta e um suco",
+                "cinquenta e um suco",
+                "vinte e uma água",
+                "trinta e uma água",
+                "quarenta e uma água",
+                "cinquenta e uma água",
+                "vinte e uma cerveja",
+                "trinta e uma cerveja",
+                "quarenta e uma cerveja",
+                "cinquenta e uma cerveja",
+                "vinte e um refrigerante",
+                "trinta e um refrigerante",
+                "quarenta e um refrigerante",
+                "cinquenta e um refrigerante",
+                "vinte e um guaraná",
+                "trinta e um guaraná",
+                "quarenta e um guaraná",
+                "cinquenta e um guaraná",
+                "vinte e uma bebida",
+                "trinta e uma bebida",
+                "quarenta e uma bebida",
+                "cinquenta e uma bebida",
+                "vinte e um café",
+                "trinta e um café",
+                "quarenta e um café",
+                "cinquenta e um café",
+                "vinte e um chá",
+                "trinta e um chá",
+                "quarenta e um chá",
+                "cinquenta e um chá"
               ],
               "next": "t_ok"
             }
@@ -3927,7 +4071,39 @@
                 "não quero obrigado",
                 "não quero obrigada",
                 "não obrigado",
-                "não obrigada"
+                "não obrigada",
+                "vinte e um suco",
+                "trinta e um suco",
+                "quarenta e um suco",
+                "cinquenta e um suco",
+                "vinte e uma água",
+                "trinta e uma água",
+                "quarenta e uma água",
+                "cinquenta e uma água",
+                "vinte e uma cerveja",
+                "trinta e uma cerveja",
+                "quarenta e uma cerveja",
+                "cinquenta e uma cerveja",
+                "vinte e um refrigerante",
+                "trinta e um refrigerante",
+                "quarenta e um refrigerante",
+                "cinquenta e um refrigerante",
+                "vinte e um guaraná",
+                "trinta e um guaraná",
+                "quarenta e um guaraná",
+                "cinquenta e um guaraná",
+                "vinte e uma bebida",
+                "trinta e uma bebida",
+                "quarenta e uma bebida",
+                "cinquenta e uma bebida",
+                "vinte e um café",
+                "trinta e um café",
+                "quarenta e um café",
+                "cinquenta e um café",
+                "vinte e um chá",
+                "trinta e um chá",
+                "quarenta e um chá",
+                "cinquenta e um chá"
               ],
               "next": "t_ok"
             }
@@ -4002,13 +4178,15 @@
                 "Venho do Vietnã",
                 "Vietnã",
                 "Vietnam",
-                "Vietname"
+                "Vietname",
+                "Viet Nam"
               ],
               "requiredConcepts": [
                 [
                   "Vietnã",
                   "Vietnam",
                   "Vietname",
+                  "Viet Nam",
                   "vietnamita"
                 ],
                 [
@@ -4026,15 +4204,19 @@
                 "moro no Vietnã",
                 "moro no Vietnam",
                 "moro no Vietname",
+                "moro no Viet Nam",
                 "vivo no Vietnã",
                 "vivo no Vietnam",
                 "vivo no Vietname",
+                "vivo no Viet Nam",
                 "trabalho no Vietnã",
                 "trabalho no Vietnam",
                 "trabalho no Vietname",
+                "trabalho no Viet Nam",
                 "morava no Vietnã",
                 "morava no Vietnam",
-                "morava no Vietname"
+                "morava no Vietname",
+                "morava no Viet Nam"
               ],
               "next": "p1"
             }
@@ -4069,13 +4251,15 @@
                 "Venho do Vietnã",
                 "Vietnã",
                 "Vietnam",
-                "Vietname"
+                "Vietname",
+                "Viet Nam"
               ],
               "requiredConcepts": [
                 [
                   "Vietnã",
                   "Vietnam",
                   "Vietname",
+                  "Viet Nam",
                   "vietnamita"
                 ],
                 [
@@ -4093,15 +4277,19 @@
                 "moro no Vietnã",
                 "moro no Vietnam",
                 "moro no Vietname",
+                "moro no Viet Nam",
                 "vivo no Vietnã",
                 "vivo no Vietnam",
                 "vivo no Vietname",
+                "vivo no Viet Nam",
                 "trabalho no Vietnã",
                 "trabalho no Vietnam",
                 "trabalho no Vietname",
+                "trabalho no Viet Nam",
                 "morava no Vietnã",
                 "morava no Vietnam",
-                "morava no Vietname"
+                "morava no Vietname",
+                "morava no Viet Nam"
               ],
               "next": "p1"
             }
@@ -4147,7 +4335,15 @@
                 "Não vivo muito longe",
                 "Não estou morando muito longe",
                 "Não, fica longe",
-                "Não está longe"
+                "Não está longe",
+                "Não, não moro",
+                "Não eu não moro",
+                "Não não vivo",
+                "Não eu não vivo",
+                "Não, não moro perto",
+                "Não eu não moro perto",
+                "Não não vivo perto",
+                "Não eu não vivo perto"
               ],
               "requiredConcepts": [
                 [
@@ -4208,7 +4404,15 @@
                 "Não vivo muito longe",
                 "Não estou morando muito longe",
                 "Não, fica longe",
-                "Não está longe"
+                "Não está longe",
+                "Não, não moro",
+                "Não eu não moro",
+                "Não não vivo",
+                "Não eu não vivo",
+                "Não, não moro perto",
+                "Não eu não moro perto",
+                "Não não vivo perto",
+                "Não eu não vivo perto"
               ],
               "requiredConcepts": [
                 [
@@ -4463,6 +4667,25 @@
               "acceptedVariants": [
                 "Sim, no sábado eu posso",
                 "Sim no sábado posso",
+                "No domingo não posso, mas no sábado posso",
+                "Não posso mas no sábado posso no domingo",
+                "No domingo não posso porém no sábado posso",
+                "Eu não posso mas no sábado posso no domingo",
+                "Domingo não posso, mas sábado posso",
+                "Não posso mas sábado posso domingo",
+                "Domingo não posso porém sábado posso",
+                "Eu não posso mas sábado posso domingo",
+                "No domingo não posso, mas no sábado eu posso",
+                "Não posso mas no sábado eu posso no domingo",
+                "No domingo não posso porém no sábado eu posso",
+                "No domingo não dá, mas no sábado posso",
+                "Não dá mas no sábado posso no domingo",
+                "No domingo não dá porém no sábado posso",
+                "Não dá porém no sábado posso no domingo",
+                "Não posso no domingo, mas posso no sábado",
+                "Eu não posso no domingo mas posso no sábado",
+                "No sábado não posso no domingo mas posso",
+                "Não posso no domingo porém posso no sábado",
                 "Sim, posso",
                 "Sim eu posso",
                 "No sábado eu posso",
@@ -4471,11 +4694,7 @@
                 "Posso no sábado",
                 "Sábado pode",
                 "Ok",
-                "Sábado é melhor",
-                "Posso, sim",
-                "Eu posso sim",
-                "Sim, no sábado está bom",
-                "Sim, está bem"
+                "Sábado é melhor"
               ],
               "requiredConcepts": [
                 [
@@ -4534,8 +4753,14 @@
                 ]
               ],
               "refusedConcepts": [
+                "sábado não posso",
+                "sábado eu não posso",
+                "não posso sábado",
+                "não posso no sábado",
+                "sábado também não",
                 "não posso",
                 "não dá",
+                "outro dia",
                 "não quero",
                 "não estou",
                 "não tenho tempo",
@@ -4543,7 +4768,11 @@
                 "tenho compromisso",
                 "ocupado",
                 "ocupada",
-                "trabalho"
+                "sábado eu trabalho",
+                "sábado trabalho",
+                "trabalho no sábado",
+                "trabalho sábado",
+                "sim trabalho"
               ],
               "next": "p2"
             }
@@ -4571,6 +4800,25 @@
               "acceptedVariants": [
                 "Sim, no sábado eu posso",
                 "Sim no sábado posso",
+                "No domingo não posso, mas no sábado posso",
+                "Não posso mas no sábado posso no domingo",
+                "No domingo não posso porém no sábado posso",
+                "Eu não posso mas no sábado posso no domingo",
+                "Domingo não posso, mas sábado posso",
+                "Não posso mas sábado posso domingo",
+                "Domingo não posso porém sábado posso",
+                "Eu não posso mas sábado posso domingo",
+                "No domingo não posso, mas no sábado eu posso",
+                "Não posso mas no sábado eu posso no domingo",
+                "No domingo não posso porém no sábado eu posso",
+                "No domingo não dá, mas no sábado posso",
+                "Não dá mas no sábado posso no domingo",
+                "No domingo não dá porém no sábado posso",
+                "Não dá porém no sábado posso no domingo",
+                "Não posso no domingo, mas posso no sábado",
+                "Eu não posso no domingo mas posso no sábado",
+                "No sábado não posso no domingo mas posso",
+                "Não posso no domingo porém posso no sábado",
                 "Sim, posso",
                 "Sim eu posso",
                 "No sábado eu posso",
@@ -4579,11 +4827,7 @@
                 "Posso no sábado",
                 "Sábado pode",
                 "Ok",
-                "Sábado é melhor",
-                "Posso, sim",
-                "Eu posso sim",
-                "Sim, no sábado está bom",
-                "Sim, está bem"
+                "Sábado é melhor"
               ],
               "requiredConcepts": [
                 [
@@ -4642,8 +4886,14 @@
                 ]
               ],
               "refusedConcepts": [
+                "sábado não posso",
+                "sábado eu não posso",
+                "não posso sábado",
+                "não posso no sábado",
+                "sábado também não",
                 "não posso",
                 "não dá",
+                "outro dia",
                 "não quero",
                 "não estou",
                 "não tenho tempo",
@@ -4651,7 +4901,11 @@
                 "tenho compromisso",
                 "ocupado",
                 "ocupada",
-                "trabalho"
+                "sábado eu trabalho",
+                "sábado trabalho",
+                "trabalho no sábado",
+                "trabalho sábado",
+                "sim trabalho"
               ],
               "next": "p2"
             }
@@ -4710,7 +4964,16 @@
                 "nove e cinquenta",
                 "para as nove",
                 "vinte e nove",
-                "trinta e nove"
+                "trinta e nove",
+                "cinco para",
+                "dez para",
+                "quinze para",
+                "vinte para",
+                "um quarto para",
+                "vinte e nove",
+                "trinta e nove",
+                "quarenta e nove",
+                "cinquenta e nove"
               ],
               "next": "t_ok"
             }
@@ -4767,7 +5030,16 @@
                 "nove e cinquenta",
                 "para as nove",
                 "vinte e nove",
-                "trinta e nove"
+                "trinta e nove",
+                "cinco para",
+                "dez para",
+                "quinze para",
+                "vinte para",
+                "um quarto para",
+                "vinte e nove",
+                "trinta e nove",
+                "quarenta e nove",
+                "cinquenta e nove"
               ],
               "next": "t_ok"
             }
@@ -5416,6 +5688,8 @@
                 ],
                 [
                   "que horas",
+                  "que hora",
+                  "a hora",
                   "quando",
                   "horário"
                 ]
@@ -5466,6 +5740,8 @@
                 ],
                 [
                   "que horas",
+                  "que hora",
+                  "a hora",
                   "quando",
                   "horário"
                 ]
@@ -6252,7 +6528,17 @@
                 "Amanhã eu tenho",
                 "Eu tenho amanhã",
                 "Eu amanhã tenho",
-                "Amanhã estou"
+                "Amanhã estou",
+                "Hoje não posso, mas amanhã estou livre",
+                "Hoje eu não posso mas amanhã estou livre",
+                "Não posso mas amanhã estou livre hoje",
+                "Hoje não posso porém amanhã estou livre",
+                "Hoje não posso, mas amanhã posso",
+                "Hoje eu não posso mas amanhã posso",
+                "Não posso mas amanhã posso hoje",
+                "Hoje não posso porém amanhã posso",
+                "Hoje não, mas amanhã estou livre",
+                "Hoje não mas amanhã eu estou livre"
               ],
               "requiredConcepts": [
                 [
@@ -6291,6 +6577,9 @@
                 "não tenho não",
                 "não estou",
                 "não posso",
+                "amanhã também não",
+                "outro dia",
+                "depois de amanhã",
                 "tenho que",
                 "tenho compromisso"
               ],
@@ -6337,7 +6626,17 @@
                 "Amanhã eu tenho",
                 "Eu tenho amanhã",
                 "Eu amanhã tenho",
-                "Amanhã estou"
+                "Amanhã estou",
+                "Hoje não posso, mas amanhã estou livre",
+                "Hoje eu não posso mas amanhã estou livre",
+                "Não posso mas amanhã estou livre hoje",
+                "Hoje não posso porém amanhã estou livre",
+                "Hoje não posso, mas amanhã posso",
+                "Hoje eu não posso mas amanhã posso",
+                "Não posso mas amanhã posso hoje",
+                "Hoje não posso porém amanhã posso",
+                "Hoje não, mas amanhã estou livre",
+                "Hoje não mas amanhã eu estou livre"
               ],
               "requiredConcepts": [
                 [
@@ -6376,6 +6675,9 @@
                 "não tenho não",
                 "não estou",
                 "não posso",
+                "amanhã também não",
+                "outro dia",
+                "depois de amanhã",
                 "tenho que",
                 "tenho compromisso"
               ],
@@ -7142,6 +7444,7 @@
                   "Vietnã",
                   "Vietnam",
                   "Vietname",
+                  "Viet Nam",
                   "vietnamita"
                 ],
                 [
@@ -7159,15 +7462,19 @@
                 "moro no Vietnã",
                 "moro no Vietnam",
                 "moro no Vietname",
+                "moro no Viet Nam",
                 "vivo no Vietnã",
                 "vivo no Vietnam",
                 "vivo no Vietname",
+                "vivo no Viet Nam",
                 "trabalho no Vietnã",
                 "trabalho no Vietnam",
                 "trabalho no Vietname",
+                "trabalho no Viet Nam",
                 "morava no Vietnã",
                 "morava no Vietnam",
-                "morava no Vietname"
+                "morava no Vietname",
+                "morava no Viet Nam"
               ],
               "next": "p2"
             }
@@ -7206,6 +7513,7 @@
                   "Vietnã",
                   "Vietnam",
                   "Vietname",
+                  "Viet Nam",
                   "vietnamita"
                 ],
                 [
@@ -7223,15 +7531,19 @@
                 "moro no Vietnã",
                 "moro no Vietnam",
                 "moro no Vietname",
+                "moro no Viet Nam",
                 "vivo no Vietnã",
                 "vivo no Vietnam",
                 "vivo no Vietname",
+                "vivo no Viet Nam",
                 "trabalho no Vietnã",
                 "trabalho no Vietnam",
                 "trabalho no Vietname",
+                "trabalho no Viet Nam",
                 "morava no Vietnã",
                 "morava no Vietnam",
-                "morava no Vietname"
+                "morava no Vietname",
+                "morava no Viet Nam"
               ],
               "next": "p2"
             }
@@ -7435,7 +7747,19 @@
                 "não quero tomate",
                 "não quero tomates",
                 "não quero um quilo",
-                "meio quilo"
+                "meio quilo",
+                "vinte e um quilo",
+                "trinta e um quilo",
+                "quarenta e um quilo",
+                "cinquenta e um quilo",
+                "vinte e um kg",
+                "trinta e um kg",
+                "quarenta e um kg",
+                "cinquenta e um kg",
+                "vinte e um quilinho",
+                "trinta e um quilinho",
+                "quarenta e um quilinho",
+                "cinquenta e um quilinho"
               ],
               "next": "p1"
             }
@@ -7493,7 +7817,19 @@
                 "não quero tomate",
                 "não quero tomates",
                 "não quero um quilo",
-                "meio quilo"
+                "meio quilo",
+                "vinte e um quilo",
+                "trinta e um quilo",
+                "quarenta e um quilo",
+                "cinquenta e um quilo",
+                "vinte e um kg",
+                "trinta e um kg",
+                "quarenta e um kg",
+                "cinquenta e um kg",
+                "vinte e um quilinho",
+                "trinta e um quilinho",
+                "quarenta e um quilinho",
+                "cinquenta e um quilinho"
               ],
               "next": "p1"
             }
@@ -7954,7 +8290,11 @@
                 "não tenho uma irmã",
                 "não tenho irmã",
                 "não tenho irmãs",
-                "não tenho nenhuma irmã"
+                "não tenho nenhuma irmã",
+                "vinte e uma irmã",
+                "trinta e uma irmã",
+                "quarenta e uma irmã",
+                "cinquenta e uma irmã"
               ],
               "next": "t_ok"
             }
@@ -8003,7 +8343,11 @@
                 "não tenho uma irmã",
                 "não tenho irmã",
                 "não tenho irmãs",
-                "não tenho nenhuma irmã"
+                "não tenho nenhuma irmã",
+                "vinte e uma irmã",
+                "trinta e uma irmã",
+                "quarenta e uma irmã",
+                "cinquenta e uma irmã"
               ],
               "next": "t_ok"
             }
@@ -8279,7 +8623,16 @@
                 "sete e cinquenta",
                 "para as sete",
                 "vinte e sete",
-                "trinta e sete"
+                "trinta e sete",
+                "cinco para",
+                "dez para",
+                "quinze para",
+                "vinte para",
+                "um quarto para",
+                "vinte e sete",
+                "trinta e sete",
+                "quarenta e sete",
+                "cinquenta e sete"
               ],
               "next": "p2"
             }
@@ -8337,7 +8690,16 @@
                 "sete e cinquenta",
                 "para as sete",
                 "vinte e sete",
-                "trinta e sete"
+                "trinta e sete",
+                "cinco para",
+                "dez para",
+                "quinze para",
+                "vinte para",
+                "um quarto para",
+                "vinte e sete",
+                "trinta e sete",
+                "quarenta e sete",
+                "cinquenta e sete"
               ],
               "next": "p2"
             }

@@ -130,7 +130,7 @@ LC ui_praia | Họ quyết định đi đâu? | rạp chiếu phim | bãi biển
 LC ui_frio | Thời tiết ở Curitiba thế nào? | rất lạnh | rất nóng; đang mưa; nhiều gió
 LC ui_frio | Người đi Curitiba nên mang gì? | áo khoác | ô; mũ; nước
 f A sopa está [quente]. | Súp đang nóng. | frio, fria, calor
-y Está frio hoje. | Hôm nay trời lạnh. | (Está/Faz/Tá) frio hoje; Hoje (está/faz/tá) frio; (O tempo/O dia) está frio hoje; Hoje (o tempo/o dia) está frio; Hoje está fazendo frio; Está fazendo frio hoje
+y Está frio hoje. | Hôm nay trời lạnh. | (Está/Faz/Tá) frio hoje; Hoje (está/faz/tá) frio; (O tempo/O dia/O clima) está frio hoje; (O tempo/O clima) hoje está frio; Hoje (o tempo/o dia/o clima) está frio; Hoje está fazendo frio; Está fazendo frio hoje
 """)
 lesson("ui-l3", "nervoso tranquilo que-horas-sao e-meia", """
 LC ui_horas | Bây giờ là mấy giờ? | 3 giờ 30 | 2 giờ 30; 3 giờ; 4 giờ 30
@@ -148,7 +148,7 @@ RC uj_dia | Beatriz đi ngủ lúc mấy giờ? | 11 giờ | 6 giờ; 10 giờ; 
 LC uj_beatriz | Chủ nhật người nói ngủ đến mấy giờ? | 9 giờ | 7 giờ; 6 giờ; 10 giờ
 f Eu [nunca] bebo cerveja. | Tôi không bao giờ uống bia. | sempre, antes, ontem
 w Eu levanto às seis e meia. | Tôi dậy lúc sáu rưỡi. | durmo no
-y Eu acordo cedo. | Tôi thường dậy sớm. | (Eu/) (levanto/me levanto/levanto-me) cedo; (Eu/) (sempre/geralmente/normalmente) (acordo/levanto) cedo; (Geralmente/Normalmente) (eu/) (acordo/levanto) cedo; (Eu/) costumo (acordar/levantar) cedo; (Eu/) acordo de manhã cedo
+y Eu acordo cedo. | Tôi thường dậy sớm. | (Eu/) (sempre/geralmente/normalmente/) (acordo/levanto/me levanto) cedo; (Eu/) levanto-me (sempre/geralmente/) cedo; (Geralmente/Normalmente) (eu/) (acordo/levanto/me levanto) cedo; (Eu/) costumo (acordar/levantar/me levantar/levantar-me) cedo; (Eu/) acordo de manhã cedo
 """)
 lesson("uj-l1", "limpar lavar descansar ainda natal ferias", """
 RC uj_familia | Ana có mấy anh chị em? | hai | một; ba; không có

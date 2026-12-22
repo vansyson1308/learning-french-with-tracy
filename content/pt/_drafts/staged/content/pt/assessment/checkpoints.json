@@ -1901,7 +1901,8 @@
               "Sou Lan",
               "O meu nome é Lan",
               "Chamo-me Lan",
-              "É Lan"
+              "É Lan",
+              "Lan"
             ],
             "requiredConcepts": [
               [
@@ -1950,7 +1951,8 @@
               "Em Santos",
               "Estou morando em Santos",
               "Agora moro em Santos",
-              "Moro na cidade de Santos"
+              "Moro na cidade de Santos",
+              "Santos"
             ],
             "requiredConcepts": [
               [
@@ -2071,7 +2073,8 @@
                 "nove horas",
                 "nove em ponto",
                 "nove da",
-                "vinte e uma horas"
+                "vinte e uma horas",
+                "são vinte e uma"
               ]
             ],
             "refusedConcepts": [
@@ -2087,7 +2090,34 @@
               "nove e cinquenta",
               "para as nove",
               "vinte e nove",
-              "trinta e nove"
+              "trinta e nove",
+              "cinco para",
+              "dez para",
+              "quinze para",
+              "vinte para",
+              "um quarto para",
+              "vinte e uma e meia",
+              "vinte e uma e um quarto",
+              "vinte e uma e cinco",
+              "vinte e uma e dez",
+              "vinte e uma e quinze",
+              "vinte e uma e vinte",
+              "vinte e uma e trinta",
+              "vinte e uma e quarenta",
+              "vinte e uma e quarenta e cinco",
+              "vinte e uma e cinquenta",
+              "vinte e nove horas",
+              "trinta e nove horas",
+              "quarenta e nove horas",
+              "cinquenta e nove horas",
+              "vinte e nove em ponto",
+              "trinta e nove em ponto",
+              "quarenta e nove em ponto",
+              "cinquenta e nove em ponto",
+              "vinte e nove da",
+              "trinta e nove da",
+              "quarenta e nove da",
+              "cinquenta e nove da"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2180,7 +2210,11 @@
               ]
             ],
             "refusedConcepts": [
-              "não tenho três"
+              "não tenho três",
+              "vinte e três irmãos",
+              "trinta e três irmãos",
+              "quarenta e três irmãos",
+              "cinquenta e três irmãos"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2205,6 +2239,7 @@
             "target": "O cachorro é marrom e muito pequeno.",
             "acceptedVariants": [
               "O cachorro é marrom e muito pequeno",
+              "Ele é marrom e muito pequeno",
               "O cachorro é muito pequeno e marrom",
               "É um cachorro marrom e muito pequeno",
               "É um cachorro marrom muito pequeno",
@@ -2212,8 +2247,7 @@
               "O cachorro marrom é muito pequeno",
               "O cachorrinho é marrom e muito pequeno",
               "Esse cachorro é marrom e muito pequeno",
-              "Este cachorro é marrom e muito pequeno",
-              "Ele é marrom e muito pequeno"
+              "Este cachorro é marrom e muito pequeno"
             ],
             "requiredConcepts": [
               [
@@ -2262,13 +2296,13 @@
             "target": "A cidade é grande e bonita.",
             "acceptedVariants": [
               "A cidade é grande e bonita",
+              "Ela é grande e bonita",
               "É uma cidade grande e bonita",
               "A cidade é bonita e grande",
               "É uma cidade bonita e grande",
               "Esta cidade é grande e bonita",
               "Essa cidade é grande e bonita",
-              "A cidade é grande e linda",
-              "Ela é grande e bonita"
+              "A cidade é grande e linda"
             ],
             "requiredConcepts": [
               [
@@ -2308,12 +2342,12 @@
             "target": "A árvore é alta e verde.",
             "acceptedVariants": [
               "A árvore é alta e verde",
+              "Ela é alta e verde",
               "É uma árvore alta e verde",
               "A árvore é verde e alta",
               "Esta árvore é alta e verde",
               "Essa árvore é alta e verde",
-              "A árvore é muito alta e verde",
-              "Ela é alta e verde"
+              "A árvore é muito alta e verde"
             ],
             "requiredConcepts": [
               [
@@ -2578,26 +2612,31 @@
                     "sou do vietnã",
                     "sou do vietnam",
                     "sou do vietname",
+                    "sou do viet nam",
                     "sou de hanói",
                     "sou de huế",
                     "venho do vietnã",
                     "venho do vietnam",
                     "venho do vietname",
+                    "venho do viet nam",
                     "venho de hanói",
                     "venho de huế",
                     "vim do vietnã",
                     "vim do vietnam",
                     "vim do vietname",
+                    "vim do viet nam",
                     "vim de hanói",
                     "vim de huế",
                     "eu sou do vietnã",
                     "eu sou do vietnam",
                     "eu sou do vietname",
+                    "eu sou do viet nam",
                     "eu sou de hanói",
                     "eu sou de huế",
                     "cheguei do vietnã",
                     "cheguei do vietnam",
                     "cheguei do vietname",
+                    "cheguei do viet nam",
                     "cheguei de hanói",
                     "cheguei de huế",
                     "vietnamita",
@@ -2723,7 +2762,7 @@
                   "repeatable": true
                 }
               ],
-              "minTokens": 6,
+              "minTokens": 5,
               "maxTokens": 45
             },
             "modelAnswers": [
@@ -2859,6 +2898,16 @@
                     "gosto bastante de escutar músicas",
                     "gosto bastante de todo tipo de música",
                     "gosto bastante de todos os tipos de música",
+                    "curto música",
+                    "curto ouvir música",
+                    "curto escutar música",
+                    "curto a música",
+                    "curto muito música",
+                    "curto muito ouvir música",
+                    "curto muito escutar música",
+                    "curto muito a música",
+                    "sou apaixonado por música",
+                    "sou apaixonada por música",
                     "adoro música",
                     "adoro a música",
                     "adoro músicas",
@@ -2928,28 +2977,32 @@
                     "está trabalhando em banco",
                     "está trabalhando para um banco",
                     "está trabalhando para o banco",
-                    "ele trabalha num banco",
                     "ela trabalha num banco",
                     "funcionária num banco",
                     "funcionária no banco",
                     "funcionária de um banco",
                     "funcionária do banco",
+                    "funcionária de banco",
                     "gerente num banco",
                     "gerente no banco",
                     "gerente de um banco",
                     "gerente do banco",
+                    "gerente de banco",
                     "caixa num banco",
                     "caixa no banco",
                     "caixa de um banco",
                     "caixa do banco",
+                    "caixa de banco",
                     "tem um trabalho num banco",
                     "tem um trabalho no banco",
                     "tem um trabalho de um banco",
                     "tem um trabalho do banco",
+                    "tem um trabalho de banco",
                     "tem um emprego num banco",
                     "tem um emprego no banco",
                     "tem um emprego de um banco",
                     "tem um emprego do banco",
+                    "tem um emprego de banco",
                     "é bancária",
                     "está a trabalhar num banco",
                     "está a trabalhar no banco",
@@ -2958,7 +3011,21 @@
                     "está a trabalhar para o banco"
                   ],
                   "cueProvided": false,
-                  "repeatable": true
+                  "repeatable": true,
+                  "refused": [
+                    "ele trabalha num banco",
+                    "ele trabalha em um banco",
+                    "ele trabalha no banco",
+                    "ele trabalha em banco",
+                    "ele trabalha para um banco",
+                    "ele trabalha para o banco",
+                    "ele está trabalhando num banco",
+                    "ele está trabalhando em um banco",
+                    "ele está trabalhando no banco",
+                    "ele está trabalhando em banco",
+                    "ele está trabalhando para um banco",
+                    "ele está trabalhando para o banco"
+                  ]
                 }
               ],
               "minTokens": 3,
@@ -3133,7 +3200,12 @@
                     "nove e cinquenta",
                     "para as nove",
                     "vinte e nove",
-                    "trinta e nove"
+                    "trinta e nove",
+                    "cinco para",
+                    "dez para",
+                    "quinze para",
+                    "vinte para",
+                    "um quarto para"
                   ]
                 }
               ],
@@ -3241,6 +3313,25 @@
                     "um abraço",
                     "abraços",
                     "abraço",
+                    "abração",
+                    "beijão",
+                    "beijinho",
+                    "beijinhos",
+                    "bjs",
+                    "bj",
+                    "abs",
+                    "saudações",
+                    "cumprimentos",
+                    "com carinho",
+                    "te espero",
+                    "espero você",
+                    "espero por você",
+                    "nos falamos",
+                    "a gente se fala",
+                    "até a próxima",
+                    "fica bem",
+                    "fique bem",
+                    "se cuida",
                     "um beijo",
                     "beijos",
                     "beijo",
@@ -3464,7 +3555,8 @@
                   "description": "tuổi",
                   "variants": [
                     "22",
-                    "22 anos"
+                    "22 anos",
+                    "tenho 22 anos"
                   ],
                   "cueProvided": true,
                   "repeatable": true
@@ -3558,7 +3650,9 @@
                     "vietnã",
                     "vietnam",
                     "vietname",
-                    "o vietnã"
+                    "viet nam",
+                    "o vietnã",
+                    "do vietnã"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -3983,7 +4077,9 @@
                 "dez em ponto",
                 "dez da",
                 "vinte e duas horas",
-                "vinte e 2 horas"
+                "vinte e 2 horas",
+                "são vinte e duas",
+                "são vinte e 2"
               ]
             ],
             "refusedConcepts": [
@@ -3999,7 +4095,22 @@
               "dez e cinquenta",
               "para as dez",
               "vinte e dez",
-              "trinta e dez"
+              "trinta e dez",
+              "cinco para",
+              "dez para",
+              "quinze para",
+              "vinte para",
+              "um quarto para",
+              "vinte e duas e meia",
+              "vinte e duas e um quarto",
+              "vinte e duas e cinco",
+              "vinte e duas e dez",
+              "vinte e duas e quinze",
+              "vinte e duas e vinte",
+              "vinte e duas e trinta",
+              "vinte e duas e quarenta",
+              "vinte e duas e quarenta e cinco",
+              "vinte e duas e cinquenta"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -4098,7 +4209,19 @@
               ]
             ],
             "refusedConcepts": [
-              "não tenho duas"
+              "não tenho duas",
+              "vinte e duas irmãs",
+              "trinta e duas irmãs",
+              "quarenta e duas irmãs",
+              "cinquenta e duas irmãs",
+              "vinte e uma irmã mais velha e uma irmã mais nova",
+              "trinta e uma irmã mais velha e uma irmã mais nova",
+              "quarenta e uma irmã mais velha e uma irmã mais nova",
+              "cinquenta e uma irmã mais velha e uma irmã mais nova",
+              "vinte e uma irmã mais velha e uma mais nova",
+              "trinta e uma irmã mais velha e uma mais nova",
+              "quarenta e uma irmã mais velha e uma mais nova",
+              "cinquenta e uma irmã mais velha e uma mais nova"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -4249,7 +4372,12 @@
                     "sete e cinquenta",
                     "para as sete",
                     "vinte e sete",
-                    "trinta e sete"
+                    "trinta e sete",
+                    "cinco para",
+                    "dez para",
+                    "quinze para",
+                    "vinte para",
+                    "um quarto para"
                   ]
                 }
               ],
@@ -4521,6 +4649,25 @@
                     "um abraço",
                     "abraços",
                     "abraço",
+                    "abração",
+                    "beijão",
+                    "beijinho",
+                    "beijinhos",
+                    "bjs",
+                    "bj",
+                    "abs",
+                    "saudações",
+                    "cumprimentos",
+                    "com carinho",
+                    "te espero",
+                    "espero você",
+                    "espero por você",
+                    "nos falamos",
+                    "a gente se fala",
+                    "até a próxima",
+                    "fica bem",
+                    "fique bem",
+                    "se cuida",
                     "um beijo",
                     "beijos",
                     "beijo",
@@ -4556,7 +4703,9 @@
                 "que tal",
                 "tudo bem",
                 "vê",
-                "topa"
+                "topa",
+                "bora",
+                "partiu"
               ]
             },
             "modelAnswers": [
