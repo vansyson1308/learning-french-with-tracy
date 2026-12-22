@@ -1439,7 +1439,7 @@
             "question": "Chủ nhật Lucas làm gì?",
             "options": [
               {
-                "text": "Đi Santos bằng xe hơi"
+                "text": "Đi Santos bằng ô tô"
               },
               {
                 "text": "Đi Santos bằng xe buýt"
@@ -1682,7 +1682,7 @@
                 "text": "xe đạp"
               },
               {
-                "text": "xe hơi"
+                "text": "ô tô"
               }
             ],
             "correct": 1
@@ -1778,6 +1778,10 @@
             ],
             "requiredConcepts": [
               [
+                "brigado",
+                "brigada",
+                "agradecido",
+                "agradecida",
                 "obrigado",
                 "obrigada",
                 "valeu",
@@ -1818,6 +1822,8 @@
               "Eu quero um copo de água, por favor",
               "Eu gostaria de um copo de água, por favor",
               "Por favor, um copo de água",
+              "Só água, por favor, não quero gelo",
+              "Por favor, só água, não quero gelo",
               "Você pode me dar um copo de água, por favor",
               "Me dá um copo de água, por favor"
             ],
@@ -1834,12 +1840,28 @@
                 "poderia",
                 "pode me",
                 "pode trazer",
-                "pode dar"
+                "pode dar",
+                "pode ser",
+                "se faz favor",
+                "se puder",
+                "você me traz",
+                "você me dá",
+                "me traz",
+                "dá pra",
+                "dá para",
+                "será que",
+                "posso tomar",
+                "posso beber",
+                "obrigado",
+                "obrigada"
               ]
             ],
             "refusedConcepts": [
-              "não quero",
+              "não quero água",
+              "não quero um copo",
               "água não",
+              "não obrigado",
+              "não obrigada",
               "sem água"
             ],
             "evidenceLexemeRefs": [],
@@ -1879,7 +1901,9 @@
               "Eu sou Lan",
               "Sou Lan",
               "O meu nome é Lan",
-              "Chamo-me Lan"
+              "Chamo-me Lan",
+              "É Lan",
+              "Lan"
             ],
             "requiredConcepts": [
               [
@@ -1941,7 +1965,8 @@
               ]
             ],
             "refusedConcepts": [
-              "não moro"
+              "não moro em Santos",
+              "não vivo em Santos"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -1981,7 +2006,12 @@
               "Eu trabalho como professora",
               "Eu trabalho como professor",
               "Eu sou uma professora",
-              "Eu sou um professor"
+              "Eu sou um professor",
+              "Dou aula",
+              "Eu dou aulas",
+              "Dou aula numa escola",
+              "Eu dou aula numa escola",
+              "Eu ensino português"
             ],
             "requiredConcepts": [
               [
@@ -1996,7 +2026,8 @@
               ]
             ],
             "refusedConcepts": [
-              "não sou"
+              "não sou professora",
+              "não sou professor"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2058,8 +2089,7 @@
               "nove e cinquenta",
               "para as nove",
               "vinte e nove",
-              "trinta e nove",
-              "não são"
+              "trinta e nove"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2097,7 +2127,11 @@
               "A camisa é sessenta reais",
               "A camiseta custa sessenta reais",
               "A blusa custa sessenta reais",
-              "Sessenta"
+              "Sessenta",
+              "São sessenta",
+              "Custa sessenta",
+              "Ela custa sessenta",
+              "É sessenta"
             ],
             "requiredConcepts": [
               [
@@ -2106,7 +2140,7 @@
             ],
             "refusedConcepts": [
               "e sessenta reais",
-              "não custa"
+              "não custa sessenta"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2148,7 +2182,7 @@
               ]
             ],
             "refusedConcepts": [
-              "não tenho"
+              "não tenho três"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2195,11 +2229,15 @@
                 "pequenininho",
                 "pequenino",
                 "muito pequenininho",
-                "cachorrinho"
+                "pequeno demais",
+                "cachorrinho",
+                "cãozinho"
               ]
             ],
             "refusedConcepts": [
-              "não é",
+              "não é marrom",
+              "não é pequeno",
+              "não é muito pequeno",
               "gato",
               "gatinho"
             ],
@@ -2246,7 +2284,8 @@
               ]
             ],
             "refusedConcepts": [
-              "não é"
+              "não é grande",
+              "não é bonita"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2266,7 +2305,7 @@
             "type": "speakProduction",
             "id": "pt-cpx-s4-tree",
             "speechItemId": "pt.speak.cp4_tree",
-            "instruction": "Hãy nói cái cây trong hình cao và xanh.",
+            "instruction": "Hãy nói cái cây trong hình cao và có màu xanh lá.",
             "cueEmoji": "🌳",
             "target": "A árvore é alta e verde.",
             "acceptedVariants": [
@@ -2285,11 +2324,14 @@
                 "grande"
               ],
               [
-                "verde"
+                "verde",
+                "verdinha",
+                "folhas verdes"
               ]
             ],
             "refusedConcepts": [
-              "não é"
+              "não é alta",
+              "não é verde"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2353,6 +2395,7 @@
                   "variants": [
                     "me chamo lan",
                     "chamo me lan",
+                    "me chamam de lan",
                     "nome é lan",
                     "eu sou lan",
                     "eu sou a lan",
@@ -2456,7 +2499,16 @@
                     "vivemos na cidade do recife",
                     "vivemos aqui no recife",
                     "vivemos perto do recife",
-                    "minha cidade é recife"
+                    "minha cidade é recife",
+                    "minha cidade agora é recife",
+                    "estou a morar em recife",
+                    "estou a morar na cidade de recife",
+                    "estou a morar aqui em recife",
+                    "estou a morar perto de recife",
+                    "estou a morar no recife",
+                    "estou a morar na cidade do recife",
+                    "estou a morar aqui no recife",
+                    "estou a morar perto do recife"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2505,6 +2557,7 @@
                   "variants": [
                     "me chamo nam",
                     "chamo me nam",
+                    "me chamam de nam",
                     "nome é nam",
                     "eu sou nam",
                     "eu sou a nam",
@@ -2557,7 +2610,87 @@
                     "de hanói no vietname",
                     "de huế no vietnã",
                     "de huế no vietnam",
-                    "de huế no vietname"
+                    "de huế no vietname",
+                    "nasci em hanói vietnã",
+                    "nasci em hanói vietnam",
+                    "nasci em hanói vietname",
+                    "nasci em hanói no vietnã",
+                    "nasci em hanói no vietnam",
+                    "nasci em huế vietnã",
+                    "nasci em huế vietnam",
+                    "nasci em huế vietname",
+                    "nasci em huế no vietnã",
+                    "nasci em huế no vietnam",
+                    "nasci em saigon vietnã",
+                    "nasci em saigon vietnam",
+                    "nasci em saigon vietname",
+                    "nasci em saigon no vietnã",
+                    "nasci em saigon no vietnam",
+                    "nasci em da nang vietnã",
+                    "nasci em da nang vietnam",
+                    "nasci em da nang vietname",
+                    "nasci em da nang no vietnã",
+                    "nasci em da nang no vietnam",
+                    "sou de hanói vietnã",
+                    "sou de hanói vietnam",
+                    "sou de hanói vietname",
+                    "sou de hanói no vietnã",
+                    "sou de hanói no vietnam",
+                    "sou de huế vietnã",
+                    "sou de huế vietnam",
+                    "sou de huế vietname",
+                    "sou de huế no vietnã",
+                    "sou de huế no vietnam",
+                    "sou de saigon vietnã",
+                    "sou de saigon vietnam",
+                    "sou de saigon vietname",
+                    "sou de saigon no vietnã",
+                    "sou de saigon no vietnam",
+                    "sou de da nang vietnã",
+                    "sou de da nang vietnam",
+                    "sou de da nang vietname",
+                    "sou de da nang no vietnã",
+                    "sou de da nang no vietnam",
+                    "venho de hanói vietnã",
+                    "venho de hanói vietnam",
+                    "venho de hanói vietname",
+                    "venho de hanói no vietnã",
+                    "venho de hanói no vietnam",
+                    "venho de huế vietnã",
+                    "venho de huế vietnam",
+                    "venho de huế vietname",
+                    "venho de huế no vietnã",
+                    "venho de huế no vietnam",
+                    "venho de saigon vietnã",
+                    "venho de saigon vietnam",
+                    "venho de saigon vietname",
+                    "venho de saigon no vietnã",
+                    "venho de saigon no vietnam",
+                    "venho de da nang vietnã",
+                    "venho de da nang vietnam",
+                    "venho de da nang vietname",
+                    "venho de da nang no vietnã",
+                    "venho de da nang no vietnam",
+                    "vim de hanói vietnã",
+                    "vim de hanói vietnam",
+                    "vim de hanói vietname",
+                    "vim de hanói no vietnã",
+                    "vim de hanói no vietnam",
+                    "vim de huế vietnã",
+                    "vim de huế vietnam",
+                    "vim de huế vietname",
+                    "vim de huế no vietnã",
+                    "vim de huế no vietnam",
+                    "vim de saigon vietnã",
+                    "vim de saigon vietnam",
+                    "vim de saigon vietname",
+                    "vim de saigon no vietnã",
+                    "vim de saigon no vietnam",
+                    "vim de da nang vietnã",
+                    "vim de da nang vietnam",
+                    "vim de da nang vietname",
+                    "vim de da nang no vietnã",
+                    "vim de da nang no vietnam"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2617,6 +2750,7 @@
                   "variants": [
                     "me chamo mai",
                     "chamo me mai",
+                    "me chamam de mai",
                     "nome é mai",
                     "eu sou mai",
                     "eu sou a mai",
@@ -2635,7 +2769,8 @@
                     "falo vietnamita",
                     "vietnamita"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "pt",
@@ -2643,7 +2778,8 @@
                   "variants": [
                     "português"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 }
               ],
               "minTokens": 5,
@@ -2687,26 +2823,44 @@
                     "gosto de músicas",
                     "gosto de ouvir música",
                     "gosto de escutar música",
+                    "gosto de ouvir músicas",
+                    "gosto de escutar músicas",
+                    "gosto de todo tipo de música",
+                    "gosto de todos os tipos de música",
                     "gosto muito de música",
                     "gosto muito da música",
                     "gosto muito de músicas",
                     "gosto muito de ouvir música",
                     "gosto muito de escutar música",
+                    "gosto muito de ouvir músicas",
+                    "gosto muito de escutar músicas",
+                    "gosto muito de todo tipo de música",
+                    "gosto muito de todos os tipos de música",
                     "gosto bastante de música",
                     "gosto bastante da música",
                     "gosto bastante de músicas",
                     "gosto bastante de ouvir música",
                     "gosto bastante de escutar música",
+                    "gosto bastante de ouvir músicas",
+                    "gosto bastante de escutar músicas",
+                    "gosto bastante de todo tipo de música",
+                    "gosto bastante de todos os tipos de música",
                     "adoro música",
                     "adoro a música",
                     "adoro músicas",
                     "adoro ouvir música",
                     "adoro escutar música",
+                    "adoro ouvir músicas",
                     "amo música",
                     "amo a música",
                     "amo músicas",
                     "amo ouvir música",
-                    "amo escutar música"
+                    "amo escutar música",
+                    "amo ouvir músicas",
+                    "música é minha paixão",
+                    "música é a minha paixão",
+                    "paixão é a música",
+                    "paixão é música"
                   ],
                   "cueProvided": false
                 }
@@ -2777,7 +2931,24 @@
                     "caixa em um banco",
                     "caixa no banco",
                     "caixa de um banco",
-                    "caixa do banco"
+                    "caixa do banco",
+                    "tem um trabalho num banco",
+                    "tem um trabalho em um banco",
+                    "tem um trabalho no banco",
+                    "tem um trabalho de um banco",
+                    "tem um trabalho do banco",
+                    "tem um emprego num banco",
+                    "tem um emprego em um banco",
+                    "tem um emprego no banco",
+                    "tem um emprego de um banco",
+                    "tem um emprego do banco",
+                    "é bancária",
+                    "está a trabalhar num banco",
+                    "está a trabalhar em um banco",
+                    "está a trabalhar no banco",
+                    "está a trabalhar em banco",
+                    "está a trabalhar para um banco",
+                    "está a trabalhar para o banco"
                   ],
                   "cueProvided": false
                 }
@@ -2811,6 +2982,8 @@
                   "variants": [
                     "não trabalho",
                     "não vou trabalhar",
+                    "não fui trabalhar",
+                    "não fui ao trabalho",
                     "não estou trabalhando",
                     "não trabalho hoje",
                     "não tenho trabalho",
@@ -2822,7 +2995,8 @@
                     "não tem trabalho",
                     "estou de folga",
                     "é minha folga",
-                    "é meu dia de folga"
+                    "é meu dia de folga",
+                    "não estou a trabalhar"
                   ],
                   "cueProvided": false
                 },
@@ -2839,7 +3013,9 @@
                     "vou ficar em casa",
                     "vou ficar na minha casa",
                     "vou ficar aqui em casa",
-                    "estou hoje em casa"
+                    "estou hoje em casa",
+                    "descansando em casa",
+                    "ficando em casa"
                   ],
                   "cueProvided": false
                 }
@@ -2901,20 +3077,29 @@
                 },
                 {
                   "id": "train",
+                  "description": "tàu",
+                  "variants": [
+                    "trem",
+                    "comboio"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true
+                },
+                {
+                  "id": "leaves",
                   "description": "tàu chạy",
                   "variants": [
-                    "trem sai",
-                    "trem parte",
-                    "trem vai sair",
-                    "trem vai partir",
-                    "trem é",
-                    "trem começa a viagem",
-                    "comboio sai",
-                    "comboio parte",
-                    "sai o trem",
-                    "parte o trem"
+                    "sai",
+                    "parte",
+                    "vai sair",
+                    "vai partir",
+                    "é",
+                    "sairá",
+                    "saindo",
+                    "começa a viagem"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "time",
@@ -3083,7 +3268,7 @@
               ]
             },
             "modelAnswers": [
-              "Oi, Ana! Vamos ao restaurante no domingo? Até logo!"
+              "Oi, Ana! Vamos ao restaurante no domingo? Até domingo!"
             ]
           },
           "objectiveTargets": [
@@ -3138,24 +3323,28 @@
                   "id": "shop",
                   "description": "bạn ở cửa hàng",
                   "variants": [
-                    "estou na loja",
-                    "estou numa loja",
-                    "estou em uma loja",
-                    "estou aqui na loja",
-                    "eu estou na loja",
-                    "eu estou numa loja",
-                    "eu estou em uma loja",
-                    "eu estou aqui na loja",
-                    "estou agora na loja",
-                    "estou agora numa loja",
-                    "estou agora em uma loja",
-                    "estou agora aqui na loja",
-                    "tô na loja",
-                    "tô numa loja",
-                    "tô em uma loja",
-                    "tô aqui na loja"
+                    "na loja",
+                    "numa loja",
+                    "em uma loja",
+                    "no shopping",
+                    "num shopping",
+                    "nas lojas"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "refused": [
+                    "vou na loja",
+                    "vou numa loja",
+                    "vou no shopping",
+                    "fui na loja",
+                    "fui numa loja",
+                    "fui no shopping",
+                    "eu vou na loja",
+                    "eu vou numa loja",
+                    "eu vou no shopping",
+                    "passo na loja",
+                    "passo numa loja",
+                    "passo no shopping"
+                  ]
                 },
                 {
                   "id": "time",
@@ -3789,8 +3978,7 @@
               "dez e cinquenta",
               "para as dez",
               "vinte e dez",
-              "trinta e dez",
-              "não são"
+              "trinta e dez"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -3826,7 +4014,11 @@
               "É quarenta reais",
               "Ele custa quarenta reais",
               "O livro é quarenta reais",
-              "Quarenta"
+              "Quarenta",
+              "São quarenta",
+              "Custa quarenta",
+              "Ele custa quarenta",
+              "É quarenta"
             ],
             "requiredConcepts": [
               [
@@ -3835,7 +4027,7 @@
             ],
             "refusedConcepts": [
               "e quarenta reais",
-              "não custa"
+              "não custa quarenta"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -3877,11 +4069,15 @@
             "requiredConcepts": [
               [
                 "duas irmãs",
-                "2 irmãs"
+                "2 irmãs",
+                "uma irmã mais velha e uma irmã mais nova",
+                "1 irmã mais velha e uma irmã mais nova",
+                "uma irmã mais velha e uma mais nova",
+                "1 irmã mais velha e uma mais nova"
               ]
             ],
             "refusedConcepts": [
-              "não tenho"
+              "não tenho duas"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -3924,7 +4120,7 @@
               ]
             ],
             "refusedConcepts": [
-              "não é",
+              "não é quinta",
               "amanhã",
               "ontem",
               "quinta vez"
@@ -3985,24 +4181,29 @@
                 },
                 {
                   "id": "bus",
+                  "description": "xe buýt",
+                  "variants": [
+                    "ônibus",
+                    "autocarro"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true
+                },
+                {
+                  "id": "leaves",
                   "description": "xe buýt chạy",
                   "variants": [
-                    "ônibus sai",
-                    "ônibus parte",
-                    "ônibus vai sair",
-                    "ônibus vai partir",
-                    "ônibus passa",
-                    "ônibus é",
-                    "autocarro sai",
-                    "autocarro parte",
-                    "autocarro vai sair",
-                    "autocarro vai partir",
-                    "autocarro passa",
-                    "autocarro é",
-                    "sai o ônibus",
-                    "parte o ônibus"
+                    "sai",
+                    "parte",
+                    "vai sair",
+                    "vai partir",
+                    "passa",
+                    "é",
+                    "sairá",
+                    "saindo"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "time",
@@ -4085,28 +4286,27 @@
                   "id": "place",
                   "description": "bạn ở siêu thị",
                   "variants": [
-                    "estou no supermercado",
-                    "estou num supermercado",
-                    "estou em um supermercado",
-                    "estou aqui no supermercado",
-                    "estou no mercado",
-                    "eu estou no supermercado",
-                    "eu estou num supermercado",
-                    "eu estou em um supermercado",
-                    "eu estou aqui no supermercado",
-                    "eu estou no mercado",
-                    "estou agora no supermercado",
-                    "estou agora num supermercado",
-                    "estou agora em um supermercado",
-                    "estou agora aqui no supermercado",
-                    "estou agora no mercado",
-                    "tô no supermercado",
-                    "tô num supermercado",
-                    "tô em um supermercado",
-                    "tô aqui no supermercado",
-                    "tô no mercado"
+                    "no supermercado",
+                    "num supermercado",
+                    "em um supermercado",
+                    "no mercado",
+                    "num mercado"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "refused": [
+                    "vou no supermercado",
+                    "vou num supermercado",
+                    "vou no mercado",
+                    "fui no supermercado",
+                    "fui num supermercado",
+                    "fui no mercado",
+                    "passo no supermercado",
+                    "passo num supermercado",
+                    "passo no mercado",
+                    "eu vou no supermercado",
+                    "eu vou num supermercado",
+                    "eu vou no mercado"
+                  ]
                 },
                 {
                   "id": "ask",
@@ -4191,9 +4391,21 @@
                     "quer algo",
                     "quer do que",
                     "quer de que",
-                    "quer o que"
+                    "quer o que",
+                    "está precisando de",
+                    "está precisando",
+                    "devo comprar",
+                    "eu devo comprar",
+                    "quer que eu compre",
+                    "quer que eu leve",
+                    "está faltando",
+                    "falta alguma coisa",
+                    "está a precisar de",
+                    "está a precisar",
+                    "está a faltar"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 }
               ],
               "minTokens": 6,
@@ -4323,7 +4535,7 @@
               ]
             },
             "modelAnswers": [
-              "Oi, Davi! Vamos ao bar na sexta-feira? Até logo!"
+              "Oi, Davi! Vamos ao bar na sexta-feira? Até sexta!"
             ]
           },
           "objectiveTargets": [
@@ -4413,6 +4625,16 @@
                     "não consigo ir para o trabalho",
                     "não consigo ir para o escritório",
                     "não consigo ir ao escritório",
+                    "não vou conseguir trabalhar",
+                    "não vou conseguir ir trabalhar",
+                    "não vou conseguir ir ao trabalho",
+                    "não vou conseguir hoje trabalhar",
+                    "não vou conseguir ir hoje",
+                    "não vou conseguir trabalhar hoje",
+                    "não vou conseguir ir",
+                    "não vou conseguir ir para o trabalho",
+                    "não vou conseguir ir para o escritório",
+                    "não vou conseguir ir ao escritório",
                     "não posso ir à empresa",
                     "não posso ir à loja",
                     "não posso ir para a empresa",
@@ -4436,6 +4658,9 @@
                     "hoje eu não trabalho",
                     "não trabalho",
                     "não vou poder trabalhar",
+                    "vou faltar",
+                    "vou faltar ao trabalho",
+                    "preciso faltar",
                     "fico em casa",
                     "vou ficar em casa",
                     "preciso ficar em casa",

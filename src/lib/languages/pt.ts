@@ -5,7 +5,9 @@
  *  - clock times read as spoken, with the feminine hour ("2:30", "2h30" → "duas e meia"; "22 horas" → "vinte e duas
  *    horas"; ":00" drops; "9h" → "9 horas"), and so do amounts ("R$ 5,50" → "5 reais e 50"; "R$ 1" → "um real");
  *  - the number words of Portugal are the same numbers for a speech answer (dezasseis, catorze);
- *  - a typed word of Portugal counts against a key that has the Brazilian word (alignAnswerToKey).
+ *  - a typed word of Portugal counts against a key that has the Brazilian word, and a figure in a typed sentence against
+ *    the number word of the key (alignAnswerToKey);
+ *  - "1 kg" is read as "1 quilo" in a transcript.
  * Dictation and conjugation stay on the strict form, which spells and rewrites nothing.
  */
 import { articleTable, foldSpokenLatin, latinRules } from "./base";
@@ -54,10 +56,11 @@ function amount(reais: string, centavos: string | undefined): string {
 /** The recognizer's number formats, rewritten in spoken word order before folding. */
 function spokenNumberFormats(text: string): string {
   return text
-    .replace(/R\$\s*(\d{1,3})(?:,(\d{2}))?(?!\d)/g, (_, r: string, c: string | undefined) => amount(r, c))
+    .replace(/R\$\s*(\d{1,3})(?:,(\d{2}))?(?!\d)/gi, (_, r: string, c: string | undefined) => amount(r, c))
     .replace(/\b(\d{1,3}),(\d{2})\s*(?:reais|real)\b/gi, (_, r: string, c: string) => amount(r, c))
     .replace(/\b([01]?\d|2[0-4])(?::|h\s?)([0-5]\d)(?!\d)(?:\s*h\b)?/g, (_, h: string, m: string) => clockTime(h, m))
-    .replace(/\b([01]?\d|2[0-4])\s*(?:h|horas?)\b/gi, (_, h: string) => `${hourWord(h)} ${Number(h) === 1 ? "hora" : "horas"}`);
+    .replace(/\b([01]?\d|2[0-4])\s*(?:h|horas?)\b/gi, (_, h: string) => `${hourWord(h)} ${Number(h) === 1 ? "hora" : "horas"}`)
+    .replace(/\b(\d+|uma?|meio|dois)\s*kg\b/gi, (_, n: string) => `${n} ${/^(?:1|uma?|meio)$/i.test(n) ? "quilo" : "quilos"}`);
 }
 
 /** Portugal's spellings of three numbers; catorze is used in both countries. */
@@ -140,6 +143,25 @@ const FEMININE_TO_MASCULINE: Readonly<Record<string, string>> = Object.fromEntri
 
 const hasWord = (text: string, word: string) => ` ${text} `.includes(` ${word} `);
 
+const NUMBER_WORD = new Set([...UNITS, "uma", "duas", ...TEENS, ...TENS, "cem", "e"].filter(Boolean).map((w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+
+/**
+ * Figures in a typed sentence as the words of the key ("1 maçã" = "uma maçã", "R$ 10" = "dez reais"). A key that is only a
+ * number asks for the word, so its figures stay. Lenient form (no accents), like alignWith.
+ */
+function figuresToWords(answer: string, key: string): string {
+  if (!/\d/.test(answer) || /\d/.test(key) || key.split(" ").every((w) => NUMBER_WORD.has(w))) return answer;
+  return answer
+    .replace(/r\$ ?(\d{1,3})(?!\d)/g, (_, n: string) => (Number(n) === 1 ? "1 real" : `${n} reais`))
+    .replace(/(?<![^ ])(\d{1,2})h(?![^ ])/g, "$1 horas")
+    .replace(/(?<![^ ])(\d{1,3})(?![^ ])/g, (digits: string) => {
+      if (Number(digits) > 100) return digits;
+      const word = portugueseNumber(Number(digits)).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const feminine = word.replace(/um$/, "uma").replace(/dois$/, "duas");
+      return hasWord(key, word) || !hasWord(key, feminine) ? word : feminine;
+    });
+}
+
 /** `answer` with Portugal's words rewritten to the Brazilian words the key has; both in the lenient form. */
 function alignWith(pairs: readonly PortugalPair[], answer: string, key: string): string {
   return pairs.reduce((text, [portugal, brazil, genders]) => {
@@ -160,13 +182,22 @@ function alignWith(pairs: readonly PortugalPair[], answer: string, key: string):
 /**
  * QC 2026-11-05 §1.2: "não" (and nunca) stands before the verb and negates the rest of its clause ("não quero café").
  * A comma or a conjunction (mas, porém, porque, e, ou, quando, se) ends the clause; "não tem problema", "não há
- * problema", "não faz mal" and "não há de quê" negate nothing.
+ * problema", "não faz mal" and "não há de quê" negate nothing. A transcript has no comma, so a second verb, a question
+ * word, só or a polite word begins a clause too ("não entendi pode repetir", "não é sexta é quinta"), except right after
+ * não, a pronoun, que or a word that makes a noun of it (ao trabalho).
  */
 const NEGATION: NegationRules = {
   unit: "word",
   before: { negators: ["não", "nunca"], reach: "clause" },
   idioms: ["não há problema", "não tem problema", "não faz mal", "não há de quê", "não tem de quê"],
   clauseBreaks: ["mas", "porém", "porque", "e", "ou", "quando", "se"],
+  clauseStarts: {
+    words: (
+      "é são sou somos era foi está estão estou estamos tá tô tenho tem temos têm quero quer queria posso pode poderia podia vou vai vamos moro mora vivo " +
+      "trabalho estudo falo gosto adoro prefiro preciso custa custam fica uso vim venho nasci onde qual quanto só por desculpe desculpa obrigado obrigada tchau então repete repita"
+    ).split(" "),
+    notAfter: "não nunca nem me te se nos lhe que o a um uma ao do no meu seu de com em mais pra para outro por".split(" "),
+  },
 };
 
 /** A word as it stands inside a sentence and at its start. */
@@ -203,7 +234,7 @@ export const pt: LanguageRules = latinRules(
     numberToWords: portugueseNumber,
     spellDigits: spellPortugueseDigits,
     foldSpoken: foldSpokenPortuguese,
-    alignAnswerToKey: (answer, key) => alignWith(TYPED, answer, key),
+    alignAnswerToKey: (answer, key) => alignWith(TYPED, figuresToWords(answer, key), key),
     alignWrittenToKey: (answer, key) => alignWith(WRITTEN, answer, key),
     yesNo: { yes: ["sim"], no: ["não"] },
     otherPerson: OTHER_PERSON,

@@ -64,11 +64,14 @@ def surface_ids(slugs):
 # ---- what a free answer has to hold, shared by the lessons and the checks
 VIETNAM = ["Vietnã", "Vietnam", "Vietname"]
 # "I am from Vietnam": the country in any spelling and a word that makes it one's origin; living there is another sentence.
-FROM = [VIETNAM + ["vietnamita"], ["sou", "venho", "vim", "nasci", "do Vietnã", "do Vietnam", "do Vietname", "meu país é"]]
+FROM = [VIETNAM + ["vietnamita"], ["sou", "venho", "vim", "nasci", "meu país é", "vietnamita"]]
 FROM_NO = [f"{v} no {c}" for v in ("moro", "vivo", "trabalho", "morava") for c in VIETNAM]
-THANKS = ["obrigado", "obrigada", "valeu", "agradeço", "obrigadão"]
+THANKS = ["brigado", "brigada", "agradecido", "agradecida", "obrigado", "obrigada", "valeu", "agradeço", "obrigadão"]
 # Saying yes to an offer.
-ACCEPT = ["quero", "sim", "claro", "com certeza", "prazer", "aceito", "adoraria", "gostaria", "pode ser", "vamos", "posso", "está bem", "está bom", "tá bom", "tá bem", "tudo bem", "ótimo", "ótima", "legal", "boa ideia", "que bom", "beleza"]
+ACCEPT = ["quero", "sim", "claro", "com certeza", "prazer", "aceito", "adoraria", "gostaria", "pode ser", "vamos", "posso", "está bem", "está bom", "tá bom", "tá bem", "tudo bem", "ótimo", "ótima", "legal", "boa ideia", "que bom", "beleza", "eu vou", "vou sim", "combinado", "perfeito", "bora", "por que não"]
+# Saying goodbye; the forms with a day are the item's own.
+GOODBYE = ["tchau", "até logo", "até mais", "até a próxima", "até breve", "até já", "vejo você", "te vejo", "a gente se vê", "nos vemos", "adeus", "falou", "tenha um", "tenham um", "tenha uma", "tenham uma", "fui"]
+CARD = ["cartão", "débito", "crédito"]
 MINUTES = ["meia", "um quarto", "cinco", "dez", "quinze", "vinte", "trinta", "quarenta", "quarenta e cinco", "cinquenta"]
 
 
@@ -79,7 +82,7 @@ def wrong_minutes(hour):
 
 def clock(hour, evening):
     """The concepts and the refusals of 'it is nine o'clock': clock('nove', 'vinte e uma')."""
-    return {"concepts": [[f"são {hour}", f"{hour} horas", f"{hour} em ponto", f"{hour} da", f"{evening} horas"]], "refused": wrong_minutes(hour) + ["não são"]}
+    return {"concepts": [[f"são {hour}", f"{hour} horas", f"{hour} em ponto", f"{hour} da", f"{evening} horas"]], "refused": wrong_minutes(hour)}
 
 
 def digits(xs):
@@ -147,6 +150,8 @@ def forms(*parts):
 
 
 def slot(sid, vi, en, variants, cue=False, repeatable=False, refused=None):
+    # estar + gerund also as Portugal says it: está trabalhando, está a trabalhar
+    variants = list(variants) + [re.sub(r"\b(est\w+) (\w+)ndo\b", r"\1 a \2r", v) for v in variants if re.search(r"\best\w+ \w+ndo\b", v)]
     s = {"id": sid, "description": pair(vi, en), "variants": list({pt_text.fold(v): v for v in reversed(digits([v.strip() for v in variants]))}.values())[::-1], "cueProvided": cue}
     if repeatable:
         s["repeatable"] = True
@@ -159,15 +164,15 @@ GREETING = slot("greeting", "lời chào", "a greeting", GREET, repeatable=True)
 CLOSING = slot("closing", "lời chào cuối tin nhắn hoặc lời cảm ơn", "a closing or thanks", CLOSE, repeatable=True)
 
 
-NAME = lambda n: slot("name", "tên của bạn", "your name", forms("me chamo|chamo me|nome é|eu sou|eu sou a|eu sou o|sou a|sou o|sou", n), repeatable=True)
+NAME = lambda n: slot("name", "tên của bạn", "your name", forms("me chamo|chamo me|me chamam de|nome é|eu sou|eu sou a|eu sou o|sou a|sou o|sou", n), repeatable=True)
 AGE = lambda n: slot("age", "tuổi của bạn", "your age", [f"tenho {n} anos", f"{n} anos", f"idade é {n}", f"tenho {n}"], repeatable=True, refused=[f"{n} filhos", f"{n} reais"])
-COUNTRY = slot("from", "bạn đến từ đâu", "where you are from", forms("sou|venho|vim|eu sou|cheguei", "do vietnã|do vietnam|do vietname|de hanói|de huế") + ["vietnamita"] + forms("nasci no|país é o|de hanói no|de huế no", "vietnã|vietnam|vietname"), repeatable=True)
+COUNTRY = slot("from", "bạn đến từ đâu", "where you are from", forms("sou|venho|vim|eu sou|cheguei", "do vietnã|do vietnam|do vietname|de hanói|de huế") + ["vietnamita"] + forms("nasci no|país é o|de hanói no|de huế no", "vietnã|vietnam|vietname") + forms("nasci em|sou de|venho de|vim de", "hanói|huế|saigon|da nang", "vietnã|vietnam|vietname|no vietnã|no vietnam"), repeatable=True)
 
 
 def CITY(c, article=None):
     """article: the city's own article ('o' Recife), used beside the bare name."""
     joined = {"o": f"|no {c}|na cidade do {c}|aqui no {c}|perto do {c}"}.get(article, "")
-    return slot("city", "thành phố bạn sống", "the city you live in", forms("moro|vivo|estou morando|moro agora|vivo agora|agora estou|estou agora|moramos|vivemos", f"em {c}|na cidade de {c}|aqui em {c}|perto de {c}{joined}") + [f"minha cidade é {c}"], repeatable=True)
+    return slot("city", "thành phố bạn sống", "the city you live in", forms("moro|vivo|estou morando|moro agora|vivo agora|agora estou|estou agora|moramos|vivemos", f"em {c}|na cidade de {c}|aqui em {c}|perto de {c}{joined}") + [f"minha cidade é {c}", f"minha cidade agora é {c}"], repeatable=True)
 
 
 def writing(slug, family, objs, instruction, slots, model, facts=(), size=(3, 30), verbs=None, fields=None, reserved=False):

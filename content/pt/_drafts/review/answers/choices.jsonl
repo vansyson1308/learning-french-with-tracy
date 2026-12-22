@@ -127,7 +127,7 @@
 {"id": "pt-vi:ud-l1-e9", "key": "dezenove", "say": "quinze", "expect": false}
 {"id": "pt-vi:ud-l1-e9", "key": "dezenove", "say": "dezesseis", "expect": false}
 {"id": "pt-vi:ue-l0-e0", "key": "thế giới", "say": "trái tim", "expect": false}
-{"id": "pt-vi:ue-l0-e0", "key": "thế giới", "say": "xe hơi", "expect": false}
+{"id": "pt-vi:ue-l0-e0", "key": "thế giới", "say": "ô tô, xe hơi", "expect": false}
 {"id": "pt-vi:ue-l0-e0", "key": "thế giới", "say": "thế giới", "expect": true}
 {"id": "pt-vi:ue-l0-e0", "key": "thế giới", "say": "ngôi nhà", "expect": false}
 {"id": "pt-vi:ue-l0-e2", "key": "a mão", "say": "a mão", "expect": true}
@@ -150,10 +150,10 @@
 {"id": "pt-vi:uf-l1-e8", "key": "ouvindo", "say": "comendo", "expect": false}
 {"id": "pt-vi:uf-l1-e8", "key": "ouvindo", "say": "lendo", "expect": false}
 {"id": "pt-vi:uf-l1-e8", "key": "ouvindo", "say": "ouvindo", "expect": true}
-{"id": "pt-vi:ug-l0-e0", "key": "sớm", "say": "muộn", "expect": false}
-{"id": "pt-vi:ug-l0-e0", "key": "sớm", "say": "đã, rồi", "expect": false}
-{"id": "pt-vi:ug-l0-e0", "key": "sớm", "say": "sớm", "expect": true}
-{"id": "pt-vi:ug-l0-e0", "key": "sớm", "say": "bây giờ", "expect": false}
+{"id": "pt-vi:ug-l0-e0", "key": "sớm, ngay", "say": "muộn", "expect": false}
+{"id": "pt-vi:ug-l0-e0", "key": "sớm, ngay", "say": "đã, rồi", "expect": false}
+{"id": "pt-vi:ug-l0-e0", "key": "sớm, ngay", "say": "sớm, ngay", "expect": true}
+{"id": "pt-vi:ug-l0-e0", "key": "sớm, ngay", "say": "bây giờ", "expect": false}
 {"id": "pt-vi:ug-l0-e3", "key": "ở nhà Carla", "say": "ở nhà Lan", "expect": false}
 {"id": "pt-vi:ug-l0-e3", "key": "ở nhà Carla", "say": "ở quán bar", "expect": false}
 {"id": "pt-vi:ug-l0-e3", "key": "ở nhà Carla", "say": "ở rạp chiếu phim", "expect": false}
@@ -209,7 +209,7 @@
 {"id": "pt-vi:uj-l0-e3", "key": "tàu điện ngầm", "say": "xe buýt", "expect": false}
 {"id": "pt-vi:uj-l0-e3", "key": "tàu điện ngầm", "say": "tàu điện ngầm", "expect": true}
 {"id": "pt-vi:uj-l0-e3", "key": "tàu điện ngầm", "say": "xe đạp", "expect": false}
-{"id": "pt-vi:uj-l0-e3", "key": "tàu điện ngầm", "say": "xe hơi", "expect": false}
+{"id": "pt-vi:uj-l0-e3", "key": "tàu điện ngầm", "say": "ô tô", "expect": false}
 {"id": "pt-vi:uj-l0-e7", "key": "9 giờ", "say": "9 giờ", "expect": true}
 {"id": "pt-vi:uj-l0-e7", "key": "9 giờ", "say": "7 giờ", "expect": false}
 {"id": "pt-vi:uj-l0-e7", "key": "9 giờ", "say": "6 giờ", "expect": false}
@@ -233,7 +233,7 @@
 {"id": "pt-vi:uk-l0-e5", "key": "Até logo, professor!", "say": "Até logo, professor!", "expect": true}
 {"id": "pt-vi:uk-l0-e5", "key": "Até logo, professor!", "say": "Bem-vindo, professor!", "expect": false}
 {"id": "pt-vi:uk-l0-e5", "key": "Até logo, professor!", "say": "Olá, professor!", "expect": false}
-{"id": "pt-vi:uk-l0-e5", "key": "Até logo, professor!", "say": "Bom dia, professor!", "expect": false}
+{"id": "pt-vi:uk-l0-e5", "key": "Até logo, professor!", "say": "Muito prazer, professor!", "expect": false}
 {"id": "pt-vi:uk-l0-e6", "key": "Bem-vindo", "say": "Bem-vinda", "expect": false}
 {"id": "pt-vi:uk-l0-e6", "key": "Bem-vindo", "say": "Bem-vindo", "expect": true}
 {"id": "pt-vi:uk-l0-e6", "key": "Bem-vindo", "say": "Bom", "expect": false}
@@ -242,50 +242,50 @@
 {"id": "pt-vi:uk-l2-e8", "key": "chamar", "say": "responder", "expect": false}
 {"id": "pt-vi:uk-l2-e8", "key": "chamar", "say": "chamar", "expect": true}
 {"id": "pt-vi:uk-l2-e8", "key": "chamar", "say": "significar", "expect": false}
-{"id": "pt-vi:ul-l0-e0", "key": "Bồ Đào Nha", "say": "Bồ Đào Nha", "expect": true}
-{"id": "pt-vi:ul-l0-e0", "key": "Bồ Đào Nha", "say": "Việt Nam", "expect": false}
 {"id": "pt-vi:ul-l0-e0", "key": "Bồ Đào Nha", "say": "Brazil", "expect": false}
+{"id": "pt-vi:ul-l0-e0", "key": "Bồ Đào Nha", "say": "Bồ Đào Nha", "expect": true}
 {"id": "pt-vi:ul-l0-e0", "key": "Bồ Đào Nha", "say": "đất nước", "expect": false}
+{"id": "pt-vi:ul-l0-e0", "key": "Bồ Đào Nha", "say": "ngôn ngữ, cái lưỡi", "expect": false}
 {"id": "pt-vi:ul-l0-e6", "key": "Como você se chama?", "say": "De onde você é?", "expect": false}
-{"id": "pt-vi:ul-l0-e6", "key": "Como você se chama?", "say": "Como você se chama?", "expect": true}
 {"id": "pt-vi:ul-l0-e6", "key": "Como você se chama?", "say": "Onde você mora?", "expect": false}
+{"id": "pt-vi:ul-l0-e6", "key": "Como você se chama?", "say": "Como você se chama?", "expect": true}
 {"id": "pt-vi:ul-l0-e6", "key": "Como você se chama?", "say": "Quantos anos você tem?", "expect": false}
+{"id": "pt-vi:ul-l0-e9", "key": "me", "say": "me", "expect": true}
 {"id": "pt-vi:ul-l0-e9", "key": "me", "say": "te", "expect": false}
 {"id": "pt-vi:ul-l0-e9", "key": "me", "say": "meu", "expect": false}
 {"id": "pt-vi:ul-l0-e9", "key": "me", "say": "se", "expect": false}
-{"id": "pt-vi:ul-l0-e9", "key": "me", "say": "me", "expect": true}
-{"id": "pt-vi:um-l0-e0", "key": "bao nhiêu", "say": "bao nhiêu", "expect": true}
-{"id": "pt-vi:um-l0-e0", "key": "bao nhiêu", "say": "thứ ba", "expect": false}
 {"id": "pt-vi:um-l0-e0", "key": "bao nhiêu", "say": "thứ hai", "expect": false}
+{"id": "pt-vi:um-l0-e0", "key": "bao nhiêu", "say": "bao nhiêu", "expect": true}
 {"id": "pt-vi:um-l0-e0", "key": "bao nhiêu", "say": "thứ nhất, đầu tiên", "expect": false}
+{"id": "pt-vi:um-l0-e0", "key": "bao nhiêu", "say": "cùng, giống", "expect": false}
 {"id": "pt-vi:um-l0-e5", "key": "dúzia", "say": "metade", "expect": false}
-{"id": "pt-vi:um-l0-e5", "key": "dúzia", "say": "dúzia", "expect": true}
 {"id": "pt-vi:um-l0-e5", "key": "dúzia", "say": "meia", "expect": false}
+{"id": "pt-vi:um-l0-e5", "key": "dúzia", "say": "dúzia", "expect": true}
 {"id": "pt-vi:um-l0-e5", "key": "dúzia", "say": "quilo", "expect": false}
+{"id": "pt-vi:um-l0-e6", "key": "a cebola", "say": "o número", "expect": false}
+{"id": "pt-vi:um-l0-e6", "key": "a cebola", "say": "a metade", "expect": false}
 {"id": "pt-vi:um-l0-e6", "key": "a cebola", "say": "o quilo", "expect": false}
-{"id": "pt-vi:um-l0-e6", "key": "a cebola", "say": "a dúzia", "expect": false}
 {"id": "pt-vi:um-l0-e6", "key": "a cebola", "say": "a cebola", "expect": true}
-{"id": "pt-vi:um-l0-e6", "key": "a cebola", "say": "o legume", "expect": false}
+{"id": "pt-vi:um-l1-e5", "key": "A conta, por favor.", "say": "A conta, por favor.", "expect": true}
 {"id": "pt-vi:um-l1-e5", "key": "A conta, por favor.", "say": "O cardápio, por favor.", "expect": false}
 {"id": "pt-vi:um-l1-e5", "key": "A conta, por favor.", "say": "O troco, por favor.", "expect": false}
 {"id": "pt-vi:um-l1-e5", "key": "A conta, por favor.", "say": "O desconto, por favor.", "expect": false}
-{"id": "pt-vi:um-l1-e5", "key": "A conta, por favor.", "say": "A conta, por favor.", "expect": true}
-{"id": "pt-vi:un-l0-e0", "key": "thấp", "say": "thấp", "expect": true}
-{"id": "pt-vi:un-l0-e0", "key": "thấp", "say": "cao", "expect": false}
 {"id": "pt-vi:un-l0-e0", "key": "thấp", "say": "béo", "expect": false}
+{"id": "pt-vi:un-l0-e0", "key": "thấp", "say": "thấp", "expect": true}
 {"id": "pt-vi:un-l0-e0", "key": "thấp", "say": "gầy", "expect": false}
+{"id": "pt-vi:un-l0-e0", "key": "thấp", "say": "trẻ", "expect": false}
 {"id": "pt-vi:un-l0-e5", "key": "alto", "say": "alta", "expect": false}
-{"id": "pt-vi:un-l0-e5", "key": "alto", "say": "alto", "expect": true}
 {"id": "pt-vi:un-l0-e5", "key": "alto", "say": "altos", "expect": false}
+{"id": "pt-vi:un-l0-e5", "key": "alto", "say": "alto", "expect": true}
 {"id": "pt-vi:un-l0-e5", "key": "alto", "say": "baixo", "expect": false}
-{"id": "pt-vi:un-l0-e7", "key": "bonito", "say": "alto", "expect": false}
+{"id": "pt-vi:un-l0-e7", "key": "bonito", "say": "bonito", "expect": true}
 {"id": "pt-vi:un-l0-e7", "key": "bonito", "say": "baixo", "expect": false}
 {"id": "pt-vi:un-l0-e7", "key": "bonito", "say": "gordo", "expect": false}
-{"id": "pt-vi:un-l0-e7", "key": "bonito", "say": "bonito", "expect": true}
-{"id": "pt-vi:un-l0-e8", "key": "feio", "say": "feio", "expect": true}
-{"id": "pt-vi:un-l0-e8", "key": "feio", "say": "baixo", "expect": false}
+{"id": "pt-vi:un-l0-e7", "key": "bonito", "say": "magro", "expect": false}
 {"id": "pt-vi:un-l0-e8", "key": "feio", "say": "gordo", "expect": false}
+{"id": "pt-vi:un-l0-e8", "key": "feio", "say": "feio", "expect": true}
 {"id": "pt-vi:un-l0-e8", "key": "feio", "say": "magro", "expect": false}
+{"id": "pt-vi:un-l0-e8", "key": "feio", "say": "jovem", "expect": false}
 {"id": "pt-vi:uo-l0-e0", "key": "điện thoại di động", "say": "tuổi", "expect": false}
 {"id": "pt-vi:uo-l0-e0", "key": "điện thoại di động", "say": "họ (trong tên)", "expect": false}
 {"id": "pt-vi:uo-l0-e0", "key": "điện thoại di động", "say": "điện thoại di động", "expect": true}

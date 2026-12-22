@@ -19,7 +19,7 @@ f A menina [bebe] água. | Cô bé uống nước. | come, é, tem
 f O menino [come] uma maçã. | Cậu bé ăn một quả táo. | bebe, está, fala
 w A mulher come pão. | Người phụ nữ ăn bánh mì. | bebe água
 y O homem bebe leite. | Người đàn ông uống sữa.
-x @maca | Quả táo này ngon.; Bánh mì màu đỏ.; Cô bé ăn táo.
+x @maca | Quả táo này ngon.; Bánh mì này màu đỏ.; Cô bé ăn táo.
 """)
 lesson("u0-l2", "voce rapaz moca crianca bebe vizinha", """
 f [Você] come pão? | Bạn có ăn bánh mì không? | Eu, O menino, A maçã
@@ -28,7 +28,7 @@ f A [criança] bebe água. | Đứa trẻ uống nước. | maçã, leite, pão
 x @bebe | Em bé uống sữa.; Em bé ăn nhiều.; Cô gái ngủ nhiều.
 w A moça e o rapaz bebem água. | Cô gái và chàng trai uống nước. | comem uma
 y Eu bebo leite. | Tôi uống sữa.
-v @vizinha | ăn trai | hàng xóm làm bánh ngọt
+v @vizinha | ăn trai | (Bà/) hàng xóm làm bánh (ngọt/)
 """)
 lesson("u0-l3", "senhor senhora ingles grupo nacionalidade", """
 x @senhora | Bà có nói tiếng Việt không ạ?; Ông có nói tiếng Anh không ạ?; Bà có uống nước không ạ?
@@ -36,7 +36,7 @@ f A senhora fala [inglês]? | Bà có nói tiếng Anh không ạ? | leite, grup
 w Eu falo inglês. | Tôi nói tiếng Anh. | bebo fala
 f Nosso [grupo] fala inglês. | Nhóm chúng tôi nói tiếng Anh. | água, pão, menino
 s Bạn hỏi quốc tịch của một người. | Qual é a sua nacionalidade? | Qual é a sua maçã?; Você bebe água?; O senhor come pão?
-y A criança come uma maçã. | Đứa trẻ ăn một quả táo.
+y A criança come uma maçã. | Đứa trẻ đang ăn một quả táo.
 m crianca bebe rapaz moca vizinha
 """)
 # ---- unit 2: greetings
@@ -55,7 +55,7 @@ s Người ta cảm ơn bạn. Bạn đáp lại. | De nada. | Por favor.; Descu
 f Um pão, por [favor]. | Cho tôi một cái bánh mì ạ. | nada, noite, sim
 w Não, obrigado. | Không, cảm ơn. (nam nói) | sim obrigada
 w Sim, por favor. | Vâng, cho tôi xin ạ. | não nada | Por favor, sim
-y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor.; Uma água, por favor.; Eu quero água, por favor.; Um pouco de água, por favor.
+y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor; Uma água, por favor; Eu quero água, por favor; Um pouco de água, por favor; (Quero/Queria) beber água, por favor; Me passa a água, por favor
 f Eu [não] falo inglês. | Tôi không nói tiếng Anh. | sim, de, oi
 """)
 lesson("u1-l2", "desculpe nao-faz-mal sinto-muito com-certeza pois-nao", """
@@ -63,22 +63,22 @@ s Bạn vô tình giẫm vào chân người khác. | Desculpe! | Obrigado!; De 
 s Người ta xin lỗi bạn. Bạn nói không sao. | Não faz mal. | Sinto muito.; Pois não?; Parabéns!
 x @sinto-muito | Vâng, có bàn ạ.; Rất tiếc, hết bánh mì rồi ạ.; Cảm ơn, tôi không cần bàn.
 f [Pois] não, senhora? | Dạ, bà cần gì ạ? | Com, Sinto, Boa
-w Com certeza, senhor. | Vâng, chắc chắn rồi thưa ông. | não de
-y Desculpe, senhora. | Xin lỗi bà ạ. | (Desculpe/Desculpa/Me desculpe/Me desculpa/Desculpe-me/Perdão/Sinto muito/Mil desculpas), (minha/) senhora; Com licença, senhora
+w Com certeza, senhor. | Vâng, chắc chắn rồi thưa ông. | não de | Senhor, com certeza
+y Desculpe, senhora. | Xin lỗi bà ạ. | (Desculpe/Desculpa/Me desculpe/Me desculpa/Desculpe-me/Perdão/Sinto muito/Mil desculpas/Peço desculpa/Peço desculpas/Me perdoe/Perdoe-me), (minha/) senhora; Com licença, senhora; Senhora, (desculpe/desculpa/me desculpe/me desculpa/desculpe-me/perdão/sinto muito/me perdoe)
 """)
 lesson("u1-l3", "bom-fim-de-semana parabens", """
 s Chiều thứ Sáu, bạn chào đồng nghiệp ra về. | Tchau e bom fim de semana! | Bom dia e obrigado!; Oi, tudo bem?; Desculpe, bom dia!
 s Bạn của bạn có việc mới. | Parabéns! | Desculpe!; Sinto muito!; De nada!
 w Muito obrigada, senhora. | Cảm ơn bà nhiều ạ. (nữ nói) | sim obrigado
 f Obrigado pela [ajuda]. | Cảm ơn bạn đã giúp. | noite, maçã, senhora
-y Tchau, bom fim de semana! | Tạm biệt, cuối tuần vui vẻ! | (Tchau/Até logo/Até mais/Adeus) (e/) (um/tenha um/) bom (fim/final) de semana!
+y Tchau, bom fim de semana! | Tạm biệt, cuối tuần vui vẻ! | (Tchau/Até logo/Até mais/Adeus/Até a próxima) (e/) (/um/tenha um/tenham um) (bom/ótimo) (fim/final) de semana!; (Um/Tenha um/Tenham um/) (bom/ótimo) (fim/final) de semana, (tchau/até logo)!
 m oi tchau sim nao de-nada
 v @de-nada | cảm ơn | Hẹn gặp lại không có gì
 """)
 # ---- unit 3: food and drink
 lesson("u2-l0", "cafe cha suco cerveja vinho bebida refrigerante copo garrafa sede acucar cafe-da-manha manteiga", """
 f Eu bebo [café] sem açúcar. | Tôi uống cà phê không đường. | pão, garrafa, manteiga
-y Um copo de água, por favor. | Cho tôi một cốc nước. | Um copo d'água, por favor.; Quero um copo de água.; Eu quero um copo de água, por favor.; Eu quero um copo d'água, por favor.; Me dá um copo de água, por favor.; Um copo com água, por favor.; Água, por favor.
+y Um copo de água, por favor. | Cho tôi một cốc nước. | Um copo d'água, por favor; Quero um copo de água; Me dá um copo de água, por favor; Um copo com água, por favor; Uma água, por favor
 f As crianças estão com [sede]. | Bọn trẻ đang khát. | suco, copo, vinho
 x @cafe-da-manha | Bữa sáng có bảy món.; Cà phê lúc bảy giờ.; Bữa tối lúc bảy giờ.
 w @refrigerante | sim come
@@ -90,20 +90,20 @@ c articles
 f Eu como arroz e [feijão]. | Tôi ăn cơm với đậu. | café, vinho, copo
 w Eu não como carne. | Tôi không ăn thịt. | bebo sim
 w A salada tem tomate e cebola. | Món salad có cà chua và hành tây. | uma sopa
-y Eu como um ovo. | Tôi ăn một quả trứng. {comer}
+y Eu como um ovo. | Tôi đang ăn một quả trứng. {comer}
 f Gosto de [batata] frita. | Tôi thích khoai tây chiên. | sopa, sal, queijo
 """)
 lesson("u2-l2", "fruta banana laranja-noun manga bolo chocolate sorvete sobremesa pizza pao-de-queijo fome comida", """
-f Um suco de [laranja], por favor. | Cho tôi một ly nước cam ạ. | arroz, bolo, pizza {laranja-noun}
+f Um suco de [laranja], por favor. | Cho tôi một cốc nước cam ạ. | arroz, bolo, pizza {laranja-noun}
 f Estou com [fome]. | Tôi đói. | sede, sal, café
 w Um sanduíche de queijo, por favor. | Cho tôi một bánh mì kẹp phô mai ạ. | carne uma | Um sanduíche de queijo; Sanduíche de queijo, por favor; Sanduíche de queijo
-y Um sorvete de manga, por favor. | Cho tôi một ly kem xoài. | Eu quero um sorvete de manga, por favor.; Sorvete de manga, por favor.; Um picolé de manga, por favor.
+y Um sorvete de manga, por favor. | Cho tôi một cốc kem xoài. | Sorvete de manga, por favor; Eu quero sorvete de manga; Um copo de sorvete de manga, por favor; Uma taça de sorvete de manga, por favor; Um copinho de sorvete de manga, por favor
 x @sobremesa | Tôi muốn ăn trái cây trước.; Tráng miệng tôi muốn kem.; Tôi không ăn tráng miệng.
 w Ela come fruta no lanche. | Cô ấy ăn trái cây vào bữa phụ. | bebe na
 v @bolo | trứng cam | (Cái/) bánh sô cô la (là/) của tôi
 f A [comida] do hotel é boa. | Đồ ăn của khách sạn ngon. | banana, manga, água
 n laranja-noun: banana manga fruta
-y Eu como uma banana. | Tôi ăn một quả chuối.
+y Eu como uma banana. | Tôi đang ăn một quả chuối.
 """)
 lesson("u2-l3", "almoco jantar jantar-verb almocar cardapio prato pedir tomar cortar preparar cozinhar", """
 s Trong nhà hàng, bạn muốn xem thực đơn. | O cardápio, por favor. | A sopa, por favor.; O garfo, por favor.; A comida, por favor.
@@ -112,7 +112,7 @@ f Ele [prepara] o jantar. | Anh ấy chuẩn bị bữa tối. | bebe, pede, tom
 f [Corte] o pão, por favor. | Cắt bánh mì giúp tôi với. | Beba, Tome, Cozinhe
 w Meu irmão cozinha bem. | Anh trai tôi nấu ăn ngon. | come minha
 x Nós almoçamos ao meio-dia e jantamos às oito. | Chúng tôi ăn trưa lúc mười hai giờ và ăn tối lúc tám giờ. | Chúng tôi ăn sáng lúc tám giờ và ăn trưa lúc mười hai giờ.; Họ ăn trưa lúc mười hai giờ và ăn tối lúc tám giờ.; Chúng tôi ăn trưa lúc tám giờ và ăn tối lúc mười hai giờ. {jantar-verb}
-y Eu tomo café sem açúcar. | Tôi uống cà phê không đường. | Eu bebo café sem açúcar.
+y Eu tomo café sem açúcar. | Tôi uống cà phê không đường. | (Eu/) (tomo/bebo) (/o/meu/o meu) café sem açúcar
 w O almoço custa vinte reais. | Bữa trưa giá hai mươi real. | jantar dez
 """)
 # ---- unit 4: family and animals

@@ -129,8 +129,20 @@
           "tchau",
           "até logo",
           "até mais",
-          "nos vemos amanhã",
-          "a gente se vê amanhã"
+          "até a próxima",
+          "até breve",
+          "até já",
+          "vejo você",
+          "te vejo",
+          "a gente se vê",
+          "nos vemos",
+          "adeus",
+          "falou",
+          "tenha um",
+          "tenham um",
+          "tenha uma",
+          "tenham uma",
+          "fui"
         ]
       ],
       "refusedConcepts": [
@@ -222,7 +234,10 @@
           "licença",
           "posso passar",
           "deixa eu passar",
-          "me deixa passar"
+          "me deixa passar",
+          "me deixar passar",
+          "preciso passar",
+          "queria passar"
         ]
       ],
       "objectiveRefs": [
@@ -310,7 +325,7 @@
       "elicitationType": "situation_prompt",
       "prompt": {
         "instruction": {
-          "vi": "Người bán đưa bạn ly cà phê. Hãy cảm ơn.",
+          "vi": "Người bán đưa bạn cốc cà phê. Hãy cảm ơn.",
           "en": "The seller hands you your coffee. Say thank you."
         }
       },
@@ -330,6 +345,10 @@
       ],
       "requiredConcepts": [
         [
+          "brigado",
+          "brigada",
+          "agradecido",
+          "agradecida",
           "obrigado",
           "obrigada",
           "valeu",
@@ -416,6 +435,10 @@
         "Repete para mim, por favor",
         "Você pode repetir, por favor",
         "Repita, por favor",
+        "Como",
+        "Como é",
+        "O que você disse",
+        "Não ouvi bem",
         "Por favor, repita",
         "Pode falar de novo, por favor",
         "Pode falar mais devagar, por favor",
@@ -434,8 +457,19 @@
           "novamente",
           "outra vez",
           "mais uma vez",
-          "mais devagar"
+          "mais devagar",
+          "mais alto",
+          "o que você disse",
+          "o que disse",
+          "não ouvi",
+          "não consegui ouvir"
         ]
+      ],
+      "refusedConcepts": [
+        "não pode repetir",
+        "não repita",
+        "não repete",
+        "não precisa repetir"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -475,11 +509,11 @@
           "en": "Somebody speaks too fast. Apologise and say you do not understand."
         }
       },
-      "target": "Desculpe, não entendo.",
+      "target": "Desculpe, não entendi.",
       "acceptedVariants": [
-        "Desculpe, não entendo",
-        "Não entendo",
         "Desculpe, não entendi",
+        "Não entendo",
+        "Desculpe, não entendo",
         "Não entendi",
         "Desculpe, eu não entendo",
         "Desculpe, eu não entendi",
@@ -495,7 +529,13 @@
           "não estou entendendo",
           "não tô entendendo",
           "não compreendo",
-          "não compreendi"
+          "não compreendi",
+          "não consigo entender",
+          "não consegui entender",
+          "não percebo",
+          "não percebi",
+          "não deu para entender",
+          "não dá para entender"
         ]
       ],
       "objectiveRefs": [
@@ -504,14 +544,12 @@
       "lexemeRefs": [
         "pt:w:desculpe",
         "pt:w:entender",
-        "pt:w:nao",
-        "pt:w:nao-entendo"
+        "pt:w:nao"
       ],
       "evidenceLexemeRefs": [
         "pt:w:desculpe",
         "pt:w:entender",
-        "pt:w:nao",
-        "pt:w:nao-entendo"
+        "pt:w:nao"
       ],
       "assistancePolicy": {
         "allowContextualBias": false,
@@ -589,7 +627,9 @@
         "Eu sou Minh",
         "Sou Minh",
         "O meu nome é Minh",
-        "Chamo-me Minh"
+        "Chamo-me Minh",
+        "É Minh",
+        "Minh"
       ],
       "requiredConcepts": [
         [
@@ -676,10 +716,8 @@
           "venho",
           "vim",
           "nasci",
-          "do Vietnã",
-          "do Vietnam",
-          "do Vietname",
-          "meu país é"
+          "meu país é",
+          "vietnamita"
         ]
       ],
       "refusedConcepts": [
@@ -784,7 +822,8 @@
         "Eu vivo em Curitiba",
         "Vivo em Curitiba",
         "Estou morando em Curitiba",
-        "Em Curitiba"
+        "Em Curitiba",
+        "Curitiba"
       ],
       "requiredConcepts": [
         [
@@ -918,11 +957,15 @@
         "Eu falo português e vietnamita",
         "Falo português e vietnamita",
         "Eu falo vietnamita e um pouco de português",
-        "Falo vietnamita e um pouco de português"
+        "Falo vietnamita e um pouco de português",
+        "Vietnamita e português"
       ],
       "requiredConcepts": [
         [
-          "falo"
+          "falo",
+          "sei falar",
+          "consigo falar",
+          "estou falando"
         ],
         [
           "vietnamita"
@@ -987,11 +1030,18 @@
         "Eu trabalho em restaurante",
         "Trabalho em restaurante",
         "Num restaurante",
-        "Em um restaurante"
+        "Em um restaurante",
+        "Estou trabalhando num restaurante",
+        "Sou garçom num restaurante"
       ],
       "requiredConcepts": [
         [
-          "trabalho"
+          "trabalho",
+          "trabalhando",
+          "sou garçom",
+          "sou garçonete",
+          "sou cozinheiro",
+          "sou cozinheira"
         ],
         [
           "restaurante"
@@ -1084,7 +1134,8 @@
         [
           "gosto",
           "adoro",
-          "amo"
+          "amo",
+          "curto"
         ],
         [
           "dançar",
@@ -1179,7 +1230,11 @@
         "É oito reais",
         "O bolo é oito reais",
         "Ele custa oito reais",
-        "Oito"
+        "Oito",
+        "São oito",
+        "Custa oito",
+        "Ele custa oito",
+        "É oito"
       ],
       "requiredConcepts": [
         [
@@ -1247,6 +1302,11 @@
           "2 filhas",
           "duas crianças",
           "2 crianças",
+          "dois meninos",
+          "duas meninas",
+          "2 meninas",
+          "um casal",
+          "um casal de filhos",
           "um filho e uma filha",
           "uma filha e um filho",
           "1 filha e um filho",
@@ -1304,11 +1364,19 @@
       ],
       "requiredConcepts": [
         [
-          "meio quilo de carne",
-          "quinhentos gramas de carne",
-          "quinhentas gramas de carne",
-          "500 gramas de carne"
+          "meio quilo",
+          "quinhentos gramas",
+          "quinhentas gramas",
+          "500 gramas"
+        ],
+        [
+          "carne",
+          "bife"
         ]
+      ],
+      "refusedConcepts": [
+        "quilo e meio",
+        "um quilo"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -1428,8 +1496,7 @@
         "oito e cinquenta",
         "para as oito",
         "vinte e oito",
-        "trinta e oito",
-        "não são"
+        "trinta e oito"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -1461,7 +1528,7 @@
       "elicitationType": "information_prompt",
       "prompt": {
         "instruction": {
-          "vi": "Bạn đi cùng hỏi xe buýt chạy lúc mấy giờ. Hãy trả lời.",
+          "vi": "Người đi cùng hỏi bạn xe buýt chạy lúc mấy giờ. Hãy trả lời.",
           "en": "A friend asks when the bus leaves. Answer."
         },
         "cueFacts": [
@@ -1489,7 +1556,9 @@
       "requiredConcepts": [
         [
           "às sete e meia",
-          "às sete e trinta"
+          "às sete e trinta",
+          "sai sete e meia",
+          "sai sete e trinta"
         ]
       ],
       "refusedConcepts": [
@@ -1763,7 +1832,7 @@
       "elicitationType": "picture_prompt",
       "prompt": {
         "instruction": {
-          "vi": "Hãy nói chiếc xe hơi trong hình màu đỏ.",
+          "vi": "Hãy nói chiếc ô tô trong hình màu đỏ.",
           "en": "Say that the car in the picture is red."
         },
         "cueEmoji": "🚗"
@@ -1782,7 +1851,7 @@
       "requiredConcepts": [
         [
           "vermelho",
-          "vermelha"
+          "cor vermelha"
         ]
       ],
       "objectiveRefs": [
@@ -1851,6 +1920,8 @@
           "legal",
           "gentil",
           "amável",
+          "agradável",
+          "carinhosa",
           "boazinha",
           "boa",
           "querida"
@@ -2144,6 +2215,10 @@
       ],
       "requiredConcepts": [
         [
+          "brigado",
+          "brigada",
+          "agradecido",
+          "agradecida",
           "obrigado",
           "obrigada",
           "valeu",
@@ -2193,6 +2268,8 @@
         "Eu quero um copo de água, por favor",
         "Eu gostaria de um copo de água, por favor",
         "Por favor, um copo de água",
+        "Só água, por favor, não quero gelo",
+        "Por favor, só água, não quero gelo",
         "Você pode me dar um copo de água, por favor",
         "Me dá um copo de água, por favor"
       ],
@@ -2209,12 +2286,28 @@
           "poderia",
           "pode me",
           "pode trazer",
-          "pode dar"
+          "pode dar",
+          "pode ser",
+          "se faz favor",
+          "se puder",
+          "você me traz",
+          "você me dá",
+          "me traz",
+          "dá pra",
+          "dá para",
+          "será que",
+          "posso tomar",
+          "posso beber",
+          "obrigado",
+          "obrigada"
         ]
       ],
       "refusedConcepts": [
-        "não quero",
+        "não quero água",
+        "não quero um copo",
         "água não",
+        "não obrigado",
+        "não obrigada",
         "sem água"
       ],
       "objectiveRefs": [
@@ -2271,7 +2364,9 @@
         "Eu sou Lan",
         "Sou Lan",
         "O meu nome é Lan",
-        "Chamo-me Lan"
+        "Chamo-me Lan",
+        "É Lan",
+        "Lan"
       ],
       "requiredConcepts": [
         [
@@ -2348,7 +2443,8 @@
         ]
       ],
       "refusedConcepts": [
-        "não moro"
+        "não moro em Santos",
+        "não vivo em Santos"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.self_intro"
@@ -2402,7 +2498,12 @@
         "Eu trabalho como professora",
         "Eu trabalho como professor",
         "Eu sou uma professora",
-        "Eu sou um professor"
+        "Eu sou um professor",
+        "Dou aula",
+        "Eu dou aulas",
+        "Dou aula numa escola",
+        "Eu dou aula numa escola",
+        "Eu ensino português"
       ],
       "requiredConcepts": [
         [
@@ -2417,7 +2518,8 @@
         ]
       ],
       "refusedConcepts": [
-        "não sou"
+        "não sou professora",
+        "não sou professor"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.self_intro"
@@ -2494,8 +2596,7 @@
         "nove e cinquenta",
         "para as nove",
         "vinte e nove",
-        "trinta e nove",
-        "não são"
+        "trinta e nove"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2547,7 +2648,11 @@
         "A camisa é sessenta reais",
         "A camiseta custa sessenta reais",
         "A blusa custa sessenta reais",
-        "Sessenta"
+        "Sessenta",
+        "São sessenta",
+        "Custa sessenta",
+        "Ela custa sessenta",
+        "É sessenta"
       ],
       "requiredConcepts": [
         [
@@ -2556,7 +2661,7 @@
       ],
       "refusedConcepts": [
         "e sessenta reais",
-        "não custa"
+        "não custa sessenta"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2612,7 +2717,7 @@
         ]
       ],
       "refusedConcepts": [
-        "não tenho"
+        "não tenho três"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2671,11 +2776,15 @@
           "pequenininho",
           "pequenino",
           "muito pequenininho",
-          "cachorrinho"
+          "pequeno demais",
+          "cachorrinho",
+          "cãozinho"
         ]
       ],
       "refusedConcepts": [
-        "não é",
+        "não é marrom",
+        "não é pequeno",
+        "não é muito pequeno",
         "gato",
         "gatinho"
       ],
@@ -2737,7 +2846,8 @@
         ]
       ],
       "refusedConcepts": [
-        "não é"
+        "não é grande",
+        "não é bonita"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.describe"
@@ -2768,7 +2878,7 @@
       "elicitationType": "picture_prompt",
       "prompt": {
         "instruction": {
-          "vi": "Hãy nói cái cây trong hình cao và xanh.",
+          "vi": "Hãy nói cái cây trong hình cao và có màu xanh lá.",
           "en": "Say that the tree in the picture is tall and green."
         },
         "cueEmoji": "🌳"
@@ -2790,11 +2900,14 @@
           "grande"
         ],
         [
-          "verde"
+          "verde",
+          "verdinha",
+          "folhas verdes"
         ]
       ],
       "refusedConcepts": [
-        "não é"
+        "não é alta",
+        "não é verde"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.describe"
@@ -2874,8 +2987,7 @@
         "dez e cinquenta",
         "para as dez",
         "vinte e dez",
-        "trinta e dez",
-        "não são"
+        "trinta e dez"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2925,7 +3037,11 @@
         "É quarenta reais",
         "Ele custa quarenta reais",
         "O livro é quarenta reais",
-        "Quarenta"
+        "Quarenta",
+        "São quarenta",
+        "Custa quarenta",
+        "Ele custa quarenta",
+        "É quarenta"
       ],
       "requiredConcepts": [
         [
@@ -2934,7 +3050,7 @@
       ],
       "refusedConcepts": [
         "e quarenta reais",
-        "não custa"
+        "não custa quarenta"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2992,11 +3108,15 @@
       "requiredConcepts": [
         [
           "duas irmãs",
-          "2 irmãs"
+          "2 irmãs",
+          "uma irmã mais velha e uma irmã mais nova",
+          "1 irmã mais velha e uma irmã mais nova",
+          "uma irmã mais velha e uma mais nova",
+          "1 irmã mais velha e uma mais nova"
         ]
       ],
       "refusedConcepts": [
-        "não tenho"
+        "não tenho duas"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -3054,7 +3174,7 @@
         ]
       ],
       "refusedConcepts": [
-        "não é",
+        "não é quinta",
         "amanhã",
         "ontem",
         "quinta vez"
@@ -3157,6 +3277,22 @@
       "requiredConcepts": [
         [
           "tchau",
+          "até logo",
+          "até mais",
+          "até a próxima",
+          "até breve",
+          "até já",
+          "vejo você",
+          "te vejo",
+          "a gente se vê",
+          "nos vemos",
+          "adeus",
+          "falou",
+          "tenha um",
+          "tenham um",
+          "tenha uma",
+          "tenham uma",
+          "fui",
           "até",
           "boa noite",
           "bom fim de semana",
@@ -3298,8 +3434,7 @@
         "quatro e cinquenta",
         "para as quatro",
         "vinte e quatro",
-        "trinta e quatro",
-        "não são"
+        "trinta e quatro"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"

@@ -7,14 +7,15 @@ variants(vi, pt) returns whole sentences; expand() writes out a hand alternative
  - em um ⇄ num, de um ⇄ dum; meu pai ⇄ o meu pai (do meu, na minha …); Ana ⇄ a Ana (da Ana);
  - para o ⇄ pro, para a ⇄ pra, vou ao ⇄ vou para o; estou ⇄ tô; estou comendo ⇄ estou a comer;
  - me chamo ⇄ chamo-me ⇄ meu nome é; obrigado ⇄ obrigada and cansado ⇄ cansada when the Vietnamese does not say who speaks;
- - beber ⇄ tomar for uống; come ⇄ está comendo; fica ⇄ está ⇄ é for where a place is; às nove ⇄ às nove horas; dez ⇄ 10
-   beside other words; tem ⇄ há; um X e um Y ⇄ um Y e um X; vou de táxi first or last; the place first or last;
+ - beber ⇄ tomar for uống; come ⇄ está comendo; fica ⇄ está ⇄ é for where a place is; às nove ⇄ às nove horas; tem ⇄ há; um X e um Y ⇄ um Y e um X; vou de táxi first or last; the place first or last;
  - quero X ⇄ queria X ⇄ X, por favor for cho tôi / tôi muốn; cachorro ⇄ cão, bicicleta ⇄ bike; eles ⇄ elas for họ;
  - the ways to ask for a thing (_requests); chị gái ⇄ irmã (mais velha); đã ⇄ (já); me levanto ⇄ levanto-me; (se) casar;
  - the question word first or last, the subject before or after the verb of a question about time; onde fica ⇄ cadê;
  - só before or after the verb; tem (uma) caneta; an order with or without por favor, vire ⇄ vira; vou ao ⇄ vou no when spoken;
+ - é que after a question word; a question to a stranger with por favor (_polite); tu fala beside tu falas, falas bem;
+ - trong: no ⇄ dentro do; có một: tem ⇄ existe; giá: o preço do … é; kia: aquele … ali; lắm: muito ⇄ bem, bastante, demais;
  - este ⇄ esse; por favor and a time phrase first or last; onde você mora ⇄ você mora onde; the ways to ask where and how much.
-The words of Portugal (autocarro …) are the engine's work (src/lib/languages/pt.ts alignAnswerToKey), not this file's.
+The words of Portugal (autocarro …) are the engine's work (src/lib/languages/pt.ts alignAnswerToKey), not this file's, and so are figures (30 = trinta).
 Tested through the app's graders by scripts/__tests__/pt-answers.test.ts on content/pt/_drafts/review/answers/*.jsonl."""
 import json, os, re, unicodedata
 
@@ -129,6 +130,8 @@ class Index:
         # Forms that are also another person's or a noun, where the rule would misfire at the start of a sentence.
         self.second.update({"é": "és", "tem": "tens", "vai": "vais", "quer": "queres", "está": "estás", "pode": "podes", "faz": "fazes", "foi": "foste"})
 
+        self.tu = set(self.second.values()) - self.first - set(self.second)
+
     def _known(self, lex):
         if not hasattr(self, "_verbs"):
             self._verbs = {l["lookupForm"] for l in lex if l["partOfSpeech"] == "verb"}
@@ -166,10 +169,10 @@ for _a, _b in (("est", "ess"), ("dest", "dess"), ("nest", "ness")):
     for _e in ("e", "a", "es", "as"):
         DEICTIC[_a + _e], DEICTIC[_b + _e] = _b + _e, _a + _e
 DEICTIC.update({"isto": "isso", "isso": "isto", "disto": "disso", "disso": "disto"})
-TIME = [t.split() for t in ("todo dia|por dia|toda semana|na próxima semana|semana que vem|na semana que vem|próxima semana|no mês que vem|aos domingos|aos sábados|no final de semana|nas férias|sábado|domingo|em fevereiro|em março|em abril|em junho|em agosto|hoje|amanhã|ontem|agora|sempre|de manhã|à tarde|à noite|de noite|todos os dias|às vezes|hoje à noite|amanhã de manhã|amanhã à noite|amanhã à tarde|ao meio-dia|no sábado|no domingo|na segunda|na terça|na quarta|na quinta|na sexta|na segunda-feira|na terça-feira|na quarta-feira|na quinta-feira|na sexta-feira|no fim de semana|em janeiro|em julho|em maio|em dezembro").split("|")]
+TIME = [t.split() for t in ("todo dia|por dia|toda semana|na próxima semana|semana que vem|na semana que vem|próxima semana|no mês que vem|aos domingos|aos sábados|no final de semana|nas férias|sábado|domingo|em fevereiro|em março|em abril|em junho|em agosto|hoje|amanhã|ontem|agora|sempre|de manhã|à tarde|à noite|de noite|todos os dias|às vezes|hoje à noite|amanhã de manhã|amanhã à noite|amanhã à tarde|ao meio-dia|no sábado|no domingo|na segunda|na terça|na quarta|na quinta|na sexta|na segunda-feira|na terça-feira|na quarta-feira|na quinta-feira|na sexta-feira|no fim de semana|para hoje|em janeiro|em julho|em maio|em dezembro").split("|")]
 BARE = {"como", "come", "comem", "vendo", "vende", "vendem", "vendemos", "compro", "compra", "faço", "faz", "fazendo", "comendo", "vendendo", "comprar", "comer", "vender", "uso", "usa"}
 # An order and its other form in use: vire (written norm) and vira (speech).
-ORDER = {"vire": "vira", "abra": "abre", "feche": "fecha", "escreva": "escreve", "siga": "segue", "pare": "para", "espere": "espera", "olhe": "olha", "fale": "fala", "tome": "toma", "entre": "entra", "suba": "sobe", "desça": "desce", "traga": "traz", "venha": "vem", "leia": "lê", "ouça": "ouve", "repita": "repete", "assine": "assina", "preencha": "preenche"}
+ORDER = {"vire": "vira", "abra": "abre", "feche": "fecha", "escreva": "escreve", "siga": "segue", "pare": "para", "espere": "espera", "olhe": "olha", "fale": "fala", "tome": "toma", "entre": "entra", "suba": "sobe", "desça": "desce", "traga": "traz", "venha": "vem", "leia": "lê", "ouça": "ouve", "repita": "repete", "assine": "assina", "preencha": "preenche", "coloque": "coloca", "ponha": "põe", "bote": "bota", "pegue": "pega"}
 HOUR = "uma duas três quatro cinco seis sete oito nove dez onze".split()
 PEOPLE = {"professor": "professora", "médico": "médica", "aluno": "aluna", "enfermeiro": "enfermeira", "amigo": "amiga", "amigos": "amigas", "cozinheiro": "cozinheira", "chefe": "chefe", "colega": "colega", "vendedor": "vendedora", "advogado": "advogada", "brasileiro": "brasileira", "vizinho": "vizinha", "engenheiro": "engenheira"}
 SELF_ADJ = "cansado atrasado ocupado casado solteiro doente pronto perdido preocupado nervoso calmo nascido alto baixo magro gordo simpático atrasados cansados prontos sozinho novo velho obrigado".split()
@@ -188,21 +191,21 @@ PLACES = {"hotel", "escola", "padaria", "banheiro", "museu", "teatro", "estaçã
 PREPOSITION = {"com", "para", "de", "em", "no", "na", "num", "numa", "ao", "à", "do", "da", "sobre"}
 IN = {"no", "na", "nos", "nas", "num", "numa", "neste", "nesta", "nesse", "nessa", "em"}
 # Two words for one thing, of one gender, that a Brazilian may use for each other.
-SAME = {"só": ["somente", "apenas"], "wi-fi": ["wifi"], "porém": ["mas"], "mas": ["porém"], "cachorro": ["cão"], "cão": ["cachorro"], "bicicleta": ["bike"], "camiseta": ["t-shirt"], "avó": ["vó"], "avô": ["vô"], "devagar": ["lentamente"]}
+SAME = {"só": ["somente", "apenas"], "wi-fi": ["wifi"], "porém": ["mas"], "mas": ["porém"], "cachorro": ["cão"], "cão": ["cachorro"], "bicicleta": ["bike"], "camiseta": ["t-shirt"], "avó": ["vó"], "avô": ["vô"], "devagar": ["lentamente"], "foto": ["fotografia"], "fotografia": ["foto"]}
 DRINK = {"bebo": "tomo", "bebe": "toma", "bebem": "tomam", "bebemos": "tomamos", "beber": "tomar"}
 DRINK |= {b: a for a, b in DRINK.items()}
 # Runs of words that say the same.
 PHRASE = [(a.split(), b.split()) for a, b in (x.split("=") for x in (
     "fim de semana=final de semana|todos os dias=todo dia|perto de=próximo de|perto da=próximo da|perto do=próximo do|ao lado de=do lado de|ao lado do=do lado do|ao lado da=do lado da|"
     "tenho saudade=tenho saudades|tenho saudade=estou com saudade|tenho saudade=estou com saudades|tenho saudade=sinto saudade|tenho saudade=sinto saudades|"
-    "a que horas=que horas|na próxima semana=na semana que vem|na próxima semana=semana que vem").split("|"))]
+    "com dor de=com dores de|a que horas=que horas|na próxima semana=na semana que vem|na próxima semana=semana que vem").split("|"))]
 PHRASE += [(b, a) for a, b in PHRASE]
 MARRY = {"caso", "casa", "casam", "casamos", "casei", "casou", "casaram", "casar"}
 # Verbs of an activity: the Vietnamese present without đang is either the simple present or estar + gerund.
 NAMES_F = {"Ana", "Julia", "Júlia", "Lan", "Mai", "Hoa", "Beatriz", "Rafaela", "Maria"}
 NAMES = NAMES_F | {"Bruno", "Pedro", "Paulo", "Minh", "Nam", "Tuan"}
 DOING = {}
-for _inf in ("comer beber ler escrever correr vender aprender trabalhar estudar cozinhar cantar tomar ensinar falar nadar viajar dançar jogar brincar conversar usar procurar esperar limpar lavar chorar visitar fazer").split():
+for _inf in ("morar comer beber ler escrever correr vender aprender trabalhar estudar cozinhar cantar tomar ensinar falar nadar viajar dançar jogar brincar conversar usar procurar esperar limpar lavar chorar visitar fazer").split():
     _st, _th = _inf[:-2], _inf[-2]
     _ger = _st + ("a" if _th == "a" else "e") + "ndo"
     _pres = {"ler": ("leio", "lê", "leem"), "fazer": ("faço", "faz", "fazem")}.get(_inf, (_st + "o", _st + ("a" if _th == "a" else "e"), _st + ("a" if _th == "a" else "e") + "m"))
@@ -266,7 +269,7 @@ def _more(vi, t, ix):
                     add(t[m:], t[:m])
         if low[:3] == ["a", "que", "horas"] and n > 4:
             add(["quando"], t[3:])
-        if low[0] == "onde" and low[1:2] in (["fica"], ["é"], ["está"]) and n > 3:
+        if low[0] == "onde" and low[1:2] in (["fica"], ["é"], ["está"]) and n > 3 and low[2] != "que":
             add(["cadê"], t[2:])
         if low[:2] == ["qual", "é"] and n > 3:
             add(t[:1], t[2:])
@@ -283,7 +286,7 @@ def _more(vi, t, ix):
         # a noun without article after the verb: Vietnamese does not say how many
         if low[k + 1] in ix.many and low[k] in BARE and (k + 2 == n or low[k + 2] in IN | {"e", "para"}) and not re.search(r"\d|\b(một|hai|ba|bốn|này|đó|kia)\b", v):
             add(t[:k + 1], [ix.many[low[k + 1]]], t[k + 2:])
-    if low[-1] == "muito" and n > 1:
+    if low[-1] == "muito" and n > 1 and "quá" not in v:
         add(t[:-1], ["bastante"])
     # a polite word more or less with an order
     if low[0] in ORDER and not question:
@@ -302,7 +305,7 @@ def _more(vi, t, ix):
             add(t[:i], [x], t[i + 1:])
         if w in DRINK and "uống" in v and nxt:
             add(t[:i], [DRINK[w]], t[i + 1:])
-        if w in DOING and nxt and nxt != "a" and not (w == "nada" and prev and prev not in ("ele", "ela", "eu", "você")) and not (i == 0 and DOING[w][0] == "está") and prev not in ("não", "o", "a", "um", "uma", "se", "me", "de") and not question and not HABIT & set(low) and not (w in ("falo", "fala", "falam") and nxt in LANGUAGES):
+        if w in DOING and nxt and nxt != "a" and not (w == "nada" and prev and prev not in ("ele", "ela", "eu", "você")) and not (i == 0 and DOING[w][0] == "está") and prev not in {"não", "se", "me", "o", "a", "os", "as", "pro", "pra", "para", "ao"} | DETERMINER and not question and not HABIT & set(low) and not (w in ("falo", "fala", "falam") and nxt in LANGUAGES):
             add(t[:i], list(DOING[w]), t[i + 1:])
         # o hotel fica no centro ⇄ está, é; a chave está na bolsa ⇄ fica
         if not question and w in ("fica", "ficam") and nxt and (nxt in IN or nxt in ("perto", "longe", "ao", "à")):
@@ -311,11 +314,6 @@ def _more(vi, t, ix):
                     add(t[:i], [x], t[i + 1:])
         if not question and w in ("está", "estão") and nxt in IN and low[0] in ("o", "a", "os", "as") and not any(ix.lex[s]["topic"] in ("people", "family", "animals") for x in low[:i] for s in ix.forms.get(x, ())):
             add(t[:i], ["fica" if w == "está" else "ficam"], t[i + 1:])
-        # numbers in figures, beside other words
-        if w in NUMBER and w not in ("um", "uma", "zero") and n > 2 and prev != "e" and not (i + 2 < n and nxt == "e" and low[i + 2] in NUMBER):
-            add(t[:i], [str(NUMBER[w])], t[i + 1:])
-        if w in NUMBER and 20 <= NUMBER[w] < 100 and nxt == "e" and i + 2 < n and NUMBER.get(low[i + 2], 99) < 10 and n > 4:
-            add(t[:i], [str(NUMBER[w] + NUMBER[low[i + 2]])], t[i + 3:])
         # às nove ⇄ às nove horas, são duas ⇄ são duas horas
         if w in HOUR and prev in ("às", "são", "quase"):
             if nxt is None or nxt not in ("horas", "e", "da", "em") and prev == "às":
@@ -371,7 +369,87 @@ def _more(vi, t, ix):
             add(t[:-2])
         if low[0] == "quero" and n > 2 and low[1] in ("um", "uma", "o", "a", "dois", "duas") and low[-1] != "favor":
             add(t[1:], ["por", "favor"])
+    _asked(t, low, n, v, question, add)
+    if not question:
+        _said(t, low, n, v, ix, noun, add)
     return out
+
+
+# Question words, the longest first.
+ASKING = [q.split() for q in "a que horas|que horas|onde|quando|quanto|como".split("|")]
+
+
+def _asked(t, low, n, v, question, add):
+    """é que after the question word (onde é que fica, a que horas é que abre, que horas que a loja abre)."""
+    if not question or "é que" in " ".join(low) or low[0] == "qual":
+        return
+    q = next((q for q in ASKING if low[:len(q)] == q), None)
+    if q and n > len(q) + 1 and low[len(q)] != "que":
+        k = len(q)
+        add(t[:k], ["é", "que"], t[k:])
+        if low[k] in DETERMINER and q[-1] == "horas":
+            add(t[:k], ["que"], t[k:])
+
+
+def _said(t, low, n, v, ix, noun, add):
+    """Rules of the second answers pass (review/findings/a2-answers.jsonl) for statements."""
+    # đang + a state: estou em casa agora
+    if "đang" in v and "agora" not in low and any(w in ("estou", "está", "estão", "estamos") and i + 1 < n and not low[i + 1].endswith("ndo") for i, w in enumerate(low)):
+        add(t, ["agora"])
+        add(["agora"], t)
+    # hoje é meu primeiro dia ⇄ meu primeiro dia é hoje
+    if low[:2] == ["hoje", "é"] and n > 3 and low[2] in set(POSS) | {"o", "a"}:
+        add(t[2:], ["é", "hoje"])
+    # giá: o preço do almoço é (de) trinta reais, o almoço está trinta reais
+    if "giá" in v and "custa" in low and low[0] in ("o", "a"):
+        k = low.index("custa")
+        for x in (["é"], ["é", "de"]):
+            add(["o", "preço", "do" if low[0] == "o" else "da"], t[1:k], x, t[k + 1:])
+        add(t[:k], ["está"], t[k + 1:])
+    for i, w in enumerate(low):
+        nxt = low[i + 1] if i + 1 < n else None
+        # aquele homem ali, aquele homem lá
+        if w in ("aquele", "aquela") and nxt and noun(nxt) and "kia" in v and not {"ali", "lá"} & set(low):
+            for x in ("ali", "lá"):
+                add(t[:i + 2], [x], t[i + 2:])
+        # trong: no banheiro ⇄ dentro do banheiro
+        if w in ("no", "na", "nos", "nas") and "trong " in v and nxt and noun(nxt) and not any(ix.lex[s]["topic"] in ("time", "calendar") for s in ix.forms[nxt]) and "dentro" not in low:
+            add(t[:i], ["dentro", "d" + w[1:]], t[i + 1:])
+        # muito interessante ⇄ bem, bastante interessante, interessante demais
+        if w == "muito" and nxt in ADJ and any(m in v for m in ("lắm", "rất", "quá")) and "não" not in low[:i]:
+            for x in ("bem", "bastante"):
+                add(t[:i], [x], t[i + 1:])
+            if i + 2 == n:
+                add(t[:i], t[i + 1:], ["demais"])
+        if w == "demais" and i + 1 == n and i and low[i - 1] in DOING:
+            add(t[:i], ["demasiado"])
+        # o museu fecha às cinco ⇄ encerra
+        if w == "fecha" and nxt in ("às", "aos") and "đóng cửa" in v:
+            add(t[:i], ["encerra"], t[i + 1:])
+        # preciso de ⇄ estou precisando de
+        if w == "preciso" and nxt == "de":
+            add(t[:i], ["estou", "precisando"], t[i + 1:])
+        # tu falas bem ⇄ falas bem: the ending shows the person; você falls away in a compliment
+        if w == "tu" and nxt in ix.tu and i == 0:
+            add(t[1:])
+        if w == "você" and i == 0 and v.rstrip().endswith("!") and nxt in DOING:
+            add(t[1:])
+    # existe uma escola no meu bairro
+    if "có một" in v and {"tem", "há"} & {low[0], *(low[k] for k in range(1, n - 1) if low[k + 1] in ("um", "uma") and low[0] in IN)}:
+        k = next(k for k in range(n) if low[k] in ("tem", "há"))
+        if k + 1 < n and low[k + 1] in ("um", "uma") and any(x in IN for x in low[:k] + low[k + 1:]):
+            add(t[:k], ["existe"], t[k + 1:])
+    # vou de táxi, a way of going said first
+    if n > 3 and low[-2] == "de" and low[-1] in VEHICLE and "e" not in low:
+        add(t[-2:], t[:-2])
+
+
+def _polite(vi, x):
+    """A question to a stranger may carry por favor, at its end or its start."""
+    low = x.lower().split()
+    if not vi.rstrip().endswith("?") or {"favor", "você", "tu"} & set(low) or low[0] not in ("onde", "a", "que", "quanto", "cadê") or low[:2] == ["a", "gente"] or not any(m in vi.lower() for m in ("ở đâu", "mấy giờ", "bao nhiêu")):
+        return []
+    return [f"{x} por favor", f"Por favor {x[0].lower()}{x[1:]}"]
 
 
 def _step(vi, t, ix):
@@ -413,6 +491,8 @@ def _step(vi, t, ix):
             if question and prev != "e" and prev not in ("com", "de", "para") and nxt:
                 add(t[:i], t[i + 1:])
             k = verb_at(i + 1) if nxt else None
+            if k is not None:  # tu fala: most of Brazil says tu with the form of você
+                add(t[:i], ["tu"], t[i + 1:])
             if k is not None and low[k] in ix.second:
                 mid = ["te" if x.lower() == "se" else x for x in t[i + 1:k]]
                 rest = [{"seu": "teu", "sua": "tua", "seus": "teus", "suas": "tuas"}.get(x.lower(), x) for x in t[k + 1:]]
@@ -522,7 +602,7 @@ def _step(vi, t, ix):
             continue
     # time phrases and por favor, first or last
     bare = lambda ph, at: ph[0] in ("sábado", "domingo") and at > 0 and low[at - 1] in IN | {"o", "ao", "até", "de", "do"}
-    for ph in TIME + [["às", h] for h in HOUR] + [["às", h, "horas"] for h in HOUR] + [["às", h, "e", "meia"] for h in HOUR]:
+    for ph in TIME + [["às", h] for h in HOUR] + [["às", h, "horas"] for h in HOUR] + [["às", h, "e", "meia"] for h in HOUR] + [["até", "as", h] for h in HOUR]:
         m = len(ph)
         if n > m + 1 and low[-m:] == ph and not bare(ph, n - m) and (not question or low[0] == "vamos") and not (low[-m - 1:-m] and low[-m - 1] in ("ou", "e", "até", "é", "são", "de", "para", "com", "hoje", "amanhã") + (() if ph[0] == "por" else ("horas",)) + (("à",) if ph[0] == "às" else ())) and low[0] not in ("quando",):
             add(t[-m:], t[:-m])
@@ -580,12 +660,12 @@ def expand(x):
 
 
 REQUEST = ["quero", "eu quero", "queria", "eu queria", "eu gostaria", "gostaria", "vou querer", "eu vou querer"]
-ASK = ["me dá", "me dê", "me vê", "pode me dar", "você pode me dar", "poderia me dar"]
+ASK = ["me dá", "me dê", "me vê", "me traz", "me traga", "pode me dar", "pode me trazer", "você me dá", "você pode me dar", "poderia me dar", "dá-me", "dê-me", "traz-me", "traga-me"]
 
 
 def _requests(vi, pt):
     """The ways to ask for a thing (cho tôi, tôi muốn): quero / queria / gostaria de / vou querer, and with cho tôi also
-    me dá / me vê / pode me dar; por favor said or not. Not crossed with the other rules: at most 28 a sentence."""
+    me dá / me vê / me traz / pode me dar; por favor said or not. Not crossed with the other rules: at most 42 a sentence."""
     v, toks = vi.lower(), re.sub(r"[.,!?;:…]", " ", pt).split()
     low = [x.lower() for x in toks]
     if not any(m in v for m in ("cho tôi", "tôi muốn", "xin")) or "không" in v:
@@ -597,7 +677,7 @@ def _requests(vi, pt):
     asked = low[k:k + 1] in (["quero"], ["queria"])
     if asked:
         toks, low = toks[k + 1:], low[k + 1:]
-    elif not (polite and low and (low[0] in ("um", "uma", "dois", "duas", "água", "meia", "meio", "o", "a"))):
+    elif not (polite and low and (low[0] in ("um", "uma", "dois", "duas", "água", "meia", "meio", "o", "a", "meu", "minha"))):
         return []
     if not low or low[0] in ("que", "ser") or "e" in low[:1]:
         return []
@@ -615,7 +695,7 @@ def _requests(vi, pt):
             if tail or not need or f in ("eu gostaria", "gostaria"):
                 x = f"{f} {what}{tail}"
                 out.append(x[0].upper() + x[1:])
-    return out
+    return out + ([f"Por favor {f} {thing}" for f in ("quero", "eu quero", "queria")] if not act else [])
 
 
 SPLIT_DE = {"o": "do", "a": "da", "os": "dos", "as": "das"}
@@ -658,6 +738,11 @@ def variants(vi, pt, ix, cap=CAP, spoken=False):
                 queue.append(x)
                 out.append(_cap(x))
     out = out[:cap]
+    for x in [pt] + out[:12]:
+        for y in _polite(vi, re.sub(r"[.,!?;:…]", "", x)):
+            if fold(y) not in seen:
+                seen.add(fold(y))
+                out.append(y)
     if spoken:
         for x in [pt] + out:
             y = re.sub(r"\b([Vv]ou|[Vv]ai|[Vv]amos|[Vv]ão|ir|[Ff]ui|[Ff]oi) (ao|à|aos|às) (?!lado|pé|direita|esquerda|uma|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze)", lambda m: f"{m[1]} {dict(ao='no', à='na', aos='nos', às='nas')[m[2]]} ", x)

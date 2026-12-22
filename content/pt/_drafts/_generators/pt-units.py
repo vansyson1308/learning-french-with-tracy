@@ -90,7 +90,7 @@ Cơm và đậu (*arroz e feijão*) có trên bàn ăn của rất nhiều gia �
 
 ### Gọi món
 - *Um café, por favor.* — Làm ơn cho tôi một cà phê.
-- *Quero um suco.* — Tôi muốn một ly nước ép.
+- *Quero um suco.* — Tôi muốn một cốc nước ép.
 - *Uma pizza e uma cerveja.* — Một pizza và một bia.
 
 ### um hay uma?
@@ -312,7 +312,7 @@ Trong phần này bạn nghe trước, đọc sau. Mỗi đoạn rất ngắn v�
 - Âm cuối *-e* không nhấn đọc gần giống "i": *o leite*.
 
 ### Chưa hiểu thì sao?
-Câu *Não entendo* nghĩa là "Tôi không hiểu". Ngoài đời, bạn nói thêm *Mais devagar, por favor* để người ta nói chậm lại.
+Khi vừa nghe mà không kịp hiểu, người Brazil nói *Não entendi*. *Não entendo* là "tôi không hiểu" nói chung. Ngoài đời, bạn nói thêm *Mais devagar, por favor* để người ta nói chậm lại.
 """, [("escutar", "🎧"), ("ouvir", "👂"), ("ver", "👀"), ("olhar", "🔎"), ("repetir", "🔁"), ("a palavra", "🔤")],
      [("Từ và cụm từ", O("listening.familiar_words", "vocab.everyday_basics")), ("Người và đồ vật", O("listening.familiar_words", "reading.familiar_words")), ("Câu ngắn", O("listening.familiar_words")), ("Ôn: nghe và đọc", O("listening.familiar_words", "reading.familiar_words"))])
 
@@ -376,7 +376,7 @@ unit(3, "unit-i", "ui", "Pequenos diálogos", "Nghe hiểu những cuộc trò c
 
 ### Đồng ý
 - *Claro que sim!* — Tất nhiên rồi!
-- *Está bem.* — Được thôi.
+- *Está bem.* — Được thôi. Khi nói nhanh: *Tá bom.*
 
 ### Trả lời bằng động từ
 - — *Você quer café?* — Bạn muốn cà phê không?
@@ -407,12 +407,12 @@ Mỗi câu chuyện chỉ có vài câu. Bạn đọc để biết ai, ở đâu
 - *sempre* — luôn luôn, *todos os dias* — hằng ngày
 
 ### tomar café
-Vào buổi sáng, *tomar café* thường là ăn sáng (*tomar café da manhã*). Còn *tomar um café* là uống một ly cà phê.
+Vào buổi sáng, *tomar café* thường là ăn sáng (*tomar café da manhã*). Còn *tomar um café* là uống một cốc cà phê.
 
 ### Một ngày mẫu
 *De manhã, Ana toma café. Depois, ela vai de ônibus para o trabalho. À noite, ela lê um livro.*
 
-Buổi sáng Ana ăn sáng. Sau đó cô đi làm bằng xe buýt. Buổi tối cô đọc sách.
+Sáng dậy, Ana ăn sáng. Sau đó cô đi làm bằng xe buýt. Buổi tối cô đọc sách.
 
 ### Mẹo đọc
 - Tên người ở câu đầu, sau đó thường chỉ còn *ele* (anh ấy) hoặc *ela* (cô ấy).
@@ -456,7 +456,7 @@ unit(4, "unit-l", "ul", "Eu me apresento", "Nói về mình từng câu ngắn: 
 - *Eu sou a Lan.* — Tôi là Lan. Nhiều vùng ở Brazil đặt mạo từ trước tên người.
 
 ### Quê
-- *Sou do Vietnã.* — Tôi đến từ Việt Nam.
+- *Sou do Vietnã.* — Tôi là người Việt Nam.
 - *Sou vietnamita.* — Tôi là người Việt Nam. Từ này dùng cho cả nam và nữ.
 
 Nam nói *Sou brasileiro*, nữ nói *Sou brasileira*. Từ chỉ quốc tịch không viết hoa.
@@ -589,7 +589,7 @@ unit(5, "unit-q", "uq", "Mensagens curtas", "Viết tin nhắn ngắn: chào, b�
 3. Kết: *Até amanhã!*
 
 ### Rủ bạn
-- *Você está livre no sábado?* — Thứ bảy bạn rảnh không?
+- *Você está livre no sábado?* — Thứ Bảy bạn rảnh không?
 - *Vamos ao cinema?* — Mình đi xem phim nhé?
 - *Vamos!* — Đi! / *Desculpe, não posso.* — Xin lỗi, tôi không đi được.
 
@@ -646,6 +646,7 @@ unit(6, "unit-s", "us", "Primeiras conversas", "Làm quen, hỏi thăm và nhờ
 - *Você mora aqui perto?* — Bạn sống gần đây không?
 
 ### Khi không hiểu
+- *Não entendi.* — Tôi chưa hiểu (câu vừa nghe).
 - *Não entendo.* — Tôi không hiểu.
 - *Pode repetir, por favor?* — Bạn nhắc lại được không?
 - *Mais devagar, por favor.* — Làm ơn nói chậm hơn.
@@ -725,7 +726,7 @@ unit(6, "unit-v", "uv", "Encontros e planos", "Hẹn ngày giờ, đặt lịch 
 
 ### Đặt lịch khám
 - *Eu queria marcar uma consulta.* — Tôi muốn đặt lịch khám.
-- *Segunda às dez, pode ser?* — Thứ hai lúc mười giờ được không?
+- *Segunda às dez, pode ser?* — Thứ Hai lúc mười giờ được không?
 
 *Eu queria* lịch sự hơn *eu quero*. Bạn học nó như một cụm cố định.
 

@@ -169,6 +169,8 @@ def semi(x):
 
 # Accepted sentences one typed item may hold; the hand list comes first, then the rules in turn.
 MOST = 200
+# A request (cho tôi) crosses the ways of asking with the names of the thing.
+ASKED = 320
 
 
 def renderings(vi, pt, hand, spoken=False):
@@ -176,6 +178,8 @@ def renderings(vi, pt, hand, spoken=False):
     first = list(dict.fromkeys(x for a in hand for x in pt_text.expand(a)))
     plain = [pt] + [a for a in hand if "(" not in a]
     rows = [pt_text.variants(vi, b, IX, pt_text.CAP if b == pt else 60, spoken) for b in plain] + [pt_text.variants(vi, b, IX, 6) for a in hand if "(" in a for b in pt_text.expand(a)[:4]]
+    # Every way of asking also with the other names of the thing: me dá um recibo beside me dá o recibo.
+    rows += [r for r in (pt_text._requests(vi, b) for b in first) if r]
     turn = [r[i] for i in range(max(map(len, rows), default=0)) for r in rows if i < len(r)]
     return list(dict.fromkeys(first + turn))
 
@@ -240,7 +244,7 @@ def build(line, teach):
                 if pt_text.fold(a) not in seen:
                     seen.add(pt_text.fold(a))
                     keep.append(a)
-            keep = keep[:MOST]
+            keep = keep[:ASKED if "cho tôi" in vi.lower() else MOST]
             return {"type": "typeAnswer", "mode": "produceTarget", "prompt": vi, "audioTarget": pt, "answer": pt, "alternatives": keep, "_ids": ids | IX.ids(pt)}
         ans = re.sub(r"[.,!?;:…]", " ", pt).split()
         extra = f[2].split() if len(f) > 2 else []

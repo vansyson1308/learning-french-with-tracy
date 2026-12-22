@@ -8,7 +8,7 @@ from pt_layers import AN, DI, FW, INFO, NUM, clip, gl, put, reading  # noqa: E40
 
 NOTICE, MSG, TEXT = ["reading.notices_info"], ["reading.short_messages"], ["reading.short_texts"]
 READINGS = [
-    reading("ug_festa", "message", "Mensagem da Carla", ["Oi, Lan!", "Sábado é meu aniversário. Tem uma festa na minha casa às oito da noite. Você vem?", "Até logo! Carla"], MSG,
+    reading("ug_festa", "message", "Mensagem da Carla", ["Oi, Lan!", "Sábado é meu aniversário. Tem uma festa na minha casa às oito da noite. Você vem?", "Até sábado! Carla"], MSG,
             [gl("festa", "bữa tiệc", "party"), gl("Você vem", "bạn đến chứ", "are you coming")], 3),
     reading("ug_atraso", "message", "Mensagem do Bruno", ["Oi, Mai. O ônibus está atrasado. Eu chego às sete e meia, tá?", "Espere na entrada do cinema, por favor.", "Bruno"], MSG,
             [gl("tá", "nhé (thân mật)", "OK (informal)"), gl("entrada", "lối vào", "entrance")], 3),

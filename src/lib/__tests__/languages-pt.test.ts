@@ -160,6 +160,57 @@ describe("what is said of somebody else", () => {
   });
 });
 
+describe("Portuguese figures in a typed sentence", () => {
+  test("a figure counts for the number word of the key, in its gender", () => {
+    expect(accepts("Eu comi uma maçã.", "Eu comi 1 maçã")).toBe(true);
+    expect(accepts("A casa tem um quarto.", "A casa tem 1 quarto")).toBe(true);
+    expect(accepts("Quero duas passagens.", "Quero 2 passagens")).toBe(true);
+    expect(accepts("Eu só tenho dez reais.", "Eu só tenho R$ 10")).toBe(true);
+    expect(accepts("Tenho vinte e um anos.", "Tenho 21 anos")).toBe(true);
+    expect(accepts("O chefe chega às nove horas.", "O chefe chega às 9h")).toBe(true);
+    expect(accepts("O almoço custa trinta reais.", "O almoço custa 30 reais")).toBe(true);
+  });
+
+  test("another figure does not, and a key that is only a number asks for the word", () => {
+    expect(accepts("Eu comi uma maçã.", "Eu comi 2 maçãs")).toBe(false);
+    expect(accepts("Tenho vinte e um anos.", "Tenho 22 anos")).toBe(false);
+    expect(accepts("quarenta e oito", "48")).toBe(false);
+    expect(accepts("uma", "1")).toBe(false);
+  });
+
+  test("a transcript's kg is quilo", () => {
+    expect(normalizeSpoken("1 kg de tomate", rules)).toBe("um quilo de tomate");
+    expect(normalizeSpoken("meio kg de carne", rules)).toBe("meio quilo de carne");
+    expect(normalizeSpoken("2 kg de arroz", rules)).toBe("dois quilos de arroz");
+  });
+});
+
+describe("Portuguese negation in a transcript without commas", () => {
+  const said = (text: string, slots: string[][], refused: string[] = []) =>
+    gradeSpokenAttempt({ finalTranscript: text, alternatives: [] }, { acceptedVariants: ["Sou eu."], requiredConcepts: slots, refusedConcepts: refused }, rules).correct;
+
+  test("a second verb, eu, só, a question word or por favor opens a new clause", () => {
+    expect(said("não é sexta é quinta-feira", [["quinta", "quinta feira"]])).toBe(true);
+    expect(said("não entendi pode repetir", [["pode repetir"]])).toBe(true);
+    expect(said("não sou brasileiro sou do Vietnã", [["sou"], ["do Vietnã"]])).toBe(true);
+    expect(said("não eu trabalho num hospital", [["trabalho"], ["hospital"]])).toBe(true);
+    expect(said("não trabalho em casa trabalho num restaurante", [["trabalho"], ["restaurante"]])).toBe(true);
+    expect(said("não falo muito só um pouco", [["um pouco"]])).toBe(true);
+    expect(said("não conheço a cidade onde fica a farmácia", [["onde"], ["farmácia"]])).toBe(true);
+    expect(said("não é longe então obrigado", [["obrigado"]])).toBe(true);
+  });
+
+  test("the verb right after não, its pronoun and what follows it stay negated", () => {
+    expect(said("não é quinta-feira", [["quinta", "quinta feira"]])).toBe(false);
+    expect(said("não tenho três irmãos", [["três irmãos"]])).toBe(false);
+    expect(said("eu não me chamo Lan", [["chamo"], ["Lan"]])).toBe(false);
+    expect(said("não quero ir ao trabalho", [["trabalho"]])).toBe(false);
+    expect(said("não acho que é bonito", [["bonito"]])).toBe(false);
+    expect(said("não só ida", [["só ida"]])).toBe(false);
+    expect(said("não obrigado", [["obrigado"]])).toBe(false);
+  });
+});
+
 describe("Portuguese articles, yes and no, labels", () => {
   test("the article split handles the four definite articles", () => {
     expect(rules.splitArticle("o livro")).toEqual({ article: "o", bare: "livro" });

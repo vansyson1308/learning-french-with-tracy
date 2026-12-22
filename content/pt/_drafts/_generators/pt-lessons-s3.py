@@ -70,7 +70,7 @@ RC ug_curso | Khóa học bắt đầu khi nào? | ngày 3 tháng Ba | ngày 30 
 RC ug_curso | Lớp học vào những ngày nào? | thứ Ba và thứ Năm | thứ Hai và thứ Tư; thứ Ba và thứ Sáu; thứ Bảy
 RC ug_curso | Mỗi tháng học phí bao nhiêu? | 90 real | 19 real; 30 real; 900 real
 f Meu aniversário é [em] abril. | Sinh nhật tôi vào tháng Tư. | no, na, às
-y Qual é a data da viagem? | Ngày đi là ngày nào? | Qual (é/) (a data/o dia) da (viagem/partida)?; (Em que dia/Que dia/Quando) é a (viagem/partida)?; A (viagem/partida) é (quando/que dia/em que dia)?
+y Qual é a data da viagem? | Ngày đi là ngày nào? | Qual (é/) (a data/o dia) (da/de) (viagem/partida/ida/saída)?; (Em que dia/Que dia/Quando) é a (viagem/partida/ida/saída)?; A (viagem/partida/ida/saída) é (quando/que dia/em que dia)?; (A data/O dia) da (viagem/partida/ida/saída) é (quando/qual)?
 """)
 # ---- unit h: announcements and instructions
 lesson("uh-l0", "ponto-de-onibus atrasado rapido lento as-vezes", """
@@ -96,7 +96,7 @@ LC uh_caderno | Bạn viết câu trả lời vào đâu? | vào vở | lên b�
 D uh_caderno
 f Hoje não tem [aula]. | Hôm nay không có tiết học. | escola, aluno, página
 w Você tem uma caneta? | Bạn có bút không? | um lápis
-y A escola fica perto de casa. | Trường học ở gần nhà. | A escola (fica/é/está) (perto/próxima/próximo/pertinho) (de casa/da minha casa/da casa)
+y A escola fica perto de casa. | Trường học ở gần nhà. | A escola (fica/é/está) (perto/próxima/próximo/pertinho) (de casa/da minha casa/da casa); A escola (fica/é/está) (próximo/próxima) (à casa/à minha casa)
 """)
 lesson("uh-l3", "pergunta resposta prova exemplo universidade curso frase texto dicionario", """
 LC uh_prova | Bài kiểm tra vào ngày nào? | thứ Sáu | thứ Năm; thứ Hai; thứ Bảy
@@ -104,8 +104,8 @@ LC uh_prova | Bài kiểm tra bắt đầu lúc mấy giờ? | 9 giờ sáng | 9
 LC uh_exercicio | Bạn phải làm gì? | nghe câu hỏi rồi nhắc lại câu | đọc câu hỏi rồi viết câu; nghe câu hỏi rồi trả lời; viết câu hỏi vào vở
 D uh_exercicio
 f O aluno faz uma [pergunta]. | Học sinh đặt một câu hỏi. | resposta, prova, frase
-y Eu leio o texto em casa. | Tôi đọc bài ở nhà. | Eu leio este texto em casa.; Leio o texto na minha casa.
-v @dicionario | vở giấy
+y Eu leio o texto em casa. | Tôi đọc bài ở nhà. | (Eu/) leio (o texto/este texto/um texto/textos/a lição/) em casa; Em casa (eu/) leio (o texto/um texto/textos/a lição/); (Eu/) leio o texto na minha casa; (Eu/) estou lendo (o texto/um texto/) em casa
+v @dicionario | vở giấy | trên điện thoại Tôi dùng từ điển
 """)
 # ---- unit i: short dialogues
 lesson("ui-l0", "tudo-bem como-vai e-voce feliz triste cansado", """
@@ -113,11 +113,11 @@ LC ui_oi | Hôm nay người đàn ông thấy thế nào? | mệt | buồn; vui
 LC ui_oi | Người phụ nữ tên là gì? | Mai | Lan; Ana; Carla
 LC ui_triste | Tại sao người đàn ông buồn? | Con chó của anh ấy bị ốm. | Anh ấy bị ốm.; Con mèo của anh ấy bị ốm.; Anh ấy mất con chó.
 s Bạn của bạn hỏi "Tudo bem?". Bạn trả lời rồi hỏi lại. | Tudo bem, e você? | Tudo bem, até logo.; Obrigado, de nada.; Sim, por favor.
-y Eu estou bem, e você? | Tôi khỏe, còn bạn? | (Eu/) (estou/tô/vou) bem, (obrigado,/obrigada,/) e (você/com você/contigo/tu)?; Tudo (bem/bom/ótimo) (comigo/) (obrigado,/obrigada,/) e (você/com você/contigo)?; Bem, (obrigado,/obrigada,/) e você?
+y Eu estou bem, e você? | Tôi khỏe, còn bạn? | (Eu/) (estou/tô/vou) bem, (obrigado,/obrigada,/) e (você/com você/contigo/tu)?; (Eu/) estou (ótimo/ótima), e você?; (Estou bem/Bem/Tudo bem), e (o senhor/a senhora)?; Bem, e com você?; Tudo (bem/bom/ótimo) (comigo/) (obrigado,/obrigada,/) e (você/com você/contigo)?; Bem, (obrigado,/obrigada,/) e você?
 f Estou [feliz] com a notícia. | Tôi vui vì tin này. | felizes, triste, cansado
 """)
 lesson("ui-l1", "claro-que-sim esta-bem entao doente preocupado", """
-LC ui_cafe | Khách gọi gì? | cà phê và bánh phô mai nhỏ | hai ly cà phê; trà và bánh phô mai nhỏ; cà phê và bánh ngọt
+LC ui_cafe | Khách gọi gì? | cà phê và bánh phô mai nhỏ | hai cốc cà phê; trà và bánh phô mai nhỏ; cà phê và bánh ngọt
 LC ui_cafe | Khách phải trả bao nhiêu? | 12 real | 2 real; 10 real; 20 real
 LC ui_mesa | Bàn ở đâu? | gần cửa sổ | gần cửa ra vào; ở ngoài trời; gần quầy
 LC ui_mesa | Khách đi mấy người? | hai người | một người; ba người; mười hai người
@@ -136,25 +136,25 @@ lesson("ui-l3", "nervoso tranquilo que-horas-sao e-meia", """
 LC ui_horas | Bây giờ là mấy giờ? | 3 giờ 30 | 2 giờ 30; 3 giờ; 4 giờ 30
 LC ui_senhor | Người đàn ông có gì? | một chỗ đã đặt trước | một câu hỏi; hai cái va li; một căn hộ
 LC ui_senhor | Người đàn ông tên là gì? | Paulo Lima | Pedro Lima; Paulo Silva; Bruno Lima
-D ui_horas | Desculpe, que horas são? São 3 e meia.
+D ui_horas | Desculpe, que horas são? São 3 e meia.; Desculpe, que horas são? São 3:30.; Desculpe, que horas são? São 3h30.
 s Bạn hỏi giờ một người lạ. | Desculpe, que horas são? | Desculpe, quantas horas tem?; Desculpe, a que horas?; Desculpe, qual hora?
 s Bạn hỏi một ông cụ có cần giúp không. | O senhor precisa de ajuda? | Você tem ajuda?; O senhor tem uma ajuda?; O senhor precisa ajuda-me?
 """)
 # ---- unit j: short texts
 lesson("uj-l0", "acordar levantar dormir de-manha a-tarde a-noite todos-os-dias sempre nunca antes", """
-RC uj_dia | Beatriz đi làm bằng gì? | tàu điện ngầm | xe buýt; xe đạp; xe hơi
+RC uj_dia | Beatriz đi làm bằng gì? | tàu điện ngầm | xe buýt; xe đạp; ô tô
 RC uj_dia | Buổi chiều Beatriz làm gì? | học tiếng Anh | đọc sách; đi làm; ngủ
 RC uj_dia | Beatriz đi ngủ lúc mấy giờ? | 11 giờ | 6 giờ; 10 giờ; 12 giờ
 LC uj_beatriz | Chủ nhật người nói ngủ đến mấy giờ? | 9 giờ | 7 giờ; 6 giờ; 10 giờ
 f Eu [nunca] bebo cerveja. | Tôi không bao giờ uống bia. | sempre, antes, ontem
 w Eu levanto às seis e meia. | Tôi dậy lúc sáu rưỡi. | durmo no
-y Eu acordo cedo. | Tôi dậy sớm. | (Eu/) (levanto/me levanto/levanto-me) cedo; (Eu/) acordo de manhã cedo
+y Eu acordo cedo. | Tôi thường dậy sớm. | (Eu/) (levanto/me levanto/levanto-me) cedo; (Eu/) (sempre/geralmente/normalmente) (acordo/levanto) cedo; (Geralmente/Normalmente) (eu/) (acordo/levanto) cedo; (Eu/) costumo (acordar/levantar) cedo; (Eu/) acordo de manhã cedo
 """)
 lesson("uj-l1", "limpar lavar descansar ainda natal ferias", """
 RC uj_familia | Ana có mấy anh chị em? | hai | một; ba; không có
 RC uj_familia | Ai giặt quần áo? | mẹ của Ana | bố của Ana; Ana; các anh em của Ana
 RC uj_familia | Ông bà của Ana sống ở đâu? | ở nông thôn | ở Belo Horizonte; cùng nhà với Ana; ở gần biển
-LC uj_sabado | Thứ Bảy người nói rửa gì? | xe hơi | quần áo; cửa sổ; bát đĩa
+LC uj_sabado | Thứ Bảy người nói rửa gì? | ô tô | quần áo; cửa sổ; bát đĩa
 f O banco [ainda] está aberto. | Ngân hàng vẫn còn mở cửa. | nunca, ontem, antes
 w Hoje eu descanso. | Hôm nay tôi nghỉ ngơi. | limpo ontem
 """)
@@ -167,11 +167,11 @@ w Hoje tem sol. | Hôm nay có nắng. | vai chuva
 x @nuvem | Trên trời có mặt trời.; Trên trời có một đám mây trắng.; Trời đen và có mưa.
 """)
 lesson("uj-l3", "rio lago mar ilha montanha floresta arvore julho agosto setembro outubro novembro dezembro", """
-RC uj_ilha | Paulo và Júlia đi ra đảo bằng gì? | thuyền | máy bay; xe buýt; xe hơi
+RC uj_ilha | Paulo và Júlia đi ra đảo bằng gì? | thuyền | máy bay; xe buýt; ô tô
 RC uj_ilha | Trên đảo có gì? | một ngọn núi và một con sông nhỏ | một cái hồ và một con sông lớn; hai ngọn núi; một thành phố nhỏ
 RC uj_ilha | Buổi sáng họ làm gì trước? | bơi | đi bộ trong rừng; ngủ; chụp ảnh
 LC uj_ferias | Họ đi đảo vào tháng mấy? | tháng Bảy | tháng Sáu; tháng Một; tháng Mười Hai
 f O [mar] está calmo. | Biển lặng. | ilha, montanha, árvore
-y Tem neve na montanha. | Trên núi có tuyết. | (Tem/Há/Existe) neve (na montanha/nas montanhas); (Na montanha/Nas montanhas) (tem/há) neve; (A montanha tem/As montanhas têm) neve
+y Tem neve na montanha. | Trên núi có tuyết. | (Tem/Há/Existe) neve (na montanha/nas montanhas/em cima da montanha/no alto da montanha/no alto das montanhas/em cima das montanhas); (Na montanha/Nas montanhas/Em cima da montanha/No alto da montanha) (tem/há) neve; (A montanha tem/As montanhas têm) neve
 """)
 finish("s3")
