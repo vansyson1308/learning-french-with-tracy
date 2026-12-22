@@ -89,6 +89,8 @@ export function ownerListeningLines(lang: string, rows: (ReviewRow & { assetPath
 /** From this many words more or fewer than its text on, a sampled voice said something else than the script. */
 export const WORDS_OFF = 3;
 const MISSING_SHARE = 0.35;
+/** A long text loses its last sentence without reaching that share (run 51098028470: 9 words of 40). */
+const MISSING_WORDS = 5;
 
 const latinWords = (text: string) => text.toLowerCase().split(/[^\p{L}]+/u).filter((w) => /\p{Script=Latin}/u.test(w)).length;
 
@@ -99,14 +101,16 @@ const latinWords = (text: string) => text.toLowerCase().split(/[^\p{L}]+/u).filt
  * stop half way: length and speaking rate were inside the band. The other engines always say the same thing for
  * a text, so making a clip again changes nothing; they are left to the review list. So are texts of one or two
  * words, for which the recogniser itself makes sentences up. Digits count as no word: "42 euros" for
- * "quarante-deux euros" is never more, and a transcript with digits is not asked whether words are missing.
+ * "quarante-deux euros" is never more, and each number excuses four missing words.
  */
 export function offScript(voiceIds: readonly string[], text: string, heard: string | undefined): string | null {
   const said = latinWords(text);
   if (heard === undefined || said < WORDS_OFF || !voiceIds.some((v) => v.startsWith("parler-"))) return null;
   const more = latinWords(heard) - said;
   if (more >= WORDS_OFF) return `${more} words beyond the text: "${heard}"`;
-  if (!/\d/.test(heard) && -more >= WORDS_OFF && -more >= said * MISSING_SHARE) return `${-more} words of the text missing: "${heard}"`;
+  // One number in digits stands for up to this many words of the text.
+  const missing = -more - 4 * (heard.match(/\d+/g) ?? []).length;
+  if (missing >= MISSING_WORDS || (missing >= WORDS_OFF && missing >= said * MISSING_SHARE)) return `${-more} words of the text missing: "${heard}"`;
   return null;
 }
 

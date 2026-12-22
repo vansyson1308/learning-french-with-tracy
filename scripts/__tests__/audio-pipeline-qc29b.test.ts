@@ -242,16 +242,18 @@ describe("re-synthesis of flagged clips with Piper (§3.4)", () => {
   });
 });
 
-describe("a sampled voice that leaves its script (runs 41364808723, 51084502476)", () => {
+describe("a sampled voice that leaves its script (runs 41364808723, 51084502476, 51098028470)", () => {
   const bad = [
     ["Bonjour, deux croissants et un grand pain, s'il vous plaît. Voilà. Et avec ça ? C'est tout, merci.", "Bonjour, deux croissants et un grand pain, s'il-vous-plaît, 5 euros au chêne. Curry, vigne, foin, fin, vertu zeim. Voilà qui avec ça. C'est tout, merci."],
     ["Dix-huit euros. Par carte ou en espèces ?", "fin 18 euros par carte ou en espèce fin fin de l'est"],
     ["Im Hotel duschen beide, und dann gehen sie essen.", "Im Hotel duschen beide."],
     ["Hier ist die Firma Müller.", ""],
+    ["Salut, c'est Daniel. Le film commence à huit heures, on se retrouve devant la gare. Prends de l'eau pour demain. Et prends un grand sac ! Merci, à ce soir.", "Salut, c'est Daniel. Le film commence à huit heures, on se retrouve devant la gare. Prends de l'eau pour demain."],
   ] as const;
   const good = [
     ["Bonjour, un billet pour Nantes, s'il vous plaît. Ça fait quarante-deux euros.", "Bonjour, un billet pour Nantes s'il vous plait. Ça fait 42 euros."],
     ["Wie ist deine Telefonnummer? Null, eins, sieben, sechs.", "Wie ist deine Telefonnummer? 0176"],
+    ["Le numéro est le zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit.", "Le numéro est le 06 12 34 56 78."],
     ["Danke schön! Einen schönen Tag!", "Dankeschön, einen schönen Tag!"],
     ["da", "Das war's für heute. Bis zum nächsten Mal."],
   ] as const;
