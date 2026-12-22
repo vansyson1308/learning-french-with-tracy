@@ -71,7 +71,7 @@ Anh không cần biết ngôn ngữ đó: chỉ nghe xem âm thanh có bị **m�
 - ☐ **Anh quyết: có thêm vào v1.1 không.** Kiểm tra ba khoá đức, hàn, nhật: không khoá nào dạy "tôi bị dị ứng với …", và khoá tiếng Đức chưa có câu gọi cấp cứu hay "tôi bị lạc". Đề xuất: mỗi khoá một trang khoảng 12 câu có âm thanh (dị ứng chọn từ danh sách có sẵn, cấp cứu, lạc đường, mất giấy tờ, xin gọi giúp công an), qua đúng quy trình duyệt như bài học. Không chặn bản v1.0.
 
 ## D. Một lượt nghiệm thu duy nhất trên điện thoại (bản v1.0 candidate)
-Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm chữ P2a, đi một vòng fr-vi P2b, đi một vòng es-vi P3e, checklist RC4 — RC4 đã gác lại, không test). Claude sẽ viết bản đầy đủ bằng tiếng Việt (≤ 30 phút) vào `release/V1_ACCEPTANCE.md` khi candidate sẵn sàng; khung:
+Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm chữ P2a, đi một vòng fr-vi P2b, đi một vòng es-vi P3e, checklist RC4 — RC4 đã gác lại, không test). Bản đi thử 16 bước (khoảng 30 phút) nằm ở cuối `release/V1_ACCEPTANCE.md`; các mục dưới đây là chi tiết thêm:
 - ☐ **Cài đè lên RC3** (không gỡ): tiến độ RC3 (streak, XP, bài đã học, thẻ cần ôn, điểm bắt đầu) còn nguyên.
 - ☐ Thời gian mở app; **chế độ máy bay** suốt lượt test (app phải chạy hoàn toàn ngoại tuyến).
 - ☐ Giao diện tiếng Việt từ đầu đến cuối, không chữ bị cắt; chuyển qua English cũng ổn.
@@ -92,7 +92,7 @@ Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm 
 - ☐ Duyệt nội dung trang cửa hàng tiếng Việt + tiếng Anh và ảnh chụp màn hình Claude chuẩn bị.
 
 ## F. Google Play closed test (D-16 — làm sớm, không chờ v1.0; chỉ closed test, không production)
-Hướng dẫn chi tiết: `out\play-signing.md` (= `release/PLAY_SIGNING.md`); trang cửa hàng: `release/PLAY_STORE_LISTING.md`.
+Hướng dẫn chi tiết: `out\play-signing.md` (= `release/PLAY_SIGNING.md`); trang cửa hàng: `release/PLAY_STORE_LISTING.md` (câu trả lời trong Console) và `release/PLAY_STORE_LISTING_V1.md` (lời giới thiệu cho v1.0, chín khoá).
 - ☐ Tạo tài khoản Play Console **cá nhân** tại play.google.com/console/signup, trả phí **25 USD** một lần (bật xác minh 2 bước cho tài khoản Google trước). (D-16)
 - ☐ **Xác minh danh tính**: tải giấy tờ tuỳ thân, hồ sơ thanh toán cùng tên thật, chờ email xác nhận (có thể vài ngày). (D-16)
 - ☐ **Tạo app**: tên "Learning French with Tracy" (hoặc tên mới nếu đã chốt D-3), App, Miễn phí; điền mục "Thiết lập ứng dụng" theo `release/PLAY_STORE_LISTING.md` (quảng cáo: Không; đối tượng 13+; An toàn dữ liệu: không thu thập; URL chính sách quyền riêng tư). (D-16)

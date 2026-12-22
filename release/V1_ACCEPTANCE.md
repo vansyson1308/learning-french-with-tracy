@@ -24,3 +24,26 @@ What the v1.0 candidate must meet (`plan/prompts/00-MASTER-PROMPT-v2.md`) and wh
 | Audio at most 12.0 MB a language, 88.0 MB in all | 60.8 MB | ok |
 | No open P0 or P1 in KNOWN_LIMITATIONS.md | Open P0: none. Open P1: none. | ok |
 <!-- measured:end -->
+
+## Đi thử trên điện thoại (chủ dự án, khoảng 30 phút)
+
+Chưa ai làm phần này. Cài bản v1.0 đè lên bản cũ, bật **chế độ máy bay**, rồi đi lần lượt. Ghi ĐẠT hoặc LỖI kèm ảnh.
+
+| # | Việc | Đạt khi |
+|---|---|---|
+| 1 | Mở app sau khi cài đè | Mở trong khoảng 3 giây; chuỗi ngày, điểm và thẻ ôn còn nguyên |
+| 2 | Bộ chọn khoá | Đủ chín khoá từ tiếng Việt; tên khoá không bị cắt |
+| 3 | Khoá Anh hoặc Pháp: bài 1 | Nghe được, nghe chậm được, trả lời xong có nhận xét |
+| 4 | Khoá Nhật và Trung: bài 1 | Chữ hiện rõ, cách đọc hiện dưới chữ |
+| 5 | Khoá Hàn: bài 1 | Có tiếng (giọng của máy); nếu máy không có giọng Hàn, app nói rõ |
+| 6 | Hôm nay: một phiên | Ôn trước, từ mới sau; chạm "Vì sao hỏi lúc này" có giải thích |
+| 7 | Một truyện ngắn | Chạm từ hiện nghĩa; có câu hỏi về từ đến hạn trong truyện |
+| 8 | Đọc bài của riêng bạn | Dán được một đoạn báo; mở được một tệp `.srt` từ máy |
+| 9 | Phòng luyện tai | Phân biệt được nút, nghe rõ, kết thúc có kết quả |
+| 10 | Cố ý trả lời sai ngữ pháp | App nêu một quy tắc, hoặc im lặng; không nêu sai quy tắc |
+| 11 | Bài nói | Hỏi quyền micrô khi chạm; máy không có gói ngoại tuyến thì báo và cho bỏ qua |
+| 12 | Nói theo | Nghe mẫu, thu, nghe lại cả hai; rời màn hình thì bản thu mất |
+| 13 | Thi thử: một phần | Đồng hồ chạy, phần nghe phát đúng số lần, có kết quả ước tính |
+| 14 | Xuất tiến độ, xoá dữ liệu app, nhập lại | Mọi thứ trở lại, kể cả bài đọc của bạn |
+| 15 | Cỡ chữ lớn nhất của Android, chế độ tối | Không chữ nào bị cắt ở ba tab chính |
+| 16 | Cài đặt → Ứng dụng | Ghi lại dung lượng |
