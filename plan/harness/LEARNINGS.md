@@ -2,6 +2,7 @@
 
 One line each, newest first, at most 120 lines. The `dream` skill merges duplicates and removes what a hook, a test or a script now enforces.
 
+- 2026-12-22 · CI pins Bun 1.3.11; its zlib packs a repeated line twice as well as 1.4.5, and a test that was green here failed there (#74). `gates.sh full` runs the unit tests on that version when `LFT_BUN` names it, and says so when it does not. Test data for size limits must not be one repeated line.
 - 2026-12-22 · Tests: Bun differs between this machine and CI (1.4.5 here, 1.3.11 there). A test that fails only on CI: fetch the CI version with `npm pack @oven/bun-linux-x64@<version>` and run it with that.
 - 2026-12-22 · Trials: the two ways must be asked under the same conditions. One way was asked later and after more reviews, and "won" by 2–3 points with no real difference. Compare delay and number of reviews of both groups before reading a result.
 - 2026-12-22 · Screens: new information above a main button can push it off the first screen; the emulator walk found it. Put the action first, the chart below.
