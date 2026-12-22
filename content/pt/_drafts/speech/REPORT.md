@@ -1,6 +1,6 @@
 # speech — ingest report (pt-vi)
 
-Records: 36 · schema-valid: 36 · failed: 0 · validator errors after merge: 0
+Records: 56 · schema-valid: 56 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -40,6 +40,26 @@ Records: 36 · schema-valid: 36 · failed: 0 · validator errors after merge: 0
 - ✅ line 34 `pt.speak.n_rep_quartos`
 - ✅ line 35 `pt.speak.n_flat`
 - ✅ line 36 `pt.speak.n_room`
+- ✅ line 37 `pt.speak.cp4_evening`
+- ✅ line 38 `pt.speak.cp4_thanks`
+- ✅ line 39 `pt.speak.cp4_water`
+- ✅ line 40 `pt.speak.cp4_name`
+- ✅ line 41 `pt.speak.cp4_live`
+- ✅ line 42 `pt.speak.cp4_job`
+- ✅ line 43 `pt.speak.cp4_time`
+- ✅ line 44 `pt.speak.cp4_price`
+- ✅ line 45 `pt.speak.cp4_family`
+- ✅ line 46 `pt.speak.cp4_dog`
+- ✅ line 47 `pt.speak.cp4_city`
+- ✅ line 48 `pt.speak.cp4_tree`
+- ✅ line 49 `pt.speak.cap_time`
+- ✅ line 50 `pt.speak.cap_price`
+- ✅ line 51 `pt.speak.cap_sisters`
+- ✅ line 52 `pt.speak.cap_day`
+- ✅ line 53 `pt.speak.pl_shop`
+- ✅ line 54 `pt.speak.pl_bye`
+- ✅ line 55 `pt.speak.pl_apples`
+- ✅ line 56 `pt.speak.pl_time`
 
 ## Validator errors (fix these records and ingest again)
 

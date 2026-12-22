@@ -2028,6 +2028,1691 @@
       "scoredEligibility": false,
       "reserved": false,
       "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_lan",
+      "taskFamily": "personal_profile",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Bạn là Lan. Hãy viết ba câu về bạn: tên, tuổi và thành phố bạn sống.",
+        "en": "You are Lan. Write three sentences: name, age and city."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Tên",
+            "en": "Name"
+          },
+          "value": "Lan"
+        },
+        {
+          "label": {
+            "vi": "Tuổi",
+            "en": "Age"
+          },
+          "value": "26"
+        },
+        {
+          "label": {
+            "vi": "Thành phố",
+            "en": "City"
+          },
+          "value": "Recife"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "name",
+            "description": {
+              "vi": "tên của bạn",
+              "en": "your name"
+            },
+            "variants": [
+              "me chamo lan",
+              "chamo me lan",
+              "nome é lan",
+              "eu sou lan",
+              "eu sou a lan",
+              "eu sou o lan",
+              "sou a lan",
+              "sou o lan",
+              "sou lan"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "age",
+            "description": {
+              "vi": "tuổi của bạn",
+              "en": "your age"
+            },
+            "variants": [
+              "tenho 26 anos",
+              "tenho 26",
+              "26 anos de idade"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "city",
+            "description": {
+              "vi": "thành phố bạn sống",
+              "en": "the city you live in"
+            },
+            "variants": [
+              "moro em recife",
+              "moro na cidade de recife",
+              "moro aqui em recife",
+              "moro perto de recife",
+              "vivo em recife",
+              "vivo na cidade de recife",
+              "vivo aqui em recife",
+              "vivo perto de recife",
+              "estou morando em recife",
+              "estou morando na cidade de recife",
+              "estou morando aqui em recife",
+              "estou morando perto de recife",
+              "moro agora em recife",
+              "moro agora na cidade de recife",
+              "moro agora aqui em recife",
+              "moro agora perto de recife",
+              "vivo agora em recife",
+              "vivo agora na cidade de recife",
+              "vivo agora aqui em recife",
+              "vivo agora perto de recife",
+              "minha cidade é recife"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          }
+        ],
+        "minTokens": 7,
+        "maxTokens": 45
+      },
+      "modelAnswers": [
+        "Meu nome é Lan. Tenho 26 anos. Moro em Recife."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.personal_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:ano",
+        "pt:w:em",
+        "pt:w:meu",
+        "pt:w:meu-nome-e",
+        "pt:w:morar",
+        "pt:w:nome",
+        "pt:w:ser",
+        "pt:w:ter"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_tuan",
+      "taskFamily": "personal_profile",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Bạn là Tuan. Hãy viết về bạn: tên, nước và nghề của bạn.",
+        "en": "You are Tuan. Write your name, country and job."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Tên",
+            "en": "Name"
+          },
+          "value": "Tuan"
+        },
+        {
+          "label": {
+            "vi": "Nước",
+            "en": "Country"
+          },
+          "value": "Việt Nam"
+        },
+        {
+          "label": {
+            "vi": "Nghề",
+            "en": "Job"
+          },
+          "value": "kỹ sư"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "name",
+            "description": {
+              "vi": "tên của bạn",
+              "en": "your name"
+            },
+            "variants": [
+              "me chamo tuan",
+              "chamo me tuan",
+              "nome é tuan",
+              "eu sou tuan",
+              "eu sou a tuan",
+              "eu sou o tuan",
+              "sou a tuan",
+              "sou o tuan",
+              "sou tuan"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "from",
+            "description": {
+              "vi": "bạn đến từ đâu",
+              "en": "where you are from"
+            },
+            "variants": [
+              "sou do vietnã",
+              "venho do vietnã",
+              "vim do vietnã",
+              "eu sou do vietnã",
+              "vietnamita"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "job",
+            "description": {
+              "vi": "nghề của bạn",
+              "en": "your job"
+            },
+            "variants": [
+              "sou engenheiro",
+              "sou um engenheiro",
+              "trabalho como engenheiro",
+              "eu sou engenheiro",
+              "e engenheiro",
+              "sou engenheira",
+              "trabalho como engenheira"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          }
+        ],
+        "minTokens": 6,
+        "maxTokens": 45
+      },
+      "modelAnswers": [
+        "Meu nome é Tuan. Sou do Vietnã. Eu sou engenheiro."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.personal_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:do",
+        "pt:w:engenheiro",
+        "pt:w:eu",
+        "pt:w:eu-sou",
+        "pt:w:meu",
+        "pt:w:meu-nome-e",
+        "pt:w:nome",
+        "pt:w:ser",
+        "pt:w:vietna"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_mai",
+      "taskFamily": "personal_profile",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Bạn là Mai. Hãy viết tên của bạn và những tiếng bạn nói.",
+        "en": "You are Mai. Write your name and the languages you speak."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Tên",
+            "en": "Name"
+          },
+          "value": "Mai"
+        },
+        {
+          "label": {
+            "vi": "Ngôn ngữ",
+            "en": "Languages"
+          },
+          "value": "Việt, Bồ Đào Nha"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "name",
+            "description": {
+              "vi": "tên của bạn",
+              "en": "your name"
+            },
+            "variants": [
+              "me chamo mai",
+              "chamo me mai",
+              "nome é mai",
+              "eu sou mai",
+              "eu sou a mai",
+              "eu sou o mai",
+              "sou a mai",
+              "sou o mai",
+              "sou mai"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "vi",
+            "description": {
+              "vi": "tiếng Việt",
+              "en": "Vietnamese"
+            },
+            "variants": [
+              "falo vietnamita",
+              "vietnamita"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "pt",
+            "description": {
+              "vi": "tiếng Bồ Đào Nha",
+              "en": "Portuguese"
+            },
+            "variants": [
+              "português"
+            ],
+            "cueProvided": false
+          }
+        ],
+        "minTokens": 5,
+        "maxTokens": 35,
+        "requireSentenceVerbs": [
+          "falo",
+          "sei",
+          "aprendo",
+          "estudo",
+          "falar",
+          "são",
+          "é"
+        ]
+      },
+      "modelAnswers": [
+        "Eu me chamo Mai. Falo vietnamita e português."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.personal_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:chamar",
+        "pt:w:e",
+        "pt:w:eu",
+        "pt:w:falar",
+        "pt:w:me",
+        "pt:w:me-chamo",
+        "pt:w:portugues",
+        "pt:w:vietnamita"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_music",
+      "taskFamily": "simple_description",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy viết một câu nói rằng bạn thích âm nhạc.",
+        "en": "Write one sentence saying that you like music."
+      },
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "like",
+            "description": {
+              "vi": "bạn thích âm nhạc",
+              "en": "you like music"
+            },
+            "variants": [
+              "gosto de música",
+              "gosto da música",
+              "gosto de músicas",
+              "gosto de ouvir música",
+              "gosto de escutar música",
+              "gosto muito de música",
+              "gosto muito da música",
+              "gosto muito de músicas",
+              "gosto muito de ouvir música",
+              "gosto muito de escutar música",
+              "gosto bastante de música",
+              "gosto bastante da música",
+              "gosto bastante de músicas",
+              "gosto bastante de ouvir música",
+              "gosto bastante de escutar música",
+              "adoro música",
+              "adoro a música",
+              "adoro músicas",
+              "adoro ouvir música",
+              "adoro escutar música",
+              "amo música",
+              "amo a música",
+              "amo músicas",
+              "amo ouvir música",
+              "amo escutar música"
+            ],
+            "cueProvided": false
+          }
+        ],
+        "minTokens": 2,
+        "maxTokens": 20
+      },
+      "modelAnswers": [
+        "Eu gosto de música."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.phrases_sentences"
+      ],
+      "lexemeRefs": [
+        "pt:w:de",
+        "pt:w:eu",
+        "pt:w:gostar",
+        "pt:w:musica"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_sister",
+      "taskFamily": "simple_description",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy viết một câu: chị của bạn làm việc ở một ngân hàng.",
+        "en": "Write one sentence: your sister works in a bank."
+      },
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "who",
+            "description": {
+              "vi": "chị của bạn",
+              "en": "your sister"
+            },
+            "variants": [
+              "minha irmã"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "work",
+            "description": {
+              "vi": "làm việc ở ngân hàng",
+              "en": "works in a bank"
+            },
+            "variants": [
+              "trabalha num banco",
+              "trabalha em um banco",
+              "trabalha no banco",
+              "trabalha em banco",
+              "está trabalhando num banco",
+              "está trabalhando em um banco",
+              "está trabalhando no banco",
+              "está trabalhando em banco"
+            ],
+            "cueProvided": false
+          }
+        ],
+        "minTokens": 3,
+        "maxTokens": 20
+      },
+      "modelAnswers": [
+        "Minha irmã trabalha num banco."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.phrases_sentences"
+      ],
+      "lexemeRefs": [
+        "pt:w:banco",
+        "pt:w:irma",
+        "pt:w:minha",
+        "pt:w:num",
+        "pt:w:trabalhar"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_today",
+      "taskFamily": "simple_description",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy viết một hoặc hai câu: hôm nay bạn không làm việc và bạn đang ở nhà.",
+        "en": "Write one or two sentences: today you are not working and you are at home."
+      },
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "work",
+            "description": {
+              "vi": "bạn không làm việc",
+              "en": "you are not working"
+            },
+            "variants": [
+              "não trabalho",
+              "não vou trabalhar",
+              "não estou trabalhando",
+              "não trabalho hoje",
+              "não tenho trabalho",
+              "não tenho que trabalhar"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "home",
+            "description": {
+              "vi": "bạn ở nhà",
+              "en": "you are at home"
+            },
+            "variants": [
+              "estou em casa",
+              "estou na minha casa",
+              "estou aqui em casa",
+              "fico em casa",
+              "fico na minha casa",
+              "fico aqui em casa",
+              "vou ficar em casa",
+              "vou ficar na minha casa",
+              "vou ficar aqui em casa",
+              "estou hoje em casa"
+            ],
+            "cueProvided": false
+          }
+        ],
+        "minTokens": 5,
+        "maxTokens": 30
+      },
+      "modelAnswers": [
+        "Hoje eu não trabalho. Estou em casa."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.phrases_sentences"
+      ],
+      "lexemeRefs": [
+        "pt:w:casa",
+        "pt:w:em",
+        "pt:w:estar",
+        "pt:w:eu",
+        "pt:w:hoje",
+        "pt:w:nao",
+        "pt:w:trabalhar"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_note_train",
+      "taskFamily": "short_message",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy nhắn cho Pedro: chào, và báo rằng tàu chạy lúc chín giờ.",
+        "en": "Write to Pedro: greet him and tell him the train leaves at nine."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Gửi",
+            "en": "To"
+          },
+          "value": "Pedro"
+        },
+        {
+          "label": {
+            "vi": "Giờ",
+            "en": "Time"
+          },
+          "value": "9:00"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "greeting",
+            "description": {
+              "vi": "lời chào",
+              "en": "a greeting"
+            },
+            "variants": [
+              "oi",
+              "olá",
+              "bom dia",
+              "boa tarde",
+              "boa noite",
+              "caro",
+              "cara",
+              "querido",
+              "querida",
+              "prezado",
+              "prezada",
+              "e aí"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "train",
+            "description": {
+              "vi": "tàu chạy",
+              "en": "the train leaves"
+            },
+            "variants": [
+              "trem sai",
+              "trem parte",
+              "trem vai sair",
+              "trem vai partir",
+              "trem é",
+              "trem começa a viagem",
+              "comboio sai",
+              "comboio parte"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "time",
+            "description": {
+              "vi": "lúc chín giờ",
+              "en": "at nine"
+            },
+            "variants": [
+              "às nove",
+              "às 9h"
+            ],
+            "cueProvided": true
+          }
+        ],
+        "minTokens": 5,
+        "maxTokens": 35
+      },
+      "modelAnswers": [
+        "Oi, Pedro! O trem sai às nove horas."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.short_message"
+      ],
+      "lexemeRefs": [
+        "pt:w:hora",
+        "pt:w:nove",
+        "pt:w:o",
+        "pt:w:oi",
+        "pt:w:sair",
+        "pt:w:trem"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_note_dinner",
+      "taskFamily": "short_message",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy nhắn cho Ana: chào, mời bạn ấy đến nhà hàng vào Chủ nhật, rồi chào kết.",
+        "en": "Write to Ana: greet her, invite her to a restaurant on Sunday and say goodbye."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Gửi",
+            "en": "To"
+          },
+          "value": "Ana"
+        },
+        {
+          "label": {
+            "vi": "Ngày",
+            "en": "Day"
+          },
+          "value": "Chủ nhật"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "greeting",
+            "description": {
+              "vi": "lời chào",
+              "en": "a greeting"
+            },
+            "variants": [
+              "oi",
+              "olá",
+              "bom dia",
+              "boa tarde",
+              "boa noite",
+              "caro",
+              "cara",
+              "querido",
+              "querida",
+              "prezado",
+              "prezada",
+              "e aí"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "place",
+            "description": {
+              "vi": "nhà hàng",
+              "en": "the restaurant"
+            },
+            "variants": [
+              "restaurante"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "day",
+            "description": {
+              "vi": "Chủ nhật",
+              "en": "Sunday"
+            },
+            "variants": [
+              "domingo"
+            ],
+            "cueProvided": true
+          },
+          {
+            "id": "closing",
+            "description": {
+              "vi": "lời chào kết hoặc cảm ơn",
+              "en": "a closing or thanks"
+            },
+            "variants": [
+              "tchau",
+              "até logo",
+              "até sábado",
+              "até domingo",
+              "até amanhã",
+              "até mais",
+              "até lá",
+              "até já",
+              "até breve",
+              "até",
+              "um abraço",
+              "abraços",
+              "abraço",
+              "um beijo",
+              "beijos",
+              "beijo",
+              "obrigado",
+              "obrigada",
+              "atenciosamente",
+              "cordialmente"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          }
+        ],
+        "minTokens": 6,
+        "maxTokens": 40,
+        "requireSentenceVerbs": [
+          "vamos",
+          "vai",
+          "quer",
+          "quero",
+          "vem",
+          "pode",
+          "podemos",
+          "ir",
+          "jantar",
+          "almoçar",
+          "comer",
+          "convidar",
+          "convido",
+          "gostaria",
+          "vou"
+        ]
+      },
+      "modelAnswers": [
+        "Oi, Ana! Vamos ao restaurante no domingo? Até logo!"
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.short_message"
+      ],
+      "lexemeRefs": [
+        "pt:w:ao",
+        "pt:w:ate",
+        "pt:w:ate-logo",
+        "pt:w:domingo",
+        "pt:w:logo",
+        "pt:w:no",
+        "pt:w:oi",
+        "pt:w:restaurante",
+        "pt:w:vamos"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_note_shop",
+      "taskFamily": "short_message",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy nhắn cho Bruno: chào, nói bạn đang ở cửa hàng và bạn về nhà lúc năm giờ.",
+        "en": "Write to Bruno: greet him, say you are at the shop and will be home at five."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Gửi",
+            "en": "To"
+          },
+          "value": "Bruno"
+        },
+        {
+          "label": {
+            "vi": "Về nhà",
+            "en": "Home at"
+          },
+          "value": "5:00"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "greeting",
+            "description": {
+              "vi": "lời chào",
+              "en": "a greeting"
+            },
+            "variants": [
+              "oi",
+              "olá",
+              "bom dia",
+              "boa tarde",
+              "boa noite",
+              "caro",
+              "cara",
+              "querido",
+              "querida",
+              "prezado",
+              "prezada",
+              "e aí"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "shop",
+            "description": {
+              "vi": "bạn ở cửa hàng",
+              "en": "you are at the shop"
+            },
+            "variants": [
+              "estou na loja",
+              "estou numa loja",
+              "estou em uma loja",
+              "estou aqui na loja",
+              "eu estou na loja",
+              "eu estou numa loja",
+              "eu estou em uma loja",
+              "eu estou aqui na loja",
+              "estou agora na loja",
+              "estou agora numa loja",
+              "estou agora em uma loja",
+              "estou agora aqui na loja",
+              "tô na loja",
+              "tô numa loja",
+              "tô em uma loja",
+              "tô aqui na loja"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "time",
+            "description": {
+              "vi": "về nhà lúc năm giờ",
+              "en": "home at five"
+            },
+            "variants": [
+              "às cinco",
+              "às 5h",
+              "às 17h",
+              "às dezessete"
+            ],
+            "cueProvided": true
+          }
+        ],
+        "minTokens": 7,
+        "maxTokens": 45,
+        "requireSentenceVerbs": [
+          "volto",
+          "chego",
+          "vou",
+          "voltar",
+          "chegar",
+          "estou"
+        ]
+      },
+      "modelAnswers": [
+        "Oi, Bruno! Estou na loja. Volto para casa às cinco."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.short_message"
+      ],
+      "lexemeRefs": [
+        "pt:w:casa",
+        "pt:w:cinco",
+        "pt:w:estar",
+        "pt:w:loja",
+        "pt:w:na",
+        "pt:w:oi",
+        "pt:w:para",
+        "pt:w:voltar"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_form_library",
+      "taskFamily": "simple_form",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy điền tờ khai của thư viện với thông tin trên thẻ.",
+        "en": "Fill in the library form with the details on the card."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Tên",
+            "en": "First name"
+          },
+          "value": "Hoa"
+        },
+        {
+          "label": {
+            "vi": "Họ",
+            "en": "Family name"
+          },
+          "value": "Tran"
+        },
+        {
+          "label": {
+            "vi": "Tuổi",
+            "en": "Age"
+          },
+          "value": "22"
+        },
+        {
+          "label": {
+            "vi": "Thành phố",
+            "en": "City"
+          },
+          "value": "Santos"
+        }
+      ],
+      "formFields": [
+        {
+          "id": "nome",
+          "label": "Nome",
+          "slotId": "name"
+        },
+        {
+          "id": "sobrenome",
+          "label": "Sobrenome",
+          "slotId": "surname"
+        },
+        {
+          "id": "idade",
+          "label": "Idade",
+          "slotId": "age"
+        },
+        {
+          "id": "cidade",
+          "label": "Cidade",
+          "slotId": "city"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "name",
+            "description": {
+              "vi": "tên",
+              "en": "first name"
+            },
+            "variants": [
+              "hoa"
+            ],
+            "cueProvided": true
+          },
+          {
+            "id": "surname",
+            "description": {
+              "vi": "họ của bạn",
+              "en": "family name"
+            },
+            "variants": [
+              "tran"
+            ],
+            "cueProvided": true
+          },
+          {
+            "id": "age",
+            "description": {
+              "vi": "tuổi",
+              "en": "age"
+            },
+            "variants": [
+              "22",
+              "22 anos"
+            ],
+            "cueProvided": true
+          },
+          {
+            "id": "city",
+            "description": {
+              "vi": "thành phố",
+              "en": "city"
+            },
+            "variants": [
+              "santos"
+            ],
+            "cueProvided": true
+          }
+        ],
+        "minTokens": 4,
+        "maxTokens": 20
+      },
+      "modelAnswers": [
+        "Hoa | Tran | 22 | Santos"
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.form_filling"
+      ],
+      "lexemeRefs": [],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cp5_form_hotel",
+      "taskFamily": "simple_form",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Ở quầy lễ tân, hãy điền phiếu đặt phòng với thông tin trên thẻ.",
+        "en": "At the reception desk, fill in the booking form with the details on the card."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Tên",
+            "en": "Name"
+          },
+          "value": "Minh Le"
+        },
+        {
+          "label": {
+            "vi": "Nước",
+            "en": "Country"
+          },
+          "value": "Việt Nam"
+        },
+        {
+          "label": {
+            "vi": "Số người",
+            "en": "People"
+          },
+          "value": "2"
+        },
+        {
+          "label": {
+            "vi": "Điện thoại",
+            "en": "Phone"
+          },
+          "value": "11 98765 4321"
+        }
+      ],
+      "formFields": [
+        {
+          "id": "nome",
+          "label": "Nome completo",
+          "slotId": "name"
+        },
+        {
+          "id": "pais",
+          "label": "País",
+          "slotId": "country"
+        },
+        {
+          "id": "pessoas",
+          "label": "Número de pessoas",
+          "slotId": "people"
+        },
+        {
+          "id": "telefone",
+          "label": "Telefone",
+          "slotId": "phone"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "name",
+            "description": {
+              "vi": "tên",
+              "en": "name"
+            },
+            "variants": [
+              "minh le",
+              "le minh"
+            ],
+            "cueProvided": true
+          },
+          {
+            "id": "country",
+            "description": {
+              "vi": "nước",
+              "en": "country"
+            },
+            "variants": [
+              "vietnã",
+              "vietnam",
+              "vietname",
+              "o vietnã"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "people",
+            "description": {
+              "vi": "số người",
+              "en": "how many people"
+            },
+            "variants": [
+              "2",
+              "2 pessoas",
+              "duas",
+              "duas pessoas"
+            ],
+            "cueProvided": true
+          },
+          {
+            "id": "phone",
+            "description": {
+              "vi": "số điện thoại",
+              "en": "phone number"
+            },
+            "variants": [
+              "11 98765 4321",
+              "11987654321",
+              "11 987654321"
+            ],
+            "cueProvided": true
+          }
+        ],
+        "minTokens": 4,
+        "maxTokens": 20
+      },
+      "modelAnswers": [
+        "Minh Le | Vietnã | 2 | 11 98765 4321"
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.form_filling"
+      ],
+      "lexemeRefs": [
+        "pt:w:vietna"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cap_note_bus",
+      "taskFamily": "short_message",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy nhắn cho Paulo: chào, và báo rằng xe buýt chạy lúc bảy giờ.",
+        "en": "Write to Paulo: greet him and tell him the bus leaves at seven."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Gửi",
+            "en": "To"
+          },
+          "value": "Paulo"
+        },
+        {
+          "label": {
+            "vi": "Giờ",
+            "en": "Time"
+          },
+          "value": "7:00"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "greeting",
+            "description": {
+              "vi": "lời chào",
+              "en": "a greeting"
+            },
+            "variants": [
+              "oi",
+              "olá",
+              "bom dia",
+              "boa tarde",
+              "boa noite",
+              "caro",
+              "cara",
+              "querido",
+              "querida",
+              "prezado",
+              "prezada",
+              "e aí"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "bus",
+            "description": {
+              "vi": "xe buýt chạy",
+              "en": "the bus leaves"
+            },
+            "variants": [
+              "ônibus sai",
+              "ônibus parte",
+              "ônibus vai sair",
+              "ônibus vai partir",
+              "ônibus passa",
+              "ônibus é",
+              "autocarro sai",
+              "autocarro parte",
+              "autocarro vai sair",
+              "autocarro vai partir",
+              "autocarro passa",
+              "autocarro é"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "time",
+            "description": {
+              "vi": "lúc bảy giờ",
+              "en": "at seven"
+            },
+            "variants": [
+              "às sete",
+              "às 7h"
+            ],
+            "cueProvided": true
+          }
+        ],
+        "minTokens": 5,
+        "maxTokens": 35
+      },
+      "modelAnswers": [
+        "Oi, Paulo! O ônibus sai às sete horas."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.short_message"
+      ],
+      "lexemeRefs": [
+        "pt:w:hora",
+        "pt:w:o",
+        "pt:w:oi",
+        "pt:w:onibus",
+        "pt:w:sair",
+        "pt:w:sete"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cap_note_market",
+      "taskFamily": "short_message",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy nhắn cho Lia: chào, nói bạn đang ở siêu thị và hỏi bạn ấy cần gì.",
+        "en": "Write to Lia: greet her, say you are at the supermarket and ask what she needs."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Gửi",
+            "en": "To"
+          },
+          "value": "Lia"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "greeting",
+            "description": {
+              "vi": "lời chào",
+              "en": "a greeting"
+            },
+            "variants": [
+              "oi",
+              "olá",
+              "bom dia",
+              "boa tarde",
+              "boa noite",
+              "caro",
+              "cara",
+              "querido",
+              "querida",
+              "prezado",
+              "prezada",
+              "e aí"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "place",
+            "description": {
+              "vi": "bạn ở siêu thị",
+              "en": "you are at the supermarket"
+            },
+            "variants": [
+              "estou no supermercado",
+              "estou num supermercado",
+              "estou em um supermercado",
+              "estou aqui no supermercado",
+              "estou no mercado",
+              "eu estou no supermercado",
+              "eu estou num supermercado",
+              "eu estou em um supermercado",
+              "eu estou aqui no supermercado",
+              "eu estou no mercado",
+              "estou agora no supermercado",
+              "estou agora num supermercado",
+              "estou agora em um supermercado",
+              "estou agora aqui no supermercado",
+              "estou agora no mercado",
+              "tô no supermercado",
+              "tô num supermercado",
+              "tô em um supermercado",
+              "tô aqui no supermercado",
+              "tô no mercado"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "ask",
+            "description": {
+              "vi": "hỏi cần gì",
+              "en": "ask what she needs"
+            },
+            "variants": [
+              "o que você precisa",
+              "o que você quer",
+              "o que precisa",
+              "o que quer",
+              "o que precisamos",
+              "o que falta",
+              "o que precisa comprar",
+              "o que eu compro",
+              "que você precisa",
+              "que você quer",
+              "que precisa",
+              "que quer",
+              "que precisamos",
+              "que falta",
+              "que precisa comprar",
+              "que eu compro",
+              "do que você precisa",
+              "do que você quer",
+              "do que precisa",
+              "do que quer",
+              "do que precisamos",
+              "do que falta",
+              "do que precisa comprar",
+              "do que eu compro",
+              "de que você precisa",
+              "de que você quer",
+              "de que precisa",
+              "de que quer",
+              "de que precisamos",
+              "de que falta",
+              "de que precisa comprar",
+              "de que eu compro",
+              "você precisa de alguma coisa",
+              "você precisa alguma coisa",
+              "você precisa de algo",
+              "você precisa algo",
+              "você precisa do que",
+              "você precisa de que",
+              "você precisa o que",
+              "precisa de alguma coisa",
+              "precisa alguma coisa",
+              "precisa de algo",
+              "precisa algo",
+              "precisa do que",
+              "precisa de que",
+              "precisa o que",
+              "você quer de alguma coisa",
+              "você quer alguma coisa",
+              "você quer de algo",
+              "você quer algo",
+              "você quer do que",
+              "você quer de que",
+              "você quer o que",
+              "quer de alguma coisa",
+              "quer alguma coisa",
+              "quer de algo",
+              "quer algo",
+              "quer do que",
+              "quer de que",
+              "quer o que"
+            ],
+            "cueProvided": false
+          }
+        ],
+        "minTokens": 6,
+        "maxTokens": 40
+      },
+      "modelAnswers": [
+        "Oi, Lia! Estou no supermercado. O que você quer?"
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.short_message"
+      ],
+      "lexemeRefs": [
+        "pt:w:estar",
+        "pt:w:ler",
+        "pt:w:no",
+        "pt:w:o",
+        "pt:w:o-que",
+        "pt:w:oi",
+        "pt:w:que",
+        "pt:w:querer",
+        "pt:w:supermercado",
+        "pt:w:voce"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cap_note_cafe",
+      "taskFamily": "short_message",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy nhắn cho Davi: hẹn gặp ở quán bar vào thứ Sáu, rồi chào kết.",
+        "en": "Write to Davi: arrange to meet at the bar on Friday, then say goodbye."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Gửi",
+            "en": "To"
+          },
+          "value": "Davi"
+        },
+        {
+          "label": {
+            "vi": "Ngày",
+            "en": "Day"
+          },
+          "value": "thứ Sáu"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "place",
+            "description": {
+              "vi": "quán bar",
+              "en": "the bar"
+            },
+            "variants": [
+              "no bar",
+              "num bar",
+              "em um bar",
+              "ao bar",
+              "para o bar",
+              "pro bar"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "day",
+            "description": {
+              "vi": "thứ Sáu",
+              "en": "Friday"
+            },
+            "variants": [
+              "sexta",
+              "sexta feira"
+            ],
+            "cueProvided": true
+          },
+          {
+            "id": "closing",
+            "description": {
+              "vi": "lời chào kết hoặc cảm ơn",
+              "en": "a closing or thanks"
+            },
+            "variants": [
+              "tchau",
+              "até logo",
+              "até sábado",
+              "até domingo",
+              "até amanhã",
+              "até mais",
+              "até lá",
+              "até já",
+              "até breve",
+              "até",
+              "um abraço",
+              "abraços",
+              "abraço",
+              "um beijo",
+              "beijos",
+              "beijo",
+              "obrigado",
+              "obrigada",
+              "atenciosamente",
+              "cordialmente"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          }
+        ],
+        "minTokens": 6,
+        "maxTokens": 40,
+        "requireSentenceVerbs": [
+          "vamos",
+          "vai",
+          "quer",
+          "vem",
+          "pode",
+          "podemos",
+          "ir",
+          "encontrar",
+          "encontramos",
+          "encontra",
+          "vejo",
+          "vemos",
+          "encontro",
+          "espero",
+          "vou"
+        ]
+      },
+      "modelAnswers": [
+        "Oi, Davi! Vamos ao bar na sexta-feira? Até logo!"
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.short_message"
+      ],
+      "lexemeRefs": [
+        "pt:w:ao",
+        "pt:w:ate",
+        "pt:w:ate-logo",
+        "pt:w:bar",
+        "pt:w:logo",
+        "pt:w:na",
+        "pt:w:oi",
+        "pt:w:sexta-feira",
+        "pt:w:vamos"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.write.cap_note_ill",
+      "taskFamily": "short_message",
+      "mode": "guided",
+      "instruction": {
+        "vi": "Hãy nhắn cho sếp: chào, nói hôm nay bạn không đi làm được vì bạn bị sốt.",
+        "en": "Write to your boss: greet, say you cannot come to work today because you have a fever."
+      },
+      "cueFacts": [
+        {
+          "label": {
+            "vi": "Gửi",
+            "en": "To"
+          },
+          "value": "chefe"
+        }
+      ],
+      "rubric": {
+        "requiredSlots": [
+          {
+            "id": "greeting",
+            "description": {
+              "vi": "lời chào",
+              "en": "a greeting"
+            },
+            "variants": [
+              "oi",
+              "olá",
+              "bom dia",
+              "boa tarde",
+              "boa noite",
+              "caro",
+              "cara",
+              "querido",
+              "querida",
+              "prezado",
+              "prezada",
+              "e aí"
+            ],
+            "cueProvided": false,
+            "repeatable": true
+          },
+          {
+            "id": "absent",
+            "description": {
+              "vi": "bạn không đi làm được",
+              "en": "you cannot come to work"
+            },
+            "variants": [
+              "não posso trabalhar",
+              "não posso ir trabalhar",
+              "não posso ir ao trabalho",
+              "não posso hoje trabalhar",
+              "não posso ir hoje",
+              "não posso trabalhar hoje",
+              "não posso ir",
+              "não posso ir para o trabalho",
+              "não posso ir para o escritório",
+              "não posso ir ao escritório",
+              "não vou trabalhar",
+              "não vou ir trabalhar",
+              "não vou ir ao trabalho",
+              "não vou hoje trabalhar",
+              "não vou ir hoje",
+              "não vou trabalhar hoje",
+              "não vou ir",
+              "não vou ir para o trabalho",
+              "não vou ir para o escritório",
+              "não vou ir ao escritório",
+              "não vou poder trabalhar",
+              "não vou poder ir trabalhar",
+              "não vou poder ir ao trabalho",
+              "não vou poder hoje trabalhar",
+              "não vou poder ir hoje",
+              "não vou poder trabalhar hoje",
+              "não vou poder ir",
+              "não vou poder ir para o trabalho",
+              "não vou poder ir para o escritório",
+              "não vou poder ir ao escritório",
+              "não consigo trabalhar",
+              "não consigo ir trabalhar",
+              "não consigo ir ao trabalho",
+              "não consigo hoje trabalhar",
+              "não consigo ir hoje",
+              "não consigo trabalhar hoje",
+              "não consigo ir",
+              "não consigo ir para o trabalho",
+              "não consigo ir para o escritório",
+              "não consigo ir ao escritório",
+              "não vou ao trabalho",
+              "não vou para o trabalho",
+              "não trabalho hoje",
+              "hoje não trabalho"
+            ],
+            "cueProvided": false
+          },
+          {
+            "id": "fever",
+            "description": {
+              "vi": "bị sốt",
+              "en": "a fever"
+            },
+            "variants": [
+              "febre"
+            ],
+            "cueProvided": false
+          }
+        ],
+        "minTokens": 7,
+        "maxTokens": 45
+      },
+      "modelAnswers": [
+        "Bom dia! Hoje não posso trabalhar porque estou com febre."
+      ],
+      "objectiveRefs": [
+        "pt.obj.writing.short_message"
+      ],
+      "lexemeRefs": [
+        "pt:w:bom",
+        "pt:w:bom-dia",
+        "pt:w:com",
+        "pt:w:dia",
+        "pt:w:estar",
+        "pt:w:febre",
+        "pt:w:hoje",
+        "pt:w:nao",
+        "pt:w:poder",
+        "pt:w:porque",
+        "pt:w:trabalhar"
+      ],
+      "scoredEligibility": true,
+      "reserved": true,
+      "sourceRef": "original-project"
     }
   ]
 }

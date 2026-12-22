@@ -368,3 +368,37 @@ def variants(vi, pt, ix, cap=CAP):
                 queue.append(x)
                 out.append(_cap(x))
     return out[:cap]
+
+
+def layer_texts(clips, readings, scenarios):
+    """What a learner hears, reads and says in each clip, reading and conversation (one answer per turn)."""
+    said = lambda s: [n["expected"][0]["acceptedVariants"][0] for n in s["nodes"].values() if n["kind"] == "learner"]
+    return ({c["id"]: " ".join(s["text"] for s in c["segments"]) for c in clips}, {r["id"]: " ".join(b["text"] for b in r["blocks"]) for r in readings},
+            {s["id"]: " ".join([n.get("text", "") for n in s["nodes"].values()] + said(s)) for s in scenarios})
+
+
+def shown_and_text(e, clip, read, talk):
+    """The word forms the exercise shows with a meaning, and every Portuguese text the learner has to understand or make."""
+    t, pairs, text = e["type"], [], []
+    if t == "match":
+        pairs = [(p["target"], p["native"]) for p in e["pairs"]]
+        text = [p["target"] for p in e["pairs"]]
+    elif t == "select":
+        key = e["options"][e["correct"]]["text"]
+        pairs = [(e["prompt"], key)] if e["mode"] == "targetToNative" else [(key, e["prompt"])] if e["mode"] == "nativeToTarget" else []
+        text = [e["prompt"] if e["mode"] == "targetToNative" else key]
+    elif t == "articleSelect":
+        text = [e.get("audioTarget") or e["noun"]]
+    elif t in ("fillBlank", "conjugationCloze"):
+        text = [e["sentence"].replace("___", e["options"][e["correct"]] if t == "fillBlank" else e["answer"])]
+    elif t == "wordBank":
+        text = [" ".join(e["answer"]) if e["direction"] == "nativeToTarget" else e["prompt"]]
+    elif t in ("typeAnswer", "dictation"):
+        text = [e["answer"]]
+    elif t in ("speakRepetition", "speakProduction"):
+        text = [e["target"]]
+    elif t in ("guidedWriting", "simpleForm"):
+        text = e["modelAnswers"][:1]
+    else:
+        text = [clip.get(e.get("clipId"), ""), read.get(e.get("readingId"), ""), talk.get(e.get("scenarioId"), "")]
+    return pairs, " . ".join(text)

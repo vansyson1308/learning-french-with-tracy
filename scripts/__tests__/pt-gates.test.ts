@@ -17,6 +17,7 @@ const lexicon = [
   noun("janeiro", "janeiro", "masculine"),
   noun("portugal", "Portugal", "masculine"),
   noun("estudante", "o estudante", "masculine"),
+  noun("sabado", "o sábado", "masculine"),
   noun("avo", "a avó", "feminine"),
   noun("cafe-da-manha", "o café da manhã", "masculine"),
   { id: "pt:w:oi", surface: "oi", partOfSpeech: "interjection" },
@@ -56,7 +57,7 @@ describe("Portuguese course gates", () => {
 
   test("an article agrees with a noun of the lexicon", () => {
     for (const s of ["A livro é bom.", "Um casa.", "Tenho uma problema.", "Moro no casa.", "O avó."]) expect([s, said(s)]).toEqual([s, ["article-gender"]]);
-    for (const s of ["Vou a pé.", "A estudante estuda.", "O problema é grande.", "O café da manhã.", "Eu a vejo.", "Visito os avós."]) expect([s, said(s)]).toEqual([s, []]);
+    for (const s of ["Vou a pé.", "A estudante estuda.", "O problema é grande.", "O café da manhã.", "Eu a vejo.", "Visito os avós.", "De segunda a sábado."]) expect([s, said(s)]).toEqual([s, []]);
   });
 
   test("countries: o Brasil and o Vietnã keep their article, Portugal has none", () => {

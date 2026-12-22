@@ -1,6 +1,6 @@
 # readings — ingest report (pt-vi)
 
-Records: 9 · schema-valid: 9 · failed: 0 · validator errors after merge: 0
+Records: 17 · schema-valid: 17 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -13,6 +13,14 @@ Records: 9 · schema-valid: 9 · failed: 0 · validator errors after merge: 0
 - ✅ line 7 `pt.read.uj_familia`
 - ✅ line 8 `pt.read.uj_tempo`
 - ✅ line 9 `pt.read.uj_ilha`
+- ✅ line 10 `pt.read.cp3_mensagem`
+- ✅ line 11 `pt.read.cp3_livraria`
+- ✅ line 12 `pt.read.cp3_ana`
+- ✅ line 13 `pt.read.cp3_paulo`
+- ✅ line 14 `pt.read.cap_pai`
+- ✅ line 15 `pt.read.cap_convite`
+- ✅ line 16 `pt.read.pl_padaria`
+- ✅ line 17 `pt.read.pl_jantar`
 
 ## Validator errors (fix these records and ingest again)
 

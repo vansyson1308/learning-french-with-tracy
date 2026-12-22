@@ -2843,6 +2843,2974 @@
       },
       "reserved": false,
       "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cp_festa",
+      "title": {
+        "vi": "Ở bữa tiệc",
+        "en": "At a party"
+      },
+      "goal": {
+        "vi": "Làm quen với một người ở bữa tiệc.",
+        "en": "Get to know somebody at a party."
+      },
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Tudo bem. Até logo!",
+          "clipId": "pt.clip.ix_cp_festa_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Oi! Eu sou o Rafael. E você?",
+          "clipId": "pt.clip.ix_cp_festa_0",
+          "rephraseText": "Oi! Como você se chama?",
+          "rephraseClipId": "pt.clip.ix_cp_festa_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Bạn là Lan. Hãy nói tên của bạn.",
+            "en": "You are Lan. Say your name."
+          },
+          "expected": [
+            {
+              "intent": "name",
+              "acceptedVariants": [
+                "Meu nome é Lan",
+                "O meu nome é Lan",
+                "Me chamo Lan",
+                "Eu me chamo Lan",
+                "Chamo-me Lan",
+                "Sou Lan",
+                "Eu sou Lan",
+                "Eu sou o Lan",
+                "Sou o Lan",
+                "Eu sou a Lan",
+                "Sou a Lan",
+                "Oi, eu sou Lan",
+                "Oi sou Lan",
+                "Muito prazer, eu sou Lan",
+                "Lan",
+                "A Lan"
+              ],
+              "requiredConcepts": [
+                [
+                  "me chamo",
+                  "nome é",
+                  "sou o",
+                  "sou a",
+                  "eu sou",
+                  "sou"
+                ],
+                [
+                  "Lan"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Oi! Como você se chama?",
+          "clipId": "pt.clip.ix_cp_festa_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Bạn là Lan. Hãy nói tên của bạn.",
+            "en": "You are Lan. Say your name."
+          },
+          "expected": [
+            {
+              "intent": "name",
+              "acceptedVariants": [
+                "Meu nome é Lan",
+                "O meu nome é Lan",
+                "Me chamo Lan",
+                "Eu me chamo Lan",
+                "Chamo-me Lan",
+                "Sou Lan",
+                "Eu sou Lan",
+                "Eu sou o Lan",
+                "Sou o Lan",
+                "Eu sou a Lan",
+                "Sou a Lan",
+                "Oi, eu sou Lan",
+                "Oi sou Lan",
+                "Muito prazer, eu sou Lan",
+                "Lan",
+                "A Lan"
+              ],
+              "requiredConcepts": [
+                [
+                  "me chamo",
+                  "nome é",
+                  "sou o",
+                  "sou a",
+                  "eu sou",
+                  "sou"
+                ],
+                [
+                  "Lan"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Muito prazer! O que você faz?",
+          "clipId": "pt.clip.ix_cp_festa_1",
+          "rephraseText": "Você trabalha ou estuda?",
+          "rephraseClipId": "pt.clip.ix_cp_festa_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy nói bạn là sinh viên.",
+            "en": "Say you are a student."
+          },
+          "expected": [
+            {
+              "intent": "job",
+              "acceptedVariants": [
+                "Eu sou estudante",
+                "Sou estudante",
+                "Eu estudo",
+                "Estudo",
+                "Eu estudo na universidade",
+                "Estudo na universidade",
+                "Sou aluna",
+                "Eu sou aluna",
+                "Sou aluno",
+                "Eu sou aluno"
+              ],
+              "requiredConcepts": [
+                [
+                  "estudante",
+                  "estudo",
+                  "aluna",
+                  "aluno"
+                ]
+              ],
+              "refusedConcepts": [
+                "não sou",
+                "não estudo"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Você trabalha ou estuda?",
+          "clipId": "pt.clip.ix_cp_festa_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy nói bạn là sinh viên.",
+            "en": "Say you are a student."
+          },
+          "expected": [
+            {
+              "intent": "job",
+              "acceptedVariants": [
+                "Eu sou estudante",
+                "Sou estudante",
+                "Eu estudo",
+                "Estudo",
+                "Eu estudo na universidade",
+                "Estudo na universidade",
+                "Sou aluna",
+                "Eu sou aluna",
+                "Sou aluno",
+                "Eu sou aluno"
+              ],
+              "requiredConcepts": [
+                [
+                  "estudante",
+                  "estudo",
+                  "aluna",
+                  "aluno"
+                ]
+              ],
+              "refusedConcepts": [
+                "não sou",
+                "não estudo"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "Que legal! Você quer uma bebida?",
+          "clipId": "pt.clip.ix_cp_festa_2",
+          "rephraseText": "Quer um suco?",
+          "rephraseClipId": "pt.clip.ix_cp_festa_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": {
+            "vi": "Hãy nhận lời và cảm ơn.",
+            "en": "Accept and say thank you."
+          },
+          "expected": [
+            {
+              "intent": "drink",
+              "acceptedVariants": [
+                "Quero, sim, obrigado",
+                "Eu quero sim obrigado",
+                "Quero sim obrigada",
+                "Eu quero sim obrigada",
+                "Quero, obrigada",
+                "Eu quero obrigada",
+                "Quero obrigado",
+                "Eu quero obrigado",
+                "Sim, obrigado",
+                "Sim obrigada",
+                "Sim, por favor",
+                "Por favor sim",
+                "Quero, por favor",
+                "Eu quero por favor",
+                "Por favor quero",
+                "Por favor eu quero",
+                "Claro, obrigado",
+                "Claro obrigada"
+              ],
+              "requiredConcepts": [
+                [
+                  "sim",
+                  "quero",
+                  "claro",
+                  "com certeza",
+                  "vamos",
+                  "com prazer",
+                  "posso",
+                  "pode ser",
+                  "aceito",
+                  "adoraria",
+                  "está bem",
+                  "tá bom",
+                  "ótimo",
+                  "legal"
+                ],
+                [
+                  "obrigado",
+                  "obrigada",
+                  "valeu",
+                  "por favor"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero",
+                "não obrigado",
+                "não obrigada"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "Quer um suco?",
+          "clipId": "pt.clip.ix_cp_festa_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": {
+            "vi": "Hãy nhận lời và cảm ơn.",
+            "en": "Accept and say thank you."
+          },
+          "expected": [
+            {
+              "intent": "drink",
+              "acceptedVariants": [
+                "Quero, sim, obrigado",
+                "Eu quero sim obrigado",
+                "Quero sim obrigada",
+                "Eu quero sim obrigada",
+                "Quero, obrigada",
+                "Eu quero obrigada",
+                "Quero obrigado",
+                "Eu quero obrigado",
+                "Sim, obrigado",
+                "Sim obrigada",
+                "Sim, por favor",
+                "Por favor sim",
+                "Quero, por favor",
+                "Eu quero por favor",
+                "Por favor quero",
+                "Por favor eu quero",
+                "Claro, obrigado",
+                "Claro obrigada"
+              ],
+              "requiredConcepts": [
+                [
+                  "sim",
+                  "quero",
+                  "claro",
+                  "com certeza",
+                  "vamos",
+                  "com prazer",
+                  "posso",
+                  "pode ser",
+                  "aceito",
+                  "adoraria",
+                  "está bem",
+                  "tá bom",
+                  "ótimo",
+                  "legal"
+                ],
+                [
+                  "obrigado",
+                  "obrigada",
+                  "valeu",
+                  "por favor"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero",
+                "não obrigado",
+                "não obrigada"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Ótimo! Eu também quero um suco.",
+          "clipId": "pt.clip.ix_cp_festa_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cp_colega",
+      "title": {
+        "vi": "Đồng nghiệp mới",
+        "en": "A new colleague"
+      },
+      "goal": {
+        "vi": "Trò chuyện với đồng nghiệp trong ngày đầu đi làm.",
+        "en": "Chat with a colleague on your first day at work."
+      },
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Desculpe, eu tenho uma reunião agora.",
+          "clipId": "pt.clip.ix_cp_colega_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Bom dia! Você é de que país?",
+          "clipId": "pt.clip.ix_cp_colega_0",
+          "rephraseText": "De onde você é?",
+          "rephraseClipId": "pt.clip.ix_cp_colega_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Hãy nói bạn đến từ Việt Nam.",
+            "en": "Say you are from Vietnam."
+          },
+          "expected": [
+            {
+              "intent": "from",
+              "acceptedVariants": [
+                "Eu sou do Vietnã",
+                "Sou do Vietnã",
+                "Do Vietnã",
+                "Sou vietnamita",
+                "Eu sou vietnamita",
+                "Eu venho do Vietnã",
+                "Venho do Vietnã"
+              ],
+              "requiredConcepts": [
+                [
+                  "sou do Vietnã",
+                  "do Vietnã",
+                  "vietnamita",
+                  "venho do Vietnã"
+                ]
+              ],
+              "refusedConcepts": [
+                "não sou"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "De onde você é?",
+          "clipId": "pt.clip.ix_cp_colega_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Hãy nói bạn đến từ Việt Nam.",
+            "en": "Say you are from Vietnam."
+          },
+          "expected": [
+            {
+              "intent": "from",
+              "acceptedVariants": [
+                "Eu sou do Vietnã",
+                "Sou do Vietnã",
+                "Do Vietnã",
+                "Sou vietnamita",
+                "Eu sou vietnamita",
+                "Eu venho do Vietnã",
+                "Venho do Vietnã"
+              ],
+              "requiredConcepts": [
+                [
+                  "sou do Vietnã",
+                  "do Vietnã",
+                  "vietnamita",
+                  "venho do Vietnã"
+                ]
+              ],
+              "refusedConcepts": [
+                "não sou"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Que bom! Você mora perto do trabalho?",
+          "clipId": "pt.clip.ix_cp_colega_1",
+          "rephraseText": "Sua casa é perto daqui?",
+          "rephraseClipId": "pt.clip.ix_cp_colega_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy nói không, bạn sống xa.",
+            "en": "Say no, you live far away."
+          },
+          "expected": [
+            {
+              "intent": "far",
+              "acceptedVariants": [
+                "Não, moro longe",
+                "Eu não moro longe",
+                "Não vivo longe",
+                "Eu não vivo longe",
+                "Não, eu moro longe",
+                "Não eu vivo longe",
+                "Moro longe",
+                "Eu moro longe",
+                "Vivo longe",
+                "Eu vivo longe",
+                "Não, é longe",
+                "Não, minha casa é longe",
+                "Não a minha casa é longe",
+                "Não, moro muito longe",
+                "Eu não moro muito longe",
+                "Não vivo muito longe",
+                "Eu não vivo muito longe",
+                "Não, fica longe"
+              ],
+              "requiredConcepts": [
+                [
+                  "longe"
+                ]
+              ],
+              "refusedConcepts": [
+                "não moro longe",
+                "não é longe"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Sua casa é perto daqui?",
+          "clipId": "pt.clip.ix_cp_colega_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy nói không, bạn sống xa.",
+            "en": "Say no, you live far away."
+          },
+          "expected": [
+            {
+              "intent": "far",
+              "acceptedVariants": [
+                "Não, moro longe",
+                "Eu não moro longe",
+                "Não vivo longe",
+                "Eu não vivo longe",
+                "Não, eu moro longe",
+                "Não eu vivo longe",
+                "Moro longe",
+                "Eu moro longe",
+                "Vivo longe",
+                "Eu vivo longe",
+                "Não, é longe",
+                "Não, minha casa é longe",
+                "Não a minha casa é longe",
+                "Não, moro muito longe",
+                "Eu não moro muito longe",
+                "Não vivo muito longe",
+                "Eu não vivo muito longe",
+                "Não, fica longe"
+              ],
+              "requiredConcepts": [
+                [
+                  "longe"
+                ]
+              ],
+              "refusedConcepts": [
+                "não moro longe",
+                "não é longe"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Eu também! Vamos tomar um café?",
+          "clipId": "pt.clip.ix_cp_colega_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cp_sabado",
+      "title": {
+        "vi": "Hẹn đi chơi",
+        "en": "Making plans"
+      },
+      "goal": {
+        "vi": "Hẹn gặp một người bạn vào cuối tuần.",
+        "en": "Arrange to meet a friend at the weekend."
+      },
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Tudo bem, outro dia. Tchau!",
+          "clipId": "pt.clip.ix_cp_sabado_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Oi! Vamos à praia no domingo?",
+          "clipId": "pt.clip.ix_cp_sabado_0",
+          "rephraseText": "Você quer ir à praia no domingo?",
+          "rephraseClipId": "pt.clip.ix_cp_sabado_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Hãy nói Chủ nhật bạn không thể đi.",
+            "en": "Say you cannot go on Sunday."
+          },
+          "expected": [
+            {
+              "intent": "no",
+              "acceptedVariants": [
+                "Desculpe, no domingo não posso",
+                "Não posso no domingo",
+                "Eu não posso no domingo",
+                "No domingo não posso",
+                "No domingo eu não posso",
+                "Domingo não posso",
+                "Eu domingo não posso",
+                "Não, no domingo eu trabalho",
+                "Não posso",
+                "Eu não posso",
+                "No domingo não dá",
+                "Não dá no domingo"
+              ],
+              "requiredConcepts": [
+                [
+                  "não posso",
+                  "não dá",
+                  "não vou poder",
+                  "não consigo",
+                  "trabalho",
+                  "não estou livre",
+                  "não tenho tempo"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Você quer ir à praia no domingo?",
+          "clipId": "pt.clip.ix_cp_sabado_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Hãy nói Chủ nhật bạn không thể đi.",
+            "en": "Say you cannot go on Sunday."
+          },
+          "expected": [
+            {
+              "intent": "no",
+              "acceptedVariants": [
+                "Desculpe, no domingo não posso",
+                "Não posso no domingo",
+                "Eu não posso no domingo",
+                "No domingo não posso",
+                "No domingo eu não posso",
+                "Domingo não posso",
+                "Eu domingo não posso",
+                "Não, no domingo eu trabalho",
+                "Não posso",
+                "Eu não posso",
+                "No domingo não dá",
+                "Não dá no domingo"
+              ],
+              "requiredConcepts": [
+                [
+                  "não posso",
+                  "não dá",
+                  "não vou poder",
+                  "não consigo",
+                  "trabalho",
+                  "não estou livre",
+                  "não tenho tempo"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Que pena! E no sábado?",
+          "clipId": "pt.clip.ix_cp_sabado_1",
+          "rephraseText": "Você pode no sábado?",
+          "rephraseClipId": "pt.clip.ix_cp_sabado_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy nói thứ Bảy thì được.",
+            "en": "Say Saturday is fine."
+          },
+          "expected": [
+            {
+              "intent": "yes",
+              "acceptedVariants": [
+                "Sim, no sábado eu posso",
+                "Sim, posso",
+                "Sim eu posso",
+                "No sábado eu posso",
+                "Eu posso no sábado",
+                "Posso no sábado",
+                "Sábado está bem",
+                "Sábado tá bem",
+                "Posso, sim",
+                "Eu posso sim",
+                "Sim, no sábado está bom",
+                "Sim no sábado tá bom",
+                "Sim, está bem",
+                "Sim tá bem"
+              ],
+              "requiredConcepts": [
+                [
+                  "sim",
+                  "quero",
+                  "claro",
+                  "com certeza",
+                  "vamos",
+                  "com prazer",
+                  "posso",
+                  "pode ser",
+                  "aceito",
+                  "adoraria",
+                  "está bem",
+                  "tá bom",
+                  "ótimo",
+                  "legal",
+                  "está bom"
+                ]
+              ],
+              "refusedConcepts": [
+                "não posso",
+                "não dá",
+                "não quero"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Você pode no sábado?",
+          "clipId": "pt.clip.ix_cp_sabado_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy nói thứ Bảy thì được.",
+            "en": "Say Saturday is fine."
+          },
+          "expected": [
+            {
+              "intent": "yes",
+              "acceptedVariants": [
+                "Sim, no sábado eu posso",
+                "Sim, posso",
+                "Sim eu posso",
+                "No sábado eu posso",
+                "Eu posso no sábado",
+                "Posso no sábado",
+                "Sábado está bem",
+                "Sábado tá bem",
+                "Posso, sim",
+                "Eu posso sim",
+                "Sim, no sábado está bom",
+                "Sim no sábado tá bom",
+                "Sim, está bem",
+                "Sim tá bem"
+              ],
+              "requiredConcepts": [
+                [
+                  "sim",
+                  "quero",
+                  "claro",
+                  "com certeza",
+                  "vamos",
+                  "com prazer",
+                  "posso",
+                  "pode ser",
+                  "aceito",
+                  "adoraria",
+                  "está bem",
+                  "tá bom",
+                  "ótimo",
+                  "legal",
+                  "está bom"
+                ]
+              ],
+              "refusedConcepts": [
+                "não posso",
+                "não dá",
+                "não quero"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "Ótimo! A que horas?",
+          "clipId": "pt.clip.ix_cp_sabado_2",
+          "rephraseText": "Que horas é bom para você?",
+          "rephraseClipId": "pt.clip.ix_cp_sabado_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": {
+            "vi": "Hãy đề nghị chín giờ sáng.",
+            "en": "Suggest nine in the morning."
+          },
+          "expected": [
+            {
+              "intent": "time",
+              "acceptedVariants": [
+                "Às nove da manhã",
+                "Da manhã às nove",
+                "Às nove",
+                "Às nove horas",
+                "Às nove horas da manhã",
+                "Da manhã às nove horas",
+                "Pode ser às nove",
+                "Às nove pode ser",
+                "Vamos às nove da manhã"
+              ],
+              "requiredConcepts": [
+                [
+                  "nove"
+                ]
+              ],
+              "refusedConcepts": [
+                "não às nove"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "Que horas é bom para você?",
+          "clipId": "pt.clip.ix_cp_sabado_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": {
+            "vi": "Hãy đề nghị chín giờ sáng.",
+            "en": "Suggest nine in the morning."
+          },
+          "expected": [
+            {
+              "intent": "time",
+              "acceptedVariants": [
+                "Às nove da manhã",
+                "Da manhã às nove",
+                "Às nove",
+                "Às nove horas",
+                "Às nove horas da manhã",
+                "Da manhã às nove horas",
+                "Pode ser às nove",
+                "Às nove pode ser",
+                "Vamos às nove da manhã"
+              ],
+              "requiredConcepts": [
+                [
+                  "nove"
+                ]
+              ],
+              "refusedConcepts": [
+                "não às nove"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Perfeito! Até sábado!",
+          "clipId": "pt.clip.ix_cp_sabado_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cp_loja",
+      "title": {
+        "vi": "Mua áo",
+        "en": "Buying a shirt"
+      },
+      "goal": {
+        "vi": "Mua một chiếc áo thun trong cửa hàng.",
+        "en": "Buy a T-shirt in a shop."
+      },
+      "taskFamily": "transaction",
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Desculpe, não entendi. Volte sempre!",
+          "clipId": "pt.clip.ix_cp_loja_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Boa tarde! Posso ajudar?",
+          "clipId": "pt.clip.ix_cp_loja_0",
+          "rephraseText": "Oi, o que você procura?",
+          "rephraseClipId": "pt.clip.ix_cp_loja_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Hãy nói bạn muốn mua một chiếc áo thun.",
+            "en": "Say you want a T-shirt."
+          },
+          "expected": [
+            {
+              "intent": "shirt",
+              "acceptedVariants": [
+                "Eu quero uma camiseta",
+                "Quero uma camiseta",
+                "Quero uma camiseta, por favor",
+                "Eu quero uma camiseta por favor",
+                "Por favor quero uma camiseta",
+                "Por favor eu quero uma camiseta",
+                "Eu gostaria de uma camiseta",
+                "Eu gostaria duma camiseta",
+                "Eu procuro uma camiseta",
+                "Procuro uma camiseta",
+                "Estou procurando uma camiseta",
+                "Eu estou procurando uma camiseta",
+                "Tô procurando uma camiseta",
+                "Estou a procurar uma camiseta",
+                "Eu tô procurando uma camiseta",
+                "Eu estou a procurar uma camiseta",
+                "Tô a procurar uma camiseta",
+                "Eu tô a procurar uma camiseta",
+                "Eu quero comprar uma camiseta",
+                "Quero comprar uma camiseta",
+                "Uma camiseta, por favor",
+                "Por favor uma camiseta"
+              ],
+              "requiredConcepts": [
+                [
+                  "camiseta",
+                  "camisetas"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Oi, o que você procura?",
+          "clipId": "pt.clip.ix_cp_loja_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Hãy nói bạn muốn mua một chiếc áo thun.",
+            "en": "Say you want a T-shirt."
+          },
+          "expected": [
+            {
+              "intent": "shirt",
+              "acceptedVariants": [
+                "Eu quero uma camiseta",
+                "Quero uma camiseta",
+                "Quero uma camiseta, por favor",
+                "Eu quero uma camiseta por favor",
+                "Por favor quero uma camiseta",
+                "Por favor eu quero uma camiseta",
+                "Eu gostaria de uma camiseta",
+                "Eu gostaria duma camiseta",
+                "Eu procuro uma camiseta",
+                "Procuro uma camiseta",
+                "Estou procurando uma camiseta",
+                "Eu estou procurando uma camiseta",
+                "Tô procurando uma camiseta",
+                "Estou a procurar uma camiseta",
+                "Eu tô procurando uma camiseta",
+                "Eu estou a procurar uma camiseta",
+                "Tô a procurar uma camiseta",
+                "Eu tô a procurar uma camiseta",
+                "Eu quero comprar uma camiseta",
+                "Quero comprar uma camiseta",
+                "Uma camiseta, por favor",
+                "Por favor uma camiseta"
+              ],
+              "requiredConcepts": [
+                [
+                  "camiseta",
+                  "camisetas"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Que cor você quer?",
+          "clipId": "pt.clip.ix_cp_loja_1",
+          "rephraseText": "Azul ou preta?",
+          "rephraseClipId": "pt.clip.ix_cp_loja_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy chọn màu xanh dương.",
+            "en": "Choose blue."
+          },
+          "expected": [
+            {
+              "intent": "colour",
+              "acceptedVariants": [
+                "Azul, por favor",
+                "Por favor azul",
+                "Azul",
+                "Quero azul",
+                "Eu quero azul",
+                "A azul",
+                "Eu quero uma azul",
+                "Quero uma azul",
+                "Eu prefiro azul",
+                "Prefiro azul"
+              ],
+              "requiredConcepts": [
+                [
+                  "azul"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero azul",
+                "azul não"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Azul ou preta?",
+          "clipId": "pt.clip.ix_cp_loja_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy chọn màu xanh dương.",
+            "en": "Choose blue."
+          },
+          "expected": [
+            {
+              "intent": "colour",
+              "acceptedVariants": [
+                "Azul, por favor",
+                "Por favor azul",
+                "Azul",
+                "Quero azul",
+                "Eu quero azul",
+                "A azul",
+                "Eu quero uma azul",
+                "Quero uma azul",
+                "Eu prefiro azul",
+                "Prefiro azul"
+              ],
+              "requiredConcepts": [
+                [
+                  "azul"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero azul",
+                "azul não"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "Temos esta. Custa quarenta reais.",
+          "clipId": "pt.clip.ix_cp_loja_2",
+          "rephraseText": "São quarenta reais.",
+          "rephraseClipId": "pt.clip.ix_cp_loja_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": {
+            "vi": "Hãy nói bạn trả bằng thẻ.",
+            "en": "Say you are paying by card."
+          },
+          "expected": [
+            {
+              "intent": "card",
+              "acceptedVariants": [
+                "Vou pagar com cartão",
+                "Eu vou pagar com cartão",
+                "Eu pago com cartão",
+                "Pago com cartão",
+                "Com cartão, por favor",
+                "Por favor com cartão",
+                "Cartão, por favor",
+                "Por favor cartão",
+                "Posso pagar com cartão",
+                "Eu posso pagar com cartão",
+                "No cartão, por favor",
+                "Por favor no cartão"
+              ],
+              "requiredConcepts": [
+                [
+                  "cartão"
+                ]
+              ],
+              "refusedConcepts": [
+                "não tenho cartão",
+                "sem cartão"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "São quarenta reais.",
+          "clipId": "pt.clip.ix_cp_loja_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": {
+            "vi": "Hãy nói bạn trả bằng thẻ.",
+            "en": "Say you are paying by card."
+          },
+          "expected": [
+            {
+              "intent": "card",
+              "acceptedVariants": [
+                "Vou pagar com cartão",
+                "Eu vou pagar com cartão",
+                "Eu pago com cartão",
+                "Pago com cartão",
+                "Com cartão, por favor",
+                "Por favor com cartão",
+                "Cartão, por favor",
+                "Por favor cartão",
+                "Posso pagar com cartão",
+                "Eu posso pagar com cartão",
+                "No cartão, por favor",
+                "Por favor no cartão"
+              ],
+              "requiredConcepts": [
+                [
+                  "cartão"
+                ]
+              ],
+              "refusedConcepts": [
+                "não tenho cartão",
+                "sem cartão"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Obrigada! Aqui está sua sacola.",
+          "clipId": "pt.clip.ix_cp_loja_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cp_hotel",
+      "title": {
+        "vi": "Ở khách sạn",
+        "en": "At the hotel"
+      },
+      "goal": {
+        "vi": "Nhận phòng ở khách sạn.",
+        "en": "Check in at a hotel."
+      },
+      "taskFamily": "transaction",
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Desculpe, não entendi. Um momento, por favor.",
+          "clipId": "pt.clip.ix_cp_hotel_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Boa noite! Bem-vindo! O senhor tem uma reserva?",
+          "clipId": "pt.clip.ix_cp_hotel_0",
+          "rephraseText": "O senhor reservou um quarto?",
+          "rephraseClipId": "pt.clip.ix_cp_hotel_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Hãy nói có, bạn có đặt chỗ.",
+            "en": "Say yes, you have a booking."
+          },
+          "expected": [
+            {
+              "intent": "booking",
+              "acceptedVariants": [
+                "Sim, eu tenho uma reserva",
+                "Sim tenho uma reserva",
+                "Tenho uma reserva",
+                "Eu tenho uma reserva",
+                "Tenho, sim",
+                "Eu tenho sim",
+                "Sim, tenho",
+                "Sim eu tenho",
+                "Boa noite, tenho uma reserva"
+              ],
+              "requiredConcepts": [
+                [
+                  "tenho",
+                  "sim",
+                  "reservei"
+                ]
+              ],
+              "refusedConcepts": [
+                "não tenho",
+                "não reservei"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "O senhor reservou um quarto?",
+          "clipId": "pt.clip.ix_cp_hotel_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Hãy nói có, bạn có đặt chỗ.",
+            "en": "Say yes, you have a booking."
+          },
+          "expected": [
+            {
+              "intent": "booking",
+              "acceptedVariants": [
+                "Sim, eu tenho uma reserva",
+                "Sim tenho uma reserva",
+                "Tenho uma reserva",
+                "Eu tenho uma reserva",
+                "Tenho, sim",
+                "Eu tenho sim",
+                "Sim, tenho",
+                "Sim eu tenho",
+                "Boa noite, tenho uma reserva"
+              ],
+              "requiredConcepts": [
+                [
+                  "tenho",
+                  "sim",
+                  "reservei"
+                ]
+              ],
+              "refusedConcepts": [
+                "não tenho",
+                "não reservei"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Qual é o seu nome, por favor?",
+          "clipId": "pt.clip.ix_cp_hotel_1",
+          "rephraseText": "Seu nome, por favor?",
+          "rephraseClipId": "pt.clip.ix_cp_hotel_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Bạn là Minh. Hãy nói tên của bạn.",
+            "en": "You are Minh. Say your name."
+          },
+          "expected": [
+            {
+              "intent": "name",
+              "acceptedVariants": [
+                "Meu nome é Minh",
+                "O meu nome é Minh",
+                "Me chamo Minh",
+                "Eu me chamo Minh",
+                "Chamo-me Minh",
+                "Sou Minh",
+                "Eu sou Minh",
+                "Eu sou o Minh",
+                "Sou o Minh",
+                "Eu sou a Minh",
+                "Sou a Minh",
+                "Oi, eu sou Minh",
+                "Oi sou Minh",
+                "Muito prazer, eu sou Minh",
+                "Minh",
+                "O Minh"
+              ],
+              "requiredConcepts": [
+                [
+                  "Minh"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Seu nome, por favor?",
+          "clipId": "pt.clip.ix_cp_hotel_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Bạn là Minh. Hãy nói tên của bạn.",
+            "en": "You are Minh. Say your name."
+          },
+          "expected": [
+            {
+              "intent": "name",
+              "acceptedVariants": [
+                "Meu nome é Minh",
+                "O meu nome é Minh",
+                "Me chamo Minh",
+                "Eu me chamo Minh",
+                "Chamo-me Minh",
+                "Sou Minh",
+                "Eu sou Minh",
+                "Eu sou o Minh",
+                "Sou o Minh",
+                "Eu sou a Minh",
+                "Sou a Minh",
+                "Oi, eu sou Minh",
+                "Oi sou Minh",
+                "Muito prazer, eu sou Minh",
+                "Minh",
+                "O Minh"
+              ],
+              "requiredConcepts": [
+                [
+                  "Minh"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "O quarto é no segundo andar. Mais alguma coisa?",
+          "clipId": "pt.clip.ix_cp_hotel_2",
+          "rephraseText": "O senhor precisa de alguma coisa?",
+          "rephraseClipId": "pt.clip.ix_cp_hotel_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": {
+            "vi": "Hãy hỏi bữa sáng lúc mấy giờ.",
+            "en": "Ask what time breakfast is."
+          },
+          "expected": [
+            {
+              "intent": "breakfast",
+              "acceptedVariants": [
+                "A que horas é o café da manhã",
+                "Que horas é o café da manhã",
+                "Quando é o café da manhã",
+                "O café da manhã é a que horas",
+                "A que horas começa o café da manhã"
+              ],
+              "requiredConcepts": [
+                [
+                  "café da manhã",
+                  "pequeno-almoço"
+                ],
+                [
+                  "que horas",
+                  "quando",
+                  "horário"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "O senhor precisa de alguma coisa?",
+          "clipId": "pt.clip.ix_cp_hotel_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": {
+            "vi": "Hãy hỏi bữa sáng lúc mấy giờ.",
+            "en": "Ask what time breakfast is."
+          },
+          "expected": [
+            {
+              "intent": "breakfast",
+              "acceptedVariants": [
+                "A que horas é o café da manhã",
+                "Que horas é o café da manhã",
+                "Quando é o café da manhã",
+                "O café da manhã é a que horas",
+                "A que horas começa o café da manhã"
+              ],
+              "requiredConcepts": [
+                [
+                  "café da manhã",
+                  "pequeno-almoço"
+                ],
+                [
+                  "que horas",
+                  "quando",
+                  "horário"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Das seis às dez. Boa noite!",
+          "clipId": "pt.clip.ix_cp_hotel_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cp_estacao",
+      "title": {
+        "vi": "Mua vé tàu",
+        "en": "Buying a train ticket"
+      },
+      "goal": {
+        "vi": "Mua vé tàu đi Santos.",
+        "en": "Buy a train ticket to Santos."
+      },
+      "taskFamily": "transaction",
+      "objectiveRefs": [
+        "pt.obj.interaction.practical_needs"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Desculpe, não entendi. O próximo, por favor!",
+          "clipId": "pt.clip.ix_cp_estacao_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Bom dia! Para onde o senhor vai?",
+          "clipId": "pt.clip.ix_cp_estacao_0",
+          "rephraseText": "Para que cidade?",
+          "rephraseClipId": "pt.clip.ix_cp_estacao_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Hãy nói bạn muốn một vé đi Santos.",
+            "en": "Say you want a ticket to Santos."
+          },
+          "expected": [
+            {
+              "intent": "ticket",
+              "acceptedVariants": [
+                "Eu quero uma passagem para Santos",
+                "Quero uma passagem para Santos",
+                "Eu quero uma passagem pra Santos",
+                "Quero uma passagem pra Santos",
+                "Uma passagem para Santos, por favor",
+                "Uma passagem pra Santos por favor",
+                "Por favor uma passagem para Santos",
+                "Por favor uma passagem pra Santos",
+                "Quero um bilhete para Santos",
+                "Eu quero um bilhete para Santos",
+                "Quero um bilhete pra Santos",
+                "Eu quero um bilhete pra Santos",
+                "Um bilhete para Santos, por favor",
+                "Um bilhete pra Santos por favor",
+                "Por favor um bilhete para Santos",
+                "Por favor um bilhete pra Santos",
+                "Vou para Santos",
+                "Eu vou para Santos",
+                "Vou pra Santos",
+                "Vou a Santos",
+                "Eu vou pra Santos",
+                "Eu vou a Santos",
+                "Eu gostaria de uma passagem para Santos",
+                "Eu gostaria duma passagem para Santos",
+                "Eu gostaria de uma passagem pra Santos",
+                "Eu gostaria duma passagem pra Santos",
+                "Para Santos, por favor",
+                "Pra Santos por favor",
+                "Por favor para Santos",
+                "Por favor pra Santos"
+              ],
+              "requiredConcepts": [
+                [
+                  "Santos"
+                ]
+              ],
+              "refusedConcepts": [
+                "não vou"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Para que cidade?",
+          "clipId": "pt.clip.ix_cp_estacao_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Hãy nói bạn muốn một vé đi Santos.",
+            "en": "Say you want a ticket to Santos."
+          },
+          "expected": [
+            {
+              "intent": "ticket",
+              "acceptedVariants": [
+                "Eu quero uma passagem para Santos",
+                "Quero uma passagem para Santos",
+                "Eu quero uma passagem pra Santos",
+                "Quero uma passagem pra Santos",
+                "Uma passagem para Santos, por favor",
+                "Uma passagem pra Santos por favor",
+                "Por favor uma passagem para Santos",
+                "Por favor uma passagem pra Santos",
+                "Quero um bilhete para Santos",
+                "Eu quero um bilhete para Santos",
+                "Quero um bilhete pra Santos",
+                "Eu quero um bilhete pra Santos",
+                "Um bilhete para Santos, por favor",
+                "Um bilhete pra Santos por favor",
+                "Por favor um bilhete para Santos",
+                "Por favor um bilhete pra Santos",
+                "Vou para Santos",
+                "Eu vou para Santos",
+                "Vou pra Santos",
+                "Vou a Santos",
+                "Eu vou pra Santos",
+                "Eu vou a Santos",
+                "Eu gostaria de uma passagem para Santos",
+                "Eu gostaria duma passagem para Santos",
+                "Eu gostaria de uma passagem pra Santos",
+                "Eu gostaria duma passagem pra Santos",
+                "Para Santos, por favor",
+                "Pra Santos por favor",
+                "Por favor para Santos",
+                "Por favor pra Santos"
+              ],
+              "requiredConcepts": [
+                [
+                  "Santos"
+                ]
+              ],
+              "refusedConcepts": [
+                "não vou"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Só ida ou ida e volta?",
+          "clipId": "pt.clip.ix_cp_estacao_1",
+          "rephraseText": "O senhor quer também a volta?",
+          "rephraseClipId": "pt.clip.ix_cp_estacao_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy nói bạn muốn vé khứ hồi.",
+            "en": "Say you want a return ticket."
+          },
+          "expected": [
+            {
+              "intent": "return",
+              "acceptedVariants": [
+                "Ida e volta, por favor",
+                "Por favor ida e volta",
+                "Ida e volta",
+                "Quero ida e volta",
+                "Eu quero ida e volta",
+                "De ida e volta",
+                "Sim, ida e volta",
+                "Sim, quero a volta também",
+                "Sim eu quero a volta também"
+              ],
+              "requiredConcepts": [
+                [
+                  "ida e volta",
+                  "a volta também",
+                  "volta também",
+                  "também a volta"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero ida e volta"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "O senhor quer também a volta?",
+          "clipId": "pt.clip.ix_cp_estacao_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy nói bạn muốn vé khứ hồi.",
+            "en": "Say you want a return ticket."
+          },
+          "expected": [
+            {
+              "intent": "return",
+              "acceptedVariants": [
+                "Ida e volta, por favor",
+                "Por favor ida e volta",
+                "Ida e volta",
+                "Quero ida e volta",
+                "Eu quero ida e volta",
+                "De ida e volta",
+                "Sim, ida e volta",
+                "Sim, quero a volta também",
+                "Sim eu quero a volta também"
+              ],
+              "requiredConcepts": [
+                [
+                  "ida e volta",
+                  "a volta também",
+                  "volta também",
+                  "também a volta"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero ida e volta"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "São trinta reais.",
+          "clipId": "pt.clip.ix_cp_estacao_2",
+          "rephraseText": "Custa trinta reais.",
+          "rephraseClipId": "pt.clip.ix_cp_estacao_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": {
+            "vi": "Hãy hỏi tàu chạy lúc mấy giờ.",
+            "en": "Ask what time the train leaves."
+          },
+          "expected": [
+            {
+              "intent": "time",
+              "acceptedVariants": [
+                "A que horas sai o trem",
+                "Que horas sai o trem",
+                "Quando sai o trem",
+                "O trem sai a que horas",
+                "A que horas parte o trem"
+              ],
+              "requiredConcepts": [
+                [
+                  "que horas",
+                  "quando",
+                  "horário"
+                ],
+                [
+                  "trem",
+                  "sai",
+                  "parte",
+                  "comboio"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "Custa trinta reais.",
+          "clipId": "pt.clip.ix_cp_estacao_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": {
+            "vi": "Hãy hỏi tàu chạy lúc mấy giờ.",
+            "en": "Ask what time the train leaves."
+          },
+          "expected": [
+            {
+              "intent": "time",
+              "acceptedVariants": [
+                "A que horas sai o trem",
+                "Que horas sai o trem",
+                "Quando sai o trem",
+                "O trem sai a que horas",
+                "A que horas parte o trem"
+              ],
+              "requiredConcepts": [
+                [
+                  "que horas",
+                  "quando",
+                  "horário"
+                ],
+                [
+                  "trem",
+                  "sai",
+                  "parte",
+                  "comboio"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "O trem sai às dez e meia. Boa viagem!",
+          "clipId": "pt.clip.ix_cp_estacao_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cap_vizinho",
+      "title": {
+        "vi": "Người hàng xóm mới",
+        "en": "A new neighbour"
+      },
+      "goal": {
+        "vi": "Làm quen với người hàng xóm mới.",
+        "en": "Get to know a new neighbour."
+      },
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Tudo bem. Tchau!",
+          "clipId": "pt.clip.ix_cap_vizinho_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Bom dia! Eu moro no primeiro andar. Qual é o seu nome?",
+          "clipId": "pt.clip.ix_cap_vizinho_0",
+          "rephraseText": "Como você se chama?",
+          "rephraseClipId": "pt.clip.ix_cap_vizinho_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Bạn là Minh. Hãy nói tên của bạn.",
+            "en": "You are Minh. Say your name."
+          },
+          "expected": [
+            {
+              "intent": "name",
+              "acceptedVariants": [
+                "Meu nome é Minh",
+                "O meu nome é Minh",
+                "Me chamo Minh",
+                "Eu me chamo Minh",
+                "Chamo-me Minh",
+                "Sou Minh",
+                "Eu sou Minh",
+                "Eu sou o Minh",
+                "Sou o Minh",
+                "Eu sou a Minh",
+                "Sou a Minh",
+                "Oi, eu sou Minh",
+                "Oi sou Minh",
+                "Muito prazer, eu sou Minh",
+                "Minh",
+                "O Minh"
+              ],
+              "requiredConcepts": [
+                [
+                  "Minh"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Como você se chama?",
+          "clipId": "pt.clip.ix_cap_vizinho_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Bạn là Minh. Hãy nói tên của bạn.",
+            "en": "You are Minh. Say your name."
+          },
+          "expected": [
+            {
+              "intent": "name",
+              "acceptedVariants": [
+                "Meu nome é Minh",
+                "O meu nome é Minh",
+                "Me chamo Minh",
+                "Eu me chamo Minh",
+                "Chamo-me Minh",
+                "Sou Minh",
+                "Eu sou Minh",
+                "Eu sou o Minh",
+                "Sou o Minh",
+                "Eu sou a Minh",
+                "Sou a Minh",
+                "Oi, eu sou Minh",
+                "Oi sou Minh",
+                "Muito prazer, eu sou Minh",
+                "Minh",
+                "O Minh"
+              ],
+              "requiredConcepts": [
+                [
+                  "Minh"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Muito prazer! Onde você trabalha?",
+          "clipId": "pt.clip.ix_cap_vizinho_1",
+          "rephraseText": "Qual é o seu trabalho?",
+          "rephraseClipId": "pt.clip.ix_cap_vizinho_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy nói bạn làm việc ở bệnh viện.",
+            "en": "Say you work in a hospital."
+          },
+          "expected": [
+            {
+              "intent": "job",
+              "acceptedVariants": [
+                "Eu trabalho num hospital",
+                "Trabalho num hospital",
+                "Eu trabalho em um hospital",
+                "Trabalho em um hospital",
+                "Trabalho no hospital",
+                "Eu trabalho no hospital",
+                "No hospital",
+                "Num hospital",
+                "Em um hospital",
+                "Sou médico no hospital",
+                "Eu sou médico no hospital",
+                "Sou médica no hospital",
+                "Eu sou médica no hospital"
+              ],
+              "requiredConcepts": [
+                [
+                  "hospital"
+                ]
+              ],
+              "refusedConcepts": [
+                "não trabalho"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Qual é o seu trabalho?",
+          "clipId": "pt.clip.ix_cap_vizinho_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy nói bạn làm việc ở bệnh viện.",
+            "en": "Say you work in a hospital."
+          },
+          "expected": [
+            {
+              "intent": "job",
+              "acceptedVariants": [
+                "Eu trabalho num hospital",
+                "Trabalho num hospital",
+                "Eu trabalho em um hospital",
+                "Trabalho em um hospital",
+                "Trabalho no hospital",
+                "Eu trabalho no hospital",
+                "No hospital",
+                "Num hospital",
+                "Em um hospital",
+                "Sou médico no hospital",
+                "Eu sou médico no hospital",
+                "Sou médica no hospital",
+                "Eu sou médica no hospital"
+              ],
+              "requiredConcepts": [
+                [
+                  "hospital"
+                ]
+              ],
+              "refusedConcepts": [
+                "não trabalho"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Que interessante! Até logo!",
+          "clipId": "pt.clip.ix_cap_vizinho_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cap_telefone",
+      "title": {
+        "vi": "Gọi cho bạn",
+        "en": "Calling a friend"
+      },
+      "goal": {
+        "vi": "Gọi điện cho Sara và hẹn gặp ngày mai.",
+        "en": "Call Sara and arrange to meet tomorrow."
+      },
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Tudo bem. Tchau!",
+          "clipId": "pt.clip.ix_cap_telefone_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Alô! Quem fala?",
+          "clipId": "pt.clip.ix_cap_telefone_0",
+          "rephraseText": "Alô! Quem é?",
+          "rephraseClipId": "pt.clip.ix_cap_telefone_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Bạn là Lan. Hãy nói tên của bạn.",
+            "en": "You are Lan. Say who is calling."
+          },
+          "expected": [
+            {
+              "intent": "name",
+              "acceptedVariants": [
+                "Oi, aqui é a Lan",
+                "Oi aqui é Lan",
+                "É a Lan",
+                "É Lan",
+                "Aqui é a Lan",
+                "Aqui é Lan",
+                "Oi, Sara, é a Lan",
+                "Oi Sara é Lan",
+                "Meu nome é Lan",
+                "O meu nome é Lan",
+                "Me chamo Lan",
+                "Eu me chamo Lan",
+                "Chamo-me Lan",
+                "Sou Lan",
+                "Eu sou Lan",
+                "Eu sou o Lan",
+                "Sou o Lan",
+                "Eu sou a Lan",
+                "Sou a Lan",
+                "Oi, eu sou Lan",
+                "Oi sou Lan",
+                "Muito prazer, eu sou Lan",
+                "Lan",
+                "A Lan"
+              ],
+              "requiredConcepts": [
+                [
+                  "Lan"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Alô! Quem é?",
+          "clipId": "pt.clip.ix_cap_telefone_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Bạn là Lan. Hãy nói tên của bạn.",
+            "en": "You are Lan. Say who is calling."
+          },
+          "expected": [
+            {
+              "intent": "name",
+              "acceptedVariants": [
+                "Oi, aqui é a Lan",
+                "Oi aqui é Lan",
+                "É a Lan",
+                "É Lan",
+                "Aqui é a Lan",
+                "Aqui é Lan",
+                "Oi, Sara, é a Lan",
+                "Oi Sara é Lan",
+                "Meu nome é Lan",
+                "O meu nome é Lan",
+                "Me chamo Lan",
+                "Eu me chamo Lan",
+                "Chamo-me Lan",
+                "Sou Lan",
+                "Eu sou Lan",
+                "Eu sou o Lan",
+                "Sou o Lan",
+                "Eu sou a Lan",
+                "Sou a Lan",
+                "Oi, eu sou Lan",
+                "Oi sou Lan",
+                "Muito prazer, eu sou Lan",
+                "Lan",
+                "A Lan"
+              ],
+              "requiredConcepts": [
+                [
+                  "Lan"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Oi, Lan! Você tem tempo amanhã?",
+          "clipId": "pt.clip.ix_cap_telefone_1",
+          "rephraseText": "Você está livre amanhã?",
+          "rephraseClipId": "pt.clip.ix_cap_telefone_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy nói có, ngày mai bạn rảnh.",
+            "en": "Say yes, you are free tomorrow."
+          },
+          "expected": [
+            {
+              "intent": "free",
+              "acceptedVariants": [
+                "Sim, amanhã eu tenho tempo",
+                "Sim amanhã tenho tempo",
+                "Sim, tenho tempo",
+                "Sim eu tenho tempo",
+                "Tenho, sim",
+                "Eu tenho sim",
+                "Sim, estou livre",
+                "Sim eu estou livre",
+                "Sim tô livre",
+                "Sim eu tô livre",
+                "Sim, amanhã estou livre",
+                "Sim amanhã eu estou livre",
+                "Sim amanhã tô livre",
+                "Sim amanhã eu tô livre",
+                "Sim"
+              ],
+              "requiredConcepts": [
+                [
+                  "sim",
+                  "tenho tempo",
+                  "tenho sim",
+                  "estou livre",
+                  "claro",
+                  "posso"
+                ]
+              ],
+              "refusedConcepts": [
+                "não tenho",
+                "não estou",
+                "não posso"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Você está livre amanhã?",
+          "clipId": "pt.clip.ix_cap_telefone_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy nói có, ngày mai bạn rảnh.",
+            "en": "Say yes, you are free tomorrow."
+          },
+          "expected": [
+            {
+              "intent": "free",
+              "acceptedVariants": [
+                "Sim, amanhã eu tenho tempo",
+                "Sim amanhã tenho tempo",
+                "Sim, tenho tempo",
+                "Sim eu tenho tempo",
+                "Tenho, sim",
+                "Eu tenho sim",
+                "Sim, estou livre",
+                "Sim eu estou livre",
+                "Sim tô livre",
+                "Sim eu tô livre",
+                "Sim, amanhã estou livre",
+                "Sim amanhã eu estou livre",
+                "Sim amanhã tô livre",
+                "Sim amanhã eu tô livre",
+                "Sim"
+              ],
+              "requiredConcepts": [
+                [
+                  "sim",
+                  "tenho tempo",
+                  "tenho sim",
+                  "estou livre",
+                  "claro",
+                  "posso"
+                ]
+              ],
+              "refusedConcepts": [
+                "não tenho",
+                "não estou",
+                "não posso"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Ótimo! Até amanhã!",
+          "clipId": "pt.clip.ix_cap_telefone_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cap_parque",
+      "title": {
+        "vi": "Ở công viên",
+        "en": "In the park"
+      },
+      "goal": {
+        "vi": "Nói chuyện ngắn về sở thích.",
+        "en": "Chat briefly about what you like."
+      },
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Tudo bem, outro dia!",
+          "clipId": "pt.clip.ix_cap_parque_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "O que você gosta de fazer no fim de semana?",
+          "clipId": "pt.clip.ix_cap_parque_0",
+          "rephraseText": "O que você faz no domingo?",
+          "rephraseClipId": "pt.clip.ix_cap_parque_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Hãy nói bạn thích đọc sách.",
+            "en": "Say you like reading."
+          },
+          "expected": [
+            {
+              "intent": "hobby",
+              "acceptedVariants": [
+                "Eu gosto de ler",
+                "Gosto de ler",
+                "Gosto muito de ler",
+                "Eu gosto muito de ler",
+                "Eu leio",
+                "Leio",
+                "Eu adoro ler",
+                "Adoro ler",
+                "Gosto de ler livros",
+                "Eu gosto de ler livros",
+                "Eu leio um livro",
+                "Leio um livro",
+                "Ler"
+              ],
+              "requiredConcepts": [
+                [
+                  "ler",
+                  "leio",
+                  "lendo",
+                  "leitura"
+                ]
+              ],
+              "refusedConcepts": [
+                "não gosto",
+                "não leio"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "O que você faz no domingo?",
+          "clipId": "pt.clip.ix_cap_parque_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Hãy nói bạn thích đọc sách.",
+            "en": "Say you like reading."
+          },
+          "expected": [
+            {
+              "intent": "hobby",
+              "acceptedVariants": [
+                "Eu gosto de ler",
+                "Gosto de ler",
+                "Gosto muito de ler",
+                "Eu gosto muito de ler",
+                "Eu leio",
+                "Leio",
+                "Eu adoro ler",
+                "Adoro ler",
+                "Gosto de ler livros",
+                "Eu gosto de ler livros",
+                "Eu leio um livro",
+                "Leio um livro",
+                "Ler"
+              ],
+              "requiredConcepts": [
+                [
+                  "ler",
+                  "leio",
+                  "lendo",
+                  "leitura"
+                ]
+              ],
+              "refusedConcepts": [
+                "não gosto",
+                "não leio"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Eu também! Vamos tomar um suco?",
+          "clipId": "pt.clip.ix_cap_parque_1",
+          "rephraseText": "Você quer um suco?",
+          "rephraseClipId": "pt.clip.ix_cap_parque_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy nhận lời.",
+            "en": "Accept."
+          },
+          "expected": [
+            {
+              "intent": "yes",
+              "acceptedVariants": [
+                "Sim, vamos",
+                "Vamos",
+                "Sim, claro",
+                "Quero, sim",
+                "Eu quero sim",
+                "Claro",
+                "Sim, com prazer",
+                "Sim, obrigado",
+                "Sim obrigada"
+              ],
+              "requiredConcepts": [
+                [
+                  "sim",
+                  "quero",
+                  "claro",
+                  "com certeza",
+                  "vamos",
+                  "com prazer",
+                  "posso",
+                  "pode ser",
+                  "aceito",
+                  "adoraria",
+                  "está bem",
+                  "tá bom",
+                  "ótimo",
+                  "legal"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero",
+                "não posso",
+                "não vamos"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Você quer um suco?",
+          "clipId": "pt.clip.ix_cap_parque_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy nhận lời.",
+            "en": "Accept."
+          },
+          "expected": [
+            {
+              "intent": "yes",
+              "acceptedVariants": [
+                "Sim, vamos",
+                "Vamos",
+                "Sim, claro",
+                "Quero, sim",
+                "Eu quero sim",
+                "Claro",
+                "Sim, com prazer",
+                "Sim, obrigado",
+                "Sim obrigada"
+              ],
+              "requiredConcepts": [
+                [
+                  "sim",
+                  "quero",
+                  "claro",
+                  "com certeza",
+                  "vamos",
+                  "com prazer",
+                  "posso",
+                  "pode ser",
+                  "aceito",
+                  "adoraria",
+                  "está bem",
+                  "tá bom",
+                  "ótimo",
+                  "legal"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero",
+                "não posso",
+                "não vamos"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Então vamos!",
+          "clipId": "pt.clip.ix_cap_parque_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.scenario.cap_aula",
+      "title": {
+        "vi": "Trước giờ học",
+        "en": "Before class"
+      },
+      "goal": {
+        "vi": "Nói chuyện với bạn cùng lớp.",
+        "en": "Talk to a classmate."
+      },
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "pt.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "A aula já vai começar!",
+          "clipId": "pt.clip.ix_cap_aula_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Oi! Tudo bem?",
+          "clipId": "pt.clip.ix_cap_aula_0",
+          "rephraseText": "Oi! Como vai?",
+          "rephraseClipId": "pt.clip.ix_cap_aula_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": {
+            "vi": "Hãy trả lời là bạn khỏe rồi hỏi lại.",
+            "en": "Say you are fine and ask back."
+          },
+          "expected": [
+            {
+              "intent": "fine",
+              "acceptedVariants": [
+                "Tudo bem, e você",
+                "Tudo bem e tu",
+                "Tudo bem, e com você",
+                "Estou bem, e você",
+                "Eu estou bem e você",
+                "Tô bem e você",
+                "Estou bem e tu",
+                "Eu tô bem e você",
+                "Eu estou bem e tu",
+                "Tô bem e tu",
+                "Eu tô bem e tu",
+                "Tudo bom, e você",
+                "Tudo bom e tu",
+                "Tudo, e você",
+                "Tudo e tu",
+                "Bem, e você",
+                "Bem e tu",
+                "Oi, tudo bem, e você",
+                "Oi tudo bem e tu",
+                "Vou bem, e você",
+                "Eu vou bem e você",
+                "Vou bem e tu",
+                "Eu vou bem e tu"
+              ],
+              "requiredConcepts": [
+                [
+                  "bem",
+                  "bom",
+                  "tudo",
+                  "ótimo",
+                  "ótima"
+                ],
+                [
+                  "e você",
+                  "e com você",
+                  "e contigo",
+                  "e tu",
+                  "e aí"
+                ]
+              ],
+              "refusedConcepts": [
+                "não estou bem",
+                "tudo mal"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Oi! Como vai?",
+          "clipId": "pt.clip.ix_cap_aula_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": {
+            "vi": "Hãy trả lời là bạn khỏe rồi hỏi lại.",
+            "en": "Say you are fine and ask back."
+          },
+          "expected": [
+            {
+              "intent": "fine",
+              "acceptedVariants": [
+                "Tudo bem, e você",
+                "Tudo bem e tu",
+                "Tudo bem, e com você",
+                "Estou bem, e você",
+                "Eu estou bem e você",
+                "Tô bem e você",
+                "Estou bem e tu",
+                "Eu tô bem e você",
+                "Eu estou bem e tu",
+                "Tô bem e tu",
+                "Eu tô bem e tu",
+                "Tudo bom, e você",
+                "Tudo bom e tu",
+                "Tudo, e você",
+                "Tudo e tu",
+                "Bem, e você",
+                "Bem e tu",
+                "Oi, tudo bem, e você",
+                "Oi tudo bem e tu",
+                "Vou bem, e você",
+                "Eu vou bem e você",
+                "Vou bem e tu",
+                "Eu vou bem e tu"
+              ],
+              "requiredConcepts": [
+                [
+                  "bem",
+                  "bom",
+                  "tudo",
+                  "ótimo",
+                  "ótima"
+                ],
+                [
+                  "e você",
+                  "e com você",
+                  "e contigo",
+                  "e tu",
+                  "e aí"
+                ]
+              ],
+              "refusedConcepts": [
+                "não estou bem",
+                "tudo mal"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Tudo bem! Você fala inglês?",
+          "clipId": "pt.clip.ix_cap_aula_1",
+          "rephraseText": "Você sabe falar inglês?",
+          "rephraseClipId": "pt.clip.ix_cap_aula_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": {
+            "vi": "Hãy nói bạn nói được một ít tiếng Anh.",
+            "en": "Say you speak a little English."
+          },
+          "expected": [
+            {
+              "intent": "english",
+              "acceptedVariants": [
+                "Falo um pouco",
+                "Eu falo um pouco",
+                "Eu falo um pouco de inglês",
+                "Falo um pouco de inglês",
+                "Sim, um pouco",
+                "Um pouco",
+                "Só um pouco",
+                "Falo pouco",
+                "Eu falo pouco"
+              ],
+              "requiredConcepts": [
+                [
+                  "pouco",
+                  "pouquinho"
+                ]
+              ],
+              "refusedConcepts": [
+                "não falo"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Você sabe falar inglês?",
+          "clipId": "pt.clip.ix_cap_aula_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": {
+            "vi": "Hãy nói bạn nói được một ít tiếng Anh.",
+            "en": "Say you speak a little English."
+          },
+          "expected": [
+            {
+              "intent": "english",
+              "acceptedVariants": [
+                "Falo um pouco",
+                "Eu falo um pouco",
+                "Eu falo um pouco de inglês",
+                "Falo um pouco de inglês",
+                "Sim, um pouco",
+                "Um pouco",
+                "Só um pouco",
+                "Falo pouco",
+                "Eu falo pouco"
+              ],
+              "requiredConcepts": [
+                [
+                  "pouco",
+                  "pouquinho"
+                ]
+              ],
+              "refusedConcepts": [
+                "não falo"
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Eu também. Vamos entrar!",
+          "clipId": "pt.clip.ix_cap_aula_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true,
+      "sourceRef": "original-project"
     }
   ]
 }

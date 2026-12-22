@@ -1882,6 +1882,1050 @@
       "allowedAttempts": 2,
       "reserved": false,
       "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_evening",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Bạn bước vào nhà hàng lúc tám giờ tối. Hãy chào người phục vụ.",
+          "en": "You walk into a restaurant at eight in the evening. Greet the waiter."
+        }
+      },
+      "target": "Boa noite!",
+      "acceptedVariants": [
+        "Boa noite",
+        "Oi, boa noite",
+        "Olá, boa noite",
+        "Boa noite, tudo bem",
+        "Oi, tudo bem",
+        "Boa noite, senhor",
+        "Boa noite, senhora"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "pt:w:boa-noite",
+        "pt:w:bom",
+        "pt:w:noite"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_thanks",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Một người lạ giữ cửa cho bạn. Hãy cảm ơn.",
+          "en": "A stranger holds the door for you. Say thank you."
+        }
+      },
+      "target": "Obrigado!",
+      "acceptedVariants": [
+        "Obrigado",
+        "Obrigada",
+        "Muito obrigado",
+        "Muito obrigada",
+        "Obrigado, senhor",
+        "Obrigado, senhora",
+        "Valeu",
+        "Obrigado, você é muito gentil"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "pt:w:obrigado"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_water",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Trong quán, hãy lịch sự xin một cốc nước.",
+          "en": "In a café, politely ask for a glass of water."
+        }
+      },
+      "target": "Um copo de água, por favor.",
+      "acceptedVariants": [
+        "Um copo de água, por favor",
+        "Um copo d'água, por favor",
+        "Uma água, por favor",
+        "Água, por favor",
+        "Quero um copo de água, por favor",
+        "Eu quero um copo de água, por favor",
+        "Eu gostaria de um copo de água, por favor",
+        "Por favor, um copo de água",
+        "Você pode me dar um copo de água, por favor",
+        "Me dá um copo de água, por favor"
+      ],
+      "requiredConcepts": [
+        [
+          "água",
+          "d'água"
+        ],
+        [
+          "por favor",
+          "gostaria",
+          "queria",
+          "pode me"
+        ]
+      ],
+      "refusedConcepts": [
+        "não quero"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "pt:w:agua",
+        "pt:w:copo",
+        "pt:w:de",
+        "pt:w:por",
+        "pt:w:por-favor",
+        "pt:w:um"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_name",
+      "taskFamily": "self_introduction",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Bạn là Lan. Hãy nói tên của bạn.",
+          "en": "You are Lan. Say your name."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Tên",
+              "en": "Name"
+            },
+            "value": "Lan"
+          }
+        ]
+      },
+      "target": "Meu nome é Lan.",
+      "acceptedVariants": [
+        "Meu nome é Lan",
+        "Me chamo Lan",
+        "Eu me chamo Lan",
+        "Eu sou a Lan",
+        "Eu sou o Lan",
+        "Sou a Lan",
+        "Sou o Lan",
+        "Eu sou Lan",
+        "Sou Lan",
+        "O meu nome é Lan",
+        "Chamo-me Lan"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "pt:w:meu",
+        "pt:w:meu-nome-e",
+        "pt:w:nome",
+        "pt:w:ser"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_live",
+      "taskFamily": "self_introduction",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói bạn đang sống ở thành phố nào.",
+          "en": "Say which city you live in."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Thành phố",
+              "en": "City"
+            },
+            "value": "Santos"
+          }
+        ]
+      },
+      "target": "Eu moro em Santos.",
+      "acceptedVariants": [
+        "Eu moro em Santos",
+        "Moro em Santos",
+        "Eu vivo em Santos",
+        "Vivo em Santos",
+        "Em Santos",
+        "Estou morando em Santos",
+        "Agora moro em Santos",
+        "Moro na cidade de Santos"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "pt:w:em",
+        "pt:w:eu",
+        "pt:w:morar"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_job",
+      "taskFamily": "self_introduction",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói nghề của bạn.",
+          "en": "Say what your job is."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Nghề",
+              "en": "Job"
+            },
+            "value": "giáo viên"
+          }
+        ]
+      },
+      "target": "Eu sou professora.",
+      "acceptedVariants": [
+        "Eu sou professora",
+        "Sou professora",
+        "Eu sou professor",
+        "Sou professor",
+        "Professora",
+        "Professor",
+        "Trabalho como professora",
+        "Trabalho como professor",
+        "Eu trabalho como professora",
+        "Eu trabalho como professor",
+        "Eu sou uma professora",
+        "Eu sou um professor"
+      ],
+      "requiredConcepts": [
+        [
+          "professora",
+          "professor"
+        ]
+      ],
+      "refusedConcepts": [
+        "não sou"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "pt:w:eu",
+        "pt:w:eu-sou",
+        "pt:w:professora",
+        "pt:w:ser"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_time",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Có người hỏi giờ. Hãy nói giờ.",
+          "en": "Somebody asks the time. Say it."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Giờ",
+              "en": "Time"
+            },
+            "value": "9:00"
+          }
+        ]
+      },
+      "target": "São nove horas.",
+      "acceptedVariants": [
+        "São nove horas",
+        "São nove",
+        "Nove horas",
+        "Nove",
+        "São nove em ponto",
+        "Agora são nove horas",
+        "São nove da manhã",
+        "São nove da noite",
+        "São nove horas da manhã",
+        "São nove horas da noite"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:hora",
+        "pt:w:nove",
+        "pt:w:ser"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_price",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Khách hỏi giá cái áo. Hãy trả lời.",
+          "en": "A customer asks the price of the shirt. Answer."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Giá",
+              "en": "Price"
+            },
+            "value": "R$ 60,00"
+          }
+        ]
+      },
+      "target": "Custa sessenta reais.",
+      "acceptedVariants": [
+        "Custa sessenta reais",
+        "Sessenta reais",
+        "São sessenta reais",
+        "É sessenta reais",
+        "Ela custa sessenta reais",
+        "A camisa custa sessenta reais",
+        "A camisa é sessenta reais",
+        "A camiseta custa sessenta reais",
+        "A blusa custa sessenta reais",
+        "Sessenta"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:custar",
+        "pt:w:real",
+        "pt:w:sessenta"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_family",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói bạn có mấy anh em trai.",
+          "en": "Say how many brothers you have."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Anh em trai",
+              "en": "Brothers"
+            },
+            "value": "3"
+          }
+        ]
+      },
+      "target": "Eu tenho três irmãos.",
+      "acceptedVariants": [
+        "Eu tenho três irmãos",
+        "Tenho três irmãos",
+        "Três irmãos",
+        "Três",
+        "Tenho três",
+        "São três irmãos"
+      ],
+      "requiredConcepts": [
+        [
+          "três irmãos"
+        ]
+      ],
+      "refusedConcepts": [
+        "não tenho"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:eu",
+        "pt:w:irmao",
+        "pt:w:ter",
+        "pt:w:tres"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_dog",
+      "taskFamily": "description",
+      "elicitationType": "picture_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói con chó trong hình màu nâu và rất nhỏ.",
+          "en": "Say that the dog in the picture is brown and very small."
+        },
+        "cueEmoji": "🐕"
+      },
+      "target": "O cachorro é marrom e muito pequeno.",
+      "acceptedVariants": [
+        "O cachorro é marrom e muito pequeno",
+        "O cachorro é muito pequeno e marrom",
+        "É um cachorro marrom e muito pequeno",
+        "É um cachorro marrom muito pequeno",
+        "O cão é marrom e muito pequeno",
+        "O cachorro marrom é muito pequeno",
+        "O cachorrinho é marrom e muito pequeno",
+        "Esse cachorro é marrom e muito pequeno",
+        "Este cachorro é marrom e muito pequeno"
+      ],
+      "requiredConcepts": [
+        [
+          "cachorro",
+          "cachorrinho",
+          "cão"
+        ],
+        [
+          "marrom",
+          "castanho"
+        ],
+        [
+          "pequeno",
+          "pequenininho",
+          "pequenino"
+        ]
+      ],
+      "refusedConcepts": [
+        "não é"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "pt:w:cachorro",
+        "pt:w:e",
+        "pt:w:marrom",
+        "pt:w:muito",
+        "pt:w:o",
+        "pt:w:pequeno",
+        "pt:w:ser"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_city",
+      "taskFamily": "description",
+      "elicitationType": "picture_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói thành phố trong hình to và đẹp.",
+          "en": "Say that the city in the picture is big and beautiful."
+        },
+        "cueEmoji": "🏙️"
+      },
+      "target": "A cidade é grande e bonita.",
+      "acceptedVariants": [
+        "A cidade é grande e bonita",
+        "É uma cidade grande e bonita",
+        "A cidade é bonita e grande",
+        "É uma cidade bonita e grande",
+        "Esta cidade é grande e bonita",
+        "Essa cidade é grande e bonita",
+        "A cidade é grande e linda"
+      ],
+      "requiredConcepts": [
+        [
+          "cidade"
+        ],
+        [
+          "grande",
+          "enorme"
+        ],
+        [
+          "bonita",
+          "linda",
+          "bela"
+        ]
+      ],
+      "refusedConcepts": [
+        "não é"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:bonito",
+        "pt:w:cidade",
+        "pt:w:e",
+        "pt:w:grande",
+        "pt:w:ser"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cp4_tree",
+      "taskFamily": "description",
+      "elicitationType": "picture_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói cái cây trong hình cao và xanh.",
+          "en": "Say that the tree in the picture is tall and green."
+        },
+        "cueEmoji": "🌳"
+      },
+      "target": "A árvore é alta e verde.",
+      "acceptedVariants": [
+        "A árvore é alta e verde",
+        "É uma árvore alta e verde",
+        "A árvore é verde e alta",
+        "Esta árvore é alta e verde",
+        "Essa árvore é alta e verde",
+        "A árvore é muito alta e verde"
+      ],
+      "requiredConcepts": [
+        [
+          "árvore"
+        ],
+        [
+          "alta",
+          "grande"
+        ],
+        [
+          "verde"
+        ]
+      ],
+      "refusedConcepts": [
+        "não é"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "pt:w:a",
+        "pt:w:alto",
+        "pt:w:arvore",
+        "pt:w:e",
+        "pt:w:ser",
+        "pt:w:verde"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cap_time",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Có người hỏi giờ. Hãy nói giờ.",
+          "en": "Somebody asks the time. Say it."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Giờ",
+              "en": "Time"
+            },
+            "value": "10:00"
+          }
+        ]
+      },
+      "target": "São dez horas.",
+      "acceptedVariants": [
+        "São dez horas",
+        "São dez",
+        "Dez horas",
+        "Dez",
+        "São dez em ponto",
+        "Agora são dez horas",
+        "São dez da manhã",
+        "São dez da noite",
+        "São dez horas da manhã",
+        "São dez horas da noite"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:dez",
+        "pt:w:hora",
+        "pt:w:ser"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cap_price",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Khách hỏi giá cuốn sách. Hãy trả lời.",
+          "en": "A customer asks the price of the book. Answer."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Giá",
+              "en": "Price"
+            },
+            "value": "R$ 40,00"
+          }
+        ]
+      },
+      "target": "O livro custa quarenta reais.",
+      "acceptedVariants": [
+        "O livro custa quarenta reais",
+        "Custa quarenta reais",
+        "Quarenta reais",
+        "São quarenta reais",
+        "É quarenta reais",
+        "Ele custa quarenta reais",
+        "O livro é quarenta reais",
+        "Quarenta"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:custar",
+        "pt:w:livro",
+        "pt:w:o",
+        "pt:w:quarenta",
+        "pt:w:real"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cap_sisters",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói bạn có mấy chị em gái.",
+          "en": "Say how many sisters you have."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Chị em gái",
+              "en": "Sisters"
+            },
+            "value": "2"
+          }
+        ]
+      },
+      "target": "Eu tenho duas irmãs.",
+      "acceptedVariants": [
+        "Eu tenho duas irmãs",
+        "Tenho duas irmãs",
+        "Duas irmãs",
+        "Duas",
+        "Tenho duas",
+        "São duas irmãs"
+      ],
+      "requiredConcepts": [
+        [
+          "duas irmãs"
+        ]
+      ],
+      "refusedConcepts": [
+        "não tenho"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:duas",
+        "pt:w:eu",
+        "pt:w:irma",
+        "pt:w:ter"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.cap_day",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói hôm nay là thứ mấy.",
+          "en": "Say what day it is today."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Hôm nay",
+              "en": "Today"
+            },
+            "value": "thứ Năm"
+          }
+        ]
+      },
+      "target": "Hoje é quinta-feira.",
+      "acceptedVariants": [
+        "Hoje é quinta-feira",
+        "Quinta-feira",
+        "É quinta-feira",
+        "Hoje é quinta",
+        "Quinta",
+        "É quinta"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:hoje",
+        "pt:w:quinta-feira",
+        "pt:w:ser"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.pl_shop",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Buổi chiều, bạn bước vào một cửa hàng nhỏ. Hãy chào người bán.",
+          "en": "In the afternoon you walk into a small shop. Greet the seller."
+        }
+      },
+      "target": "Boa tarde!",
+      "acceptedVariants": [
+        "Boa tarde",
+        "Oi, boa tarde",
+        "Olá, boa tarde",
+        "Boa tarde, tudo bem",
+        "Oi, tudo bem",
+        "Olá",
+        "Oi"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "pt:w:boa-tarde",
+        "pt:w:bom"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.pl_bye",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Bạn rời văn phòng. Hãy chào tạm biệt đồng nghiệp.",
+          "en": "You are leaving the office. Say goodbye to your colleagues."
+        }
+      },
+      "target": "Tchau!",
+      "acceptedVariants": [
+        "Tchau",
+        "Tchau, até amanhã",
+        "Até amanhã",
+        "Até logo",
+        "Tchau, até logo",
+        "Até mais",
+        "Tchau, gente",
+        "Boa noite",
+        "Tchau, pessoal"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "pt:w:tchau"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.pl_apples",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Hãy nói có bao nhiêu quả táo.",
+          "en": "Say how many apples there are."
+        },
+        "cueEmoji": "🍎",
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Táo",
+              "en": "Apples"
+            },
+            "value": "3"
+          }
+        ]
+      },
+      "target": "Tem três maçãs.",
+      "acceptedVariants": [
+        "Tem três maçãs",
+        "Três maçãs",
+        "Há três maçãs",
+        "São três maçãs",
+        "Três",
+        "Tem três",
+        "Eu tenho três maçãs",
+        "Aqui tem três maçãs"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:maca",
+        "pt:w:ter",
+        "pt:w:tres"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
+    },
+    {
+      "id": "pt.speak.pl_time",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": {
+          "vi": "Có người hỏi giờ. Hãy nói giờ.",
+          "en": "Somebody asks the time. Say it."
+        },
+        "cueFacts": [
+          {
+            "label": {
+              "vi": "Giờ",
+              "en": "Time"
+            },
+            "value": "4:00"
+          }
+        ]
+      },
+      "target": "São quatro horas.",
+      "acceptedVariants": [
+        "São quatro horas",
+        "São quatro",
+        "Quatro horas",
+        "Quatro",
+        "São quatro em ponto",
+        "Agora são quatro horas",
+        "São quatro da tarde",
+        "São quatro horas da tarde",
+        "São quatro da manhã"
+      ],
+      "objectiveRefs": [
+        "pt.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "pt:w:hora",
+        "pt:w:quatro",
+        "pt:w:ser"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": null,
+      "recognitionLocale": "pt-BR",
+      "allowedAttempts": 2,
+      "reserved": true,
+      "sourceRef": "original-project"
     }
   ]
 }

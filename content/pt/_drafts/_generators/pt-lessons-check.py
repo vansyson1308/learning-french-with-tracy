@@ -17,9 +17,7 @@ D = f"{sys.argv[1]}/content/pt/_drafts"
 rows = lambda p: [json.loads(x) for x in open(f"{D}/{p}", encoding="utf-8") if x.strip()]
 IX = pt_text.Index(*pt_text.load(sys.argv[1]))
 A1 = [e["lexemeId"][5:] for e in json.load(open(f"{D}/staged/content/pt/lexicon/syllabus.json", encoding="utf-8"))["entries"]]
-CLIP = {c["id"]: " ".join(s["text"] for s in c["segments"]) for c in rows("listening/OUTPUT.jsonl")}
-READ = {r["id"]: " ".join(b["text"] for b in r["blocks"]) for r in rows("readings/OUTPUT.jsonl")}
-TALK = {s["id"]: " ".join(n.get("text", "") for n in s["nodes"].values()) + " " + " ".join(n["expected"][0]["acceptedVariants"][0] for n in s["nodes"].values() if n["kind"] == "learner") for s in rows("scenarios/OUTPUT.jsonl")}
+CLIP, READ, TALK = pt_text.layer_texts(rows("listening/OUTPUT.jsonl"), rows("readings/OUTPUT.jsonl"), rows("scenarios/OUTPUT.jsonl"))
 SURFACE = {}
 for s in A1:
     SURFACE.setdefault(pt_text.words(IX.lex[s]["surface"]) and IX.lex[s]["surface"].lower(), []).append(s)
@@ -28,33 +26,7 @@ for k in range(1, 7):
     taught.update(json.load(open(f"{D}/lessons/parts/s{k}.met.json", encoding="utf-8"))["taught"])
 
 
-def shown_and_text(e):
-    """The word forms the exercise shows with a meaning, and every Portuguese text the learner has to understand or make."""
-    t, pairs, text = e["type"], [], []
-    if t == "match":
-        pairs = [(p["target"], p["native"]) for p in e["pairs"]]
-        text = [p["target"] for p in e["pairs"]]
-    elif t == "select":
-        key = e["options"][e["correct"]]["text"]
-        pairs = [(e["prompt"], key)] if e["mode"] == "targetToNative" else [(key, e["prompt"])] if e["mode"] == "nativeToTarget" else []
-        text = [e["prompt"] if e["mode"] == "targetToNative" else key]
-    elif t == "articleSelect":
-        text = [e.get("audioTarget") or e["noun"]]
-    elif t in ("fillBlank", "conjugationCloze"):
-        text = [e["sentence"].replace("___", e["options"][e["correct"]] if t == "fillBlank" else e["answer"])]
-    elif t == "wordBank":
-        text = [" ".join(e["answer"]) if e["direction"] == "nativeToTarget" else e["prompt"]]
-    elif t in ("typeAnswer", "dictation"):
-        text = [e["answer"]]
-    elif t in ("speakRepetition", "speakProduction"):
-        text = [e["target"]]
-    elif t in ("guidedWriting", "simpleForm"):
-        text = e["modelAnswers"][:1]
-    else:
-        text = [CLIP.get(e.get("clipId"), ""), READ.get(e.get("readingId"), ""), TALK.get(e.get("scenarioId"), "")]
-    return pairs, " . ".join(text)
-
-
+shown_and_text = lambda e: pt_text.shown_and_text(e, CLIP, READ, TALK)
 where, before = {}, set()
 for r in lessons:
     before |= {s for s, l in taught.items() if r["lessonId"].endswith(l)}

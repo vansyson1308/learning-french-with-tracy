@@ -1,6 +1,6 @@
 # writing — ingest report (pt-vi)
 
-Records: 18 · schema-valid: 18 · failed: 0 · validator errors after merge: 0
+Records: 33 · schema-valid: 33 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -22,6 +22,21 @@ Records: 18 · schema-valid: 18 · failed: 0 · validator errors after merge: 0
 - ✅ line 16 `pt.write.r_hotel`
 - ✅ line 17 `pt.write.r_note`
 - ✅ line 18 `pt.write.r_clinic`
+- ✅ line 19 `pt.write.cp5_lan`
+- ✅ line 20 `pt.write.cp5_tuan`
+- ✅ line 21 `pt.write.cp5_mai`
+- ✅ line 22 `pt.write.cp5_music`
+- ✅ line 23 `pt.write.cp5_sister`
+- ✅ line 24 `pt.write.cp5_today`
+- ✅ line 25 `pt.write.cp5_note_train`
+- ✅ line 26 `pt.write.cp5_note_dinner`
+- ✅ line 27 `pt.write.cp5_note_shop`
+- ✅ line 28 `pt.write.cp5_form_library`
+- ✅ line 29 `pt.write.cp5_form_hotel`
+- ✅ line 30 `pt.write.cap_note_bus`
+- ✅ line 31 `pt.write.cap_note_market`
+- ✅ line 32 `pt.write.cap_note_cafe`
+- ✅ line 33 `pt.write.cap_note_ill`
 
 ## Validator errors (fix these records and ingest again)
 

@@ -1,6 +1,6 @@
 # listening — ingest report (pt-vi)
 
-Records: 145 · schema-valid: 145 · failed: 0 · validator errors after merge: 145
+Records: 234 · schema-valid: 234 · failed: 0 · validator errors after merge: 234
 
 ## Records
 
@@ -149,6 +149,95 @@ Records: 145 · schema-valid: 145 · failed: 0 · validator errors after merge: 
 - ✅ line 143 `pt.clip.uu_proximo`
 - ✅ line 144 `pt.clip.uv_jogo`
 - ✅ line 145 `pt.clip.uv_consulta`
+- ✅ line 146 `pt.clip.cp3_estacao`
+- ✅ line 147 `pt.clip.cp3_janela`
+- ✅ line 148 `pt.clip.cp3_ditado_semana`
+- ✅ line 149 `pt.clip.cp3_preco`
+- ✅ line 150 `pt.clip.cp3_curso`
+- ✅ line 151 `pt.clip.cp3_festa`
+- ✅ line 152 `pt.clip.cp3_trem`
+- ✅ line 153 `pt.clip.cp3_restaurante`
+- ✅ line 154 `pt.clip.cp3_livro`
+- ✅ line 155 `pt.clip.cp3_dlg_cha`
+- ✅ line 156 `pt.clip.cp3_dlg_morar`
+- ✅ line 157 `pt.clip.cp3_dlg_cinema`
+- ✅ line 158 `pt.clip.ix_cp_festa_miss`
+- ✅ line 159 `pt.clip.ix_cp_festa_0`
+- ✅ line 160 `pt.clip.ix_cp_festa_0_s`
+- ✅ line 161 `pt.clip.ix_cp_festa_1`
+- ✅ line 162 `pt.clip.ix_cp_festa_1_s`
+- ✅ line 163 `pt.clip.ix_cp_festa_2`
+- ✅ line 164 `pt.clip.ix_cp_festa_2_s`
+- ✅ line 165 `pt.clip.ix_cp_festa_end`
+- ✅ line 166 `pt.clip.ix_cp_colega_miss`
+- ✅ line 167 `pt.clip.ix_cp_colega_0`
+- ✅ line 168 `pt.clip.ix_cp_colega_0_s`
+- ✅ line 169 `pt.clip.ix_cp_colega_1`
+- ✅ line 170 `pt.clip.ix_cp_colega_1_s`
+- ✅ line 171 `pt.clip.ix_cp_colega_end`
+- ✅ line 172 `pt.clip.ix_cp_sabado_miss`
+- ✅ line 173 `pt.clip.ix_cp_sabado_0`
+- ✅ line 174 `pt.clip.ix_cp_sabado_0_s`
+- ✅ line 175 `pt.clip.ix_cp_sabado_1`
+- ✅ line 176 `pt.clip.ix_cp_sabado_1_s`
+- ✅ line 177 `pt.clip.ix_cp_sabado_2`
+- ✅ line 178 `pt.clip.ix_cp_sabado_2_s`
+- ✅ line 179 `pt.clip.ix_cp_sabado_end`
+- ✅ line 180 `pt.clip.ix_cp_loja_miss`
+- ✅ line 181 `pt.clip.ix_cp_loja_0`
+- ✅ line 182 `pt.clip.ix_cp_loja_0_s`
+- ✅ line 183 `pt.clip.ix_cp_loja_1`
+- ✅ line 184 `pt.clip.ix_cp_loja_1_s`
+- ✅ line 185 `pt.clip.ix_cp_loja_2`
+- ✅ line 186 `pt.clip.ix_cp_loja_2_s`
+- ✅ line 187 `pt.clip.ix_cp_loja_end`
+- ✅ line 188 `pt.clip.ix_cp_hotel_miss`
+- ✅ line 189 `pt.clip.ix_cp_hotel_0`
+- ✅ line 190 `pt.clip.ix_cp_hotel_0_s`
+- ✅ line 191 `pt.clip.ix_cp_hotel_1`
+- ✅ line 192 `pt.clip.ix_cp_hotel_1_s`
+- ✅ line 193 `pt.clip.ix_cp_hotel_2`
+- ✅ line 194 `pt.clip.ix_cp_hotel_2_s`
+- ✅ line 195 `pt.clip.ix_cp_hotel_end`
+- ✅ line 196 `pt.clip.ix_cp_estacao_miss`
+- ✅ line 197 `pt.clip.ix_cp_estacao_0`
+- ✅ line 198 `pt.clip.ix_cp_estacao_0_s`
+- ✅ line 199 `pt.clip.ix_cp_estacao_1`
+- ✅ line 200 `pt.clip.ix_cp_estacao_1_s`
+- ✅ line 201 `pt.clip.ix_cp_estacao_2`
+- ✅ line 202 `pt.clip.ix_cp_estacao_2_s`
+- ✅ line 203 `pt.clip.ix_cp_estacao_end`
+- ✅ line 204 `pt.clip.cap_museu`
+- ✅ line 205 `pt.clip.cap_onibus`
+- ✅ line 206 `pt.clip.cap_farmacia`
+- ✅ line 207 `pt.clip.cap_preco`
+- ✅ line 208 `pt.clip.ix_cap_vizinho_miss`
+- ✅ line 209 `pt.clip.ix_cap_vizinho_0`
+- ✅ line 210 `pt.clip.ix_cap_vizinho_0_s`
+- ✅ line 211 `pt.clip.ix_cap_vizinho_1`
+- ✅ line 212 `pt.clip.ix_cap_vizinho_1_s`
+- ✅ line 213 `pt.clip.ix_cap_vizinho_end`
+- ✅ line 214 `pt.clip.ix_cap_telefone_miss`
+- ✅ line 215 `pt.clip.ix_cap_telefone_0`
+- ✅ line 216 `pt.clip.ix_cap_telefone_0_s`
+- ✅ line 217 `pt.clip.ix_cap_telefone_1`
+- ✅ line 218 `pt.clip.ix_cap_telefone_1_s`
+- ✅ line 219 `pt.clip.ix_cap_telefone_end`
+- ✅ line 220 `pt.clip.ix_cap_parque_miss`
+- ✅ line 221 `pt.clip.ix_cap_parque_0`
+- ✅ line 222 `pt.clip.ix_cap_parque_0_s`
+- ✅ line 223 `pt.clip.ix_cap_parque_1`
+- ✅ line 224 `pt.clip.ix_cap_parque_1_s`
+- ✅ line 225 `pt.clip.ix_cap_parque_end`
+- ✅ line 226 `pt.clip.ix_cap_aula_miss`
+- ✅ line 227 `pt.clip.ix_cap_aula_0`
+- ✅ line 228 `pt.clip.ix_cap_aula_0_s`
+- ✅ line 229 `pt.clip.ix_cap_aula_1`
+- ✅ line 230 `pt.clip.ix_cap_aula_1_s`
+- ✅ line 231 `pt.clip.ix_cap_aula_end`
+- ✅ line 232 `pt.clip.pl_leite`
+- ✅ line 233 `pt.clip.pl_trem`
+- ✅ line 234 `pt.clip.pl_loja`
 
 ## Validator errors (fix these records and ingest again)
 
@@ -297,6 +386,95 @@ Records: 145 · schema-valid: 145 · failed: 0 · validator errors after merge: 
 - reception: pt.clip.uu_proximo: generated asset 22538c0c130da480873b.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.uv_jogo: generated asset 713b9b3f8c73064c72d7.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.uv_consulta: generated asset 2dd2f29cec2be7db5482.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_estacao: generated asset 9d0cc6d73c5b0d9f00de.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_janela: generated asset 0e8b1093b376fec6bca1.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_ditado_semana: generated asset 07945238736f252ff064.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_preco: generated asset a8da7c7c3a966b267873.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_curso: generated asset 15f2535a68b853a8b884.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_festa: generated asset 6f1bd9708cdd465d58fe.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_trem: generated asset e9836576ccbe4aab7a26.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_restaurante: generated asset b0e753d5d6c5dd1ee6e1.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_livro: generated asset fda88aac436388bd3d8b.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_dlg_cha: generated asset 4f005de6ce893714e011.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_dlg_morar: generated asset 3b5171903e59ad3936d4.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_dlg_cinema: generated asset 165907fadf313fd6498a.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_festa_miss: generated asset 8acadbaed1af615fefb7.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_festa_0: generated asset d4fe6d55a60986de1c69.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_festa_0_s: generated asset 84391ad859027fbf830b.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_festa_1: generated asset f47b0e998a320fe51b27.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_festa_1_s: generated asset a63b7ddd4c8c046803ee.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_festa_2: generated asset a856dab402fbad15af1d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_festa_2_s: generated asset 16fd4c326473948f658c.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_festa_end: generated asset 713cc63f1fe96c48ffd5.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_colega_miss: generated asset ce68f5c933410d656fe3.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_colega_0: generated asset b09d925d1140ac7c3e8d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_colega_0_s: generated asset a1493e4f493e87bb823c.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_colega_1: generated asset b656a9b411905df66dfe.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_colega_1_s: generated asset cf1f4ad6b1cca53baafd.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_colega_end: generated asset 3b23cdfec8bc34a5aece.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_sabado_miss: generated asset 36bba7eac650ada910f8.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_sabado_0: generated asset f2097a0dc99252717564.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_sabado_0_s: generated asset 3f553b79075bfedbe05d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_sabado_1: generated asset d5cdd3c0cf0531888377.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_sabado_1_s: generated asset 0a60d9a2fec629f2230c.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_sabado_2: generated asset 7fd748e34ddd3eea6a35.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_sabado_2_s: generated asset e0c25c0f35bb589fa6e0.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_sabado_end: generated asset 5baffb67eb5da4fafe07.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_loja_miss: generated asset 56a54ec87e82094c689d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_loja_0: generated asset 4d3f2e0db40f4537c1f4.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_loja_0_s: generated asset c782866870d8c2359196.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_loja_1: generated asset 5c2fae587cf83c999ee0.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_loja_1_s: generated asset 23c03d31107cb62e1a0b.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_loja_2: generated asset d91b1c059817355ba65e.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_loja_2_s: generated asset 1fc2ebe067b459fc73e9.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_loja_end: generated asset 350442c2d8d5bf1c0613.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_hotel_miss: generated asset 97affb5386531a5b15a6.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_hotel_0: generated asset 004d5bdd42f9713993b9.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_hotel_0_s: generated asset 248d825cb443088e6e47.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_hotel_1: generated asset 59575e5f049e7d1f65b1.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_hotel_1_s: generated asset 3d0bd0f79191ace44351.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_hotel_2: generated asset a5b27884dab61ab752f9.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_hotel_2_s: generated asset 55d480b2009e710ef7af.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_hotel_end: generated asset 8cbc9640af5bd64d45b0.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_estacao_miss: generated asset 767c1a03ffd14bdff375.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_estacao_0: generated asset 550d6611d91e63f1a6fb.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_estacao_0_s: generated asset 76cb50bd36baba1e963b.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_estacao_1: generated asset efcfbc352f9facac92cf.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_estacao_1_s: generated asset 04fe9c7bd91fbd9ee42d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_estacao_2: generated asset 3e4585253519ba15bd85.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_estacao_2_s: generated asset c15325e7bec7fc178ad6.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cp_estacao_end: generated asset ccba6fb107bda8935fb7.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cap_museu: generated asset 6402c0cb4846ed28988d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cap_onibus: generated asset d0a8153db66af112c1c4.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cap_farmacia: generated asset 03307bf537ddba9c4ebd.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cap_preco: generated asset d5c142815de23d810785.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_vizinho_miss: generated asset afc78f0bbf9f5a77f9c5.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_vizinho_0: generated asset 01011aff1afc6d259788.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_vizinho_0_s: generated asset 9c9cb1d9f4b936f171d5.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_vizinho_1: generated asset 9c7a9ee069067a818b78.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_vizinho_1_s: generated asset a3809b2dd3714d2a749c.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_vizinho_end: generated asset b636d5258810103ddb55.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_telefone_miss: generated asset da9d383eb90916f48b94.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_telefone_0: generated asset f515af53f4f55a743817.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_telefone_0_s: generated asset c7f2c684694d146be4c9.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_telefone_1: generated asset c29c036b1b8f486ce0c4.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_telefone_1_s: generated asset e544a0b7a2ea6aaf9b9b.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_telefone_end: generated asset dc2014da15f6d4a8da65.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_parque_miss: generated asset cf1c29bb9138a395d1ca.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_parque_0: generated asset 7766507a9a461b033df3.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_parque_0_s: generated asset bbf277fd29f302532bb1.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_parque_1: generated asset badb6aceae25fa90f1d1.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_parque_1_s: generated asset d1efb08640502ad0434d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_parque_end: generated asset 9970ec6be871f0b7cec6.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_aula_miss: generated asset 7bbeb3fb8c6b54d0c2fd.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_aula_0: generated asset c148963bc83959ffb9b2.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_aula_0_s: generated asset 5c8aa0526211283d061d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_aula_1: generated asset b39ffa9a827c474631b9.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_aula_1_s: generated asset 7636cf224f998dbc970d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ix_cap_aula_end: generated asset b67b3f849c1aefdad5a2.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.pl_leite: generated asset fd4d1c1569e19ce78ecd.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.pl_trem: generated asset 9a650109e10359a34dd5.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.pl_loja: generated asset 53e2d7d7bb8db693d37e.mp3 missing — run the reception-audio generate workflow (P7 §26)
 
 ## Written
 

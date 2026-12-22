@@ -18,23 +18,21 @@ def gl(surface, vi, en):
     return {"surface": surface, "gloss": {"vi": vi, "en": en}}
 
 
-def reading(rid, kind, title, blocks, objs, glossary, units, reserved=False):
+def reading(rid, kind, title, blocks, objs, glossary, units):
     text = " ".join(blocks)
     for x in glossary:
         if x["surface"].lower() not in text.lower():
             sys.exit(f"{rid}: glossary word {x['surface']} is not in the text")
     out = {"id": f"pt.read.{rid}", "kind": kind, "title": title, "blocks": [{"kind": "paragraph", "text": b} for b in blocks], "objectiveRefs": [f"pt.obj.{o}" for o in objs],
            "lexemeRefs": refs(text), "supportGlossary": glossary, "sourceRef": "original-project", "authoringSpec": {"informationUnits": units, "inferenceDemand": "locate"}}
-    if reserved:
-        out["reserved"] = True
+    if title is None:
+        del out["title"]
     return out
 
 
-def clip(cid, kind, segs, objs, units=1, reserved=False):
+def clip(cid, kind, segs, objs, units=1):
     out = {"id": f"pt.clip.{cid}", "kind": kind, "segments": [{"speaker": s, "text": t} for s, t in segs], "objectiveRefs": [f"pt.obj.{o}" for o in objs], "lexemeRefs": refs(" ".join(t for _, t in segs)),
            "sourceRef": "original-project", "authoringSpec": {"informationUnits": units, "inferenceDemand": "locate"}, "scoredPlaybackPolicy": {"maxPlays": 2, "rate": 1}}
-    if reserved:
-        out["reserved"] = True
     return out
 
 
@@ -92,7 +90,7 @@ def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(),
         item["requiredConcepts"] = concepts
     if refused:
         item["refusedConcepts"] = refused
-    return item, clip(clip_id, "word_phrase", [("A", target)], objs, reserved=reserved)
+    return item, clip(clip_id, "word_phrase", [("A", target)], objs)
 
 
 # ---- writing
@@ -142,7 +140,7 @@ def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reser
     base, clips, nodes = f"ix_{slug}", [], {}
 
     def say(suffix, text):
-        clips.append(clip(f"{base}_{suffix}", "message", [(voice, text)], objs, reserved=reserved))
+        clips.append(clip(f"{base}_{suffix}", "message", [(voice, text)], objs))
         return f"pt.clip.{base}_{suffix}"
 
     nodes["t_miss"] = {"kind": "terminal", "id": "t_miss", "outcome": "goal_not_met", "text": miss, "clipId": say("miss", miss)}

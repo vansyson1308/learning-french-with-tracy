@@ -36,7 +36,10 @@ for step in reception-s3 speech-s4 writing-s5 scenarios-s6; do python3 -I "$G/pt
 # The lessons, in the order of the course: a section reads which words the earlier ones taught.
 for n in 1 2 3 4 5 6; do python3 -I "$G/pt-lessons-s$n.py" .; done
 cat content/pt/_drafts/lessons/parts/s[1-6].jsonl > content/pt/_drafts/lessons/OUTPUT.jsonl
-for step in readings listening speech writing scenarios lessons; do ingest "$step"; done
+# The checkpoints, the placement check and what is kept for them.
+rm -f content/pt/_drafts/{checkpoints,placement}/OUTPUT.jsonl
+python3 -I "$G/pt-assessment.py" .
+for step in readings listening speech writing scenarios lessons checkpoints placement; do ingest "$step"; done
 bun scripts/course-draft.ts syllabus --target pt
 python3 -I "$G/pt-lex.py" . split
 # Every A1 lexeme taught and met at least twice, or the pipeline stops.
