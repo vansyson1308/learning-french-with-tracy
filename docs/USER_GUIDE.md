@@ -130,6 +130,8 @@ Below the session, **Story for today** suggests a short graded story (see *Read 
 
 Practice → **Review words**, **Review listening** and **Review speaking** each open a review session for that skill. In a review you can tap **Undo this review** right after answering if you tapped the wrong thing. Skipped speaking reviews stay due.
 
+**Mistakes you often make.** When a wrong answer breaks one of the grammar rules the app knows, it shows the rule, with the Vietnamese beside the target language where the mistake comes from Vietnamese. You then make the sentence again at once. This does not change your result. When you break the same rule in two different sentences, it appears under Practice → **Mistakes you often make**, and a first review comes the next day. There you can read each rule with examples and practise it. A new rule is practised on its own; once three rules have been reviewed twice, they come mixed. That feels harder, because you have to see for yourself which rule a sentence needs. The app keeps which rule you broke and when, not what you wrote.
+
 ## 14. Listening practice
 
 Listening exercises play a recorded clip (**Play audio**, then **Play again**). Tap **Slow** for a slowed replay. In practice you can replay as often as you like; in scored checks the number of plays is limited and shown. Answer the comprehension question, then **Check**.

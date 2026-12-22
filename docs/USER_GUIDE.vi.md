@@ -130,6 +130,8 @@ Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn
 
 Luyện tập → **Ôn từ vựng**, **Ôn nghe** và **Ôn nói** mỗi mục mở một phiên ôn cho kỹ năng đó. Trong phiên ôn, bạn có thể chạm **Hoàn tác lượt ôn này** ngay sau khi trả lời nếu lỡ chạm nhầm. Các lượt ôn nói bị bỏ qua vẫn đến hạn.
 
+**Lỗi thường gặp của bạn.** Khi một câu trả lời sai phạm một trong các quy tắc ngữ pháp mà app nhận ra, app cho xem quy tắc đó. Nếu lỗi do quen nói kiểu tiếng Việt, app đặt cách nói tiếng Việt cạnh cách nói của ngôn ngữ kia. Sau đó bạn tự làm lại câu ngay. Việc này không đổi kết quả của bạn. Khi bạn sai cùng một quy tắc ở hai câu khác nhau, quy tắc đó hiện ở Luyện tập → **Lỗi thường gặp của bạn**, và ngày hôm sau có lượt ôn đầu tiên. Ở đó bạn đọc được từng quy tắc kèm ví dụ và bấm để luyện. Quy tắc mới được luyện riêng; khi có ba quy tắc đã ôn hai lần, chúng xen lẫn nhau. Như vậy khó hơn, vì bạn phải tự nhận ra câu nào cần quy tắc nào. App chỉ lưu bạn sai quy tắc nào và lúc nào, không lưu câu bạn viết.
+
 ## 14. Luyện nghe
 
 Bài nghe phát một đoạn ghi âm (**Phát âm thanh**, rồi **Phát lại**). Chạm **Chậm** để nghe lại chậm hơn. Khi luyện tập bạn có thể nghe lại bao nhiêu lần tùy ý; trong bài kiểm tra có chấm điểm, số lượt nghe bị giới hạn và được hiển thị. Trả lời câu hỏi hiểu, rồi **Kiểm tra**.

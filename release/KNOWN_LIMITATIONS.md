@@ -473,3 +473,14 @@ itself.
 - The schedule goes on as usual, and it asks well-remembered words later. That makes the two groups look more alike than they are, so a real difference can be missed. The screen shows after how many days each group was asked again.
 - The words of different languages are mixed in one trial. A trial says nothing about another learner.
 - Nobody has run a trial to its end yet.
+
+## Grammar rules from your mistakes (P5e, 2026-12-22)
+
+- Six to ten rules per language, not a grammar checker. The app stays silent when it cannot name the mistake for certain, so many mistakes get no rule.
+- The rules, their explanations and the detectors were written by AI. No native speaker has read them.
+- No detector calls an answer wrong that the course accepts: that is tested on every authored answer. A right sentence that the course does not accept can still be marked wrong by the grader, and then a rule may be named for it.
+- Mistakes in speaking, listening, dictation and translation into Vietnamese are not looked at. In the French course most tasks are choices, so a rule there is mostly found by a tapped answer.
+- After a tapped mistake in Japanese, Chinese and Korean the learner builds another sentence of the same rule, not the one that went wrong.
+- Rule reviews use the default schedule, also when the learner's word reviews are fitted. No evidence says that word schedules suit grammar rules.
+- The app does not say that mixed practice makes learning faster.
+- Portuguese has no rules yet.
