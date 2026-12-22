@@ -55,14 +55,19 @@ function amount(reais: string, centavos: string | undefined): string {
   return centavos === undefined || centavos === "00" ? whole : `${whole} e ${Number(centavos)}`;
 }
 
+const WEEKDAY = ["", "", "segunda", "terça", "quarta", "quinta", "sexta"];
+
 /** The recognizer's number formats, rewritten in spoken word order before folding. */
 function spokenNumberFormats(text: string): string {
   return text
     .replace(/R\$\s*(\d{1,3})(?:,(\d{2}))?(?!\d)/gi, (_, r: string, c: string | undefined) => amount(r, c))
     .replace(/\b(\d{1,3}),(\d{2})\s*(?:reais|real)\b/gi, (_, r: string, c: string) => amount(r, c))
-    .replace(/\b([01]?\d|2[0-4])(?::|h\s?)([0-5]\d)(?!\d)(?:\s*h\b)?/g, (_, h: string, m: string) => clockTime(h, m))
+    .replace(/\b([2-6])ª(?:\s*-?\s*feira)?(?![\p{L}\d])/giu, (_, n: string) => `${WEEKDAY[Number(n)]} feira`)
+    .replace(/\b([01]?\d|2[0-4])(?::|h\s?)([0-5]\d)(?!\d)(?:\s*(?:h|min)\b)?/g, (_, h: string, m: string) => clockTime(h, m))
     .replace(/\b([01]?\d|2[0-4])\s*(?:h|horas?)\b/gi, (_, h: string) => `${hourWord(h)} ${Number(h) === 1 ? "hora" : "horas"}`)
-    .replace(/\b(\d+|uma?|meio|dois)\s*kg\b/gi, (_, n: string) => `${n} ${/^(?:1|uma?|meio)$/i.test(n) ? "quilo" : "quilos"}`);
+    .replace(/\b0,5\s*(?:kg|quilos?)\b/gi, "meio quilo")
+    .replace(/\b(\d+|uma?|meio|dois)\s*kg\b/gi, (_, n: string) => `${n} ${/^(?:1|uma?|meio)$/i.test(n) ? "quilo" : "quilos"}`)
+    .replace(/\b(\d+)\s*g\b/g, "$1 gramas");
 }
 
 /**
@@ -271,12 +276,12 @@ const OTHER_PERSON: LanguageRules["otherPerson"] = {
 };
 
 const AGREEMENT: LanguageRules["agreement"] = {
-  words: ["sim", "claro", "tá", "ok", "tudo bem", "está bem", "tá bom", "com certeza", "combinado", "legal", "quero", "obrigado", "obrigada"],
+  words: ["sim", "claro", "tá", "ok", "tudo bem", "está bem", "tá bom", "com certeza", "combinado", "legal", "quero", "gostaria", "adoraria", "boa ideia", "obrigado", "obrigada"],
   but: ["mas", "só que"],
   around: ["desculpa", "desculpe", "sinto muito", "infelizmente"],
-  days: ["amanhã", "hoje", "nesse dia"],
-  refusals: ["não posso", "não posso ir", "não vou poder", "não vou poder ir", "não quero", "não quero ir", "não vou", "não dá", "não vai dar", "não tenho tempo", "não estou livre", "não consigo", "não é possível", "é impossível", "impossível", "não vou conseguir"],
-  excuses: ["trabalho", "vou trabalhar", "tenho que trabalhar", "preciso trabalhar", "estou ocupado", "estou ocupada", "já tenho compromisso", "tenho um compromisso", "estou doente", "já tenho planos", "tenho outro compromisso", "já comi"],
+  days: ["amanhã", "hoje", "nesse dia", "agora"],
+  refusals: ["não posso", "não posso ir", "não vou poder", "não vou poder ir", "não quero", "não quero ir", "não vou", "não dá", "não vai dar", "não tenho tempo", "não estou livre", "não consigo", "não é possível", "é impossível", "impossível", "não vou conseguir", "que não", "que não posso", "que não quero"],
+  excuses: ["trabalho", "vou trabalhar", "tenho que trabalhar", "preciso trabalhar", "estou ocupado", "estou ocupada", "já tenho compromisso", "tenho um compromisso", "estou doente", "já tenho planos", "tenho outro compromisso", "já comi", "não", "tenho que ir embora", "preciso ir embora", "vou embora", "não posso beber", "não posso tomar", "não estou com vontade"],
 };
 
 export const pt: LanguageRules = latinRules(

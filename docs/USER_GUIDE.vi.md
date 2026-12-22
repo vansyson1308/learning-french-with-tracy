@@ -19,7 +19,7 @@ Màn hình đầu tiên hỏi bạn muốn học khóa nào. Tiếng Pháp là k
 
 ## 4. Chọn tiếng Pháp
 
-Tiếng Pháp, tiếng Tây Ban Nha (`es-vi`), tiếng Đức (`de-vi`), tiếng Ý (`it-vi`) và tiếng Anh (`en-vi`), bốn khóa sau giải thích bằng tiếng Việt, là các khóa có đầy đủ tính năng: phiên Hôm nay, nghe, nói, viết, hội thoại, bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Cả hai bản tiếng Pháp đều có đủ. Trí nhớ tiếng Pháp của bạn dùng chung cho hai bản: một từ bạn ôn ở bản này cũng chính là thẻ ghi nhớ ở bản kia, kết quả bài kiểm tra điểm bắt đầu và bài kiểm tra cũng được giữ chung — chỉ số bài đã hoàn thành và XP được tính riêng theo từng bản. Phần giải thích tiếng Việt của bản `fr-vi` đang chờ người bản ngữ duyệt (xem `release/KNOWN_LIMITATIONS.md`); phần tiếng Pháp, âm thanh và cách chấm giống hệt bản tiếng Anh. Các khóa khác có lộ trình học, luyện lại lỗi sai và ôn từ.
+Tiếng Pháp và tám khóa khác cho người Việt, gồm tiếng Tây Ban Nha (`es-vi`), tiếng Đức (`de-vi`), tiếng Ý (`it-vi`), tiếng Bồ Đào Nha (`pt-vi`), tiếng Nhật (`ja-vi`), tiếng Trung (`zh-vi`), tiếng Hàn (`ko-vi`) và tiếng Anh (`en-vi`), là các khóa có đầy đủ tính năng: phiên Hôm nay, nghe, nói, viết, hội thoại, bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Cả hai bản tiếng Pháp đều có đủ. Trí nhớ tiếng Pháp của bạn dùng chung cho hai bản: một từ bạn ôn ở bản này cũng chính là thẻ ghi nhớ ở bản kia, kết quả bài kiểm tra điểm bắt đầu và bài kiểm tra cũng được giữ chung — chỉ số bài đã hoàn thành và XP được tính riêng theo từng bản. Phần giải thích tiếng Việt của bản `fr-vi` đang chờ người bản ngữ duyệt (xem `release/KNOWN_LIMITATIONS.md`); phần tiếng Pháp, âm thanh và cách chấm giống hệt bản tiếng Anh. Các khóa khác có lộ trình học, luyện lại lỗi sai và ôn từ.
 
 ### Luyện thi DELF A1 (`fr-vi` và `fr-en`)
 
@@ -71,6 +71,10 @@ Giống kỳ thi thật, Hören Phần 1 và Phần 3 cho nghe mỗi bài hai l�
 Khóa `it-vi` dạy tiếng Ý chuẩn đến trình độ A1 với cùng cấu trúc sáu phần. Mọi lời giải thích, câu hỏi và phản hồi đều bằng tiếng Việt. Danh từ được dạy kèm mạo từ và số nhiều (il libro, i libri); khóa luyện kỹ phần nối âm (elision), cách chọn *essere* hay *avere* và sự hợp giống số, tu và Lei, và phụ âm đôi (*sete / sette*). Khóa cũ `it-en` vẫn còn trong **Khoá khác** để tiến độ cũ không mất, nhưng không còn hiện khi bắt đầu lần đầu. Trong lúc khóa còn đang được duyệt, tab Học hiện nhãn **Bản beta — nội dung đang được duyệt**.
 
 Thẻ **Luyện thi CILS A1** ở tab Luyện tập mô phỏng định dạng phần thi CILS A1 chuẩn của Đại học Ngoại ngữ Siena (Università per Stranieri di Siena). Phần Nói rút gọn thành các câu hỏi có hướng dẫn, ứng dụng đóng vai giám khảo. Đây không phải điểm thi thật, không do trường cấp và không dự đoán kết quả. Mọi câu hỏi đều do khóa học tự soạn.
+
+### Tiếng Bồ Đào Nha, tiếng Nhật, tiếng Trung và tiếng Hàn cho người Việt
+
+Các khóa `pt-vi`, `ja-vi`, `zh-vi` và `ko-vi` dạy đến trình độ A1 với cùng cấu trúc sáu phần, mọi lời giải thích đều bằng tiếng Việt. Mỗi khóa có đề luyện riêng ở tab Luyện tập: đề A1 tiếng Bồ Đào Nha Brazil phỏng theo cấu trúc ACESSO, JLPT N5, HSK 1 và HSK 2, TOPIK I. Mọi câu hỏi đều do khóa học tự soạn. Đây không phải đề thi chính thức và không dự đoán kết quả thi; thẻ của mỗi đề ghi rõ chỗ khác với đề thật. Các cấp JLPT, HSK và TOPIK không phải bậc của khung CEFR. Khóa tiếng Hàn chưa có âm thanh thu sẵn: máy đọc bằng giọng tiếng Hàn cài trên điện thoại, và nếu máy chưa có giọng đó thì các phần nghe được bỏ qua. Trong lúc khóa còn đang được duyệt, tab Học hiện nhãn **Bản beta — nội dung đang được duyệt**.
 
 ### Tiếng Anh cho người Việt (`en-vi`) và luyện đề bậc 2
 
@@ -135,7 +139,9 @@ Tab **Hôm nay** xây một phiên từ những gì trí nhớ của bạn cần
 
 **Khi quay lại sau một thời gian nghỉ.** Nếu bạn nghỉ hơn ba ngày và có từ năm từ đang chờ, tab Hôm nay mở đầu bằng một phiên nhỏ (độ dài 5 phút): khoảng năm phút, hỏi trước những từ có lẽ bạn vẫn còn nhớ, không có từ mới. Các từ còn lại được chia ra những ngày tới. Trong một tuần, app không đếm số từ đã chờ.
 
-Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn thêm **từ mới mỗi ngày** từ danh sách từ của khóa — chỉ lấy từ những chương bạn đã học tới, theo thứ tự khóa dạy. Chọn số từ ở Hồ sơ → Đang học → **Từ mới mỗi ngày** (0–15, mặc định 5; chọn 0 để tắt).
+Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` và `en-vi`, phiên Hôm nay còn thêm **từ mới mỗi ngày** từ danh sách từ của khóa — chỉ lấy từ những chương bạn đã học tới, theo thứ tự khóa dạy. Chọn số từ ở Hồ sơ → Đang học → **Từ mới mỗi ngày** (0–15, mặc định 5; chọn 0 để tắt).
+
+**Tiếng Bồ Đào Nha nào?** Khoá tiếng Bồ Đào Nha cho người Việt dạy tiếng Bồ Đào Nha của Brazil, cả chữ lẫn âm thanh. Từ dùng ở Bồ Đào Nha hiện trong ghi chú và vẫn được tính đúng khi bạn gõ. Đề luyện A1 của khoá mượn cấu trúc của ACESSO, nhưng kỳ thi ACESSO dùng tiếng Bồ Đào Nha châu Âu: nếu định thi, bạn hãy luyện nghe thêm giọng Bồ Đào Nha.
 
 **Đoán trước khi học từ mới.** Trong các khoá cho người Việt, có từ mới giống một từ bạn đã biết: qua Hán-Việt ở tiếng Hàn, tiếng Nhật và tiếng Trung, hoặc qua tiếng Anh ở tiếng Đức, Tây Ban Nha, Ý, Pháp và Bồ Đào Nha. Trước khi dạy từ đó, tab Hôm nay có thể cho bạn xem từ trong một câu và hỏi bạn đoán nghĩa. Sau đó thẻ cho biết hai từ cùng nghĩa, chỉ gần nghĩa, hay là bẫy. Lần đoán này không tính điểm và không được ghi nhớ; từ vẫn được dạy như thường. Chọn **Chưa biết** cũng không sao.
 
@@ -207,7 +213,7 @@ Bài đọc (phần 3) là các thông báo, tin nhắn và văn bản ngắn. C
 
 ### Đọc & nghe (truyện phân cấp)
 
-Tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi` có các truyện ngắn (150–400 từ) viết gần như hoàn toàn bằng những từ khóa học dạy. Mỗi khoá còn có 6 truyện siêu ngắn (50–100 từ) chỉ dùng từ của 3 unit đầu, dành cho những ngày đầu; các truyện này đọc bằng giọng của máy. Thẻ **Truyện hôm nay** chỉ gợi ý truyện có tối đa 10 từ mới với bạn; nếu chưa có truyện như vậy, thẻ cho biết bạn cần học thêm bao nhiêu từ. Mở truyện từ Luyện tập → **Đọc & nghe**, hoặc từ **Truyện hôm nay** ở thẻ Hôm nay. Danh sách đưa lên đầu truyện có **3–6 từ mới với bạn**, tính từ những từ bạn đã học; mỗi truyện ghi cấp (1–4) và số từ mới với bạn.
+Tiếng Pháp, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` và `en-vi` có các truyện ngắn (150–400 từ) viết gần như hoàn toàn bằng những từ khóa học dạy. Mỗi khoá còn có 6 truyện siêu ngắn (50–100 từ) chỉ dùng từ của 3 unit đầu, dành cho những ngày đầu; các truyện này đọc bằng giọng của máy. Thẻ **Truyện hôm nay** chỉ gợi ý truyện có tối đa 10 từ mới với bạn; nếu chưa có truyện như vậy, thẻ cho biết bạn cần học thêm bao nhiêu từ. Mở truyện từ Luyện tập → **Đọc & nghe**, hoặc từ **Truyện hôm nay** ở thẻ Hôm nay. Danh sách đưa lên đầu truyện có **3–6 từ mới với bạn**, tính từ những từ bạn đã học; mỗi truyện ghi cấp (1–4) và số từ mới với bạn.
 
 Trong màn hình đọc:
 - **Nghe** phát truyện từng câu một và tô sáng câu đang đọc; nút loa ở một dòng phát từ câu đó.

@@ -201,3 +201,26 @@ describe("determinism and honesty", () => {
     expect(result.heard).toBe("au revoir");
   });
 });
+
+describe("negation is required only where a listed answer needs it (P3d-pt)", () => {
+  const said = (text: string, s: SpeechGradingSpec, lang: string) => gradeSpokenAttempt(finals(text), s, languageRules(lang)).correct;
+
+  test("a side variant with its own negated clause does not switch the check off", () => {
+    const blue = spec(["Azul, por favor", "Azul, não gosto de preto"], [["azul"]]);
+    expect(said("Azul, não gosto de preto", blue, "pt")).toBe(true);
+    expect(said("Vermelho, não azul", blue, "pt")).toBe(false);
+    expect(said("Não quero a azul", blue, "pt")).toBe(false);
+  });
+
+  test("a negated form among the concepts is matched by itself", () => {
+    const yes = spec(["Sim, vamos"], [["sim", "claro", "vamos", "por que não"]]);
+    expect(said("Bom, por que não?", yes, "pt")).toBe(true);
+    expect(said("Não vamos", yes, "pt")).toBe(false);
+    expect(said("Claro que não", yes, "pt")).toBe(false);
+  });
+
+  test("a listed answer that is only right with its negation still requires it", () => {
+    const family = spec(["J'ai deux enfants", "Je n'ai pas d'enfants"], [["enfants", "enfant"]]);
+    expect(said("Moi, je n'ai pas encore d'enfants", family, "fr")).toBe(true);
+  });
+});

@@ -1,6 +1,6 @@
 # readings — ingest report (pt-vi)
 
-Records: 29 · schema-valid: 29 · failed: 0 · validator errors after merge: 288
+Records: 29 · schema-valid: 29 · failed: 0 · validator errors after merge: 289
 
 ## Records
 
@@ -324,6 +324,7 @@ Records: 29 · schema-valid: 29 · failed: 0 · validator errors after merge: 28
 - reception: pt.clip.ix_simulado_b_p2_2: generated asset 04806e00268966bef6d2.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ix_simulado_b_p2_2_s: generated asset 33f0be05af833d8b04ad.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ix_simulado_b_p2_end: generated asset 44a8b616744ec9f45ec6.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.cp3_ditado_onibus: generated asset 12ebc2c1853187adf238.mp3 missing — run the reception-audio generate workflow (P7 §26)
 
 ## Written
 

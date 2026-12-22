@@ -629,6 +629,7 @@
                   "a família",
                   "meus pais",
                   "meu marido",
+                  "meu esposo",
                   "minha esposa",
                   "minha mulher",
                   "meus filhos",
@@ -691,6 +692,7 @@
                   "a família",
                   "meus pais",
                   "meu marido",
+                  "meu esposo",
                   "minha esposa",
                   "minha mulher",
                   "meus filhos",
@@ -2816,6 +2818,25 @@
                 "sete e quarenta",
                 "sete e quarenta e cinco",
                 "sete e cinquenta",
+                "sete horas e meia",
+                "sete horas e um quarto",
+                "sete horas e cinco",
+                "sete horas e dez",
+                "sete horas e quinze",
+                "sete horas e vinte",
+                "sete horas e trinta",
+                "sete horas e quarenta",
+                "sete horas e quarenta e cinco",
+                "sete horas e cinquenta",
+                "sete horas e um minuto",
+                "sete horas e uma",
+                "sete horas e dois",
+                "sete horas e três",
+                "sete horas e quatro",
+                "sete horas e seis",
+                "sete horas e sete",
+                "sete horas e oito",
+                "sete horas e nove",
                 "para as sete",
                 "vinte e sete",
                 "trinta e sete",
@@ -2889,6 +2910,25 @@
                 "sete e quarenta",
                 "sete e quarenta e cinco",
                 "sete e cinquenta",
+                "sete horas e meia",
+                "sete horas e um quarto",
+                "sete horas e cinco",
+                "sete horas e dez",
+                "sete horas e quinze",
+                "sete horas e vinte",
+                "sete horas e trinta",
+                "sete horas e quarenta",
+                "sete horas e quarenta e cinco",
+                "sete horas e cinquenta",
+                "sete horas e um minuto",
+                "sete horas e uma",
+                "sete horas e dois",
+                "sete horas e três",
+                "sete horas e quatro",
+                "sete horas e seis",
+                "sete horas e sete",
+                "sete horas e oito",
+                "sete horas e nove",
                 "para as sete",
                 "vinte e sete",
                 "trinta e sete",
@@ -3768,6 +3808,42 @@
                 "cinquenta e um chá"
               ],
               "next": "t_ok"
+            },
+            {
+              "intent": "drink_2",
+              "acceptedVariants": [
+                "Não bebo álcool, um suco, por favor"
+              ],
+              "requiredConcepts": [
+                [
+                  "não bebo"
+                ],
+                [
+                  "um suco",
+                  "uma água",
+                  "1 água",
+                  "um refrigerante",
+                  "um guaraná"
+                ],
+                [
+                  "brigado",
+                  "brigada",
+                  "agradecido",
+                  "agradecida",
+                  "obrigado",
+                  "obrigada",
+                  "valeu",
+                  "agradeço",
+                  "obrigadão",
+                  "por favor"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero",
+                "não bebo suco",
+                "não bebo refrigerante"
+              ],
+              "next": "t_ok"
             }
           ],
           "noMatchNext": "r2",
@@ -3920,6 +3996,42 @@
                 "trinta e um chá",
                 "quarenta e um chá",
                 "cinquenta e um chá"
+              ],
+              "next": "t_ok"
+            },
+            {
+              "intent": "drink_2",
+              "acceptedVariants": [
+                "Não bebo álcool, um suco, por favor"
+              ],
+              "requiredConcepts": [
+                [
+                  "não bebo"
+                ],
+                [
+                  "um suco",
+                  "uma água",
+                  "1 água",
+                  "um refrigerante",
+                  "um guaraná"
+                ],
+                [
+                  "brigado",
+                  "brigada",
+                  "agradecido",
+                  "agradecida",
+                  "obrigado",
+                  "obrigada",
+                  "valeu",
+                  "agradeço",
+                  "obrigadão",
+                  "por favor"
+                ]
+              ],
+              "refusedConcepts": [
+                "não quero",
+                "não bebo suco",
+                "não bebo refrigerante"
               ],
               "next": "t_ok"
             }
@@ -4563,7 +4675,50 @@
                 "sábado trabalho",
                 "trabalho no sábado",
                 "trabalho sábado",
-                "sim trabalho"
+                "sim trabalho",
+                "sábado não vai dar",
+                "sábado não dá",
+                "sábado não vou",
+                "sábado vou trabalhar",
+                "sábado eu vou trabalhar",
+                "sábado estou ocupado",
+                "sábado estou ocupada"
+              ],
+              "next": "p2"
+            },
+            {
+              "intent": "yes_2",
+              "acceptedVariants": [
+                "No domingo não, mas no sábado eu posso"
+              ],
+              "requiredConcepts": [
+                [
+                  "domingo"
+                ],
+                [
+                  "sábado eu posso",
+                  "sábado posso",
+                  "posso no sábado",
+                  "posso sábado",
+                  "sábado sim",
+                  "sábado dá",
+                  "sábado pode ser",
+                  "sábado estou livre",
+                  "sábado eu estou livre",
+                  "sábado tenho tempo",
+                  "sábado eu tenho tempo",
+                  "sábado está bom",
+                  "sábado está bem"
+                ]
+              ],
+              "refusedConcepts": [
+                "sábado não",
+                "sábado eu não",
+                "sábado também não",
+                "não posso no sábado",
+                "não posso sábado",
+                "domingo posso",
+                "domingo eu posso"
               ],
               "next": "p2"
             }
@@ -4693,7 +4848,50 @@
                 "sábado trabalho",
                 "trabalho no sábado",
                 "trabalho sábado",
-                "sim trabalho"
+                "sim trabalho",
+                "sábado não vai dar",
+                "sábado não dá",
+                "sábado não vou",
+                "sábado vou trabalhar",
+                "sábado eu vou trabalhar",
+                "sábado estou ocupado",
+                "sábado estou ocupada"
+              ],
+              "next": "p2"
+            },
+            {
+              "intent": "yes_2",
+              "acceptedVariants": [
+                "No domingo não, mas no sábado eu posso"
+              ],
+              "requiredConcepts": [
+                [
+                  "domingo"
+                ],
+                [
+                  "sábado eu posso",
+                  "sábado posso",
+                  "posso no sábado",
+                  "posso sábado",
+                  "sábado sim",
+                  "sábado dá",
+                  "sábado pode ser",
+                  "sábado estou livre",
+                  "sábado eu estou livre",
+                  "sábado tenho tempo",
+                  "sábado eu tenho tempo",
+                  "sábado está bom",
+                  "sábado está bem"
+                ]
+              ],
+              "refusedConcepts": [
+                "sábado não",
+                "sábado eu não",
+                "sábado também não",
+                "não posso no sábado",
+                "não posso sábado",
+                "domingo posso",
+                "domingo eu posso"
               ],
               "next": "p2"
             }
@@ -4747,6 +4945,25 @@
                 "nove e quarenta",
                 "nove e quarenta e cinco",
                 "nove e cinquenta",
+                "nove horas e meia",
+                "nove horas e um quarto",
+                "nove horas e cinco",
+                "nove horas e dez",
+                "nove horas e quinze",
+                "nove horas e vinte",
+                "nove horas e trinta",
+                "nove horas e quarenta",
+                "nove horas e quarenta e cinco",
+                "nove horas e cinquenta",
+                "nove horas e um minuto",
+                "nove horas e uma",
+                "nove horas e dois",
+                "nove horas e três",
+                "nove horas e quatro",
+                "nove horas e seis",
+                "nove horas e sete",
+                "nove horas e oito",
+                "nove horas e nove",
                 "para as nove",
                 "vinte e nove",
                 "trinta e nove",
@@ -4810,6 +5027,25 @@
                 "nove e quarenta",
                 "nove e quarenta e cinco",
                 "nove e cinquenta",
+                "nove horas e meia",
+                "nove horas e um quarto",
+                "nove horas e cinco",
+                "nove horas e dez",
+                "nove horas e quinze",
+                "nove horas e vinte",
+                "nove horas e trinta",
+                "nove horas e quarenta",
+                "nove horas e quarenta e cinco",
+                "nove horas e cinquenta",
+                "nove horas e um minuto",
+                "nove horas e uma",
+                "nove horas e dois",
+                "nove horas e três",
+                "nove horas e quatro",
+                "nove horas e seis",
+                "nove horas e sete",
+                "nove horas e oito",
+                "nove horas e nove",
                 "para as nove",
                 "vinte e nove",
                 "trinta e nove",
@@ -6268,6 +6504,36 @@
                 "tenho compromisso"
               ],
               "next": "t_ok"
+            },
+            {
+              "intent": "free_2",
+              "acceptedVariants": [
+                "Hoje não, mas amanhã eu posso"
+              ],
+              "requiredConcepts": [
+                [
+                  "hoje não",
+                  "hoje eu não"
+                ],
+                [
+                  "amanhã eu posso",
+                  "amanhã posso",
+                  "posso amanhã",
+                  "amanhã sim",
+                  "amanhã dá",
+                  "amanhã estou livre",
+                  "amanhã eu estou livre",
+                  "amanhã tenho tempo",
+                  "amanhã eu tenho tempo"
+                ]
+              ],
+              "refusedConcepts": [
+                "amanhã não",
+                "amanhã eu não",
+                "amanhã também não",
+                "depois de amanhã"
+              ],
+              "next": "t_ok"
             }
           ],
           "noMatchNext": "r1",
@@ -6361,6 +6627,36 @@
                 "depois de amanhã",
                 "tenho que",
                 "tenho compromisso"
+              ],
+              "next": "t_ok"
+            },
+            {
+              "intent": "free_2",
+              "acceptedVariants": [
+                "Hoje não, mas amanhã eu posso"
+              ],
+              "requiredConcepts": [
+                [
+                  "hoje não",
+                  "hoje eu não"
+                ],
+                [
+                  "amanhã eu posso",
+                  "amanhã posso",
+                  "posso amanhã",
+                  "amanhã sim",
+                  "amanhã dá",
+                  "amanhã estou livre",
+                  "amanhã eu estou livre",
+                  "amanhã tenho tempo",
+                  "amanhã eu tenho tempo"
+                ]
+              ],
+              "refusedConcepts": [
+                "amanhã não",
+                "amanhã eu não",
+                "amanhã também não",
+                "depois de amanhã"
               ],
               "next": "t_ok"
             }
@@ -8843,6 +9139,12 @@
                 "amigo tem",
                 "amiga tem",
                 "meu irmão tem",
+                "mãe tem uma irmã",
+                "pai tem uma irmã",
+                "marido tem uma irmã",
+                "esposa tem uma irmã",
+                "ele tem uma irmã",
+                "ela tem uma irmã",
                 "vinte e uma irmã",
                 "amigo",
                 "amiga",
@@ -8943,6 +9245,12 @@
                 "amigo tem",
                 "amiga tem",
                 "meu irmão tem",
+                "mãe tem uma irmã",
+                "pai tem uma irmã",
+                "marido tem uma irmã",
+                "esposa tem uma irmã",
+                "ele tem uma irmã",
+                "ela tem uma irmã",
                 "vinte e uma irmã",
                 "amigo",
                 "amiga",
@@ -9284,6 +9592,25 @@
                 "sete e quarenta",
                 "sete e quarenta e cinco",
                 "sete e cinquenta",
+                "sete horas e meia",
+                "sete horas e um quarto",
+                "sete horas e cinco",
+                "sete horas e dez",
+                "sete horas e quinze",
+                "sete horas e vinte",
+                "sete horas e trinta",
+                "sete horas e quarenta",
+                "sete horas e quarenta e cinco",
+                "sete horas e cinquenta",
+                "sete horas e um minuto",
+                "sete horas e uma",
+                "sete horas e dois",
+                "sete horas e três",
+                "sete horas e quatro",
+                "sete horas e seis",
+                "sete horas e sete",
+                "sete horas e oito",
+                "sete horas e nove",
                 "para as sete",
                 "vinte e sete",
                 "trinta e sete",
@@ -9353,6 +9680,25 @@
                 "sete e quarenta",
                 "sete e quarenta e cinco",
                 "sete e cinquenta",
+                "sete horas e meia",
+                "sete horas e um quarto",
+                "sete horas e cinco",
+                "sete horas e dez",
+                "sete horas e quinze",
+                "sete horas e vinte",
+                "sete horas e trinta",
+                "sete horas e quarenta",
+                "sete horas e quarenta e cinco",
+                "sete horas e cinquenta",
+                "sete horas e um minuto",
+                "sete horas e uma",
+                "sete horas e dois",
+                "sete horas e três",
+                "sete horas e quatro",
+                "sete horas e seis",
+                "sete horas e sete",
+                "sete horas e oito",
+                "sete horas e nove",
                 "para as sete",
                 "vinte e sete",
                 "trinta e sete",

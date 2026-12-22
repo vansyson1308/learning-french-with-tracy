@@ -262,6 +262,10 @@ itself.
   The last corrections, and those of the stories and the A1 practice, had no second reader. The owner's acceptance `ai-review:pt-vi` is pending. What is limited:
   - **Brazilian Portuguese is the model** in text and audio. Portugal's forms are shown in
     notes and accepted where the engine knows them, not taught;
+  - **"Não moro longe" passes for "Não, moro longe"** in the three conversations where the partner asks a yes-or-no
+    question and the right answer opens with "não" (`cp_colega`, `feira`, `trabalho_doente`): most recognizers write no
+    comma, so the two cannot be told apart. A yes that takes itself back with a reason of the learner's own ("Sim, mas
+    tenho aula") counts as a yes; the listed ways of refusing do not.
   - **the A1 practice is not ACESSO**: ACESSO is held in European Portuguese, and its board
     publishes no sample paper, so the kinds and numbers of questions are the course's own
     (`content/pt/exam/FORMAT-SOURCES.md`). Speaking has the app as examiner, not two candidates;

@@ -39,6 +39,11 @@ describe("grammar detectors (P5e)", () => {
     expect(run("Yes, she drink coffee.", "Yes she drinks coffee.")).toEqual(["en:rule:third-person-s"]);
     expect(run("She drink coffee, tea.", "She drinks coffee tea.")).toEqual(["en:rule:third-person-s"]);
     expect(run("He, have a cat.", "He, has a cat.")).toEqual(["en:rule:third-person-s"]);
+    // Before "and" the sentence goes on, and an order rule does not care about the comma.
+    expect(run("She has cat, and a dog.", "She has a cat and a dog.")).toEqual(["en:rule:article"]);
+    expect(run("I have a car, red.", "I have a red car.")).toEqual(["en:rule:adjective-order"]);
+    // One mistake on each side of a comma the key has too.
+    expect(run("She have a cat, she drink coffee.", "She has a cat, she drinks coffee.")).toEqual(["en:rule:third-person-s"]);
   });
 
   test("two mistakes are named one by one; three are not read at all", () => {
