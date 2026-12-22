@@ -12,7 +12,7 @@
  * orthography is the construct there.
  */
 import { articleTable, foldSpokenLatin, latinRules, normalizeLenientLatin } from "./base";
-import type { LanguageRules, NegationRules } from "./types";
+import type { LanguageRules, NegationRules, RepairPhrases } from "./types";
 
 const UNITS = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
 const TEENS = ["zehn", "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"];
@@ -74,11 +74,18 @@ const NEGATION: NegationRules = {
   clauseBreaks: ["aber", "sondern", "weil", "denn", "und", "oder", "dass", "wenn", "obwohl"],
 };
 
+const REPAIR: RepairPhrases = {
+  again: ["Noch einmal", "Noch mal", "Nochmal", "Wie bitte", "Können Sie das wiederholen", "Können Sie das bitte wiederholen", "Kannst du das wiederholen", "Kannst du das bitte wiederholen", "Wiederholen Sie das", "Wiederholen Sie bitte", "Können Sie das noch einmal sagen", "Können Sie das bitte noch einmal sagen", "Kannst du das noch einmal sagen", "Sagen Sie das bitte noch einmal", "Können Sie das nochmal sagen", "Können Sie das bitte nochmal sagen", "Kannst du das nochmal sagen", "Können Sie wiederholen", "Können Sie bitte wiederholen", "Könnten Sie das wiederholen", "Könnten Sie das bitte wiederholen", "Wiederholen Sie", "Was haben Sie gesagt", "Ich kann Sie nicht hören"],
+  simpler: ["Langsam", "Langsamer", "Sprechen Sie langsam", "Sprechen Sie langsamer", "Sprechen Sie bitte langsam", "Sprechen Sie bitte langsamer", "Können Sie langsamer sprechen", "Können Sie bitte langsamer sprechen", "Kannst du langsamer sprechen", "Kannst du bitte langsamer sprechen", "Ich verstehe nicht", "Ich verstehe das nicht", "Ich verstehe Sie nicht", "Ich habe nicht verstanden", "Ich habe das nicht verstanden", "Ich habe Sie nicht verstanden", "Können Sie langsam sprechen", "Können Sie bitte langsam sprechen", "Etwas langsamer", "Nicht so schnell", "Nicht verstanden", "Ich verstehe leider nicht", "Ich habe das leider nicht verstanden", "Ich hab das nicht verstanden"],
+  polite: ["bitte", "Entschuldigung", "Entschuldigen Sie", "Verzeihung", "Tut mir leid", "Es tut mir leid"],
+};
+
 export const de: LanguageRules = latinRules(
   { code: "de", ttsLocale: "de-DE", recognitionLocale: "de-DE" },
   {
     ...articleTable(["der", "die", "das"]),
     negation: NEGATION,
+    repair: REPAIR,
     numberToWords: germanNumber,
     spellDigits: spellGermanDigits,
     normalizeLenient: normalizeLenientGerman,

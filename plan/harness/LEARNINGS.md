@@ -7,6 +7,9 @@ One line each, newest first, at most 120 lines. The `dream` skill merges duplica
 - 2026-12-22 · Runtime: the tabs stay mounted for days, so a `useState(() => Date.now())` is yesterday. Read the time again on focus.
 - 2026-12-22 · Fitting: tune-to-the-learner code needs a simulation of a learner who guesses, of one who is always right, and of pure luck. The first P5a fit was adopted by luck in 15 of 30 runs and gave gaps of a year.
 - 2026-12-22 · CI: every push to every branch runs CI, and runs queue behind each other for the whole account. With several branches in work, push the ones that wait for review in one go, not after each small commit.
+- 2026-12-22 · Simulation: test an idea with the app's own scheduler settings and look at the whole curve, not the target day. A "40–67 % saving" was cramming under settings the app does not use.
+- 2026-12-22 · Stories: links from story words to lexemes follow the spelling. Harmless for a tap, wrong for a question or an example: use `src/lib/stories/sense.ts` (P5i).
+- 2026-12-22 · Content: a guide text that promises behaviour ("nhờ nói lại không bị trừ điểm") is a specification. Run it.
 - 2026-12-22 · Review: fixes are the weakest part of a reviewed course. The untouched lines of ko had 0.25 % P0+P1, a sample of the fixes had 10 %. Reread every fix, not a sample, and once more after the last batch.
 - 2026-12-22 · Review: when a finding names one sentence, look for the engine rule behind it. Six causes in the shared rules explained most of 38 findings; fixing them in the lists would have left the same hole in the next task.
 - 2026-12-22 · Speed: grading one spoken answer normalized every authored form again (35 ms on this machine, more on a phone). `authoredNormalizer` keeps those results; what the learner said is never kept.
