@@ -2,6 +2,19 @@
 
 Written by the `dream` skill after each merged milestone. Newest first. Keep the last 5 entries in full; fold older ones into the table.
 
+## 2026-12-22 · after P5h, P5a, P5i and P5j
+Eighteen ideas from three dreamers; four went to a refuter who ran the real store, plan and scheduler.
+
+**Kept for v1.1, smaller: "Mười câu không được quên".** The learner pins the sentences that must never be missing: an allergy, a lost passport, an ambulance. At the normal target plus one cold check a month they cost about 3 reviews a week after the first month (13 a week during it). A higher target of 0.97 bought 0.8 points and is dropped. **What it uncovered matters more:** "I am allergic to …" is in none of the three courses searched, and German has no "call an ambulance" and no "I am lost". A reviewed page of emergency sentences with audio is proposed to the owner (`OWNER-FINAL-CHECKLIST.md`).
+
+| Idea | Verdict | By what |
+|---|---|---|
+| "Tôi không nhớ" under every choice | killed as a memory feature | 0.6 points of recall at day 90 for the same reviews (needed 2); nothing under a backlog. Left: a link "Tôi đoán" after a right answer, for honesty only. |
+| Dịch đi dịch về: own text into Vietnamese, a week later back again | later, from B1 | No controlled test found. "Tác giả viết khác" hides a real error next to *ich habe gegangen*; the only honest line is "App không biết câu của bạn đúng hay sai". |
+| Chấp một chữ: a passed role play with one word taken away | killed | Only 25 % of 360 scored turns keep two really different ways (needed 30 %); German 7 %. |
+
+Not judged yet: Khách Tây nói tiếng Việt, Bà cứ nói tiếng Việt (understanding only), Nói cụt mà vẫn lễ phép, Có câu trả lời đi tìm câu hỏi, Chấm bài cho app, Cắt trước khi bóng bay, Nghe người ta nhắc lại, Bè còn thiếu, Úp máy xuống, Cuốn sách đổi tiếng, Âm trước nghĩa sau, Tiếng họ không có từ này, App nhỏ dần, Thói quen đi theo.
+
 ## 2026-12-22 · after P4e (ko-vi)
 Fifteen ideas from three dreamers; the four strongest went to a refuter with running code.
 

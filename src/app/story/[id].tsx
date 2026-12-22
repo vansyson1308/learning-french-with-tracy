@@ -148,7 +148,10 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
     recordExposure(at, { heard: heard.current, ...(read ? { readSentences: story.sentences.length } : {}) });
     heard.current.clear();
     // P5j: at the end of the story, so that both arms hold words of stories that were read.
-    if (read) useProgress.getState().joinTrial("storyRecall", recall.trialWords);
+    // A word that was not reviewed in the story still waits for its review in Today.
+    if (read) {
+      useProgress.getState().joinTrial("storyRecall", recall.trialWords.map((w) => (answers[w.itemId] === undefined ? { ...w, waits: true as const } : w)));
+    }
   };
   const onLeave = useEffectEvent(() => {
     exposure(false);

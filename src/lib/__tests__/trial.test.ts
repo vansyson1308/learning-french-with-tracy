@@ -5,7 +5,7 @@ import { readFileSync } from "fs";
 import { REPORT, simulate } from "../../../scripts/self-trial-simulation";
 import { hashSeed, seededRng } from "../review-builder";
 import { MAX_PER_ARM, MIN_PER_ARM, verdict, zOf, normalCdf, type Counts } from "../trial/stats";
-import { answerIn, countsOf, endTrial, enrol, isTrial, joinIn, normalizeTrials, runningTrial, startIn, stopIn, takeBackIn, type Trials, medianDays, noteAnswer, OUTCOME_DAYS, shareable, startTrial, takeBack, usesTriedWay, type EligibleWord, type TrialAnswer } from "../trial/trial";
+import { answerIn, countsOf, endTrial, enrol, isTrial, joinIn, normalizeTrials, runningTrial, startIn, stopIn, takeBackIn, type Trials, medianDays, noteAnswer, OUTCOME_DAYS, shareable, startTrial, takeBack, TRIAL_DAYS_MAX, usesTriedWay, type EligibleWord, type TrialAnswer } from "../trial/trial";
 
 const NOW = Date.UTC(2026, 11, 22, 8);
 const DAY = 86_400_000;
@@ -49,7 +49,7 @@ describe("the outcome", () => {
 
   test("the first unhelped card answer from day seven on, once", () => {
     const done = noteAnswer(trial, answer(id, { correct: false }))!;
-    expect(done.words[id]).toMatchObject({ right: false, days: 8 });
+    expect(done.words[id]).toMatchObject({ right: false, answeredAt: NOW + 8 * DAY });
     expect(noteAnswer(done, answer(id, { at: NOW + 20 * DAY }))).toBe(done);
   });
 
@@ -63,7 +63,26 @@ describe("the outcome", () => {
   test("an undone answer gives its outcome back, another answer does not", () => {
     const done = noteAnswer(trial, answer(id))!;
     expect(takeBack(done, id, NOW + 8 * DAY)).toEqual(trial);
-    expect(takeBack(done, id, NOW + 12 * DAY)).toBe(done);
+    expect(takeBack(done, id, NOW + 8 * DAY + 1)).toBe(done);
+  });
+
+  test("in the story trial the days count from the word's first review, in both arms alike", () => {
+    const story = enrol(startTrial("storyRecall", NOW), [{ itemId: id, length: 2, waits: true }, { itemId: "ko:w:w1", length: 2 }], NOW);
+    const at = NOW + 9 * DAY;
+    // Not reviewed in the story: the review in Today comes first and is no outcome, however late it is.
+    const started = noteAnswer(story, answer(id, { at, correct: false }))!;
+    expect(started.words[id]).toEqual({ arm: story.words[id]!.arm, group: "ko||short", at });
+    expect(noteAnswer(started, answer(id, { at: at + 6 * DAY }))).toBe(started);
+    expect(noteAnswer(started, answer(id, { at: at + 7 * DAY }))!.words[id]).toMatchObject({ right: true });
+    expect(takeBack(started, id, at)!.words[id]).toMatchObject({ waits: true });
+    // Reviewed in the story: counted from there.
+    expect(noteAnswer(story, answer("ko:w:w1", { at }))!.words["ko:w:w1"]).toMatchObject({ right: true });
+  });
+
+  test("a trial ends after a year, with or without enough words", () => {
+    const trials: Trials = { predict: trial };
+    expect(answerIn(trials, answer("ko:w:other", { at: NOW + TRIAL_DAYS_MAX * DAY }))).toBe(trials);
+    expect(answerIn(trials, answer("ko:w:other", { at: NOW + TRIAL_DAYS_MAX * DAY + 1 })).predict).toMatchObject({ words: {}, endedAt: expect.any(Number) });
   });
 
   test("what is shared holds counts only", () => {
@@ -122,7 +141,7 @@ describe("the decision", () => {
 describe("the trials of a learner", () => {
   const full = (right: [number, number], total = 60): Trials => {
     const trial = startTrial("predict", NOW);
-    const words = Object.fromEntries(([0, 1] as const).flatMap((arm) => Array.from({ length: total }, (_, i) => [`ko:w:${arm}${i}`, { arm, at: NOW, group: "ko|noun|short", right: i < right[arm], days: 8 }])));
+    const words = Object.fromEntries(([0, 1] as const).flatMap((arm) => Array.from({ length: total }, (_, i) => [`ko:w:${arm}${i}`, { arm, at: NOW, group: "ko|noun|short", right: i < right[arm], answeredAt: NOW + 8 * DAY }])));
     return { predict: { ...trial, words } };
   };
 

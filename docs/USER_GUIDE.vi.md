@@ -124,7 +124,7 @@ Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn
 
 **Từ đã tra trong truyện.** Nếu trong truyện bạn tra một từ vốn đã nhớ lâu, từ ngày hôm sau phiên Hôm nay hỏi từ đó trước, nhiều nhất ba từ như vậy. Tra nghĩa không bị tính là sai.
 
-**Thử nghiệm của bạn.** Trong Hồ sơ, bạn có thể so hai cách học trên chính các từ của mình: đoán nghĩa trước khi học, được hỏi từ ngay trong truyện, hoặc gặp từ trong câu mới. Khi bạn bấm bắt đầu, app chia ngẫu nhiên các từ thành hai nhóm; mỗi nhóm học một cách, và cả hai cách đều tốt. Một từ chỉ được tính khi bạn trả lời lại nó sau ít nhất 7 ngày, nên cần vài tuần mới có kết quả. App chỉ kết luận khi chênh lệch đủ rõ, và có thể không kết luận được gì. Kết quả nằm trên máy; nếu bạn chia sẻ, tệp chỉ có số lượng. Bạn có thể dừng bất cứ lúc nào.
+**Thử nghiệm của bạn.** Trong Hồ sơ, bạn có thể so hai cách học trên chính các từ của mình: đoán trước khi học, ôn từ ngay trong truyện, hoặc gặp từ trong câu mới. App chỉ mời những so sánh mà khoá có đủ từ. Khi bạn bấm bắt đầu, app chia ngẫu nhiên các từ thành hai nhóm; mỗi nhóm học một cách, và cả hai cách đều tốt. Một từ chỉ được tính khi bạn trả lời lại nó sau ít nhất 7 ngày, nên thường cần vài tháng, dài nhất là một năm. App chỉ thấy được chênh lệch lớn, nên nhiều khi không kết luận được gì. Kết quả nằm trên máy; nếu bạn chia sẻ, tệp chỉ có số lượng. Bạn có thể dừng bất cứ lúc nào.
 
 ## 13. Ôn tập
 

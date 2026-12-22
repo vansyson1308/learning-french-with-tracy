@@ -468,9 +468,12 @@ itself.
 
 ## Trials on the learner's own words (P5j, 2026-12-22)
 
-- A trial sees large differences only. In simulation a real difference of 5 points was found in about a fifth of the trials, 10 points in about 70 %, 20 points always. "No clear difference" is the most likely end.
-- With no real difference the app still names a winner in 2–4 % of simulated trials; the screen says "up to 5 of 100".
-- The schedule goes on as usual, and it asks well-remembered words later. That makes the two groups look more alike than they are, so a real difference can be missed. The screen shows after how many days each group was asked again.
+- A trial sees only very large differences. A simulated learner of one course collects about 90 answered words of each way in a year. With that many, a real difference of 20 points was found in 64–77 % of simulated trials, 10 points in about 13 %, 5 points in 3–4 %. "No conclusion" is the most likely end.
+- The first figures appear after months: day 143 (guess, 15 new words a day) and day 200 (stories) in the simulation. A trial ends after a year.
+- A course offers a trial only when at least 200 of its words could join. The French course has too few for any; guesses in the European courses need words of an English course.
+- With no real difference the app names a winner in 2–4 % of simulated trials; the screen says "up to 5 of 100". When it names one, the difference shown is larger than the real one on average, and the screen says so.
+- The schedule goes on as usual and asks well-remembered words later, which makes the two groups look more alike than they are. The screen shows after how many days each group was asked again.
+- About half of the guesses for Chinese, Korean and Japanese ask for a reading, not a meaning. The outcome is always the meaning.
 - The words of different languages are mixed in one trial. A trial says nothing about another learner.
 - Nobody has run a trial to its end yet.
 
