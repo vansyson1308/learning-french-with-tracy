@@ -9,8 +9,8 @@
       "P5h: the pull request from phase-5/language-bridge: wait for every check, merge, confirm main",
       "P5a: phase-5/fsrs-visible (reviewed, gates green): merge main, gates full and web, PR, merge",
       "P5g: phase-5/ear-source (review findings fixed in d989c222): merge main, gates, PR, merge; then dispatch the ear source workflow, probe ko, zh, en, check pinMatches, extract ko (zh only when licenceSettled)",
-      "P5i: phase-5/story-retrieval (gates green, refuter running): fix its findings, merge main, PR",
-      "P5c: phase-5/importer (in work, stacked on P5i). P3d-pt: phase-4/pt-vi (foundations done, lessons in work; plan/authoring/pt-plan.md)",
+      "P5i: phase-5/story-retrieval (refuter findings fixed, plan/reports/P5i.md): merge main, gates full and web, PR",
+      "P5c: phase-5/importer (in work, stacked on P5i). P5j: phase-5/self-trial (in work, stacked on P5i). P3d-pt: phase-4/pt-vi (all lessons and tests staged; the D-10 review runs, findings in content/pt/_drafts/review/findings; plan/authoring/pt-plan.md)",
       "Then P5e, P5j, P5f, P5d, P6a and release/V1_ACCEPTANCE.md"
     ]
   },

@@ -13,8 +13,9 @@
  *    "la una".
  * Dictation and conjugation stay on the strict form, which spells nothing.
  */
+import REPAIR_PHRASES from "./repair-phrases.json";
 import { articleTable, foldSpokenLatin, latinRules } from "./base";
-import type { LanguageRules, NegationRules, RepairPhrases } from "./types";
+import type { LanguageRules, NegationRules } from "./types";
 
 const UNITS = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"];
 const TEENS = ["diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve"];
@@ -95,18 +96,12 @@ const NEGATION: NegationRules = {
   clauseBreaks: ["pero", "sino", "porque", "y", "cuando", "si"],
 };
 
-const REPAIR: RepairPhrases = {
-  again: ["Otra vez", "Una vez más", "Repita", "Repite", "Repítalo", "¿Puede repetir?", "¿Puedes repetir?", "¿Puede repetirlo?", "¿Puedes repetirlo?", "¿Lo puede repetir?", "¿Lo puedes repetir?", "¿Cómo dice?", "¿Cómo?", "¿Me lo puede repetir?", "¿Me lo puedes repetir?", "¿Me lo repite?", "¿Podría repetir?", "¿Podría repetirlo?", "¿Cómo dices?", "¿Qué ha dicho?", "¿Puede decirlo otra vez?"],
-  simpler: ["Despacio", "Más despacio", "Más lento", "Hable más despacio", "Habla más despacio", "¿Puede hablar más despacio?", "¿Puedes hablar más despacio?", "No entiendo", "No lo entiendo", "No comprendo", "No entendí", "No he entendido", "No le entiendo", "No te entiendo", "No lo he entendido", "No entiendo nada", "No entiendo bien", "Un poco más despacio", "¿Puede hablar más lento?", "Habla más lento"],
-  polite: ["por favor", "perdón", "perdone", "perdona", "disculpe", "disculpa", "lo siento"],
-};
-
 export const es: LanguageRules = latinRules(
   { code: "es", ttsLocale: "es-ES", recognitionLocale: "es-ES" },
   {
     ...articleTable(["el", "la", "los", "las"]),
     negation: NEGATION,
-    repair: REPAIR,
+    repair: REPAIR_PHRASES.es,
     numberToWords: spanishNumber,
     spellDigits: spellSpanishDigits,
     foldSpoken: (text) => foldSpokenLatin(spokenNumberFormats(text)),
