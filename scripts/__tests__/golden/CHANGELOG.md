@@ -1802,3 +1802,12 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — P5c review: Japanese words that are no verbs lose their made-up verb forms; 子ども and 友だち added
 
 - compile: changed  src/content/forms/ja.json
+## 2026-12-22 — German stories: the capital letter chooses between a noun and another word of the same form (macht is machen, 45 links); two Korean example glosses; no French output moves
+
+- compile: changed  content/reports/de/stories-coverage.json
+- compile: changed  src/content/concepts/ko-concepts.json
+- compile: changed  src/content/stories/de-stories.json
+
+## 2026-12-22 — ko: 나이 is a noun, not 나 + 이; 14 wrong accepted answers removed
+
+- compile: changed  src/content/packs/ko-vi.json

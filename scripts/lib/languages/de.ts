@@ -110,6 +110,7 @@ export const de: BuildLanguagePlugin = genericPlugin(
       ...(partOfSpeech === "verb" && rows.length < 4 ? germanVerbForms(lemma, rowsOf) : rows.map((r) => r.mot)),
       ...(partOfSpeech !== "noun" ? [] : [plural ?? germanPluralNote(lemma)].flatMap((note) => (note === undefined ? [] : germanPluralForms(lemma, note)))),
     ],
+    capitalNouns: true,
     storyEndings: [
       [/ern$/, ""],
       [/en$/, ""],
