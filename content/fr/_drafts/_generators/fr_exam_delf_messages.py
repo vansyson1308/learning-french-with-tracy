@@ -13,9 +13,9 @@ WHEN = DAYS + words("ce soir, ce midi, demain, week-end, la semaine prochaine, a
 GREET = words("bonjour, bonsoir, salut, coucou, cher, chère, hello, chers, chères")
 CLOSE = [*words("""à bientôt, à très bientôt, à plus, à plus tard, à tout à l'heure, à la semaine prochaine, à demain, à ce soir, bises, bise, grosses bises, bisous, gros bisous, je t'embrasse, je vous embrasse, amitiés, amicalement,
 cordialement, bien cordialement, bien à toi, bien à vous, au revoir, bonne journée, bonne soirée, bonne semaine, bon week-end, bon dimanche, bon après-midi, bonne nuit, bon courage, passe une bonne, merci d'avance, ton ami, ton amie, votre ami, votre amie,
-j'attends ta réponse, j'attends votre réponse, à très vite, à vite, salutations"""), *[f"à {d}" for d in DAYS]]
+j'attends ta réponse, j'attends votre réponse, à très vite, à vite, salutations, on se voit bientôt, on se voit vite, te voir bientôt, te voir vite, te revoir bientôt, te lire bientôt, prends soin de toi, prenez soin de vous, porte-toi bien, mon amitié, biz, tchao, ciao ciao"""), *[f"à {d}" for d in DAYS]]
 # The candidate's manual names "Salut" among the ways to say goodbye: it closes at the end of the letter, and opens at its top.
-CLOSE_AT_END = [pat(words("salut, ciao"), last=True)]
+CLOSE_AT_END = [pat(words("salut, ciao, je t'attends, on t'attend, a+"), last=True)]
 
 # --- a: the new home
 HOMES = words("chambre en ville, appartement, apartement, appart, maison, studio, logement, immeuble, villa, chalet, duplex, colocation, chez moi")
@@ -23,9 +23,11 @@ OF_HOME = words("changé d'adresse, nouveau quartier, nouvelle adresse, nouvelle
 HOME = words("""j'ai déménagé, nous avons déménagé, on a déménagé, je viens de déménager, nous venons de déménager, on vient de déménager, je déménage, nous déménageons, j'ai emménagé, nous avons emménagé, on a emménagé, je viens d'emménager, nous venons d'emménager, j'emménage, nous emménageons,
 j'habite maintenant, maintenant j'habite, j'habite dans un, j'habite dans une, nous habitons dans, on habite dans, je vis dans, nous vivons dans, on vit dans, je vis maintenant, maintenant je vis, nouveau chez moi""") + OF_HOME
 NOT_MOVED = words("je cherche, nous cherchons, on cherche, tu habites, vous habitez, je voudrais, j'aimerais, pour la maison, pour l'appartement, à la maison")
+# Somebody else's new home is not the writer's news.
+THEIR_HOME = [f"{who} {has}" for who in words("ma sœur, mon frère, mon ami, mon amie, mon cousin, ma cousine, ma mère, mon père, mon fils, ma fille, mon voisin, ma voisine, mon collègue, ma collègue") for has in ("a un", "a une", "a son")] + words("mes parents ont, mes amis ont, il a un, il a une, elle a un, elle a une, ils ont, elles ont, tu as un, tu as une")
 HOME_S = [
     pat(words("j'ai pris, nous avons pris, on a pris, j'ai reçu, j'ai les clés"), HOMES, none=NOT_MOVED),
-    pat(words("nouveau, nouvel, nouvelle, neuf, neuve"), HOMES, none=NOT_MOVED),
+    pat(words("nouveau, nouvel, nouvelle, neuf, neuve"), HOMES, none=NOT_MOVED + THEIR_HOME),
     pat(words("""acheté, acheter, trouvé, de trouver, loué, je loue, nous louons, on loue, de louer, changé, changer, enfin, déménagé, emménagé, déménager, emménager, suis dans, sommes dans, est dans,
         j'ai un, j'ai une, j'ai maintenant, j'ai mon, nous avons un, nous avons une, on a un, on a une"""), HOMES, none=NOT_MOVED),
     pat(words("j'habite, nous habitons, on habite, je vis, nous vivons, on vit"), words("maintenant, depuis hier, depuis une semaine, depuis un mois, depuis peu, depuis 2, depuis le") + [f"depuis {d}" for d in DAYS])]

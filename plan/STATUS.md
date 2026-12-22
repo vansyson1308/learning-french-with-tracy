@@ -2,7 +2,7 @@
 
 > **P5k luyện thi DELF A1 (22/12/2026): xong.** Tiếng Pháp là khoá cuối cùng chưa có phần luyện thi.
 > - Hai đề, mỗi đề 46 câu: 21 nghe, 20 đọc, 2 viết, 3 nói. Định dạng đọc trực tiếp từ trang của France Éducation international ngày 22/12/2026.
-> - 225 từ nằm ngoài 126 từ của khoá; nghĩa hiện ra sau khi trả lời.
+> - 229 từ nằm ngoài 126 từ của khoá; nghĩa hiện ra sau khi trả lời.
 > - AI đã duyệt bốn lượt: 172 phát hiện, sửa 167. Đo mù 491 câu: từ chối 1/271 câu đúng, nhận 3/220 câu sai. Bốn bài quá gần đề mẫu chính thức đã được thay. Phần Nói nay tính điểm theo từng lượt trả lời.
 > - Giọng máy đã đọc xong 75 đoạn mới. Em đọc lại từng đoạn theo máy nhận dạng và bắt được bốn đoạn đọc sai hoặc thiếu câu; cả bốn đã làm lại đúng.
 > - Chưa có người bản ngữ đọc, chưa ai nghe các đoạn này.

@@ -9,8 +9,8 @@ Branch `phase-5/fr-delf`. Track `content/fr/exam/delf-a1.json`, written by `cont
 | Track, two forms, practice bank | done |
 | Engine additions, tests, guides | done |
 | Audio: 75 new recordings | in, by runs 51084502476, 51098028470 and 51102486114. The recogniser's text of every new clip was read: three clips went on with made-up words and one lost its last two sentences; all four were made again and are right. No person has listened |
-| Review | four passes by other agents, 172 findings, 167 carried out, 5 declined; the changes after the last pass and the audit sample are **not yet read by a second agent**; no native speaker |
-| Pull request | not opened |
+| Review | four passes and an independent audit by other agents (AI): 191 findings, 185 carried out, 6 declined. The audit read all 92 items: every one of the 82 keys is right. No native speaker has read it |
+| Pull request | opened 2026-12-22 |
 
 ## What a learner gets
 A DELF A1 card on the Practice tab of `fr-vi` and `fr-en`: practice by part, and a timed mock with two parallel forms.
@@ -25,7 +25,7 @@ A DELF A1 card on the Practice tab of `fr-vi` and `fr-en`: practice by part, and
 46 items a form, 92 in the bank (Goethe A1 has 70). A pass in the format needs 50 of 100 points and 5 in every part.
 
 ## Vocabulary
-The course teaches 126 words. The listening and reading texts and the examiner's lines use 225 words beyond them (inflected forms counted once; numbers, names and the words of the course's own examples not counted). Each has a Vietnamese and an English gloss, shown only after the answer. The list is `fr_exam_delf_gloss.py`.
+The course teaches 126 words. The listening and reading texts and the examiner's lines use 229 words beyond them (inflected forms counted once; numbers, names and the words of the course's own examples not counted). Each has a Vietnamese and an English gloss, shown only after the answer. The list is `fr_exam_delf_gloss.py`.
 
 ## Engine (all opt-in; no other track changes)
 - `pointsPerField`: a form earns one share per right field, as the DELF marks it. Goethe and DELE forms stay right or wrong as a whole.
@@ -58,6 +58,9 @@ The course teaches 126 words. The listening and reading texts and the examiner's
 
 ### Blind measurement
 Another agent wrote 491 answers without seeing the grader: 1 of 271 natural answers refused (0.4 %), 3 of 220 wrong ones accepted (1.4 %). Speaking 1/125 and 2/100, fields 0/96 and 0/80, message points 0/50 and 1/40. Its four classes were fixed afterwards: "dix-neuf an", somebody else's likes, today's date for the day of the hire, an invitation to another place. Three debatable form values stay refused and are not counted. The answers are in `answers/delf-pass3.jsonl`.
+
+### The audit (22/12/2026)
+A fifth agent, new to the track, found no wrong key and no second right option. It found 3 P0, 5 P1 and 11 P2, all but one in the graders or the glosses: closings such as "On se voit bientôt !" and questions such as "Quelle est votre spécialité ?" were refused, and "Samedi, je ne peux pas" passed. Before the fixes 3.2 % of its 280 natural spoken answers were refused and 2 of 114 wrong ones accepted. 18 are fixed, one is declined; 52 of its answers are a test (`answers/delf-audit.jsonl`). A first name still slips through: "Paul a un nouvel appartement" counts as the writer's news.
 
 ## What `fr-en` gains, and nothing else
 A script compared every changed JSON file with `main`: records are added, none is changed or removed.

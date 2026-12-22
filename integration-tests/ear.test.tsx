@@ -32,6 +32,11 @@ jest.mock("expo-audio", () => {
 
 const mockContrast: { it: EarContrast } = { it: {} as EarContrast };
 const mockSource = (key: string) => mockContrast.it.clips.findIndex((c) => c.key === key) + 1;
+const mockSeed: { it?: number } = {};
+jest.mock("../src/lib/ear/training", () => {
+  const actual = jest.requireActual<typeof import("../src/lib/ear/training")>("../src/lib/ear/training");
+  return { ...actual, startTraining: (...[contrast, options]: Parameters<typeof actual.startTraining>) => actual.startTraining(contrast, { ...options, seed: mockSeed.it ?? options.seed }) };
+});
 jest.mock("../src/lib/ear/content", () => ({
   earContrasts: () => [mockContrast.it],
   earContrast: (_course: string, id: string) => (id === mockContrast.it.id ? mockContrast.it : undefined),
@@ -190,6 +195,8 @@ test("a month later: one more count and no second verdict", async () => {
 });
 
 test("sentences read by people: letters on the buttons, a place to listen at, and the words only after the answer", async () => {
+  // A session's seed is the clock: a fixed one here, so that every run asks the same questions.
+  mockSeed.it = 1;
   const now = Date.now();
   const signed = signedEarContrast(["plain", "tense"]);
   open(`/ear/${ID}`, { [ID]: { diagnosis: { at: now - DAY, right: 6, total: 12 }, probes: { before: { at: now - DAY, right: 12, total: 24, set: 1 } }, sessions: [] } }, "ko-vi", { clips: signed.clips });
@@ -217,6 +224,7 @@ test("sentences read by people: letters on the buttons, a place to listen at, an
     press("ear-next");
   }
   expect(new Set(compared).size).toBeGreaterThan(2);
+  mockSeed.it = undefined;
 });
 
 test("the list and the Practice card show only where the course has clips", async () => {
