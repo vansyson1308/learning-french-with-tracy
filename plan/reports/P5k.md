@@ -8,7 +8,7 @@ Branch `phase-5/fr-delf`. Track `content/fr/exam/delf-a1.json`, written by `cont
 | Official format read (2026-12-22) | done |
 | Track, two forms, practice bank | done |
 | Engine additions, tests, guides | done |
-| Audio: 75 new recordings | **not run** |
+| Audio: 75 new recordings | **not run**; texts are final. Voice A is Kokoro, so the pin of `fix/kokoro-torch` is merged here |
 | Review | one answer pass and one language pass by other agents, 112 findings, 111 carried out, 1 declined; the four new tasks and the audit sample are **not yet read by a second agent**; no native speaker |
 | Pull request | not opened |
 
@@ -54,7 +54,7 @@ A script compared every changed JSON file with `main`: records are added, none i
 `release/KNOWN_LIMITATIONS.md`, entry "DELF A1 practice".
 
 ## Gates (local, before the audio run)
-- `gates.sh quick`: all green. Integration tests: 155 of 155. `content:validate`: passes with `LFT_AUDIO_PENDING=fr`, which defers 74 missing-audio errors.
-- Unit tests: 3,879 pass, 1 fails. `reception.test.ts` counts the recordings on disk; it turns green when the audio is committed. `content:check` and `audio:check` need the audio too and were not run.
+- `gates.sh quick`: all green. Integration tests: 169 of 169. `content:validate`: passes with `LFT_AUDIO_PENDING=fr`, which defers 74 missing-audio errors.
+- Unit tests: 4,025 pass, 1 fails (22/12/2026, after the review). `reception.test.ts` counts the recordings on disk; it turns green when the audio is committed. `content:check` and `audio:check` need the audio too and were not run.
 - `e2e/exam-web.mjs` on a Vietnamese web export: 18 of 18. It now covers the DELF writing part (the model answers earn 25/25), the meanings after the answer, and the start of the mock (listening clock at 20:00). It does not sit a whole mock.
 - Not run: a device, or the LanguageTool check of the new French text (the French gate covers stories only).
