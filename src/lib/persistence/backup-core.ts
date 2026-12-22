@@ -21,6 +21,7 @@ import { normalizeOwnData } from "../own-text/stored";
 import { isPrimerPassedRecord } from "../learning/primer-progress";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
+import { isEarState } from "../ear/progress";
 import { areTrials } from "../trial/trial";
 import type { SrsEntry } from "../srs";
 
@@ -356,6 +357,9 @@ export function runInvariants(state: PersistedProgress, now: Date, learner?: Lea
   }
   if (state.trials !== undefined && !areTrials(state.trials)) {
     problems.push("invalid trials");
+  }
+  if (state.ear !== undefined && !isEarState(state.ear)) {
+    problems.push("invalid ear lab results");
   }
 
   if (!Array.isArray(learnerData.reviewLog)) {

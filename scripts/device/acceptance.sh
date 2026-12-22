@@ -223,6 +223,8 @@ walk_vi() {
   flow "screens (vi)" screens-vi.yaml
   flow "today: daily words" today.yaml
   flow "read & listen: story, questions, word check" stories.yaml
+  # P5g: the suite has this flow once a course offers the ear lab.
+  if [ -f "$OUT/flows/ear.yaml" ]; then flow "ear lab: short check of one contrast" ear.yaml; fi
   flow "checkpoint es section 1" checkpoint.yaml
   # Recogniser unavailable: disable every RecognitionService for this flow only.
   RECOGNISERS=$(adb_t shell cmd package query-services -a android.speech.RecognitionService | tr -d '\r' | awk -F= '/^ +packageName=/ {print $2}' | sort -u)

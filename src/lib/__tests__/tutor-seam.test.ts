@@ -137,7 +137,7 @@ describe("P5g: the ear lab stays beside the course", () => {
   });
 
   test("the ear lab knows days, content and the seeded dice, and nothing that grades", () => {
-    const allowed = new Set(["../dates", "../review-builder", "../content-registry", "react", "expo-audio"]);
+    const allowed = new Set(["../dates", "../review-builder", "../content-registry", "react", "react-native", "expo-audio"]);
     for (const file of all("src/lib/ear")) {
       expect({ file, other: importsOf(file).filter((from) => !from.startsWith("./") && !allowed.has(from)) }).toEqual({ file, other: [] });
     }

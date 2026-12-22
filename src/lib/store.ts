@@ -46,6 +46,9 @@ import {
 } from "./persistence/migrations";
 import { isDue, reviewWord, type SrsEntry } from "./srs";
 import { streakAfterToday, streakStatus } from "./streak";
+import { EAR_DEFAULT, recordDiagnosis, recordProbe, recordSession, type EarState, type ProbeKind } from "./ear/progress";
+import type { TrainingState } from "./ear/training";
+import type { EarContrast } from "./ear/types";
 import { answerIn, joinIn, startIn, stopIn, takeBackIn, type EligibleWord, type TrialId, type Trials } from "./trial/trial";
 
 export const XP_PER_LESSON = 15;
@@ -131,6 +134,8 @@ type ProgressState = {
   storyRecall: boolean;
   /** P5j (v15): trials of two ways of teaching on the learner's own words; none runs until they start one. */
   trials: Trials;
+  /** P5g: what the ear lab keeps: counts and days per contrast. Nothing else in this store reads it. */
+  ear: EarState;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -221,6 +226,12 @@ type ProgressState = {
   /** P5c: remove the encounters of a text the learner deletes. */
   forgetEncounters: (story: string) => void;
   /** P5i: add to the story encounters. Touches no card and no review log. */
+  /** P5g: results of the ear lab. Each is written only when that step is due. */
+  recordEarDiagnosis: (id: string, right: number, total: number) => void;
+  recordEarProbe: (contrast: EarContrast, kind: ProbeKind, right: number) => void;
+  recordEarSession: (id: string, done: Pick<TrainingState, "asked" | "right" | "mode">) => void;
+  /** Today shows its suggestion on one day, then not again for a week. */
+  markEarSuggested: () => void;
   recordEncounters: (added: readonly Encounter[]) => void;
   /**
    * P5a: fit the schedule of a course's language to the whole stored review history. Only ever called from the Profile
@@ -369,6 +380,7 @@ export const useProgress = create<ProgressState>()(
       encounters: [],
       storyRecall: STORY_RECALL_DEFAULT,
       trials: {},
+      ear: EAR_DEFAULT,
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -648,6 +660,10 @@ export const useProgress = create<ProgressState>()(
         const next = joinIn(get().trials, id, words, Date.now());
         if (next !== get().trials) set({ trials: next });
       },
+      recordEarDiagnosis: (id, right, total) => set((s) => ({ ear: recordDiagnosis(s.ear, id, right, total, Date.now()) })),
+      recordEarProbe: (contrast, kind, right) => set((s) => ({ ear: recordProbe(s.ear, contrast, kind, right, Date.now()) })),
+      recordEarSession: (id, done) => set((s) => ({ ear: recordSession(s.ear, id, done, Date.now()) })),
+      markEarSuggested: () => set((s) => ({ ear: { ...s.ear, suggestedDay: dayString(new Date()) } })),
       recordEncounters: (added) => {
         if (added.length > 0) set((s) => ({ encounters: appendEncounters(s.encounters ?? [], added) }));
       },

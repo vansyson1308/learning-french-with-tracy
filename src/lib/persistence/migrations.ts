@@ -80,6 +80,7 @@ import { normalizeReadingAid, type ReadingAidSettings } from "../learning/readin
 import { estimateFsrsCardFromSm2 } from "../learning/sm2-migration";
 import { normalizeEncounters, normalizeStoryRecall, type Encounter } from "../stories/encounters";
 import type { SrsEntry } from "../srs";
+import type { EarState } from "../ear/progress";
 import { normalizeTrials, type Trials } from "../trial/trial";
 import {
   emptyAssessmentState,
@@ -171,6 +172,8 @@ export type PersistedProgress = {
   storyRecall?: boolean;
   /** v15 (P5j). */
   trials?: Trials;
+  /** P5g; optional until its own version numbers it. */
+  ear?: EarState;
 } & Record<string, unknown>;
 
 /** Route ids that practice sessions historically wrote into completedLessons. */

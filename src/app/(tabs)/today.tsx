@@ -16,6 +16,9 @@ import { BridgeCards } from "@/components/bridge-cards";
 import { DuoButton } from "@/components/duo-button";
 import { Flag } from "@/components/flag";
 import { loadOtherCourses, useOtherCourses } from "@/lib/bridge/other-courses";
+import { earContrast, earContrasts } from "@/lib/ear/content";
+import { suggestion } from "@/lib/ear/progress";
+import { SESSION_MS } from "@/lib/ear/training";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { useCourseContent } from "@/lib/content";
 import { storyList } from "@/lib/stories/content";
@@ -80,6 +83,14 @@ export default function TodayScreen() {
   const plan = useMemo(() => planWith(speakEnabled), [planWith, speakEnabled]);
   // The toggle appears only when speaking would actually be in the plan.
   const speakAvailable = useMemo(() => (speakEnabled ? plan : planWith(true)).speakCount > 0, [plan, planWith, speakEnabled]);
+
+  // P5g: at most once a week, and only when a check of the learner said there is something to train.
+  const ear = useProgress((s) => s.ear);
+  const earId = learnerReady && hasCapability(activeCourseId, "ear") ? suggestion(ear, earContrasts(activeCourseId).map((c) => c.id), new Date().getTime()) : null;
+  const earPick = earId === null ? undefined : earContrast(activeCourseId, earId);
+  useEffect(() => {
+    if (earId !== null) useProgress.getState().markEarSuggested();
+  }, [earId]);
 
   if (!hasCapability(activeCourseId, "dailySession")) {
     return <Redirect href="/" />;
@@ -215,6 +226,16 @@ export default function TodayScreen() {
         )}
 
         <BridgeCards steps={plan.steps} />
+
+        {earPick ? (
+          <Pressable style={styles.card} onPress={() => router.push({ pathname: "/ear/[id]", params: { id: earPick.id } })} accessibilityRole="button" testID="today-ear">
+            <View style={styles.cardHeader}>
+              <Ionicons name="ear" size={24} color={colors.sky} />
+              <Text style={styles.cardTitle}>{t("ear.todayTitle")}</Text>
+            </View>
+            <Text style={styles.cardSubtitle}>{t("ear.todayBody", { name: earPick.name, minutes: SESSION_MS / 60_000 })}</Text>
+          </Pressable>
+        ) : null}
 
         {/* P5b finale slot option: the suggested graded story, after the session. */}
         {storyPick ? (

@@ -163,6 +163,17 @@ export default function PracticeScreen() {
           </View>
         ) : null}
 
+        {caps.ear ? (
+          <View style={styles.card} testID="practice-ear-card">
+            <View style={styles.cardHeader}>
+              <Ionicons name="ear" size={24} color={colors.sky} />
+              <Text style={styles.cardTitle}>{t("ear.title")}</Text>
+            </View>
+            <Text style={styles.cardSubtitle}>{t("ear.practiceBody", { language: targetLanguage })}</Text>
+            <DuoButton label={t("ear.open")} testID="practice-ear" variant="primary" onPress={() => router.push("/ear")} />
+          </View>
+        ) : null}
+
         {caps.speaking ? (
           <View style={styles.card}>
             <View style={styles.cardHeader}>
