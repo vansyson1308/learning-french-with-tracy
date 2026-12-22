@@ -1797,3 +1797,8 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/reception/fr-listening.json
 - compile: changed  src/content/reception/fr-reading.json
 - compile: changed  src/content/reception/fr-vi-reading.json
+
+## 2026-12-22 — P5k: each way to answer in the DELF A1 conversations has a sample of its own
+
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json

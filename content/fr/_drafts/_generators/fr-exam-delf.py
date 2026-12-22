@@ -386,7 +386,7 @@ scenario("a", 1, "entretien", "conversation", CONV, ("Phần 1 — Phỏng vấn
     "ok": ["Je m'appelle Mai.", "Bonjour, je m'appelle Mai Nguyen.", "Je suis Mai.", "Moi, c'est Mai.", "Mon nom est Nguyen.", "Mon prénom est Mai.", "Mon nom de famille est Nguyen.", "On m'appelle Lan.", "Mai Nguyen."],
     "need": [NAME_FRAMES], "not": ["comment"],
     "also": [("C'est Mai.", [SURNAMES + GIVEN + WEST], OTHERS + ["né", "née", "en mai", "j'habite", "au", "comment"]),
-             ("Je suis Minh.", [["je suis"]], NATIONS + JOBS + STATES)]},
+             ("Je suis Camille.", [["je suis"]], NATIONS + JOBS + STATES)]},
    {"say": "Et quelle est votre nationalité ?", "again": "Vous venez de quel pays ?", "do": ("Hãy nói quốc tịch của bạn, hoặc nói bạn đến từ nước nào.", "Say your nationality, or the country you come from."), "intent": "give_nationality",
     "ok": ["Je suis vietnamienne.", "Je suis vietnamien.", "Je viens du Vietnam.", "Ma nationalité est vietnamienne.", "Je suis de nationalité vietnamienne.", "J'ai la nationalité vietnamienne.", "Le Vietnam.", "Mon pays, c'est le Vietnam."],
     "need": [["je suis", "nationalité", "je viens", "mon pays", "d'origine", "né", "née", "nous sommes"], NATIONS + COUNTRIES + TOWNS], "not": NOT_COMING + ["restaurant", "cuisine"],
@@ -426,31 +426,31 @@ def card(vi, en): return (f"Thẻ từ: « {vi[0]} » ({vi[1]}). Hãy hỏi giá
 def about(topic, never=()):
     """A question about the card: a form only a question has, or any question word when the sentence is not about the speaker."""
     return {"need": [topic, STRONG], **({"not": list(never)} if never else {}), "also": [(None, [topic, ASK], STATEMENT + list(never))]}
-def question(say, again, vi, en, intent, ok, topic, never=(), extra=()):
+def question(say, again, vi, en, intent, ok, vous, topic, never=(), extra=()):
     st = {"say": say, "again": again, "do": card(vi, en), "intent": intent, "ok": ok, **about(topic, never)}
-    st["also"] = [(ok[1], need, no) for _, need, no in st["also"]] + list(extra)
+    st["also"] = [(vous, need, no) for _, need, no in st["also"]] + list(extra)
     return st
 scenario("a", 2, "echange", "information_exchange", CONV, ("Phần 2 — Trao đổi thông tin (échange d'informations)", "Part 2 — Exchange of information (échange d'informations)"), CARDS, "A",
   [question("Maintenant, vous me posez des questions. Première carte : enfants.", "Posez-moi une question avec le mot enfants.", ("enfants", "con cái"), "children", "ask_children",
-     ["Vous avez des enfants ?", "Est-ce que vous avez des enfants ?", "Avez-vous des enfants ?", "Combien d'enfants avez-vous ?", "Vous avez combien d'enfants ?", "Comment s'appellent vos enfants ?", "Combien d'enfants ?"], CHILDREN),
+     ["Vous avez des enfants ?", "Est-ce que vous avez des enfants ?", "Avez-vous des enfants ?", "Combien d'enfants avez-vous ?", "Vous avez combien d'enfants ?", "Comment s'appellent vos enfants ?", "Combien d'enfants ?"], "Vous adorez les enfants ?", CHILDREN),
    question("J'ai deux enfants : Léo et Emma. Deuxième carte : sport.", "Et une question avec le mot sport ?", ("sport", "thể thao"), "sport", "ask_sport",
-     ["Vous faites du sport ?", "Est-ce que vous aimez le sport ?", "Quel sport faites-vous ?", "Quel est votre sport préféré ?", "Vous jouez au football ?", "Vous aimez nager ?"], SPORT),
+     ["Vous faites du sport ?", "Est-ce que vous aimez le sport ?", "Quel sport faites-vous ?", "Quel est votre sport préféré ?", "Vous jouez au football ?", "Vous aimez nager ?"], "Vous adorez le sport ?", SPORT),
    question("Je fais du vélo le dimanche. Troisième carte : maison.", "Et une question avec le mot maison ?", ("maison", "ngôi nhà"), "house", "ask_house",
-     ["Vous avez une maison ?", "Est-ce que vous habitez dans une maison ?", "Votre maison est grande ?", "Où est votre maison ?", "Il y a combien de pièces dans votre maison ?", "La maison est grande ?", "Il y a un jardin ?"], HOUSE),
+     ["Vous avez une maison ?", "Est-ce que vous habitez dans une maison ?", "Votre maison est grande ?", "Où est votre maison ?", "Il y a combien de pièces dans votre maison ?", "La maison est grande ?", "Il y a un jardin ?"], "Vous cherchez une maison ?", HOUSE),
    question("J'habite dans une petite maison avec un jardin. Dernière carte : petit déjeuner.", "Et une question avec les mots petit déjeuner ?", ("petit déjeuner", "bữa sáng"), "breakfast", "ask_breakfast",
-     ["Qu'est-ce que vous mangez au petit déjeuner ?", "Vous prenez un petit déjeuner ?", "À quelle heure prenez-vous le petit déjeuner ?", "Que mangez-vous le matin ?", "Vous buvez du café le matin ?", "Au petit déjeuner, thé ou café ?"], BREAKFAST,
-     extra=[("Que mangez-vous le matin ?", [["matin"], EATING, ASK], STATEMENT + ["le soir", "à midi", "travaillez"]), ("Le matin, thé ou café ?", [["matin"], ["thé ou café", "café ou thé"]], STATEMENT + ["le soir"]),
+     ["Qu'est-ce que vous mangez au petit déjeuner ?", "Vous prenez un petit déjeuner ?", "À quelle heure prenez-vous le petit déjeuner ?", "Que mangez-vous le matin ?", "Vous buvez du café le matin ?", "Au petit déjeuner, thé ou café ?"], "Vous préparez le petit déjeuner ?", BREAKFAST,
+     extra=[("Que buvez-vous le matin ?", [["matin"], EATING, ASK], STATEMENT + ["le soir", "à midi", "travaillez"]), ("Le matin, thé ou café ?", [["matin"], ["thé ou café", "café ou thé"]], STATEMENT + ["le soir"]),
             ("Vous mangez du pain ?", [["vous mangez", "mangez-vous", "vous buvez", "buvez-vous", "vous prenez", "prenez-vous"], BREAKFAST_FOOD], STATEMENT + ["le soir", "à midi", "au dîner"])])],
   "Le matin, je prends un café et du pain. Merci pour vos questions !", MISS_EXAM)
 scenario("b", 2, "echange", "information_exchange", CONV, ("Phần 2 — Trao đổi thông tin (échange d'informations)", "Part 2 — Exchange of information (échange d'informations)"), CARDS, "A",
   [question("Maintenant, vous me posez des questions. Première carte : musique.", "Posez-moi une question avec le mot musique.", ("musique", "âm nhạc"), "music", "ask_music",
-     ["Vous aimez la musique ?", "Est-ce que vous écoutez de la musique ?", "Quelle musique aimez-vous ?", "Quelle est votre musique préférée ?", "Vous jouez de la guitare ?", "Vous aimez chanter ?"], MUSIC),
+     ["Vous aimez la musique ?", "Est-ce que vous écoutez de la musique ?", "Quelle musique aimez-vous ?", "Quelle est votre musique préférée ?", "Vous jouez de la guitare ?", "Vous aimez chanter ?"], "Vous adorez la musique ?", MUSIC),
    question("J'écoute de la musique tous les soirs. Deuxième carte : animal.", "Et une question avec le mot animal ?", ("animal", "con vật"), "animal", "ask_pet",
-     ["Vous avez un animal ?", "Est-ce que vous avez un chat ?", "Vous aimez les animaux ?", "Quel est votre animal préféré ?", "Avez-vous un chien ?"], PETS, never=("mangez", "manger", "vous êtes un")),
+     ["Vous avez un animal ?", "Est-ce que vous avez un chat ?", "Vous aimez les animaux ?", "Quel est votre animal préféré ?", "Avez-vous un chien ?"], "Vous adorez les animaux ?", PETS, never=("mangez", "manger", "vous êtes un")),
    question("J'ai un vieux chat, il s'appelle Félix. Troisième carte : cuisine.", "Et une question avec le mot cuisine ?", ("cuisine", "nấu ăn, món ăn"), "cooking, food", "ask_cooking",
-     ["Vous aimez la cuisine vietnamienne ?", "Est-ce que vous faites la cuisine ?", "Vous cuisinez souvent ?", "Quel est votre plat préféré ?", "Qui fait la cuisine chez vous ?", "Quel plat aimez-vous ?", "La cuisine française est difficile ?"], COOKING),
+     ["Vous aimez la cuisine vietnamienne ?", "Est-ce que vous faites la cuisine ?", "Vous cuisinez souvent ?", "Quel est votre plat préféré ?", "Qui fait la cuisine chez vous ?", "Quel plat aimez-vous ?", "La cuisine française est difficile ?"], "Vous adorez la cuisine ?", COOKING),
    question("J'aime la cuisine vietnamienne et je prépare souvent une soupe. Dernière carte : vacances.", "Et une question avec le mot vacances ?", ("vacances", "kỳ nghỉ"), "holidays", "ask_holidays",
-     ["Où allez-vous en vacances ?", "Vous partez en vacances cet été ?", "Quand est-ce que vous partez en vacances ?", "Vous aimez les vacances à la mer ?", "Avec qui partez-vous en vacances ?", "On part en vacances ?"], HOLIDAYS)],
+     ["Où allez-vous en vacances ?", "Vous partez en vacances cet été ?", "Quand est-ce que vous partez en vacances ?", "Vous aimez les vacances à la mer ?", "Avec qui partez-vous en vacances ?", "On part en vacances ?"], "Vous adorez les vacances ?", HOLIDAYS)],
   "En août, je vais à la mer. Merci pour vos questions !", MISS_EXAM)
 
 PRICE_NOT = ["combien de temps", "combien de fleurs", "combien de vélos", "combien de jours", "combien d'heures", "combien de", "le prix est"]

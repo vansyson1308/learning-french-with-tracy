@@ -11,6 +11,7 @@ import { examTrackSchema, type ExamTrack } from "../../content/schema";
 import { examTracksFor } from "../../src/lib/exam/content";
 import { buildExamSectionSession, itemResultsFor, scoreExam, type CompiledExamTrack } from "../../src/lib/exam/engine";
 import { evaluateWrittenAnswer } from "../../src/lib/grading";
+import { currentLearnerNode, interactionReducer, interactionResult, startInteraction, type InteractionScenario } from "../../src/lib/interaction/machine";
 import { languageRules } from "../../src/lib/languages";
 import { gradeSpokenAttempt } from "../../src/lib/speech/grader";
 import { messagePoints, type MessagePointsSpec } from "../../src/lib/writing/message-points";
@@ -259,6 +260,19 @@ describe("a turn the app does not understand", () => {
         expect([nodes[`l${i}`].noMatchNext, nodes[`r${i}`].next, nodes[`l${i}`].scored, nodes[`l${i}b`].scored]).toEqual([`r${i}`, `l${i}b`, true, false]);
         expect(nodes[`l${i}b`].noMatchNext).toBe(i + 1 < turns ? `p${i + 1}` : "t_miss");
       }
+    }
+  });
+  test("played through: the first question missed twice, the others answered", () => {
+    const all = (readJson("src/content/interaction/fr-vi-scenarios.json") as { byId: Record<string, InteractionScenario> }).byId;
+    for (const s of Object.values(all).filter((x) => x.id.startsWith("fr.scenario.delf_"))) {
+      let state = startInteraction(s);
+      for (let i = 0; i < 60 && !state.finished; i++) {
+        const node = currentLearnerNode(s, state);
+        const say = node && (node.id.startsWith("l0") ? "euh" : node.expected[0].acceptedVariants[0]);
+        state = interactionReducer(s, state, say === null ? { type: "advance" } : { type: "learnerFinal", finalTranscript: say, alternatives: [] }, languageRules("fr"));
+      }
+      const result = interactionResult(s, state);
+      expect(result).toMatchObject({ goalMet: true, passedFirstTry: false, matchedFirstTry: result.scoredTurns - 1, technicallyIncomplete: false });
     }
   });
   test("pointsPerTurn belongs to a conversation, noPointsBelowWords to a message with points", () => {
