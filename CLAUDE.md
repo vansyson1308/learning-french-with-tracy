@@ -15,6 +15,7 @@ bun run audio:check               # audio baseline (needs LF line endings; on Wi
 bun run release:identity          # identity gate
 bunx expo export --platform web && bun run e2e:web && bun run e2e:guide
 ```
+Cloud sessions: the long run is described in `plan/harness/LOOP.md`, its position in `plan/harness/STATE.json`. Use `scripts/cloud/gates.sh quick|full|web` for the gates (a bare `expo export` dies with EMFILE on a cloud VM) and `scripts/cloud/pr.sh` for pull requests (`gh pr` is blocked there). Skills: `ship`, `dream`, `research`. Agents: `refuter`, `native-reviewer`, `dreamer`.
 Windows: clone with `-c core.autocrlf=false`, keep the checkout at a short path without spaces (`C:\src\lft`), JDK 17, see `plan/04-AUDIT-BUILD-RELEASE.md` §3.
 
 ## Non-negotiables
