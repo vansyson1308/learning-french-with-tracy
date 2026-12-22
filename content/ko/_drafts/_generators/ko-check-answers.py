@@ -46,7 +46,7 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from ko_text import Index, _bare, _formal_forms, ends_in_consonant, load_lexicon, same_answer, variants  # noqa: E402
+from ko_text import Index, _bare, fold, _formal_forms, ends_in_consonant, load_lexicon, same_answer, variants  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -170,7 +170,7 @@ def layer_rules(eid, e):
                     if _bare(f) not in have:
                         flag(eid, "slot-levels", f"slot {slot['id']}: {v!r} is listed, its 합쇼체 {f!r} is not")
                 last = v.split(" ")[-1]
-                if e["writingMode"] == "guided" and INDEX.nounish(last) and last != "씨":
+                if e["writingMode"] == "guided" and INDEX.nounish(last) and last != "씨" and "," not in v:
                     cop = v + ("이에요" if ends_in_consonant(last) else "예요")
                     if _bare(cop) not in have or _bare(v + "입니다") not in have:
                         flag(eid, "slot-levels", f"slot {slot['id']}: the noun {v!r} lacks {cop!r} or {v + '입니다'!r}")
@@ -337,16 +337,16 @@ def ambiguity(eid, e):
         for t in e["answer"]:
             extra.remove(t)
         key = " ".join(e["answer"])
-        accepted = {_bare(key)} | {_bare(" ".join(a)) for a in e.get("alternatives", [])}
+        accepted = {fold(key)} | {fold(" ".join(a)) for a in e.get("alternatives", [])}
         for d in extra:
             for i in range(len(e["answer"])):
                 swapped = " ".join(e["answer"][:i] + [d] + e["answer"][i + 1:])
-                if _bare(swapped) not in accepted and same_answer(key, swapped, INDEX, vi):
+                if fold(swapped) not in accepted and same_answer(key, swapped, INDEX, vi):
                     flag(eid, "tile-swap", f"tile {d!r} for {e['answer'][i]!r} builds another correct sentence: {swapped!r}")
         # a tile left out may also leave a correct sentence (the subject 저는 dropped)
         for i in range(len(e["answer"])):
             shorter = " ".join(e["answer"][:i] + e["answer"][i + 1:])
-            if shorter and _bare(shorter) not in accepted and same_answer(key, shorter, INDEX, vi) and len(e["answer"]) > 1:
+            if shorter and fold(shorter) not in accepted and same_answer(key, shorter, INDEX, vi) and len(e["answer"]) > 1:
                 flag(eid, "tile-drop", f"without {e['answer'][i]!r} the tiles still build a correct sentence ({shorter!r}): list it as an alternative")
 
 
@@ -410,9 +410,9 @@ def listener_rule(eid, e):
 def typed_rules(eid, e):
     if e["type"] != "typeAnswer":
         return
-    acc = {_bare(a) for a in [e["answer"]] + list(e["alternatives"])}
+    acc = {fold(a) for a in [e["answer"]] + list(e["alternatives"])}
     for w in variants(e["prompt"], e["answer"], INDEX):
-        if _bare(w) not in acc:
+        if fold(w) not in acc:
             flag(eid, "typed-rendering", f"{w!r} is a correct answer to {e['prompt']!r} and is not accepted")
     if re.search(r"\d", e["answer"]) or re.search(r"(시|명|살|개|원|분|층|병|잔|장)", e["answer"]):
         pass  # number_spellings is part of variants

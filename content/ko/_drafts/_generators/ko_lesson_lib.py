@@ -20,13 +20,13 @@ Answer keys:
    cell against the kaikki rows of the verb (scripts/lib/languages/ko-morph.ts tagKoreanCells).
 반말 sentence ends appear only in exercises marked plain=True (recognition: unit k).
 """
-import json, os, re, sys
+import itertools, json, os, re, sys
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from ko_paradigms import TABLES  # noqa: E402
-from ko_text import Index, _eu, aeo, load_lexicon, same_answer, variants  # noqa: E402
+from ko_text import Index, closure, cloze_forms, fold, load_lexicon, variants  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -148,15 +148,13 @@ def F(sentence, answer, wrong, vi, plain=False):
 
 
 def Y(vi, ko, *alts, plain=False):
-    """Typed Korean from a Vietnamese prompt (Section 2 on), with every fair rendering (ko_text.variants)."""
-    more = []
-    for a in list(alts):
-        if a != ko and a not in more:
-            more.append(a)
-    for base in [ko] + list(alts):
-        for x in variants(vi, base, INDEX):
-            if x != ko and x not in more:
-                more.append(x)
+    """Typed Korean from a Vietnamese prompt (Section 2 on), with every fair rendering (ko_text.variants) of the key and
+    of each alternative given here; two spellings the app folds together (ko_text.fold) are listed once."""
+    seen, more = {fold(ko)}, []
+    for x in list(alts) + [x for base in [ko] + list(alts) for x in variants(vi, base, INDEX)]:
+        if fold(x) not in seen:
+            seen.add(fold(x))
+            more.append(x)
     e = {"type": "typeAnswer", "mode": "produceTarget", "prompt": vi, "audioTarget": ko, "answer": ko, "alternatives": more}
     return _mark(e, plain)
 
@@ -183,11 +181,15 @@ def W(vi, ko, extra, alts=(), plain=False, end=None):
         spoken += punct
     e = {"type": "wordBank", "direction": "nativeToTarget", "prompt": vi, "audioTarget": spoken, "tokens": _tiles(ans, extra, ko), "answer": ans}
     alts = list(alts)
-    # A tile the learner may fairly leave out (저는, 우리, 제: ko_text.variants) is an alternative too (D-10 P0 family).
-    for i in range(len(ans)):
-        shorter = ans[:i] + ans[i + 1:]
-        if len(ans) > 1 and same_answer(" ".join(ans), " ".join(shorter), INDEX, vi) and "|".join(shorter) not in alts:
-            alts.append("|".join(shorter))
+    # Every other line the tiles build that is a rendering of the key or of a given alternative (a tile left out, another
+    # order: D-10 P0 family) is right too.
+    fair = closure(vi, " ".join(ans), INDEX).union(*(closure(vi, " ".join(a.split("|")), INDEX) for a in alts))
+    given = {"|".join(ans), *alts}
+    for n in range(1, min(len(e["tokens"]), 6) + 1):
+        for line in itertools.permutations(e["tokens"], n):
+            if "|".join(line) not in given and fold(" ".join(line)) in fair:
+                given.add("|".join(line))
+                alts.append("|".join(line))
     if alts:
         e["alternatives"] = [[x.strip() for x in a.split("|")] for a in alts]
         for a in e["alternatives"]:
@@ -212,10 +214,7 @@ def K(sentence, verb, cell, vi):
     if sentence.count("___") != 1:
         PROBLEMS.append(f"{sentence}: a cloze has exactly one ___")
     ans = t["cells"][cell]
-    alts = [ans.replace(" ", "")] if " " in ans else []
-    if cell == "hon:pre":
-        # "Hãy viết …" is answered as well by the favour (써 주세요) and the formal imperative (쓰십시오).
-        alts += [aeo(verb) + " 주세요", aeo(verb) + "주세요", _eu(verb, "십시오")]
+    alts = cloze_forms(verb, cell, ans, sentence.rstrip().endswith("?"))
     return {"type": "conjugationCloze", "sentence": sentence, "translation": vi, "verb": verb, "cell": cell, "answer": ans, "alternatives": alts}
 
 
@@ -257,14 +256,31 @@ def RC(reading, q, ans, wrong):
     return {"type": "readingComprehension", "readingId": f"ko.read.{reading}", "question": q, "options": [{"text": t} for t in o], "correct": p}
 
 
+def dictation_spacings(text):
+    """The accepted spacings of a dictated text beside its own: none at all, and an auxiliary written to its verb
+    (말해주세요, 할거예요), which the spelling rules allow or everybody writes."""
+    if " " not in text:
+        return []
+    out = []
+    gaps = [m.start() for m in re.finditer(r"(?<=[가-힣]) (?=(?:주세요|주십시오|거예요|있어요)(?:[.?!]|$))", text)]
+    for n in range(1, len(gaps) + 1):
+        for drop in itertools.combinations(gaps, n):
+            out.append("".join(c for i, c in enumerate(text) if i not in drop))
+    if text.startswith("다시 말해 "):
+        out.append(text.replace("다시 말해", "다시말해", 1))
+    out.append(text.replace(" ", ""))
+    return [x for i, x in enumerate(out) if x not in out[:i]]
+
+
 def D(clip):
-    """dictation of a clip: the key is its transcript; the one alternative is the same text without spaces (strict
+    """dictation of a clip: the key is its transcript; the alternatives are the same text without spaces or with an
+    auxiliary written to its verb (strict
     grading keeps spacing, and 띄어쓰기 is not what a dictation at A1 tests). A digit-free clip is chosen."""
     c = _need(CLIPS, f"ko.clip.{clip}", "clip")
     text = " ".join(s["text"] for s in c["segments"]) if c else "?"
     if re.search(r"\d", text):
         PROBLEMS.append(f"dictation {clip}: digits have two spellings")
-    alts = [text.replace(" ", "")] if " " in text else []
+    alts = dictation_spacings(text)
     return {"type": "dictation", "clipId": f"ko.clip.{clip}", "answer": text, "alternatives": alts, "objectiveTargets": ["ko.obj.listening.familiar_words"]}
 
 
