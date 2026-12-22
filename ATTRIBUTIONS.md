@@ -193,6 +193,39 @@ Course audio for ja-en synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 
 
 > Selected by the audio canary ASR audit (mean WER/CER 0.2255 over 24 sampled strings, 0 technical failures). Model weights are never committed.
 
+## Kokoro-82M voice kokoro-jf_gongitsune
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (ja) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/jf_gongitsune.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
+## Kokoro-82M voice kokoro-jf_nezumi
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (ja) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/jf_nezumi.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
+## Kokoro-82M voice kokoro-jf_tebukuro
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (ja) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/jf_tebukuro.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
 ## Kokoro-82M voice kokoro-jm_kumo
 
 - **License:** Apache-2.0

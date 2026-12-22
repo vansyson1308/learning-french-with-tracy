@@ -147,67 +147,73 @@
           "id": "ja.long-vowel",
           "offered": false,
           "missing": [
-            "0 of 24 words",
-            "short: 0 of 6 words",
-            "short: no pair with both sides in training",
-            "short: not in the probe",
-            "long: 0 of 6 words",
-            "long: no pair with both sides in training",
-            "long: not in the probe",
-            "0 of 4 training voices",
-            "no woman in training",
-            "no man in training",
-            "0 of 2 voices with both sounds",
-            "no new voice in the probe",
-            "0 of 16 probe questions"
+            "short: the recogniser heard 11 of 48 clips as the word, half are needed",
+            "short: heard 11 times as the word and 7 times as the other one"
           ],
-          "words": 0,
-          "clips": 0,
+          "words": 28,
+          "clips": 82,
           "voices": {
-            "training": 0,
-            "heldOut": 0
+            "training": 4,
+            "heldOut": 1
           },
           "probe": {
-            "voices": [],
-            "questions": 0,
-            "newVoice": 0,
-            "newWord": 0
+            "voices": [
+              "f"
+            ],
+            "questions": 18,
+            "newVoice": 18,
+            "newWord": 6
           },
-          "realFoils": 0,
-          "bytes": 0
+          "realFoils": 82,
+          "recogniserHeard": {
+            "short": {
+              "target": 11,
+              "foil": 7,
+              "unclear": 30
+            },
+            "long": {
+              "target": 27,
+              "foil": 0,
+              "unclear": 21
+            }
+          },
+          "bytes": 204655
         },
         {
           "id": "ja.sokuon",
           "offered": false,
           "missing": [
-            "0 of 24 words",
-            "single: 0 of 6 words",
-            "single: no pair with both sides in training",
-            "single: not in the probe",
-            "double: 0 of 6 words",
-            "double: no pair with both sides in training",
-            "double: not in the probe",
-            "0 of 4 training voices",
-            "no woman in training",
-            "no man in training",
-            "0 of 2 voices with both sounds",
-            "no new voice in the probe",
-            "0 of 16 probe questions"
+            "double: the recogniser heard 9 of 48 clips as the word, half are needed",
+            "double: heard 9 times as the word and 11 times as the other one"
           ],
-          "words": 0,
-          "clips": 0,
+          "words": 30,
+          "clips": 72,
           "voices": {
-            "training": 0,
-            "heldOut": 0
+            "training": 4,
+            "heldOut": 1
           },
           "probe": {
-            "voices": [],
-            "questions": 0,
-            "newVoice": 0,
-            "newWord": 0
+            "voices": [
+              "f"
+            ],
+            "questions": 16,
+            "newVoice": 16,
+            "newWord": 8
           },
-          "realFoils": 0,
-          "bytes": 0
+          "realFoils": 72,
+          "recogniserHeard": {
+            "single": {
+              "target": 24,
+              "foil": 1,
+              "unclear": 23
+            },
+            "double": {
+              "target": 9,
+              "foil": 11,
+              "unclear": 28
+            }
+          },
+          "bytes": 181893
         }
       ]
     },

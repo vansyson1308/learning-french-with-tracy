@@ -1,0 +1,2778 @@
+{
+  "version": 1,
+  "language": "ja",
+  "source": "synthetic",
+  "registryIds": [
+    "kokoro-voice-jf_alpha",
+    "kokoro-voice-jm_kumo",
+    "kokoro-voice-jf_gongitsune",
+    "kokoro-voice-jf_nezumi",
+    "kokoro-voice-jf_tebukuro"
+  ],
+  "heard": {
+    "ja.long-vowel": {
+      "short": {
+        "target": 11,
+        "foil": 7,
+        "unclear": 30
+      },
+      "long": {
+        "target": 27,
+        "foil": 0,
+        "unclear": 21
+      }
+    },
+    "ja.sokuon": {
+      "single": {
+        "target": 24,
+        "foil": 1,
+        "unclear": 23
+      },
+      "double": {
+        "target": 9,
+        "foil": 11,
+        "unclear": 28
+      }
+    }
+  },
+  "clips": [
+    {
+      "key": "002199af62e16b8b88da",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "括弧",
+      "reading": "かっこ",
+      "foil": {
+        "category": "single",
+        "word": "過去",
+        "reading": "かこ",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.571,
+      "bytes": 2496,
+      "heard": "unclear"
+    },
+    {
+      "key": "02c1c9193fa2253d0865",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "通り",
+      "reading": "とおり",
+      "foil": {
+        "category": "short",
+        "word": "鳥",
+        "reading": "とり",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.772,
+      "bytes": 2878,
+      "heard": "unclear"
+    },
+    {
+      "key": "06ef3e82e20ab4622b8c",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "地図",
+      "reading": "ちず",
+      "foil": {
+        "category": "long",
+        "word": "チーズ",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.446,
+      "bytes": 2294,
+      "heard": "unclear"
+    },
+    {
+      "key": "0c86723cdc0695424ce2",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "柿",
+      "reading": "かき",
+      "foil": {
+        "category": "double",
+        "word": "活気",
+        "reading": "かっき",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.772,
+      "bytes": 2927,
+      "heard": "unclear"
+    },
+    {
+      "key": "0e498ea81703ef2c139a",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "都市",
+      "reading": "とし",
+      "foil": {
+        "category": "long",
+        "word": "投資",
+        "reading": "とうし",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.621,
+      "bytes": 2735,
+      "heard": "unclear"
+    },
+    {
+      "key": "0e51f77908eb08469618",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "いいえ",
+      "foil": {
+        "category": "short",
+        "word": "家",
+        "reading": "いえ",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.647,
+      "bytes": 2747,
+      "heard": "unclear"
+    },
+    {
+      "key": "111b4ad152764cc88a34",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "おばあさん",
+      "foil": {
+        "category": "short",
+        "word": "おばさん",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.556,
+      "bytes": 2703,
+      "heard": "target"
+    },
+    {
+      "key": "11761da7f536bcb8cbcd",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "角",
+      "reading": "かど",
+      "foil": {
+        "category": "long",
+        "word": "カード",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.421,
+      "bytes": 2287,
+      "heard": "unclear"
+    },
+    {
+      "key": "12479ddbe5cd68373574",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "肩",
+      "reading": "かた",
+      "foil": {
+        "category": "double",
+        "word": "買った",
+        "reading": "かった",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.046,
+      "bytes": 1804,
+      "heard": "unclear"
+    },
+    {
+      "key": "149ae415c4acc150084c",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "世間",
+      "reading": "せけん",
+      "foil": {
+        "category": "double",
+        "word": "石けん",
+        "reading": "せっけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.746,
+      "bytes": 2836,
+      "heard": "target"
+    },
+    {
+      "key": "16a755d0af00e491513b",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "先",
+      "reading": "さき",
+      "foil": {
+        "category": "double",
+        "word": "さっき",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.772,
+      "bytes": 2852,
+      "heard": "unclear"
+    },
+    {
+      "key": "181da586dc79e632b20d",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "肩",
+      "reading": "かた",
+      "foil": {
+        "category": "double",
+        "word": "買った",
+        "reading": "かった",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.321,
+      "bytes": 2204,
+      "heard": "unclear"
+    },
+    {
+      "key": "1b2f27ad2fe8fab3e410",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "苦痛",
+      "reading": "くつう",
+      "foil": {
+        "category": "short",
+        "word": "靴",
+        "reading": "くつ",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.597,
+      "bytes": 2536,
+      "heard": "unclear"
+    },
+    {
+      "key": "1c8c5fcaa520483477be",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "部下",
+      "reading": "ぶか",
+      "foil": {
+        "category": "double",
+        "word": "物価",
+        "reading": "ぶっか",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.671,
+      "bytes": 2799,
+      "heard": "target"
+    },
+    {
+      "key": "1ccb62d9562b9b1aef09",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "投資",
+      "reading": "とうし",
+      "foil": {
+        "category": "short",
+        "word": "都市",
+        "reading": "とし",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.196,
+      "bytes": 2032,
+      "heard": "unclear"
+    },
+    {
+      "key": "1ce153bd0b04ae73b60d",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "作家",
+      "reading": "さっか",
+      "foil": {
+        "category": "single",
+        "word": "坂",
+        "reading": "さか",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.546,
+      "bytes": 2622,
+      "heard": "unclear"
+    },
+    {
+      "key": "1ddf2497357882914d47",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "世間",
+      "reading": "せけん",
+      "foil": {
+        "category": "double",
+        "word": "石けん",
+        "reading": "せっけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.871,
+      "bytes": 2972,
+      "heard": "unclear"
+    },
+    {
+      "key": "208acb9072efa88380a3",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "道路",
+      "reading": "どうろ",
+      "foil": {
+        "category": "short",
+        "word": "泥",
+        "reading": "どろ",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.821,
+      "bytes": 2967,
+      "heard": "target"
+    },
+    {
+      "key": "20d95701d559728eed42",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "町",
+      "reading": "まち",
+      "foil": {
+        "category": "double",
+        "word": "マッチ",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.546,
+      "bytes": 2604,
+      "heard": "unclear"
+    },
+    {
+      "key": "22d76ec3a9d2435a4d15",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "マッチ",
+      "foil": {
+        "category": "single",
+        "word": "町",
+        "reading": "まち",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.821,
+      "bytes": 2976,
+      "heard": "unclear"
+    },
+    {
+      "key": "246a8d0e84b1294497ab",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "おじいさん",
+      "foil": {
+        "category": "short",
+        "word": "おじさん",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.607,
+      "bytes": 2770,
+      "heard": "target"
+    },
+    {
+      "key": "25222731ba1e8bef3d6e",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "作家",
+      "reading": "さっか",
+      "foil": {
+        "category": "single",
+        "word": "坂",
+        "reading": "さか",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.546,
+      "bytes": 2573,
+      "heard": "unclear"
+    },
+    {
+      "key": "2527dae251875a2dceda",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "作家",
+      "reading": "さっか",
+      "foil": {
+        "category": "single",
+        "word": "坂",
+        "reading": "さか",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.046,
+      "bytes": 1915,
+      "heard": "unclear"
+    },
+    {
+      "key": "25d55a102fcba6a76424",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "石けん",
+      "reading": "せっけん",
+      "foil": {
+        "category": "single",
+        "word": "世間",
+        "reading": "せけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.722,
+      "bytes": 2784,
+      "heard": "unclear"
+    },
+    {
+      "key": "26ecc8646b572b33f163",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "先",
+      "reading": "さき",
+      "foil": {
+        "category": "double",
+        "word": "さっき",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.472,
+      "bytes": 2452,
+      "heard": "unclear"
+    },
+    {
+      "key": "282705ff6af2b9d80dc0",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "カード",
+      "foil": {
+        "category": "short",
+        "word": "角",
+        "reading": "かど",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.722,
+      "bytes": 2831,
+      "heard": "target"
+    },
+    {
+      "key": "283351da7a052441576f",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "琴",
+      "reading": "こと",
+      "foil": {
+        "category": "long",
+        "word": "コート",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.571,
+      "bytes": 2519,
+      "heard": "unclear"
+    },
+    {
+      "key": "28b531bd0ac6f5962120",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "息",
+      "reading": "いき",
+      "foil": {
+        "category": "double",
+        "word": "一気",
+        "reading": "いっき",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.472,
+      "bytes": 2327,
+      "heard": "unclear"
+    },
+    {
+      "key": "29789fc90f1035263df1",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "来て",
+      "reading": "きて",
+      "foil": {
+        "category": "double",
+        "word": "切って",
+        "reading": "きって",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.472,
+      "bytes": 2336,
+      "heard": "target"
+    },
+    {
+      "key": "2b3b9ef8ea8001e48f39",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "おばあさん",
+      "foil": {
+        "category": "short",
+        "word": "おばさん",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.506,
+      "bytes": 2813,
+      "heard": "target"
+    },
+    {
+      "key": "2ba34408e968c1052b05",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "おじさん",
+      "foil": {
+        "category": "long",
+        "word": "おじいさん",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.631,
+      "bytes": 2886,
+      "heard": "target"
+    },
+    {
+      "key": "2ca1e58d6adca76c2e48",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "マッチ",
+      "foil": {
+        "category": "single",
+        "word": "町",
+        "reading": "まち",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.722,
+      "bytes": 2828,
+      "heard": "unclear"
+    },
+    {
+      "key": "2d413c18d9411b84bde1",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "肩",
+      "reading": "かた",
+      "foil": {
+        "category": "double",
+        "word": "買った",
+        "reading": "かった",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.621,
+      "bytes": 2681,
+      "heard": "unclear"
+    },
+    {
+      "key": "2f80ef1c0c7399e16616",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "コート",
+      "foil": {
+        "category": "short",
+        "word": "琴",
+        "reading": "こと",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.571,
+      "bytes": 2682,
+      "heard": "unclear"
+    },
+    {
+      "key": "34e026af5865b271c618",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "石けん",
+      "reading": "せっけん",
+      "foil": {
+        "category": "single",
+        "word": "世間",
+        "reading": "せけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.272,
+      "bytes": 2177,
+      "heard": "unclear"
+    },
+    {
+      "key": "3615c576512586b59865",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "都市",
+      "reading": "とし",
+      "foil": {
+        "category": "long",
+        "word": "投資",
+        "reading": "とうし",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.071,
+      "bytes": 1810,
+      "heard": "unclear"
+    },
+    {
+      "key": "368b954656ed71489dbd",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "板",
+      "reading": "いた",
+      "foil": {
+        "category": "double",
+        "word": "行った",
+        "reading": "いった",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.597,
+      "bytes": 2537,
+      "heard": "target"
+    },
+    {
+      "key": "392a5099388e545cd0e4",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "家",
+      "reading": "いえ",
+      "foil": {
+        "category": "long",
+        "word": "いいえ",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.446,
+      "bytes": 2346,
+      "heard": "unclear"
+    },
+    {
+      "key": "3a689ea9ffce357367df",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "音",
+      "reading": "おと",
+      "foil": {
+        "category": "double",
+        "word": "夫",
+        "reading": "おっと",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.671,
+      "bytes": 2737,
+      "heard": "target"
+    },
+    {
+      "key": "3db6bcc4487b1ac803ff",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "物価",
+      "reading": "ぶっか",
+      "foil": {
+        "category": "single",
+        "word": "部下",
+        "reading": "ぶか",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.796,
+      "bytes": 2917,
+      "heard": "unclear"
+    },
+    {
+      "key": "3ffff6d0d3aae86ce66e",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "倉庫",
+      "reading": "そうこ",
+      "foil": {
+        "category": "short",
+        "word": "底",
+        "reading": "そこ",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.171,
+      "bytes": 2064,
+      "heard": "unclear"
+    },
+    {
+      "key": "41026c5617c207d5c3c1",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "いいえ",
+      "foil": {
+        "category": "short",
+        "word": "家",
+        "reading": "いえ",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.722,
+      "bytes": 2690,
+      "heard": "unclear"
+    },
+    {
+      "key": "47425177554e2b1b2207",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "琴",
+      "reading": "こと",
+      "foil": {
+        "category": "long",
+        "word": "コート",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.296,
+      "bytes": 2149,
+      "heard": "unclear"
+    },
+    {
+      "key": "4834fa8e5de42b4bd95c",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "活気",
+      "reading": "かっき",
+      "foil": {
+        "category": "single",
+        "word": "柿",
+        "reading": "かき",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.196,
+      "bytes": 2022,
+      "heard": "unclear"
+    },
+    {
+      "key": "4a5fbdc6d13bac40c95d",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "おばさん",
+      "foil": {
+        "category": "long",
+        "word": "おばあさん",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.482,
+      "bytes": 2621,
+      "heard": "target"
+    },
+    {
+      "key": "4ce394ccb66d0e331370",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "板",
+      "reading": "いた",
+      "foil": {
+        "category": "double",
+        "word": "行った",
+        "reading": "いった",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.722,
+      "bytes": 2851,
+      "heard": "unclear"
+    },
+    {
+      "key": "514962422fed1e38ab7c",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "靴",
+      "reading": "くつ",
+      "foil": {
+        "category": "long",
+        "word": "苦痛",
+        "reading": "くつう",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.522,
+      "bytes": 2481,
+      "heard": "unclear"
+    },
+    {
+      "key": "52d425d4d24585fd1b6d",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "夫",
+      "reading": "おっと",
+      "foil": {
+        "category": "single",
+        "word": "音",
+        "reading": "おと",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.371,
+      "bytes": 2297,
+      "heard": "unclear"
+    },
+    {
+      "key": "5444a246194512117368",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "事件",
+      "reading": "じけん",
+      "foil": {
+        "category": "double",
+        "word": "実験",
+        "reading": "じっけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.171,
+      "bytes": 1962,
+      "heard": "unclear"
+    },
+    {
+      "key": "5465f7e8e07e9d13987f",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "家",
+      "reading": "いえ",
+      "foil": {
+        "category": "long",
+        "word": "いいえ",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.147,
+      "bytes": 1859,
+      "heard": "target"
+    },
+    {
+      "key": "55cabd2ce8271ccda1fe",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "靴",
+      "reading": "くつ",
+      "foil": {
+        "category": "long",
+        "word": "苦痛",
+        "reading": "くつう",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.371,
+      "bytes": 2254,
+      "heard": "unclear"
+    },
+    {
+      "key": "5705fd20985ea7a1d8a0",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "部下",
+      "reading": "ぶか",
+      "foil": {
+        "category": "double",
+        "word": "物価",
+        "reading": "ぶっか",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.496,
+      "bytes": 2464,
+      "heard": "target"
+    },
+    {
+      "key": "593e02f17729910b41f0",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "事件",
+      "reading": "じけん",
+      "foil": {
+        "category": "double",
+        "word": "実験",
+        "reading": "じっけん",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.446,
+      "bytes": 2484,
+      "heard": "target"
+    },
+    {
+      "key": "594e482bfa07e47187c5",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "いいえ",
+      "foil": {
+        "category": "short",
+        "word": "家",
+        "reading": "いえ",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.222,
+      "bytes": 2076,
+      "heard": "unclear"
+    },
+    {
+      "key": "5c668eb7dc0d157ff12f",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "元",
+      "reading": "もと",
+      "foil": {
+        "category": "double",
+        "word": "もっと",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.571,
+      "bytes": 2573,
+      "heard": "target"
+    },
+    {
+      "key": "5e399ba03814fc0ffcd9",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "部下",
+      "reading": "ぶか",
+      "foil": {
+        "category": "double",
+        "word": "物価",
+        "reading": "ぶっか",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.722,
+      "bytes": 2807,
+      "heard": "target"
+    },
+    {
+      "key": "60db0e7ecdb600033a57",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "活気",
+      "reading": "かっき",
+      "foil": {
+        "category": "single",
+        "word": "柿",
+        "reading": "かき",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.847,
+      "bytes": 3006,
+      "heard": "unclear"
+    },
+    {
+      "key": "647dbdbf5f72453cda38",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "おじさん",
+      "foil": {
+        "category": "long",
+        "word": "おじいさん",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.657,
+      "bytes": 2830,
+      "heard": "target"
+    },
+    {
+      "key": "6546b8c3f83ba665f982",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "泥",
+      "reading": "どろ",
+      "foil": {
+        "category": "long",
+        "word": "道路",
+        "reading": "どうろ",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.321,
+      "bytes": 2272,
+      "heard": "unclear"
+    },
+    {
+      "key": "6808cba1aa178752b836",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "町",
+      "reading": "まち",
+      "foil": {
+        "category": "double",
+        "word": "マッチ",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.772,
+      "bytes": 2866,
+      "heard": "unclear"
+    },
+    {
+      "key": "6ac2929f624350c8913c",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "家",
+      "reading": "いえ",
+      "foil": {
+        "category": "long",
+        "word": "いいえ",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.597,
+      "bytes": 2607,
+      "heard": "unclear"
+    },
+    {
+      "key": "6bc638fb582e78a5ac2a",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "おじいさん",
+      "foil": {
+        "category": "short",
+        "word": "おじさん",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.732,
+      "bytes": 3043,
+      "heard": "target"
+    },
+    {
+      "key": "6d360373e47fe8ec7a0c",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "いいえ",
+      "foil": {
+        "category": "short",
+        "word": "家",
+        "reading": "いえ",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.421,
+      "bytes": 2238,
+      "heard": "unclear"
+    },
+    {
+      "key": "709f817f05838145818b",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "雪",
+      "reading": "ゆき",
+      "foil": {
+        "category": "long",
+        "word": "勇気",
+        "reading": "ゆうき",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.147,
+      "bytes": 1971,
+      "heard": "unclear"
+    },
+    {
+      "key": "71238575b4b303ee46e5",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "坂",
+      "reading": "さか",
+      "foil": {
+        "category": "double",
+        "word": "作家",
+        "reading": "さっか",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.621,
+      "bytes": 2621,
+      "heard": "target"
+    },
+    {
+      "key": "72d9f30db6b71a440446",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "琴",
+      "reading": "こと",
+      "foil": {
+        "category": "long",
+        "word": "コート",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.121,
+      "bytes": 1899,
+      "heard": "unclear"
+    },
+    {
+      "key": "7373cf8bb84762323d53",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "ビル",
+      "foil": {
+        "category": "long",
+        "word": "ビール",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.446,
+      "bytes": 2367,
+      "heard": "target"
+    },
+    {
+      "key": "76ead57cc486a9ff2b1f",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "ビール",
+      "foil": {
+        "category": "short",
+        "word": "ビル",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.546,
+      "bytes": 2507,
+      "heard": "target"
+    },
+    {
+      "key": "7c08f99b3844df21ae22",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "行った",
+      "reading": "いった",
+      "foil": {
+        "category": "single",
+        "word": "板",
+        "reading": "いた",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.371,
+      "bytes": 2304,
+      "heard": "target"
+    },
+    {
+      "key": "7d333d867dccdc71930d",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "道路",
+      "reading": "どうろ",
+      "foil": {
+        "category": "short",
+        "word": "泥",
+        "reading": "どろ",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.347,
+      "bytes": 2303,
+      "heard": "target"
+    },
+    {
+      "key": "7e93cc70e46dcacae141",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "家",
+      "reading": "いえ",
+      "foil": {
+        "category": "long",
+        "word": "いいえ",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.071,
+      "bytes": 1859,
+      "heard": "unclear"
+    },
+    {
+      "key": "7ea045b2b5791054a204",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "世間",
+      "reading": "せけん",
+      "foil": {
+        "category": "double",
+        "word": "石けん",
+        "reading": "せっけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.446,
+      "bytes": 2373,
+      "heard": "unclear"
+    },
+    {
+      "key": "7fae06fc37a875fb1968",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "さっき",
+      "foil": {
+        "category": "single",
+        "word": "先",
+        "reading": "さき",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.847,
+      "bytes": 3053,
+      "heard": "unclear"
+    },
+    {
+      "key": "81cd1c06b1d7f9f170c2",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "音",
+      "reading": "おと",
+      "foil": {
+        "category": "double",
+        "word": "夫",
+        "reading": "おっと",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.246,
+      "bytes": 2112,
+      "heard": "target"
+    },
+    {
+      "key": "8219c43ce6682776f1f6",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "苦痛",
+      "reading": "くつう",
+      "foil": {
+        "category": "short",
+        "word": "靴",
+        "reading": "くつ",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.421,
+      "bytes": 2348,
+      "heard": "unclear"
+    },
+    {
+      "key": "82871887fa25801bed94",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "行った",
+      "reading": "いった",
+      "foil": {
+        "category": "single",
+        "word": "板",
+        "reading": "いた",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.722,
+      "bytes": 2857,
+      "heard": "target"
+    },
+    {
+      "key": "83380aa099abcd0100d1",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "通り",
+      "reading": "とおり",
+      "foil": {
+        "category": "short",
+        "word": "鳥",
+        "reading": "とり",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.246,
+      "bytes": 2047,
+      "heard": "target"
+    },
+    {
+      "key": "84f8b0ffb33ca6f0ca17",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "物価",
+      "reading": "ぶっか",
+      "foil": {
+        "category": "single",
+        "word": "部下",
+        "reading": "ぶか",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.647,
+      "bytes": 2688,
+      "heard": "unclear"
+    },
+    {
+      "key": "851db1f72ba4ad1cc44e",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "おじいさん",
+      "foil": {
+        "category": "short",
+        "word": "おじさん",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.506,
+      "bytes": 2776,
+      "heard": "target"
+    },
+    {
+      "key": "8586fcccd0c00ce1059a",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "勇気",
+      "reading": "ゆうき",
+      "foil": {
+        "category": "short",
+        "word": "雪",
+        "reading": "ゆき",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.746,
+      "bytes": 2916,
+      "heard": "unclear"
+    },
+    {
+      "key": "85dc5fff8e3e9d17b81e",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "カード",
+      "foil": {
+        "category": "short",
+        "word": "角",
+        "reading": "かど",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.196,
+      "bytes": 2021,
+      "heard": "target"
+    },
+    {
+      "key": "8ad3a49ee46611e49754",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "勇気",
+      "reading": "ゆうき",
+      "foil": {
+        "category": "short",
+        "word": "雪",
+        "reading": "ゆき",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.397,
+      "bytes": 2330,
+      "heard": "target"
+    },
+    {
+      "key": "8b0bec2340944ea2e1cd",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "鳥",
+      "reading": "とり",
+      "foil": {
+        "category": "long",
+        "word": "通り",
+        "reading": "とおり",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.696,
+      "bytes": 2712,
+      "heard": "unclear"
+    },
+    {
+      "key": "8cd7a34280bb87f17b89",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "マッチ",
+      "foil": {
+        "category": "single",
+        "word": "町",
+        "reading": "まち",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.522,
+      "bytes": 2574,
+      "heard": "unclear"
+    },
+    {
+      "key": "8ce9684f5a74b9db9ce0",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "投資",
+      "reading": "とうし",
+      "foil": {
+        "category": "short",
+        "word": "都市",
+        "reading": "とし",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.496,
+      "bytes": 2485,
+      "heard": "unclear"
+    },
+    {
+      "key": "8e7e697b849a8888f77b",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "苦痛",
+      "reading": "くつう",
+      "foil": {
+        "category": "short",
+        "word": "靴",
+        "reading": "くつ",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.696,
+      "bytes": 2744,
+      "heard": "unclear"
+    },
+    {
+      "key": "8e899b7e1ad02079846d",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "苦労",
+      "reading": "くろう",
+      "foil": {
+        "category": "short",
+        "word": "黒",
+        "reading": "くろ",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.446,
+      "bytes": 2300,
+      "heard": "unclear"
+    },
+    {
+      "key": "90f44e4d69efdc318b81",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "買った",
+      "reading": "かった",
+      "foil": {
+        "category": "single",
+        "word": "肩",
+        "reading": "かた",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.046,
+      "bytes": 1804,
+      "heard": "target"
+    },
+    {
+      "key": "930095a74d2b0b161e35",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "底",
+      "reading": "そこ",
+      "foil": {
+        "category": "long",
+        "word": "倉庫",
+        "reading": "そうこ",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.671,
+      "bytes": 2689,
+      "heard": "target"
+    },
+    {
+      "key": "955e4d1f675a0c7fdf68",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "靴",
+      "reading": "くつ",
+      "foil": {
+        "category": "long",
+        "word": "苦痛",
+        "reading": "くつう",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.071,
+      "bytes": 1843,
+      "heard": "unclear"
+    },
+    {
+      "key": "968f512e29445732fa05",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "カード",
+      "foil": {
+        "category": "short",
+        "word": "角",
+        "reading": "かど",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.847,
+      "bytes": 2963,
+      "heard": "target"
+    },
+    {
+      "key": "97ce65a2c82cba450ce3",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "投資",
+      "reading": "とうし",
+      "foil": {
+        "category": "short",
+        "word": "都市",
+        "reading": "とし",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.746,
+      "bytes": 2876,
+      "heard": "unclear"
+    },
+    {
+      "key": "9a7d99b2b7715424083c",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "物価",
+      "reading": "ぶっか",
+      "foil": {
+        "category": "single",
+        "word": "部下",
+        "reading": "ぶか",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.796,
+      "bytes": 2986,
+      "heard": "unclear"
+    },
+    {
+      "key": "9aec9865206edbac42ed",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "一気",
+      "reading": "いっき",
+      "foil": {
+        "category": "single",
+        "word": "息",
+        "reading": "いき",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.496,
+      "bytes": 2403,
+      "heard": "unclear"
+    },
+    {
+      "key": "9bf93a6543becbbc77c4",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "角",
+      "reading": "かど",
+      "foil": {
+        "category": "long",
+        "word": "カード",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.647,
+      "bytes": 2686,
+      "heard": "unclear"
+    },
+    {
+      "key": "9e0601a28eb301afda6c",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "夫",
+      "reading": "おっと",
+      "foil": {
+        "category": "single",
+        "word": "音",
+        "reading": "おと",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.722,
+      "bytes": 2871,
+      "heard": "unclear"
+    },
+    {
+      "key": "9e24dcb64de90241ddc2",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "泥",
+      "reading": "どろ",
+      "foil": {
+        "category": "long",
+        "word": "道路",
+        "reading": "どうろ",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.647,
+      "bytes": 2745,
+      "heard": "unclear"
+    },
+    {
+      "key": "9ec81d017cd07a636a9a",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "過去",
+      "reading": "かこ",
+      "foil": {
+        "category": "double",
+        "word": "括弧",
+        "reading": "かっこ",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.496,
+      "bytes": 2353,
+      "heard": "unclear"
+    },
+    {
+      "key": "a14cbfdfc9b5576f5356",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "カード",
+      "foil": {
+        "category": "short",
+        "word": "角",
+        "reading": "かど",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.571,
+      "bytes": 2488,
+      "heard": "target"
+    },
+    {
+      "key": "a2dc4ac241c800a9f468",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "町",
+      "reading": "まち",
+      "foil": {
+        "category": "double",
+        "word": "マッチ",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.671,
+      "bytes": 2755,
+      "heard": "unclear"
+    },
+    {
+      "key": "a381fdecb334eeaf9344",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "行った",
+      "reading": "いった",
+      "foil": {
+        "category": "single",
+        "word": "板",
+        "reading": "いた",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.597,
+      "bytes": 2569,
+      "heard": "unclear"
+    },
+    {
+      "key": "a5a4e877b96af7f6881a",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "もっと",
+      "foil": {
+        "category": "single",
+        "word": "元",
+        "reading": "もと",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.597,
+      "bytes": 2573,
+      "heard": "target"
+    },
+    {
+      "key": "a8a8e8807a5e355e5bf7",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "勇気",
+      "reading": "ゆうき",
+      "foil": {
+        "category": "short",
+        "word": "雪",
+        "reading": "ゆき",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.571,
+      "bytes": 2519,
+      "heard": "target"
+    },
+    {
+      "key": "a8be6d21f5abe3c992d6",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "柿",
+      "reading": "かき",
+      "foil": {
+        "category": "double",
+        "word": "活気",
+        "reading": "かっき",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.121,
+      "bytes": 1887,
+      "heard": "unclear"
+    },
+    {
+      "key": "aa258eb47528dbb8dd20",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "おじさん",
+      "foil": {
+        "category": "long",
+        "word": "おじいさん",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.431,
+      "bytes": 2642,
+      "heard": "target"
+    },
+    {
+      "key": "adc6cbc7a77b89c06144",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "先",
+      "reading": "さき",
+      "foil": {
+        "category": "double",
+        "word": "さっき",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.621,
+      "bytes": 2674,
+      "heard": "unclear"
+    },
+    {
+      "key": "ae1995b3ac19d2ffc3a1",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "おじいさん",
+      "foil": {
+        "category": "short",
+        "word": "おじさん",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.706,
+      "bytes": 2970,
+      "heard": "target"
+    },
+    {
+      "key": "aefbbcc8cb1ab62f87d9",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "雪",
+      "reading": "ゆき",
+      "foil": {
+        "category": "long",
+        "word": "勇気",
+        "reading": "ゆうき",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.446,
+      "bytes": 2355,
+      "heard": "unclear"
+    },
+    {
+      "key": "b4476afcb6346ba3d43a",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "さっき",
+      "foil": {
+        "category": "single",
+        "word": "先",
+        "reading": "さき",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.772,
+      "bytes": 2900,
+      "heard": "target"
+    },
+    {
+      "key": "b6eccc31426a625c2861",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "コート",
+      "foil": {
+        "category": "short",
+        "word": "琴",
+        "reading": "こと",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.821,
+      "bytes": 2955,
+      "heard": "unclear"
+    },
+    {
+      "key": "b8bd129bd8bae4d90e24",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "チーズ",
+      "foil": {
+        "category": "short",
+        "word": "地図",
+        "reading": "ちず",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.522,
+      "bytes": 2466,
+      "heard": "unclear"
+    },
+    {
+      "key": "bb3c7753d6d83eda1300",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "石けん",
+      "reading": "せっけん",
+      "foil": {
+        "category": "single",
+        "word": "世間",
+        "reading": "せけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.796,
+      "bytes": 2919,
+      "heard": "unclear"
+    },
+    {
+      "key": "bb788a0ebd7a6821fcca",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "石けん",
+      "reading": "せっけん",
+      "foil": {
+        "category": "single",
+        "word": "世間",
+        "reading": "せけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.921,
+      "bytes": 3128,
+      "heard": "unclear"
+    },
+    {
+      "key": "bb976e60767b6f5eb96f",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "鳥",
+      "reading": "とり",
+      "foil": {
+        "category": "long",
+        "word": "通り",
+        "reading": "とおり",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.371,
+      "bytes": 2276,
+      "heard": "unclear"
+    },
+    {
+      "key": "bc3820f4bb0b28b73668",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "さっき",
+      "foil": {
+        "category": "single",
+        "word": "先",
+        "reading": "さき",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.546,
+      "bytes": 2629,
+      "heard": "unclear"
+    },
+    {
+      "key": "bdc59c504d90f25ca5ca",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "世間",
+      "reading": "せけん",
+      "foil": {
+        "category": "double",
+        "word": "石けん",
+        "reading": "せっけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.621,
+      "bytes": 2597,
+      "heard": "unclear"
+    },
+    {
+      "key": "be0481d14f6b8ae81aa2",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "倉庫",
+      "reading": "そうこ",
+      "foil": {
+        "category": "short",
+        "word": "底",
+        "reading": "そこ",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.821,
+      "bytes": 3018,
+      "heard": "target"
+    },
+    {
+      "key": "bea0c64ba0f304d7a6f4",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "おばさん",
+      "foil": {
+        "category": "long",
+        "word": "おばあさん",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.456,
+      "bytes": 2676,
+      "heard": "target"
+    },
+    {
+      "key": "bf047456e49d25cdd9b6",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "売った",
+      "reading": "うった",
+      "foil": {
+        "category": "single",
+        "word": "歌",
+        "reading": "うた",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.746,
+      "bytes": 2942,
+      "heard": "unclear"
+    },
+    {
+      "key": "bf1e45c388fee4723880",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "苦痛",
+      "reading": "くつう",
+      "foil": {
+        "category": "short",
+        "word": "靴",
+        "reading": "くつ",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.421,
+      "bytes": 2371,
+      "heard": "unclear"
+    },
+    {
+      "key": "c0329772a0e65d8414fa",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "鳥",
+      "reading": "とり",
+      "foil": {
+        "category": "long",
+        "word": "通り",
+        "reading": "とおり",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.121,
+      "bytes": 1839,
+      "heard": "unclear"
+    },
+    {
+      "key": "c2520abfd7c00b5f12c3",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "物価",
+      "reading": "ぶっか",
+      "foil": {
+        "category": "single",
+        "word": "部下",
+        "reading": "ぶか",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.097,
+      "bytes": 1922,
+      "heard": "unclear"
+    },
+    {
+      "key": "c26558e890472574ed5a",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "勇気",
+      "reading": "ゆうき",
+      "foil": {
+        "category": "short",
+        "word": "雪",
+        "reading": "ゆき",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.796,
+      "bytes": 2933,
+      "heard": "unclear"
+    },
+    {
+      "key": "c3f9715b55d5b0e97ef6",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "雪",
+      "reading": "ゆき",
+      "foil": {
+        "category": "long",
+        "word": "勇気",
+        "reading": "ゆうき",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.647,
+      "bytes": 2789,
+      "heard": "unclear"
+    },
+    {
+      "key": "c5358bdaccc0bd8f09d1",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "買った",
+      "reading": "かった",
+      "foil": {
+        "category": "single",
+        "word": "肩",
+        "reading": "かた",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.371,
+      "bytes": 2222,
+      "heard": "unclear"
+    },
+    {
+      "key": "c6552fbced5e5eeea2be",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "板",
+      "reading": "いた",
+      "foil": {
+        "category": "double",
+        "word": "行った",
+        "reading": "いった",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.321,
+      "bytes": 2247,
+      "heard": "unclear"
+    },
+    {
+      "key": "cf234ca64115d3ab20d8",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "夫",
+      "reading": "おっと",
+      "foil": {
+        "category": "single",
+        "word": "音",
+        "reading": "おと",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.272,
+      "bytes": 2195,
+      "heard": "target"
+    },
+    {
+      "key": "d07fa4a018d1c34b605d",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "歌",
+      "reading": "うた",
+      "foil": {
+        "category": "double",
+        "word": "売った",
+        "reading": "うった",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.671,
+      "bytes": 2760,
+      "heard": "target"
+    },
+    {
+      "key": "d0c49724f2e50b4ad45d",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "底",
+      "reading": "そこ",
+      "foil": {
+        "category": "long",
+        "word": "倉庫",
+        "reading": "そうこ",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.097,
+      "bytes": 1901,
+      "heard": "target"
+    },
+    {
+      "key": "d4c5d8935a9a2e6e5997",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "泥",
+      "reading": "どろ",
+      "foil": {
+        "category": "long",
+        "word": "道路",
+        "reading": "どうろ",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.696,
+      "bytes": 2706,
+      "heard": "unclear"
+    },
+    {
+      "key": "d8a978ce6f0c0a94e043",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "角",
+      "reading": "かど",
+      "foil": {
+        "category": "long",
+        "word": "カード",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.696,
+      "bytes": 2696,
+      "heard": "unclear"
+    },
+    {
+      "key": "d97444846b49a80eca1a",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "柿",
+      "reading": "かき",
+      "foil": {
+        "category": "double",
+        "word": "活気",
+        "reading": "かっき",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.371,
+      "bytes": 2281,
+      "heard": "unclear"
+    },
+    {
+      "key": "db4d87ddf51819724acd",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "底",
+      "reading": "そこ",
+      "foil": {
+        "category": "long",
+        "word": "倉庫",
+        "reading": "そうこ",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.696,
+      "bytes": 2820,
+      "heard": "target"
+    },
+    {
+      "key": "db8c0172b070a6ee049b",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "おじさん",
+      "foil": {
+        "category": "long",
+        "word": "おじいさん",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.431,
+      "bytes": 2538,
+      "heard": "target"
+    },
+    {
+      "key": "dc05f860854cf303340f",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "琴",
+      "reading": "こと",
+      "foil": {
+        "category": "long",
+        "word": "コート",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.696,
+      "bytes": 2744,
+      "heard": "unclear"
+    },
+    {
+      "key": "df160325b070e811ae23",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "雪",
+      "reading": "ゆき",
+      "foil": {
+        "category": "long",
+        "word": "勇気",
+        "reading": "ゆうき",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.746,
+      "bytes": 2865,
+      "heard": "unclear"
+    },
+    {
+      "key": "e0af918b271873f1097b",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "角",
+      "reading": "かど",
+      "foil": {
+        "category": "long",
+        "word": "カード",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.046,
+      "bytes": 1776,
+      "heard": "unclear"
+    },
+    {
+      "key": "e26e848c639b9c89428b",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "黒",
+      "reading": "くろ",
+      "foil": {
+        "category": "long",
+        "word": "苦労",
+        "reading": "くろう",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.397,
+      "bytes": 2181,
+      "heard": "unclear"
+    },
+    {
+      "key": "e6d0cc08365f8a6f4563",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "実験",
+      "reading": "じっけん",
+      "foil": {
+        "category": "single",
+        "word": "事件",
+        "reading": "じけん",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.371,
+      "bytes": 2330,
+      "heard": "target"
+    },
+    {
+      "key": "e8c0a2e6b1890c4936ab",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "買った",
+      "reading": "かった",
+      "foil": {
+        "category": "single",
+        "word": "肩",
+        "reading": "かた",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.671,
+      "bytes": 2758,
+      "heard": "unclear"
+    },
+    {
+      "key": "e9c99cabde9322bb065e",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "道路",
+      "reading": "どうろ",
+      "foil": {
+        "category": "short",
+        "word": "泥",
+        "reading": "どろ",
+        "real": true
+      },
+      "voice": "kokoro-jf_gongitsune",
+      "sex": "f",
+      "durationSec": 1.696,
+      "bytes": 2815,
+      "heard": "target"
+    },
+    {
+      "key": "ea31ef7352e5bed5115e",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "倉庫",
+      "reading": "そうこ",
+      "foil": {
+        "category": "short",
+        "word": "底",
+        "reading": "そこ",
+        "real": true
+      },
+      "voice": "kokoro-jf_nezumi",
+      "sex": "f",
+      "durationSec": 1.871,
+      "bytes": 2984,
+      "heard": "unclear"
+    },
+    {
+      "key": "ec4ba0a9425a91a104ac",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "部下",
+      "reading": "ぶか",
+      "foil": {
+        "category": "double",
+        "word": "物価",
+        "reading": "ぶっか",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.022,
+      "bytes": 1769,
+      "heard": "target"
+    },
+    {
+      "key": "ec7279654fcc8ef80941",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "コート",
+      "foil": {
+        "category": "short",
+        "word": "琴",
+        "reading": "こと",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.571,
+      "bytes": 2542,
+      "heard": "target"
+    },
+    {
+      "key": "f14f8ec82fcb763590be",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "コート",
+      "foil": {
+        "category": "short",
+        "word": "琴",
+        "reading": "こと",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.321,
+      "bytes": 2184,
+      "heard": "target"
+    },
+    {
+      "key": "f259fe52eeee34e1b423",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "活気",
+      "reading": "かっき",
+      "foil": {
+        "category": "single",
+        "word": "柿",
+        "reading": "かき",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.571,
+      "bytes": 2576,
+      "heard": "unclear"
+    },
+    {
+      "key": "f3a4932d1c4964c11a8c",
+      "contrast": "ja.long-vowel",
+      "category": "long",
+      "word": "通り",
+      "reading": "とおり",
+      "foil": {
+        "category": "short",
+        "word": "鳥",
+        "reading": "とり",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.522,
+      "bytes": 2558,
+      "heard": "target"
+    },
+    {
+      "key": "f54e59be2d9d22e6cb51",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "実験",
+      "reading": "じっけん",
+      "foil": {
+        "category": "single",
+        "word": "事件",
+        "reading": "じけん",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.496,
+      "bytes": 2510,
+      "heard": "target"
+    },
+    {
+      "key": "f6f9bc5c20f062524a22",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "音",
+      "reading": "おと",
+      "foil": {
+        "category": "double",
+        "word": "夫",
+        "reading": "おっと",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.371,
+      "bytes": 2240,
+      "heard": "target"
+    },
+    {
+      "key": "fb7417f9cb54bc440be3",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "都市",
+      "reading": "とし",
+      "foil": {
+        "category": "long",
+        "word": "投資",
+        "reading": "とうし",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.397,
+      "bytes": 2305,
+      "heard": "unclear"
+    },
+    {
+      "key": "fc076f0b1c761eb9aae7",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "坂",
+      "reading": "さか",
+      "foil": {
+        "category": "double",
+        "word": "作家",
+        "reading": "さっか",
+        "real": true
+      },
+      "voice": "kokoro-jm_kumo",
+      "sex": "m",
+      "durationSec": 1.446,
+      "bytes": 2451,
+      "heard": "target"
+    },
+    {
+      "key": "fc64a157cadd17e11507",
+      "contrast": "ja.sokuon",
+      "category": "double",
+      "word": "切って",
+      "reading": "きって",
+      "foil": {
+        "category": "single",
+        "word": "来て",
+        "reading": "きて",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.571,
+      "bytes": 2563,
+      "heard": "unclear"
+    },
+    {
+      "key": "fc6ab455ec6dd2596f0a",
+      "contrast": "ja.long-vowel",
+      "category": "short",
+      "word": "靴",
+      "reading": "くつ",
+      "foil": {
+        "category": "long",
+        "word": "苦痛",
+        "reading": "くつう",
+        "real": true
+      },
+      "voice": "kokoro-jf_tebukuro",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 1.446,
+      "bytes": 2336,
+      "heard": "unclear"
+    },
+    {
+      "key": "fcb803704022d55fab6c",
+      "contrast": "ja.sokuon",
+      "category": "single",
+      "word": "坂",
+      "reading": "さか",
+      "foil": {
+        "category": "double",
+        "word": "作家",
+        "reading": "さっか",
+        "real": true
+      },
+      "voice": "kokoro-jf_alpha",
+      "sex": "f",
+      "durationSec": 1.022,
+      "bytes": 1809,
+      "heard": "target"
+    }
+  ]
+}
