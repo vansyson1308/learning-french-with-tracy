@@ -7,13 +7,14 @@
 
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Redirect, router } from "expo-router";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useT } from "@/lib/i18n";
 import { DuoButton } from "@/components/duo-button";
 import { Flag } from "@/components/flag";
+import { loadOtherCourses } from "@/lib/bridge/other-courses";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { useCourseContent } from "@/lib/content";
 import { listenWordClipIndex } from "@/lib/reception/content";
@@ -46,6 +47,11 @@ export default function TodayScreen() {
   // "Can't speak now" (P8 §17): per-visit choice — off composes a fully
   // silent session; the due speak cards stay honestly in the backlog.
   const [speakEnabled, setSpeakEnabled] = useState(true);
+
+  // P5h: the learner's other languages feed the guesses and the "keep warm" card; read once per course.
+  useEffect(() => {
+    void loadOtherCourses(activeCourseId, useProgress.getState().courses);
+  }, [activeCourseId]);
 
   // Preview from the ACTUAL composed plan (§31) — recomputed when reviews
   // or lesson progress change, deterministic within a day for equal state.

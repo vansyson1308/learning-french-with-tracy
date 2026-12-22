@@ -47,6 +47,8 @@ export type CourseArtifactPaths = {
   examTracks?: string;
   /** P3e: the daily-new-words syllabus (target-level delivery order + unlock units). */
   dailyWords?: string;
+  /** P5h: words the learner already has through Hán-Việt or English (Vietnamese courses only: the notes are Vietnamese). */
+  bridge?: string;
   /** P5b: graded stories (per native language) + their sentence-audio module. */
   stories?: string;
   storyAssets?: string;

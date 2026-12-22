@@ -87,6 +87,8 @@ export const GENERATED_TARGETS = [
   "src/content/courses",
   // P4b stage 2: Hán-Việt runtime tables + their D-10 review sheet (scripts/lib/hanviet.ts).
   "src/content/hanviet",
+  // P5h: bridge links, word pairs of two courses and computed rules (scripts/lib/bridge.ts).
+  "src/content/bridge",
   "content/hanviet/REVIEW.md",
   // P4b stage 5: script primers + their D-10 review sheets (scripts/lib/script-primer.ts).
   "src/content/primer",

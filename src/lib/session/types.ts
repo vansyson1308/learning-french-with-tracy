@@ -5,6 +5,7 @@
  */
 
 import type { MessagePointsSpec } from "../writing/message-points";
+import type { PredictQuestion } from "../bridge/predict";
 import type { Skill } from "../learning/card-key";
 import type { EvidenceSource, SrsRole } from "../learning/evidence";
 import type { Exercise, Word } from "../types";
@@ -74,7 +75,19 @@ export type ConceptStep = {
   phase?: TodayPhase;
 };
 
-export type SessionStep = ExerciseStep | TeachStep | ConceptStep;
+/**
+ * P5h: a guess before a word is taught, from Hán-Việt or English. Like a teach step to the machine: no grading, no
+ * evidence, no XP; the screen shows the answer after the guess and only then lets the learner go on.
+ */
+export type PredictStep = {
+  type: "predict";
+  stepId: string;
+  itemId: string;
+  question: PredictQuestion;
+  phase?: TodayPhase;
+};
+
+export type SessionStep = ExerciseStep | TeachStep | ConceptStep | PredictStep;
 
 /**
  * What finishing the session does:

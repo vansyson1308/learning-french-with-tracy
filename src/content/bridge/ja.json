@@ -1,0 +1,3080 @@
+{
+  "generator": "scripts/compile-content.ts",
+  "language": "ja",
+  "from": "vi",
+  "links": {
+    "ja:w:shitsureishimasu": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "thất lễ",
+      "reading": "thất lễ",
+      "chars": "失礼",
+      "sense": "cư xử thiếu lễ độ",
+      "note": "失礼します là câu xin phép khi vào, ra phòng, không phải nhận mình đã vô lễ."
+    },
+    "ja:w:ogenkidesuka": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "nguyên khí",
+      "reading": "nguyên khí",
+      "chars": "元気",
+      "sense": "sức sống gốc của người, đất nước",
+      "note": "元気 là khoẻ mạnh; cả câu là lời hỏi thăm sức khoẻ thường ngày."
+    },
+    "ja:w:daijoubudesu": {
+      "match": "false",
+      "pos": "different",
+      "word": "đại trượng phu",
+      "reading": "đại trượng phu",
+      "chars": "大丈夫",
+      "sense": "người đàn ông có chí khí lớn",
+      "note": "大丈夫です là \"không sao, ổn\", không nói về đấng nam nhi."
+    },
+    "ja:w:odaijini": {
+      "match": "false",
+      "pos": "different",
+      "word": "đại sự",
+      "reading": "đại sự",
+      "chars": "大事",
+      "sense": "việc lớn, việc hệ trọng",
+      "note": "お大事に là lời chúc người ốm mau khoẻ, không nói về việc lớn nào."
+    },
+    "ja:w:kazoku": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "gia tộc",
+      "reading": "gia tộc",
+      "chars": "家族",
+      "sense": "dòng họ gồm nhiều đời, nhiều nhà",
+      "note": "家族 là gia đình, người thân trong nhà; gia tộc là cả dòng họ."
+    },
+    "ja:w:kyoudai": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "huynh đệ",
+      "reading": "huynh đệ",
+      "chars": "兄弟",
+      "sense": "anh em trai; bạn thân như anh em",
+      "note": "兄弟 là anh chị em ruột, gồm cả chị em gái, và là từ dùng hằng ngày."
+    },
+    "ja:w:gakusei": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "học sinh",
+      "reading": "học sinh",
+      "chars": "学生",
+      "sense": "người đi học ở trường phổ thông",
+      "note": "学生 thường là sinh viên đại học; học sinh trung học gọi là 生徒."
+    },
+    "ja:w:sensei": {
+      "match": "false",
+      "pos": "same",
+      "word": "tiên sinh",
+      "reading": "tiên sinh",
+      "chars": "先生",
+      "sense": "ông, ngài (cách gọi cổ, trang trọng)",
+      "note": "先生 là thầy cô giáo hoặc cách gọi bác sĩ, không phải \"ông, ngài\"."
+    },
+    "ja:w:shachou": {
+      "match": "false",
+      "pos": "same",
+      "word": "xã trưởng",
+      "reading": "xã trưởng",
+      "chars": "社長",
+      "sense": "người đứng đầu một xã thời trước",
+      "note": "社長 là giám đốc công ty, không phải người đứng đầu một xã."
+    },
+    "ja:w:gaikoku": {
+      "match": "same",
+      "pos": "same",
+      "word": "ngoại quốc",
+      "reading": "ngoại quốc",
+      "chars": "外国",
+      "sense": "nước ngoài"
+    },
+    "ja:w:nihon": {
+      "match": "same",
+      "pos": "same",
+      "word": "Nhật Bản",
+      "reading": "nhật bản",
+      "chars": "日本",
+      "sense": "tên một nước ở Đông Á"
+    },
+    "ja:w:nihongo": {
+      "match": "same",
+      "pos": "same",
+      "word": "Nhật ngữ",
+      "reading": "nhật bản ngữ",
+      "chars": "日本語",
+      "sense": "tiếng Nhật"
+    },
+    "ja:w:eigo": {
+      "match": "same",
+      "pos": "same",
+      "word": "Anh ngữ",
+      "reading": "anh ngữ",
+      "chars": "英語",
+      "sense": "tiếng Anh"
+    },
+    "ja:w:genki": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "nguyên khí",
+      "reading": "nguyên khí",
+      "chars": "元気",
+      "sense": "sức sống gốc của người, đất nước",
+      "note": "元気 tả người khoẻ mạnh, vui vẻ và là từ hằng ngày; nguyên khí là sức sống gốc."
+    },
+    "ja:w:bangou": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "phiên hiệu",
+      "reading": "phiên hiệu",
+      "chars": "番号",
+      "sense": "tên hoặc số của đơn vị quân đội",
+      "note": "番号 là số nói chung, như số điện thoại; phiên hiệu chỉ dùng cho đơn vị quân đội."
+    },
+    "ja:w:zenbu": {
+      "match": "same",
+      "pos": "same",
+      "word": "toàn bộ",
+      "reading": "toàn bộ",
+      "chars": "全部",
+      "sense": "tất cả, không thiếu phần nào"
+    },
+    "ja:w:jikan": {
+      "match": "same",
+      "pos": "same",
+      "word": "thời gian",
+      "reading": "thời gian",
+      "chars": "時間",
+      "sense": "quãng dài tính bằng giờ, ngày, năm",
+      "note": "Đứng sau con số, 時間 nghĩa là \"tiếng, giờ\": 二時間 là hai tiếng."
+    },
+    "ja:w:doubutsu": {
+      "match": "same",
+      "pos": "same",
+      "word": "động vật",
+      "reading": "động vật",
+      "chars": "動物",
+      "sense": "sinh vật như thú, chim, cá"
+    },
+    "ja:w:ryokou": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "lữ hành",
+      "reading": "lữ hành",
+      "chars": "旅行",
+      "sense": "đi xa; ngành tổ chức chuyến du lịch",
+      "note": "旅行 là chuyến du lịch, từ hằng ngày; lữ hành nay hay gặp trong \"công ty lữ hành\"."
+    },
+    "ja:w:chizu": {
+      "match": "same",
+      "pos": "same",
+      "word": "địa đồ",
+      "reading": "địa đồ",
+      "chars": "地図",
+      "sense": "bản đồ (cách nói cũ)"
+    },
+    "ja:w:daigaku": {
+      "match": "same",
+      "pos": "same",
+      "word": "đại học",
+      "reading": "đại học",
+      "chars": "大学",
+      "sense": "bậc học sau trung học phổ thông"
+    },
+    "ja:w:byouin": {
+      "match": "same",
+      "pos": "same",
+      "word": "bệnh viện",
+      "reading": "bệnh viện",
+      "chars": "病院",
+      "sense": "nơi khám và chữa bệnh"
+    },
+    "ja:w:ginkou": {
+      "match": "same",
+      "pos": "same",
+      "word": "ngân hàng",
+      "reading": "ngân hàng",
+      "chars": "銀行",
+      "sense": "nơi gửi tiền, vay tiền"
+    },
+    "ja:w:kouen": {
+      "match": "same",
+      "pos": "same",
+      "word": "công viên",
+      "reading": "công viên",
+      "chars": "公園",
+      "sense": "vườn chung để dạo chơi"
+    },
+    "ja:w:shingou": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "tín hiệu",
+      "reading": "tín hiệu",
+      "chars": "信号",
+      "sense": "dấu hiệu dùng để báo tin",
+      "note": "Trên đường phố, 信号 là đèn giao thông, không phải tín hiệu nói chung."
+    },
+    "ja:w:kaidan": {
+      "match": "false",
+      "pos": "same",
+      "word": "giai đoạn",
+      "reading": "giai đoạn",
+      "chars": "階段",
+      "sense": "một chặng trong cả quá trình",
+      "note": "階段 là cầu thang; \"giai đoạn\" tiếng Nhật là 段階."
+    },
+    "ja:w:denki": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "điện khí hoá",
+      "reading": "điện khí",
+      "chars": "電気",
+      "sense": "đưa điện vào sản xuất và đời sống",
+      "note": "電気 là điện, cũng là đèn trong nhà; tiếng Việt còn từ này trong \"điện khí hoá\"."
+    },
+    "ja:w:denwa": {
+      "match": "same",
+      "pos": "same",
+      "word": "điện thoại",
+      "reading": "điện thoại",
+      "chars": "電話",
+      "sense": "máy để nói chuyện từ xa"
+    },
+    "ja:w:benkyou": {
+      "match": "false",
+      "pos": "different",
+      "word": "miễn cưỡng",
+      "reading": "miễn cưỡng",
+      "chars": "勉強",
+      "sense": "làm dù không muốn",
+      "note": "勉強 là việc học, không có ý bị ép hay làm gượng."
+    },
+    "ja:w:shitsumon": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "chất vấn",
+      "reading": "chất vấn",
+      "chars": "質問",
+      "sense": "hỏi gặng, buộc phải trả lời rõ",
+      "note": "質問 là câu hỏi bình thường; chất vấn là hỏi gặng, buộc trả lời."
+    },
+    "ja:w:mondai": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "vấn đề",
+      "reading": "vấn đề",
+      "chars": "問題",
+      "sense": "điều cần bàn bạc, giải quyết",
+      "note": "問題 còn là câu hỏi, bài tập trong đề thi."
+    },
+    "ja:w:imi": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "ý vị",
+      "reading": "ý vị",
+      "chars": "意味",
+      "sense": "nét hay sâu xa, gợi cảm xúc",
+      "note": "意味 chỉ là nghĩa của từ, của câu, không nói về nét hay hay sức gợi."
+    },
+    "ja:w:kanji": {
+      "match": "same",
+      "pos": "same",
+      "word": "Hán tự",
+      "reading": "hán tự",
+      "chars": "漢字",
+      "sense": "chữ Hán"
+    },
+    "ja:w:shiken": {
+      "match": "false",
+      "pos": "same",
+      "word": "thí nghiệm",
+      "reading": "thí nghiệm",
+      "chars": "試験",
+      "sense": "làm thử để nghiên cứu, kiểm chứng",
+      "note": "試験 là kỳ thi; \"thí nghiệm\" tiếng Nhật là 実験."
+    },
+    "ja:w:ongaku": {
+      "match": "same",
+      "pos": "same",
+      "word": "âm nhạc",
+      "reading": "âm nhạc",
+      "chars": "音楽",
+      "sense": "nghệ thuật dùng âm thanh"
+    },
+    "ja:w:shumi": {
+      "match": "false",
+      "pos": "different",
+      "word": "thú vị",
+      "reading": "thú vị",
+      "chars": "趣味",
+      "sense": "hay, gây hứng thú",
+      "note": "趣味 là sở thích; \"thú vị\" tiếng Nhật là 面白い."
+    },
+    "ja:w:sanpo": {
+      "match": "same",
+      "pos": "different",
+      "word": "tản bộ",
+      "reading": "tản bộ",
+      "chars": "散歩",
+      "sense": "đi bộ thong thả để dạo chơi",
+      "note": "散歩 là danh từ; muốn dùng như động từ thì nói 散歩する."
+    },
+    "ja:w:kekkonsuru": {
+      "match": "same",
+      "pos": "same",
+      "word": "kết hôn",
+      "reading": "kết hôn",
+      "chars": "結婚",
+      "sense": "lấy nhau thành vợ chồng"
+    },
+    "ja:w:benkyousuru": {
+      "match": "false",
+      "pos": "different",
+      "word": "miễn cưỡng",
+      "reading": "miễn cưỡng",
+      "chars": "勉強",
+      "sense": "làm dù không muốn",
+      "note": "勉強する là học, không phải làm một cách gượng ép."
+    },
+    "ja:w:renshuusuru": {
+      "match": "same",
+      "pos": "same",
+      "word": "luyện tập",
+      "reading": "luyện tập",
+      "chars": "練習",
+      "sense": "làm đi làm lại cho thạo"
+    },
+    "ja:w:denwasuru": {
+      "match": "same",
+      "pos": "same",
+      "word": "điện thoại",
+      "reading": "điện thoại",
+      "chars": "電話",
+      "sense": "gọi, nói chuyện qua máy"
+    },
+    "ja:w:daijoubu": {
+      "match": "false",
+      "pos": "different",
+      "word": "đại trượng phu",
+      "reading": "đại trượng phu",
+      "chars": "大丈夫",
+      "sense": "người đàn ông có chí khí lớn",
+      "note": "大丈夫 là ổn, không sao, không nói về đấng nam nhi."
+    },
+    "ja:w:benri": {
+      "match": "same",
+      "pos": "same",
+      "word": "tiện lợi",
+      "reading": "tiện lợi",
+      "chars": "便利",
+      "sense": "dễ dùng, đỡ mất công"
+    },
+    "ja:w:yuumei": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "hữu danh vô thực",
+      "reading": "hữu danh",
+      "chars": "有名",
+      "sense": "có tiếng nhưng không có thực chất",
+      "note": "有名 là nổi tiếng, thường là lời khen, không có ý \"vô thực\"."
+    },
+    "ja:w:kantan": {
+      "match": "same",
+      "pos": "same",
+      "word": "giản đơn",
+      "reading": "giản đơn",
+      "chars": "簡単",
+      "sense": "đơn giản, không phức tạp"
+    },
+    "ja:w:shinsetsu": {
+      "match": "false",
+      "pos": "same",
+      "word": "thân thiết",
+      "reading": "thân thiết",
+      "chars": "親切",
+      "sense": "gần gũi, có tình cảm gắn bó",
+      "note": "親切 là tốt bụng, hay giúp người, kể cả với người lạ; không phải thân nhau."
+    },
+    "ja:w:kekkou": {
+      "match": "false",
+      "pos": "different",
+      "word": "kết cấu",
+      "reading": "kết cấu",
+      "chars": "結構",
+      "sense": "cách các phần ghép lại với nhau",
+      "note": "結構です là lời từ chối \"không cần ạ\"; \"kết cấu\" tiếng Nhật là 構造."
+    },
+    "ja:w:anzen": {
+      "match": "same",
+      "pos": "same",
+      "word": "an toàn",
+      "reading": "an toàn",
+      "chars": "安全",
+      "sense": "không có nguy hiểm"
+    },
+    "ja:w:kiken": {
+      "match": "same",
+      "pos": "same",
+      "word": "nguy hiểm",
+      "reading": "nguy hiểm",
+      "chars": "危険",
+      "sense": "có thể gây hại lớn"
+    },
+    "ja:w:koujou": {
+      "match": "false",
+      "pos": "same",
+      "word": "công trường",
+      "reading": "công trường",
+      "chars": "工場",
+      "sense": "nơi đang xây dựng công trình",
+      "note": "工場 là nhà máy; công trường xây dựng tiếng Nhật là 工事現場."
+    },
+    "ja:w:kikai": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "cơ giới",
+      "reading": "cơ giới",
+      "chars": "機械",
+      "sense": "máy móc, xe cộ có động cơ",
+      "note": "機械 là máy móc nói chung; tiếng Việt hay gặp trong \"xe cơ giới\", \"cơ giới hoá\"."
+    },
+    "ja:w:dougu": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "đạo cụ",
+      "reading": "đạo cụ",
+      "chars": "道具",
+      "sense": "đồ dùng khi diễn kịch, đóng phim",
+      "note": "道具 là dụng cụ nói chung, như đồ nghề; đạo cụ chỉ dùng khi biểu diễn."
+    },
+    "ja:w:chuui": {
+      "match": "same",
+      "pos": "different",
+      "word": "chú ý",
+      "reading": "chú ý",
+      "chars": "注意",
+      "sense": "để tâm vào điều gì",
+      "note": "注意 là danh từ; muốn dùng như động từ thì nói 注意する."
+    },
+    "ja:w:kinshi": {
+      "match": "same",
+      "pos": "different",
+      "word": "cấm chỉ",
+      "reading": "cấm chỉ",
+      "chars": "禁止",
+      "sense": "cấm hẳn, không cho phép",
+      "note": "禁止 là danh từ, hay đứng cuối biển báo: 立入禁止 là cấm vào."
+    },
+    "ja:w:kaigi": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "hội nghị",
+      "reading": "hội nghị",
+      "chars": "会議",
+      "sense": "cuộc họp lớn, có tổ chức",
+      "note": "会議 là cuộc họp, kể cả họp nhỏ trong công ty; hội nghị thường lớn, trang trọng."
+    },
+    "ja:w:juusho": {
+      "match": "false",
+      "pos": "same",
+      "word": "trụ sở",
+      "reading": "trụ sở",
+      "chars": "住所",
+      "sense": "nơi làm việc chính của cơ quan",
+      "note": "住所 là địa chỉ nhà, nơi ở, không phải toà nhà của cơ quan."
+    },
+    "ja:w:seikatsu": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "sinh hoạt",
+      "reading": "sinh hoạt",
+      "chars": "生活",
+      "sense": "ăn ở và hoạt động hằng ngày",
+      "note": "生活 là cuộc sống nói chung; sinh hoạt hẹp hơn, là việc ăn ở, họp mặt hằng ngày."
+    },
+    "ja:w:kyouto": {
+      "match": "false",
+      "pos": "same",
+      "word": "kinh đô",
+      "reading": "kinh đô",
+      "chars": "京都",
+      "sense": "thủ đô của nước thời vua chúa",
+      "note": "京都 là tên thành phố Kyoto, kinh đô cũ; thủ đô Nhật ngày nay là Tokyo."
+    },
+    "ja:w:fujisan": {
+      "match": "same",
+      "pos": "same",
+      "word": "núi Phú Sĩ",
+      "reading": "phú sĩ sơn",
+      "chars": "富士山",
+      "sense": "ngọn núi cao nhất Nhật Bản"
+    },
+    "ja:w:keiken": {
+      "match": "same",
+      "pos": "same",
+      "word": "kinh nghiệm",
+      "reading": "kinh nghiệm",
+      "chars": "経験",
+      "sense": "hiểu biết có được nhờ từng trải"
+    },
+    "ja:w:shikaku": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "tư cách",
+      "reading": "tư cách",
+      "chars": "資格",
+      "sense": "điều kiện hoặc phẩm chất để làm gì",
+      "note": "資格 ở đây là chứng chỉ, bằng cấp nghề; không nói về phẩm chất con người."
+    },
+    "ja:w:ginoujisshuusei": {
+      "match": "same",
+      "pos": "same",
+      "word": "thực tập sinh kỹ năng",
+      "reading": "kỹ năng thực tập sinh",
+      "chars": "技能実習生",
+      "sense": "người sang Nhật vừa làm vừa học nghề"
+    },
+    "ja:w:shain": {
+      "match": "false",
+      "pos": "same",
+      "word": "xã viên",
+      "reading": "xã viên",
+      "chars": "社員",
+      "sense": "thành viên của hợp tác xã",
+      "note": "社員 là nhân viên công ty, không phải người của hợp tác xã."
+    },
+    "ja:w:buchou": {
+      "match": "false",
+      "pos": "same",
+      "word": "bộ trưởng",
+      "reading": "bộ trưởng",
+      "chars": "部長",
+      "sense": "người đứng đầu một bộ của chính phủ",
+      "note": "部長 là trưởng phòng trong công ty; \"bộ trưởng\" tiếng Nhật là 大臣."
+    },
+    "ja:w:tantou": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "đảm đương",
+      "reading": "đảm đương",
+      "chars": "担当",
+      "sense": "gánh vác một việc quan trọng",
+      "note": "担当 là danh từ, chỉ người phụ trách hoặc phần việc được giao, không cứ việc nặng."
+    },
+    "ja:w:sagyou": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "tác nghiệp",
+      "reading": "tác nghiệp",
+      "chars": "作業",
+      "sense": "làm việc chuyên môn, như phóng viên",
+      "note": "作業 là danh từ, chỉ công việc, thao tác bằng tay hay ở xưởng, không riêng nghề báo."
+    },
+    "ja:w:seihin": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "chế phẩm",
+      "reading": "chế phẩm",
+      "chars": "製品",
+      "sense": "chất đã chế biến, như thuốc, men",
+      "note": "製品 là mọi sản phẩm làm ra; chế phẩm thường chỉ thuốc, men, chất pha chế."
+    },
+    "ja:w:zairyou": {
+      "match": "false",
+      "pos": "same",
+      "word": "tài liệu",
+      "reading": "tài liệu",
+      "chars": "材料",
+      "sense": "sách vở, giấy tờ để tra cứu",
+      "note": "材料 là nguyên liệu, vật liệu; \"tài liệu\" tiếng Nhật là 資料."
+    },
+    "ja:w:jiko": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "sự cố",
+      "reading": "sự cố",
+      "chars": "事故",
+      "sense": "trục trặc bất ngờ khi hoạt động",
+      "note": "事故 là tai nạn, như tai nạn xe, tai nạn lao động; sự cố thường chỉ là trục trặc."
+    },
+    "ja:w:jishin": {
+      "match": "same",
+      "pos": "same",
+      "word": "địa chấn",
+      "reading": "địa chấn",
+      "chars": "地震",
+      "sense": "động đất",
+      "note": "Tiếng Việt thường nói \"động đất\"; 地震 là từ hằng ngày của người Nhật."
+    },
+    "ja:w:hoken": {
+      "match": "same",
+      "pos": "same",
+      "word": "bảo hiểm",
+      "reading": "bảo hiểm",
+      "chars": "保険",
+      "sense": "đóng tiền để được chi trả rủi ro"
+    },
+    "ja:w:kisoku": {
+      "match": "same",
+      "pos": "same",
+      "word": "quy tắc",
+      "reading": "quy tắc",
+      "chars": "規則",
+      "sense": "điều quy định phải làm theo"
+    },
+    "ja:w:yotei": {
+      "match": "same",
+      "pos": "same",
+      "word": "dự định",
+      "reading": "dự định",
+      "chars": "予定",
+      "sense": "điều đã tính sẽ làm"
+    },
+    "ja:w:riyuu": {
+      "match": "same",
+      "pos": "same",
+      "word": "lý do",
+      "reading": "lý do",
+      "chars": "理由",
+      "sense": "điều giải thích vì sao"
+    },
+    "ja:w:kaiwa": {
+      "match": "same",
+      "pos": "same",
+      "word": "hội thoại",
+      "reading": "hội thoại",
+      "chars": "会話",
+      "sense": "cuộc nói chuyện giữa nhiều người"
+    },
+    "ja:w:hatsuon": {
+      "match": "same",
+      "pos": "different",
+      "word": "phát âm",
+      "reading": "phát âm",
+      "chars": "発音",
+      "sense": "đọc thành tiếng",
+      "note": "発音 là danh từ, chỉ cách phát âm; muốn dùng như động từ thì nói 発音する."
+    },
+    "ja:w:setsumei": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "thuyết minh",
+      "reading": "thuyết minh",
+      "chars": "説明",
+      "sense": "đọc lời kèm phim, tranh, triển lãm",
+      "note": "説明 là lời giải thích nói chung, không phải giọng đọc như trong \"phim thuyết minh\"."
+    },
+    "ja:w:renraku": {
+      "match": "same",
+      "pos": "different",
+      "word": "liên lạc",
+      "reading": "liên lạc",
+      "chars": "連絡",
+      "sense": "trao đổi tin tức với nhau",
+      "note": "連絡 là danh từ; muốn dùng như động từ thì nói 連絡する."
+    },
+    "ja:w:junbi": {
+      "match": "same",
+      "pos": "different",
+      "word": "chuẩn bị",
+      "reading": "chuẩn bị",
+      "chars": "準備",
+      "sense": "làm sẵn những thứ cần thiết",
+      "note": "準備 là danh từ; muốn dùng như động từ thì nói 準備する."
+    },
+    "ja:w:kakunin": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "xác nhận",
+      "reading": "xác nhận",
+      "chars": "確認",
+      "sense": "thừa nhận điều gì là đúng",
+      "note": "確認 còn là kiểm tra lại cho chắc; là danh từ, thêm する mới thành động từ."
+    },
+    "ja:w:unten": {
+      "match": "false",
+      "pos": "different",
+      "word": "vận chuyển",
+      "reading": "vận chuyển",
+      "chars": "運転",
+      "sense": "đưa hàng, người đến nơi khác",
+      "note": "運転 là việc lái xe, chạy máy; \"vận chuyển\" hàng tiếng Nhật là 運送."
+    },
+    "ja:w:shippaisuru": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "thất bại",
+      "reading": "thất bại",
+      "chars": "失敗",
+      "sense": "không đạt được mục đích",
+      "note": "失敗する dùng cả cho lỗi nhỏ hằng ngày, như làm hỏng việc, nấu hỏng món ăn."
+    },
+    "ja:w:shuppatsusuru": {
+      "match": "same",
+      "pos": "same",
+      "word": "xuất phát",
+      "reading": "xuất phát",
+      "chars": "出発",
+      "sense": "bắt đầu lên đường"
+    },
+    "ja:w:teinei": {
+      "match": "false",
+      "pos": "different",
+      "word": "đinh ninh",
+      "reading": "đinh ninh",
+      "chars": "丁寧",
+      "sense": "tin chắc trong lòng là đúng",
+      "note": "丁寧 là lịch sự, làm cẩn thận, không phải tin chắc điều gì."
+    },
+    "ja:w:daiji": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "đại sự",
+      "reading": "đại sự",
+      "chars": "大事",
+      "sense": "việc lớn, việc hệ trọng",
+      "note": "大事 tả điều quan trọng, kể cả chuyện hằng ngày như sức khoẻ; đại sự là việc lớn."
+    },
+    "ja:w:hitsuyou": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "tất yếu",
+      "reading": "tất yếu",
+      "chars": "必要",
+      "sense": "chắc chắn phải xảy ra",
+      "note": "必要 là cần, cần có; không có ý \"thế nào cũng xảy ra\" như tất yếu."
+    },
+    "ja:w:muri": {
+      "match": "false",
+      "pos": "same",
+      "word": "vô lý",
+      "reading": "vô lý",
+      "chars": "無理",
+      "sense": "trái lẽ thường, không hợp lý",
+      "note": "無理 là quá sức, không làm được, không phải chê điều gì trái lẽ."
+    },
+    "ja:w:bunshou": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "văn chương",
+      "reading": "văn chương",
+      "chars": "文章",
+      "sense": "tác phẩm văn học, lời văn hay",
+      "note": "文章 là đoạn văn, bài viết bình thường; văn chương là chuyện văn học."
+    },
+    "ja:w:katei": {
+      "match": "same",
+      "pos": "same",
+      "word": "gia đình",
+      "reading": "gia đình",
+      "chars": "家庭",
+      "sense": "những người thân sống chung một nhà",
+      "note": "Khi kể về người nhà mình, người Nhật thường nói 家族 hơn là 家庭."
+    },
+    "ja:w:anzendaiichi": {
+      "match": "same",
+      "pos": "same",
+      "word": "an toàn đệ nhất",
+      "reading": "an toàn đệ nhất",
+      "chars": "安全第一",
+      "sense": "an toàn đặt lên trên hết"
+    },
+    "ja:w:goshujin": {
+      "match": "false",
+      "pos": "same",
+      "word": "chủ nhân",
+      "reading": "chủ nhân",
+      "chars": "主人",
+      "sense": "người chủ, người sở hữu",
+      "note": "ご主人 là cách lịch sự gọi chồng của người khác, không phải chủ nhà hay chủ đồ vật."
+    },
+    "ja:w:ryuugakusei": {
+      "match": "same",
+      "pos": "same",
+      "word": "lưu học sinh",
+      "reading": "lưu học sinh",
+      "chars": "留学生",
+      "sense": "người đi học ở nước ngoài"
+    },
+    "ja:w:chuugoku": {
+      "match": "same",
+      "pos": "same",
+      "word": "Trung Quốc",
+      "reading": "trung quốc",
+      "chars": "中国",
+      "sense": "nước láng giềng phía bắc Việt Nam"
+    },
+    "ja:w:koucha": {
+      "match": "same",
+      "pos": "same",
+      "word": "hồng trà",
+      "reading": "hồng trà",
+      "chars": "紅茶",
+      "sense": "trà đen, nước pha màu đỏ"
+    },
+    "ja:w:taishikan": {
+      "match": "same",
+      "pos": "same",
+      "word": "đại sứ quán",
+      "reading": "đại sứ quán",
+      "chars": "大使館",
+      "sense": "cơ quan đại diện của một nước khác"
+    },
+    "ja:w:sanposuru": {
+      "match": "same",
+      "pos": "same",
+      "word": "tản bộ",
+      "reading": "tản bộ",
+      "chars": "散歩",
+      "sense": "đi bộ thong thả để dạo chơi"
+    },
+    "ja:w:joubu": {
+      "match": "false",
+      "pos": "different",
+      "word": "trượng phu",
+      "reading": "trượng phu",
+      "chars": "丈夫",
+      "sense": "người đàn ông có khí phách",
+      "note": "丈夫 là bền, chắc, khoẻ; dùng cho cả đồ vật, không nói về đàn ông."
+    },
+    "ja:w:zasshi": {
+      "match": "same",
+      "pos": "same",
+      "word": "tạp chí",
+      "reading": "tạp chí",
+      "chars": "雑誌",
+      "sense": "ấn phẩm ra định kỳ, có nhiều bài"
+    }
+  },
+  "near": {
+    "ja:w:kazoku": [
+      "ko:w:gajok"
+    ],
+    "ja:w:kyoudai": [
+      "ko:w:hyeongje"
+    ],
+    "ja:w:gakusei": [
+      "ko:w:haksaeng",
+      "zh:w:xuesheng"
+    ],
+    "ja:w:sensei": [
+      "ko:w:seonsaengnim"
+    ],
+    "ja:w:kaishain": [
+      "ko:w:hoesawon"
+    ],
+    "ja:w:kangoshi": [
+      "ko:w:ganhosa"
+    ],
+    "ja:w:shachou": [
+      "ko:w:sajangnim"
+    ],
+    "ja:w:gaikoku": [
+      "ko:w:oeguk",
+      "zh:w:waiguo"
+    ],
+    "ja:w:gaikokujin": [
+      "ko:w:oegugin",
+      "zh:w:waiguoren"
+    ],
+    "ja:w:nihon": [
+      "ko:w:ilbon"
+    ],
+    "ja:w:eigo": [
+      "ko:w:yeong-eo"
+    ],
+    "ja:w:bangohan": [
+      "zh:w:wanfan"
+    ],
+    "ja:w:okashi": [
+      "ko:w:gwaja"
+    ],
+    "ja:w:ryouri": [
+      "ko:w:yorihada"
+    ],
+    "ja:w:shokudou": [
+      "ko:w:sikdang",
+      "zh:w:shitang"
+    ],
+    "ja:w:bangou": [
+      "ko:w:beonho"
+    ],
+    "ja:w:zenbu": [
+      "ko:w:jeonbu"
+    ],
+    "ja:w:jikan": [
+      "ko:w:sigan",
+      "zh:w:shijian"
+    ],
+    "ja:w:gozen": [
+      "ko:w:ojeon"
+    ],
+    "ja:w:mainichi": [
+      "ko:w:maeil"
+    ],
+    "ja:w:maishuu": [
+      "ko:w:maeju"
+    ],
+    "ja:w:shuumatsu": [
+      "ko:w:jumal",
+      "zh:w:zhoumo"
+    ],
+    "ja:w:kotoshi": [
+      "zh:w:jinnian"
+    ],
+    "ja:w:kyonen": [
+      "zh:w:qunian"
+    ],
+    "ja:w:rainen": [
+      "ko:w:naenyeon"
+    ],
+    "ja:w:getsuyoubi": [
+      "ko:w:woryoil"
+    ],
+    "ja:w:kayoubi": [
+      "ko:w:hwayoil"
+    ],
+    "ja:w:suiyoubi": [
+      "ko:w:suyoil"
+    ],
+    "ja:w:mokuyoubi": [
+      "ko:w:mogyoil"
+    ],
+    "ja:w:kinyoubi": [
+      "ko:w:geumyoil"
+    ],
+    "ja:w:doyoubi": [
+      "ko:w:toyoil"
+    ],
+    "ja:w:nichiyoubi": [
+      "ko:w:iryoil"
+    ],
+    "ja:w:tenki": [
+      "zh:w:tianqi"
+    ],
+    "ja:w:doubutsu": [
+      "ko:w:dongmul",
+      "zh:w:dongwu"
+    ],
+    "ja:w:chikatetsu": [
+      "ko:w:jihacheol"
+    ],
+    "ja:w:jitensha": [
+      "ko:w:jajeon-geo"
+    ],
+    "ja:w:hikouki": [
+      "ko:w:bihaenggi"
+    ],
+    "ja:w:kuukou": [
+      "ko:w:gonghang"
+    ],
+    "ja:w:ryokou": [
+      "ko:w:yeohaeng"
+    ],
+    "ja:w:kaisha": [
+      "ko:w:hoesa"
+    ],
+    "ja:w:gakkou": [
+      "ko:w:hakgyo",
+      "zh:w:xuexiao"
+    ],
+    "ja:w:daigaku": [
+      "zh:w:daxue"
+    ],
+    "ja:w:kyoushitsu": [
+      "ko:w:gyosil",
+      "zh:w:jiaoshi"
+    ],
+    "ja:w:byouin": [
+      "ko:w:byeong-won"
+    ],
+    "ja:w:ginkou": [
+      "ko:w:eunhaeng",
+      "zh:w:yinhang"
+    ],
+    "ja:w:kouen": [
+      "ko:w:gong-won",
+      "zh:w:gongyuan"
+    ],
+    "ja:w:iriguchi": [
+      "ko:w:ipgu",
+      "zh:w:rukou"
+    ],
+    "ja:w:deguchi": [
+      "ko:w:chulgu",
+      "zh:w:chukou"
+    ],
+    "ja:w:kaidan": [
+      "ko:w:gyedan"
+    ],
+    "ja:w:reizouko": [
+      "ko:w:naengjanggo"
+    ],
+    "ja:w:denki": [
+      "ko:w:jeon-gi"
+    ],
+    "ja:w:shashin": [
+      "ko:w:sajin"
+    ],
+    "ja:w:denwa": [
+      "ko:w:jeonhwa",
+      "zh:w:dianhua"
+    ],
+    "ja:w:boushi": [
+      "ko:w:moja",
+      "zh:w:maozi"
+    ],
+    "ja:w:kiiro": [
+      "zh:w:huangse"
+    ],
+    "ja:w:shukudai": [
+      "ko:w:sukje"
+    ],
+    "ja:w:shitsumon": [
+      "ko:w:jilmun"
+    ],
+    "ja:w:mondai": [
+      "ko:w:munje",
+      "zh:w:wenti"
+    ],
+    "ja:w:kanji": [
+      "zh:w:hanzi"
+    ],
+    "ja:w:shiken": [
+      "ko:w:siheom"
+    ],
+    "ja:w:ongaku": [
+      "ko:w:eumak",
+      "zh:w:yinyue"
+    ],
+    "ja:w:eiga": [
+      "ko:w:yeonghwa"
+    ],
+    "ja:w:shumi": [
+      "ko:w:chwimi"
+    ],
+    "ja:w:kekkonsuru": [
+      "ko:w:gyeolhon",
+      "ko:w:gyeolhonhada",
+      "zh:w:jiehun"
+    ],
+    "ja:w:renshuusuru": [
+      "ko:w:yeonseupada",
+      "zh:w:lianxi"
+    ],
+    "ja:w:ryourisuru": [
+      "ko:w:yorihada"
+    ],
+    "ja:w:denwasuru": [
+      "ko:w:jeonhwahada"
+    ],
+    "ja:w:zangyousuru": [
+      "ko:w:janeop"
+    ],
+    "ja:w:yuumei": [
+      "ko:w:yumyeonghada",
+      "zh:w:youming"
+    ],
+    "ja:w:kantan": [
+      "ko:w:gandanhada"
+    ],
+    "ja:w:shinsetsu": [
+      "ko:w:chinjeolhada"
+    ],
+    "ja:w:anzen": [
+      "ko:w:anjeon",
+      "ko:w:anjeonhada",
+      "zh:w:anquan"
+    ],
+    "ja:w:kiken": [
+      "ko:w:wiheom",
+      "ko:w:wiheomhada",
+      "zh:w:weixian"
+    ],
+    "ja:w:koujou": [
+      "ko:w:gongjang"
+    ],
+    "ja:w:kikai": [
+      "ko:w:gigye"
+    ],
+    "ja:w:buhin": [
+      "ko:w:bupum"
+    ],
+    "ja:w:anzengutsu": [
+      "ko:w:anjeonhwa"
+    ],
+    "ja:w:chuui": [
+      "ko:w:juui",
+      "zh:w:zhuyi"
+    ],
+    "ja:w:kinshi": [
+      "ko:w:geumji",
+      "zh:w:jinzhi"
+    ],
+    "ja:w:kaigi": [
+      "ko:w:hoe-ui"
+    ],
+    "ja:w:mensetsu": [
+      "ko:w:myeonjeop"
+    ],
+    "ja:w:juusho": [
+      "ko:w:juso"
+    ],
+    "ja:w:shorui": [
+      "ko:w:seoryu"
+    ],
+    "ja:w:kyuukyuusha": [
+      "ko:w:gugeupcha"
+    ],
+    "ja:w:seikatsu": [
+      "ko:w:saenghwal",
+      "zh:w:shenghuo"
+    ],
+    "ja:w:hakubutsukan": [
+      "ko:w:bangmulgwan",
+      "zh:w:bowuguan"
+    ],
+    "ja:w:doubutsuen": [
+      "zh:w:dongwuyuan"
+    ],
+    "ja:w:douryou": [
+      "ko:w:dongnyo"
+    ],
+    "ja:w:sagyou": [
+      "ko:w:jageop"
+    ],
+    "ja:w:seihin": [
+      "ko:w:jepum"
+    ],
+    "ja:w:zairyou": [
+      "ko:w:jaeryo"
+    ],
+    "ja:w:souko": [
+      "ko:w:changgo"
+    ],
+    "ja:w:jiko": [
+      "ko:w:sago"
+    ],
+    "ja:w:hijouguchi": [
+      "ko:w:bisanggu"
+    ],
+    "ja:w:yakkyoku": [
+      "ko:w:yakguk"
+    ],
+    "ja:w:hoken": [
+      "ko:w:boheom"
+    ],
+    "ja:w:kibun": [
+      "ko:w:gibun"
+    ],
+    "ja:w:renraku": [
+      "ko:w:yeollakada"
+    ],
+    "ja:w:junbi": [
+      "ko:w:junbihada",
+      "zh:w:zhunbei"
+    ],
+    "ja:w:kakunin": [
+      "ko:w:hwaginhada"
+    ],
+    "ja:w:unten": [
+      "ko:w:unjeon"
+    ],
+    "ja:w:katei": [
+      "zh:w:jiating"
+    ],
+    "ja:w:kinen": [
+      "ko:w:geumyeon"
+    ],
+    "ja:w:shoukaki": [
+      "ko:w:sohwagi"
+    ],
+    "ja:w:ryuugakusei": [
+      "zh:w:liuxuesheng"
+    ],
+    "ja:w:chuugoku": [
+      "ko:w:jungguk",
+      "zh:w:zhongguo"
+    ],
+    "ja:w:taishikan": [
+      "ko:w:daesagwan"
+    ],
+    "ja:w:eigakan": [
+      "ko:w:yeonghwagwan"
+    ],
+    "ja:w:tatemono": [
+      "ko:w:geonmul"
+    ],
+    "ja:w:megane": [
+      "ko:w:an-gyeong"
+    ]
+  },
+  "rules": [
+    {
+      "id": "final:-c, -ch",
+      "part": "final",
+      "from": "-c, -ch",
+      "to": "く, き",
+      "hits": 22,
+      "total": 24,
+      "examples": [
+        {
+          "id": "ja:w:kazoku",
+          "from": "tộc",
+          "to": "ぞく",
+          "char": "族",
+          "shown": "家族",
+          "wrong": [
+            "ぞつ",
+            "ぞん",
+            "ぞう"
+          ]
+        },
+        {
+          "id": "ja:w:gakusei",
+          "from": "học",
+          "to": "がく",
+          "char": "学",
+          "shown": "学生",
+          "wrong": [
+            "がつ",
+            "がん",
+            "がう"
+          ]
+        },
+        {
+          "id": "ja:w:shokudou",
+          "from": "thực",
+          "to": "しょく",
+          "char": "食",
+          "shown": "食堂",
+          "wrong": [
+            "しょつ",
+            "しょん",
+            "しょう"
+          ]
+        },
+        {
+          "id": "ja:w:rokugatsu",
+          "from": "lục",
+          "to": "ろく",
+          "char": "六",
+          "shown": "六月",
+          "wrong": [
+            "ろつ",
+            "ろん",
+            "ろう"
+          ]
+        },
+        {
+          "id": "ja:w:yuubinkyoku",
+          "from": "cục",
+          "to": "きょく",
+          "char": "局",
+          "shown": "郵便局",
+          "wrong": [
+            "きょつ",
+            "きょん",
+            "きょう"
+          ]
+        },
+        {
+          "id": "ja:w:shukudai",
+          "from": "túc",
+          "to": "しゅく",
+          "char": "宿",
+          "shown": "宿題",
+          "wrong": [
+            "しゅつ",
+            "しゅん"
+          ]
+        },
+        {
+          "id": "ja:w:ongaku",
+          "from": "nhạc",
+          "to": "がく",
+          "char": "楽",
+          "shown": "音楽",
+          "wrong": [
+            "がつ",
+            "がん",
+            "がう"
+          ]
+        },
+        {
+          "id": "ja:w:sagyoufuku",
+          "from": "phục",
+          "to": "ふく",
+          "char": "服",
+          "shown": "作業服",
+          "wrong": [
+            "ふつ",
+            "ふん"
+          ]
+        },
+        {
+          "id": "ja:w:shiyakusho",
+          "from": "dịch",
+          "to": "やく",
+          "char": "役",
+          "shown": "市役所",
+          "wrong": [
+            "やつ",
+            "やん",
+            "やう"
+          ]
+        },
+        {
+          "id": "ja:w:hokkaidou",
+          "from": "bắc",
+          "to": "ほく",
+          "char": "北",
+          "shown": "北海道",
+          "wrong": [
+            "ほつ",
+            "ほん",
+            "ほう"
+          ]
+        },
+        {
+          "id": "ja:w:hakubutsukan",
+          "from": "bác",
+          "to": "はく",
+          "char": "博",
+          "shown": "博物館",
+          "wrong": [
+            "はつ",
+            "はん",
+            "はう"
+          ]
+        },
+        {
+          "id": "ja:w:rirekisho",
+          "from": "lịch",
+          "to": "れき",
+          "char": "歴",
+          "shown": "履歴書",
+          "wrong": [
+            "れく",
+            "れつ",
+            "れん"
+          ]
+        },
+        {
+          "id": "ja:w:shikaku",
+          "from": "cách",
+          "to": "かく",
+          "char": "格",
+          "shown": "資格",
+          "wrong": [
+            "かつ",
+            "かん",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:yoyaku",
+          "from": "ước",
+          "to": "やく",
+          "char": "約",
+          "shown": "予約",
+          "wrong": [
+            "やつ",
+            "やん",
+            "やう"
+          ]
+        },
+        {
+          "id": "ja:w:kisoku",
+          "from": "tắc",
+          "to": "そく",
+          "char": "則",
+          "shown": "規則",
+          "wrong": [
+            "そつ",
+            "そん",
+            "そう"
+          ]
+        },
+        {
+          "id": "ja:w:yakusoku",
+          "from": "thúc",
+          "to": "そく",
+          "char": "束",
+          "shown": "約束",
+          "wrong": [
+            "そつ",
+            "そん",
+            "そう"
+          ]
+        },
+        {
+          "id": "ja:w:renraku",
+          "from": "lạc",
+          "to": "らく",
+          "char": "絡",
+          "shown": "連絡",
+          "wrong": [
+            "らつ",
+            "らん",
+            "らう"
+          ]
+        },
+        {
+          "id": "ja:w:kakunin",
+          "from": "xác",
+          "to": "かく",
+          "char": "確",
+          "shown": "確認",
+          "wrong": [
+            "かつ",
+            "かん",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:sakubun",
+          "from": "tác",
+          "to": "さく",
+          "char": "作",
+          "shown": "作文",
+          "wrong": [
+            "さつ",
+            "さん",
+            "さう"
+          ]
+        }
+      ],
+      "heldOut": [
+        {
+          "id": "ja:w:gaikoku",
+          "from": "quốc",
+          "to": "こく",
+          "char": "国",
+          "shown": "外国",
+          "wrong": [
+            "こつ",
+            "こん",
+            "こう"
+          ]
+        },
+        {
+          "id": "ja:w:gyuuniku",
+          "from": "nhục",
+          "to": "にく",
+          "char": "肉",
+          "shown": "牛肉",
+          "wrong": [
+            "につ",
+            "にん",
+            "にう"
+          ]
+        },
+        {
+          "id": "ja:w:yakkyoku",
+          "from": "dược",
+          "to": "やく",
+          "char": "薬",
+          "shown": "薬局",
+          "wrong": [
+            "やつ",
+            "やん",
+            "やう"
+          ]
+        }
+      ],
+      "exceptions": [
+        {
+          "id": "ja:w:sagyoufuku",
+          "from": "tác",
+          "to": "さ",
+          "char": "作"
+        },
+        {
+          "id": "ja:w:ginoujisshuusei",
+          "from": "thực",
+          "to": "じつ",
+          "char": "実"
+        }
+      ]
+    },
+    {
+      "id": "final:-m",
+      "part": "final",
+      "from": "-m",
+      "to": "ん",
+      "hits": 12,
+      "total": 12,
+      "examples": [
+        {
+          "id": "ja:w:tenin",
+          "from": "điếm",
+          "to": "てん",
+          "char": "店",
+          "shown": "店員",
+          "wrong": [
+            "てく",
+            "てつ",
+            "てう"
+          ]
+        },
+        {
+          "id": "ja:w:konshuu",
+          "from": "kim",
+          "to": "こん",
+          "char": "今",
+          "shown": "今週",
+          "wrong": [
+            "こく",
+            "こつ",
+            "こう"
+          ]
+        },
+        {
+          "id": "ja:w:kousaten",
+          "from": "điểm",
+          "to": "てん",
+          "char": "点",
+          "shown": "交差点",
+          "wrong": [
+            "てく",
+            "てつ",
+            "てう"
+          ]
+        },
+        {
+          "id": "ja:w:ongaku",
+          "from": "âm",
+          "to": "おん",
+          "char": "音",
+          "shown": "音楽",
+          "wrong": [
+            "おく",
+            "おつ",
+            "おう"
+          ]
+        },
+        {
+          "id": "ja:w:kiken",
+          "from": "hiểm",
+          "to": "けん",
+          "char": "険",
+          "shown": "危険",
+          "wrong": [
+            "けく",
+            "けつ",
+            "けう"
+          ]
+        },
+        {
+          "id": "ja:w:buhin",
+          "from": "phẩm",
+          "to": "ひん",
+          "char": "品",
+          "shown": "部品",
+          "wrong": [
+            "ひく",
+            "ひつ",
+            "ひう"
+          ]
+        },
+        {
+          "id": "ja:w:kinshi",
+          "from": "cấm",
+          "to": "きん",
+          "char": "禁",
+          "shown": "禁止",
+          "wrong": [
+            "きく",
+            "きつ",
+            "きう"
+          ]
+        },
+        {
+          "id": "ja:w:tantou",
+          "from": "đảm",
+          "to": "たん",
+          "char": "担",
+          "shown": "担当",
+          "wrong": [
+            "たく",
+            "たつ",
+            "たう"
+          ]
+        },
+        {
+          "id": "ja:w:zeikin",
+          "from": "kim",
+          "to": "きん",
+          "char": "金",
+          "shown": "税金",
+          "wrong": [
+            "きく",
+            "きつ",
+            "きう"
+          ]
+        },
+        {
+          "id": "ja:w:shinpai",
+          "from": "tâm",
+          "to": "しん",
+          "char": "心",
+          "shown": "心配",
+          "wrong": [
+            "しく",
+            "しつ",
+            "しう"
+          ]
+        }
+      ],
+      "heldOut": [
+        {
+          "id": "ja:w:sangatsu",
+          "from": "tam",
+          "to": "さん",
+          "char": "三",
+          "shown": "三月",
+          "wrong": [
+            "さく",
+            "さつ",
+            "さう"
+          ]
+        },
+        {
+          "id": "ja:w:shiken",
+          "from": "nghiệm",
+          "to": "けん",
+          "char": "験",
+          "shown": "試験",
+          "wrong": [
+            "けく",
+            "けつ",
+            "けう"
+          ]
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "final:-n",
+      "part": "final",
+      "from": "-n",
+      "to": "ん",
+      "hits": 53,
+      "total": 53,
+      "examples": [
+        {
+          "id": "ja:w:jibun",
+          "from": "phận",
+          "to": "ぶん",
+          "char": "分",
+          "shown": "自分",
+          "wrong": [
+            "ぶく",
+            "ぶつ",
+            "ぶう"
+          ]
+        },
+        {
+          "id": "ja:w:ryoushin",
+          "from": "thân",
+          "to": "しん",
+          "char": "親",
+          "shown": "両親",
+          "wrong": [
+            "しく",
+            "しつ",
+            "しう"
+          ]
+        },
+        {
+          "id": "ja:w:sensei",
+          "from": "tiên",
+          "to": "せん",
+          "char": "先",
+          "shown": "先生",
+          "wrong": [
+            "せく",
+            "せつ",
+            "せう"
+          ]
+        },
+        {
+          "id": "ja:w:kaishain",
+          "from": "viên",
+          "to": "いん",
+          "char": "員",
+          "shown": "会社員",
+          "wrong": [
+            "いく",
+            "いつ",
+            "いう"
+          ]
+        },
+        {
+          "id": "ja:w:kangoshi",
+          "from": "khán",
+          "to": "かん",
+          "char": "看",
+          "shown": "看護師",
+          "wrong": [
+            "かく",
+            "かつ",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:gaikokujin",
+          "from": "nhân",
+          "to": "じん",
+          "char": "人",
+          "shown": "外国人",
+          "wrong": [
+            "じく",
+            "じつ",
+            "じう"
+          ]
+        },
+        {
+          "id": "ja:w:genki",
+          "from": "nguyên",
+          "to": "げん",
+          "char": "元",
+          "shown": "元気",
+          "wrong": [
+            "げく",
+            "げつ",
+            "げう"
+          ]
+        },
+        {
+          "id": "ja:w:jikan",
+          "from": "gian",
+          "to": "かん",
+          "char": "間",
+          "shown": "時間",
+          "wrong": [
+            "かく",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:gozen",
+          "from": "tiền",
+          "to": "ぜん",
+          "char": "前",
+          "shown": "午前",
+          "wrong": [
+            "ぜく",
+            "ぜつ",
+            "ぜう"
+          ]
+        },
+        {
+          "id": "ja:w:tenki",
+          "from": "thiên",
+          "to": "てん",
+          "char": "天",
+          "shown": "天気",
+          "wrong": [
+            "てく",
+            "てつ",
+            "てう"
+          ]
+        },
+        {
+          "id": "ja:w:densha",
+          "from": "điện",
+          "to": "でん",
+          "char": "電",
+          "shown": "電車",
+          "wrong": [
+            "でく",
+            "でつ",
+            "でう"
+          ]
+        },
+        {
+          "id": "ja:w:jitensha",
+          "from": "chuyển",
+          "to": "てん",
+          "char": "転",
+          "shown": "自転車",
+          "wrong": [
+            "てく",
+            "てつ",
+            "てう"
+          ]
+        },
+        {
+          "id": "ja:w:ginkou",
+          "from": "ngân",
+          "to": "ぎん",
+          "char": "銀",
+          "shown": "銀行",
+          "wrong": [
+            "ぎく",
+            "ぎつ",
+            "ぎう"
+          ]
+        },
+        {
+          "id": "ja:w:yuubinkyoku",
+          "from": "tiện",
+          "to": "びん",
+          "char": "便",
+          "shown": "郵便局",
+          "wrong": [
+            "びく",
+            "びつ",
+            "びう"
+          ]
+        },
+        {
+          "id": "ja:w:toshokan",
+          "from": "quán",
+          "to": "かん",
+          "char": "館",
+          "shown": "図書館",
+          "wrong": [
+            "かく",
+            "かつ",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:shingou",
+          "from": "tín",
+          "to": "しん",
+          "char": "信",
+          "shown": "信号",
+          "wrong": [
+            "しく",
+            "しつ",
+            "しう"
+          ]
+        },
+        {
+          "id": "ja:w:genkan",
+          "from": "huyền",
+          "to": "げん",
+          "char": "玄",
+          "shown": "玄関",
+          "wrong": [
+            "げく",
+            "げつ",
+            "げう"
+          ]
+        },
+        {
+          "id": "ja:w:genkan",
+          "from": "quan",
+          "to": "かん",
+          "char": "関",
+          "shown": "玄関",
+          "wrong": [
+            "かく",
+            "かつ",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:kaidan",
+          "from": "đoạn",
+          "to": "だん",
+          "char": "段",
+          "shown": "階段",
+          "wrong": [
+            "だく",
+            "だつ",
+            "だう"
+          ]
+        },
+        {
+          "id": "ja:w:benkyou",
+          "from": "miễn",
+          "to": "べん",
+          "char": "勉",
+          "shown": "勉強",
+          "wrong": [
+            "べく",
+            "べつ",
+            "べう"
+          ]
+        },
+        {
+          "id": "ja:w:shitsumon",
+          "from": "vấn",
+          "to": "もん",
+          "char": "問",
+          "shown": "質問",
+          "wrong": [
+            "もく",
+            "もつ",
+            "もう"
+          ]
+        },
+        {
+          "id": "ja:w:kanji",
+          "from": "hán",
+          "to": "かん",
+          "char": "漢",
+          "shown": "漢字",
+          "wrong": [
+            "かく",
+            "かつ",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:shinbun",
+          "from": "tân",
+          "to": "しん",
+          "char": "新",
+          "shown": "新聞",
+          "wrong": [
+            "しく",
+            "しつ",
+            "しう"
+          ]
+        },
+        {
+          "id": "ja:w:shinbun",
+          "from": "văn",
+          "to": "ぶん",
+          "char": "聞",
+          "shown": "新聞",
+          "wrong": [
+            "ぶく",
+            "ぶつ",
+            "ぶう"
+          ]
+        },
+        {
+          "id": "ja:w:benri",
+          "from": "tiện",
+          "to": "べん",
+          "char": "便",
+          "shown": "便利",
+          "wrong": [
+            "べく",
+            "べつ",
+            "べう"
+          ]
+        },
+        {
+          "id": "ja:w:taihen",
+          "from": "biến",
+          "to": "へん",
+          "char": "変",
+          "shown": "大変",
+          "wrong": [
+            "へく",
+            "へつ",
+            "へう"
+          ]
+        },
+        {
+          "id": "ja:w:kantan",
+          "from": "giản",
+          "to": "かん",
+          "char": "簡",
+          "shown": "簡単",
+          "wrong": [
+            "かく",
+            "かつ",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:kantan",
+          "from": "đơn",
+          "to": "たん",
+          "char": "単",
+          "shown": "簡単",
+          "wrong": [
+            "たく",
+            "たつ",
+            "たう"
+          ]
+        },
+        {
+          "id": "ja:w:anzen",
+          "from": "an",
+          "to": "あん",
+          "char": "安",
+          "shown": "安全",
+          "wrong": [
+            "あく",
+            "あつ",
+            "あう"
+          ]
+        },
+        {
+          "id": "ja:w:zenzen",
+          "from": "nhiên",
+          "to": "ぜん",
+          "char": "然",
+          "shown": "全然",
+          "wrong": [
+            "ぜく",
+            "ぜつ",
+            "ぜう"
+          ]
+        },
+        {
+          "id": "ja:w:yakin",
+          "from": "cần",
+          "to": "きん",
+          "char": "勤",
+          "shown": "夜勤",
+          "wrong": [
+            "きく",
+            "きつ",
+            "きう"
+          ]
+        },
+        {
+          "id": "ja:w:jishin",
+          "from": "chấn",
+          "to": "しん",
+          "char": "震",
+          "shown": "地震",
+          "wrong": [
+            "しく",
+            "しつ",
+            "しう"
+          ]
+        },
+        {
+          "id": "ja:w:kinjo",
+          "from": "cận",
+          "to": "きん",
+          "char": "近",
+          "shown": "近所",
+          "wrong": [
+            "きく",
+            "きつ",
+            "きう"
+          ]
+        },
+        {
+          "id": "ja:w:kibun",
+          "from": "phân",
+          "to": "ぶん",
+          "char": "分",
+          "shown": "気分",
+          "wrong": [
+            "ぶく",
+            "ぶつ",
+            "ぶう"
+          ]
+        },
+        {
+          "id": "ja:w:taion",
+          "from": "ôn",
+          "to": "おん",
+          "char": "温",
+          "shown": "体温",
+          "wrong": [
+            "おく",
+            "おつ",
+            "おう"
+          ]
+        },
+        {
+          "id": "ja:w:bunpou",
+          "from": "văn",
+          "to": "ぶん",
+          "char": "文",
+          "shown": "文法",
+          "wrong": [
+            "ぶく",
+            "ぶつ",
+            "ぶう"
+          ]
+        },
+        {
+          "id": "ja:w:renraku",
+          "from": "liên",
+          "to": "れん",
+          "char": "連",
+          "shown": "連絡",
+          "wrong": [
+            "れく",
+            "れつ",
+            "れう"
+          ]
+        },
+        {
+          "id": "ja:w:junbi",
+          "from": "chuẩn",
+          "to": "じゅん",
+          "char": "準",
+          "shown": "準備",
+          "wrong": [
+            "じゅく",
+            "じゅつ",
+            "じゅう"
+          ]
+        },
+        {
+          "id": "ja:w:kakunin",
+          "from": "nhận",
+          "to": "にん",
+          "char": "認",
+          "shown": "確認",
+          "wrong": [
+            "にく",
+            "につ",
+            "にう"
+          ]
+        },
+        {
+          "id": "ja:w:unten",
+          "from": "vận",
+          "to": "うん",
+          "char": "運",
+          "shown": "運転",
+          "wrong": [
+            "うく",
+            "うつ",
+            "うう"
+          ]
+        },
+        {
+          "id": "ja:w:kinen",
+          "from": "yên",
+          "to": "えん",
+          "char": "煙",
+          "shown": "禁煙",
+          "wrong": [
+            "えく",
+            "えつ",
+            "えう"
+          ]
+        },
+        {
+          "id": "ja:w:keikan",
+          "from": "quan",
+          "to": "かん",
+          "char": "官",
+          "shown": "警官",
+          "wrong": [
+            "かく",
+            "かつ",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:hanbun",
+          "from": "bán",
+          "to": "はん",
+          "char": "半",
+          "shown": "半分",
+          "wrong": [
+            "はく",
+            "はつ",
+            "はう"
+          ]
+        }
+      ],
+      "heldOut": [
+        {
+          "id": "ja:w:bangou",
+          "from": "phiên",
+          "to": "ばん",
+          "char": "番",
+          "shown": "番号",
+          "wrong": [
+            "ばく",
+            "ばつ",
+            "ばう"
+          ]
+        },
+        {
+          "id": "ja:w:zenbu",
+          "from": "toàn",
+          "to": "ぜん",
+          "char": "全",
+          "shown": "全部",
+          "wrong": [
+            "ぜく",
+            "ぜつ",
+            "ぜう"
+          ]
+        },
+        {
+          "id": "ja:w:maiban",
+          "from": "vãn",
+          "to": "ばん",
+          "char": "晩",
+          "shown": "毎晩",
+          "wrong": [
+            "ばく",
+            "ばつ",
+            "ばう"
+          ]
+        },
+        {
+          "id": "ja:w:kyonen",
+          "from": "niên",
+          "to": "ねん",
+          "char": "年",
+          "shown": "去年",
+          "wrong": [
+            "ねく",
+            "ねつ",
+            "ねう"
+          ]
+        },
+        {
+          "id": "ja:w:byouin",
+          "from": "viện",
+          "to": "いん",
+          "char": "院",
+          "shown": "病院",
+          "wrong": [
+            "いく",
+            "いつ",
+            "いう"
+          ]
+        },
+        {
+          "id": "ja:w:kouen",
+          "from": "viên",
+          "to": "えん",
+          "char": "園",
+          "shown": "公園",
+          "wrong": [
+            "えく",
+            "えつ",
+            "えう"
+          ]
+        },
+        {
+          "id": "ja:w:shashin",
+          "from": "chân",
+          "to": "しん",
+          "char": "真",
+          "shown": "写真",
+          "wrong": [
+            "しく",
+            "しつ",
+            "しう"
+          ]
+        },
+        {
+          "id": "ja:w:sanpo",
+          "from": "tản",
+          "to": "さん",
+          "char": "散",
+          "shown": "散歩",
+          "wrong": [
+            "さく",
+            "さつ",
+            "さう"
+          ]
+        },
+        {
+          "id": "ja:w:mensetsu",
+          "from": "diện",
+          "to": "めん",
+          "char": "面",
+          "shown": "面接",
+          "wrong": [
+            "めく",
+            "めつ",
+            "めう"
+          ]
+        },
+        {
+          "id": "ja:w:fujisan",
+          "from": "sơn",
+          "to": "さん",
+          "char": "山",
+          "shown": "富士山",
+          "wrong": [
+            "さく",
+            "さつ",
+            "さう"
+          ]
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "final:-ng, -nh",
+      "part": "final",
+      "from": "-ng, -nh",
+      "to": "う, い",
+      "hits": 43,
+      "total": 43,
+      "examples": [
+        {
+          "id": "ja:w:ryoushin",
+          "from": "lưỡng",
+          "to": "りょう",
+          "char": "両",
+          "shown": "両親",
+          "wrong": [
+            "りょく",
+            "りょつ",
+            "りょん"
+          ]
+        },
+        {
+          "id": "ja:w:gakusei",
+          "from": "sinh",
+          "to": "せい",
+          "char": "生",
+          "shown": "学生",
+          "wrong": [
+            "せく",
+            "せつ",
+            "せん"
+          ]
+        },
+        {
+          "id": "ja:w:eigo",
+          "from": "anh",
+          "to": "えい",
+          "char": "英",
+          "shown": "英語",
+          "wrong": [
+            "えく",
+            "えつ",
+            "えん"
+          ]
+        },
+        {
+          "id": "ja:w:byouki",
+          "from": "bệnh",
+          "to": "びょう",
+          "char": "病",
+          "shown": "病気",
+          "wrong": [
+            "びょく",
+            "びょつ",
+            "びょん"
+          ]
+        },
+        {
+          "id": "ja:w:shokudou",
+          "from": "đường",
+          "to": "どう",
+          "char": "堂",
+          "shown": "食堂",
+          "wrong": [
+            "どく",
+            "どつ",
+            "どん"
+          ]
+        },
+        {
+          "id": "ja:w:doubutsu",
+          "from": "động",
+          "to": "どう",
+          "char": "動",
+          "shown": "動物",
+          "wrong": [
+            "どく",
+            "どつ",
+            "どん"
+          ]
+        },
+        {
+          "id": "ja:w:kuukou",
+          "from": "cảng",
+          "to": "こう",
+          "char": "港",
+          "shown": "空港",
+          "wrong": [
+            "こく",
+            "こつ",
+            "こん"
+          ]
+        },
+        {
+          "id": "ja:w:kouen",
+          "from": "công",
+          "to": "こう",
+          "char": "公",
+          "shown": "公園",
+          "wrong": [
+            "こく",
+            "こつ",
+            "こん"
+          ]
+        },
+        {
+          "id": "ja:w:reizouko",
+          "from": "lãnh",
+          "to": "れい",
+          "char": "冷",
+          "shown": "冷蔵庫",
+          "wrong": [
+            "れく",
+            "れつ",
+            "れん"
+          ]
+        },
+        {
+          "id": "ja:w:reizouko",
+          "from": "tàng",
+          "to": "ぞう",
+          "char": "蔵",
+          "shown": "冷蔵庫",
+          "wrong": [
+            "ぞく",
+            "ぞつ",
+            "ぞん"
+          ]
+        },
+        {
+          "id": "ja:w:benkyou",
+          "from": "cưỡng",
+          "to": "きょう",
+          "char": "強",
+          "shown": "勉強",
+          "wrong": [
+            "きょく",
+            "きょつ",
+            "きょん"
+          ]
+        },
+        {
+          "id": "ja:w:eiga",
+          "from": "ánh",
+          "to": "えい",
+          "char": "映",
+          "shown": "映画",
+          "wrong": [
+            "えく",
+            "えつ",
+            "えん"
+          ]
+        },
+        {
+          "id": "ja:w:daijoubu",
+          "from": "trượng",
+          "to": "じょう",
+          "char": "丈",
+          "shown": "大丈夫",
+          "wrong": [
+            "じょく",
+            "じょつ",
+            "じょん"
+          ]
+        },
+        {
+          "id": "ja:w:yuumei",
+          "from": "danh",
+          "to": "めい",
+          "char": "名",
+          "shown": "有名",
+          "wrong": [
+            "めく",
+            "めつ",
+            "めん"
+          ]
+        },
+        {
+          "id": "ja:w:koujou",
+          "from": "công",
+          "to": "こう",
+          "char": "工",
+          "shown": "工場",
+          "wrong": [
+            "こく",
+            "こつ",
+            "こん"
+          ]
+        },
+        {
+          "id": "ja:w:koujou",
+          "from": "trường",
+          "to": "じょう",
+          "char": "場",
+          "shown": "工場",
+          "wrong": [
+            "じょく",
+            "じょつ",
+            "じょん"
+          ]
+        },
+        {
+          "id": "ja:w:joushi",
+          "from": "thượng",
+          "to": "じょう",
+          "char": "上",
+          "shown": "上司",
+          "wrong": [
+            "じょく",
+            "じょつ",
+            "じょん"
+          ]
+        },
+        {
+          "id": "ja:w:hokenshou",
+          "from": "chứng",
+          "to": "しょう",
+          "char": "証",
+          "shown": "保険証",
+          "wrong": [
+            "しょく",
+            "しょつ",
+            "しょん"
+          ]
+        },
+        {
+          "id": "ja:w:rouka",
+          "from": "lang",
+          "to": "ろう",
+          "char": "廊",
+          "shown": "廊下",
+          "wrong": [
+            "ろく",
+            "ろつ",
+            "ろん"
+          ]
+        },
+        {
+          "id": "ja:w:toukyou",
+          "from": "kinh",
+          "to": "きょう",
+          "char": "京",
+          "shown": "東京",
+          "wrong": [
+            "きょく",
+            "きょつ",
+            "きょん"
+          ]
+        },
+        {
+          "id": "ja:w:ginoujisshuusei",
+          "from": "năng",
+          "to": "のう",
+          "char": "能",
+          "shown": "技能実習生",
+          "wrong": [
+            "のく",
+            "のつ",
+            "のん"
+          ]
+        },
+        {
+          "id": "ja:w:douryou",
+          "from": "đồng",
+          "to": "どう",
+          "char": "同",
+          "shown": "同僚",
+          "wrong": [
+            "どく",
+            "どつ",
+            "どん"
+          ]
+        },
+        {
+          "id": "ja:w:souko",
+          "from": "thương",
+          "to": "そう",
+          "char": "倉",
+          "shown": "倉庫",
+          "wrong": [
+            "そく",
+            "そつ",
+            "そん"
+          ]
+        },
+        {
+          "id": "ja:w:taifuu",
+          "from": "phong",
+          "to": "ふう",
+          "char": "風",
+          "shown": "台風",
+          "wrong": [
+            "ふく",
+            "ふつ",
+            "ふん"
+          ]
+        },
+        {
+          "id": "ja:w:yotei",
+          "from": "định",
+          "to": "てい",
+          "char": "定",
+          "shown": "予定",
+          "wrong": [
+            "てく",
+            "てつ",
+            "てん"
+          ]
+        },
+        {
+          "id": "ja:w:setsumei",
+          "from": "minh",
+          "to": "めい",
+          "char": "明",
+          "shown": "説明",
+          "wrong": [
+            "めく",
+            "めつ",
+            "めん"
+          ]
+        },
+        {
+          "id": "ja:w:teinei",
+          "from": "đinh",
+          "to": "てい",
+          "char": "丁",
+          "shown": "丁寧",
+          "wrong": [
+            "てく",
+            "てつ",
+            "てん"
+          ]
+        },
+        {
+          "id": "ja:w:teinei",
+          "from": "ninh",
+          "to": "ねい",
+          "char": "寧",
+          "shown": "丁寧",
+          "wrong": [
+            "ねく",
+            "ねつ",
+            "ねん"
+          ]
+        },
+        {
+          "id": "ja:w:bunshou",
+          "from": "chương",
+          "to": "しょう",
+          "char": "章",
+          "shown": "文章",
+          "wrong": [
+            "しょく",
+            "しょつ",
+            "しょん"
+          ]
+        },
+        {
+          "id": "ja:w:katei",
+          "from": "đình",
+          "to": "てい",
+          "char": "庭",
+          "shown": "家庭",
+          "wrong": [
+            "てく",
+            "てつ",
+            "てん"
+          ]
+        },
+        {
+          "id": "ja:w:keikan",
+          "from": "cảnh",
+          "to": "けい",
+          "char": "警",
+          "shown": "警官",
+          "wrong": [
+            "けく",
+            "けつ",
+            "けん"
+          ]
+        },
+        {
+          "id": "ja:w:koucha",
+          "from": "hồng",
+          "to": "こう",
+          "char": "紅",
+          "shown": "紅茶",
+          "wrong": [
+            "こく",
+            "こつ",
+            "こん"
+          ]
+        },
+        {
+          "id": "ja:w:youfuku",
+          "from": "dương",
+          "to": "よう",
+          "char": "洋",
+          "shown": "洋服",
+          "wrong": [
+            "よく",
+            "よつ",
+            "よん"
+          ]
+        }
+      ],
+      "heldOut": [
+        {
+          "id": "ja:w:kyoudai",
+          "from": "huynh",
+          "to": "きょう",
+          "char": "兄",
+          "shown": "兄弟",
+          "wrong": [
+            "きょく",
+            "きょつ",
+            "きょん"
+          ]
+        },
+        {
+          "id": "ja:w:shachou",
+          "from": "trưởng",
+          "to": "ちょう",
+          "char": "長",
+          "shown": "社長",
+          "wrong": [
+            "ちょく",
+            "ちょつ",
+            "ちょん"
+          ]
+        },
+        {
+          "id": "ja:w:hikouki",
+          "from": "hành",
+          "to": "こう",
+          "char": "行",
+          "shown": "飛行機",
+          "wrong": [
+            "こく",
+            "こつ",
+            "こん"
+          ]
+        },
+        {
+          "id": "ja:w:kuukou",
+          "from": "không",
+          "to": "くう",
+          "char": "空",
+          "shown": "空港",
+          "wrong": [
+            "くく",
+            "くつ",
+            "くん"
+          ]
+        },
+        {
+          "id": "ja:w:ginkou",
+          "from": "hàng",
+          "to": "こう",
+          "char": "行",
+          "shown": "銀行",
+          "wrong": [
+            "こく",
+            "こつ",
+            "こん"
+          ]
+        },
+        {
+          "id": "ja:w:toukyou",
+          "from": "đông",
+          "to": "とう",
+          "char": "東",
+          "shown": "東京",
+          "wrong": [
+            "とく",
+            "とつ",
+            "とん"
+          ]
+        },
+        {
+          "id": "ja:w:keiken",
+          "from": "kinh",
+          "to": "けい",
+          "char": "経",
+          "shown": "経験",
+          "wrong": [
+            "けく",
+            "けつ",
+            "けん"
+          ]
+        },
+        {
+          "id": "ja:w:tantou",
+          "from": "đương",
+          "to": "とう",
+          "char": "当",
+          "shown": "担当",
+          "wrong": [
+            "とく",
+            "とつ",
+            "とん"
+          ]
+        },
+        {
+          "id": "ja:w:youji",
+          "from": "dụng",
+          "to": "よう",
+          "char": "用",
+          "shown": "用事",
+          "wrong": [
+            "よく",
+            "よつ",
+            "よん"
+          ]
+        },
+        {
+          "id": "ja:w:chuugoku",
+          "from": "trung",
+          "to": "ちゅう",
+          "char": "中",
+          "shown": "中国",
+          "wrong": [
+            "ちゅく",
+            "ちゅつ",
+            "ちゅん"
+          ]
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "final:-t",
+      "part": "final",
+      "from": "-t",
+      "to": "つ, ち",
+      "hits": 19,
+      "total": 19,
+      "examples": [
+        {
+          "id": "ja:w:mainichi",
+          "from": "nhật",
+          "to": "にち",
+          "char": "日",
+          "shown": "毎日",
+          "wrong": [
+            "にく",
+            "につ",
+            "にん"
+          ]
+        },
+        {
+          "id": "ja:w:shuumatsu",
+          "from": "mạt",
+          "to": "まつ",
+          "char": "末",
+          "shown": "週末",
+          "wrong": [
+            "まく",
+            "まん",
+            "まう"
+          ]
+        },
+        {
+          "id": "ja:w:kongetsu",
+          "from": "nguyệt",
+          "to": "げつ",
+          "char": "月",
+          "shown": "今月",
+          "wrong": [
+            "げく",
+            "げん",
+            "げう"
+          ]
+        },
+        {
+          "id": "ja:w:ichigatsu",
+          "from": "nhất",
+          "to": "いち",
+          "char": "一",
+          "shown": "一月",
+          "wrong": [
+            "いく",
+            "いん",
+            "いう"
+          ]
+        },
+        {
+          "id": "ja:w:ichigatsu",
+          "from": "nguyệt",
+          "to": "がつ",
+          "char": "月",
+          "shown": "一月",
+          "wrong": [
+            "がく",
+            "がん",
+            "がう"
+          ]
+        },
+        {
+          "id": "ja:w:shichigatsu",
+          "from": "thất",
+          "to": "しち",
+          "char": "七",
+          "shown": "七月",
+          "wrong": [
+            "しく",
+            "しん",
+            "しう"
+          ]
+        },
+        {
+          "id": "ja:w:kyoushitsu",
+          "from": "thất",
+          "to": "しつ",
+          "char": "室",
+          "shown": "教室",
+          "wrong": [
+            "しく",
+            "しん",
+            "しう"
+          ]
+        },
+        {
+          "id": "ja:w:shitsumon",
+          "from": "chất",
+          "to": "しつ",
+          "char": "質",
+          "shown": "質問",
+          "wrong": [
+            "しく",
+            "しん",
+            "しう"
+          ]
+        },
+        {
+          "id": "ja:w:taisetsu",
+          "from": "thiết",
+          "to": "せつ",
+          "char": "切",
+          "shown": "大切",
+          "wrong": [
+            "せく",
+            "せん",
+            "せう"
+          ]
+        },
+        {
+          "id": "ja:w:seikatsu",
+          "from": "hoạt",
+          "to": "かつ",
+          "char": "活",
+          "shown": "生活",
+          "wrong": [
+            "かく",
+            "かん",
+            "かう"
+          ]
+        },
+        {
+          "id": "ja:w:kisetsu",
+          "from": "tiết",
+          "to": "せつ",
+          "char": "節",
+          "shown": "季節",
+          "wrong": [
+            "せく",
+            "せん",
+            "せう"
+          ]
+        },
+        {
+          "id": "ja:w:hatsuon",
+          "from": "phát",
+          "to": "はつ",
+          "char": "発",
+          "shown": "発音",
+          "wrong": [
+            "はく",
+            "はん",
+            "はう"
+          ]
+        },
+        {
+          "id": "ja:w:setsumei",
+          "from": "thuyết",
+          "to": "せつ",
+          "char": "説",
+          "shown": "説明",
+          "wrong": [
+            "せく",
+            "せん",
+            "せう"
+          ]
+        },
+        {
+          "id": "ja:w:hitsuyou",
+          "from": "tất",
+          "to": "ひつ",
+          "char": "必",
+          "shown": "必要",
+          "wrong": [
+            "ひく",
+            "ひん",
+            "ひう"
+          ]
+        },
+        {
+          "id": "ja:w:kissaten",
+          "from": "khiết",
+          "to": "きつ",
+          "char": "喫",
+          "shown": "喫茶店",
+          "wrong": [
+            "きく",
+            "きん",
+            "きう"
+          ]
+        }
+      ],
+      "heldOut": [
+        {
+          "id": "ja:w:hachigatsu",
+          "from": "bát",
+          "to": "はち",
+          "char": "八",
+          "shown": "八月",
+          "wrong": [
+            "はく",
+            "はん",
+            "はう"
+          ]
+        },
+        {
+          "id": "ja:w:doubutsu",
+          "from": "vật",
+          "to": "ぶつ",
+          "char": "物",
+          "shown": "動物",
+          "wrong": [
+            "ぶく",
+            "ぶん",
+            "ぶう"
+          ]
+        },
+        {
+          "id": "ja:w:chikatetsu",
+          "from": "thiết",
+          "to": "てつ",
+          "char": "鉄",
+          "shown": "地下鉄",
+          "wrong": [
+            "てく",
+            "てん",
+            "てう"
+          ]
+        },
+        {
+          "id": "ja:w:kekkou",
+          "from": "kết",
+          "to": "けつ",
+          "char": "結",
+          "shown": "結構",
+          "wrong": [
+            "けく",
+            "けん",
+            "けう"
+          ]
+        }
+      ],
+      "exceptions": []
+    }
+  ]
+}

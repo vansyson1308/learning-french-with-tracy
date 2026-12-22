@@ -22,7 +22,7 @@ import { contentString } from "../content-strings";
 import { courseProfile } from "../course-profile";
 import { dayString } from "../dates";
 import { hashSeed, seededRng } from "../review-builder";
-import type { ExerciseStep, SessionStep, TeachStep } from "../session/types";
+import type { ExerciseStep, PredictStep, SessionStep, TeachStep } from "../session/types";
 import type {
   ListeningComprehensionExercise,
   MatchExercise,
@@ -36,6 +36,8 @@ import { pickDistractors, prepareDistractorPool, type DistractorPool } from "./d
 import { dueReviewQueue, type DueItem } from "./engine";
 import { isCuratedItemId, surfaceFor } from "./ids";
 import { isUnpicturedWord, withPictureCues } from "./picture-cues";
+import type { Bridge } from "../bridge/content";
+import { meaningQuestion, PREDICT_MAX, PREDICT_SOUND_MAX, soundQuestion } from "../bridge/predict";
 import type { FsrsCardState } from "./scheduler";
 
 export type TodayPreset = "short" | "regular" | "long";
@@ -96,6 +98,12 @@ export type TodayPlanInput = {
    * came from the daily stream (not in the pack) and widens distractors.
    */
   lexiconWords?: Word[];
+  /**
+   * P5h: what the learner has through Hán-Việt or English, and the words of other courses they hold: a guess comes
+   * before a bridged new word. Omitted (every course without a bridge) = the plan as before.
+   */
+  bridge?: Bridge | null;
+  heldElsewhere?: ReadonlySet<string>;
 };
 
 export type TodayPlan = {
@@ -262,6 +270,8 @@ export function composeTodayFromSnapshot(args: {
   dailyWords?: { itemId: string; word: Word }[];
   dailyNewWords?: number;
   lexiconWords?: Word[];
+  bridge?: Bridge | null;
+  heldElsewhere?: ReadonlySet<string>;
   day?: string;
   now?: number;
 }): TodayPlan {
@@ -284,6 +294,8 @@ export function composeTodayFromSnapshot(args: {
     dailyWords: args.dailyWords,
     dailyNewWords: args.dailyNewWords,
     lexiconWords: args.lexiconWords,
+    bridge: args.bridge,
+    heldElsewhere: args.heldElsewhere,
     preset: args.preset,
     seed,
     now,
@@ -303,6 +315,37 @@ function dueQueues(courseId: string, cards: Record<string, FsrsCardState> | unde
 
 export function composeTodaySession(input: TodayPlanInput): TodayPlan {
   return composeWithQueues(input, dueQueues(input.courseId, input.cards, input.now));
+}
+
+/**
+ * P5h: the guess before a new word, at most PREDICT_MAX a session. It draws from its own random stream, so a plan
+ * without a bridge is the plan it was.
+ */
+function predictorFor(input: TodayPlanInput, pool: DistractorPool): (item: Item) => PredictStep | null {
+  const { bridge, courseId } = input;
+  if (!bridge) return () => null;
+  const rng = seededRng(hashSeed(`predict|${input.seed}`));
+  const holds = (id: string) => input.heldElsewhere?.has(id) === true || input.cards?.[`${id}|recognize`] !== undefined;
+  const usedRules = new Set<string>();
+  let count = 0;
+  return ({ itemId, word }) => {
+    if (count >= PREDICT_MAX) return null;
+    const mix = <T>(items: T[]) => shuffle(items, rng);
+    const question =
+      meaningQuestion({
+        courseId,
+        itemId,
+        word,
+        bridge,
+        holds,
+        distractors: bridge.links[itemId] === undefined ? [] : pickDistractors({ courseId, word, pool, rng, direction: "targetToNative", count: 6 }).map((w) => w.native),
+        shuffle: mix,
+      }) ?? (usedRules.size < PREDICT_SOUND_MAX ? soundQuestion({ itemId, bridge, holds, shuffle: mix, used: usedRules }) : null);
+    if (question === null) return null;
+    if (question.kind === "sound") usedRules.add(question.rule.id);
+    count += 1;
+    return { type: "predict", stepId: `today-predict-${itemId}`, itemId, question, phase: "new" };
+  };
 }
 
 function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan {
@@ -453,7 +496,10 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
   }
   const dailyIds = new Set(dailyItems.map((d) => d.itemId));
   newItems.push(...dailyItems);
+  const predict = predictorFor(input, pool);
   for (const item of newItems) {
+    const guess = predict(item);
+    if (guess !== null) steps.push(guess);
     steps.push({
       type: "teach",
       stepId: `today-teach-${item.itemId}`,

@@ -187,7 +187,7 @@ export function initialSoundLaw(syllable: string): string {
   return String.fromCodePoint(0xac00 + l * 588 + v * 28 + t);
 }
 
-function hangulReadings(ch: string, unihan: UnihanReadings): string[] {
+export function hangulReadings(ch: string, unihan: UnihanReadings): string[] {
   for (const c of withVariants(ch, unihan)) {
     const h = tokens(unihan.chars[c]?.kHangul);
     if (h.length > 0) return h;

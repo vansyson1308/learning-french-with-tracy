@@ -11,6 +11,8 @@ import React, { useMemo } from "react";
 import { useT } from "@/lib/i18n";
 import { SessionScreen } from "@/components/session/session-screen";
 import type { TodaySummaryStats } from "@/components/session/session-summary";
+import { bridgeFor } from "@/lib/bridge/content";
+import { heldElsewhere } from "@/lib/bridge/other-courses";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { useCourseContent } from "@/lib/content";
 import { dueReviewQueue } from "@/lib/learning/engine";
@@ -71,6 +73,9 @@ export default function TodaySessionRoute() {
       }),
       dailyNewWords: state.dailyNewWords,
       lexiconWords: syllabusWords(state.activeCourseId),
+      // P5h: a guess before a word that Hán-Việt or English already half gives away.
+      bridge: bridgeFor(state.activeCourseId),
+      heldElsewhere: heldElsewhere(state.activeCourseId),
     });
     return {
       plan,
