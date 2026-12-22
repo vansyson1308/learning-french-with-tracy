@@ -1,5 +1,5 @@
 {
-  "note": "P5g session A: open human-speech corpora the workflow human-speech-source.yml may fetch. A pin (bytes + sha256) is written only from a file that was downloaded in full and hashed; `pin: null` means nobody has, and extract refuses. `licence` is what the source page says, quoted in `pageQuote`; what else is known or not is in plan/reports/P5g-source.md. A corpus enters content/sources/registry.json only when its clips are committed.",
+  "note": "P5g session A: open human-speech corpora the workflow human-speech-source.yml may fetch. A pin (bytes + sha256) is written only from a file that was downloaded in full and hashed; `pin: null` means nobody has, and extract refuses. `licence` is what the source page says, quoted in `pageQuote`; what else is known or not is in plan/reports/P5g-source.md. Extract also needs `licenceSettled: true`: it is set only with a `licenceSource` that nothing contradicts. A corpus enters content/sources/registry.json only when its clips are committed.",
   "corpora": [
     {
       "id": "zeroth-korean",
@@ -9,6 +9,8 @@
       "licence": "CC-BY-4.0",
       "pageQuote": "License: Attribution 4.0 International (CC BY 4.0)",
       "attribution": "Zeroth-Korean speech corpus by the Zeroth Project (Lucas Jo, Atlas Guide Inc.; Wonkyum Lee, Gridspace Inc.), CC BY 4.0",
+      "licenceSettled": true,
+      "licenceSource": "https://www.openslr.org/40/ and the project's README (github.com/goodatlas/zeroth: audio CC BY 4.0), read 2026-12-22; nothing found that contradicts them",
       "reader": "zeroth",
       "checksums": null,
       "archives": [
@@ -32,6 +34,7 @@
       "licence": "Apache-2.0",
       "pageQuote": "License: Apache License v.2.0",
       "attribution": "AISHELL-3 speech corpus by Beijing Shell Shell Technology Co., Ltd., Apache License 2.0",
+      "licenceSource": "for Apache-2.0: https://www.openslr.org/93/, the publisher's card on Hugging Face, the Interspeech 2021 paper; not settled: https://opendata.aishelltech.com/ restricts the publisher's AISHELL-2 and FFSVC2020 to research and does not name AISHELL-3",
       "reader": "aishell3",
       "checksums": null,
       "archives": [
@@ -55,6 +58,8 @@
       "licence": "CC-BY-4.0",
       "pageQuote": "License: CC BY 4.0",
       "attribution": "LibriSpeech ASR corpus (Vassil Panayotov, Guoguo Chen, Daniel Povey, Sanjeev Khudanpur), from LibriVox recordings, CC BY 4.0",
+      "licenceSettled": true,
+      "licenceSource": "https://www.openslr.org/12/ and LICENSE.TXT inside both archives (CC BY 4.0), read 2026-12-22",
       "reader": "librispeech",
       "checksums": "https://www.openslr.org/resources/12/md5sum.txt",
       "archives": [
@@ -88,6 +93,7 @@
       "licence": "CC-BY-4.0",
       "pageQuote": "License: CC BY 4.0",
       "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
       "reader": null,
       "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
       "archives": [
@@ -106,6 +112,7 @@
       "licence": "CC-BY-4.0",
       "pageQuote": "License: CC BY 4.0",
       "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
       "reader": null,
       "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
       "archives": [
@@ -124,6 +131,7 @@
       "licence": "CC-BY-4.0",
       "pageQuote": "License: CC BY 4.0",
       "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
       "reader": null,
       "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
       "archives": [
@@ -142,6 +150,7 @@
       "licence": "CC-BY-4.0",
       "pageQuote": "License: CC BY 4.0",
       "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
       "reader": null,
       "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
       "archives": [
@@ -160,6 +169,7 @@
       "licence": "CC-BY-4.0",
       "pageQuote": "License: CC BY 4.0",
       "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
       "reader": null,
       "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
       "archives": [

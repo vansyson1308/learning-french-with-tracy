@@ -20,7 +20,7 @@ const LOOKUP: readonly Pairs[] = [
   },
   {
     contrast: "en.ae-e", categories: ["ae", "e"],
-    pairs: [["man", "men"], ["bad", "bed"], ["sad", "said"], ["sat", "set"], ["pan", "pen"], ["land", "lend"], ["sand", "send"], ["band", "bend"], ["bat", "bet"], ["pat", "pet"], ["gas", "guess"], ["lad", "led"], ["marry", "merry"], ["track", "trek"], ["flash", "flesh"], ["bag", "beg"], ["dad", "dead"], ["tan", "ten"], ["mat", "met"], ["cattle", "kettle"]],
+    pairs: [["man", "men"], ["bad", "bed"], ["sad", "said"], ["sat", "set"], ["pan", "pen"], ["land", "lend"], ["sand", "send"], ["band", "bend"], ["bat", "bet"], ["pat", "pet"], ["gas", "guess"], ["lad", "led"], ["track", "trek"], ["flash", "flesh"], ["bag", "beg"], ["dad", "dead"], ["tan", "ten"], ["mat", "met"], ["cattle", "kettle"]],
   },
   {
     contrast: "en.final-voicing", categories: ["voiced", "voiceless"],
@@ -28,22 +28,28 @@ const LOOKUP: readonly Pairs[] = [
   },
 ];
 
-/** Final /t d/ change before a vowel (flap, linking) and before "you/your" (palatalised): keep them before a consonant or the end. */
-const finalChanged = (next: string | null) => next !== null && (/^[aeiouh]/.test(next) || /^(y|one|once)/.test(next));
+/**
+ * Is a final consonant said as in the word alone? /t d/ change before a vowel or h (flap, linking) and before y (did you),
+ * and vanish into a following t, d or th (bad day, said that). After n or l a /d/ is dropped before any consonant (send
+ * them), so those words count only at the end of the sentence; the same for both sides of a pair.
+ */
+function finalKept(word: string, next: string | null): boolean {
+  if (next === null) return true;
+  if (/[nl][td]$/.test(word)) return false;
+  return !/^([aeiouhytd]|one|once)/.test(next);
+}
 
 export function englishCandidates(u: Utterance): Candidate[] {
   const words = u.text.toLowerCase().split(/\s+/u).filter((w) => w.length > 0);
   const out: Candidate[] = [];
   words.forEach((word, i) => {
     for (const table of LOOKUP) {
-      table.pairs.forEach((pair, n) => {
-        const side = pair.indexOf(word);
-        if (side < 0) return;
-        if (table.contrast === "en.final-voicing" && finalChanged(words[i + 1] ?? null)) return;
-        const id = `${table.contrast}|${u.id}|${i}`;
-        const frame = `${pair[0]}/${pair[1]}`;
-        if (out.some((c) => c.id === id)) return; // ride/right and ride/write: the first pair stands for the word
-        out.push({ id, contrast: table.contrast, category: table.categories[side]!, utterance: u.id, speaker: u.speaker, sex: u.sex, word, from: i, to: i + 1, at: 0, frame, whole: `${n}:${frame}`, needsPause: false });
+      const pairs = table.pairs.filter((pair) => pair.includes(word));
+      if (pairs.length === 0 || (table.contrast === "en.final-voicing" && !finalKept(word, words[i + 1] ?? null))) continue;
+      const side = pairs[0]!.indexOf(word);
+      out.push({
+        id: `${table.contrast}|${u.id}|${i}`, contrast: table.contrast, category: table.categories[side]!, utterance: u.id, speaker: u.speaker, sex: u.sex, word, from: i, to: i + 1, at: 0,
+        swaps: pairs.map((pair) => ({ category: table.categories[1 - side]!, word: pair[1 - side]! })), needsPause: false,
       });
     }
   });

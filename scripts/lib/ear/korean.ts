@@ -17,7 +17,7 @@
  * plain ones: otherwise a learner could tell the plain category from its voicing or its surroundings instead of the sound.
  */
 
-import type { Candidate, ContrastId, Utterance } from "./types";
+import type { Candidate, ContrastId, Swap, Utterance } from "./types";
 
 const CHO = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"];
 const JUNG = [..."ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"];
@@ -32,6 +32,9 @@ export function jamoOf(ch: string): Jamo | null {
   return { onset: CHO[Math.floor(n / 588)]!, nucleus: JUNG[Math.floor((n % 588) / 28)]!, coda: JONG[n % 28]! };
 }
 
+/** The syllable block of three jamo (compatibility letters). */
+export const blockOf = (j: Jamo): string => String.fromCodePoint(0xac00 + CHO.indexOf(j.onset) * 588 + JUNG.indexOf(j.nucleus) * 28 + JONG.indexOf(j.coda));
+
 /** The seven codas that are heard at the end of a syllable (표준 발음법 8–12항). */
 const CODA_SAID: Readonly<Record<string, string>> = {
   "": "", ㄱ: "ㄱ", ㄲ: "ㄱ", ㅋ: "ㄱ", ㄳ: "ㄱ", ㄺ: "ㄱ", ㄴ: "ㄴ", ㄵ: "ㄴ", ㄶ: "ㄴ",
@@ -39,21 +42,6 @@ const CODA_SAID: Readonly<Record<string, string>> = {
   ㄹ: "ㄹ", ㄼ: "ㄹ", ㄽ: "ㄹ", ㄾ: "ㄹ", ㅀ: "ㄹ", ㅁ: "ㅁ", ㄻ: "ㅁ", ㅂ: "ㅂ", ㅍ: "ㅂ", ㄿ: "ㅂ", ㅄ: "ㅂ", ㅇ: "ㅇ",
 };
 const NASAL: Readonly<Record<string, string>> = { ㄱ: "ㅇ", ㄷ: "ㄴ", ㅂ: "ㅁ" };
-
-/** The coda heard on a syllable before another syllable of the same word: 옷이 → none (it links), 국물 → ㅇ. */
-export function codaSaid(coda: string, nextOnset: string | null): string {
-  if (coda === "") return "";
-  if (nextOnset === "ㅇ" && coda !== "ㅇ") return CLUSTERS.has(coda) ? CODA_SAID[coda]! : "";
-  const said = CODA_SAID[coda]!;
-  if ((nextOnset === "ㄴ" || nextOnset === "ㅁ") && NASAL[said]) return NASAL[said]!;
-  if (nextOnset === "ㄹ" && NASAL[said]) return NASAL[said]!;
-  if (nextOnset === "ㄹ" && said === "ㄴ") return "ㄹ"; // 신라 [실라]
-  if (nextOnset === "ㄴ" && said === "ㄹ") return "ㄹ";
-  if (nextOnset === "ㅎ" && NASAL[said]) return ""; // 국화 [구콰]: the stop joins ㅎ
-  if (coda === "ㅎ" && nextOnset !== null) return ""; // 좋고 [조코]
-  return said;
-}
-const CLUSTERS = new Set([..."ㄳㄵㄶㄺㄻㄼㄽㄾㄿㅀㅄ"]);
 
 export type Before = "start" | "vowel" | "nasal" | "liquid" | "obstruent";
 
@@ -91,6 +79,13 @@ export const SAID_OTHERWISE: readonly string[] = [
 ];
 const saidOtherwise = (word: string) => SAID_OTHERWISE.some((w) => word.startsWith(w));
 
+/**
+ * 표준 발음법 28항: behind a noun these nouns are said tense without a written sign (바람 소리 [바람쏘리], 마음 속 [마음쏙],
+ * 점심 시간 [점심씨간], 눈 살 [눈쌀]). The transcript does not show which reading a speaker took, so behind any word they
+ * need a measured pause. Alone or with a particle only: 수도, 살인 and 상황 are other words.
+ */
+const COMPOUND_TENSE = /^(속|소리|수|시간|술|살|새|손|상|솜씨)(이|가|을|를|은|는|에|에서|에는|에도|의|도|만|로|으로|과|와|까지|부터|보다|처럼|마다|이다|조차|밖에)?$/u;
+
 export const KO_MAX_SYLLABLES = 4;
 
 const allHangul = (w: string) => [...w].length > 0 && [...w].every((c) => jamoOf(c) !== null);
@@ -106,22 +101,27 @@ export function koreanCandidates(u: Utterance): Candidate[] {
     from += chars.length;
     if (chars.length > KO_MAX_SYLLABLES || !allHangul(word) || saidOtherwise(word)) return;
     const first = jamoOf(chars[0]!)!;
-    const nextOnset = chars.length > 1 ? jamoOf(chars[1]!)!.onset : null;
-    const rhyme = `${first.nucleus}${codaSaid(first.coda, nextOnset)}`;
     const rest = chars.slice(1).join("");
     const before = contextBefore(i === 0 ? null : words[i - 1]!);
-    const add = (contrast: ContrastId, category: string, frame: string, needsPause: boolean) =>
+    const swap = (category: string, change: Partial<Jamo>): Swap => ({ category, word: `${blockOf({ ...first, ...change })}${rest}` });
+    const add = (contrast: ContrastId, category: string, swaps: readonly Swap[], needsPause: boolean) =>
       out.push({
         id: `${contrast}|${u.id}|${start}`, contrast, category, utterance: u.id, speaker: u.speaker, sex: u.sex, word,
-        from: start, to: start + chars.length, at: 0, frame, whole: `${frame}${first.coda}+${rest}`, needsPause,
+        from: start, to: start + chars.length, at: 0, swaps, needsPause,
       });
     const stop = PLACE[first.onset];
-    if (stop) add("ko.laryngeal", stop[1], `${stop[0]}·${rhyme}`, before !== "start");
-    if (first.onset === "ㅅ" || first.onset === "ㅆ") add("ko.s-ss", first.onset === "ㅅ" ? "s" : "ss", `S·${rhyme}`, before === "liquid" || before === "obstruent");
+    if (stop) {
+      const others = Object.entries(PLACE).filter(([onset, p]) => p[0] === stop[0] && onset !== first.onset);
+      add("ko.laryngeal", stop[1], others.map(([onset, p]) => swap(p[1], { onset })), before !== "start");
+    }
+    if (first.onset === "ㅅ" || first.onset === "ㅆ") {
+      const plain = first.onset === "ㅅ";
+      add("ko.s-ss", plain ? "s" : "ss", [swap(plain ? "ss" : "s", { onset: plain ? "ㅆ" : "ㅅ" })], before === "liquid" || before === "obstruent" || (before !== "start" && COMPOUND_TENSE.test(word)));
+    }
     if (first.nucleus === "ㅓ" || first.nucleus === "ㅗ") {
       const linked = first.onset === "ㅇ" && before !== "start" && before !== "vowel" && !endsInNg(words[i - 1]!);
-      const frame = `${first.onset}·${codaSaid(first.coda, nextOnset)}`;
-      add("ko.eo-o", first.nucleus === "ㅓ" ? "eo" : "o", frame, linked || before === "liquid" || before === "obstruent");
+      const eo = first.nucleus === "ㅓ";
+      add("ko.eo-o", eo ? "eo" : "o", [swap(eo ? "o" : "eo", { nucleus: eo ? "ㅗ" : "ㅓ" })], linked || before === "liquid" || before === "obstruent");
     }
   });
   return out;

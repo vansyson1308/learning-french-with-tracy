@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # One bounded part of a corpus download (human-speech-source.yml, P5g session A).
 #
-# Every transfer goes through scripts/ci/fetch.sh, which resumes its .part file; this script
-# only walks the corpus's archives and mirrors, skips what is complete, and stops after
+# Every transfer goes through scripts/ci/fetch-large.sh, which goes on from the last byte of its
+# .part file after a dropped connection; this script only walks the corpus's archives, hands it the
+# mirrors, skips what is complete, and stops after
 # <seconds> so that the calling step ends inside its own timeout. Running out of time is not an
 # error (the next step resumes) except in the part marked "last".
 #
@@ -20,13 +21,8 @@ missing=0
 while IFS=$'\t' read -r name rest; do
   if [ -f "$dir/$name" ]; then continue; fi
   IFS=$'\t' read -ra urls <<< "$rest"
-  for url in "${urls[@]}"; do
-    left=$((seconds - SECONDS))
-    if [ "$left" -le 30 ]; then break; fi
-    # A mirror that stays under 500 kB/s for 2 minutes makes way for the next one.
-    if FETCH_SPEED_LIMIT=500000 timeout "$left" bash "$here/fetch.sh" "$url" "$dir/$name" < /dev/null; then break; fi
-    echo "stopped: $url (the next try resumes)"
-  done
+  left=$((seconds - SECONDS))
+  if [ "$left" -gt 30 ]; then bash "$here/fetch-large.sh" "$left" "$dir/$name" "${urls[@]}" < /dev/null || true; fi
   if [ ! -f "$dir/$name" ]; then missing=$((missing + 1)); fi
 done <<< "$list"
 ls -la "$dir"

@@ -2,7 +2,8 @@
  * The corpora of P5g session A: which there are, whether a run may use one, and how each writes its sentences and
  * speakers. The readers are pure (text in, sentences out). They are also the privacy gate: Zeroth's AUDIO_INFO and
  * LibriSpeech's SPEAKERS.TXT hold people's names; a reader takes the sex and drops the rest, and every speaker gets a
- * running label of ours. Speakers a corpus marks as minors (AISHELL-3 age group A, under 14) are left out.
+ * running label of ours. Speakers a corpus marks as minors (AISHELL-3 age group A, under 14) are left out; group B, 14 to 25, may include minors
+ * and is marked, so that adults are taken first.
  */
 
 import table from "./corpora.json";
@@ -20,6 +21,9 @@ export type Corpus = {
   licence: string;
   pageQuote: string;
   attribution: string;
+  /** True only when nothing speaks against the licence of the page; `licenceSource` says what was read. Extract publishes clips, so it needs this. */
+  licenceSettled?: boolean;
+  licenceSource: string;
   reader: ReaderId | null;
   checksums: string | null;
   archives: Archive[];
@@ -41,8 +45,14 @@ export function pinProblems(name: string, pin: Pin | null): string[] {
   return problems;
 }
 
+/** Files of the course a language's extract reads (coverage, course words, spelling of the options). */
+export const NEEDED_FILES: Readonly<Record<string, readonly string[]>> = {
+  ko: ["content/ko/lexicon/lexemes.json", "content/ko/lexicon/derived/morphology.json"],
+  zh: ["content/zh/lexicon/lexemes.json"],
+};
+
 /** The corpus a dispatch asks for, or why the run must not start. Checked before anything is downloaded. */
-export function resolveRun(input: { lang: string; mode: string; corpus: string }, corpora: readonly Corpus[] = CORPORA): { corpus: Corpus } | { problems: string[] } {
+export function resolveRun(input: { lang: string; mode: string; corpus: string }, corpora: readonly Corpus[] = CORPORA, exists: (file: string) => boolean = () => true): { corpus: Corpus } | { problems: string[] } {
   if (input.mode !== "probe" && input.mode !== "extract") return { problems: [`mode "${input.mode}" is not probe or extract`] };
   const ofLang = corpora.filter((c) => c.lang === input.lang);
   if (ofLang.length === 0) return { problems: [`no corpus for "${input.lang}" (${[...new Set(corpora.map((c) => c.lang))].join(", ")}; ja has none with a clean licence)`] };
@@ -51,6 +61,8 @@ export function resolveRun(input: { lang: string; mode: string; corpus: string }
   if (input.mode === "extract") {
     const problems = corpus.archives.flatMap((a) => pinProblems(a.name, a.pin));
     if (corpus.reader === null) problems.push(`${corpus.id} has no reader and no contrast words yet: it can only be probed`);
+    if (corpus.licenceSettled !== true || !corpus.licenceSource.trim()) problems.push(`${corpus.id}: its licence is not settled, and extract publishes clips as an artifact; only probe is allowed (licenceSettled in scripts/lib/ear/corpora.json, plan/reports/P5g-source.md)`);
+    for (const f of NEEDED_FILES[input.lang] ?? []) if (!exists(f)) problems.push(`${f} is missing on this branch: extract reads it after the download`);
     if (problems.length > 0) return { problems };
   }
   return { corpus };
@@ -64,7 +76,7 @@ export function resolveRun(input: { lang: string; mode: string; corpus: string }
 export type IndexedUtterance = Utterance & { archive: string; member: string };
 export type MetaFile = { archive: string; member: string; text: string };
 
-type Raw = { corpusSpeaker: string; sex: Sex; accent?: string; archive: string; member: string; text: string; units?: { text: string; pinyin: string }[] };
+type Raw = { corpusSpeaker: string; sex: Sex; accent?: string; mayBeMinor?: boolean; archive: string; member: string; text: string; units?: { text: string; pinyin: string }[] };
 
 /** Archive members a reader needs besides the sound (tar --wildcards patterns). */
 export const META_PATTERNS: Readonly<Record<ReaderId, readonly string[]>> = {
@@ -100,12 +112,12 @@ function readZeroth(files: readonly MetaFile[]): Raw[] {
 }
 
 function readAishell3(files: readonly MetaFile[]): Raw[] {
-  const info = new Map<string, { sex: Sex; accent: string }>();
+  const info = new Map<string, { sex: Sex; accent: string; mayBeMinor: boolean }>();
   for (const f of files.filter((x) => x.member.endsWith("spk-info.txt"))) {
     for (const line of lines(f.text)) {
       const [id, age, gender, accent] = line.split("\t").map((x) => x.trim());
       if (!id || id.startsWith("#") || (gender !== "female" && gender !== "male") || age === "A" || !age) continue;
-      info.set(id, { sex: gender === "female" ? "f" : "m", accent: accent ?? "" });
+      info.set(id, { sex: gender === "female" ? "f" : "m", accent: accent ?? "", mayBeMinor: age === "B" });
     }
   }
   const out: Raw[] = [];
@@ -119,7 +131,7 @@ function readAishell3(files: readonly MetaFile[]): Raw[] {
       if (!who || parts.length % 2 !== 0) continue;
       const units: { text: string; pinyin: string }[] = [];
       for (let i = 0; i < parts.length; i += 2) units.push({ text: parts[i]!, pinyin: parts[i + 1]! });
-      out.push({ corpusSpeaker: speaker, sex: who.sex, accent: who.accent, archive: f.archive, member: `${dirOf(f.member)}wav/${speaker}/${wav}`, text: units.map((u) => u.text).join(""), units });
+      out.push({ corpusSpeaker: speaker, sex: who.sex, accent: who.accent, ...(who.mayBeMinor ? { mayBeMinor: true } : {}), archive: f.archive, member: `${dirOf(f.member)}wav/${speaker}/${wav}`, text: units.map((u) => u.text).join(""), units });
     }
   }
   return out;
@@ -160,7 +172,7 @@ export function readCorpus(reader: ReaderId, files: readonly MetaFile[]): Indexe
     .sort((a, b) => (a.h < b.h ? -1 : 1))
     .map(({ r }, i) => ({
       id: `u${String(i + 1).padStart(6, "0")}`, speaker: label.get(r.corpusSpeaker)!, sex: r.sex, text: r.text,
-      ...(r.units ? { units: r.units } : {}), ...(r.accent ? { accent: r.accent } : {}), archive: r.archive, member: r.member,
+      ...(r.units ? { units: r.units } : {}), ...(r.accent ? { accent: r.accent } : {}), ...(r.mayBeMinor ? { mayBeMinor: true } : {}), archive: r.archive, member: r.member,
     }));
 }
 

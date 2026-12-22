@@ -1,7 +1,8 @@
 /**
  * Mandarin contrast words (P5g session A), from hanzi with the pinyin the corpus wrote for each syllable. AISHELL-3
  * writes tones as SAID (可以 ke2 yi3, 一个 yi2 ge4), so a syllable whose said tone differs from the dictionary tone has
- * gone through sandhi: the learner would hear one tone and read another. Such a syllable is never a target.
+ * gone through sandhi: the learner would hear one tone and read another. A word with such a syllable is not used: its options
+ * would show a pinyin the course does not write.
  *
  * Kept out besides:
  *  - a third tone directly before a third tone, whatever the label says (said as a second tone);
@@ -10,11 +11,12 @@
  *  - neutral tones, erhua syllables and polyphones the corpus read in another way than the course;
  *  - for zh ch sh / z c s, speakers the corpus does not label "north": many southern speakers merge the two series, and
  *    a recogniser with a language model cannot tell.
- * A third tone before another tone is said low without the rise; `context` of that is part of being a third tone, so it
- * stays, and the report counts how many targets are of each kind.
+ *  - words whose changed spelling would not sound as it reads: 没有 with a third tone, mei3 you3, is said mei2 you3;
+ *  - changed spellings with a syllable Mandarin does not have (sua, sei with s for sh).
+ * A third tone before another tone is said low without the rise. That is what a third tone is in speech, so it stays.
  */
 
-import type { Candidate, ContrastId, Utterance } from "./types";
+import type { Candidate, ContrastId, Swap, Utterance } from "./types";
 
 export type Syllable = { base: string; tone: number };
 
@@ -32,12 +34,25 @@ export function parseNumbered(p: string): Syllable | null {
 export type MandarinWords = ReadonlyMap<string, readonly Syllable[]>;
 
 const NO_TARGET = new Set([..."一不七八"]);
-const SERIES: readonly (readonly [string, string, string])[] = [["zh", "Z", "retroflex"], ["ch", "C", "retroflex"], ["sh", "S", "retroflex"], ["z", "Z", "dental"], ["c", "C", "dental"], ["s", "S", "dental"]];
+const OTHER_INITIAL: Readonly<Record<string, string>> = { zh: "z", ch: "c", sh: "s", z: "zh", c: "ch", s: "sh" };
+const SERIES: readonly (readonly [string, string])[] = [["zh", "retroflex"], ["ch", "retroflex"], ["sh", "retroflex"], ["z", "dental"], ["c", "dental"], ["s", "dental"]];
 
-/** Splits a syllable that starts with one of zh ch sh z c s: its series and its final. */
-export function sibilant(base: string): { place: string; category: string; final: string } | null {
-  for (const [initial, place, category] of SERIES) if (base.startsWith(initial)) return { place, category, final: base.slice(initial.length) };
+/** A syllable that starts with one of zh ch sh z c s: its series, and the same syllable in the other series. */
+export function sibilant(base: string): { category: string; other: string } | null {
+  for (const [initial, category] of SERIES) if (base.startsWith(initial)) return { category, other: `${OTHER_INITIAL[initial]}${base.slice(initial.length)}` };
   return null;
+}
+
+/** The toneless syllables a corpus really has (a base labelled a handful of times is a slip). */
+export function syllablesOf(sentences: Iterable<readonly { pinyin: string }[]>, atLeast = 20): Set<string> {
+  const counts = new Map<string, number>();
+  for (const units of sentences) {
+    for (const x of units) {
+      const s = parseNumbered(x.pinyin);
+      if (s !== null) counts.set(s.base, (counts.get(s.base) ?? 0) + 1);
+    }
+  }
+  return new Set([...counts].filter(([, n]) => n >= atLeast).map(([b]) => b));
 }
 
 /**
@@ -57,7 +72,7 @@ export function wordsIn(units: readonly { text: string }[], words: MandarinWords
   return found.filter((a) => !found.some((b) => b !== a && b.from < a.to && a.from < b.to));
 }
 
-export function mandarinCandidates(u: Utterance, words: MandarinWords): Candidate[] {
+export function mandarinCandidates(u: Utterance, words: MandarinWords, syllables: ReadonlySet<string>): Candidate[] {
   const units = u.units ?? [];
   const said = units.map((x) => parseNumbered(x.pinyin));
   const out: Candidate[] = [];
@@ -66,31 +81,36 @@ export function mandarinCandidates(u: Utterance, words: MandarinWords): Candidat
     const heard = said.slice(w.from, w.to);
     if (w.to - w.from !== 2 || citation.length !== 2 || heard.some((s) => s === null)) continue;
     const syl = heard as Syllable[];
-    if (syl.some((s, k) => s.base !== citation[k]!.base)) continue;
+    if (syl.some((s, k) => s.base !== citation[k]!.base || s.tone !== citation[k]!.tone)) continue;
     const pinyin = syl.map((s) => `${s.base}${s.tone}`).join(" ");
-    const add = (contrast: ContrastId, category: string, at: number, frame: string, whole: string) =>
+    const spell = (at: number, s: Syllable) => syl.map((x, k) => (k === at ? s : x)).map((x) => `${x.base}${x.tone}`).join(" ");
+    const add = (contrast: ContrastId, category: string, at: number, swaps: readonly Swap[]) =>
       out.push({
         id: `${contrast}|${u.id}|${w.from + at}`, contrast, category, utterance: u.id, speaker: u.speaker, sex: u.sex, word: w.word, said: pinyin,
-        from: w.from, to: w.to, at, frame, whole, needsPause: false,
+        from: w.from, to: w.to, at, swaps, needsPause: false,
       });
     for (let at = 0; at < 2; at++) {
       const s = syl[at]!;
       const abs = w.from + at;
-      if (NO_TARGET.has(units[abs]!.text) || s.tone === 0 || s.tone !== citation[at]!.tone) continue;
+      if (NO_TARGET.has(units[abs]!.text) || s.tone === 0) continue;
       const next = said[abs + 1] ?? null;
       const before = said[abs - 1] ?? null;
       const other = syl[1 - at]!;
-      const frame = `${s.base}·${at}`;
-      const whole = `${frame}+${other.base}${other.tone}`;
       if (s.tone === 2 || s.tone === 3) {
         // The label may miss sandhi across words: a third tone before a syllable that is a third tone, as said or rising from one.
         const nextIsThird = next !== null && (next.tone === 3 || (at === 0 && citation[1]!.tone === 3));
         const flattened = s.tone === 2 && next !== null && before !== null && (before.tone === 1 || before.tone === 2);
-        if (!(s.tone === 3 && nextIsThird) && !flattened) add("zh.tone-2-3", `tone${s.tone}`, at, frame, whole);
-      } else add("zh.tone-1-4", `tone${s.tone}`, at, frame, whole);
+        // 2 → 3 beside another third tone would itself go through sandhi: the wrong option would sound like the right one.
+        const twoThirds = s.tone === 2 && other.tone === 3;
+        const tone = s.tone === 2 ? 3 : 2;
+        if (!(s.tone === 3 && nextIsThird) && !flattened && !twoThirds) add("zh.tone-2-3", `tone${s.tone}`, at, [{ category: `tone${tone}`, word: spell(at, { base: s.base, tone }) }]);
+      } else {
+        const tone = s.tone === 1 ? 4 : 1;
+        add("zh.tone-1-4", `tone${s.tone}`, at, [{ category: `tone${tone}`, word: spell(at, { base: s.base, tone }) }]);
+      }
       if (u.accent === "north") {
         const sib = sibilant(s.base);
-        if (sib) add("zh.retroflex-dental", sib.category, at, `${sib.place}·${sib.final}${s.tone}·${at}`, `${sib.place}·${sib.final}${s.tone}·${at}+${other.base}${other.tone}`);
+        if (sib && syllables.has(sib.other)) add("zh.retroflex-dental", sib.category, at, [{ category: sib.category === "dental" ? "retroflex" : "dental", word: spell(at, { base: sib.other, tone: s.tone }) }]);
       }
     }
   }

@@ -98,8 +98,8 @@ jobs:
           bash scripts/ci/fetch.sh "$PAGE" "$DL/page.html"
           if [ -n "$CHECKSUMS" ]; then bash scripts/ci/fetch.sh "$CHECKSUMS" "$DL/md5sum.txt"; fi
 
-      # A download step is bounded at 30 minutes and 19 GB can need more: fetch.sh keeps its
-      # .part file and resumes, so three bounded steps follow each other. A finished file is
+      # A download step is bounded at 30 minutes and 19 GB can need more: fetch-large.sh keeps
+      # its .part file and resumes, so three bounded steps follow each other. A finished file is
       # skipped; the hash decides whether the bytes are right, whichever mirror sent them.
       - name: Download, first part
         timeout-minutes: 30

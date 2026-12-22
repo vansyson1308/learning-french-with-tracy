@@ -1,12 +1,12 @@
 /**
- * The choices of the human-speech source (P5g session A), pure and deterministic: which candidates have a near-minimal
- * partner, which speakers and clips a contrast uses, what is held out for the probe, and what the stop rule says.
+ * The choices of the human-speech source (P5g session A), pure and deterministic: which wrong option a word
+ * gets, which speakers and clips a contrast uses, what is held out for the probe, and what the stop rule says.
  * Nothing here is random: ties are broken by a hash of the candidate's id, so the same corpus gives the same choice.
  */
 
 import { createHash } from "crypto";
 
-import { contrastSpec, EAR_GATE, type Candidate, type ContrastId, type Sex } from "./types";
+import { contrastSpec, EAR_GATE, type Candidate, type ContrastId, type Sex, type Swap, type Utterance } from "./types";
 
 export const stableHash = (s: string): string => createHash("sha256").update(s, "utf8").digest("hex");
 
@@ -33,36 +33,46 @@ const group = <T, K>(xs: readonly T[], key: (x: T) => K): Map<K, T[]> => {
 };
 
 export type Paired<C extends Candidate = Candidate> = C & {
-  /** A word on the other side: `minimal` differs in the contrast only, `near` shares the syllable that carries it. */
-  foil: { word: string; said?: string; category: string; level: "minimal" | "near" };
+  /**
+   * The wrong option of a trial: the word with only the contrasting sound changed. `real` when that is a word (then
+   * `word` is its spelling), else a spelling that no word has (소리가 / 쏘리가). `said`: Chinese, the pinyin of the option.
+   */
+  foil: { word: string; said?: string; category: string; real: boolean };
 };
 
-/** Candidates that have a partner in another category of their contrast, with the best partner found in the transcripts. */
-export function withFoils<C extends Candidate>(candidates: readonly C[]): Paired<C>[] {
+export type PartnerRules = {
+  /** The spelling of the word a swap makes, or null when it is no word we know. */
+  realWord: (swap: Swap) => string | null;
+  /** Is the option absent from the recording? (Else "which one did you hear" has two right answers.) */
+  absent: (c: Candidate, option: { word: string; said?: string }) => boolean;
+  /** Options nobody should read (vulgar spellings). */
+  unfit: (word: string) => boolean;
+  /** Chinese: swaps are pinyin, shown as such next to the hanzi. */
+  pinyin: boolean;
+};
+
+/** Candidates with their wrong option: a real word if there is one, else the swapped spelling; without any, dropped. */
+export function withPartners<C extends Candidate>(candidates: readonly C[], rules: PartnerRules): Paired<C>[] {
   const out: Paired<C>[] = [];
-  for (const [, ofContrast] of group(candidates, (c) => c.contrast)) {
-    const wholes = group(ofContrast, (c) => c.whole);
-    const frames = group(ofContrast, (c) => c.frame);
-    // The commonest word of each category of a frame stands for it; ties by hash.
-    const representative = (list: readonly C[], not: string): C | undefined => {
-      const words = [...group(list.filter((c) => c.category !== not), (c) => c.word).values()];
-      words.sort((a, b) => b.length - a.length || byHash<C[]>((l) => l[0]!.word)(a, b));
-      return words[0]?.[0];
-    };
-    const memo = new Map<string, { c: C; level: "minimal" | "near" } | null>();
-    for (const c of ofContrast) {
-      const key = `${c.whole} ${c.category}`;
-      let found = memo.get(key);
-      if (found === undefined) {
-        const minimal = representative(wholes.get(c.whole)!, c.category);
-        const near = minimal ?? representative(frames.get(c.frame)!, c.category);
-        found = near === undefined ? null : { c: near, level: minimal ? "minimal" : "near" };
-        memo.set(key, found);
-      }
-      if (found) out.push({ ...c, foil: { word: found.c.word, ...(found.c.said === undefined ? {} : { said: found.c.said }), category: found.c.category, level: found.level } });
-    }
+  for (const c of candidates) {
+    const options = c.swaps
+      .map((s) => {
+        const word = rules.realWord(s);
+        return { word: word ?? s.word, ...(rules.pinyin ? { said: s.word } : {}), category: s.category, real: word !== null };
+      })
+      .filter((o) => !rules.unfit(o.word) && !(o.said !== undefined && rules.unfit(o.said)) && rules.absent(c, o));
+    // Of two other categories (plain, tense, aspirated) the hash takes one, so neither is always the wrong answer.
+    options.sort((x, y) => Number(y.real) - Number(x.real) || (stableHash(`${c.word} ${x.category}`) < stableHash(`${c.word} ${y.category}`) ? -1 : 1));
+    if (options[0]) out.push({ ...c, foil: options[0] });
   }
   return out;
+}
+
+/** Does no part of the sentence read like the option? Characters: anywhere, across word borders too (장씨는 holds 씨는). */
+export function optionAbsent(u: Pick<Utterance, "text" | "units">, option: { word: string; said?: string }, kind: "characters" | "words"): boolean {
+  if (kind === "words") return !u.text.toLowerCase().split(/\s+/u).includes(option.word);
+  if (u.text.replace(/\s+/gu, "").includes(option.word)) return false;
+  return option.said === undefined || !` ${(u.units ?? []).map((x) => x.pinyin).join(" ")} `.includes(` ${option.said} `);
 }
 
 export type BalanceOptions = {
@@ -74,12 +84,14 @@ export type BalanceOptions = {
   perWord: number;
   /** Keep a speaker's categories within one clip of each other (the final choice; off while over-sampling). */
   level: boolean;
+  /** Speakers taken only after all the others (those who may be minors). */
+  last?: ReadonlySet<string>;
 };
 
 /**
  * The clips of ONE contrast. Speakers who say every category come first (a trial compares categories in one voice), then
  * those with the most clips in their poorest category; as many women as `women`, as many men as `men`. Within a speaker
- * and category: candidates that need no pause, then minimal pairs, then words used least so far.
+ * and category: candidates that need no pause, then real-word options, then words used least so far.
  */
 export function balance<C extends Paired>(candidates: readonly C[], opts: BalanceOptions): C[] {
   if (candidates.length === 0) return [];
@@ -93,7 +105,7 @@ export function balance<C extends Paired>(candidates: readonly C[], opts: Balanc
   const rank = (sex: Sex, n: number) =>
     speakers
       .filter((s) => s.sex === sex && s.covered >= 2)
-      .sort((a, b) => b.covered - a.covered || b.least - a.least || b.total - a.total || (stableHash(a.speaker) < stableHash(b.speaker) ? -1 : 1))
+      .sort((a, b) => Number(opts.last?.has(a.speaker) ?? false) - Number(opts.last?.has(b.speaker) ?? false) || b.covered - a.covered || b.least - a.least || b.total - a.total || (stableHash(a.speaker) < stableHash(b.speaker) ? -1 : 1))
       .slice(0, n);
   const chosen = [...rank("f", opts.women), ...rank("m", opts.men)];
   const used = new Map<string, number>();
@@ -104,7 +116,7 @@ export function balance<C extends Paired>(candidates: readonly C[], opts: Balanc
     for (const cell of cells) {
       if (cell.picked.length !== round) continue;
       const free = cell.pool.filter((c) => !cell.picked.some((p) => p.word === c.word) && (used.get(c.word) ?? 0) < opts.perWord);
-      free.sort((a, b) => Number(a.needsPause) - Number(b.needsPause) || Number(a.foil.level !== "minimal") - Number(b.foil.level !== "minimal") || (used.get(a.word) ?? 0) - (used.get(b.word) ?? 0) || order(a, b));
+      free.sort((a, b) => Number(a.needsPause) - Number(b.needsPause) || Number(b.foil.real) - Number(a.foil.real) || (used.get(a.word) ?? 0) - (used.get(b.word) ?? 0) || order(a, b));
       const pick = free[0];
       if (!pick) continue;
       cell.picked.push(pick);
@@ -174,7 +186,11 @@ export function gateProblems(t: ContrastTally, clips: readonly Candidate[]): str
   need(t.speakers, g.minSpeakers, "speakers");
   need(t.women, g.minWomen, "women");
   need(t.men, g.minMen, "men");
-  for (const k of contrastSpec(t.contrast).categories) if (!clips.some((c) => c.category === k)) problems.push(`no clip of "${k}"`);
+  for (const k of contrastSpec(t.contrast).categories) {
+    const own = clips.filter((c) => c.category === k);
+    need(new Set(own.map((c) => c.word)).size, g.minItemsPerCategory, `items of "${k}"`);
+    need(new Set(own.map((c) => c.speaker)).size, g.minSpeakersPerCategory, `speakers of "${k}"`);
+  }
   return problems;
 }
 

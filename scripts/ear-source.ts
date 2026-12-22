@@ -27,14 +27,15 @@ import path from "path";
 
 import { encodeOptions, opusKbpsOf } from "./lib/audio-codec";
 import { decodeMonoF32, scanClipping } from "./lib/audio-clipping";
-import { balance, gateProblems, goDecision, holdOut, stableHash, stopRule, tally, withFoils, type BalanceOptions, type Paired, type StageResult } from "./lib/ear/choose";
+import { balance, gateProblems, goDecision, holdOut, optionAbsent, stableHash, stopRule, tally, withPartners, type BalanceOptions, type Paired, type StageResult } from "./lib/ear/choose";
 import { archiveUrls, CORPORA, isLicenceFile, licenceLines, memberShapes, META_PATTERNS, pageText, publishedMd5, readCorpus, resolveRun, type Corpus, type IndexedUtterance, type MetaFile } from "./lib/ear/corpora";
 import { koreanCoverage, summariseCoverage, type CoverageSummary } from "./lib/ear/coverage";
 import { CUT, cutWindow, frameLevels, levelsOf, snrDb, spanHeard, spanTimes, speechWindow, unitsOf, type HeardWord, type UnitKind } from "./lib/ear/cut";
 import { englishCandidates, englishHeard } from "./lib/ear/english";
 import { koreanCandidates, koreanHeardSide } from "./lib/ear/korean";
-import { collectReadings, mandarinCandidates, mandarinHeard, type HanziReadings, type MandarinWords, type Syllable } from "./lib/ear/mandarin";
+import { collectReadings, mandarinCandidates, mandarinHeard, syllablesOf, type HanziReadings, type MandarinWords, type Syllable } from "./lib/ear/mandarin";
 import { contrastsOf, type Candidate } from "./lib/ear/types";
+import { isKoreanName, koreanNames, unfitSentence, unfitSpelling } from "./lib/ear/unfit";
 import { buildPlugin } from "./lib/languages";
 import { technicalQa } from "./lib/piper-audio";
 import { readJson } from "./lib/pipeline";
@@ -93,7 +94,7 @@ async function headers(url: string): Promise<{ url: string; status: number | str
 }
 
 function resolve() {
-  const r = resolveRun({ lang: opt("lang"), mode: opt("mode"), corpus: opt("corpus", "") });
+  const r = resolveRun({ lang: opt("lang"), mode: opt("mode"), corpus: opt("corpus", "") }, CORPORA, existsSync);
   if ("problems" in r) {
     for (const p of r.problems) console.error(`::error::${p}`);
     process.exit(1);
@@ -238,14 +239,41 @@ function mandarinWords(): MandarinWords {
   return out;
 }
 
-const candidatesOf = (lang: string, utterances: readonly IndexedUtterance[]): Candidate[] => {
-  if (lang === "ko") return utterances.flatMap((u) => koreanCandidates(u));
-  if (lang === "zh") {
+/** The words of the fit sentences, each with its wrong option. The options that are words come from the whole corpus. */
+function pairedOf(lang: string, all: readonly IndexedUtterance[]): { paired: Paired[]; unfit: Record<string, number> } {
+  const unfit: Record<string, number> = {};
+  const names = lang === "ko" ? koreanNames(all.map((u) => u.text)) : undefined;
+  const fit = all.filter((u) => {
+    const why = unfitSentence(lang, u, names);
+    if (why !== null) unfit[why] = (unfit[why] ?? 0) + 1;
+    return why === null;
+  });
+  const byId = new Map(fit.map((u) => [u.id, u] as const));
+  const kind = unitKind(lang);
+  const absent = (c: Candidate, o: { word: string; said?: string }) => optionAbsent(byId.get(c.utterance)!, o, kind);
+  let candidates: Candidate[];
+  let realWord: (s: { word: string }) => string | null;
+  if (lang === "ko") {
+    const spoken = new Set(all.flatMap((u) => u.text.split(/\s+/u)));
+    candidates = fit.flatMap((u) => {
+      const words = u.text.split(/\s+/u);
+      const at = new Map<number, number>(); // first syllable → index of the word
+      words.reduce((n, w, i) => (at.set(n, i), n + [...w].length), 0);
+      return koreanCandidates(u).filter((c) => !isKoreanName(c.word, words[at.get(c.from)! + 1] ?? null, names!));
+    });
+    realWord = (s) => (spoken.has(s.word) ? s.word : null);
+  } else if (lang === "zh") {
     const words = mandarinWords();
-    return utterances.flatMap((u) => mandarinCandidates(u, words));
+    const syllables = syllablesOf(all.map((u) => u.units ?? []));
+    const byPinyin = new Map([...words].sort(([a], [b]) => (a < b ? 1 : -1)).map(([w, syl]) => [syl.map((x) => `${x.base}${x.tone}`).join(" "), w] as const));
+    candidates = fit.flatMap((u) => mandarinCandidates(u, words, syllables));
+    realWord = (s) => byPinyin.get(s.word) ?? null;
+  } else {
+    candidates = fit.flatMap((u) => englishCandidates(u));
+    realWord = (s) => s.word;
   }
-  return utterances.flatMap((u) => englishCandidates(u));
-};
+  return { paired: withPartners(candidates.filter((c) => !unfitSpelling(c.word)), { realWord, absent, unfit: unfitSpelling, pinyin: lang === "zh" }), unfit };
+}
 const unitKind = (lang: string): UnitKind => (lang === "ko" || lang === "zh" ? "characters" : "words");
 
 type Requests = { words: Paired[]; utterances: Paired[]; supply: Record<string, unknown> };
@@ -255,27 +283,31 @@ function select() {
   const all = load<IndexedUtterance[]>(workFile("index.json"));
   const byId = new Map(all.map((u) => [u.id, u] as const));
   const kind = unitKind(lang);
-  const paired = withFoils(candidatesOf(lang, all));
+  const { paired, unfit } = pairedOf(lang, all);
+  // Speakers who may be minors are tried besides the adults, so that the report can do without them if the gate allows.
+  const minors = new Set(all.filter((u) => u.mayBeMinor).map((u) => u.speaker));
+  const pick = (own: readonly Paired[], how: BalanceOptions) => [...balance(own.filter((c) => !minors.has(c.speaker)), how), ...balance(own.filter((c) => minors.has(c.speaker)), how)];
   const requests: Requests = { words: [], utterances: [], supply: {} };
   for (const spec of contrastsOf(lang)) {
     const own = paired.filter((c) => c.contrast === spec.id);
-    // Few speakers read a rare word: minimal pairs and sentence starts first, inside balance().
-    const words = balance(own, TRY);
+    // Sentence starts and real-word options first, inside balance().
+    const words = pick(own, TRY);
     const short = own.filter((c) => {
       const units = unitsOf(byId.get(c.utterance)!.text, kind);
       const text = kind === "words" ? ` ${units.join(" ")} ` : units.join("");
       const mark = (w: string) => (kind === "words" ? ` ${w} ` : w);
-      return !c.needsPause && units.length <= (SHORT_UTTERANCE.units[lang] ?? 16) && text.split(mark(c.word)).length === 2 && !text.includes(mark(c.foil.word));
+      return !c.needsPause && units.length <= (SHORT_UTTERANCE.units[lang] ?? 16) && text.split(mark(c.word)).length === 2;
     });
-    const utterances = balance(short, TRY_SHORT);
+    const utterances = pick(short, TRY_SHORT);
     requests.words.push(...words);
     requests.utterances.push(...utterances);
     requests.supply[spec.id] = {
       candidates: own.length, withoutPause: own.filter((c) => !c.needsPause).length, inShortSentences: short.length, speakers: new Set(own.map((c) => c.speaker)).size,
       words: Object.fromEntries(spec.categories.map((k) => [k, new Set(own.filter((c) => c.category === k).map((c) => c.word)).size])),
-      minimalPairWords: new Set(own.filter((c) => c.foil.level === "minimal").map((c) => c.word)).size, toTry: words.length, sentencesToTry: utterances.length,
+      realOptionWords: new Set(own.filter((c) => c.foil.real).map((c) => c.word)).size, toTry: words.length, sentencesToTry: utterances.length,
     };
   }
+  requests.supply.sentences = { all: all.length, unfit };
   save(workFile("requests.json"), requests);
   console.log(JSON.stringify(requests.supply, null, 2));
   const needed = new Set([...requests.words, ...requests.utterances].map((c) => c.utterance));
@@ -454,13 +486,21 @@ function judge() {
 
 type LanguageReport = {
   corpus: { id: string; name: string; page: string; licence: string; archives: { name: string; bytes: number; sha256: string }[] };
-  recognisers: { times: string; check: string };
+  recognisers: { times: string; check: string; note: string };
   trial: string;
   reason: string;
   go: boolean | null;
   contrasts: unknown[];
   coverage?: CoverageSummary & { courseWords: number };
 };
+
+function recognisers(times: string, check: string): LanguageReport["recognisers"] {
+  const family = (m: string) => (/whisper/i.test(m) ? "whisper" : m.split(":")[0]!);
+  return { times, check, note: family(times) === family(check) ? "the same model family finds the word and checks it: a weaker check than two independent recognisers" : "two independent recognisers" };
+}
+
+/** What a licence asks to travel with the clips: its address, and for Apache-2.0 a copy (section 4a). */
+const LICENCE_URL: Readonly<Record<string, string>> = { "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/", "Apache-2.0": "https://www.apache.org/licenses/LICENSE-2.0" };
 
 function report() {
   const lang = opt("lang");
@@ -472,13 +512,21 @@ function report() {
   const cutDoc = load<CutDoc>(workFile(`cut-${stage}.json`));
   mkdirSync(path.join(out, "clips"), { recursive: true });
   const list: unknown[] = [];
+  const all = load<IndexedUtterance[]>(workFile("index.json"));
+  const byId = new Map(all.map((u) => [u.id, u] as const));
+  const minors = new Set(all.filter((u) => u.mayBeMinor).map((u) => u.speaker));
   let passing = 0;
   const contrasts = contrastsOf(lang).map((spec) => {
     const survivors = judged.passed.filter((x) => x.contrast === spec.id);
-    // A partner must have survived too: pair again among what passed.
-    const chosen = decision.use === "synthetic" || decision.use === "undecided" ? [] : balance(withFoils(survivors.map(({ foil: _old, ...rest }) => rest)), FINAL);
+    // The option was chosen with the sentence in view and stays; it is checked once more on what is really published.
+    const usable = decision.use === "synthetic" || decision.use === "undecided" ? [] : survivors.filter((x) => optionAbsent(byId.get(x.utterance)!, x.foil, unitKind(lang)));
+    let chosen = balance(usable.filter((x) => !minors.has(x.speaker)), FINAL);
+    let problems = gateProblems(tally(spec.id, chosen), chosen);
+    if (problems.length > 0 && usable.some((x) => minors.has(x.speaker))) {
+      chosen = balance(usable, { ...FINAL, last: minors });
+      problems = gateProblems(tally(spec.id, chosen), chosen);
+    }
     const t = tally(spec.id, chosen);
-    const problems = gateProblems(t, chosen);
     if (problems.length === 0) passing += 1;
     const held = holdOut(chosen);
     for (const x of chosen) {
@@ -488,15 +536,21 @@ function report() {
     const attempted = judged.attempted[spec.id] ?? 0;
     return {
       id: spec.id, meets: problems.length === 0, missing: problems, ...{ items: t.items, clips: t.clips, speakers: t.speakers, women: t.women, men: t.men },
-      byCategory: Object.fromEntries(spec.categories.map((k) => [k, { items: new Set(chosen.filter((x) => x.category === k).map((x) => x.word)).size, clips: chosen.filter((x) => x.category === k).length }])),
-      minimalPairClips: chosen.filter((x) => x.foil.level === "minimal").length,
+      // realOption: the wrong option is a word; swappedOption: only a spelling (the screen asks for the spelling, not the word).
+      byCategory: Object.fromEntries(spec.categories.map((k) => {
+        const own = chosen.filter((x) => x.category === k);
+        const items = new Set(own.map((x) => x.word));
+        const real = new Set(own.filter((x) => x.foil.real).map((x) => x.word));
+        return [k, { items: items.size, realOption: real.size, swappedOption: items.size - real.size, clips: own.length, speakers: new Set(own.map((x) => x.speaker)).size }];
+      })),
+      ...(minors.size > 0 ? { speakersWhoMayBeMinors: new Set(chosen.filter((x) => minors.has(x.speaker)).map((x) => x.speaker)).size } : {}),
       qa: { attempted, passed: survivors.length, passRate: attempted === 0 ? null : Number((survivors.length / attempted).toFixed(3)), failed: judged.failed[spec.id] ?? {}, notCut: cutDoc.notCut[spec.id] ?? {} },
       bytes: chosen.reduce((s, x) => s + x.bytes, 0), heldOut: { voices: held.speakers.length, words: held.words.length },
     };
   });
   const languageReport: LanguageReport = {
     corpus: { id: c.id, name: c.name, page: c.page, licence: c.licence, archives: c.archives.map((a) => ({ name: a.name, bytes: a.pin!.bytes, sha256: a.pin!.sha256 })) },
-    recognisers: { times: load<{ model: string }>(workFile("times.json")).model, check: judged.model },
+    recognisers: recognisers(load<{ model: string }>(workFile("times.json")).model, judged.model),
     trial: decision.use, reason: decision.reason, go: goDecision(lang, passing), contrasts,
     ...(existsSync(workFile("coverage.json")) ? { coverage: load(workFile("coverage.json")) } : {}),
   };
@@ -509,7 +563,8 @@ function report() {
     languages,
   });
   save(path.join(out, "clips.json"), { language: lang, trial: decision.use, stages: { words, utterances }, clips: list });
-  writeFileSync(path.join(out, "ATTRIBUTION.txt"), `${c.attribution}\n${c.page}\n\nChanges: single words or short sentences were cut out of the recordings, brought to one loudness and re-encoded as Opus.\n`);
+  writeFileSync(path.join(out, "ATTRIBUTION.txt"), `${c.attribution}\nSource: ${c.page}\nLicence: ${c.licence}, ${LICENCE_URL[c.licence]}\n\nChanges: single words or short sentences were cut out of the recordings, brought to one loudness and re-encoded as Opus.\n`);
+  if (c.licence === "Apache-2.0") copyFileSync(path.join(import.meta.dir, "lib/ear/LICENSE-2.0.txt"), path.join(out, "LICENSE-2.0.txt"));
   console.log(JSON.stringify(languageReport, null, 2));
 }
 
