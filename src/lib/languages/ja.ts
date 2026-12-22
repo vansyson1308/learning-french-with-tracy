@@ -31,6 +31,7 @@
  *    authored numerals.
  */
 
+import REPAIR_PHRASES from "./repair-phrases.json";
 import {
   buildDictionary,
   CJK_PUNCTUATION,
@@ -265,6 +266,7 @@ export function createJapaneseRules(lexicon?: CourseLexicon): LanguageRules {
 
   return {
     code: "ja",
+    repair: REPAIR_PHRASES.ja,
     ttsLocale: "ja-JP",
     recognitionLocale: "ja-JP",
     negation: NEGATION,

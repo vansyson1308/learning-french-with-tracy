@@ -56,7 +56,8 @@ describe("courseProfile", () => {
     expect(vi.nativeCode).toBe("vi");
     expect(vi.capabilities).toEqual(fr.capabilities);
     expect(vi.idPrefix).toBe(fr.idPrefix);
-    expect(Object.keys(vi.artifacts).sort()).toEqual(Object.keys(fr.artifacts).sort());
+    // The bridge to words a Vietnamese learner of English already has (P5h) is for native vi only.
+    expect(Object.keys(vi.artifacts).sort()).toEqual([...Object.keys(fr.artifacts), "bridge"].sort());
     // Native-dependent artifacts are the course's own; target-level ones are shared.
     expect(vi.artifacts.lexiconDb).toMatch(/^assets\/lexicon\/fr-vi-lexicon-v\d+-[0-9a-f]{16}\.db$/);
     expect(vi.artifacts.lexiconDb).not.toBe(fr.artifacts.lexiconDb);

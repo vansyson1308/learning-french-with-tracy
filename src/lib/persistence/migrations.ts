@@ -37,6 +37,8 @@
  *       until the learner passes. Nothing else moves.
  *   v10 P4e: the same re-key for ko and zh, whose registries shipped after
  *       a v9 build could be on a device (RC5); see V10_REKEYED_TARGETS.
+ *   v11 P5h: `keepWarm` arrives — whether Today offers a few reviews of the
+ *       learner's other language. Every existing learner starts with it on.
  *   v5  P2b: assessment becomes PER TARGET LANGUAGE (`assessmentByTarget`,
  *       decision D-4; attempts and placement record their courseId).
  *   v4  P1d: assessment becomes PER COURSE (`assessmentByCourse`, the v3
@@ -60,6 +62,7 @@ import { idRegistryForLanguage } from "../learning/ids";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
 import { normalizeDailyNewWords } from "../learning/daily-words-setting";
+import { normalizeKeepWarm } from "../learning/keep-warm-setting";
 import { normalizePrimerPassed, type PrimerPassedRecord } from "../learning/primer-progress";
 import { normalizeReadingAid, type ReadingAidSettings } from "../learning/reading-aid";
 import { estimateFsrsCardFromSm2 } from "../learning/sm2-migration";
@@ -69,7 +72,7 @@ import {
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 10;
+export const PERSIST_VERSION = 11;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -145,6 +148,8 @@ export type PersistedProgress = {
   readingAid?: ReadingAidSettings;
   /** Courses whose script primer checkpoint the learner passed (v9, P4c). */
   primerPassed?: PrimerPassedRecord;
+  /** Offer reviews of the other language in Today (v11, P5h). */
+  keepWarm?: boolean;
 } & Record<string, unknown>;
 
 /** Route ids that practice sessions historically wrote into completedLessons. */
@@ -547,6 +552,11 @@ function migrateV9toV10(persisted: PersistedProgress): PersistedProgress {
   return rekeyRegistryCourses(persisted, V10_REKEYED_TARGETS);
 }
 
+/** v10 → v11 (P5h): add `keepWarm` (a value already present is kept when it is a boolean). Idempotent. */
+function migrateV10toV11(persisted: PersistedProgress): PersistedProgress {
+  return { ...persisted, keepWarm: normalizeKeepWarm(persisted.keepWarm) };
+}
+
 /** Run every step from `fromVersion` up to `toVersion` (default: latest). */
 export function migrateProgress(
   persisted: unknown,
@@ -594,6 +604,10 @@ export function migrateProgress(
   if (fromVersion < 10 && toVersion >= 10) {
     checkFailureSeam(10);
     state = migrateV9toV10(state as PersistedProgress);
+  }
+  if (fromVersion < 11 && toVersion >= 11) {
+    checkFailureSeam(11);
+    state = migrateV10toV11(state as PersistedProgress);
   }
   return state as PersistedProgress;
 }

@@ -29,6 +29,7 @@
  *    and numbers dropped, ü → u as SQLite's remove_diacritics does).
  */
 
+import REPAIR_PHRASES from "./repair-phrases.json";
 import {
   buildDictionary,
   CJK_PUNCTUATION,
@@ -292,6 +293,7 @@ export function createChineseRules(lexicon?: CourseLexicon): LanguageRules {
 
   return {
     code: "zh",
+    repair: REPAIR_PHRASES.zh,
     ttsLocale: "zh-CN",
     recognitionLocale: "zh-CN",
     negation: NEGATION,

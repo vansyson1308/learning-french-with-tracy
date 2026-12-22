@@ -115,9 +115,9 @@ export type InteractionEvent =
   | { type: "learnerFinal"; finalTranscript: string; alternatives: string[] }
   /** Silence or technical outcome — never judged, partner re-asks. */
   | { type: "technical" }
-  /** §29 support moves (tracking only; playback is the screen's job). */
-  | { type: "repeatRequested" }
-  | { type: "rephraseRequested" };
+  /** §29 support moves (tracking only; playback is the screen's job). `heard`: asked aloud (repair.ts), else by button. */
+  | { type: "repeatRequested"; heard?: string }
+  | { type: "rephraseRequested"; heard?: string };
 
 export function startInteraction(scenario: InteractionScenario): InteractionState {
   const state: InteractionState = {
@@ -202,6 +202,11 @@ function enterNode(
   return { ...state, currentNodeId: nodeId };
 }
 
+/** The conversation so far, with a request that was said aloud as the learner's line. */
+function asked(state: InteractionState, heard: string | undefined): TurnRecord[] {
+  return heard === undefined ? [...state.history] : [...state.history, { speaker: "learner", nodeId: state.currentNodeId, heard, matchedIntent: null }];
+}
+
 export function interactionReducer(
   scenario: InteractionScenario,
   state: InteractionState,
@@ -257,12 +262,12 @@ export function interactionReducer(
     }
     case "repeatRequested": {
       if (!scenario.support.allowRepeat) return state;
-      return { ...state, supportUsed: state.supportUsed + 1 };
+      return { ...state, supportUsed: state.supportUsed + 1, history: asked(state, event.heard) };
     }
     case "rephraseRequested": {
       if (!scenario.support.allowRephrase) return state;
       // Mark the most recent partner line as rephrased for the transcript.
-      const history = [...state.history];
+      const history = asked(state, event.heard);
       for (let i = history.length - 1; i >= 0; i--) {
         const turn = history[i];
         if (turn.speaker === "partner") {

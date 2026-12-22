@@ -42,6 +42,7 @@ function artifactPathsFor(
   root: string,
   code: string,
   nativePrefix: string,
+  nativeCode: string,
   present: Set<string>,
   db: LexiconDbInfo | undefined
 ): CourseArtifactPaths {
@@ -65,6 +66,7 @@ function artifactPathsFor(
     scenarios: pick(`${root}/interaction/${nativePrefix}-scenarios.json`),
     examTracks: pick(`${root}/exam/${nativePrefix}-exam-tracks.json`),
     dailyWords: pick(`${root}/lexicon/${code}-daily.json`),
+    bridge: nativeCode === "vi" ? pick(`${root}/bridge/${code}.json`) : undefined,
     stories: pick(`${root}/stories/${nativePrefix}-stories.json`),
     storyAssets: pick(`${root}/stories/${code}-story-assets.ts`),
   };
@@ -141,7 +143,7 @@ export function deriveProfiles(args: {
     const roles = resolveCourseRoles(pack.targetCode, args.packs, roleOf);
     const standalone = roles.standalone.some((p) => p.id === pack.id);
     const prefix = roles.primary?.id === pack.id ? pack.targetCode : pack.id;
-    const allArtifacts = artifactPathsFor(root, pack.targetCode, prefix, present, args.lexiconDbs[prefix]);
+    const allArtifacts = artifactPathsFor(root, pack.targetCode, prefix, pack.nativeCode, present, args.lexiconDbs[prefix]);
     const artifacts = standalone
       ? (Object.fromEntries(Object.entries(allArtifacts).filter(([k]) => STANDALONE_ARTIFACT_KEYS.has(k as keyof CourseArtifactPaths))) as CourseArtifactPaths)
       : allArtifacts;
@@ -283,6 +285,7 @@ function renderArtifactModule(root: string, profile: CourseProfile): string {
   add("scenarios", a.scenarios);
   add("examTracks", a.examTracks);
   add("dailyWords", a.dailyWords);
+  add("bridge", a.bridge);
   add("stories", a.stories);
   add("storyAssets", a.storyAssets, "STORY_SENTENCE_ASSETS");
   lines.push(`import type { CourseArtifacts } from "${importFrom(dir, "src/lib/content-registry")}";`, "");

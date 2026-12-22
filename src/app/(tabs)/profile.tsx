@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { otherStartedCourses } from "@/lib/bridge/other-courses";
 import { useT } from "@/lib/i18n";
 import { Flag } from "@/components/flag";
 import {
@@ -237,6 +238,17 @@ export default function ProfileScreen() {
               </Pressable>
             </View>
             <Text style={styles.settingsHint}>{t("profile.dailyWordsHint")}</Text>
+          </View>
+        ) : null}
+
+        {otherStartedCourses(activeCourseId, progress.courses).length > 0 ? (
+          <View style={styles.settingsCard} testID="keep-warm-card">
+            <View style={styles.settingsHeader}>
+              <Ionicons name="flame-outline" size={22} color={colors.orange} />
+              <Text style={[styles.settingsTitle, { flex: 1 }]}>{t("profile.keepWarm")}</Text>
+              <Switch value={progress.keepWarm} onValueChange={progress.setKeepWarm} accessibilityLabel={t("profile.keepWarm")} testID="keep-warm-switch" />
+            </View>
+            <Text style={styles.settingsHint}>{t("profile.keepWarmHint")}</Text>
           </View>
         ) : null}
 

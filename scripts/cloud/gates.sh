@@ -41,7 +41,10 @@ full() {
 web() {
   # More than 13,000 assets: without the read cap Metro dies with EMFILE on a cloud VM and
   # leaves an empty dist/, which then looks like a broken onboarding in the browser test.
-  gate export env NODE_OPTIONS="--require $PWD/scripts/lib/fs-read-limit-preload.cjs" bunx expo export --platform web --output-dir dist
+  # Worktrees that share node_modules also share Metro's cache in TMPDIR, and it remembers another checkout's src/app.
+  METRO_TMP="${TMPDIR:-/tmp}/metro-$(pwd | cksum | cut -d' ' -f1)"
+  mkdir -p "$METRO_TMP"
+  gate export env TMPDIR="$METRO_TMP" NODE_OPTIONS="--require $PWD/scripts/lib/fs-read-limit-preload.cjs" bunx expo export --platform web --output-dir dist
   if [ ! -f dist/index.html ]; then
     echo "SKIP  browser gates: the export produced no dist/index.html"
     failed=1

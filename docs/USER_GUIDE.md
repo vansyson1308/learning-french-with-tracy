@@ -110,6 +110,10 @@ In French, `es-vi`, `de-vi`, `it-vi` and `en-vi`, Today also brings **new words 
 
 Below the session, **Story for today** suggests a short graded story (see *Read & listen* in section 20). It only suggests a story with at most 10 words that are new to you. Until one exists, the card says how many more words to learn first.
 
+**A guess before a new word.** In the courses for Vietnamese speakers, some new words look like a word you already have: through Hán-Việt in Korean, Japanese and Chinese, or through English in German, Spanish, Italian and French. Before such a word is taught, Today may show it in a sentence and ask you to guess the meaning. The card then says whether the likeness holds, is only near, or is a trap. A guess gives no points and is not remembered; the word is taught next as usual. **I don't know yet** is always a fine answer.
+
+**A second language.** When you start another course, words you remember in the first can help. If six or more words of the new course share both origin and meaning with words you remember, Today shows **words you nearly know**: look through them and try up to six. A word you get right first time counts as known and comes back for review; the others are taught as new words. If words of the other language are due, Today also offers **Keep … warm**, a review of at most five of them; it leaves out words that mean the same as today's new words. Turn it off under Profile → **Keep the other language warm**. If you close the app in the middle of that review, it opens in the other course; switch back from the course picker.
+
 ## 13. Review
 
 Practice → **Review words**, **Review listening** and **Review speaking** each open a review session for that skill. In a review you can tap **Undo this review** right after answering if you tapped the wrong thing. Skipped speaking reviews stay due.
@@ -139,7 +143,7 @@ Practice → **Practice writing** (and section 5 lessons) gives guided writing t
 
 ## 19. Conversation practice
 
-Practice → **Have a conversation** starts a short spoken exchange with a partner voice: greet, order, ask the way, buy a ticket. Each of your turns is recorded like a speaking exercise; the partner answers what you said. If the partner did not understand, it rephrases once; **Skip this step** moves on. The transcript of the exchange stays on screen so you can read back what was said.
+Practice → **Have a conversation** starts a short spoken exchange with a partner voice: greet, order, ask the way, buy a ticket. Each of your turns is recorded like a speaking exercise; the partner answers what you said. If you did not understand, tap **Hear it again** or, except in the French courses for now, say so in the language you are learning ("Can you say that again, please?"): that is help, not an answer, and costs nothing. If the partner did not understand, it rephrases once; **Skip this step** moves on. The transcript of the exchange stays on screen so you can read back what was said.
 
 ## 20. Reading
 
