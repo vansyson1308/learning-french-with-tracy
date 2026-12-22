@@ -410,8 +410,9 @@ def _check(eid, e):
         distractor_texts = {o["text"] for i, o in enumerate(e["options"]) if i != e["correct"]}
     if e["type"] == "wordBank" and e["direction"] == "nativeToTarget":
         distractor_texts = set(e["tokens"]) - set(e["answer"])
+    accepted = set(e.get("alternatives", [])) if e["type"] == "typeAnswer" else set()
     for text in set(shown(e)) - distractor_texts:
-        for p in INDEX.problems(text):
+        for p in INDEX.problems(text, answer=text in accepted and text != e.get("answer")):
             PROBLEMS.append(f"{eid}: {p}")
     # Distractors are wrong on purpose (a particle, an allomorph, a conjugation, a number system, a near sound): only
     # the script is checked. ko-check-answers.py reads them for a distractor that is also correct.

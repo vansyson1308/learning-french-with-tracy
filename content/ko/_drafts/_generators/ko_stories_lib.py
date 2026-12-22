@@ -55,7 +55,7 @@ SYLLABUS = _staged("ko/lexicon/syllabus.json")
 LATER = _staged("ko/lexicon/syllabus-a2-1.json")
 PACK = _staged("courses/ko-vi.json")
 FROZEN = _staged("ko/lexemes.json")
-INDEX = Index(LEX)
+INDEX = Index(LEX, course_only=True)
 
 # Function words the seed writes into stories.json: grammar with no lexeme of its own — the dependent words of the
 # patterns the course teaches (갈 거예요, 할 수 있어요) and the auxiliaries of -고 싶다, -지 않다 and -지 마세요, as ja's

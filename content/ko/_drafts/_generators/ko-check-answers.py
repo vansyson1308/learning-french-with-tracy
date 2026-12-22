@@ -78,6 +78,15 @@ def flag(eid, rule, msg):
     findings.append({"id": eid, "rule": rule, "message": msg})
 
 
+def answers_of(e):
+    """The texts the app accepts but never shows."""
+    if e["type"] == "typeAnswer":
+        return set(e["alternatives"]) - {e["answer"]}
+    if e["type"] in ("speakRepetition", "speakProduction"):
+        return set(e["acceptedVariants"]) - {e["target"]}
+    return set()
+
+
 def key_texts(e):
     t = e["type"]
     if t == "select":
@@ -231,7 +240,7 @@ def particle_rules(eid, text):
                 flag(eid, "e-action", f"{text!r}: {a} {b}: the place of an action takes 에서")
         if a in [w + "에" for w in TIME_NO_E]:
             flag(eid, "time-e", f"{text!r}: {a}: {a[:-1]} takes no 에")
-        if re.search(r"[을를]$", a) and INDEX.nounish(a[:-1]) and a[:-1] != "길" and MOTION.match(b):
+        if re.search(r"[을를]$", a) and INDEX.nounish(a[:-1]) and a[:-1] not in ("길", "휴가") and MOTION.match(b):
             flag(eid, "motion-eul", f"{text!r}: {a} {b}: a destination takes 에")
 
 
@@ -377,7 +386,7 @@ def register(eid, e, plain_ok):
         kinds = sentence_kinds(text)
         if "banmal" in kinds and not plain_ok:
             flag(eid, "banmal", f"{text!r}: a 반말 sentence end in a 해요체 key")
-        if "formal" in kinds and "haeyo" in kinds:
+        if "formal" in kinds and "haeyo" in kinds and text not in answers_of(e):  # a learner may mix them
             flag(eid, "level-mix", f"{text!r}: 합쇼체 and 해요체 in one key (outside the set phrases)")
 
 
@@ -450,7 +459,7 @@ for r in records:
         plain_ok = e["type"] == "select" and e["mode"] == "targetToNative" and all("Nói thân mật" in o["text"] for o in e["options"])
         for text in key_texts(e):
             particle_rules(eid, text)
-            for p in INDEX.problems(text):
+            for p in INDEX.problems(text, answer=text in answers_of(e)):
                 flag(eid, "word" if "is not a lexicon word" in p else "number" if "counts with" in p or "before a counter" in p else "particle", p)
         ambiguity(eid, e)
         register(eid, e, plain_ok)
@@ -482,7 +491,7 @@ for bank, exercises in BANKS.items():
         seen[payload] = eid
         for text in key_texts(e):
             particle_rules(eid, text)
-            for p in INDEX.problems(text):
+            for p in INDEX.problems(text, answer=text in answers_of(e)):
                 flag(eid, "word" if "is not a lexicon word" in p else "number" if "counts with" in p or "before a counter" in p else "particle", p)
         ambiguity(eid, e)
         register(eid, e, False)

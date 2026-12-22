@@ -34,8 +34,9 @@ def content_refs(text):
     return [LEX[s]["id"] for s in INDEX.lexemes_of(text) if LEX[s]["partOfSpeech"] not in FUNCTION_POS]
 
 
-def check(where, text, plain=False):
-    for p in INDEX.problems(text):
+def check(where, text, plain=False, answer=False):
+    """answer=True: a text the app accepts but never shows (words from outside the course pass: ko_text.ANSWER_ONLY)."""
+    for p in INDEX.problems(text, answer=answer):
         PROBLEMS.append(f"{where}: {p}")
     if not KO.search(text):
         PROBLEMS.append(f"{where}: no Korean in {text!r}")

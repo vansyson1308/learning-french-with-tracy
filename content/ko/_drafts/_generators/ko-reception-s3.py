@@ -40,7 +40,7 @@ READINGS = [
  # Unit f: the weather.
  ("uf_forecast", "notice", "이번 주 날씨", para(["월요일은 맑아요.", "화요일에는 비가 와요.", "수요일은 흐려요.", "목요일부터 추워요."]), [R_NOTICE, TIME], [], 4),
  ("uf_seasons", "description", "한국의 날씨", para(["한국에는 봄, 여름, 가을, 겨울이 있어요. 여름은 덥고 비가 많이 와요. 겨울은 아주 추워요. 저는 가을을 제일 좋아해요."]), [R_TEXT], [], 4),
- ("uf_card", "notice", "자기소개", para(["이름: 응우옌 남", "나라: 베트남", "직업: 회사원", "전화번호: 010-1234-5678"]), [R_WORDS], [], 4),
+ ("uf_card", "notice", "저는 남이에요", para(["이름: 응우옌 남", "나라: 베트남", "직업: 회사원", "전화번호: 010-1234-5678"]), [R_WORDS], [], 4),
  # Unit g: signs, rules and messages at the factory.
  ("ug_signs", "notice", "공장 안", para(["위험", "금연", "출입 금지", "비상구", "소화기"]), [R_NOTICE, WORK], [], 5),
  ("ug_rules", "notice", "공장에서", para(["공장에서는 안전모를 쓰세요.", "장갑을 끼세요.", "기계에 손을 넣지 마세요.", "공장은 금연이에요."]), [R_NOTICE, RULES], [], 4),

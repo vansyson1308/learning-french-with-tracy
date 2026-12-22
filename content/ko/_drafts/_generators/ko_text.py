@@ -72,7 +72,7 @@ def ends_in_consonant(word):
 
 # ---------------------------------------------------------------- the conjugator
 IRREG_B = {"덥다", "춥다", "가깝다", "어렵다", "쉽다", "무겁다", "가볍다", "뜨겁다", "차갑다", "맵다", "더럽다", "시끄럽다", "어둡다", "귀엽다",
-           "아름답다", "반갑다", "고맙다", "외롭다", "무섭다", "부럽다", "두껍다", "미끄럽다", "가렵다", "돕다"}
+           "아름답다", "반갑다", "고맙다", "외롭다", "무섭다", "부럽다", "두껍다", "미끄럽다", "가렵다", "돕다", "흥미롭다", "즐겁다"}
 IRREG_D = {"걷다", "듣다"}
 IRREG_S = {"낫다"}
 IRREG_H = {"그렇다", "어떻다", "이렇다", "저렇다", "빨갛다", "파랗다", "노랗다", "하얗다", "까맣다"}
@@ -247,7 +247,7 @@ def conjugate(lemma, pos="verb"):
 
 # Honorific and suppletive forms the course uses (먹다 / 마시다 → 드세요, 있다 → 계세요, 자다 → 주무세요).
 SUPPLETIVE = {"드세요": "haeyo", "드셨어요": "haeyo", "계세요": "haeyo", "계셨어요": "haeyo", "계십니다": "formal", "주무세요": "haeyo",
-              "드십시오": "formal", "말씀하세요": "haeyo"}
+              "드십시오": "formal", "드십니까": "formal", "계십니까": "formal", "말씀하세요": "haeyo"}
 # Grammar words that are not lexemes of their own: auxiliaries and the dependent nouns of the patterns taught.
 GRAMMAR = {
     "거예요": "haeyo", "거예요?": "haeyo", "겁니다": "formal", "겁니까": "formal", "거": "noun", "것": "noun", "수": "noun", "때": "noun",
@@ -256,6 +256,8 @@ GRAMMAR = {
     "안녕하십니까": "formal",
     "마세요": "haeyo", "마십시오": "formal", "못해요": "haeyo", "못했어요": "haeyo", "못합니다": "formal",
     "있어요": "haeyo", "있었어요": "haeyo",
+    "잘해요": "haeyo", "잘합니다": "formal",  # 잘하다: 잘 + 하다, both in the lexicon
+    "불어요": "haeyo",  # 바람이 불어요, taught as a phrase in the guidebook of unit f
 }
 NOUN_POS = {"noun", "pronoun"}
 PARTICLES = ["에서부터", "에서는", "에서도", "에게서", "한테서", "까지는", "부터는", "하고는", "에게는", "한테는", "에는", "에도", "에서", "에게", "한테",
@@ -285,8 +287,38 @@ def load_lexicon(root):
     return json.load(open(path, encoding="utf-8"))["lexemes"]
 
 
+# Words a learner may bring from outside the course: known to the variant generator and to the check of accepted answers,
+# never to the check of a text the course itself shows (Index.problems).
+ANSWER_ONLY = [
+    ("이분", "pronoun"), ("그분", "pronoun"), ("저분", "pronoun"), ("전화기", "noun"), ("메뉴판", "noun"), ("기차역", "noun"), ("지하철역", "noun"),
+    ("전철", "noun"), ("연세", "noun"), ("송금", "noun"), ("결제", "noun"), ("분실", "noun"), ("회사 직원", "noun"), ("직원", "noun"),
+    ("치우다", "verb"), ("정리하다", "verb"), ("분실하다", "verb"), ("직진하다", "verb"), ("좌회전하다", "verb"), ("우회전하다", "verb"),
+    ("송금하다", "verb"), ("결제하다", "verb"), ("주의하다", "verb"), ("이해하다", "verb"), ("부치다", "verb"), ("다녀오다", "verb"),
+    ("전화드리다", "verb"), ("뵈다", "verb"), ("들어오다", "verb"), ("봉지", "noun"), ("죄송하다", "adjective"), ("미안하다", "adjective"), ("잃다", "verb"), ("걸다", "verb"), ("보이다", "verb"),
+    ("걸어가다", "verb"), ("되다", "verb"), ("쉬다", "verb"), ("늦다", "verb"), ("공일공", "noun"), ("내다", "verb"), ("흥미롭다", "adjective"), ("즐겁다", "adjective"), ("곧장", "adverb"), ("쭉", "adverb"),
+    ("그렇지만", "conjunction"), ("그래도", "conjunction"), ("그럼", "interjection"), ("또", "adverb"), ("조금", "adverb"), ("정말", "adverb"),
+]
+
+
+# Endings the course does not teach yet and a learner may type: -겠습니다, -겠어요, -(으)ㄴ데(요) / -는데(요), -네요.
+ANSWER_FORMS = {"걸": "noun", "건": "noun", "이게": "noun", "이건": "noun", "보여": "aeo", "갔다": "connective", "되십니까": "formal", "되세요": "haeyo",
+                "주시겠어요": "haeyo", "주시겠습니까": "formal", "봬요": "haeyo", "뵈어요": "haeyo", "뵐게요": "haeyo", "뵙겠습니다": "formal", "남이라고": "connective", "남인데요": "haeyo"}
+
+
+def _answer_forms(lemma, adjective):
+    s = lemma[:-1]
+    drop = with_final(s, 0) if final(s[-1]) == T_L and lemma not in IRREG_D else s
+    out = {s + "겠습니다": "formal", s + "겠습니까": "formal", s + "겠어요": "haeyo", drop + "네요": "haeyo", _past(lemma) + "는데": "connective"}
+    out[_eu(lemma, "ㄴ") + "데" if adjective else drop + "는데"] = "connective"
+    return out
+
+
 class Index:
-    def __init__(self, lexemes):
+    def __init__(self, lexemes, course_only=False):
+        self.course = self if course_only else Index(lexemes, True)
+        if not course_only:
+            have = {x["surface"] for x in lexemes}
+            lexemes = list(lexemes) + [{"surface": w, "partOfSpeech": pos} for w, pos in ANSWER_ONLY if w not in have]
         self.lex = {x["surface"]: x for x in lexemes}
         self.forms = {}  # word → (lemma, kind)
         self.nouns = set(NAMES)
@@ -310,6 +342,15 @@ class Index:
             self.forms.setdefault(w, (w, k))
         for w in ("거", "것", "수", "때"):
             self.nouns.add(w)
+        if not course_only:
+            self.nouns.add("안")  # 방 안에: inside
+            for x in lexemes:
+                surf = x["surface"]
+                if x["partOfSpeech"] in ("verb", "adjective") and surf.endswith("다") and " " not in surf and len(surf) > 1 and all(is_syl(c) for c in surf):
+                    for form, kind in _answer_forms(surf, x["partOfSpeech"] == "adjective").items():
+                        self.forms.setdefault(form, (surf, kind))
+            for form, kind in ANSWER_FORMS.items():
+                self.forms.setdefault(form, (form, kind))
         # 저 / 나 / 누구 + 가 contract: 제가, 내가, 누가 (the particle check rejects 저가, 누구가)
         self.words |= {"제가", "내가", "누가"}
         self.adverbs = {x["surface"] for x in lexemes if x["partOfSpeech"] in ("adverb", "determiner", "interjection", "conjunction")}
@@ -406,7 +447,10 @@ class Index:
         text = re.sub(r"(?<=\d),(?=\d)", "", text)  # 5,000원 is one word
         return [t for t in re.split(r"[\s.,?!~:;\"'()…·/]+", text) if t]
 
-    def problems(self, text):
+    def problems(self, text, answer=False):
+        """What is wrong with a text the course shows; answer=True: with an answer it accepts (ANSWER_ONLY words pass)."""
+        if not answer and self.course is not self:
+            return self.course.problems(text)
         out = []
         if re.search(r"[A-Za-z]", text):
             out.append(f"{text!r}: Latin letters in Korean text")
@@ -450,6 +494,8 @@ class Index:
     def lexemes_of(self, text):
         """The lexicon surfaces a Korean text uses, in order: set phrases first (as written), then each word as a
         surface, a form of a verb (its lemma), or a noun with its particles / copula."""
+        if self.course is not self:
+            return self.course.lexemes_of(text)
         out = []
 
         def add(s):
@@ -692,7 +738,7 @@ def _subject_forms(vi, ko, index):
     # 저는 added in front: never before a set phrase or an interjection (알겠습니다, 여보세요, 네), never twice
     first = re.sub(r"[,.?!]+$", "", toks[0]) if toks else ""
     set_phrase = re.sub(r"[.?!]+$", "", ko) in index.lex or (first in index.lex and index.lex[first]["partOfSpeech"] in ("expression", "interjection"))
-    if states_i and toks and not set_phrase and not re.search(r"(반갑습니다|뵙겠습니다|안녕하세요)[.,!]? ", ko) and not re.search(r"(^|\s)(저는|제가|저도|저희|우리)", ko) and not re.search(r"[.?!]\s", ko):
+    if states_i and toks and not set_phrase and not re.search(r"(반갑습니다|뵙겠습니다|안녕하세요)[.,!]? ", ko) and not re.search(r"(^|\s)(저는|나는|제가|저도|저희|우리)", ko) and not re.search(r"[.?!]\s", ko):
         out.append("저는 " + ko)
     # 저는 after a leading interjection or greeting (네, 저는 …), and in the second sentence (… 저는 스물다섯 살이에요)
     for i, t in enumerate(toks[1:], 1):

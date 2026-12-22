@@ -17,7 +17,7 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ko_layers import DRAFTS, INDEX, PROBLEMS, check, check_vi, read_jsonl, report, write_jsonl  # noqa: E402
 from ko_paradigms import TABLES  # noqa: E402
-from ko_text import _eu, aeo, variants  # noqa: E402
+from ko_text import cloze_forms, fold, variants  # noqa: E402
 
 OBJECTIVES = {o["id"]: o for o in read_jsonl(f"{DRAFTS}/objectives/OUTPUT.jsonl")}
 
@@ -94,22 +94,20 @@ def conj(sent, vi, verb, cell):
     ans = t["cells"][cell]
     check(sent, sent.replace("___", ans))
     check_vi(sent, vi)
-    alts = [ans.replace(" ", "")] if " " in ans else []
-    if cell == "hon:pre":
-        alts += [aeo(verb) + " 주세요", aeo(verb) + "주세요", _eu(verb, "십시오"), aeo(verb) + " 주십시오", aeo(verb) + "주십시오"]
+    alts = cloze_forms(verb, cell, ans, sent.rstrip().endswith("?"))
     return {"type": "conjugationCloze", "sentence": sent, "translation": vi, "verb": verb, "cell": cell, "answer": ans, "alternatives": alts}
 
 
 def typ(prompt, ans, *alts):
     """Typed Korean (Section 2 on) with every fair rendering, as ko_lesson_lib.Y."""
     check_vi(prompt, prompt)
-    more = [a for a in alts if a != ans]
-    for base in [ans, *alts]:
-        for x in variants(prompt, base, INDEX):
-            if x != ans and x not in more:
-                more.append(x)
+    seen, more = {fold(ans)}, []
+    for x in list(alts) + [x for base in [ans, *alts] for x in variants(prompt, base, INDEX)]:
+        if fold(x) not in seen:
+            seen.add(fold(x))
+            more.append(x)
     for t in (ans, *more):
-        check(prompt, t, plain=True)
+        check(prompt, t, plain=True, answer=t != ans)
     return {"type": "typeAnswer", "mode": "produceTarget", "prompt": prompt, "answer": ans, "alternatives": more}
 
 
