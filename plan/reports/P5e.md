@@ -77,7 +77,7 @@ A fourth reader (AI) went through the fixes: 40 findings (19 P1, 21 P2), in `P5e
 | Called wrong before | 66 | 63 | 203 | 373 | 13 | 531 | 368 | 272 | 1,889 |
 | Called wrong now | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-  Added with pt-vi: Portuguese, 4,844 sentences and 38 pairs, 0 called wrong. There is no "before" number, and the three reviews and the recheck did not cover it.
+  Added with pt-vi: Portuguese, 4,844 sentences and 38 pairs, 0 called wrong. The three reviews and the recheck did not cover it. A fourth reader tried 351 right sentences: 98 were called wrong before the fixes, 15 after (`fixtures/pt-grammar-audit.txt`). Fifty of the 98 differed only by a comma, so in every language a comma or stop of the learner's own beside the difference now silences the rules.
 
   The frames and the lists have the same author, so 0 means "none that I thought of". Pairs more than two words apart are not compared.
 - **Price.** Two to thirteen fewer tags a language on the course's own wrong answers (French: none), and the test's floors for de, ja, ko and zh went down by 5 to 15. Most of the lost tags were on answers that are right in some reading; a few are mistakes outside the lists, such as うちが帰りました.

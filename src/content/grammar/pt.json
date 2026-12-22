@@ -806,6 +806,46 @@
       "olhando",
       "ouvindo",
       "chorando"
+    ],
+    "placem2": [
+      "mercado",
+      "supermercado",
+      "banco",
+      "cinema",
+      "teatro",
+      "parque",
+      "restaurante",
+      "hotel",
+      "hospital",
+      "aeroporto",
+      "museu",
+      "centro",
+      "banheiro"
+    ],
+    "femnoun": [
+      "casa",
+      "porta",
+      "receita",
+      "calca",
+      "prova",
+      "mala"
+    ],
+    "femverb2": [
+      "casa",
+      "cozinha",
+      "conta",
+      "porta",
+      "visita",
+      "ajuda",
+      "consulta",
+      "receita",
+      "calca",
+      "prova",
+      "pergunta",
+      "compra",
+      "mala",
+      "banana",
+      "galinha"
     ]
   },
   "rules": [
@@ -813,7 +853,7 @@
       "id": "pt:rule:article-gender",
       "conceptId": "pt:concept:gender-endings",
       "title": "o hoặc a, um hoặc uma",
-      "explain": "Mỗi danh từ có giống cố định: o livro, a casa. Phần lớn từ có đuôi -o đi với o, đuôi -a đi với a, nhưng có ngoại lệ: o problema, o mapa. Các từ đi kèm như do, na, meu, este cũng theo giống đó.",
+      "explain": "Danh từ có giống: o livro, a casa. Từ chỉ người như dentista theo người đó: o dentista, a dentista. Phần lớn đuôi -o đi với o, đuôi -a đi với a, nhưng có ngoại lệ: o problema, o mapa. Các từ đi kèm như do, na, meu cũng theo giống đó.",
       "contrast": {
         "native": "ngôi nhà, quyển sách",
         "target": "a casa, o livro",
@@ -823,6 +863,11 @@
         {
           "wrong": "O mesa é grande.",
           "right": "A mesa é grande.",
+          "accept": [
+            "Essa mesa é grande.",
+            "Aquela mesa é grande.",
+            "Esta mesa é grande."
+          ],
           "native": "Cái bàn đó to."
         },
         {
@@ -859,12 +904,13 @@
       "detect": [
         {
           "pair": "o>a|os>as",
-          "after": "(?:{fem}s?|{femwho}s?|{fempl})"
+          "after": "(?:{fem}s?|{femwho}s?|{fempl})",
+          "silentOn": "^(?:carnê|carnês|fabrica|fabricas)$"
         },
         {
           "pair": "o>a",
           "before": "(?:^|com|para|sobre|fecha|feche|abra|abre)",
-          "after": "(?:casa|cozinha|porta|conta|reserva|receita|calca)(?:$| (?:e|esta|do|da|fica|nao|por)\\b)"
+          "after": "(?:casa|cozinha|porta|conta|receita|calca)(?:$| (?:e|esta|do|da|fica|nao|por)\\b)"
         },
         {
           "pair": "a>o",
@@ -877,12 +923,13 @@
         },
         {
           "pair": "um>uma",
-          "after": "(?:{fem}|{femwho} (?:em|muito))"
+          "after": "(?:{fem}|{femwho} (?:em|muito))",
+          "silentOn": "^carnê$"
         },
         {
           "pair": "um>uma",
           "before": "(?:tenho|tem|temos|quero|queria|gostaria de|preciso de|com|em|de|faco|faz)",
-          "after": "(?:{femverb}|pessoa)"
+          "after": "(?:{femverb2}|pessoa)"
         },
         {
           "pair": "uma>um",
@@ -926,7 +973,7 @@
         },
         {
           "pair": "(nenhum|algum)>\\1a",
-          "after": "(?:{fem}|{femverb}|pessoa)"
+          "after": "(?:{fem}|{femnoun}|pessoa)"
         },
         {
           "pair": "(nenhum|algum)a>\\1",
@@ -978,7 +1025,7 @@
       "id": "pt:rule:adjective-agreement",
       "conceptId": "pt:concept:adjective-agreement",
       "title": "Tính từ theo giống và số của danh từ",
-      "explain": "Tính từ đổi đuôi theo danh từ: o carro novo, a casa nova, os carros novos, as casas novas. Tính từ đuôi -e như grande chỉ đổi theo số: grande, grandes.",
+      "explain": "Tính từ đuôi -o đổi đuôi theo danh từ: o carro novo, a casa nova, os carros novos, as casas novas. Tính từ đuôi -e như grande chỉ đổi theo số: grande, grandes.",
       "contrast": {
         "native": "ngôi nhà nhỏ, quyển sách nhỏ",
         "target": "a casa pequena, o livro pequeno",
@@ -988,6 +1035,11 @@
         {
           "wrong": "A casa é pequeno.",
           "right": "A casa é pequena.",
+          "accept": [
+            "Essa casa é pequena.",
+            "Aquela casa é pequena.",
+            "Esta casa é pequena."
+          ],
           "native": "Ngôi nhà đó nhỏ."
         },
         {
@@ -998,7 +1050,7 @@
         {
           "wrong": "Os hotéis são caro.",
           "right": "Os hotéis são caros.",
-          "native": "Những khách sạn đó đắt."
+          "native": "Khách sạn thì đắt."
         },
         {
           "wrong": "Quero uma camisa branco.",
@@ -1041,7 +1093,7 @@
       "id": "pt:rule:plural-after-number",
       "conceptId": "pt:concept:plurals",
       "title": "Hai cái trở lên: danh từ ở số nhiều",
-      "explain": "Sau dois, três, muitos, danh từ ở số nhiều: dois gatos, três flores. Từ đuôi -m thành -ns, đuôi -l thường thành -is, đuôi -ão thường thành -ões: duas viagens, dois hotéis, dois aviões.",
+      "explain": "Sau dois, três, muitos và sau os, as, danh từ ở số nhiều: dois gatos, três flores. Từ đuôi -m thành -ns, đuôi -l thường thành -is, đuôi -ão thường thành -ões: duas viagens, dois hotéis, dois aviões. Ônibus không đổi: dois ônibus.",
       "contrast": {
         "native": "Tôi có hai con mèo.",
         "target": "Eu tenho dois gatos.",
@@ -1077,7 +1129,9 @@
           "wrong": "Quero dois pão.",
           "right": "Quero dois pães.",
           "accept": [
-            "Eu quero dois pães."
+            "Eu quero dois pães.",
+            "Queria dois pães.",
+            "Eu queria dois pães."
           ],
           "native": "Tôi muốn hai cái bánh mì."
         }
@@ -1101,8 +1155,8 @@
     {
       "id": "pt:rule:be-needed",
       "conceptId": "pt:concept:ser-estar-ter",
-      "title": "Trước nghề nghiệp, tính từ: cần ser, estar",
-      "explain": "Câu tiếng Bồ Đào Nha cần động từ. Nghề nghiệp, quốc tịch đi với ser: Ela é médica. Trạng thái lúc này đi với estar: Ela está cansada.",
+      "title": "Trước nghề, tính từ, -ndo: cần ser hoặc estar",
+      "explain": "Câu tiếng Bồ Đào Nha cần động từ. Nghề nghiệp, quốc tịch đi với ser: Ela é médica. Trạng thái lúc này đi với estar: Ela está cansada. Việc đang làm cũng đi với estar: Estou estudando.",
       "contrast": {
         "native": "Cô ấy mệt.",
         "target": "Ela está cansada.",
@@ -1154,7 +1208,8 @@
         {
           "pair": ">(?:sou|e)",
           "before": "^(?:eu|voce|ele|ela|{fam})",
-          "after": "(?:(?:um |uma |o |a )?{jobf}$|vietnamita$|brasileir[oa]$|solteir[oa]$|casad[oa]$)"
+          "after": "(?:(?:um |uma |o |a )?{jobf}$|vietnamita$|brasileir[oa]$|solteir[oa]$|casad[oa]$)",
+          "silentOn": "^e$"
         },
         {
           "pair": ">(?:estou|esta)",
@@ -1172,7 +1227,7 @@
       "id": "pt:rule:ser-estar",
       "conceptId": "pt:concept:ser-estar-ter",
       "title": "ser: là ai, là gì; estar: đang ở đâu, thế nào",
-      "explain": "Với người, estar cho chỗ ở lúc này và trạng thái lúc này: Estou em casa, estou com sede. Ser cho nghề nghiệp, quốc tịch, quê quán: Sou vietnamita, sou do Vietnã.",
+      "explain": "Với người, estar nói lúc này đang ở đâu và đang thế nào: Estou em casa, estou com sede. Ser cho nghề nghiệp, quốc tịch, quê quán: Sou vietnamita, sou do Vietnã.",
       "contrast": {
         "native": "Tôi ở nhà. Tôi là y tá.",
         "target": "Estou em casa. Sou enfermeira.",
@@ -1200,12 +1255,14 @@
           "native": "Tôi đến từ Việt Nam."
         },
         {
-          "wrong": "Ela está médica.",
-          "right": "Ela é médica.",
+          "wrong": "Eu estou vietnamita.",
+          "right": "Eu sou vietnamita.",
           "accept": [
-            "É médica."
+            "Sou vietnamita.",
+            "Eu sou do Vietnã.",
+            "Sou do Vietnã."
           ],
-          "native": "Cô ấy là bác sĩ."
+          "native": "Tôi là người Việt Nam."
         },
         {
           "wrong": "Meu pai é no trabalho.",
@@ -1241,11 +1298,6 @@
           "pair": "{estar}>{ser}",
           "before": "^(?:(?:eu|voce|ele|ela|nos|eles|elas|{who}|{whos}))?(?: ?nao)?",
           "after": "(?:vietnamitas?|brasileir[oa]s?|do vietna|do brasil)$"
-        },
-        {
-          "pair": "esta>e",
-          "before": "^(?:ele|ela|{who})(?: nao)?",
-          "after": "(?:medic[oa]|enfermeir[oa]|advogad[oa]|engenheir[oa]|dentista)$"
         }
       ]
     },
@@ -1324,7 +1376,7 @@
       "id": "pt:rule:verb-person",
       "conceptId": "pt:concept:present-regular",
       "title": "Đuôi động từ theo chủ ngữ",
-      "explain": "Eu falo, você fala, ela fala, nós falamos, eles falam. A gente đi với dạng của ela: a gente fala. Không để động từ ở nguyên thể sau chủ ngữ.",
+      "explain": "Eu falo, você fala, ela fala, nós falamos, eles falam. A gente đi với dạng của ela: a gente fala. Trong câu thường, không để nguyên thể sau chủ ngữ: Eu falo, không phải eu falar.",
       "contrast": {
         "native": "Tôi sống, cô ấy sống.",
         "target": "Eu moro, ela mora.",
@@ -1354,7 +1406,8 @@
           "right": "Nós comemos arroz.",
           "accept": [
             "Comemos arroz.",
-            "A gente come arroz."
+            "A gente come arroz.",
+            "A gente está comendo arroz."
           ],
           "native": "Chúng tôi ăn cơm."
         },
@@ -1372,7 +1425,8 @@
           "wrong": "Eles tenho dois filhos.",
           "right": "Eles têm dois filhos.",
           "accept": [
-            "Têm dois filhos."
+            "Têm dois filhos.",
+            "Elas têm dois filhos."
           ],
           "native": "Họ có hai con."
         }
@@ -1398,7 +1452,7 @@
       "id": "pt:rule:second-verb",
       "conceptId": "pt:concept:key-irregulars",
       "title": "Sau vou, quero, posso: động từ nguyên thể",
-      "explain": "Chỉ chia động từ đầu: vou, quero, posso, preciso. Động từ thứ hai giữ nguyên thể: Quero falar, vou comprar pão, posso entrar?",
+      "explain": "Chỉ chia động từ đầu: vou, quero, posso, preciso. Động từ thứ hai giữ nguyên thể: Quero falar, vou comprar pão, posso entrar? Sau gostar de cũng vậy: gosto de dançar.",
       "contrast": {
         "native": "Tôi sẽ mua bánh mì.",
         "target": "Eu vou comprar pão.",
@@ -1409,7 +1463,11 @@
           "wrong": "Eu vou compro pão.",
           "right": "Eu vou comprar pão.",
           "accept": [
-            "Vou comprar pão."
+            "Vou comprar pão.",
+            "Vou comprar um pão.",
+            "Eu vou comprar um pão.",
+            "Vou comprar pães.",
+            "Eu vou comprar pães."
           ],
           "native": "Tôi sẽ mua bánh mì."
         },
@@ -1458,6 +1516,11 @@
         {
           "pair": "(fal|compr|cozinh|estud|trabalh)a>\\1ar|(com|beb|aprend|escrev)e>\\2er|dorme>dormir|faz>fazer",
           "before": "^(?:ele|ela|{who}) (?:quer|precisa)"
+        },
+        {
+          "pair": "(danc|cozinh|viaj)o>\\1ar|bebo>beber|durmo>dormir|leio>ler|corro>correr",
+          "before": "^(?:eu |ele |ela |voce )?(?:nao |tambem )?(?:gosto|gosta)(?: muito)? de",
+          "after": "$"
         }
       ]
     },
@@ -1465,7 +1528,7 @@
       "id": "pt:rule:contractions",
       "conceptId": "pt:concept:contractions",
       "title": "de + o = do, em + a = na, a + o = ao",
-      "explain": "De, em, a, por dính vào mạo từ đứng sau: do, da, no, na, ao, à, pelo. Đi đến một nơi thì cần giới từ: Vou ao mercado. Brasil và Vietnã có mạo từ o: do Brasil, no Vietnã.",
+      "explain": "De, em, a, por dính vào o, a, os, as đứng sau: do, da, no, na, ao, à, pelo. Đi đến một nơi thì cần giới từ: Vou ao mercado. Brasil và Vietnã có mạo từ o: do Brasil, no Vietnã.",
       "contrast": {
         "native": "Tôi đi chợ.",
         "target": "Eu vou ao mercado.",
@@ -1490,7 +1553,13 @@
             "Vou para o mercado.",
             "Eu vou para o mercado.",
             "Vou no mercado.",
-            "Eu vou no mercado."
+            "Eu vou no mercado.",
+            "Vou à feira.",
+            "Eu vou à feira.",
+            "Vou na feira.",
+            "Eu vou na feira.",
+            "Vou para a feira.",
+            "Eu vou para a feira."
           ],
           "native": "Tôi đi chợ."
         },
@@ -1523,7 +1592,7 @@
         },
         {
           "pair": "por ([oa]s?)>pel\\1",
-          "after": "(?:praia|centro|parque|cidade|rua|porta|ajuda|jantar|cafe)",
+          "after": "(?:praia|centro|parque|cidade|rua|porta|ajuda|jantar|cafe)(?!.* (?!mar |lugar |bar )\\w*[aei]r(?:es|em|mos)?(?: |$))",
           "silentOn": "^pôr$"
         },
         {
@@ -1533,6 +1602,7 @@
         },
         {
           "pair": "(?:de|em)>(?:do|no)",
+          "before": "(?:sou|somos|e|venho|vem|moro|mora|estou|esta)",
           "after": "(?:vietna|brasil|japao)$"
         },
         {
@@ -1540,9 +1610,14 @@
           "after": "centro$"
         },
         {
-          "pair": "(?:|a|o)>(?:ao|no)|>para o",
+          "pair": "(?:|o)>(?:ao|no)|>para o",
           "before": "{ir}(?: hoje| amanha)?",
-          "after": "{placem}$"
+          "after": "{placem2}$"
+        },
+        {
+          "pair": "o>(?:ao|no)",
+          "before": "{ir}(?: hoje| amanha)?",
+          "after": "trabalho$"
         },
         {
           "pair": ">(?:a|na|para a)",
@@ -1592,7 +1667,11 @@
           "wrong": "Eu gosto muito música.",
           "right": "Eu gosto muito de música.",
           "accept": [
-            "Gosto muito de música."
+            "Gosto muito de música.",
+            "Adoro música.",
+            "Eu adoro música.",
+            "Amo música.",
+            "Eu amo música."
           ],
           "native": "Tôi rất thích âm nhạc."
         }
@@ -1607,16 +1686,6 @@
           "pair": "([oa]s?)>d\\1",
           "before": "^(?:(?:eu|voce|ele|ela|nos|a gente|voces|eles|elas|o senhor|a senhora|{who}|{whos}) )?(?:nao |tambem )?(?:gosto|gosta|gostamos|gostam)(?: muito)?",
           "after": "(?:{masc}s?|{fem}s?|{mascpl}|{fempl}|{like}|frio|calor|brasil|vietna|casa|cozinha|verao)$"
-        },
-        {
-          "pair": "(?:em|a)>de",
-          "before": "^(?:(?:eu|voce|ele|ela|nos|a gente|voces|eles|elas|o senhor|a senhora|{who}|{whos}) )?(?:nao |tambem )?(?:gosto|gosta|gostamos|gostam)(?: muito)?",
-          "after": "{like}$"
-        },
-        {
-          "pair": "(nad|danc|cozinh|viaj)o>\\1ar|bebo>beber|durmo>dormir|leio>ler|corro>correr",
-          "before": "^(?:eu |ele |ela |voce )?(?:nao |tambem )?(?:gosto|gosta)(?: muito)? de",
-          "after": "$"
         }
       ]
     }

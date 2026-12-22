@@ -129,6 +129,25 @@ export function grammarUnits(text: string, unit: "word" | "char", rules: Languag
   return folded === "" ? [] : folded.split(" ");
 }
 
+/** Commas and stops inside a text, as the number of units before each. The units themselves carry no punctuation. */
+export function innerBreaks(text: string, unit: "word" | "char", rules: LanguageRules): Set<number> {
+  const all = grammarUnits(text, unit, rules).length;
+  const marks = [...text.matchAll(/[,;:.!?\u2026](?=\s)|[\u2013\u2014\u3001\u3002\uff0c\uff01\uff1f\uff1a\uff1b]/gu)];
+  return new Set(marks.map((m) => grammarUnits(text.slice(0, m.index), unit, rules).length).filter((n) => n > 0 && n < all));
+}
+
+/**
+ * A comma or stop of the learner's own in or beside the words that differ makes another sentence: "Posso, trabalho em
+ * casa." is not "Posso trabalhar em casa." with a wrong verb. No rule is named then.
+ */
+function brokenHere(answer: readonly string[], key: readonly string[], ownBreaks: ReadonlySet<number>, keyBreaks: ReadonlySet<number>): boolean {
+  if (ownBreaks.size === 0) return false;
+  const from = commonPrefix(answer, key);
+  const tail = Math.min(commonSuffix(answer, key), Math.min(answer.length, key.length) - from);
+  const to = answer.length - tail;
+  return [...ownBreaks].some((b) => b >= from && b <= to && !(b === from && keyBreaks.has(b)) && !(b === to && keyBreaks.has(b + key.length - answer.length)));
+}
+
 function commonPrefix(a: readonly string[], b: readonly string[]): number {
   let n = 0;
   while (n < a.length && n < b.length && a[n] === b[n]) n++;
@@ -275,7 +294,9 @@ export function detectRules(set: RuleSet, answer: string, keys: readonly string[
   };
   const [shown, ...others] = folded.map((f, i) => ({ ...f, i, d: distance(f.k) }));
   const closest = others.sort((x, y) => x.d - y.d || x.i - y.i).slice(0, MAX_KEYS - 1);
+  const breaks = innerBreaks(answer, set.unit, rules);
   for (const { k, text } of shown ? [shown, ...closest] : []) {
+    if (brokenHere(a, k, breaks, breaks.size === 0 ? breaks : innerBreaks(text, set.unit, rules))) continue;
     const tags = tagsAgainst(audible(set, answer, text), a, k);
     if (tags.length > 0) return tags.filter((t, i) => tags.findIndex((o) => o.ruleId === t.ruleId) === i).map((t) => ({ ...t, key: text }));
   }

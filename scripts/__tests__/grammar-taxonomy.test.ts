@@ -16,7 +16,7 @@ import { readJson } from "../lib/pipeline";
 import { HAND, neighbours } from "./helpers-grammar-neighbours";
 
 /** Language → its courses, and floors just under what was measured on 2026-12-22 (right sentences; tagged wrong answers), so lost coverage
- * shows. de, ja, ko and zh went down on the same day: the tags that left were on answers that are right in some reading (パンで食べます, 今天是冷). */
+ * shows. de, ja, ko and zh went down on the same day: the tags that left were on answers that are right in some reading (パンで食べます, 今天是冷); pt followed for the same reason (Vou a trabalho). */
 const COURSES: Record<string, { courseIds: string[]; right: number; tagged: number }> = {
   de: { courseIds: ["de-vi"], right: 4900, tagged: 195 },
   en: { courseIds: ["en-vi"], right: 4200, tagged: 140 },
@@ -25,7 +25,7 @@ const COURSES: Record<string, { courseIds: string[]; right: number; tagged: numb
   it: { courseIds: ["it-vi"], right: 3100, tagged: 240 },
   ja: { courseIds: ["ja-vi"], right: 4000, tagged: 115 },
   ko: { courseIds: ["ko-vi"], right: 13000, tagged: 205 },
-  pt: { courseIds: ["pt-vi"], right: 10800, tagged: 140 },
+  pt: { courseIds: ["pt-vi"], right: 10800, tagged: 130 },
   zh: { courseIds: ["zh-vi"], right: 4300, tagged: 95 },
 };
 
@@ -197,6 +197,18 @@ describe("sentences the reviewers found", () => {
       for (const [said, key, rule] of NAMED[lang] ?? []) expect([said, ...tags(said, key)]).toEqual([said, `${lang}:rule:${rule}`]);
     });
   }
+});
+
+/** An independent reader's right sentences, each beside the course answer it is close to. "!" marks the rare ones still called wrong. */
+test("pt: the audit's right sentences", () => {
+  const set = compileRuleSet(loadTaxonomy("pt"));
+  const lines = readFileSync("scripts/__tests__/fixtures/pt-grammar-audit.txt", "utf8").split("\n").filter((l) => l !== "" && !l.startsWith("#"));
+  expect(lines.length).toBe(351);
+  const called = lines.filter((line) => {
+    const [said, key] = line.replace(/^!/, "").split("|") as [string, string];
+    return detectRules(set, said, [key], languageRules("pt")).length > 0;
+  });
+  expect(called).toEqual(lines.filter((l) => l.startsWith("!")));
 });
 
 /** More than two words apart (one in a short sentence) is no slip beside that sentence, and there are millions of such pairs. */
