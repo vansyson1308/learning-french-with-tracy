@@ -88,11 +88,13 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
       encounters: state.encounters,
       now,
       weights: memoryWeightsFor(state, courseId),
+      trial: state.storyRecall ? state.trials.storyRecall : undefined,
       enabled: hasCapability(courseId, "fsrs"),
     });
     return {
       asks: storyAsks({ courseId, story, plan, lookup, pool: syllabusWords(courseId), day: dayString(new Date(now)) }),
       glosses: plan.glosses,
+      trialWords: plan.trialWords ?? [],
       sessionId: newSessionId(),
       openedAt: now,
     };
@@ -145,6 +147,8 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
   const exposure = (read: boolean) => {
     recordExposure(at, { heard: heard.current, ...(read ? { readSentences: story.sentences.length } : {}) });
     heard.current.clear();
+    // P5j: at the end of the story, so that both arms hold words of stories that were read.
+    if (read) useProgress.getState().joinTrial("storyRecall", recall.trialWords);
   };
   const onLeave = useEffectEvent(() => {
     exposure(false);

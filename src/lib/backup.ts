@@ -62,6 +62,7 @@ function snapshotFromStore(): PersistedProgress {
     memoryFits: s.memoryFits,
     encounters: s.encounters,
     storyRecall: s.storyRecall,
+    trials: s.trials,
     courses: stripLearnerData({ courses: s.courses } as PersistedProgress).courses,
     activeDays: s.activeDays,
     assessmentByTarget: s.assessmentByTarget,
@@ -114,21 +115,25 @@ async function currentHalves(): Promise<{ raw: string | null; state: PersistedPr
   return { raw, state, version, learner };
 }
 
+/** Hand a JSON file to the system's share sheet: the learner chooses where it goes, or closes it. */
+export async function shareJson(name: string, content: unknown, dialogTitle: string): Promise<BackupOutcome> {
+  try {
+    const file = writeFile(Paths.cache, name, JSON.stringify(content));
+    if (!(await Sharing.isAvailableAsync())) return { ok: false, reason: msg("backup.reason.sharingUnavailable") };
+    await Sharing.shareAsync(file.uri, { mimeType: "application/json", dialogTitle });
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, reason: errorMessage(e) };
+  }
+}
+
 /** Share the current progress as a JSON backup file. */
 export async function exportProgress(now = new Date()): Promise<BackupOutcome> {
   try {
     const { state, version, learner } = await currentHalves();
     const envelope = createEnvelope(state, learner, version, now);
     const name = `lingo-progress-${now.toISOString().slice(0, 10)}.json`;
-    const file = writeFile(Paths.cache, name, JSON.stringify(envelope));
-    if (!(await Sharing.isAvailableAsync())) {
-      return { ok: false, reason: msg("backup.reason.sharingUnavailable") };
-    }
-    await Sharing.shareAsync(file.uri, {
-      mimeType: "application/json",
-      dialogTitle: translate(currentUiLanguage(), "backup.shareTitle"),
-    });
-    return { ok: true };
+    return await shareJson(name, envelope, translate(currentUiLanguage(), "backup.shareTitle"));
   } catch (e) {
     return { ok: false, reason: errorMessage(e) };
   }

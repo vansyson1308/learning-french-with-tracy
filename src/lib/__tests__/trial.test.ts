@@ -5,7 +5,7 @@ import { readFileSync } from "fs";
 import { REPORT, simulate } from "../../../scripts/self-trial-simulation";
 import { hashSeed, seededRng } from "../review-builder";
 import { MAX_PER_ARM, MIN_PER_ARM, verdict, zOf, normalCdf, type Counts } from "../trial/stats";
-import { countsOf, enrol, isTrial, medianDays, noteAnswer, OUTCOME_DAYS, shareable, startTrial, takeBack, usesTriedWay, type EligibleWord, type TrialAnswer } from "../trial/trial";
+import { answerIn, countsOf, endTrial, enrol, isTrial, joinIn, normalizeTrials, runningTrial, startIn, stopIn, takeBackIn, type Trials, medianDays, noteAnswer, OUTCOME_DAYS, shareable, startTrial, takeBack, usesTriedWay, type EligibleWord, type TrialAnswer } from "../trial/trial";
 
 const NOW = Date.UTC(2026, 11, 22, 8);
 const DAY = 86_400_000;
@@ -77,7 +77,7 @@ describe("the outcome", () => {
 
   test("stored trials are checked", () => {
     const done = noteAnswer(trial, answer(id))!;
-    for (const t of [trial, done, { ...done, endedAt: NOW }]) expect(isTrial(JSON.parse(JSON.stringify(t)))).toBe(true);
+    for (const t of [trial, done, endTrial(done, NOW)]) expect(isTrial(JSON.parse(JSON.stringify(t)))).toBe(true);
     for (const t of [null, {}, { ...trial, id: "x" }, { ...trial, words: [] }, { ...trial, words: { a: { arm: 2, at: 1, group: "g" } } }, { ...trial, words: { a: { arm: 1, at: 1, group: "g", right: true } } }]) expect(isTrial(t)).toBe(false);
   });
 });
@@ -116,5 +116,54 @@ describe("the decision", () => {
     const report = simulate();
     for (const { falseWinner } of report.noDifference) expect(falseWinner).toBeLessThanOrEqual(0.05);
     expect(JSON.parse(readFileSync(REPORT, "utf8"))).toEqual(JSON.parse(JSON.stringify(report)));
+  });
+});
+
+describe("the trials of a learner", () => {
+  const full = (right: [number, number], total = 60): Trials => {
+    const trial = startTrial("predict", NOW);
+    const words = Object.fromEntries(([0, 1] as const).flatMap((arm) => Array.from({ length: total }, (_, i) => [`ko:w:${arm}${i}`, { arm, at: NOW, group: "ko|noun|short", right: i < right[arm], days: 8 }])));
+    return { predict: { ...trial, words } };
+  };
+
+  test("one runs at a time; the one that stops keeps its counts and none of its words", () => {
+    const first = joinIn(startIn({}, "predict", NOW), "predict", words(4), NOW);
+    const both = startIn(answerIn(first, answer("ko:w:w0")), "storyRecall", NOW + 9 * DAY);
+    expect(runningTrial(both)?.id).toBe("storyRecall");
+    expect(both.predict).toMatchObject({ words: {}, endedAt: NOW + 9 * DAY });
+    expect(countsOf(both.predict!).reduce((n, c) => n + c.total, 0)).toBe(1);
+    expect(joinIn(both, "predict", words(9), NOW)).toBe(both);
+    expect(stopIn(both, "predict", NOW)).toBe(both);
+    expect(runningTrial(stopIn(both, "storyRecall", NOW))).toBeUndefined();
+  });
+
+  test("a word joins with the arm it was shown", () => {
+    for (const arm of [0, 1] as const) expect(joinIn(startIn({}, "predict", NOW), "predict", [{ ...words(1)[0]!, arm }], NOW).predict!.words["ko:w:w0"]!.arm).toBe(arm);
+  });
+
+  test("it ends by itself at the answer that decides, and that verdict stays", () => {
+    const near = full([30, 57]);
+    const open = joinIn(near, "predict", [{ ...words(1)[0]!, arm: 1 }], NOW);
+    const ended = answerIn(open, answer("ko:w:w0"));
+    expect(ended.predict!.endedAt).toBe(NOW + 8 * DAY);
+    expect(verdict(countsOf(ended.predict!))).toMatchObject({ state: "decided", better: 1 });
+    expect(answerIn(ended, answer("ko:w:w1"))).toBe(ended);
+    const even = answerIn(joinIn(full([50, 50]), "predict", [{ ...words(1)[0]!, arm: 1 }], NOW), answer("ko:w:w0"));
+    expect(even.predict!.endedAt).toBeUndefined();
+    expect(takeBackIn(even, "ko:w:w0", NOW + 8 * DAY).predict!.words["ko:w:w0"]!.right).toBeUndefined();
+  });
+
+  test("the ordinary way for every word, once the learner asks for it", () => {
+    const ended = { ...endTrial(full([57, 30]).predict!, NOW), ordinaryFromNow: true };
+    expect(usesTriedWay(ended, "predict", "ko:w:any")).toBe(false);
+    expect(usesTriedWay({ ...ended, ordinaryFromNow: false }, "predict", "ko:w:any")).toBe(true);
+  });
+
+  test("stored trials: broken ones go, one stays running", () => {
+    const a = startTrial("predict", NOW);
+    const b = startTrial("storyRecall", NOW + DAY);
+    expect(normalizeTrials({ predict: a, storyRecall: b, otherSentence: a, x: 1 })).toEqual({ predict: endTrial(a, NOW + DAY), storyRecall: b });
+    expect(normalizeTrials(JSON.parse(JSON.stringify({ predict: endTrial(a, NOW) })))).toEqual({ predict: endTrial(a, NOW) });
+    for (const broken of [null, [], "x", { predict: { ...a, words: null } }, { predict: { ...a, endedAt: NOW } }, { predict: { ...endTrial(a, NOW), result: { counts: [{ right: 2, total: 1 }, { right: 0, total: 0 }], medianDays: [null, null] } } }]) expect(normalizeTrials(broken)).toEqual({});
   });
 });

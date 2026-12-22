@@ -6,6 +6,8 @@ import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "re
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { otherStartedCourses } from "@/lib/bridge/other-courses";
+import { runningTrial } from "@/lib/trial/trial";
+import { trialsOf } from "@/lib/trial/available";
 import { useT } from "@/lib/i18n";
 import { objectiveOrder } from "@/lib/assessment/content";
 import { deriveObjectiveStates } from "@/lib/assessment/states";
@@ -299,6 +301,17 @@ export default function ProfileScreen() {
             </View>
             <Text style={styles.settingsHint}>{t("profile.storyRecallHint")}</Text>
           </View>
+        ) : null}
+
+        {trialsOf(activeCourseId).length > 0 || runningTrial(progress.trials) ? (
+          <Pressable onPress={() => router.push("/trial")} style={styles.settingsCard} accessibilityRole="button" testID="trial-link">
+            <View style={styles.settingsHeader}>
+              <Ionicons name="git-compare-outline" size={22} color={colors.indigo} />
+              <Text style={[styles.settingsTitle, { flex: 1 }]}>{t("trial.title")}</Text>
+              <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+            </View>
+            <Text style={styles.settingsHint}>{t("profile.trialHint")}</Text>
+          </Pressable>
         ) : null}
 
         {courseHasReadingAid(activeCourseId) ? (

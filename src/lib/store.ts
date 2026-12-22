@@ -12,7 +12,7 @@ import {
 import { forgetOtherCourses } from "./bridge/other-courses";
 import { defaultCourseId } from "./course-profile";
 import { dayString, localWeek } from "./dates";
-import { serializeCardKey } from "./learning/card-key";
+import { parseCardKey, serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
 import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
 import { FSRS_W } from "./learning/fsrs-defaults";
@@ -44,6 +44,7 @@ import {
 } from "./persistence/migrations";
 import { isDue, reviewWord, type SrsEntry } from "./srs";
 import { streakAfterToday, streakStatus } from "./streak";
+import { answerIn, joinIn, startIn, stopIn, takeBackIn, type EligibleWord, type TrialId, type Trials } from "./trial/trial";
 
 export const XP_PER_LESSON = 15;
 export const XP_PERFECT_BONUS = 5;
@@ -126,6 +127,8 @@ type ProgressState = {
   encounters: Encounter[];
   /** P5i (v13): a story may stop to ask for a due word. */
   storyRecall: boolean;
+  /** P5j (v15): trials of two ways of teaching on the learner's own words; none runs until they start one. */
+  trials: Trials;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -207,6 +210,12 @@ type ProgressState = {
   markPrimerPassed: (courseId: string) => void;
   setKeepWarm: (on: boolean) => void;
   setStoryRecall: (on: boolean) => void;
+  /** P5j. Only ever called from the trial screen; starting one ends the one that runs. */
+  startTrial: (id: TrialId) => void;
+  stopTrial: (id: TrialId) => void;
+  /** After a trial found the ordinary way better: use it for every word from now on, or go back. */
+  setOrdinaryFromNow: (id: TrialId, on: boolean) => void;
+  joinTrial: (id: TrialId, words: readonly EligibleWord[]) => void;
   /** P5i: add to the story encounters. Touches no card and no review log. */
   recordEncounters: (added: readonly Encounter[]) => void;
   /**
@@ -355,6 +364,7 @@ export const useProgress = create<ProgressState>()(
       memoryFits: {},
       encounters: [],
       storyRecall: STORY_RECALL_DEFAULT,
+      trials: {},
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -549,6 +559,16 @@ export const useProgress = create<ProgressState>()(
           return {
             courses: { ...state.courses, [courseId]: out.course },
             reviewLog: out.reviewLog,
+            trials: answerIn(state.trials, {
+              itemId: ev.cardKey.itemId,
+              skill: ev.cardKey.skill,
+              at: entry?.at ?? Date.now(),
+              correct: ev.correct,
+              assessment: out.mutated && ev.srsRole === "assessment",
+              helped: ev.hinted || ev.assisted,
+              attemptIndex: ev.attemptIndex,
+              inStory: ev.source === "story",
+            }),
           };
         });
         return mutated;
@@ -587,6 +607,7 @@ export const useProgress = create<ProgressState>()(
             ...state.reviewLog.slice(0, idx),
             ...state.reviewLog.slice(idx + 1),
           ],
+          trials: takeBackIn(state.trials, parseCardKey(entry.cardKey)?.itemId ?? "", entry.at),
         });
         recordLearnerDelta({
           cardUpserts: [{ courseId, cardKey: entry.cardKey, card: restored }],
@@ -608,7 +629,19 @@ export const useProgress = create<ProgressState>()(
       setReadingAid: (courseId, on) => set((s) => ({ readingAid: { ...s.readingAid, [courseId]: on } })),
       markPrimerPassed: (courseId) => set((s) => ({ primerPassed: { ...s.primerPassed, [courseId]: true } })),
       setKeepWarm: (on) => set({ keepWarm: on }),
-      setStoryRecall: (on) => set({ storyRecall: on }),
+      // Without the questions there is nothing left to compare.
+      setStoryRecall: (on) => set((s) => ({ storyRecall: on, ...(on ? {} : { trials: stopIn(s.trials, "storyRecall", Date.now()) }) })),
+      startTrial: (id) => set((s) => ({ trials: startIn(s.trials, id, Date.now()), ...(id === "storyRecall" ? { storyRecall: true } : {}) })),
+      stopTrial: (id) => set((s) => ({ trials: stopIn(s.trials, id, Date.now()) })),
+      setOrdinaryFromNow: (id, on) =>
+        set((s) => {
+          const trial = s.trials[id];
+          return trial?.endedAt === undefined ? {} : { trials: { ...s.trials, [id]: { ...trial, ordinaryFromNow: on } } };
+        }),
+      joinTrial: (id, words) => {
+        const next = joinIn(get().trials, id, words, Date.now());
+        if (next !== get().trials) set({ trials: next });
+      },
       recordEncounters: (added) => {
         if (added.length > 0) set((s) => ({ encounters: appendEncounters(s.encounters ?? [], added) }));
       },
