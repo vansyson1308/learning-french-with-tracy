@@ -66,9 +66,7 @@ describe("the rule a wrong answer broke", () => {
       const rules = languageRules(courseProfile(courseId).targetCode);
       for (const e of items) {
         const keys = acceptedSentences(e);
-        // A Portuguese or Korean item can have hundreds of keys: a hundred of them, spread over the list, are taken apart.
-        const some = keys.filter((_, i) => i % Math.ceil(keys.length / 100) === 0);
-        const said: Answer[] = e.type === "wordBank" ? e.answer.map((_, p) => e.answer.flatMap((t, i) => (i === p ? [] : [e.tokens.indexOf(t)]))) : some.flatMap((k) => k.split(" ").map((_, i, w) => w.filter((_x, j) => j !== i).join(" ")));
+        const said: Answer[] = e.type === "wordBank" ? e.answer.map((_, p) => e.answer.flatMap((t, i) => (i === p ? [] : [e.tokens.indexOf(t)]))) : keys.flatMap((k) => k.split(" ").map((_, i, w) => w.filter((_x, j) => j !== i).join(" ")));
         for (const answer of keys.length > 0 ? said : []) {
           const first = brokenRules(courseId, e, answer)[0];
           if (!first) continue;
@@ -82,7 +80,7 @@ describe("the rule a wrong answer broke", () => {
     }
     expect(shown).toBeGreaterThan(100);
     expect(near).toBeGreaterThan(50);
-  }, 120_000);
+  }, 240_000); // a minute with Portuguese, whose items have hundreds of keys
 
   test("in a text of the learner's own, a hundred sentences are one task, and the mark does not come from them", () => {
     const task = { type: "guidedWriting", id: "w1", modelAnswers: ["She works in a factory."] } as unknown as Exercise;
