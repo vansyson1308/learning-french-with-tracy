@@ -237,7 +237,7 @@ s2 = items("s2", [
  ("part_e_time", (fill("일곱 시___ 일어나요.", "에", ["에서", "를", "가"], "Tôi dậy lúc bảy giờ."), PC)),
  ("haeyo_go", (conj("매일 아침 공장에 ___.", "Sáng nào tôi cũng đi đến nhà máy.", "가다", "haeyo:pre"), HV)),
  ("haeyo_buy", (conj("편의점에서 물을 ___.", "Tôi mua nước ở cửa hàng tiện lợi.", "사다", "haeyo:pre"), HV)),
- ("haeyo_drink", (fill("물을 ___.", "마셔요", ["마시요", "먹어요", "가요"], "Tôi uống nước."), HV)),
+ ("haeyo_drink", (fill("물을 ___.", "마셔요", ["마시요", "사요", "가요"], "Tôi uống nước."), HV)),
  ("haeyo_listen", (fill("저녁에 한국 노래를 ___.", "들어요", ["듣어요", "봐요", "자요"], "Buổi tối tôi nghe bài hát Hàn Quốc."), HV)),
  ("exist_time", (fill("오늘은 시간___ 없어요.", "이", ["을", "에", "를"], "Hôm nay tôi không có thời gian."), EX)),
  ("exist_bed", (sel("Trong phòng có giường.", "방에 침대가 있어요.", ["방에서 침대가 있어요.", "방에 침대를 있어요.", "방에 침대가 없어요."], N2T), EX)),

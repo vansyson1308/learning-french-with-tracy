@@ -2,12 +2,16 @@
  * Comprehension questions after a story (P5b): three multiple-choice
  * questions (locate / infer) with immediate feedback. Learning mode — the
  * result is shown to the learner and never stored, scored or claimed.
+ * The options are shown in an order drawn once per reading: authored keys follow
+ * a pattern, so question 1 would give the next answers away. A testID carries
+ * the authored index.
  */
 
 import React, { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { DuoButton } from "@/components/duo-button";
+import { seededPermutation } from "@/lib/assessment/option-order";
 import { useT } from "@/lib/i18n";
 import type { CompiledStoryQuestion } from "@/lib/stories/content";
 import { makeThemedStyles, radius } from "@/lib/theme";
@@ -21,6 +25,10 @@ export function StoryQuestions(props: {
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
+  const [orders] = useState(() => {
+    const opened = Date.now();
+    return props.questions.map((question, i) => seededPermutation(question.options.length, `story:${opened}:${i}`));
+  });
   const q = props.questions[index];
   if (!q) return null;
   const answered = chosen !== null;
@@ -45,7 +53,7 @@ export function StoryQuestions(props: {
       <Text style={styles.title}>{t("stories.questionsTitle")}</Text>
       <Text style={styles.progress}>{t("stories.questionProgress", { n: index + 1, total: props.questions.length })}</Text>
       <Text style={styles.prompt}>{q.prompt}</Text>
-      {q.options.map((option, i) => {
+      {orders[index].map((i) => {
         const state = !answered ? "idle" : i === q.answer ? "right" : i === chosen ? "wrong" : "idle";
         return (
           <Pressable
@@ -56,7 +64,7 @@ export function StoryQuestions(props: {
             style={[styles.option, state === "right" && styles.optionRight, state === "wrong" && styles.optionWrong]}
             testID={`story-question-option-${i}`}
           >
-            <Text style={styles.optionText}>{option}</Text>
+            <Text style={styles.optionText}>{q.options[i]}</Text>
           </Pressable>
         );
       })}
