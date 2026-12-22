@@ -13,7 +13,7 @@ Ngày 2026-12-22 · nhánh `phase-5/importer` (tách từ `phase-5/story-retriev
 
 ## What changed
 
-- **Reading files** (`src/lib/own-text/`: `decode`, `zip`, `markup`, `epub`, `subtitles`, `sentences`, `import`). Own code, no new library. An EPUB is unpacked in memory with limits on size, number of files and compression ratio; scripts, styles and links are dropped; an encrypted book gets its own message. Text files: UTF-8, UTF-16, Windows-1258/1252 and the usual Asian encodings. A text over 200,000 characters is offered in parts.
+- **Reading files** (`src/lib/own-text/`: `decode`, `zip`, `markup`, `epub`, `subtitles`, `sentences`, `import`). Own code, no new library. An EPUB is unpacked in memory with limits on size, number of files and compression ratio; scripts, styles and links are dropped; an encrypted book gets its own message. Text files: UTF-8, UTF-16, Windows-1258/1252 and the usual Asian encodings; damaged bytes in a UTF-8 file are shown as � and the reader says so. A text or a chapter over 200,000 characters is offered in parts.
 - **Finding the word** (`tokens`, `words`, `forms`). The lexicon databases do not contain the written forms, so the compiler now writes one file per language, `src/content/forms/*.json` (about 630 KB in all, loaded on demand), from committed data (kaikki verb tables, the authored plural lists) and spelling rules for Spanish plurals and German umlauts. Korean uses rules (`src/lib/languages/ko-reading.ts`), which read 97.8 % of the forms kaikki lists. Checked against the reviewed word links of the stories in eight courses, the reader finds 98.5 to 100 % of 45,000 words; a test keeps it above 98 %. Every content file that existed before is byte-identical.
 - **Storage** (`library`, `stored`, learner store schema 3). Tables `own_texts` and `own_words`, or one JSON document on web. Backups carry both with counts that are checked after an import. Persist v14 changes nothing in the settings blob; it exists so that an older app refuses a backup whose texts it would lose.
 - **Screens.** `/text` (list, paste, file, parts, own words), `/text/[id]` (reader) and `/session/own`. The reader uses the story reader's sentence rows, word sheet, device voice and encounter notes. The way in is a card on the stories screen.
@@ -23,11 +23,25 @@ Ngày 2026-12-22 · nhánh `phase-5/importer` (tách từ `phase-5/story-retriev
 
 - **Form files instead of a `forms` table in SQLite.** The databases stay byte-identical, web needs no second path, and a language is loaded only when a text is opened.
 - **An ambiguous form counts as known when one of its words is known** (Spanish *casa*: house, or a form of *casar*). Both meanings are shown and nothing is chosen.
-- **Names, numbers and function words are not counted** in the share.
+- **Numbers and function words are not counted** in the share, nor what is plainly a name. Other names (at the start of a sentence, and all names in German, Chinese, Japanese and Korean) and words outside the course make the figure lower; the note under the figure says so.
 - **"Pick the first five" leaves ambiguous words out**, and the list says so beside them. The learner can still tick them.
 - **Own words are not in Today.** Their review starts from the own-texts screen, which keeps them apart.
 - **Learning is offered for eight words at a time**, as after a story.
 - **The warning about another language is only a hint**, given from 30 words on when less than 30 % of them are recognised.
+
+## After the review
+
+A fresh reviewer found links and figures that said more than we know. Changed, each with a test that failed before:
+
+- Korean: 나는, 나도, 봄에 and the like are the pronoun or the noun again, 입은 and 배는 show both readings, and 하고 standing alone is 하다.
+- Japanese: 132 words that are no verbs had verb forms (もう → もいます). The compiler now looks at the part of speech; a test checks every language. こと, とき, もの, 子ども and 友だち are read as words.
+- A form that is only a verb in our lexicon is no verb after an article: *un bus* is a word we do not have, *la comida* is marked as unsure and the learner can write its own meaning.
+- Files: one bad byte no longer turns a UTF-8 file into wrong letters; Big5, book pages in another encoding and Vietnamese files in Windows-1258 are recognised; rolling captions say each line once; two files that took 23 and 30 seconds take under half a second.
+- Storage: a damaged own-text record costs only itself, never the cards or the backup. Look-ups in own texts have a cap of their own (200), so they push out no story notes. A word of the learner's own does not hide a course word.
+- The reader says that words are found by spelling and that a meaning can be wrong.
+- The snapshot test that failed now and then waited for no icon font; in the integration tests every font is now there from the first render.
+
+Still open: Japanese nouns of two kana inside a longer stretch of kana (ねこが), nouns missing from our lexicon that stand without an article (Spanish *compra*), Mac Roman, ISO-2022-JP, TCVN3 and VNI files.
 
 ## Gates
 

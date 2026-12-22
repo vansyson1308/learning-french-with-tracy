@@ -179,14 +179,15 @@ Among stories at your level the easier ones come first; within the same level, t
 
 Practice → **Read & listen** → **Read something of your own** opens texts you bring yourself, in every course that has stories. Paste a text, or open a `.txt`, `.srt`, `.vtt` or `.epub` file. A book or a very long text is added one chapter or part at a time. A book locked with DRM cannot be opened.
 
-- **What you know:** a line such as *You know about 82% of the words in this text.* It counts words that are in your reviews. Names, numbers and small grammar words are left out. It is an estimate about this text, not about your level.
+- **What you know:** a line such as *You know about 82% of the words in this text.* It counts words that are in your reviews. Numbers and small grammar words are left out. Names and words outside the course can make the figure lower. It is an estimate about this text, not about your level.
 - **Tap a word** for its meaning. Underlined words are not learned yet; words on grey are being learned. If a form can belong to two words, you see both. Reading and tapping never add a word to your reviews.
+- **Word links are found by spelling and can be wrong.** Where the sentence speaks for another word (*la comida*, the food, is no form of *comer* there), the app says that it is not sure, and you can write down the meaning yourself.
 - **Words to learn** lists the unknown words, the ones used most in the text first. Tick up to eight and tap **Learn**: each is shown once and asked once, and then comes back in your reviews.
 - **Words the app does not have:** write the meaning yourself and save. You review these words in **Your own texts** → **Words you added**. They count neither as words of the course nor in the level estimate.
 - **Listen** uses your phone's offline voice, as for a story without bundled audio.
 - **Next page** marks the page as read and keeps your place. The bin deletes a text or a word; words you learned from the course's list stay.
 
-Texts stay on your device and are part of the backups you make. Limits: 50 texts, 200,000 characters each, files up to 5 MB, books up to 30 MB. If a file shows wrong letters, save it again as UTF-8.
+Texts stay on your device and are part of the backups you make. Limits: 50 texts, 200,000 characters each, files up to 5 MB, books up to 30 MB. If a few characters of a file are damaged, the app says so and shows � in their place. If a file shows wrong letters, save it again as UTF-8.
 
 ## 21. Checkpoints
 
