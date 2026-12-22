@@ -43,7 +43,11 @@ Two answers call the right sentence wrong and one swaps right and wrong. The app
 
 ## Gates
 
-(being filled)
+After merging `phase-5/grammar-mistakes` (`dd92f761`): `gates.sh quick` (typecheck, lint, i18n, goldens) and `content:check` pass; unit 4,083 pass, 10 skipped, 0 failed; integration, the four suites for the AI help and the grammar rules only, 25 of 25.
+
+An Android bundle was made both ways, before that merge. Off: no provider's address, no screen, no button in it, and the export check passes. On: they are there, and the check refuses the bundle unless the switch is set for the check too.
+
+Not run: the whole integration suite, the browser gates, a phone or an emulator, and any request to a real provider.
 
 ## Left for the owner
 
