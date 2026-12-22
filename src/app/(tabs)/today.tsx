@@ -69,12 +69,13 @@ export default function TodayScreen() {
   const dailyNewWords = useProgress((s) => s.dailyNewWords);
   const encounters = useProgress((s) => s.encounters);
   const reviewLog = useProgress((s) => s.reviewLog);
+  const trials = useProgress((s) => s.trials);
   const others = useOtherCourses((s) => s.forCourse);
   const planWith = useCallback(
-    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog }, pack, { preset, speak }),
+    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog, trials }, pack, { preset, speak }),
     // `others`: the plan reads the words held in other courses once they are loaded.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog, others]
+    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog, trials, others]
   );
   const plan = useMemo(() => planWith(speakEnabled), [planWith, speakEnabled]);
   // The toggle appears only when speaking would actually be in the plan.

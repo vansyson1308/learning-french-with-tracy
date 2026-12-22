@@ -38,6 +38,8 @@ import { dueReviewQueue, type DueItem } from "./engine";
 import { isCuratedItemId, surfaceFor } from "./ids";
 import { isUnpicturedWord, withPictureCues } from "./picture-cues";
 import type { Bridge } from "../bridge/content";
+import { enrol, type Trial } from "../trial/trial";
+import { trialWord } from "../trial/word";
 import { meaningQuestion, PREDICT_MAX, PREDICT_SOUND_MAX, soundQuestion } from "../bridge/predict";
 import type { FsrsCardState } from "./scheduler";
 
@@ -116,6 +118,8 @@ export type TodayPlanInput = {
    */
   bridge?: Bridge | null;
   heldElsewhere?: ReadonlySet<string>;
+  /** P5j: the trial of the guess, while it runs or once the learner decided against the guess. */
+  predictTrial?: Trial;
   /** P5i: well-known words looked up in a story since their last review: asked first, due or not. */
   lookedUp?: readonly string[];
   /** P5i: two look-alike words the learner mixed up twice: one more exercise with both (confusions.ts). */
@@ -291,6 +295,7 @@ export function composeTodayFromSnapshot(args: {
   lexiconWords?: Word[];
   bridge?: Bridge | null;
   heldElsewhere?: ReadonlySet<string>;
+  predictTrial?: Trial;
   lookedUp?: readonly string[];
   confusion?: Confusion | null;
   day?: string;
@@ -317,6 +322,7 @@ export function composeTodayFromSnapshot(args: {
     lexiconWords: args.lexiconWords,
     bridge: args.bridge,
     heldElsewhere: args.heldElsewhere,
+    predictTrial: args.predictTrial,
     lookedUp: args.lookedUp,
     confusion: args.confusion,
     preset: args.preset,
@@ -345,15 +351,19 @@ export function composeTodaySession(input: TodayPlanInput): TodayPlan {
  * P5h: the guess before a new word, at most PREDICT_MAX a session. It draws from its own random stream, so a plan
  * without a bridge is the plan it was.
  */
-function predictorFor(input: TodayPlanInput, pool: DistractorPool): (item: Item) => PredictStep | null {
+type Guess = { step: PredictStep | null; trial?: ExerciseStep["trial"] };
+
+function predictorFor(input: TodayPlanInput, pool: DistractorPool): (item: Item) => Guess {
+  const none: Guess = { step: null };
   const { bridge, courseId } = input;
-  if (!bridge) return () => null;
+  if (!bridge || (input.predictTrial?.endedAt !== undefined && input.predictTrial.ordinaryFromNow)) return () => none;
+  let trial = input.predictTrial?.endedAt === undefined ? input.predictTrial : undefined;
   const rng = seededRng(hashSeed(`predict|${input.seed}`));
   const holds = (id: string) => input.heldElsewhere?.has(id) === true || input.cards?.[`${id}|recognize`] !== undefined;
   const usedRules = new Set<string>();
   let count = 0;
   return ({ itemId, word }) => {
-    if (count >= PREDICT_MAX) return null;
+    if (count >= PREDICT_MAX) return none;
     const mix = <T>(items: T[]) => shuffle(items, rng);
     const question =
       meaningQuestion({
@@ -365,10 +375,17 @@ function predictorFor(input: TodayPlanInput, pool: DistractorPool): (item: Item)
         distractors: bridge.links[itemId] === undefined ? [] : pickDistractors({ courseId, word, pool, rng, direction: "targetToNative", count: 6 }).map((w) => w.native),
         shuffle: mix,
       }) ?? (usedRules.size < PREDICT_SOUND_MAX ? soundQuestion({ itemId, bridge, holds, shuffle: mix, used: usedRules }) : null);
-    if (question === null) return null;
+    if (question === null) return none;
     if (question.kind === "sound") usedRules.add(question.rule.id);
     count += 1;
-    return { type: "predict", stepId: `today-predict-${itemId}`, itemId, question, phase: "new" };
+    const step: PredictStep = { type: "predict", stepId: `today-predict-${itemId}`, itemId, question, phase: "new" };
+    // P5j: a word that could have a guess goes to an arm; the other arm is taught without one.
+    const eligible = trial ? trialWord(courseId, itemId) : null;
+    if (!trial || !eligible) return { step };
+    trial = enrol(trial, [eligible], input.now);
+    const arm = trial.words[itemId]?.arm;
+    if (arm === undefined) return { step };
+    return { step: arm === 1 ? step : null, trial: { id: "predict", word: { ...eligible, arm } } };
   };
 }
 
@@ -542,7 +559,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
   const predict = predictorFor(input, pool);
   for (const item of newItems) {
     const guess = predict(item);
-    if (guess !== null) steps.push(guess);
+    if (guess.step !== null) steps.push(guess.step);
     steps.push({
       type: "teach",
       stepId: `today-teach-${item.itemId}`,
@@ -565,6 +582,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
         exercise,
         evidence: { itemId: item.itemId, srsRole: "assessment" },
         phase: "new",
+        ...(guess.trial ? { trial: guess.trial } : {}),
       });
     }
     // A daily word with a bundled word clip also gets its listening probe.

@@ -58,7 +58,7 @@ describe("plugins declare their cells", () => {
       expect(own.ftsTokenizer).toBe("trigram");
       expect(own.normalizeForAsr).toEqual(generic.normalizeForAsr);
       expect(own.charsPerSecBand).toEqual(generic.charsPerSecBand);
-      expect({ ...own, paradigm: undefined, grammarConcepts: undefined, rules: undefined, splitSurfaceArticle: undefined, genderEvidenceInText: undefined, tokenize: undefined }).toEqual({
+      expect({ ...own, paradigm: undefined, grammarConcepts: undefined, rules: undefined, splitSurfaceArticle: undefined, genderEvidenceInText: undefined, tokenize: undefined, writtenForms: undefined, predicateStems: undefined }).toEqual({
         ...generic,
         paradigm: undefined,
         grammarConcepts: undefined,
@@ -66,6 +66,8 @@ describe("plugins declare their cells", () => {
         splitSurfaceArticle: undefined,
         genderEvidenceInText: undefined,
         tokenize: undefined,
+        writtenForms: undefined,
+        predicateStems: undefined,
       });
     }
   });

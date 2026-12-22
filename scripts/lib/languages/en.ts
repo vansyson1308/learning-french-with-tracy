@@ -12,7 +12,7 @@ import { englishNumber, en as enRules } from "../../../src/lib/languages/en";
 import { readJson, safeResolve } from "../pipeline";
 
 import { collectTargetText, englishCourseErrors, FREE_TEXT_FILES, loadEnglishGateData, scenarioLines, scenarioRegisterErrors, targetTextErrors } from "./en-gates";
-import { englishGroupRules } from "./en-morph";
+import { englishGroupRules, englishParadigmCells, englishRegularPlural } from "./en-morph";
 import { genericPlugin } from "./generic";
 import type { ArticleRules, BuildLanguagePlugin, MorphVerb, ParadigmSpec } from "./types";
 
@@ -76,6 +76,12 @@ export const en: BuildLanguagePlugin = genericPlugin(
     numberWords: englishNumber,
     targetLanguageName: "English",
     // Applied to nouns and adjectives only. A closed list first: these stem changes are the whole set the lexicon has.
+    verbFunctionWords: ["am", "are", "is", "was", "were"],
+    writtenForms: ({ lemma, partOfSpeech, rows, plural, irregularVerb }) => [
+      ...rows.map((r) => r.mot),
+      ...(partOfSpeech === "verb" ? Object.values(englishParadigmCells(lemma, irregularVerb)) : []),
+      ...(partOfSpeech !== "noun" || plural === "—" ? [] : [plural ?? englishRegularPlural(lemma)]),
+    ],
     storyEndings: [
       [/^children$/, "child"],
       [/^men$/, "man"],

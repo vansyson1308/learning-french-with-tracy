@@ -12,11 +12,15 @@
  *   review_log(seq, course_id, at, card_key, session_id, exercise_id, attempt_index, entry_json)
  *     UNIQUE (course_id, at, card_key, session_id, exercise_id, attempt_index) — the LogRef identity;
  *     INSERT OR IGNORE makes a replayed pending buffer idempotent.
+ *   own_texts(id, target_code, title, source, added_at, sentences_json, count, chars, read_to), own_words(seq, id, doc_json)
+ *     — P5c: what the learner brought; apart from cards and review_log, which hold course words only.
  */
 
 import { parseCardKey } from "../learning/card-key";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
+import type { OwnWord } from "../own-text/own-words";
+import { headOf, isEmptyOwn, normalizeOwnData, parseStored, type OwnText, type OwnTextHead } from "../own-text/stored";
 
 import {
   LEARNER_LOG_WINDOW,
@@ -72,6 +76,22 @@ export const LEARNER_DDL = [
   `CREATE UNIQUE INDEX IF NOT EXISTS review_log_identity
     ON review_log (course_id, at, card_key, session_id, exercise_id, attempt_index)`,
   `CREATE INDEX IF NOT EXISTS review_log_course_seq ON review_log (course_id, seq)`,
+  `CREATE TABLE IF NOT EXISTS own_texts (
+    id TEXT PRIMARY KEY NOT NULL,
+    target_code TEXT NOT NULL,
+    title TEXT NOT NULL,
+    source TEXT NOT NULL,
+    added_at INTEGER NOT NULL,
+    sentences_json TEXT NOT NULL,
+    count INTEGER NOT NULL,
+    chars INTEGER NOT NULL,
+    read_to INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS own_words (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT UNIQUE NOT NULL,
+    doc_json TEXT NOT NULL
+  )`,
 ];
 
 /**
@@ -117,6 +137,18 @@ export const SQL = {
   countLog: `SELECT COUNT(*) AS n FROM review_log`,
   deleteAllCards: `DELETE FROM cards`,
   deleteAllLog: `DELETE FROM review_log`,
+  putOwnText: `INSERT OR REPLACE INTO own_texts (id, target_code, title, source, added_at, sentences_json, count, chars, read_to)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ownTextHeads: `SELECT id, target_code, title, source, added_at, count, chars, read_to FROM own_texts ORDER BY added_at DESC, id`,
+  ownText: `SELECT id, target_code, title, source, added_at, sentences_json, read_to FROM own_texts WHERE id = ?`,
+  allOwnTexts: `SELECT id, target_code, title, source, added_at, sentences_json, read_to FROM own_texts ORDER BY added_at, id`,
+  setOwnTextPlace: `UPDATE own_texts SET read_to = ? WHERE id = ?`,
+  deleteOwnText: `DELETE FROM own_texts WHERE id = ?`,
+  putOwnWord: `INSERT INTO own_words (id, doc_json) VALUES (?, ?) ON CONFLICT (id) DO UPDATE SET doc_json = excluded.doc_json`,
+  ownWords: `SELECT doc_json FROM own_words ORDER BY seq`,
+  deleteOwnWord: `DELETE FROM own_words WHERE id = ?`,
+  deleteAllOwnTexts: `DELETE FROM own_texts`,
+  deleteAllOwnWords: `DELETE FROM own_words`,
   getMeta: `SELECT value FROM meta WHERE key = ?`,
   setMeta: `INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value`,
 } as const;
@@ -132,6 +164,9 @@ function splitCardKey(cardKey: string): { itemId: string; skill: string } {
 function joinCardKey(itemId: string, skill: string): string {
   return skill === "unknown" ? itemId : `${itemId}|${skill}`;
 }
+
+type OwnTextRow = { id: string; target_code: string; title: string; source: OwnText["source"]; added_at: number; read_to: number };
+const headRow = (r: OwnTextRow) => ({ id: r.id, lang: r.target_code, title: r.title, source: r.source, addedAt: r.added_at, readTo: r.read_to });
 
 export class SqlLearnerStore implements LearnerStore {
   readonly kind = "sqlite" as const;
@@ -192,13 +227,19 @@ export class SqlLearnerStore implements LearnerStore {
       (cards[row.target_code] ??= {})[joinCardKey(row.item_id, row.skill)] = JSON.parse(row.state_json) as FsrsCardState;
     }
     const logRows = await this.exec.all<{ entry_json: string }>(SQL.allLog);
-    return { cards, reviewLog: logRows.map((row) => JSON.parse(row.entry_json) as ReviewLogEntry) };
+    const texts = await this.exec.all<OwnTextRow & { sentences_json: string }>(SQL.allOwnTexts);
+    const own = normalizeOwnData({ texts: texts.map((r) => ({ ...headRow(r), sentences: parseStored(r.sentences_json) })), words: await this.ownWords() });
+    return { cards, reviewLog: logRows.map((row) => JSON.parse(row.entry_json) as ReviewLogEntry), ...(isEmptyOwn(own) ? {} : { own }) };
   }
 
   async replaceAll(data: LearnerData): Promise<void> {
     await this.exec.transaction(async () => {
       await this.exec.run(SQL.deleteAllLog);
       await this.exec.run(SQL.deleteAllCards);
+      await this.exec.run(SQL.deleteAllOwnTexts);
+      await this.exec.run(SQL.deleteAllOwnWords);
+      for (const t of data.own?.texts ?? []) await this.putOwnText(t);
+      for (const w of data.own?.words ?? []) await this.putOwnWord(w);
       const now = Date.now();
       // A backup written before P2b keys cards by course; re-key by target.
       for (const [targetCode, cards] of Object.entries(normalizeLearnerCards(data.cards))) {
@@ -211,6 +252,43 @@ export class SqlLearnerStore implements LearnerStore {
         await this.exec.run(SQL.appendLog, [e.courseId, e.at, e.cardKey, e.sessionId, e.exerciseId, e.attemptIndex, JSON.stringify(e)]);
       }
     });
+  }
+
+  async ownTexts(): Promise<OwnTextHead[]> {
+    const rows = await this.exec.all<OwnTextRow & { count: number; chars: number }>(SQL.ownTextHeads);
+    return rows.map((r) => ({ ...headRow(r), count: r.count, chars: r.chars }));
+  }
+
+  async ownText(id: string): Promise<OwnText | null> {
+    const row = await this.exec.first<OwnTextRow & { sentences_json: string }>(SQL.ownText, [id]);
+    // An unreadable text stays in the list, where the learner can delete it, and costs nothing else.
+    return row === null ? null : (normalizeOwnData({ texts: [{ ...headRow(row), sentences: parseStored(row.sentences_json) }] })?.texts[0] ?? null);
+  }
+
+  async putOwnText(text: OwnText): Promise<void> {
+    const { count, chars } = headOf(text);
+    await this.exec.run(SQL.putOwnText, [text.id, text.lang, text.title, text.source, text.addedAt, JSON.stringify(text.sentences), count, chars, text.readTo]);
+  }
+
+  async setOwnTextPlace(id: string, readTo: number): Promise<void> {
+    await this.exec.run(SQL.setOwnTextPlace, [readTo, id]);
+  }
+
+  async deleteOwnText(id: string): Promise<void> {
+    await this.exec.run(SQL.deleteOwnText, [id]);
+  }
+
+  async ownWords(): Promise<OwnWord[]> {
+    const rows = await this.exec.all<{ doc_json: string }>(SQL.ownWords);
+    return normalizeOwnData({ words: rows.map((r) => parseStored(r.doc_json)) })?.words ?? [];
+  }
+
+  async putOwnWord(word: OwnWord): Promise<void> {
+    await this.exec.run(SQL.putOwnWord, [word.id, JSON.stringify(word)]);
+  }
+
+  async deleteOwnWord(id: string): Promise<void> {
+    await this.exec.run(SQL.deleteOwnWord, [id]);
   }
 
   async getMeta(key: string): Promise<string | null> {

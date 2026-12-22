@@ -1769,3 +1769,45 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — stories: merge of the memory and bridge branches
 
 - no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — P5c: new files src/content/forms/* (written forms of the lexicon words for reading own texts); every earlier output, French included, is byte-identical
+
+- compile: new      src/content/forms/de.json
+- compile: new      src/content/forms/en.json
+- compile: new      src/content/forms/es.json
+- compile: new      src/content/forms/fr.json
+- compile: new      src/content/forms/it.json
+- compile: new      src/content/forms/ja.json
+- compile: new      src/content/forms/ko.json
+- compile: new      src/content/forms/loaders.ts
+- compile: new      src/content/forms/zh.json
+
+## 2026-12-22 — P5j: persist v15 adds trials; the simulation report of the decision rule; no French output moves
+
+- compile: new      content/reports/self-trial-simulation.json
+## 2026-12-22 — P5c: src/content/forms de, es, it gain plurals, feminines and joined pronouns; every other output, French included, is byte-identical; migration snapshots: persist version 14, no data changed
+
+- compile: changed  src/content/forms/de.json
+- compile: changed  src/content/forms/es.json
+- compile: changed  src/content/forms/it.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — P5j: the simulation report also gives the power with the words of one course; no French output moves
+
+- compile: changed  content/reports/self-trial-simulation.json
+## 2026-12-22 — P5c review: Japanese words that are no verbs lose their made-up verb forms; 子ども and 友だち added
+
+- compile: changed  src/content/forms/ja.json
+## 2026-12-22 — German stories: the capital letter chooses between a noun and another word of the same form (macht is machen, 45 links); two Korean example glosses; no French output moves
+
+- compile: changed  content/reports/de/stories-coverage.json
+- compile: changed  src/content/concepts/ko-concepts.json
+- compile: changed  src/content/stories/de-stories.json
+
+## 2026-12-22 — ko: 나이 is a noun, not 나 + 이; 14 wrong accepted answers removed
+
+- compile: changed  src/content/packs/ko-vi.json

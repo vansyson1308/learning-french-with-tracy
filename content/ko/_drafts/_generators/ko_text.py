@@ -1285,7 +1285,8 @@ def _question_subject_forms(ko, index):
     if not ko.endswith("?") or re.search(r"[.?!]\s", ko):
         return []
     for i, t in enumerate(toks[:-1]):
-        m = re.match(r"^(.+?)(이|가|은|는)$", t)
+        # 나이 (age) without a particle is a noun of its own, not 나 + 이
+        m = None if t in index.nouns else re.match(r"^(.+?)(이|가|은|는)$", t)
         if m and re.match(r"^(몇|어떻게|얼마|언제|뭐|무엇)", toks[i + 1]) and m.group(1) in index.nouns and m.group(1) not in TIME_NOUNS | SEASONS:
             return [" ".join(toks[:i] + [f(m.group(1))] + toks[i + 1:]) for f in (subj, topic)]
     return []

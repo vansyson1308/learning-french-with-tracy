@@ -16,7 +16,7 @@ import { dailyWordCandidates, syllabusWords } from "./daily-words";
 import { composeTodayFromSnapshot, type TodayPlan, type TodayPreset } from "./today";
 
 export function todayPlanOf(
-  state: Pick<ReturnType<typeof useProgress.getState>, "activeCourseId" | "courses" | "assessmentByTarget" | "dailyNewWords" | "lastActiveDay" | "activeDays" | "encounters" | "reviewLog">,
+  state: Pick<ReturnType<typeof useProgress.getState>, "activeCourseId" | "courses" | "assessmentByTarget" | "dailyNewWords" | "lastActiveDay" | "activeDays" | "encounters" | "reviewLog" | "trials">,
   pack: Pack,
   options: { preset: TodayPreset; speak: boolean }
 ): TodayPlan {
@@ -43,6 +43,7 @@ export function todayPlanOf(
     // P5h: a guess before a word that Hán-Việt or English already half gives away.
     bridge: bridgeFor(courseId),
     heldElsewhere: heldElsewhere(courseId),
+    predictTrial: state.trials.predict,
     lookedUp: lookedUpWords(state.encounters ?? [], courseId, course?.cards, Date.now()),
     confusion: confusionToContrast(state.reviewLog, courseId),
   });

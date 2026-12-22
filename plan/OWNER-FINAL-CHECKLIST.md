@@ -67,6 +67,9 @@ Anh không cần biết ngôn ngữ đó: chỉ nghe xem âm thanh có bị **m�
 ### C2. Tiếng Pháp: nói "xin nhắc lại" trong hội thoại
 - ☐ Bảy khoá kia đã coi câu "xin nói lại", "nói chậm thôi", "tôi không hiểu" (nói bằng ngôn ngữ đang học) là nhờ giúp, giống nút **Nghe lại**: không chấm, không mất lượt đầu. Khoá tiếng Pháp chưa đổi vì quy tắc giữ tiếng Pháp nguyên vẹn. Đề xuất: áp dụng luôn, vì `content/fr/interaction/RESEARCH.md` §29 đã nói nhờ nhắc lại là một phần của kỹ năng A1. Đánh ☑ để Claude làm (một danh sách câu và một lượt đọc duyệt).
 
+### C3. Đề xuất: trang "Câu khẩn cấp" (từ lần dream 22/12/2026)
+- ☐ **Anh quyết: có thêm vào v1.1 không.** Kiểm tra ba khoá đức, hàn, nhật: không khoá nào dạy "tôi bị dị ứng với …", và khoá tiếng Đức chưa có câu gọi cấp cứu hay "tôi bị lạc". Đề xuất: mỗi khoá một trang khoảng 12 câu có âm thanh (dị ứng chọn từ danh sách có sẵn, cấp cứu, lạc đường, mất giấy tờ, xin gọi giúp công an), qua đúng quy trình duyệt như bài học. Không chặn bản v1.0.
+
 ## D. Một lượt nghiệm thu duy nhất trên điện thoại (bản v1.0 candidate)
 Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm chữ P2a, đi một vòng fr-vi P2b, đi một vòng es-vi P3e, checklist RC4 — RC4 đã gác lại, không test). Claude sẽ viết bản đầy đủ bằng tiếng Việt (≤ 30 phút) vào `release/V1_ACCEPTANCE.md` khi candidate sẵn sàng; khung:
 - ☐ **Cài đè lên RC3** (không gỡ): tiến độ RC3 (streak, XP, bài đã học, thẻ cần ôn, điểm bắt đầu) còn nguyên.
@@ -82,6 +85,7 @@ Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm 
 - ☐ Báo Claude kết quả (ĐẠT / LỖI + ảnh chụp). Lỗi P0/P1 → Claude sửa → candidate tiếp theo (cùng khoá).
 - ☐ **Nhắc học theo giờ người học tự đặt (P5a): có làm không?** Hiện app không gửi thông báo nào. Muốn có, app cần thêm thư viện `expo-notifications` và quyền thông báo của Android, nên phải sửa phần khai báo quyền trên cửa hàng. Đề xuất: chưa làm trong v1.0; nếu tester đóng thử nghiệm hỏi thì làm ở bản sau, tắt sẵn, mỗi ngày tối đa một lần, chỉ theo giờ người học đặt.
 - ☐ Xem lịch ôn trên điện thoại thật: Luyện tập (bảng 7 ngày), Hồ sơ → "Trí nhớ từ vựng", dòng "Vì sao hỏi lúc này" sau một câu trả lời; cỡ chữ lớn nhất không bị cắt (P5a).
+- ☐ **Bài đọc của bạn (P5c)** trên điện thoại thật: Luyện tập → Đọc & nghe → "Đọc bài của riêng bạn". Dán một bài báo; mở một tệp `.srt` và một sách `.epub` (từ Tệp và từ Drive); chạm vài từ; học 3 từ; tự ghi nghĩa một từ app không có (bàn phím không được che ô nhập); nghe bằng giọng của máy; xóa bài. Bài dài mở có bị giật không? (P5c)
 
 ## E. Thông tin cửa hàng (P6a)
 - ☐ Xác nhận email hỗ trợ (`release/support-contact.json` hiện là `duymank250997@gmail.com`, tạm thời) và tên nhà phát triển hiển thị trên cửa hàng.
