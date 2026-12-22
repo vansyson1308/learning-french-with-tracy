@@ -100,6 +100,8 @@ Run on the development VM on 2026-12-22, on this branch with `phase-5/grammar-mi
 - **Language and phonetics pass** (AI-simulated reviewer, no sound): 31 findings in `plan/reports/P5g-findings.jsonl` (1 P0, 8 P1, 18 P2, 4 only listening can settle). The P0 was a false cue: ㅅ does not start low, so pitch does not separate it from ㅆ. All P0 and P1 and most P2 are carried out; six English and Japanese pairs were replaced and the held-out pairs of three contrasts chosen again. Not taken: 생- words and 신 are not in the Korean list of words said otherwise, because they would also drop 생각 and 신문.
 - **After the refutation:** `gates.sh quick`, `content:validate`, `content:check`, `audio:check` passed; unit suite 4,142 passed, 0 failed, 10 skipped (one time zone); integration `ear` (10), `today-tab`, `trial`, `bridge-two-courses`: 23 passed. Still not run: the web gate, a device, a synthesis with the pinned torch, the Korean import.
 
+- **Final state, with the Korean import and main merged (22/12/2026):** `gates.sh full` passes; the integration suite is 238 of 238 after one test took over the new wording of the question. The web gate is in the pull request.
+
 ## Korean recordings of people (22/12/2026)
 
 **First import, taken out again.** 178 clips of extract run 51067340214 passed every check of the importer. A fresh reviewer (an AI, not a speaker) then found seven clips in which a right answer would have been marked wrong. The bar marked the whole word although only its first syllable is asked: 목적지 holds ㅗ and ㅓ, and 국제 is said [국쩨].
