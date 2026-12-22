@@ -25,7 +25,9 @@ import {
   type TodayPreset,
 } from "@/lib/learning/today";
 import { todayPlanOf } from "@/lib/learning/today-snapshot";
-import { currentStreak, useProgress } from "@/lib/store";
+import { BACKLOG_SHOWN_MAX } from "@/lib/learning/memory-view";
+import { useProgress } from "@/lib/store";
+import { returning, streakStatus } from "@/lib/streak";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 
 const PRESET_ORDER: TodayPreset[] = ["short", "regular", "long"];
@@ -38,10 +40,18 @@ export default function TodayScreen() {
   // course's progress, the streak fields, or the course id change.
   const activeCourseId = useProgress((s) => s.activeCourseId);
   const course = useProgress((s) => s.courses[s.activeCourseId]);
-  const streak = useProgress((s) => currentStreak(s));
+  const lastActiveDay = useProgress((s) => s.lastActiveDay);
+  const activeDays = useProgress((s) => s.activeDays);
+  const storedStreak = useProgress((s) => s.streak);
+  const status = streakStatus({ streak: storedStreak, lastActiveDay, activeDays }, new Date());
+  const streak = status.kind === "running" ? status.days : 0;
+  const streakLabel = status.kind === "resting" ? t("streak.resting") : t("today.streakLabel", { n: streak });
+  // P5a: after a pause the first session is small, and nothing missed is counted.
+  const back = returning({ lastActiveDay, activeDays }, new Date());
   const { pack } = useCourseContent(activeCourseId);
   const langName = languageName(courseProfile(activeCourseId).targetCode, pack.targetLanguage);
-  const [preset, setPreset] = useState<TodayPreset>("regular");
+  const [chosen, setPreset] = useState<TodayPreset | null>(null);
+  const preset = chosen ?? (back === "back" ? "short" : "regular");
   // "Can't speak now" (P8 §17): per-visit choice — off composes a fully
   // silent session; the due speak cards stay honestly in the backlog.
   const [speakEnabled, setSpeakEnabled] = useState(true);
@@ -58,10 +68,10 @@ export default function TodayScreen() {
   const dailyNewWords = useProgress((s) => s.dailyNewWords);
   const others = useOtherCourses((s) => s.forCourse);
   const planWith = useCallback(
-    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords }, pack, { preset, speak }),
+    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays }, pack, { preset, speak }),
     // `others`: the plan reads the words held in other courses once they are loaded.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, others]
+    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, others]
   );
   const plan = useMemo(() => planWith(speakEnabled), [planWith, speakEnabled]);
   // The toggle appears only when speaking would actually be in the plan.
@@ -82,9 +92,9 @@ export default function TodayScreen() {
         <View style={styles.courseRow}>
           <Flag courseId={activeCourseId} size={20} />
           <Text style={styles.courseLabel}>{langName}</Text>
-          <View style={styles.streakChip} accessibilityLabel={t("today.streakLabel", { n: streak })}>
-            <MaterialCommunityIcons name="fire" size={18} color={colors.orange} />
-            <Text style={styles.streakText}>{streak}</Text>
+          <View style={styles.streakChip} accessibilityLabel={streakLabel} testID="today-streak">
+            <MaterialCommunityIcons name="fire" size={18} color={status.kind === "resting" ? colors.neutral300 : colors.orange} />
+            <Text style={[styles.streakText, status.kind === "resting" && { color: colors.textMuted }]}>{status.kind === "resting" ? streakLabel : streak}</Text>
           </View>
         </View>
 
@@ -106,8 +116,9 @@ export default function TodayScreen() {
           <View style={styles.card}>
             <View style={styles.cardHeader}>
               <Ionicons name="sunny" size={24} color={colors.amber} />
-              <Text style={styles.cardTitle}>{t("today.yourSession")}</Text>
+              <Text style={styles.cardTitle}>{back === "back" ? t("today.backTitle") : t("today.yourSession")}</Text>
             </View>
+            {plan.comeback ? <Text style={styles.cardSubtitle} testID="today-back">{t("today.backBody")}</Text> : null}
 
             <View style={styles.previewRow}>
               <PreviewStat
@@ -129,7 +140,9 @@ export default function TodayScreen() {
 
             {plan.backlogRemaining > 0 ? (
               <Text style={styles.backlogNote}>
-                {t("today.backlogNote", { n: plan.reviewCount, remaining: plan.backlogRemaining })}
+                {back !== null || plan.backlogRemaining > BACKLOG_SHOWN_MAX
+                  ? t("today.restLater")
+                  : t("today.backlogNote", { n: plan.reviewCount, remaining: plan.backlogRemaining })}
               </Text>
             ) : null}
 

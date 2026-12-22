@@ -102,9 +102,15 @@ Every French word in the course has an entry: part of speech, gender, pronunciat
 
 The app schedules review with a spaced-repetition algorithm (FSRS). Every word, sound and phrase you meet has a memory card; each time you answer, the card's next review date moves — sooner when you struggled, later when you knew it. You never rate yourself; your answers are the evidence. The strength bar on a word shows how likely you are to remember it right now.
 
+**See the schedule.** Practice shows how many words come up in each of the next seven days and how much of what you have reviewed the app estimates you remember right now. When many words are waiting, it spreads them over the coming days, about ten a day. After an answer, **Why now** says when you last saw the word, the estimated chance that you still remembered it, and when it comes back. A word's detail shows when you last reviewed it and the same estimate. Profile → **Word memory** groups your words by how long they stay easy to recall: under 7 days, under 30, under 90, and longer. These numbers are estimates of the review schedule. They say nothing about your language level.
+
+**A schedule fitted to you.** The default schedule comes from the review histories of many people. Once you have 400 reviews made at least a day after the one before, Profile → **Fit to my memory** works out a schedule from your own history, on your device, in about two seconds. The app keeps it only if it predicts your latest reviews, set aside as a check, clearly better than the default, and it never moves far from the default. Reviews already planned keep their dates. If the default stays, you can ask again after some more reviews. **Back to the default schedule** undoes it: words the default schedule would ask sooner move to that earlier day. Each language has its own.
+
 ## 12. Today
 
 The **Today** tab builds one session from what your memory needs: reviews that are due first (most at risk first), then new material from your current unit, then mixed practice, then a short matching finale. Choose a **Session length** — 5, 10 or 15 minutes — and tap **Start today's session**. On a device that can record, a **Can't speak now** switch appears above the button: turn it on and speaking reviews are left out of that session and stay due.
+
+**After a break.** If you have been away for more than three days, and at least five words are waiting, Today opens with a small session (the 5-minute length): about five minutes, the words you most probably still know first, and nothing new. The other words are spread over the next days. For a week, the app does not count the words that waited.
 
 In French, `es-vi`, `de-vi`, `it-vi` and `en-vi`, Today also brings **new words a day** from the course's word list — only from units you have reached, in the order the course teaches them. Set how many under Profile → Learning → **New words a day** (0–15, default 5; 0 turns it off).
 
@@ -183,7 +189,7 @@ Besides the estimate, the Goals screen lets you **Find your starting point** / *
 
 ## 26. XP, streak and activity
 
-Profile shows **Day streak**, **Course XP**, **Today's XP**, **To review**, **Lessons done** and **Words learned**, plus a seven-day activity strip. A day counts for the streak when you complete a lesson or a Today session (local calendar day). Practice sessions give a smaller fixed XP and never count as completed lessons.
+Profile shows **Day streak**, **Course XP**, **Today's XP**, **To review**, **Lessons done** and **Words learned**, plus a seven-day activity strip. A day counts for the streak when you complete a lesson or a Today session (local calendar day). Two days off a week do not end it. After a longer pause the streak **rests**: your last run stays on the page, and a new one starts when you continue. The app sends no notifications. Profile also shows how many of the last 30 days you practised and how many goals you have shown in checkpoints. Practice sessions give a smaller fixed XP and never count as completed lessons.
 
 ## 27. Backup export
 

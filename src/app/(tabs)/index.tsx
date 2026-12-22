@@ -25,6 +25,7 @@ import {
   dailyXpToday,
   useProgress,
 } from "@/lib/store";
+import { streakStatus } from "@/lib/streak";
 import { CheckpointCard } from "@/components/assessment/checkpoint-card";
 import { makeThemedStyles, radius, unitPalette, useThemeColors } from "@/lib/theme";
 
@@ -61,7 +62,9 @@ export default function LearnScreen() {
     lessonIds,
     placementFloor
   );
-  const streak = currentStreak(progress);
+  // A resting streak keeps its number, in grey: nothing is taken away.
+  const status = streakStatus(progress, new Date());
+  const streak = status.kind === "resting" ? status.days : currentStreak(progress);
   const streakLit = activeToday(progress);
   // Offer "Find your starting point" to fresh learners of a course with a
   // placement diagnostic (§69-70): no placement yet, nothing completed yet.
@@ -118,6 +121,7 @@ export default function LearnScreen() {
             />
           }
           value={streak}
+          label={status.kind === "resting" ? t("streak.resting") : t("today.streakLabel", { n: streak })}
           color={streakLit ? colors.orange : colors.neutral400}
         />
         <Stat
@@ -270,14 +274,16 @@ function Stat({
   icon,
   value,
   color,
+  label,
 }: {
   icon: React.ReactNode;
   value: number;
+  label?: string;
   color: string;
 }) {
   const styles = useStyles();
   return (
-    <View style={styles.stat}>
+    <View style={styles.stat} accessible={label !== undefined} accessibilityLabel={label}>
       {icon}
       <Text style={[styles.statValue, { color }]} maxFontSizeMultiplier={1.2}>
         {value}

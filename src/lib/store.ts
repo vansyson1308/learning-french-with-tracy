@@ -11,10 +11,13 @@ import {
 } from "./assessment/types";
 import { forgetOtherCourses } from "./bridge/other-courses";
 import { defaultCourseId } from "./course-profile";
-import { addDays, dayString, localWeek } from "./dates";
+import { dayString, localWeek } from "./dates";
 import { serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
 import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
+import { FSRS_W } from "./learning/fsrs-defaults";
+import { cardHistories, type FitResult } from "./learning/fsrs-fit";
+import { isMemoryFit, memoryFitOf, replan, runFit, type MemoryFit, type MemoryFits } from "./learning/memory-fit";
 import type { PrimerPassedRecord } from "./learning/primer-progress";
 import type { ReadingAidSettings } from "./learning/reading-aid";
 import { applyEvidence } from "./learning/engine";
@@ -26,6 +29,7 @@ import type { FsrsCardState } from "./learning/scheduler";
 import {
   bootstrapLearner,
   flushLearnerWrites,
+  loadWholeLearner,
   loadCourseLearnerSlice,
   mergeCourseSlice,
   recordLearnerDelta,
@@ -38,6 +42,7 @@ import {
   type UiLanguagePreference,
 } from "./persistence/migrations";
 import { isDue, reviewWord, type SrsEntry } from "./srs";
+import { streakAfterToday, streakStatus } from "./streak";
 
 export const XP_PER_LESSON = 15;
 export const XP_PERFECT_BONUS = 5;
@@ -114,6 +119,8 @@ type ProgressState = {
   primerPassed: PrimerPassedRecord;
   /** P5h (v11): Today offers a few reviews of the other language. */
   keepWarm: boolean;
+  /** P5a (v12): the review schedule fitted to the learner, per TARGET language; absent key = the default schedule. */
+  memoryFits: MemoryFits;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -194,6 +201,14 @@ type ProgressState = {
    */
   markPrimerPassed: (courseId: string) => void;
   setKeepWarm: (on: boolean) => void;
+  /**
+   * P5a: fit the schedule of a course's language to the whole stored review history. Only ever called from the Profile
+   * screen, and it rejects, changing nothing, when
+   * an answer, an undo or a restore came in while it worked. Reviews already planned keep their dates.
+   */
+  fitMemory: (courseId: string) => Promise<FitResult>;
+  /** Back to the default schedule for a course's language; reviews that it would ask sooner move to that day. */
+  resetMemoryFit: (courseId: string) => Promise<void>;
   finishOnboarding: (courseId: string, goal: number) => void;
   /** Commit the pending learner-store buffer (one transaction); safe when empty. */
   flushLearner: () => Promise<void>;
@@ -225,6 +240,34 @@ export function assessmentFor(
   return a;
 }
 
+const checkedFits = new WeakMap<object, boolean>();
+
+/** The fit in use for a course's language; undefined = the default schedule, also when the stored entry is broken. */
+export function memoryFitFor(state: Pick<ProgressState, "memoryFits">, courseId: string): MemoryFit | undefined {
+  const fit: unknown = state.memoryFits?.[targetCodeOfCourse(courseId)];
+  if (typeof fit !== "object" || fit === null) return undefined;
+  if (!checkedFits.has(fit)) checkedFits.set(fit, isMemoryFit(fit));
+  return checkedFits.get(fit) ? (fit as MemoryFit) : undefined;
+}
+
+export function memoryWeightsFor(state: Pick<ProgressState, "memoryFits">, courseId: string): readonly number[] | undefined {
+  return memoryFitFor(state, courseId)?.w;
+}
+
+/** Cards of one language written over the ones in memory, wherever they are loaded, and into the learner store. */
+function withCards(state: ProgressState, target: string, cards: Record<string, FsrsCardState>): Pick<ProgressState, "courses"> {
+  recordLearnerDelta({ cardUpserts: Object.entries(cards).map(([cardKey, card]) => ({ courseId: target, cardKey, card })), logAppends: [], logRemovals: [] });
+  return {
+    courses: Object.fromEntries(
+      Object.entries(state.courses).map(([id, course]) => {
+        if (targetCodeOfCourse(id) !== target || !course.cards) return [id, course];
+        const held = Object.keys(course.cards).filter((key) => cards[key]);
+        return [id, { ...course, cards: { ...course.cards, ...Object.fromEntries(held.map((key) => [key, cards[key]!])) } }];
+      })
+    ),
+  };
+}
+
 function bumpDailyXp(state: ProgressState, amount: number, today: string) {
   const dailyXp = state.dailyXpDay === today ? state.dailyXp + amount : amount;
   return { dailyXp, dailyXpDay: today };
@@ -232,15 +275,7 @@ function bumpDailyXp(state: ProgressState, amount: number, today: string) {
 
 /** Streak/day fields shared by lesson completion, replays and practice. */
 function activityBase(state: ProgressState, now: Date) {
-  const today = dayString(now);
-  const yesterday = dayString(addDays(now, -1));
-  const streak =
-    state.lastActiveDay === today
-      ? state.streak
-      : state.lastActiveDay === yesterday
-        ? state.streak + 1
-        : 1;
-  return { today, streak };
+  return { today: dayString(now), streak: streakAfterToday(state, now) };
 }
 
 function pruneDays(days: Record<string, DayActivity>) {
@@ -309,6 +344,7 @@ export const useProgress = create<ProgressState>()(
       readingAid: {},
       primerPassed: {},
       keepWarm: KEEP_WARM_DEFAULT,
+      memoryFits: {},
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -487,6 +523,7 @@ export const useProgress = create<ProgressState>()(
             reviewLog: state.reviewLog,
             ev,
             now: Date.now(),
+            weights: memoryWeightsFor(state, courseId),
           });
           mutated = out.mutated;
           // The delta the learner store must eventually commit: the log entry
@@ -561,6 +598,40 @@ export const useProgress = create<ProgressState>()(
       setReadingAid: (courseId, on) => set((s) => ({ readingAid: { ...s.readingAid, [courseId]: on } })),
       markPrimerPassed: (courseId) => set((s) => ({ primerPassed: { ...s.primerPassed, [courseId]: true } })),
       setKeepWarm: (on) => set({ keepWarm: on }),
+      fitMemory: async (courseId) => {
+        const target = targetCodeOfCourse(courseId);
+        const before = get().reviewLog;
+        const learner = await loadWholeLearner();
+        const histories = cardHistories(learner.reviewLog, (id) => targetCodeOfCourse(id) === target);
+        const result = await runFit([...histories.values()]);
+        if (result.kind === "too_few") return result;
+        if (result.kind === "keep_defaults") {
+          if (memoryFitFor(get(), courseId)) await get().resetMemoryFit(courseId);
+          return result;
+        }
+        if (get().reviewLog !== before) throw new Error("the review log changed while the fit was working");
+        set((s) => ({
+          ...withCards(s, target, replan(learner.cards[target] ?? {}, histories, result.w, false)),
+          memoryFits: { ...s.memoryFits, [target]: memoryFitOf(result, Date.now()) },
+        }));
+        return result;
+      },
+      resetMemoryFit: async (courseId) => {
+        const target = targetCodeOfCourse(courseId);
+        set((s) => {
+          const { [target]: _old, ...others } = s.memoryFits;
+          return { memoryFits: others };
+        });
+        // An answer that comes in meanwhile is already on the default schedule: read again with it.
+        for (let tries = 0; tries < 5; tries++) {
+          const before = get().reviewLog;
+          const learner = await loadWholeLearner();
+          if (get().reviewLog !== before) continue;
+          const histories = cardHistories(learner.reviewLog, (id) => targetCodeOfCourse(id) === target);
+          set((s) => withCards(s, target, replan(learner.cards[target] ?? {}, histories, FSRS_W, true)));
+          return;
+        }
+      },
 
       finishOnboarding: (courseId, goal) => {
         set({ activeCourseId: courseId, dailyGoal: goal, onboardingDone: true });
@@ -695,18 +766,15 @@ export function dailyXpToday(state: Pick<ProgressState, "dailyXp" | "dailyXpDay"
 }
 
 /**
- * The streak as it should be displayed *now*: the stored value goes stale if a
- * full day was missed (it's only recomputed on lesson completion).
+ * The streak as it should be displayed *now*: 0 while a longer pause rests it (two days off a week are free, see
+ * streak.ts); the stored value is only recomputed when the learner practises.
  */
 export function currentStreak(
-  state: Pick<ProgressState, "streak" | "lastActiveDay">,
+  state: Pick<ProgressState, "streak" | "lastActiveDay" | "activeDays">,
   now = new Date()
 ) {
-  const today = dayString(now);
-  const yesterday = dayString(addDays(now, -1));
-  return state.lastActiveDay === today || state.lastActiveDay === yesterday
-    ? state.streak
-    : 0;
+  const status = streakStatus(state, now);
+  return status.kind === "running" ? status.days : 0;
 }
 
 /** True once a lesson or practice session finished today (lights the flame). */

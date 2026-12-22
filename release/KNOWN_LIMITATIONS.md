@@ -442,6 +442,14 @@ itself.
 - French and German audio comes from voices whose whole lineage passes the licence allowlist (`release/AUDIO_PROVENANCE_FINAL.md`). German and the French second voice use Parler-TTS, whose speech some listeners find less natural than the Piper voices it replaced; the clips passed the technical QA and the ASR audit, but nobody has listened to them on a phone yet.
 - Korean and Chinese have no bundled audio: MeloTTS declares no training data. `ko-en` and `zh-en` use the device voice. Korean has no clean voice in the pipeline today.
 
+## Review schedule made visible (P5a, 2026-12-22)
+- Estimated recall, "Word memory" and the seven-day forecast come from the scheduler's model of single words. They were not checked against what learners remember outside the app, and they say nothing about a language level.
+- A schedule fitted to the learner needs 400 reviews made a day or more after the one before. It is kept only when it predicts the latest reviews better than the default; for many learners it will not, and the app then says that it keeps the default.
+- A review with four choices can be right by guessing, and the scheduler has no term for that: estimates of recall run a little high, and a fit can only move the schedule within about twice the default gaps.
+- On the web tier the fit reads the whole review log from one JSON document; on a phone it reads it from SQLite.
+- There are no reminders. The evidence allows only a time the learner sets (E40), and that needs a notification library and an Android permission: the owner decides (`plan/OWNER-FINAL-CHECKLIST.md`).
+- The daily goal is counted in XP (about one point an answered item), not in minutes.
+
 ## Language bridge (P5h, 2026-12-22)
 - The word links (Hán-Việt, and English for the European courses) were written and reviewed by AI only; an independent audit of 220 links found 2 with a serious error (0.9 %).
 - The app does not say that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`).

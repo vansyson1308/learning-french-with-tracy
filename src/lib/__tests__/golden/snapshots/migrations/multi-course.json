@@ -45,10 +45,11 @@
         "dailyNewWords",
         "readingAid",
         "primerPassed",
-        "keepWarm"
+        "keepWarm",
+        "memoryFits"
       ]
     },
-    "persistVersion": 11
+    "persistVersion": 12
   },
   "fromVersion": 0,
   "invariants": [],
@@ -176,6 +177,7 @@
     "dailyXpDay": "2026-01-08",
     "keepWarm": true,
     "lastActiveDay": "2026-01-08",
+    "memoryFits": {},
     "onboardingDone": true,
     "primerPassed": {},
     "readingAid": {},
@@ -315,6 +317,7 @@
       "dailyXpDay": "2026-01-08",
       "keepWarm": true,
       "lastActiveDay": "2026-01-08",
+      "memoryFits": {},
       "onboardingDone": true,
       "primerPassed": {},
       "readingAid": {},
@@ -323,5 +326,5 @@
       "uiLanguage": "system"
     }
   },
-  "toVersion": 11
+  "toVersion": 12
 }

@@ -1605,6 +1605,13 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
 
+## 2026-12-22 — P5a: persist v12 adds memoryFits (the fitted review schedule per language); scheduling outputs with the default weights are unchanged
+
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
 ## 2026-12-22 — P5h: the independent audit of the word links (12 findings)
 
 - compile: changed  src/content/bridge/de.json
@@ -1733,6 +1740,9 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: missing  lexicon-db:es-en:es-en-lexicon-v3-331e4292c6bb6e25.db
 - compile: missing  lexicon-db:es:es-lexicon-v3-5fde8895e73ea664.db
 
+## 2026-12-22 — memory: merge of ko-vi and the bridge; default scheduling unchanged
+
+- no golden changed (manifest and snapshots identical)
 ## 2026-12-22 — bridge: refuter findings (tone rules state their condition, near pairs need one part of speech, source registered)
 
 - compile: changed  ATTRIBUTIONS.md
@@ -1743,3 +1753,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/bridge/it.json
 - compile: changed  src/content/bridge/ja.json
 - compile: changed  src/content/bridge/zh.json
+
+## 2026-12-22 — memory: merge of the bridge after its review
+
+- no golden changed (manifest and snapshots identical)

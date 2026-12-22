@@ -7,13 +7,14 @@ import { heldElsewhere } from "../bridge/other-courses";
 import { listenWordClipIndex } from "../reception/content";
 import { speakExerciseIndex } from "../speech/content";
 import { assessmentFor, useProgress } from "../store";
+import { returning } from "../streak";
 import type { Pack } from "../types";
 
 import { dailyWordCandidates, syllabusWords } from "./daily-words";
 import { composeTodayFromSnapshot, type TodayPlan, type TodayPreset } from "./today";
 
 export function todayPlanOf(
-  state: Pick<ReturnType<typeof useProgress.getState>, "activeCourseId" | "courses" | "assessmentByTarget" | "dailyNewWords">,
+  state: Pick<ReturnType<typeof useProgress.getState>, "activeCourseId" | "courses" | "assessmentByTarget" | "dailyNewWords" | "lastActiveDay" | "activeDays">,
   pack: Pack,
   options: { preset: TodayPreset; speak: boolean }
 ): TodayPlan {
@@ -27,6 +28,8 @@ export function todayPlanOf(
     completedLessons,
     cards: course?.cards,
     preset: options.preset,
+    // P5a: after a pause the short session is the small way back.
+    comeback: options.preset === "short" && returning(state, new Date()) === "back",
     placementFloor,
     listenClips: listenWordClipIndex(courseId),
     // "Can't speak now" (P8 §17): a fully silent session; the due speak cards stay honestly in the backlog.

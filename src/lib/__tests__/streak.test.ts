@@ -1,120 +1,111 @@
+/** P5a: two days off a week never end a streak; a longer pause rests it. Run in five timezones by CI. */
 import { describe, expect, test } from "bun:test";
 
-import {
-  addDays,
-  dayString,
-  grandfatherLastActiveDay,
-  grandfatherTodayField,
-  localWeek,
-  utcDayString,
-} from "../dates";
-import { currentStreak } from "../store";
+import { addDays, dayString } from "../dates";
+import { daysAway, daysPractised, returning, streakAfterToday, streakStatus, type StreakState } from "../streak";
 
-describe("local day math", () => {
-  test("dayString uses the local calendar day", () => {
-    expect(dayString(new Date(2026, 0, 15, 23, 30))).toBe("2026-01-15");
-    expect(dayString(new Date(2026, 0, 15, 0, 10))).toBe("2026-01-15");
-    expect(dayString(new Date(2026, 8, 5, 12))).toBe("2026-09-05");
+// Monday 2 March 2026, local evening; the weeks after it hold the spring clock changes of the US, Europe and Chile.
+const MONDAY = new Date(2026, 2, 2, 21, 30);
+const at = (n: number) => addDays(MONDAY, n);
+
+/** Practise on these day numbers (0 = that Monday) through the real rule. */
+function practise(days: number[], start: StreakState = { streak: 0, lastActiveDay: null, activeDays: {} }): StreakState {
+  return days.reduce<StreakState>((s, n) => {
+    const day = dayString(at(n));
+    return { streak: streakAfterToday(s, at(n)), lastActiveDay: day, activeDays: { ...s.activeDays, [day]: { lessons: 1 } } };
+  }, start);
+}
+
+describe("coming back", () => {
+  test("three days off or more is a pause; it settles for a week after the first session", () => {
+    const s = practise([0, 1]);
+    expect(returning(s, at(1))).toBeNull();
+    expect(returning(s, at(4))).toBeNull(); // two days off
+    expect(returning(s, at(5))).toBe("back"); // three
+    expect(returning(s, at(90))).toBe("back");
+    const back = practise([5], s);
+    for (const n of [5, 6, 8]) expect(returning(back, at(n))).toBe("settling");
+    expect(returning(practise([6, 7, 8, 9, 10, 11, 12], back), at(12))).toBeNull();
   });
 
-  test("addDays crosses month boundaries on the calendar", () => {
-    expect(dayString(addDays(new Date(2026, 2, 1, 12), -1))).toBe("2026-02-28");
-    expect(dayString(addDays(new Date(2026, 11, 31, 12), 1))).toBe("2027-01-01");
+  test("somebody who never practised, or has just begun, is not coming back", () => {
+    expect(returning({ lastActiveDay: null, activeDays: {} }, at(0))).toBeNull();
+    expect(returning(practise([0]), at(0))).toBeNull();
   });
 
-  test("localWeek: 7 consecutive local days ending today, weekdays consistent", () => {
-    const now = new Date(2026, 5, 15, 9, 0);
-    const week = localWeek(now);
-    expect(week).toHaveLength(7);
-    expect(week[6].isToday).toBe(true);
-    expect(week[6].day).toBe(dayString(now));
-    for (let i = 0; i < 7; i++) {
-      const date = addDays(now, -(6 - i));
-      expect(week[i].day).toBe(dayString(date));
-      expect(week[i].weekday).toBe(
-        ["S", "M", "T", "W", "T", "F", "S"][date.getDay()]
-      );
-    }
-  });
-});
-
-describe("UTC→local grandfathering", () => {
-  const now = new Date(2026, 7, 27, 10, 0); // local morning
-
-  test("UTC-today and local-today both map to local-today", () => {
-    expect(grandfatherLastActiveDay(utcDayString(now), now)).toBe(dayString(now));
-    expect(grandfatherLastActiveDay(dayString(now), now)).toBe(dayString(now));
-  });
-
-  test("UTC-yesterday and local-yesterday both map to local-yesterday", () => {
-    const utcYesterday = utcDayString(new Date(now.getTime() - 86_400_000));
-    const localYesterday = dayString(addDays(now, -1));
-    expect(grandfatherLastActiveDay(utcYesterday, now)).toBe(localYesterday);
-    // Stored v0 days were written under UTC semantics, so a stored value is
-    // read as a UTC day first. Far east of UTC (e.g. UTC+14 at 10:00 local)
-    // the UTC-today string IS the local-yesterday string; the UTC reading
-    // wins and maps to local-today — the learner keeps the streak either
-    // way and is never double-credited (Phase 10 extreme-timezone lane).
-    const ambiguous = localYesterday === utcDayString(now);
-    expect(grandfatherLastActiveDay(localYesterday, now)).toBe(
-      ambiguous ? dayString(now) : localYesterday
-    );
-  });
-
-  test("lapsed and null values are untouched", () => {
-    expect(grandfatherLastActiveDay("2020-05-05", now)).toBe("2020-05-05");
-    expect(grandfatherLastActiveDay(null, now)).toBeNull();
-  });
-
-  test("dailyXpDay: only a live 'today' is rewritten", () => {
-    expect(grandfatherTodayField(utcDayString(now), now)).toBe(dayString(now));
-    expect(grandfatherTodayField("2020-05-05", now)).toBe("2020-05-05");
-    expect(grandfatherTodayField(null, now)).toBeNull();
-  });
-
-  test("a live streak survives the update whichever way the offset points", () => {
-    // A user whose LAST activity was graded by the OLD (UTC) code at various
-    // moments around midnight: after grandfathering, currentStreak must not
-    // drop to 0. Run under differing TZ in CI to exercise both offset signs.
-    const moments = [
-      new Date(2026, 7, 26, 23, 30), // late local yesterday
-      new Date(2026, 7, 27, 0, 30), // early local today
-      new Date(2026, 7, 27, 9, 0), // this local morning
-    ];
-    for (const m of moments) {
-      const storedByOldCode = utcDayString(m);
-      const migrated = grandfatherLastActiveDay(storedByOldCode, now);
-      expect(
-        currentStreak({ streak: 5, lastActiveDay: migrated }, now)
-      ).toBe(5);
-    }
+  test("days practised in the last 30, today included", () => {
+    const s = practise([0, 1, 2, 29, 30]);
+    expect(daysPractised(s, at(30))).toBe(4); // day 0 is 31 days back
+    expect(daysPractised(s, at(29))).toBe(4);
+    expect(daysPractised(s, at(200))).toBe(0);
   });
 });
 
-describe("currentStreak display semantics (local days)", () => {
-  const now = new Date(2026, 7, 27, 10, 0);
-
-  test("active today or yesterday shows the stored streak, else 0", () => {
-    expect(currentStreak({ streak: 4, lastActiveDay: dayString(now) }, now)).toBe(4);
-    expect(
-      currentStreak({ streak: 4, lastActiveDay: dayString(addDays(now, -1)) }, now)
-    ).toBe(4);
-    expect(
-      currentStreak({ streak: 4, lastActiveDay: dayString(addDays(now, -2)) }, now)
-    ).toBe(0);
-    expect(currentStreak({ streak: 4, lastActiveDay: null }, now)).toBe(0);
+describe("gentle streak", () => {
+  test("every day counts once, however often one practises", () => {
+    expect(practise([0, 1, 2]).streak).toBe(3);
+    expect(practise([0, 0, 1, 1]).streak).toBe(2);
   });
 
-  test("streak day flips at local midnight", () => {
-    const lateNight = new Date(2026, 7, 27, 23, 59);
-    const nextMorning = new Date(2026, 7, 28, 0, 1);
-    const day = dayString(lateNight);
-    expect(currentStreak({ streak: 3, lastActiveDay: day }, lateNight)).toBe(3);
-    // One minute later it's "yesterday" — still alive.
-    expect(currentStreak({ streak: 3, lastActiveDay: day }, nextMorning)).toBe(3);
-    // A full day later it lapses.
-    expect(
-      currentStreak({ streak: 3, lastActiveDay: day }, addDays(nextMorning, 1))
-    ).toBe(0);
+  test("two days off in a week are free, together or apart", () => {
+    expect(practise([0, 3, 4]).streak).toBe(3);
+    expect(practise([0, 2, 4]).streak).toBe(3);
   });
+
+  test("a third day off in the same week ends the run", () => {
+    expect(practise([0, 2, 4, 6]).streak).toBe(1);
+    expect(practise([0, 4]).streak).toBe(1);
+  });
+
+  test("each week has its own two days: a weekend and the next Monday and Tuesday", () => {
+    // Friday (4), then Wednesday (9): Saturday and Sunday off, Monday and Tuesday off.
+    expect(practise([0, 1, 2, 3, 4, 9]).streak).toBe(6);
+    expect(practise([0, 1, 2, 3, 4, 10]).streak).toBe(1);
+  });
+
+  test("days before the run began are not days off", () => {
+    // The first session ever on a Friday: Saturday and Sunday are still free.
+    const s = practise([4]);
+    expect(streakStatus(s, at(4))).toEqual({ kind: "running", days: 1, doneToday: true, restLeft: 2 });
+    expect(streakStatus(s, at(7)).kind).toBe("running");
+  });
+
+  test("a run that broke inside the week starts with its two days again", () => {
+    // Monday, then Friday (three days off: a new run), then Sunday.
+    expect(practise([0, 4, 6]).streak).toBe(2);
+  });
+
+  test("what the screen says while away: running, days left, then resting with the run kept", () => {
+    const s = practise([0, 1, 2]);
+    expect(streakStatus(s, at(3))).toEqual({ kind: "running", days: 3, doneToday: false, restLeft: 2 });
+    expect(streakStatus(s, at(4))).toEqual({ kind: "running", days: 3, doneToday: false, restLeft: 1 });
+    expect(streakStatus(s, at(5))).toEqual({ kind: "running", days: 3, doneToday: false, restLeft: 0 });
+    expect(streakStatus(s, at(6))).toEqual({ kind: "resting", days: 3 });
+    expect(streakStatus(s, at(300))).toEqual({ kind: "resting", days: 3 });
+  });
+
+  test("a long run is not cut by history that was pruned", () => {
+    const s = { streak: 200, lastActiveDay: dayString(at(8)), activeDays: { [dayString(at(7))]: { sessions: 1 }, [dayString(at(8))]: { lessons: 1 } } };
+    expect(streakAfterToday(s, at(9))).toBe(201);
+  });
+
+  test("a clock set back changes nothing; nobody yet has nothing", () => {
+    const s = practise([0, 1, 2]);
+    expect(streakAfterToday(s, at(1))).toBe(3);
+    expect(streakStatus({ streak: 0, lastActiveDay: null, activeDays: {} }, at(0))).toEqual({ kind: "none" });
+  });
+
+  test("no clock change moves a day, all year", () => {
+    let s = practise([0]);
+    for (let n = 1; n < 365; n++) s = practise([n], s);
+    expect(s.streak).toBe(365);
+    expect(daysAway(s.lastActiveDay, at(367))).toBe(3);
+    expect(daysAway(null, at(0))).toBeNull();
+  });
+});
+
+test("a day history that does not add up never gives fewer than no days off", () => {
+  const saturday = dayString(at(5));
+  const status = streakStatus({ streak: 10, lastActiveDay: saturday, activeDays: { [saturday]: { lessons: 1 } } }, at(5));
+  expect(status).toMatchObject({ kind: "running", restLeft: 0 });
 });

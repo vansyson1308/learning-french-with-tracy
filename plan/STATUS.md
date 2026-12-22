@@ -1,5 +1,13 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P5a lịch ôn nhìn thấy được (22/12/2026): xong, PR từ `phase-5/fsrs-visible`.** Người học thấy vì sao một từ được hỏi và khi nào nó trở lại.
+> - Tab Luyện tập có dự báo 7 ngày tới. Hồ sơ xếp từ theo bốn mức nhớ.
+> - Đủ 400 lượt ôn thì người học bấm nút để app tính lịch riêng từ lịch sử của họ, ngay trên máy. App chỉ dùng lịch riêng khi nó đoán đúng hơn lịch chung, và quay lại lịch chung được.
+> - Nghỉ hơn ba ngày thì phiên đầu chỉ khoảng 5 phút. Chuỗi ngày cho nghỉ hai ngày mỗi tuần, không còn chữ "mất chuỗi".
+> - Người phản biện tìm ra một lỗi nặng: bản đầu có thể đẩy một từ đi xa cả năm sau ba lần trả lời đúng. Đã sửa, giờ khoảng cách không quá chừng gấp đôi lịch chung.
+> - Chưa có nhắc học, vì cần thêm quyền Android: chờ anh quyết trong checklist. Chưa thử trên điện thoại thật.
+> - Báo cáo: `plan/reports/P5a.md`.
+
 > **P5h cầu ngôn ngữ (22/12/2026): xong, PR từ `phase-5/language-bridge`.** Trước khi dạy một từ mới, app cho người học đoán nghĩa từ vốn Hán-Việt hoặc tiếng Anh sẵn có.
 > - 1.296 liên hệ giữa từ của 7 khoá và từ người học đã biết; 294 "bạn giả" được cảnh báo riêng.
 > - Quy tắc âm (ví dụ "-t cuối Hán-Việt thường thành ㄹ") luôn kèm số đếm thật trong khoá.

@@ -52,6 +52,15 @@ export const TODAY_PRESETS: Record<
   long: { minutes: 15, review: 15, newItems: 8, mixed: 8 },
 };
 
+/**
+ * P5a: the first session after a pause. About five minutes, reviews only. With more words waiting than fit, those the
+ * learner most likely still knows come first: they can be kept with one look, while a forgotten word loses nothing
+ * more by waiting its turn.
+ */
+export const COMEBACK_BUDGET = { minutes: 5, review: 10, newItems: 0, mixed: 3 };
+/** With fewer due words than this there is nothing to come back to: an ordinary short session. */
+export const COMEBACK_MIN_DUE = 5;
+
 /** Calibration constant for the honest duration estimate (§31). */
 export const TODAY_STEP_SECONDS = 20;
 
@@ -64,6 +73,8 @@ export type TodayPlanInput = {
   completedLessons: Record<string, true>;
   cards: Record<string, FsrsCardState> | undefined;
   preset: TodayPreset;
+  /** P5a: the first session after a pause (see COMEBACK_BUDGET). Omitted = the plan as before. */
+  comeback?: boolean;
   seed: number;
   now: number;
   /**
@@ -107,6 +118,8 @@ export type TodayPlanInput = {
 };
 
 export type TodayPlan = {
+  /** P5a: this is the small first session after a pause. */
+  comeback?: true;
   steps: SessionStep[];
   /** Warm-up reviews included in this session (listening included). */
   reviewCount: number;
@@ -264,6 +277,7 @@ export function composeTodayFromSnapshot(args: {
   completedLessons: Record<string, true>;
   cards: Record<string, FsrsCardState> | undefined;
   preset: TodayPreset;
+  comeback?: boolean;
   placementFloor?: number;
   listenClips?: Record<string, string>;
   speakExercises?: Record<string, SpeakProductionExercise>;
@@ -297,6 +311,7 @@ export function composeTodayFromSnapshot(args: {
     bridge: args.bridge,
     heldElsewhere: args.heldElsewhere,
     preset: args.preset,
+    comeback: args.comeback,
     seed,
     now,
     placementFloor: args.placementFloor,
@@ -349,7 +364,6 @@ function predictorFor(input: TodayPlanInput, pool: DistractorPool): (item: Item)
 }
 
 function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan {
-  const budgets = TODAY_PRESETS[input.preset];
   const rng = seededRng(input.seed);
   const packPool = packWords(input.pack);
   // Syllabus lexemes (P3e) render daily-word cards and widen distractors;
@@ -363,6 +377,14 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
   // its lexicon metadata once (D-15 §7 — a C2 syllabus is ~12,000 words).
   const pool = prepareDistractorPool(input.courseId, words);
   const steps: SessionStep[] = [];
+  // Only words that can be asked count: a small session of none would be an empty one.
+  const idOf = (key: string) => key.slice(0, key.lastIndexOf("|"));
+  const askable =
+    queues.recognize.filter((d) => wordBySurface.has(d.surface)).length +
+    queues.listen.filter((d) => input.listenClips?.[idOf(d.key)] !== undefined && wordBySurface.has(d.surface)).length +
+    queues.speak.filter((d) => input.speakExercises?.[idOf(d.key)] !== undefined).length;
+  const comeback = input.comeback === true && askable >= COMEBACK_MIN_DUE;
+  const budgets = comeback ? COMEBACK_BUDGET : TODAY_PRESETS[input.preset];
 
   // ---- 1. WARM-UP: most at-risk due cards, capped by budget only --------
   // Listening takes a BOUNDED share (≤ a third, P7 §135): reading recall
@@ -398,7 +420,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
     speakPicks.push({ itemId, exercise: { ...exercise, id: `today-speak-${itemId}` } });
   }
 
-  const dueQueue = queues.recognize;
+  const dueQueue = comeback ? [...queues.recognize].reverse() : queues.recognize;
   const warmupItems: Item[] = [];
   for (const due of dueQueue) {
     if (warmupItems.length + listenItems.length + speakPicks.length >= budgets.review) break;
@@ -485,7 +507,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
   }
   // P3e daily new words: after the frontier's own words, up to the learner's
   // daily number, never a word already carded or already taught above.
-  const dailyLimit = Math.max(0, Math.min(15, Math.round(input.dailyNewWords ?? 0)));
+  const dailyLimit = Math.max(0, Math.min(15, Math.round(comeback ? 0 : (input.dailyNewWords ?? 0))));
   const dailyItems: Item[] = [];
   for (const candidate of input.dailyWords ?? []) {
     if (dailyItems.length >= dailyLimit) break;
@@ -614,6 +636,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
 
   return {
     steps,
+    ...(comeback ? { comeback } : {}),
     reviewCount,
     listenCount,
     speakCount,
