@@ -4,9 +4,14 @@
 # 2026-10-28: the German lexicon ETL sat 2 h 49 min in one download
 # (downloads.tatoeba.org trickled bytes, so the "no data for 120 s" guard never
 # fired). Every transfer now aborts when it stays under 50 kB/s for 2 min,
-# retries 5 times resuming the partial file, and prints a progress line every
-# 30 s so a slow transfer is visible in the log. The calling step carries a
-# `timeout-minutes` as the last bound (scripts/__tests__/workflow-hygiene.test.ts).
+# retries 5 times, and prints a progress line every 30 s so a slow transfer is
+# visible in the log. The calling step carries a `timeout-minutes` as the last
+# bound (scripts/__tests__/workflow-hygiene.test.ts).
+#
+# It resumes only from a .part file that was there when it STARTED: curl (8.5)
+# cuts the file back to that size before each of its own retries, so a drop in
+# the middle repeats everything this call fetched. Fine for files of a few
+# hundred MB; use scripts/ci/fetch-large.sh for gigabytes.
 #
 # Usage: scripts/ci/fetch.sh <url> <out>
 #   FETCH_SPEED_LIMIT (bytes/s, default 50000) lowers the floor for a host
