@@ -1,0 +1,4267 @@
+{
+  "language": "ko",
+  "contrasts": [
+    {
+      "id": "ko.laryngeal",
+      "name": "Âm thường, âm căng, âm bật hơi",
+      "categories": [
+        {
+          "id": "plain",
+          "label": "âm thường"
+        },
+        {
+          "id": "tense",
+          "label": "âm căng"
+        },
+        {
+          "id": "aspirated",
+          "label": "âm bật hơi"
+        }
+      ],
+      "explain": {
+        "intro": "Tiếng Hàn chia ㄱ ㄷ ㅂ ㅈ thành ba loại: thường, căng và bật hơi. Tiếng Việt có âm gần giống loại căng (c, t, ch). Ở loại bật hơi chỉ ㅌ có âm gần giống là th; ㅋ không phải kh, ㅍ không phải ph. Loại thường thì không có âm nào giống hẳn.",
+        "points": [
+          {
+            "category": "plain",
+            "text": "ㄱ ㄷ ㅂ ㅈ: cổ họng thả lỏng, có hơi thoát ra, đôi khi nghe khá rõ. Ở đầu câu hoặc sau chỗ ngắt, giọng bắt đầu thấp rồi mới lên."
+          },
+          {
+            "category": "tense",
+            "text": "ㄲ ㄸ ㅃ ㅉ: cổ họng siết lại, gần như không có hơi, nguyên âm bật ra ngay. ㄸ gần giống t trong \"ta\", ㄲ gần giống c trong \"ca\". Giọng cũng thường bắt đầu cao."
+          },
+          {
+            "category": "aspirated",
+            "text": "ㅋ ㅌ ㅍ ㅊ: hơi bật mạnh, đặt tay trước miệng sẽ thấy gió. ㅌ gần giống th trong \"tha\". Giọng bắt đầu cao."
+          }
+        ],
+        "listenFor": "Nghe hai thứ: có hơi sau phụ âm không, và giọng bắt đầu thấp hay cao. Không có hơi là âm căng. Có hơi mà giọng bắt đầu cao là âm bật hơi. Có hơi mà giọng bắt đầu thấp là âm thường."
+      },
+      "synthetic": false,
+      "probe": {
+        "voices": [
+          "f",
+          "m"
+        ],
+        "questions": 22,
+        "newVoice": 9,
+        "newWord": 19
+      },
+      "clips": [
+        {
+          "key": "ko-02212c03434a56fa",
+          "category": "aspirated",
+          "word": "첫",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v028",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "첫 대회 참가 성적은 쉰 여덟 개 팀 가운데 오십 이 위",
+          "at": {
+            "from": 0.033,
+            "to": 0.083
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-102c7c9af6fa380f",
+          "category": "tense",
+          "word": "또한",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "heldOut": "voice",
+          "sentence": "또한 장인은 북 내부에 야자유를 바른 다음 햇빛에 말리는 경우도 있습니다",
+          "at": {
+            "from": 0.026,
+            "to": 0.061
+          },
+          "durationSec": 5.707
+        },
+        {
+          "key": "ko-124933333bc6517e",
+          "category": "plain",
+          "word": "지면",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v082",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "voice",
+          "sentence": "지면 혹은 방송을 통한 인용 보도시 출처를 밝혀주시기 바랍니다",
+          "at": {
+            "from": 0.031,
+            "to": 0.075
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-14a510469d1ec798",
+          "category": "plain",
+          "word": "대부분은",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "대부분은 복합적인 국제 정치 상황에서 나오는 좌절을 제게 쏟아내는 거다",
+          "at": {
+            "from": 0.03,
+            "to": 0.07
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-169ed748beef7738",
+          "category": "plain",
+          "word": "기회의",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v095",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "기회의 땅 미국에서 그는 어쩌다 그 좋다는 기회를 거머쥐지 못한 것일까",
+          "at": {
+            "from": 0.029,
+            "to": 0.069
+          },
+          "durationSec": 5.106
+        },
+        {
+          "key": "ko-1aa28763a035393b",
+          "category": "plain",
+          "word": "전",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "word",
+          "sentence": "전 세계적으로 젊은 대장암 환자가 늘고 있다고 하는데요",
+          "at": {
+            "from": 0.039,
+            "to": 0.1
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-1cd9bde091c4eae0",
+          "category": "plain",
+          "word": "전",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v070",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "word",
+          "sentence": "전 임신 중이었는데 아이가 더 나은 삶을 살게 해 주고 싶었어요",
+          "at": {
+            "from": 0.037,
+            "to": 0.093
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-1f09e8e8b6a38af1",
+          "category": "tense",
+          "word": "꽃이",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v062",
+          "sex": "f",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "꽃이 다양한 방법으로 곤충들에게 그 점을 알려 줍니다",
+          "at": {
+            "from": 0.032,
+            "to": 0.086
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-1fb159490250a512",
+          "category": "aspirated",
+          "word": "특히",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "word",
+          "sentence": "특히 중소형 빌딩은 개인투자자의 전폭적인 지지를 받고 있다",
+          "at": {
+            "from": 0.038,
+            "to": 0.09
+          },
+          "durationSec": 3.906
+        },
+        {
+          "key": "ko-25feef309b35b56b",
+          "category": "tense",
+          "word": "찢긴",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "찢긴 플래카드들과 나무에 매단 리본들도 바람 따라 세차게 펄럭였다",
+          "at": {
+            "from": 0.029,
+            "to": 0.067
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-2676081cbbd83271",
+          "category": "tense",
+          "word": "또",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v108",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "heldOut": "word",
+          "sentence": "또 최근 동생과 방송에서 옛 추억의 장소를 찾았을 당시의 사진이 공개됐다",
+          "at": {
+            "from": 0.026,
+            "to": 0.06
+          },
+          "durationSec": 5.806
+        },
+        {
+          "key": "ko-294dc65bbcde791c",
+          "category": "plain",
+          "word": "반면",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v039",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "반면 이같은 시도가 균등한 교육기회를 박탈한다는 여론도 있다",
+          "at": {
+            "from": 0.033,
+            "to": 0.078
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-2afc5a3e6f0d279a",
+          "category": "tense",
+          "word": "딸기는",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v028",
+          "sex": "f",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "딸기는 햇볕이 적게 들어 크기가 작고 맛이 떨어져 농가 수입은 감소하고 있다",
+          "at": {
+            "from": 0.026,
+            "to": 0.06
+          },
+          "durationSec": 5.806
+        },
+        {
+          "key": "ko-2c0991d71915736d",
+          "category": "aspirated",
+          "word": "택배",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "택배 기사 음식점 종업원 등 일자리를 찾아다녔지만 가는 곳마다 거절당했지",
+          "at": {
+            "from": 0.029,
+            "to": 0.067
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-300a301b3210446f",
+          "category": "aspirated",
+          "word": "컨테이너",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v028",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "컨테이너 박스 같은 공간을 내주는 곳도 여러 곳이 있다",
+          "at": {
+            "from": 0.038,
+            "to": 0.09
+          },
+          "durationSec": 3.906
+        },
+        {
+          "key": "ko-3a75edb2beba8418",
+          "category": "aspirated",
+          "word": "팩트와",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v082",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "voice",
+          "sentence": "팩트와 설을 분명히 구분해 말해 달라는 요구가 계속됐다",
+          "at": {
+            "from": 0.036,
+            "to": 0.083
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-45007d76334d6062",
+          "category": "aspirated",
+          "word": "키가",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v062",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "키가 작아지는 현상의 원인은 골다공증일 가능성이 높다",
+          "at": {
+            "from": 0.031,
+            "to": 0.071
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-462a4c74b671e443",
+          "category": "plain",
+          "word": "다른",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v039",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "다른 나라보다 비싼 부품값에 공임까지 부풀린다는 불만이 끊임없이 제기된다",
+          "at": {
+            "from": 0.028,
+            "to": 0.065
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-49d0ac6e55036b07",
+          "category": "plain",
+          "word": "대학",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v062",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "대학 이 학년 때 만나 칠 년 연애해 결혼한 아내는 말이 별로 없다",
+          "at": {
+            "from": 0.027,
+            "to": 0.064
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-4c17f6ee371c51c6",
+          "category": "plain",
+          "word": "그래서",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "word",
+          "sentence": "그래서 답답한 심정을 친한 친구에게 털어놓으면서 일이 좀 힘들다고 말합니다",
+          "at": {
+            "from": 0.028,
+            "to": 0.065
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-4fdb545e6f9f32cc",
+          "category": "plain",
+          "word": "국제",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "국제 원유가 뉴스를 접하고 주유소 가격 변화를 보면 얼핏 그렇게 비친다",
+          "at": {
+            "from": 0.035,
+            "to": 0.081
+          },
+          "durationSec": 4.306
+        },
+        {
+          "key": "ko-50337ed608bd78b5",
+          "category": "aspirated",
+          "word": "평소",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v039",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "평소 오전 아홉 시 에서 오후 일곱 시까지 일하면 하루 이 만원 정도를 번다",
+          "at": {
+            "from": 0,
+            "to": 0.051
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-5157e98cd06bd02b",
+          "category": "aspirated",
+          "word": "키가",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v108",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "키가 작아지는 현상의 원인은 골다공증일 가능성이 높다",
+          "at": {
+            "from": 0.033,
+            "to": 0.076
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-55374dbcb0d3feed",
+          "category": "tense",
+          "word": "짜인",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "heldOut": "word",
+          "sentence": "짜인 생활비 예산을 이번에는 정해진 수입에 맞춰 조정해야 했다",
+          "at": {
+            "from": 0.037,
+            "to": 0.087
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-5567222cd233e9c8",
+          "category": "tense",
+          "word": "따라서",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "따라서 그들은 시기심으로 분개하거나 질투심에 사로잡히지 않습니다",
+          "at": {
+            "from": 0.037,
+            "to": 0.085
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-5ab8cf736e94e285",
+          "category": "plain",
+          "word": "주민센터",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "주민센터 직원이 가본 그의 숙소는 화장실도 없는 허름한 여인숙 단칸방이었다",
+          "at": {
+            "from": 0.028,
+            "to": 0.066
+          },
+          "durationSec": 5.306
+        },
+        {
+          "key": "ko-5b8a1626fddb1628",
+          "category": "tense",
+          "word": "때때로",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "때때로 커다란 소만악어는 주의를 기울이지 않는 사람을 공격하기도 합니다",
+          "at": {
+            "from": 0.026,
+            "to": 0.092
+          },
+          "durationSec": 5.806
+        },
+        {
+          "key": "ko-62296dc6cabb9c36",
+          "category": "plain",
+          "word": "빗물은",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "빗물은 공기와 흙을 통과하면서 탄산을 약간 흡수하게 됩니다",
+          "at": {
+            "from": 0.033,
+            "to": 0.076
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-637440f3bf04d42f",
+          "category": "plain",
+          "word": "과거",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v095",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "word",
+          "sentence": "과거 이천 구 년 이천 십 삼 년 제도 변경때도 비슷한 패턴이 반복됐다",
+          "at": {
+            "from": 0.033,
+            "to": 0.078
+          },
+          "durationSec": 4.506
+        },
+        {
+          "key": "ko-6a577c70eb3ea1af",
+          "category": "aspirated",
+          "word": "패션의",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v039",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "패션의 완성인 손목시계 역시 기동성과 신속성이 요구되는 군대에서 탄생했다",
+          "at": {
+            "from": 0.027,
+            "to": 0.064
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-6d4d45f0d14901f0",
+          "category": "tense",
+          "word": "꽃이",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v108",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "꽃이 다양한 방법으로 곤충들에게 그 점을 알려 줍니다",
+          "at": {
+            "from": 0.037,
+            "to": 0.092
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-793bbd869163e615",
+          "category": "tense",
+          "word": "딸기는",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "딸기는 햇볕이 적게 들어 크기가 작고 맛이 떨어져 농가 수입은 감소하고 있다",
+          "at": {
+            "from": 0.027,
+            "to": 0.062
+          },
+          "durationSec": 5.606
+        },
+        {
+          "key": "ko-81d71c4eb776bdf7",
+          "category": "aspirated",
+          "word": "팩트와",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "word",
+          "sentence": "팩트와 설을 분명히 구분해 말해 달라는 요구가 계속됐다",
+          "at": {
+            "from": 0.037,
+            "to": 0.085
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-84d6c2f34d973159",
+          "category": "aspirated",
+          "word": "첫",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "첫 대회 참가 성적은 쉰 여덟 개 팀 가운데 오십 이 위",
+          "at": {
+            "from": 0.031,
+            "to": 0.073
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-8928793b198a1e7f",
+          "category": "aspirated",
+          "word": "피부의",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v062",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "word",
+          "sentence": "피부의 체형 자체가 바뀌어서 많이 울퉁불퉁 바뀌게 되기도 하죠",
+          "at": {
+            "from": 0.028,
+            "to": 0.065
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-970a78181dd6320d",
+          "category": "aspirated",
+          "word": "최선을",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "voice",
+          "sentence": "최선을 다해서 열심히 해보는 경험은 인생의 기본 자세이자 자산이다",
+          "at": {
+            "from": 0.033,
+            "to": 0.076
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-9979d047a9e2ea4e",
+          "category": "plain",
+          "word": "전",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v108",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "word",
+          "sentence": "전 세계적으로 해마다 약 십 만 명의 아이들이 체외 수정 시술을 통해 태어납니다",
+          "at": {
+            "from": 0.027,
+            "to": 0.066
+          },
+          "durationSec": 5.606
+        },
+        {
+          "key": "ko-9b2c1c5a233fff9a",
+          "category": "tense",
+          "word": "딸기는",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "딸기는 햇볕이 적게 들어 크기가 작고 맛이 떨어져 농가 수입은 감소하고 있다",
+          "at": {
+            "from": 0.027,
+            "to": 0.064
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-9db6e6a0458c4b44",
+          "category": "tense",
+          "word": "때때로",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "때때로 커다란 소만악어는 주의를 기울이지 않는 사람을 공격하기도 합니다",
+          "at": {
+            "from": 0.028,
+            "to": 0.066
+          },
+          "durationSec": 5.306
+        },
+        {
+          "key": "ko-9f8631938060aa47",
+          "category": "plain",
+          "word": "등급이",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v108",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "등급이 올라감에 따라 받은 금액과 혜택은 함께 증가했다",
+          "at": {
+            "from": 0.034,
+            "to": 0.079
+          },
+          "durationSec": 4.407
+        },
+        {
+          "key": "ko-a29d7e6100ab40f4",
+          "category": "aspirated",
+          "word": "특히",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v028",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "word",
+          "sentence": "특히 인터넷에서 젊은 사람의 감정이 크게 움직이고 있다",
+          "at": {
+            "from": 0.037,
+            "to": 0.085
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-a36216ae565d3525",
+          "category": "aspirated",
+          "word": "팀장과",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v070",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "팀장과 조사관 두 명이 매일 백 마흔 여명의 민원인들과 씨름한다",
+          "at": {
+            "from": 0.036,
+            "to": 0.083
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-a654a843d3348a0f",
+          "category": "aspirated",
+          "word": "컨설팅",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v095",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "word",
+          "sentence": "컨설팅 회사를 운영 중인 이 모 씨는 가족들과 열흘간 그리스 산토리니로 떠난다",
+          "at": {
+            "from": 0.028,
+            "to": 0.065
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-a78e9fe94a112824",
+          "category": "tense",
+          "word": "딸기는",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v095",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "딸기는 햇볕이 적게 들어 크기가 작고 맛이 떨어져 농가 수입은 감소하고 있다",
+          "at": {
+            "from": 0.028,
+            "to": 0.066
+          },
+          "durationSec": 5.306
+        },
+        {
+          "key": "ko-af336a892a369ba3",
+          "category": "plain",
+          "word": "그게",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "voice",
+          "sentence": "그게 한 천 육백 억 원이 넘는 것으로 그렇게 알려지고 있습니다",
+          "at": {
+            "from": 0.035,
+            "to": 0.081
+          },
+          "durationSec": 4.306
+        },
+        {
+          "key": "ko-b1c5e0599ff49270",
+          "category": "plain",
+          "word": "다른",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "voice",
+          "sentence": "다른 사람과 비교할 때 얻을 수 있는 유익이 있습니까",
+          "at": {
+            "from": 0.04,
+            "to": 0.094
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-b30811dd3a421a73",
+          "category": "plain",
+          "word": "즉",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v108",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "word",
+          "sentence": "즉 맨스플레인은 이 여자가 이걸 알겠어 라는 편견 섞인 확신에서 비롯된다",
+          "at": {
+            "from": 0.026,
+            "to": 0.09
+          },
+          "durationSec": 5.806
+        },
+        {
+          "key": "ko-b84f31f604230023",
+          "category": "plain",
+          "word": "작년",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v028",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "작년 연구개발센터를 짓기 위해 이천 억원을 주고 샀다",
+          "at": {
+            "from": 0.036,
+            "to": 0.083
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-c486fd7e0de3b0ef",
+          "category": "plain",
+          "word": "전",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "word",
+          "sentence": "전 임신 중이었는데 아이가 더 나은 삶을 살게 해 주고 싶었어요",
+          "at": {
+            "from": 0.032,
+            "to": 0.089
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-cdff86441810b0b9",
+          "category": "aspirated",
+          "word": "처음엔",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v082",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "voice",
+          "sentence": "처음엔 사십 오 억원이라니까 무슨 구린 돈 아니냐고 걱정을 좀 하더구먼",
+          "at": {
+            "from": 0.031,
+            "to": 0.071
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-d31a5b3e8fdd3c93",
+          "category": "aspirated",
+          "word": "키가",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "키가 작아지는 현상의 원인은 골다공증일 가능성이 높다",
+          "at": {
+            "from": 0.037,
+            "to": 0.087
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-da7321947e55db5f",
+          "category": "plain",
+          "word": "그동안",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "그동안 미혼의 고령층은 수가 매우 적고 비중도 아주 작은 것으로 알려졌다",
+          "at": {
+            "from": 0.032,
+            "to": 0.074
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-e0421b32ca9fb263",
+          "category": "tense",
+          "word": "또",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v095",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "heldOut": "word",
+          "sentence": "또 최근 동생과 방송에서 옛 추억의 장소를 찾았을 당시의 사진이 공개됐다",
+          "at": {
+            "from": 0.031,
+            "to": 0.071
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-e248883b13207c09",
+          "category": "plain",
+          "word": "그러나",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "그러나 언제부터인가 강아지들이 점점 이상한 행동을 보이기 시작했다",
+          "at": {
+            "from": 0.028,
+            "to": 0.066
+          },
+          "durationSec": 5.306
+        },
+        {
+          "key": "ko-e4a74c22a2b632c6",
+          "category": "plain",
+          "word": "그게",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v095",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "heldOut": "word",
+          "sentence": "그게 한 천 육백 억 원이 넘는 것으로 그렇게 알려지고 있습니다",
+          "at": {
+            "from": 0.036,
+            "to": 0.083
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-e4a89a3ac10a89b8",
+          "category": "aspirated",
+          "word": "특히",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "word",
+          "sentence": "특히 저는 어떤 말씀 드리고 싶냐하면 이런 얘기 해드리고 싶어요",
+          "at": {
+            "from": 0.043,
+            "to": 0.1
+          },
+          "durationSec": 3.506
+        },
+        {
+          "key": "ko-e4adfcaccedb8bb2",
+          "category": "aspirated",
+          "word": "피곤한",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "sentence": "피곤한 싸움과 적당한 회복 앞에서 크고 작은 반항은 항상 어느 순간 사그라졌다",
+          "at": {
+            "from": 0.028,
+            "to": 0.065
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-e662e221db6172fd",
+          "category": "plain",
+          "word": "그녀가",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "그녀가 사실을 이야기 할 수 있도록 설득하는 것이 중요하다",
+          "at": {
+            "from": 0.048,
+            "to": 0.113
+          },
+          "durationSec": 3.107
+        },
+        {
+          "key": "ko-e71d4cb0cfdc855a",
+          "category": "aspirated",
+          "word": "콘텐츠로",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v082",
+          "sex": "m",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "voice",
+          "sentence": "콘텐츠로 승부했어야 하는데 그렇지 못했다는 자기 반성도 있다",
+          "at": {
+            "from": 0.034,
+            "to": 0.079
+          },
+          "durationSec": 4.407
+        },
+        {
+          "key": "ko-eabecb4ab8e11af5",
+          "category": "aspirated",
+          "word": "콜라도",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "voice",
+          "sentence": "콜라도 편의점에서 산 캔 두 개가 영화관 콜라 컵을 거의 다 채웁니다",
+          "at": {
+            "from": 0.026,
+            "to": 0.061
+          },
+          "durationSec": 5.707
+        },
+        {
+          "key": "ko-ed68434ee19dddd3",
+          "category": "tense",
+          "word": "때때로",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v062",
+          "sex": "f",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "때때로 커다란 소만악어는 주의를 기울이지 않는 사람을 공격하기도 합니다",
+          "at": {
+            "from": 0.025,
+            "to": 0.059
+          },
+          "durationSec": 5.907
+        },
+        {
+          "key": "ko-f1f022a2e000b32c",
+          "category": "tense",
+          "word": "또한",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v039",
+          "sex": "f",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "또한 중국 해관을 통해 한국산 상품이 문제없이 통관되고 있다고 전하기도 했다",
+          "at": {
+            "from": 0.029,
+            "to": 0.069
+          },
+          "durationSec": 5.106
+        },
+        {
+          "key": "ko-f3106a3eb1d2eaf6",
+          "category": "tense",
+          "word": "따라서",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v082",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "heldOut": "voice",
+          "sentence": "따라서 호박은 먼 옛날에 살던 나무의 진이 굳어서 화석처럼 된 것입니다",
+          "at": {
+            "from": 0.028,
+            "to": 0.066
+          },
+          "durationSec": 5.306
+        },
+        {
+          "key": "ko-f3f460c0357ccbea",
+          "category": "tense",
+          "word": "짜인",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v095",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "heldOut": "word",
+          "sentence": "짜인 생활비 예산을 이번에는 정해진 수입에 맞춰 조정해야 했다",
+          "at": {
+            "from": 0.037,
+            "to": 0.087
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-f48e53698ef2aaa5",
+          "category": "aspirated",
+          "word": "컨설팅",
+          "foil": {
+            "category": "tense",
+            "word": "ㄲ ㄸ ㅃ ㅉ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅋ ㅌ ㅍ ㅊ",
+          "heldOut": "word",
+          "sentence": "컨설팅 회사를 운영 중인 이 모 씨는 가족들과 열흘간 그리스 산토리니로 떠난다",
+          "at": {
+            "from": 0.028,
+            "to": 0.065
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-f4f3f5c4fc66b842",
+          "category": "tense",
+          "word": "때때로",
+          "foil": {
+            "category": "plain",
+            "word": "ㄱ ㄷ ㅂ ㅈ",
+            "real": true
+          },
+          "voice": "v108",
+          "sex": "m",
+          "sign": "ㄲ ㄸ ㅃ ㅉ",
+          "sentence": "때때로 커다란 소만악어는 주의를 기울이지 않는 사람을 공격하기도 합니다",
+          "at": {
+            "from": 0.033,
+            "to": 0.076
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-fc130c939c24d105",
+          "category": "plain",
+          "word": "단계적인",
+          "foil": {
+            "category": "aspirated",
+            "word": "ㅋ ㅌ ㅍ ㅊ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㄱ ㄷ ㅂ ㅈ",
+          "sentence": "단계적인 확대 계획을 감안하면 인력 부족부터 해결해야 합니다",
+          "at": {
+            "from": 0.031,
+            "to": 0.073
+          },
+          "durationSec": 4.806
+        }
+      ]
+    },
+    {
+      "id": "ko.s-ss",
+      "name": "ㅅ và ㅆ",
+      "categories": [
+        {
+          "id": "s",
+          "label": "ㅅ thường"
+        },
+        {
+          "id": "ss",
+          "label": "ㅆ căng"
+        }
+      ],
+      "explain": {
+        "intro": "Cả hai đều gần giống x trong \"xa\" của tiếng Việt, nên rất dễ nghe thành một. Trước ㅣ, cả hai đọc hơi giống sh của tiếng Anh. Đây là cặp khó: trong một nghiên cứu với người Việt, luyện nghe giúp được ít ở cặp này.",
+        "points": [
+          {
+            "category": "s",
+            "text": "ㅅ: tiếng xì nhẹ, có chút hơi trước khi nguyên âm bắt đầu. Đầu lưỡi thả lỏng."
+          },
+          {
+            "category": "ss",
+            "text": "ㅆ: tiếng xì mạnh và căng, nguyên âm vào ngay sau đó, không có hơi ở giữa. Cổ họng siết lại."
+          }
+        ],
+        "listenFor": "Nghe chỗ nối giữa tiếng xì và nguyên âm: có chút hơi là ㅅ, vào thẳng nguyên âm là ㅆ. Đừng dựa vào giọng cao hay thấp: ở đầu câu cả hai thường vào cao."
+      },
+      "synthetic": false,
+      "probe": {
+        "voices": [
+          "f",
+          "m"
+        ],
+        "questions": 20,
+        "newVoice": 9,
+        "newWord": 19
+      },
+      "clips": [
+        {
+          "key": "ko-07cca8abb22907db",
+          "category": "s",
+          "word": "산",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㅅ",
+          "heldOut": "word",
+          "sentence": "콜라도 편의점에서 산 캔 두 개가 영화관 콜라 컵을 거의 다 채웁니다",
+          "at": {
+            "from": 0.25,
+            "to": 0.316
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-0e45ee68585e00ff",
+          "category": "s",
+          "word": "상대적인",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v045",
+          "sex": "f",
+          "sign": "ㅅ",
+          "heldOut": "voice",
+          "sentence": "기준이 애매하고 상대적인 개념이 될 수 있을 것 같습니다",
+          "at": {
+            "from": 0.316,
+            "to": 0.37
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-0ed64fe719a59081",
+          "category": "s",
+          "word": "성북구",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "성북구 정릉 이 동 일대를 다니는 마을버스의 첫 배차는 오후 한 시 삼십 분이었다",
+          "at": {
+            "from": 0.027,
+            "to": 0.064
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-11269b2b5d963fc8",
+          "category": "s",
+          "word": "세계",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v047",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "일본 기업의 세계 경쟁력에 대해서도 비판을 멈추지 않았다",
+          "at": {
+            "from": 0.197,
+            "to": 0.245
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-11c9bb891e4c6990",
+          "category": "s",
+          "word": "수많은",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㅅ",
+          "heldOut": "word",
+          "sentence": "누구나 영상을 만들 수 있지만 수많은 구독자를 끌어 모으기는 쉽지 않다",
+          "at": {
+            "from": 0.384,
+            "to": 0.434
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-14a510469d1ec798",
+          "category": "ss",
+          "word": "쏟아내는",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "대부분은 복합적인 국제 정치 상황에서 나오는 좌절을 제게 쏟아내는 거다",
+          "at": {
+            "from": 0.781,
+            "to": 0.821
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-1f2cdd9f493c78cb",
+          "category": "ss",
+          "word": "쓰레기도",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅆ",
+          "sentence": "대문 앞이나 집 근처 보도에 쌓여 있는 쓰레기도 마찬가지일 것입니다",
+          "at": {
+            "from": 0.499,
+            "to": 0.55
+          },
+          "durationSec": 3.906
+        },
+        {
+          "key": "ko-2475f8378e738b65",
+          "category": "ss",
+          "word": "쌓아놓은",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v070",
+          "sex": "f",
+          "sign": "ㅆ",
+          "heldOut": "word",
+          "sentence": "선수 갑판에 쌓아놓은 컨테이너가 무너져 한쪽으로 쏠려 있다",
+          "at": {
+            "from": 0.265,
+            "to": 0.318
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-2b168844e9c5d033",
+          "category": "ss",
+          "word": "쌓여",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v013",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "뇌 조직 일 그램에 수백만 개가 쌓여 있기도 했습니다",
+          "at": {
+            "from": 0.623,
+            "to": 0.677
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-2d5b968ceb997225",
+          "category": "ss",
+          "word": "씨름한다",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅆ",
+          "sentence": "팀장과 조사관 두 명이 매일 백 마흔 여명의 민원인들과 씨름한다",
+          "at": {
+            "from": 0.807,
+            "to": 0.85
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-336d0cfc9f1762a0",
+          "category": "ss",
+          "word": "싸움과",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅆ",
+          "sentence": "피곤한 싸움과 적당한 회복 앞에서 크고 작은 반항은 항상 어느 순간 사그라졌다",
+          "at": {
+            "from": 0.102,
+            "to": 0.14
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-3567425b3c98b6ad",
+          "category": "s",
+          "word": "성분이며",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v074",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "메탄은 천연가스의 주요 성분이며 온실 효과를 유발하는 매우 강력한 가스이다",
+          "at": {
+            "from": 0.356,
+            "to": 0.396
+          },
+          "durationSec": 5.106
+        },
+        {
+          "key": "ko-3779dd4d4d8b1a8c",
+          "category": "s",
+          "word": "사업을",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "주변국들이 이런 사업을 가만히 지켜보고 있을 리가 없다",
+          "at": {
+            "from": 0.314,
+            "to": 0.371
+          },
+          "durationSec": 3.506
+        },
+        {
+          "key": "ko-3f692b85d75fc492",
+          "category": "ss",
+          "word": "씨를",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㅆ",
+          "heldOut": "word",
+          "sentence": "고추는 씨를 뿌려서 재배하기도 하고 모종을 하기도 합니다",
+          "at": {
+            "from": 0.16,
+            "to": 0.221
+          },
+          "durationSec": 3.307
+        },
+        {
+          "key": "ko-44894690a3ae5982",
+          "category": "s",
+          "word": "시절부터",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v013",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "이어 어린 시절부터 저는 외증조부의 미담을 들으며 자라왔습니다",
+          "at": {
+            "from": 0.173,
+            "to": 0.214
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-44fea1121b024a40",
+          "category": "ss",
+          "word": "쓴",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅆ",
+          "heldOut": "voice",
+          "sentence": "대신 내가 쓴 것 하나도 고치지 말라는 조건을 걸었다",
+          "at": {
+            "from": 0.193,
+            "to": 0.283
+          },
+          "durationSec": 3.107
+        },
+        {
+          "key": "ko-485d5012d4f65281",
+          "category": "s",
+          "word": "시민들이",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v074",
+          "sex": "m",
+          "sign": "ㅅ",
+          "heldOut": "word",
+          "sentence": "파업의 영향으로 전철이 지연되는 등 불편을 겪은 시민들이 많았을 겁니다",
+          "at": {
+            "from": 0.676,
+            "to": 0.718
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-495d702a2d089bc8",
+          "category": "ss",
+          "word": "쓴다",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "고소비가구계층 중 자녀가 없는 부부가구의 구성원보다 많이 쓴다",
+          "at": {
+            "from": 0.87,
+            "to": 0.913
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-4a080ed56e3a6658",
+          "category": "ss",
+          "word": "쓰는",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v045",
+          "sex": "f",
+          "sign": "ㅆ",
+          "heldOut": "voice",
+          "sentence": "그리고 대다수 언중들이 이해하고 쓰는 말이 아닐 수도 있는 것 같아요",
+          "at": {
+            "from": 0.502,
+            "to": 0.548
+          },
+          "durationSec": 4.306
+        },
+        {
+          "key": "ko-4bd55ff50701b4c0",
+          "category": "s",
+          "word": "설립도",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v042",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "농민들을 위해 가장 절실한 의료법인 설립도 준비 중이다",
+          "at": {
+            "from": 0.69,
+            "to": 0.733
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-4e78dc6d784201f5",
+          "category": "ss",
+          "word": "씨는",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v074",
+          "sex": "m",
+          "sign": "ㅆ",
+          "sentence": "이 씨는 허리뼈가 부러져 넉 달 동안 입원을 했고 후유장애 판정까지 받았습니다",
+          "at": {
+            "from": 0.053,
+            "to": 0.087
+          },
+          "durationSec": 6.006
+        },
+        {
+          "key": "ko-4e84d9beb6eebd00",
+          "category": "s",
+          "word": "사태는",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅅ",
+          "heldOut": "word",
+          "sentence": "문제는 이날 대규모 지연 사태는 하루만으로 끝나지는 않을 것이라는 점이다",
+          "at": {
+            "from": 0.38,
+            "to": 0.419
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-4fdb5353055ccfdc",
+          "category": "s",
+          "word": "손님들로",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v013",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "한편 인근 음식점에도 냉면과 막국수를 하는 음식점이 손님들로 붐볐다",
+          "at": {
+            "from": 0.754,
+            "to": 0.79
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-5384562de771efe2",
+          "category": "ss",
+          "word": "쓴",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v042",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "그는 그 팜플렛의 발행인들에게 쓴 편지에서 이렇게 말했습니다",
+          "at": {
+            "from": 0.518,
+            "to": 0.595
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-56d1b12bfdbadb96",
+          "category": "ss",
+          "word": "쓰입니다",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅆ",
+          "heldOut": "voice",
+          "sentence": "이곳에서 대량으로 생산되는 올리브유가 요리에 많이 쓰입니다",
+          "at": {
+            "from": 0.801,
+            "to": 0.85
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-5980fe5b735995bc",
+          "category": "s",
+          "word": "상가들은",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "지난해 낙찰가율 십 퍼센트 이하 상가들은 평균 십 일 차례 유찰됐다",
+          "at": {
+            "from": 0.428,
+            "to": 0.469
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-5a7d830ea79fb8ba",
+          "category": "s",
+          "word": "사랑의",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v074",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "결혼은 다른 사람에 대한 영원한 사랑의 서약을 공개적으로 선언하는 것입니다",
+          "at": {
+            "from": 0.465,
+            "to": 0.501
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-5a83b24eb65bbc72",
+          "category": "s",
+          "word": "산",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v042",
+          "sex": "f",
+          "sign": "ㅅ",
+          "heldOut": "word",
+          "sentence": "콜라도 편의점에서 산 캔 두 개가 영화관 콜라 컵을 거의 다 채웁니다",
+          "at": {
+            "from": 0.287,
+            "to": 0.337
+          },
+          "durationSec": 5.606
+        },
+        {
+          "key": "ko-5b8a1626fddb1628",
+          "category": "s",
+          "word": "사람을",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "때때로 커다란 소만악어는 주의를 기울이지 않는 사람을 공격하기도 합니다",
+          "at": {
+            "from": 0.656,
+            "to": 0.691
+          },
+          "durationSec": 5.806
+        },
+        {
+          "key": "ko-72d5175f7d0712af",
+          "category": "s",
+          "word": "실제로",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "강원도 고성군에 조성된 도보길에서는 실제로 여러 표지판을 만날 수 있다",
+          "at": {
+            "from": 0.525,
+            "to": 0.569
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-7395f033e0a8db0b",
+          "category": "ss",
+          "word": "쌓인",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v070",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "하지만 그 사이 병원비로 쌓인 빚이 천 오백 만원이었다",
+          "at": {
+            "from": 0.402,
+            "to": 0.462
+          },
+          "durationSec": 3.506
+        },
+        {
+          "key": "ko-7ab02c28e6726169",
+          "category": "ss",
+          "word": "싸움과",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v074",
+          "sex": "m",
+          "sign": "ㅆ",
+          "sentence": "피곤한 싸움과 적당한 회복 앞에서 크고 작은 반항은 항상 어느 순간 사그라졌다",
+          "at": {
+            "from": 0.098,
+            "to": 0.133
+          },
+          "durationSec": 5.707
+        },
+        {
+          "key": "ko-7b2e9d325670dcc3",
+          "category": "ss",
+          "word": "쌓아놓은",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v047",
+          "sex": "m",
+          "sign": "ㅆ",
+          "heldOut": "word",
+          "sentence": "선수 갑판에 쌓아놓은 컨테이너가 무너져 한쪽으로 쏠려 있다",
+          "at": {
+            "from": 0.245,
+            "to": 0.302
+          },
+          "durationSec": 3.506
+        },
+        {
+          "key": "ko-828ab5b7b7ff1031",
+          "category": "s",
+          "word": "실행",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v013",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "많은 정부들은 준비의 필요성을 인식하고 이미 실행 계획을 세워 놓았습니다",
+          "at": {
+            "from": 0.659,
+            "to": 0.697
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-84363a26f7e50a80",
+          "category": "s",
+          "word": "소녀들이",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "문제가 있어도 드러내놓고 얘기할 용기가 안 나는 거예요 소녀들이",
+          "at": {
+            "from": 0.818,
+            "to": 0.862
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-8745b1ca2d2c3345",
+          "category": "ss",
+          "word": "쌓여",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "대문 앞이나 집 근처 보도에 쌓여 있는 쓰레기도 마찬가지일 것입니다",
+          "at": {
+            "from": 0.44,
+            "to": 0.482
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-970a55e2fd5314d5",
+          "category": "s",
+          "word": "산",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v070",
+          "sex": "f",
+          "sign": "ㅅ",
+          "heldOut": "word",
+          "sentence": "콜라도 편의점에서 산 캔 두 개가 영화관 콜라 컵을 거의 다 채웁니다",
+          "at": {
+            "from": 0.287,
+            "to": 0.348
+          },
+          "durationSec": 3.906
+        },
+        {
+          "key": "ko-9b2c1c5a233fff9a",
+          "category": "s",
+          "word": "수입은",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "딸기는 햇볕이 적게 들어 크기가 작고 맛이 떨어져 농가 수입은 감소하고 있다",
+          "at": {
+            "from": 0.687,
+            "to": 0.723
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-9c8ad76fcb2de92d",
+          "category": "s",
+          "word": "사용하는",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "연구진은 스마트폰 등에 사용하는 배터리의 수명이 닳는 원리도 알아냈다",
+          "at": {
+            "from": 0.344,
+            "to": 0.384
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-a6c470ec11d039e8",
+          "category": "ss",
+          "word": "쏟아내는",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅆ",
+          "sentence": "대부분은 복합적인 국제 정치 상황에서 나오는 좌절을 제게 쏟아내는 거다",
+          "at": {
+            "from": 0.801,
+            "to": 0.843
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-a885e8b891992c3e",
+          "category": "ss",
+          "word": "쌓아놓은",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㅆ",
+          "heldOut": "word",
+          "sentence": "선수 갑판에 쌓아놓은 컨테이너가 무너져 한쪽으로 쏠려 있다",
+          "at": {
+            "from": 0.27,
+            "to": 0.329
+          },
+          "durationSec": 3.406
+        },
+        {
+          "key": "ko-aea02ee824ae54c4",
+          "category": "s",
+          "word": "소감을",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v045",
+          "sex": "f",
+          "sign": "ㅅ",
+          "heldOut": "voice",
+          "sentence": "그러면서 일기를 읽어 보고 소감을 써 주시겠다고 말씀하셨어요",
+          "at": {
+            "from": 0.415,
+            "to": 0.459
+          },
+          "durationSec": 4.506
+        },
+        {
+          "key": "ko-b16e48a7c9592a7b",
+          "category": "s",
+          "word": "시작해",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "관공서 업무는 아침 일곱 시 삼십 분 시작해 오후 열 두 시 마감한다",
+          "at": {
+            "from": 0.538,
+            "to": 0.582
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-b387ae451bb63d95",
+          "category": "ss",
+          "word": "쓴다",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v013",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "고소비가구계층 중 자녀가 없는 부부가구의 구성원보다 많이 쓴다",
+          "at": {
+            "from": 0.895,
+            "to": 0.936
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-b4a80446638c72cd",
+          "category": "s",
+          "word": "상당히",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v042",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "한국 무속의 경우에도 남쪽 지방과 북쪽 지방이 상당히 다르다",
+          "at": {
+            "from": 0.793,
+            "to": 0.833
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-bb1fea48bd946e37",
+          "category": "s",
+          "word": "상태였다",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "시어머니 모시는 문제로 사이가 나빠져 별거했고 이혼을 고려하던 상태였다",
+          "at": {
+            "from": 0.828,
+            "to": 0.874
+          },
+          "durationSec": 4.407
+        },
+        {
+          "key": "ko-bfc7fd70a3d0b609",
+          "category": "s",
+          "word": "샀다",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v070",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "작년 연구개발센터를 짓기 위해 이천 억원을 주고 샀다",
+          "at": {
+            "from": 0.804,
+            "to": 0.866
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-c06610368c116825",
+          "category": "ss",
+          "word": "쏟아내는",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v042",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "대부분은 복합적인 국제 정치 상황에서 나오는 좌절을 제게 쏟아내는 거다",
+          "at": {
+            "from": 0.836,
+            "to": 0.87
+          },
+          "durationSec": 5.907
+        },
+        {
+          "key": "ko-c59c7cae9e7dc796",
+          "category": "ss",
+          "word": "쓴",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "그는 그 팜플렛의 발행인들에게 쓴 편지에서 이렇게 말했습니다",
+          "at": {
+            "from": 0.497,
+            "to": 0.57
+          },
+          "durationSec": 4.407
+        },
+        {
+          "key": "ko-cad45a2148fb3235",
+          "category": "s",
+          "word": "설을",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅅ",
+          "heldOut": "voice",
+          "sentence": "팩트와 설을 분명히 구분해 말해 달라는 요구가 계속됐다",
+          "at": {
+            "from": 0.168,
+            "to": 0.223
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-d5f587793c63e29a",
+          "category": "s",
+          "word": "사장은",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v045",
+          "sex": "f",
+          "sign": "ㅅ",
+          "heldOut": "voice",
+          "sentence": "사장은 석 달을 채우지 못했으니 돈을 줄 수 없다고 했다",
+          "at": {
+            "from": 0.039,
+            "to": 0.092
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-d64b55146fe1cb8f",
+          "category": "ss",
+          "word": "싸움과",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅆ",
+          "sentence": "피곤한 싸움과 적당한 회복 앞에서 크고 작은 반항은 항상 어느 순간 사그라졌다",
+          "at": {
+            "from": 0.115,
+            "to": 0.152
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-d6a74e83c7aafe54",
+          "category": "s",
+          "word": "수입이",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅅ",
+          "heldOut": "word",
+          "sentence": "육 천만 원 해서 일 년 수입이 육 백만 원 정도 됩니다",
+          "at": {
+            "from": 0.43,
+            "to": 0.493
+          },
+          "durationSec": 3.207
+        },
+        {
+          "key": "ko-da6b54b7ed4d728c",
+          "category": "ss",
+          "word": "쏟아내는",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v013",
+          "sex": "f",
+          "sign": "ㅆ",
+          "sentence": "대부분은 복합적인 국제 정치 상황에서 나오는 좌절을 제게 쏟아내는 거다",
+          "at": {
+            "from": 0.799,
+            "to": 0.836
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-dbd8810da242ab26",
+          "category": "s",
+          "word": "사례가",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅅ",
+          "heldOut": "voice",
+          "sentence": "실제로 실손보험으로 피부관리나 미용 수술까지 받는 사례가 적발되기도 했다",
+          "at": {
+            "from": 0.693,
+            "to": 0.732
+          },
+          "durationSec": 5.106
+        },
+        {
+          "key": "ko-df3ecd58152fec06",
+          "category": "ss",
+          "word": "쓰레기",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v071",
+          "sex": "f",
+          "sign": "ㅆ",
+          "heldOut": "word",
+          "sentence": "길가 곳곳엔 주민들이 내다 놓은 쓰레기 침대 매트리스 등이 버려져 있었다",
+          "at": {
+            "from": 0.429,
+            "to": 0.465
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-e812424f906361cb",
+          "category": "s",
+          "word": "사람들을",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v074",
+          "sex": "m",
+          "sign": "ㅅ",
+          "sentence": "나는 거칠고 방어적인 데다가 다른 사람들을 믿기 어려워했지요",
+          "at": {
+            "from": 0.592,
+            "to": 0.642
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-e9aec4603df13aa8",
+          "category": "ss",
+          "word": "쓰레기",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅆ",
+          "heldOut": "word",
+          "sentence": "길가 곳곳엔 주민들이 내다 놓은 쓰레기 침대 매트리스 등이 버려져 있었다",
+          "at": {
+            "from": 0.462,
+            "to": 0.504
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-f823b9397f4a21f9",
+          "category": "s",
+          "word": "사진이",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅅ",
+          "heldOut": "voice",
+          "sentence": "또 최근 동생과 방송에서 옛 추억의 장소를 찾았을 당시의 사진이 공개됐다",
+          "at": {
+            "from": 0.752,
+            "to": 0.795
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-fb08403904319704",
+          "category": "ss",
+          "word": "쌓인",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅆ",
+          "sentence": "하지만 그 사이 병원비로 쌓인 빚이 천 오백 만원이었다",
+          "at": {
+            "from": 0.445,
+            "to": 0.502
+          },
+          "durationSec": 3.506
+        },
+        {
+          "key": "ko-fbfb25b4618071f9",
+          "category": "s",
+          "word": "서울",
+          "foil": {
+            "category": "ss",
+            "word": "ㅆ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅅ",
+          "sentence": "서울 관악구 신림동 일명 고시촌에서 한 학생이 게시판을 보고 있다",
+          "at": {
+            "from": 0.03,
+            "to": 0.07
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-fe8edd7aa8e726fa",
+          "category": "ss",
+          "word": "쓰레기",
+          "foil": {
+            "category": "s",
+            "word": "ㅅ",
+            "real": true
+          },
+          "voice": "v096",
+          "sex": "m",
+          "sign": "ㅆ",
+          "heldOut": "word",
+          "sentence": "길가 곳곳엔 주민들이 내다 놓은 쓰레기 침대 매트리스 등이 버려져 있었다",
+          "at": {
+            "from": 0.412,
+            "to": 0.46
+          },
+          "durationSec": 4.106
+        }
+      ]
+    },
+    {
+      "id": "ko.eo-o",
+      "name": "ㅓ và ㅗ",
+      "categories": [
+        {
+          "id": "eo",
+          "label": "ㅓ"
+        },
+        {
+          "id": "o",
+          "label": "ㅗ"
+        }
+      ],
+      "explain": {
+        "intro": "Hai nguyên âm này khác nhau trước hết ở môi. ㅓ nằm giữa ơ và o của tiếng Việt, nên tai dễ nghe thành một âm tròn môi như ㅗ.",
+        "points": [
+          {
+            "category": "eo",
+            "text": "ㅓ: môi không tròn, miệng mở hơn, lưỡi lùi về sau. Không âm nào của tiếng Việt giống hẳn."
+          },
+          {
+            "category": "o",
+            "text": "ㅗ: môi tròn và chu ra, miệng khép hơn. Gần giống ô trong \"cô\"."
+          }
+        ],
+        "listenFor": "Nghe xem âm có \"tròn môi\" như ô không. Nếu nghe mở và không tròn, đó là ㅓ."
+      },
+      "synthetic": false,
+      "probe": {
+        "voices": [
+          "f",
+          "m"
+        ],
+        "questions": 24,
+        "newVoice": 14,
+        "newWord": 24
+      },
+      "clips": [
+        {
+          "key": "ko-02603b3068f6384a",
+          "category": "o",
+          "word": "오늘날",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v076",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "오늘날 여가 활동으로 새를 관찰하는 것을 즐기는 사람이 많습니다",
+          "at": {
+            "from": 0.037,
+            "to": 0.087
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-0cacd8ff52438978",
+          "category": "eo",
+          "word": "언제",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "언제 이 뚜껑이 들끓어서 열릴까하는 게 시간문제였거든요",
+          "at": {
+            "from": 0.035,
+            "to": 0.081
+          },
+          "durationSec": 4.306
+        },
+        {
+          "key": "ko-0ed64fe719a59081",
+          "category": "eo",
+          "word": "정릉",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "성북구 정릉 이 동 일대를 다니는 마을버스의 첫 배차는 오후 한 시 삼십 분이었다",
+          "at": {
+            "from": 0.12,
+            "to": 0.165
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-14b17b8905ab7e9c",
+          "category": "eo",
+          "word": "더",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "남편의 사랑 넘친 지원이 없었다면 틀림없이 회복은 훨씬 더 느렸을 거예요",
+          "at": {
+            "from": 0.746,
+            "to": 0.799
+          },
+          "durationSec": 5.606
+        },
+        {
+          "key": "ko-1aa28763a035393b",
+          "category": "eo",
+          "word": "전",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "전 세계적으로 젊은 대장암 환자가 늘고 있다고 하는데요",
+          "at": {
+            "from": 0.039,
+            "to": 0.1
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-1bfdba5ed54a4bf2",
+          "category": "o",
+          "word": "공단",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㅗ",
+          "heldOut": "word",
+          "sentence": "그러나 구청과 공단 측으로부터 퇴직급여와 연금을 줄 수 없다는 답변을 받았다",
+          "at": {
+            "from": 0.213,
+            "to": 0.252
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-1fc20457fbfaec79",
+          "category": "o",
+          "word": "곳을",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅗ",
+          "heldOut": "voice",
+          "sentence": "안드레아는 일할 준비를 하기 위해 먼저 평평한 곳을 찾습니다",
+          "at": {
+            "from": 0.772,
+            "to": 0.817
+          },
+          "durationSec": 4.506
+        },
+        {
+          "key": "ko-26acf15633c64c5b",
+          "category": "eo",
+          "word": "성사가",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "몇 년 안에는 성사가 돼야 건강한 몸으로 만나러 갈 텐데 말이에요",
+          "at": {
+            "from": 0.202,
+            "to": 0.251
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-2883eae8caf5a23b",
+          "category": "eo",
+          "word": "덩치가",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "이제는 덩치가 아니라 수익성 효율성으로 경쟁해야 하는 시대가 오고 있습니다",
+          "at": {
+            "from": 0.114,
+            "to": 0.156
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-2b4bccc864f957af",
+          "category": "eo",
+          "word": "덕분에",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v076",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "그렇게 한 덕분에 우리는 특별한 유대를 갖게 되었어요",
+          "at": {
+            "from": 0.2,
+            "to": 0.264
+          },
+          "durationSec": 3.107
+        },
+        {
+          "key": "ko-2b8f44b9d7a15a3b",
+          "category": "eo",
+          "word": "전체",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "소득 수준이 높아지면 전체 과일 소비량이 늘지만 선호하는 과일도 다양해진다",
+          "at": {
+            "from": 0.264,
+            "to": 0.305
+          },
+          "durationSec": 5.306
+        },
+        {
+          "key": "ko-2e0556d35362df66",
+          "category": "o",
+          "word": "몸으로",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v076",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "몇 년 안에는 성사가 돼야 건강한 몸으로 만나러 갈 텐데 말이에요",
+          "at": {
+            "from": 0.525,
+            "to": 0.578
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-35b32a895b77f1d0",
+          "category": "eo",
+          "word": "적은",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v063",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "적은 농도로도 인체에 치명적인 영향을 주는 일산화탄소는 어떨까요",
+          "at": {
+            "from": 0.031,
+            "to": 0.073
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-386c11a775272dd1",
+          "category": "o",
+          "word": "속도로",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v063",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "일반적으로 태풍은 육지에 상륙하면 빠른 속도로 힘이 약해진다",
+          "at": {
+            "from": 0.623,
+            "to": 0.672
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-3babefef9ea6a56c",
+          "category": "o",
+          "word": "손을",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "오랜 세월 사람 손을 탄 듯한 가발과 마네킹들이 묘한 분위기를 풍긴다",
+          "at": {
+            "from": 0.218,
+            "to": 0.259
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-3dd0c3448fd1d85c",
+          "category": "eo",
+          "word": "더욱",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v103",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "물론 환불과정은 더욱 어렵다는 게 소비자들의 불만이다",
+          "at": {
+            "from": 0.36,
+            "to": 0.412
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-4046b7f46238e844",
+          "category": "eo",
+          "word": "적자를",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "중위그룹은 일 조 구천 억원 적자 하위그룹은 칠천 억원 의 적자를 기록했다",
+          "at": {
+            "from": 0.755,
+            "to": 0.793
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-4072fa6b7ca8127e",
+          "category": "eo",
+          "word": "성사가",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "몇 년 안에는 성사가 돼야 건강한 몸으로 만나러 갈 텐데 말이에요",
+          "at": {
+            "from": 0.209,
+            "to": 0.259
+          },
+          "durationSec": 4.407
+        },
+        {
+          "key": "ko-4481adf47c9781e6",
+          "category": "o",
+          "word": "조카들을",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅗ",
+          "heldOut": "voice",
+          "sentence": "조카들을 대학교까지 보내야한다고 생각했다며 눈물을 보였다",
+          "at": {
+            "from": 0.039,
+            "to": 0.092
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-47e5fcf3b8e74411",
+          "category": "eo",
+          "word": "떠",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v007",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "놀란 어부들은 그것을 보고 바다 위에 떠 있는 화산이라고 생각했습니다",
+          "at": {
+            "from": 0.509,
+            "to": 0.558
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-4854dc3de0eafe12",
+          "category": "eo",
+          "word": "것이",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v007",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "그렇게 하는 것이 자연의 법칙을 거스르는 것처럼 보일지 모릅니다",
+          "at": {
+            "from": 0.169,
+            "to": 0.21
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-4afdf9e16143cd2a",
+          "category": "eo",
+          "word": "점이다",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v103",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "눈에 띄는 대목은 나이가 어릴수록 신혼집에 쓰는 돈이 많았다는 점이다",
+          "at": {
+            "from": 0.869,
+            "to": 0.911
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-4b57410d38779121",
+          "category": "eo",
+          "word": "먼저",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "알겠습니다 그러면 먼저 지금 대학입시제도부터 좀 알고 토론에 들어가죠",
+          "at": {
+            "from": 0.255,
+            "to": 0.3
+          },
+          "durationSec": 4.506
+        },
+        {
+          "key": "ko-4c03e17c39e5ce8b",
+          "category": "eo",
+          "word": "것이다",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v076",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "명절 후 한달 정도 참고 고민하다가 끝내 이혼 서류를 접수하는 것이다",
+          "at": {
+            "from": 0.843,
+            "to": 0.891
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-4c83385f70924426",
+          "category": "o",
+          "word": "손님",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅗ",
+          "heldOut": "word",
+          "sentence": "문제는 손님 목적지에 따라서 시간당 매출이 몇 배로 차이가 난다는 것이다",
+          "at": {
+            "from": 0.132,
+            "to": 0.173
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-4c8c216223f3e0f2",
+          "category": "o",
+          "word": "소감을",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v103",
+          "sex": "f",
+          "sign": "ㅗ",
+          "heldOut": "word",
+          "sentence": "그러면서 일기를 읽어 보고 소감을 써 주시겠다고 말씀하셨어요",
+          "at": {
+            "from": 0.399,
+            "to": 0.447
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-4f96399d9db10ca8",
+          "category": "o",
+          "word": "통하는",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v007",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "비상계단으로 통하는 문 역시 오 층 위로는 잠겨 있었다",
+          "at": {
+            "from": 0.225,
+            "to": 0.266
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-4fcc442892c67f95",
+          "category": "o",
+          "word": "속에",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "에볼라는 아프리카 밀림 속에 주로 사는 과일박쥐에 기생한다",
+          "at": {
+            "from": 0.459,
+            "to": 0.504
+          },
+          "durationSec": 4.506
+        },
+        {
+          "key": "ko-5126bdbf85712a4d",
+          "category": "o",
+          "word": "손은",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "렌치가 미끄러져 빠져나가면 내 손은 어디로 가게 될까 하고 자문해 보십시오",
+          "at": {
+            "from": 0.484,
+            "to": 0.522
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-5b9724889b5e61de",
+          "category": "o",
+          "word": "동물도",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅗ",
+          "heldOut": "voice",
+          "sentence": "아마 상어만큼 공포를 느끼게 하는 동물도 드물 것입니다",
+          "at": {
+            "from": 0.553,
+            "to": 0.597
+          },
+          "durationSec": 4.506
+        },
+        {
+          "key": "ko-62648fe30d9b3ddf",
+          "category": "o",
+          "word": "모릅니다",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "그들은 잘 맞는 방짝이 될 만한 어떤 청소년들을 알고 있을지 모릅니다",
+          "at": {
+            "from": 0.814,
+            "to": 0.858
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-6b8aaadb6ae74d6f",
+          "category": "o",
+          "word": "손을",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v007",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "오랜 세월 사람 손을 탄 듯한 가발과 마네킹들이 묘한 분위기를 풍긴다",
+          "at": {
+            "from": 0.207,
+            "to": 0.251
+          },
+          "durationSec": 5.806
+        },
+        {
+          "key": "ko-6c2638725273c488",
+          "category": "o",
+          "word": "고스란히",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v076",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "맞벌이 시절 가사도우미가 하던 일은 고스란히 내 몫이 됐다",
+          "at": {
+            "from": 0.585,
+            "to": 0.639
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-6c46c36523379ce0",
+          "category": "o",
+          "word": "돈이",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v103",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "자동차를 처음부터 끝까지 새로 만들어 출시하려면 천문학적인 돈이 든다",
+          "at": {
+            "from": 0.822,
+            "to": 0.864
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-793bbd869163e615",
+          "category": "eo",
+          "word": "떨어져",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "딸기는 햇볕이 적게 들어 크기가 작고 맛이 떨어져 농가 수입은 감소하고 있다",
+          "at": {
+            "from": 0.533,
+            "to": 0.571
+          },
+          "durationSec": 5.606
+        },
+        {
+          "key": "ko-7b1cc7daa36b44d6",
+          "category": "o",
+          "word": "똑같은",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v063",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "구글이나 아마존에서 다른 가격의 똑같은 제품을 손쉽게 검색할 수 있다",
+          "at": {
+            "from": 0.449,
+            "to": 0.489
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-7d8444f983bb320e",
+          "category": "eo",
+          "word": "것입니다",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "voice",
+          "sentence": "한마디로 염소 주인들은 자기 애완동물과 헤어지고 싶지가 않은 것입니다",
+          "at": {
+            "from": 0.86,
+            "to": 0.901
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-7d8ab59437b991dc",
+          "category": "o",
+          "word": "손에",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "직접 맨 뒤에 줄을 서서 로또를 사 손에 쥐기까지 십 이 분이 걸렸다",
+          "at": {
+            "from": 0.469,
+            "to": 0.514
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-825a24ef6d5d3f89",
+          "category": "o",
+          "word": "못했다",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅗ",
+          "heldOut": "voice",
+          "sentence": "영상은 앞서 구랍 십 칠 일 미국에서 공개했으나 아무런 반응을 일으키지 못했다",
+          "at": {
+            "from": 0.847,
+            "to": 0.887
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-8837873ed3472038",
+          "category": "eo",
+          "word": "것이",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v063",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "그녀가 사실을 이야기 할 수 있도록 설득하는 것이 중요하다",
+          "at": {
+            "from": 0.666,
+            "to": 0.717
+          },
+          "durationSec": 3.906
+        },
+        {
+          "key": "ko-8bf57150484ff449",
+          "category": "eo",
+          "word": "것이다",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v103",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "그 전까지는 평균 세 시간에 달하는 전시장 이동과정을 거쳐야 하는 것이다",
+          "at": {
+            "from": 0.886,
+            "to": 0.927
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-8eec327b049dab97",
+          "category": "eo",
+          "word": "법을",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "이 법을 위반하면 오십 만원 이하의 과태료가 부과된다",
+          "at": {
+            "from": 0.073,
+            "to": 0.118
+          },
+          "durationSec": 4.407
+        },
+        {
+          "key": "ko-92623e1a69eeb55a",
+          "category": "o",
+          "word": "모르지만",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "급이 다르다는 표현이 적절치 않을지 모르지만 급이 달라요",
+          "at": {
+            "from": 0.565,
+            "to": 0.617
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-97db1c4e90ab7c09",
+          "category": "eo",
+          "word": "전망에",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "voice",
+          "sentence": "올해 가계소득과 소비 전망에 대해서도 부정적 의견이 우세했다",
+          "at": {
+            "from": 0.392,
+            "to": 0.442
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-99a92c584321b128",
+          "category": "o",
+          "word": "도시의",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅗ",
+          "heldOut": "word",
+          "sentence": "도시의 사람들은 나무와 자원을 확보하기 위해 아프리카 밀림을 파괴해 나갔다",
+          "at": {
+            "from": 0.028,
+            "to": 0.065
+          },
+          "durationSec": 5.407
+        },
+        {
+          "key": "ko-a004b4f1208a89df",
+          "category": "eo",
+          "word": "정부와",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v007",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "정부와 전문가들은 위기라는 표현은 과장된 것이라고 입을 모은다",
+          "at": {
+            "from": 0.031,
+            "to": 0.071
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-a1cf1bd785d63fc7",
+          "category": "eo",
+          "word": "것",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "대신 내가 쓴 것 하나도 고치지 말라는 조건을 걸었다",
+          "at": {
+            "from": 0.287,
+            "to": 0.349
+          },
+          "durationSec": 3.207
+        },
+        {
+          "key": "ko-a21945e280857b8d",
+          "category": "o",
+          "word": "못하고",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅗ",
+          "heldOut": "word",
+          "sentence": "일부 장치가 사진을 제대로 전하지 못하고 있어 유감이라고 한다",
+          "at": {
+            "from": 0.524,
+            "to": 0.579
+          },
+          "durationSec": 3.607
+        },
+        {
+          "key": "ko-a25f1ccd09769eb9",
+          "category": "eo",
+          "word": "어떤",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "voice",
+          "sentence": "당신은 몸으로 하는 일에 대해 어떤 생각을 가지고 있습니까",
+          "at": {
+            "from": 0.468,
+            "to": 0.531
+          },
+          "durationSec": 3.807
+        },
+        {
+          "key": "ko-a3d0dfe95e818f6f",
+          "category": "o",
+          "word": "종류일",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅗ",
+          "heldOut": "voice",
+          "sentence": "결론적으로 말하면 정종은 일본식 청주의 한 종류일 뿐입니다",
+          "at": {
+            "from": 0.759,
+            "to": 0.797
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-ad69bd639850c3ed",
+          "category": "eo",
+          "word": "덜",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "voice",
+          "sentence": "매달 지원금이 들어와서 경제적인 부분도 부담이 덜 됩니다",
+          "at": {
+            "from": 0.797,
+            "to": 0.86
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-adaf77fd89a2f2a4",
+          "category": "o",
+          "word": "속에",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "오늘날 많은 근로자들은 정보의 홍수 속에 파묻혀 있다",
+          "at": {
+            "from": 0.707,
+            "to": 0.761
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-b16e48a7c9592a7b",
+          "category": "o",
+          "word": "오후",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "관공서 업무는 아침 일곱 시 삼십 분 시작해 오후 열 두 시 마감한다",
+          "at": {
+            "from": 0.651,
+            "to": 0.695
+          },
+          "durationSec": 4.606
+        },
+        {
+          "key": "ko-b69e1267794cf4f5",
+          "category": "o",
+          "word": "조이는",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v103",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "조금 조이는 바지를 입어서 바지가 무릎 위까지 잘 안 올라가서 조금 젖었습니다",
+          "at": {
+            "from": 0.09,
+            "to": 0.129
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-ba028ec8d1d2ffe4",
+          "category": "eo",
+          "word": "더",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "남편의 사랑 넘친 지원이 없었다면 틀림없이 회복은 훨씬 더 느렸을 거예요",
+          "at": {
+            "from": 0.719,
+            "to": 0.767
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-bb533f3ef2347eec",
+          "category": "o",
+          "word": "토론에",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "알겠습니다 그러면 먼저 지금 대학입시제도부터 좀 알고 토론에 들어가죠",
+          "at": {
+            "from": 0.648,
+            "to": 0.681
+          },
+          "durationSec": 6.006
+        },
+        {
+          "key": "ko-bc6abcec71cb2b3b",
+          "category": "eo",
+          "word": "전",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "이천 육 년에 바누아투는 전 세계적으로 행복 지수가 가장 높은 나라였다",
+          "at": {
+            "from": 0.36,
+            "to": 0.422
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-c0be3dbee4188fea",
+          "category": "eo",
+          "word": "걸렸다",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v063",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "직접 맨 뒤에 줄을 서서 로또를 사 손에 쥐기까지 십 이 분이 걸렸다",
+          "at": {
+            "from": 0.812,
+            "to": 0.854
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-c3c1aeb382d0a51d",
+          "category": "eo",
+          "word": "더",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v007",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "남편의 사랑 넘친 지원이 없었다면 틀림없이 회복은 훨씬 더 느렸을 거예요",
+          "at": {
+            "from": 0.73,
+            "to": 0.78
+          },
+          "durationSec": 5.606
+        },
+        {
+          "key": "ko-c5d2c1714ce268c5",
+          "category": "o",
+          "word": "목소리를",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "저는 반드시 여러분 곁으로 돌아오겠다고 목소리를 높였다",
+          "at": {
+            "from": 0.642,
+            "to": 0.696
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-c70ac3e9a36c043d",
+          "category": "eo",
+          "word": "것이다",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v033",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "이는 전날에 이어 이틀 연속 연고점을 새로 쓴 것이다",
+          "at": {
+            "from": 0.801,
+            "to": 0.859
+          },
+          "durationSec": 3.506
+        },
+        {
+          "key": "ko-c88991a681447ce2",
+          "category": "eo",
+          "word": "전",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "voice",
+          "sentence": "이천 육 년에 바누아투는 전 세계적으로 행복 지수가 가장 높은 나라였다",
+          "at": {
+            "from": 0.365,
+            "to": 0.411
+          },
+          "durationSec": 4.306
+        },
+        {
+          "key": "ko-cb583c601250ef8b",
+          "category": "eo",
+          "word": "것",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "물러나는 것 빼고는 뭐든 다 바꿀 수 있는 거 아닌가",
+          "at": {
+            "from": 0.202,
+            "to": 0.256
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-cc9563f6c35d046c",
+          "category": "o",
+          "word": "속에",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v021",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "오늘날 많은 근로자들은 정보의 홍수 속에 파묻혀 있다",
+          "at": {
+            "from": 0.645,
+            "to": 0.699
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-cce078393faf568b",
+          "category": "o",
+          "word": "모든",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅗ",
+          "heldOut": "voice",
+          "sentence": "모든 아이들을 같은 방식으로 대하는 것은 그들을 불평등하게 대하는 것이다",
+          "at": {
+            "from": 0.03,
+            "to": 0.07
+          },
+          "durationSec": 5.006
+        },
+        {
+          "key": "ko-d650e6f37c736fcf",
+          "category": "eo",
+          "word": "서울",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v103",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "서울 관악구 신림동 일명 고시촌에서 한 학생이 게시판을 보고 있다",
+          "at": {
+            "from": 0.031,
+            "to": 0.073
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-d94cec0807a5cc22",
+          "category": "eo",
+          "word": "것은",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "가을에 단풍이 드는 것은 나무들이 겨울맞이를 준비하는 과정의 일부입니다",
+          "at": {
+            "from": 0.249,
+            "to": 0.293
+          },
+          "durationSec": 4.506
+        },
+        {
+          "key": "ko-e0159366b8e805d7",
+          "category": "o",
+          "word": "모르고",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "아이 찾는다고 공원 터미널 등을 위험한 줄도 모르고 헤매고 다녔다고 말했다",
+          "at": {
+            "from": 0.637,
+            "to": 0.676
+          },
+          "durationSec": 5.106
+        },
+        {
+          "key": "ko-e13ea478ceeeb834",
+          "category": "eo",
+          "word": "걸겠다는",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "그 일을 위해서라면 모든 것을 다 걸겠다는 정도의 자세는 보여달라고 말했다",
+          "at": {
+            "from": 0.399,
+            "to": 0.44
+          },
+          "durationSec": 4.907
+        },
+        {
+          "key": "ko-e37290984e1f9fe3",
+          "category": "o",
+          "word": "홍보도",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v114",
+          "sex": "f",
+          "sign": "ㅗ",
+          "heldOut": "voice",
+          "sentence": "고속도로 교통정보 표시판 등을 통한 홍보도 강화하겠다",
+          "at": {
+            "from": 0.654,
+            "to": 0.701
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-e6380038669566a4",
+          "category": "o",
+          "word": "모두에게",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅗ",
+          "heldOut": "word",
+          "sentence": "크리스티의 청각 장애는 여전히 우리 모두에게 도전이 되는 것입니다",
+          "at": {
+            "from": 0.548,
+            "to": 0.595
+          },
+          "durationSec": 4.306
+        },
+        {
+          "key": "ko-e9882efc62ff8f53",
+          "category": "eo",
+          "word": "것이",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅓ",
+          "sentence": "하지만 이제 로봇의 영역은 공장에만 국한된 것이 아닙니다",
+          "at": {
+            "from": 0.76,
+            "to": 0.809
+          },
+          "durationSec": 4.106
+        },
+        {
+          "key": "ko-e9aec4603df13aa8",
+          "category": "o",
+          "word": "놓은",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v006",
+          "sex": "f",
+          "sign": "ㅗ",
+          "heldOut": "word",
+          "sentence": "길가 곳곳엔 주민들이 내다 놓은 쓰레기 침대 매트리스 등이 버려져 있었다",
+          "at": {
+            "from": 0.412,
+            "to": 0.454
+          },
+          "durationSec": 4.806
+        },
+        {
+          "key": "ko-eed01cbc1b39426f",
+          "category": "eo",
+          "word": "것이다",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v111",
+          "sex": "m",
+          "sign": "ㅓ",
+          "sentence": "명절 후 한달 정도 참고 고민하다가 끝내 이혼 서류를 접수하는 것이다",
+          "at": {
+            "from": 0.922,
+            "to": 0.97
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-f2e6e99966ce153f",
+          "category": "o",
+          "word": "손은",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v103",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "렌치가 미끄러져 빠져나가면 내 손은 어디로 가게 될까 하고 자문해 보십시오",
+          "at": {
+            "from": 0.419,
+            "to": 0.457
+          },
+          "durationSec": 5.207
+        },
+        {
+          "key": "ko-f3ffeb6768f6e3d1",
+          "category": "o",
+          "word": "손은",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅗ",
+          "sentence": "렌치가 미끄러져 빠져나가면 내 손은 어디로 가게 될까 하고 자문해 보십시오",
+          "at": {
+            "from": 0.509,
+            "to": 0.545
+          },
+          "durationSec": 5.506
+        },
+        {
+          "key": "ko-f63020618047bfbf",
+          "category": "o",
+          "word": "손은",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v007",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "렌치가 미끄러져 빠져나가면 내 손은 어디로 가게 될까 하고 자문해 보십시오",
+          "at": {
+            "from": 0.436,
+            "to": 0.47
+          },
+          "durationSec": 6.006
+        },
+        {
+          "key": "ko-f7613813032a7dea",
+          "category": "eo",
+          "word": "더",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "만족스러운 결과가 나오면 더 이상 어떤 행동을 할 필요가 없겠죠",
+          "at": {
+            "from": 0.469,
+            "to": 0.519
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-f823b9397f4a21f9",
+          "category": "o",
+          "word": "동생과",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅗ",
+          "heldOut": "voice",
+          "sentence": "또 최근 동생과 방송에서 옛 추억의 장소를 찾았을 당시의 사진이 공개됐다",
+          "at": {
+            "from": 0.144,
+            "to": 0.187
+          },
+          "durationSec": 4.707
+        },
+        {
+          "key": "ko-f94c4a85740cc45e",
+          "category": "eo",
+          "word": "덜",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v104",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "voice",
+          "sentence": "매달 지원금이 들어와서 경제적인 부분도 부담이 덜 됩니다",
+          "at": {
+            "from": 0.766,
+            "to": 0.82
+          },
+          "durationSec": 3.707
+        },
+        {
+          "key": "ko-faa6d40ebfdf5d64",
+          "category": "eo",
+          "word": "것",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v002",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "코끼리들은 재미있는 일을 만들 구실을 찾기라도 하는 것 같다",
+          "at": {
+            "from": 0.813,
+            "to": 0.86
+          },
+          "durationSec": 4.207
+        },
+        {
+          "key": "ko-fca0544c032e4b82",
+          "category": "eo",
+          "word": "젊음",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v100",
+          "sex": "m",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "농촌 관계자들은 젊음 하나만 믿고 귀농하지 말라고 당부한다",
+          "at": {
+            "from": 0.295,
+            "to": 0.375
+          },
+          "durationSec": 4.506
+        },
+        {
+          "key": "ko-ff12fe74828eaf0f",
+          "category": "eo",
+          "word": "것",
+          "foil": {
+            "category": "o",
+            "word": "ㅗ",
+            "real": true
+          },
+          "voice": "v063",
+          "sex": "f",
+          "sign": "ㅓ",
+          "heldOut": "word",
+          "sentence": "주로 나에게 많이 맞춰주는 직원들이랑 일하고 있는 것 같다",
+          "at": {
+            "from": 0.759,
+            "to": 0.814
+          },
+          "durationSec": 4.006
+        },
+        {
+          "key": "ko-ffb282f0dc990e8e",
+          "category": "o",
+          "word": "혹사하는",
+          "foil": {
+            "category": "eo",
+            "word": "ㅓ",
+            "real": true
+          },
+          "voice": "v063",
+          "sex": "f",
+          "sign": "ㅗ",
+          "sentence": "하루 최소 여덟 시간 혹사하는 육체노동으로 돈을 벌었다",
+          "at": {
+            "from": 0.36,
+            "to": 0.406
+          },
+          "durationSec": 4.306
+        }
+      ]
+    }
+  ]
+}

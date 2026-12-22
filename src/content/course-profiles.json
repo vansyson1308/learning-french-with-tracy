@@ -595,7 +595,8 @@
         "writing": true,
         "conversation": true,
         "exam": true,
-        "stories": true
+        "stories": true,
+        "ear": true
       },
       "artifacts": {
         "ids": "src/content/ids/ko.json",
@@ -619,7 +620,9 @@
         "bridge": "src/content/bridge/ko.json",
         "grammar": "src/content/grammar/ko.json",
         "stories": "src/content/stories/ko-stories.json",
-        "storyAssets": "src/content/stories/ko-story-assets.ts"
+        "storyAssets": "src/content/stories/ko-story-assets.ts",
+        "ear": "src/content/ear/ko-ear.json",
+        "earAssets": "src/content/ear/ko-ear-assets.ts"
       },
       "beta": true,
       "deviceVoiceScoredListening": true

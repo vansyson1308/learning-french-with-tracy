@@ -220,105 +220,69 @@
       "contrasts": [
         {
           "id": "ko.laryngeal",
-          "offered": false,
-          "missing": [
-            "0 of 24 words",
-            "plain: 0 of 6 words",
-            "plain: no pair with both sides in training",
-            "plain: not in the probe",
-            "tense: 0 of 6 words",
-            "tense: no pair with both sides in training",
-            "tense: not in the probe",
-            "aspirated: 0 of 6 words",
-            "aspirated: no pair with both sides in training",
-            "aspirated: not in the probe",
-            "0 of 4 training voices",
-            "no woman in training",
-            "no man in training",
-            "0 of 2 voices with both sounds",
-            "no new voice in the probe",
-            "0 of 16 probe questions"
-          ],
-          "words": 0,
-          "clips": 0,
+          "offered": true,
+          "missing": [],
+          "words": 44,
+          "clips": 67,
           "voices": {
-            "training": 0,
-            "heldOut": 0
+            "training": 10,
+            "heldOut": 2
           },
           "probe": {
-            "voices": [],
-            "questions": 0,
-            "newVoice": 0,
-            "newWord": 0
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 22,
+            "newVoice": 9,
+            "newWord": 19
           },
-          "realFoils": 0,
-          "bytes": 0
+          "realFoils": 67,
+          "bytes": 673509
         },
         {
           "id": "ko.s-ss",
-          "offered": false,
-          "missing": [
-            "0 of 24 words",
-            "s: 0 of 6 words",
-            "s: no pair with both sides in training",
-            "s: not in the probe",
-            "ss: 0 of 6 words",
-            "ss: no pair with both sides in training",
-            "ss: not in the probe",
-            "0 of 4 training voices",
-            "no woman in training",
-            "no man in training",
-            "0 of 2 voices with both sounds",
-            "no new voice in the probe",
-            "0 of 16 probe questions"
-          ],
-          "words": 0,
-          "clips": 0,
+          "offered": true,
+          "missing": [],
+          "words": 46,
+          "clips": 62,
           "voices": {
-            "training": 0,
-            "heldOut": 0
+            "training": 10,
+            "heldOut": 2
           },
           "probe": {
-            "voices": [],
-            "questions": 0,
-            "newVoice": 0,
-            "newWord": 0
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 20,
+            "newVoice": 9,
+            "newWord": 19
           },
-          "realFoils": 0,
-          "bytes": 0
+          "realFoils": 62,
+          "bytes": 596491
         },
         {
           "id": "ko.eo-o",
-          "offered": false,
-          "missing": [
-            "0 of 24 words",
-            "eo: 0 of 6 words",
-            "eo: no pair with both sides in training",
-            "eo: not in the probe",
-            "o: 0 of 6 words",
-            "o: no pair with both sides in training",
-            "o: not in the probe",
-            "0 of 4 training voices",
-            "no woman in training",
-            "no man in training",
-            "0 of 2 voices with both sounds",
-            "no new voice in the probe",
-            "0 of 16 probe questions"
-          ],
-          "words": 0,
-          "clips": 0,
+          "offered": true,
+          "missing": [],
+          "words": 63,
+          "clips": 84,
           "voices": {
-            "training": 0,
-            "heldOut": 0
+            "training": 10,
+            "heldOut": 2
           },
           "probe": {
-            "voices": [],
-            "questions": 0,
-            "newVoice": 0,
-            "newWord": 0
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 24,
+            "newVoice": 14,
+            "newWord": 24
           },
-          "realFoils": 0,
-          "bytes": 0
+          "realFoils": 84,
+          "bytes": 804686
         }
       ]
     },
