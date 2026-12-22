@@ -242,6 +242,21 @@ describe("Portuguese short forms of speech (audit of 2026-12)", () => {
   });
 });
 
+describe("where por favor stands in a typed request", () => {
+  test("first or last is one request, and it is still a part of the answer", () => {
+    expect(accepts("Um café, por favor.", "Por favor, um café")).toBe(true);
+    expect(accepts("Por favor, feche a conta.", "Feche a conta, por favor")).toBe(true);
+    expect(accepts("Um café, por favor.", "Um café")).toBe(false);
+    expect(accepts("Um café, por favor.", "Por favor, um chá")).toBe(false);
+    expect(accepts("Um café, por favor.", "Por favor um café por favor")).toBe(false);
+  });
+  test("a price with its centavos written as zeros", () => {
+    expect(accepts("O almoço custa trinta reais.", "O almoço custa R$ 30,00")).toBe(true);
+    expect(accepts("O almoço custa trinta reais.", "O almoço custa R$ 30,50")).toBe(false);
+    expect(accepts("O almoço custa trinta reais.", "O almoço custa R$ 3,00")).toBe(false);
+  });
+});
+
 describe("Portuguese clock times in a typed sentence", () => {
   test("10:00, 10h00, 10h and 10 horas are one time", () => {
     for (const time of ["10:00", "10h00", "10h", "10 h", "10 horas"]) expect([time, accepts("O banco abre às dez horas.", `O banco abre às ${time}`)]).toEqual([time, true]);

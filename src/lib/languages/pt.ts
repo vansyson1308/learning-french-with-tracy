@@ -88,9 +88,10 @@ function writeOut(folded: string, accents: boolean): string {
     .join(" ");
 }
 
-/** The lenient typed form: short forms written out, and 10:00 or 10h00 as 10h (figuresToWords reads it against the key). */
+/** The lenient typed form: short forms written out, R$ 30,00 as R$ 30, and 10:00 or 10h00 as 10h (figuresToWords reads it against the key). */
 function normalizeLenientPortuguese(text: string): string {
   const times = text
+    .replace(/(\d),00(?!\d)/g, "$1")
     .replace(/\b([01]?\d|2[0-4])(?::|h\s?)([0-5]\d)(?!\d)(?:\s*h\b)?/gi, (_, h: string, m: string) => (m === "00" ? `${Number(h)}h` : `${Number(h)}h e ${Number(m)}`))
     .replace(/\b(\d{1,2}) h\b/gi, "$1h");
   return writeOut(normalizeLenientLatin(times), false);
@@ -197,6 +198,13 @@ function figuresToWords(answer: string, key: string): string {
     });
 }
 
+/** "Por favor" opens or closes a request with the same meaning, so the answer has it where the key has it. Lenient form. */
+function politeLikeKey(answer: string, key: string): string {
+  if (key.endsWith(" por favor") && answer.startsWith("por favor ")) return `${answer.slice("por favor ".length)} por favor`;
+  if (key.startsWith("por favor ") && answer.endsWith(" por favor")) return `por favor ${answer.slice(0, -" por favor".length)}`;
+  return answer;
+}
+
 /** `answer` with Portugal's words rewritten to the Brazilian words the key has; both in the lenient form. */
 function alignWith(pairs: readonly PortugalPair[], answer: string, key: string): string {
   return pairs.reduce((text, [portugal, brazil, genders]) => {
@@ -270,7 +278,7 @@ export const pt: LanguageRules = latinRules(
     spellDigits: spellPortugueseDigits,
     foldSpoken: foldSpokenPortuguese,
     normalizeLenient: normalizeLenientPortuguese,
-    alignAnswerToKey: (answer, key) => alignWith(TYPED, figuresToWords(answer, key), key),
+    alignAnswerToKey: (answer, key) => alignWith(TYPED, figuresToWords(politeLikeKey(answer, key), key), key),
     alignWrittenToKey: (answer, key) => alignWith(WRITTEN, answer, key),
     yesNo: { yes: ["sim"], no: ["não"] },
     otherPerson: OTHER_PERSON,

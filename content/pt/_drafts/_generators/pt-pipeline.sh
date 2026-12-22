@@ -44,3 +44,5 @@ bun scripts/course-draft.ts syllabus --target pt
 python3 -I "$G/pt-lex.py" . split
 # Every A1 lexeme taught and met at least twice, or the pipeline stops.
 python3 -I "$G/pt-lessons-check.py" .
+# No broken sentence among the accepted answers that nobody has read.
+python3 -I "$G/pt-nonsense.py" .

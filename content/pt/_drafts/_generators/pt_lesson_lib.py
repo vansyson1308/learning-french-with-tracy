@@ -177,11 +177,12 @@ def renderings(vi, pt, hand, spoken=False):
     """The hand alternatives written out, then what the rules make of the key and of the first plain ones, one each in turn."""
     first = list(dict.fromkeys(x for a in hand for x in pt_text.expand(a)))
     plain = [pt] + [a for a in hand if "(" not in a]
-    rows = [pt_text.variants(vi, b, IX, pt_text.CAP if b == pt else 60, spoken) for b in plain] + [pt_text.variants(vi, b, IX, 6) for a in hand if "(" in a for b in pt_text.expand(a)[:4]]
+    rows = [pt_text.variants(vi, b, IX, pt_text.CAP if b == pt else 60, spoken) for b in plain] + [pt_text.variants(vi, b, IX, 10) for a in hand if "(" in a for b in pt_text.expand(a)[:8]]
     # Every way of asking also with the other names of the thing: me dá um recibo beside me dá o recibo.
     rows += [r for r in (pt_text._requests(vi, b) for b in first) if r]
     turn = [r[i] for i in range(max(map(len, rows), default=0)) for r in rows if i < len(r)]
-    return list(dict.fromkeys(first + turn))
+    every = list(dict.fromkeys(first + turn))
+    return list(dict.fromkeys(every + [y for x in every for y in pt_text.with_or_without_eu(vi, x, IX)]))
 
 
 def example(ref):

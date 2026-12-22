@@ -399,7 +399,7 @@ def _more(vi, t, ix):
                 mine = "minha" if w[-1] == "a" else "meu"
                 add(t[:k], [{"na": "em", "no": "em"}.get(w, "")] if w in ("na", "no") else [], [mine], t[k + 1:])
     # a place at the end or first: tem um banco nesta rua ⇄ nesta rua tem um banco; o hotel fica no centro ⇄ no centro fica o hotel
-    k = next((j for j in range(max(1, n - 3), n) if low[j] in IN and (low[j] != "em" or low[j:] == ["em", "casa"])), None)
+    k = next((j for j in range(max(1, n - 3), n) if low[j] in IN and (low[j] != "em" or low[j:] == ["em", "casa"] or t[-1][:1].isupper())), None)
     if k is not None and not question and low[0] not in IN | {"porque", "e", "mas", "acho", "não"} and k > 1 and low[k + 1] not in HOUR and low[k - 1] not in ("dor", "dores", "quase") and low[1:2] != ["de"]:
         verb = low[k - 1]
         if verb in ("fica", "ficam", "mora", "moram", "vive", "vivem") and low[0] in DETERMINER and not {"não", "eu", "você", "que", "e"} & set(low):
@@ -548,7 +548,7 @@ def _step(vi, t, ix):
         if w == "você":
             if question and prev != "e" and prev not in ("com", "de", "para") and nxt:
                 add(t[:i], t[i + 1:])
-            k = verb_at(i + 1) if nxt else None
+            k = verb_at(i + 1) if nxt and prev not in ix.first else None
             if k is not None:  # tu fala: most of Brazil says tu with the form of você
                 add(t[:i], ["tu"], t[i + 1:])
             if k is not None and low[k] in ix.second:
@@ -598,7 +598,7 @@ def _step(vi, t, ix):
                     add(t[:i], [JOIN[("a", nxt)]], t[i + 2:])
                 elif nxt not in ix.inf_of_ger.values():
                     add(t[:i], ["a"], t[i + 1:])
-        if w in ("ao", "à", "aos", "às") and nxt not in ("meio-dia", "lado", "tarde", "noite", "vezes", "direita", "esquerda") and nxt not in HOUR and not (nxt or "").isdigit() and any(x in GOING for x in low[max(0, i - 2):i]):
+        if w in ("ao", "à", "aos", "às") and nxt not in ("meio-dia", "lado", "tarde", "noite", "vezes", "direita", "esquerda") and nxt not in HOUR and not (nxt or "").isdigit() and nxt not in ("domingo", "domingos", "sábado", "sábados") and any(x in GOING for x in low[max(0, i - 2):i]):
             add(t[:i], ["para", SPLIT[w][1]], t[i + 1:])
         if w == "a" and nxt and nxt not in ("gente", "pé") and prev in GOING and t[i + 1][:1].isupper():
             add(t[:i], ["para"], t[i + 1:])
@@ -774,6 +774,8 @@ def dangling(vi, toks):
         return True
     if vi.rstrip().endswith("?") or len(low) < 3:
         return False
+    if low[-1] in ("eu", "por") or low[-1] == "todo" and low[-2] not in ("corpo", "dia") or any(a == "por" and b == "que" for a, b in zip(low[1:], low[2:])):
+        return True
     be = ("é", "são", "está", "estão", "estou", "fica", "ficam")
     return low[-1] in be + ("tem", "há", "de", "em", "com", "para", "e", "que") or low[-1] in ("sempre", "agora") and low[-2] in be
 
@@ -827,6 +829,20 @@ def variants(vi, pt, ix, cap=CAP, spoken=False):
                 seen.add(fold(y))
                 out.append(re.sub(r"[.,!?;:…]", "", y))
     return out
+
+
+def with_or_without_eu(vi, x, ix):
+    """Eu desço / desço, in every accepted wording and not only in the first ones the rules reach."""
+    t = re.sub(r"[.,!?;:…]", " ", x).split()
+    low = [w.lower() for w in t]
+    if "tôi" not in vi.lower() or not t or "e" in low[:2]:
+        return []
+    k = low.index("eu") if low.count("eu") == 1 else -1
+    if 0 <= k < len(t) - 1 and (low[k + 1] in ix.first or low[k + 1] in ("não", "me")):
+        return [_cap(t[:k] + t[k + 1:])] if low[k + 1] != "me" else []
+    if k < 0 and low[0] in ix.first and not {"você", "ele", "ela", "nós", "gente"} & set(low[:3]):
+        return [_cap(["eu", low[0]] + t[1:])]
+    return []
 
 
 def layer_texts(clips, readings, scenarios):
