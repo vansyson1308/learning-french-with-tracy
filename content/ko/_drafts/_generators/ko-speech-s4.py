@@ -19,12 +19,13 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ko_layers import DRAFTS, INDEX, check, check_vi, clip, content_refs, refs, report, write_jsonl  # noqa: E402
+from ko_spoken import THANKS, VIETNAM, WORK, G, join, name, say  # noqa: E402
 from ko_text import _bare, variants as fair  # noqa: E402
 
 OBJ = {"k": "ko.obj.speaking.formulaic", "l": "ko.obj.speaking.self_intro", "m": "ko.obj.speaking.give_info", "n": "ko.obj.speaking.describe"}
 FAM = {"k": "formulaic_exchange", "l": "self_introduction", "m": "information_giving", "n": "description"}
 REP = "Nghe, rồi nói lại."
-SAY = "Hãy nói câu đó bằng tiếng Hàn."
+SAY = "Hãy nói cả câu bằng tiếng Hàn."
 # slug, elicitation, instruction | None (repetition), target, more accepted answers, cue facts | None, emoji | None
 TEACHING = {
  "k": [
@@ -58,9 +59,9 @@ TEACHING = {
  ],
  "n": [
   ("rep_keoyo", "repetition", None, "이 상자는 커요.", [], None, None),
-  ("box", "picture_prompt", "Nhìn hình: cái thùng to. " + SAY, "상자가 커요.", ["큰 상자예요"], None, "📦"),
-  ("car", "picture_prompt", "Nhìn hình: chiếc ô tô đắt tiền. " + SAY, "자동차가 비싸요.", ["비싼 자동차예요"], None, "🚗"),
-  ("cat", "picture_prompt", "Nhìn hình: con mèo nhỏ. " + SAY, "고양이가 작아요.", ["작은 고양이예요"], None, "🐈"),
+  ("box", "picture_prompt", "Nhìn hình: cái thùng này to. " + SAY, "상자가 커요.", ["큰 상자예요"], None, "📦"),
+  ("car", "picture_prompt", "Nhìn hình: chiếc ô tô này đắt tiền. " + SAY, "자동차가 비싸요.", ["비싼 자동차예요"], None, "🚗"),
+  ("cat", "picture_prompt", "Nhìn hình: con mèo này nhỏ. " + SAY, "고양이가 작아요.", ["작은 고양이예요"], None, "🐈"),
   ("rep_past", "repetition", None, "어제 영화를 봤어요.", [], None, None),
   ("weekend", "semantic_prompt", "Hãy nói: cuối tuần trước bạn đã đi Busan.", "지난 주말에 부산에 갔어요.", ["주말에 부산에 갔어요", "저는 주말에 부산에 갔어요"], None, None),
   ("tomorrow", "semantic_prompt", "Hãy nói: ngày mai bạn sẽ gặp bạn bè.", "내일 친구를 만날 거예요.", ["내일 친구를 만나요"], None, None),
@@ -78,10 +79,10 @@ RESERVED = [
  ("cp4_time_ten", "m", "information_prompt", "Có người hỏi giờ. Hãy trả lời.", "열 시예요.", ["지금 열 시예요"], [("Giờ", "10 giờ")], None),
  ("cp4_day_friday", "m", "information_prompt", "Hôm nay là thứ Sáu. Hãy nói hôm nay là thứ mấy.", "오늘은 금요일이에요.", ["금요일이에요"], [("Hôm nay", "thứ Sáu")], None),
  ("cp4_tickets_three", "m", "information_prompt", "Ở ga, bạn mua vé. Hãy nói bạn muốn ba vé.", "표 세 장 주세요.", ["세 장 주세요", "표 세 장이요"], [("Số vé", "3")], None),
- ("cp4_desc_dog", "n", "picture_prompt", "Nhìn hình: con chó to. " + SAY, "개가 커요.", ["큰 개예요"], None, "🐕"),
- ("cp4_desc_room", "n", "picture_prompt", "Nhìn hình: căn phòng nhỏ. " + SAY, "방이 작아요.", ["작은 방이에요"], None, "🛏️"),
- ("cp4_desc_bike", "n", "picture_prompt", "Nhìn hình: chiếc xe đạp rẻ. " + SAY, "자전거가 싸요.", ["싼 자전거예요"], None, "🚲"),
- ("cp4_desc_bag", "n", "picture_prompt", "Nhìn hình: cái túi đắt tiền. " + SAY, "가방이 비싸요.", ["비싼 가방이에요"], None, "👜"),
+ ("cp4_desc_dog", "n", "picture_prompt", "Nhìn hình: con chó này to. " + SAY, "개가 커요.", ["큰 개예요"], None, "🐕"),
+ ("cp4_desc_room", "n", "picture_prompt", "Nhìn hình: căn phòng này nhỏ. " + SAY, "방이 작아요.", ["작은 방이에요"], None, "🛏️"),
+ ("cp4_desc_bike", "n", "picture_prompt", "Nhìn hình: chiếc xe đạp này rẻ. " + SAY, "자전거가 싸요.", ["싼 자전거예요"], None, "🚲"),
+ ("cp4_desc_bag", "n", "picture_prompt", "Nhìn hình: cái túi này đắt tiền. " + SAY, "가방이 비싸요.", ["비싼 가방이에요"], None, "👜"),
  ("cp4_congrats", "k", "situation_prompt", "Hôm nay là sinh nhật của một đồng nghiệp. Hãy chúc mừng.", "생일 축하합니다.", ["축하합니다"], None, "🎉"),
  ("cp4_work_store", "l", "information_prompt", "Bạn làm việc ở cửa hàng tiện lợi. Hãy nói bạn làm việc ở đâu.", "편의점에서 일해요.", ["저는 편의점에서 일해요", "편의점에 다녀요", "저는 편의점에 다녀요"], [("Nơi làm việc", "cửa hàng tiện lợi")], None),
  ("a1cap_time_nine", "m", "information_prompt", "Có người hỏi giờ. Hãy trả lời.", "아홉 시예요.", ["지금 아홉 시예요"], [("Giờ", "9 giờ")], None),
@@ -91,49 +92,40 @@ RESERVED = [
  ("pl_hello", "k", "situation_prompt", "Buổi trưa, bạn gặp một người quen trên phố. Hãy chào.", "안녕하세요.", [], None, None),
  ("pl_name_minh", "l", "information_prompt", "Bạn tên là Minh. Hãy nói tên của bạn.", "저는 민이에요.", ["제 이름은 민이에요"], [("Tên", "Minh")], None),
  ("pl_age", "l", "information_prompt", "Bạn 30 tuổi. Hãy nói tuổi của bạn.", "서른 살이에요.", ["저는 서른 살이에요"], [("Tuổi", "30")], None),
- ("pl_big_car", "n", "picture_prompt", "Nhìn hình: chiếc ô tô to. " + SAY, "자동차가 커요.", ["큰 자동차예요"], None, "🚙"),
+ ("pl_big_car", "n", "picture_prompt", "Nhìn hình: chiếc ô tô này to. " + SAY, "자동차가 커요.", ["큰 자동차예요"], None, "🚙"),
 ]
 
 
 # ---------------------------------------------------------------- D-10: what an open answer must contain
-def G(*groups):
-    """One slot per argument; the forms of a slot separated by |."""
-    return [g.split("|") for g in groups]
-
-
 HELLO = G("안녕하세요|안녕하십니까|좋은 아침")
-THANKS = G("감사합니다|감사해요|감사드립니다|고맙습니다|고마워요")
-VIETNAM = G("베트남 사람이에요|베트남 사람입니다|베트남인이에요|베트남인입니다|베트남이에요|베트남입니다|베트남에서 왔어요|베트남에서 왔습니다|베트남에서 온 사람이에요|베트남에서 온 사람입니다"
-            "|베트남 하노이에서 왔어요|베트남 하노이에서 왔습니다|베트남 호찌민에서 왔어요|베트남 호찌민에서 왔습니다|베트남 다낭에서 왔어요|베트남 다낭에서 왔습니다")
-WORK = "일해요|일합니다|일하고 있어요|일하고 있습니다|일을 해요|일을 합니다|일을 하고 있어요|근무해요|근무합니다|근무하고 있어요"
 BIG, SMALL, DEAR = "커요|큽니다|큰|크네요|크고", "작아요|작습니다|작은|작네요|작고", "비싸요|비쌉니다|비싼|비싸네요"
-
-
-def name(n, heard):
-    """A name with the copula or -(이)라고 하다; `heard`: how a recogniser that does not know the name may write it."""
-    return G("|".join([f"{n}이에요", f"{n}입니다", f"{n}이라고 해요", f"{n}이라고 합니다", f"{n}인데요", f"{heard}예요"]))
+# 죄송합니다 opens a question to a stranger only with the question behind it (늦어서 죄송합니다 does not)
+OPENERS = "|".join([join("죄송합니다|죄송해요", "여기가|역이|지하철역이|은행이|시청이|화장실이|시장이|병원이|약국이", "어디예요|어디에 있어요|어디 있어요|어디입니까"),
+                    join("죄송합니다|죄송해요", "역에|은행에|시청에|시장에|병원에", "어떻게 가요|어떻게 갑니까")])
 
 
 def tickets(n):
-    return G("|".join(f"{t} {n} 장" for t in ("표", "표를", "티켓", "티켓을", "차표", "기차표", "승차권")),
-             "주세요|주십시오|부탁합니다|부탁해요|부탁드립니다|부탁드려요|사고 싶어요|사고 싶습니다|살게요")
+    named = [f"{t} {n} 장" for t in ("표", "표를", "티켓", "티켓을", "차표", "기차표", "승차권", "어른", "안녕하세요", "저기요")]
+    named += [f"{t} {n} 장{p}" for t in ("표", "티켓") for p in ("이", "을")]
+    return G("|".join(named), "주세요|주십시오|주시겠어요|부탁합니다|부탁해요|부탁드립니다|부탁드려요|필요해요|필요합니다|" + say("사다", "want shall will can? try"))
 
 
 CONCEPTS = {
  "k_greet_leader": HELLO, "cp4_greet_evening": G("안녕하세요|안녕하십니까|좋은 저녁"), "pl_hello": G("안녕하세요|안녕하십니까|오랜만이에요|오랜만입니다"),
  "k_sugo": G("수고하셨습니다|수고하셨어요|수고했어요|수고했습니다|수고 많으셨습니다|수고 많으셨어요|수고 많았어요|고생하셨습니다|고생하셨어요|고생 많으셨습니다|고생 많으셨어요"),
- "k_thanks": THANKS, "cp4_thanks_water": THANKS,
- "k_leave_first": G("먼저 가보겠습니다|먼저 가볼게요|먼저 가겠습니다|먼저 갈게요|먼저 퇴근하겠습니다|먼저 퇴근할게요|먼저 들어가겠습니다|먼저 들어가보겠습니다|먼저 들어갈게요"
-                    "|먼저 들어가볼게요|먼저 나가겠습니다|먼저 나갈게요|먼저 실례하겠습니다|먼저 실례할게요"),
+ "k_thanks": G(THANKS), "cp4_thanks_water": G(THANKS),
+ "k_leave_first": G(join("먼저", say("가다|가 보다|퇴근하다|들어가다|들어가 보다|나가다|나가 보다|실례하다", "now shall will may?"))),
  "k_sorry": G("죄송합니다|죄송해요"), "cp4_sorry_cup": G("죄송합니다|죄송해요|미안합니다|미안해요"),
- "k_excuse": G("실례합니다|실례하겠습니다|실례지만|실례하지만|저기요|죄송한데|죄송하지만|길 좀 물어볼게요|길 좀 물을게요"),
+ "k_excuse": G("|".join(["실례합니다|실례하겠습니다|실례지만|실례하지만|저기요|죄송한데|죄송하지만|잠깐만요|잠시만요", OPENERS,
+                         join("길|길 좀|길을 좀|말씀 좀|뭐 좀", say("물어보다|여쭤보다", "shall may? want can?") + "|묻겠습니다|물을게요|물어도 돼요|물어도 될까요"), join("길|길 좀|길을|길을 좀", say("가르치다", "give") + "|알려 주세요|알려 주시겠어요")])),
  "cp4_congrats": G("생일|생신", "축하합니다|축하해요|축하드립니다|축하드려요"),
- "l_name": name("남", "나미"), "cp4_name_lan": name("란", "라니"), "pl_name_minh": name("민", "미니"),
- "l_from": VIETNAM, "cp4_vietnamese": [VIETNAM[0] + ["베트남 국적이에요", "베트남 국적입니다"]],
- "l_age": G("스물다섯 살이에요|스물다섯 살입니다|스물다섯 살이요|스물다섯이에요|스물다섯입니다|이십오 세예요|이십오 세입니다"),
- "pl_age": G("서른 살이에요|서른 살입니다|서른 살이요|서른이에요|서른입니다|삼십 세예요|삼십 세입니다"),
- "l_work": G("공장에서", WORK), "cp4_work_store": G("편의점에서", WORK),
- "cp4_job": G("회사원이에요|회사원입니다|회사 직원이에요|회사 직원입니다|회사에 다녀요|회사에 다닙니다|회사에 다니고 있어요|회사에서 일해요|회사에서 일합니다|회사에서 일하고 있어요"),
+ "l_name": G(name("남", "나미예요")), "cp4_name_lan": G(name("란", "라니예요")), "pl_name_minh": G(name("민", "미니예요")),
+ "l_from": G(VIETNAM), "cp4_vietnamese": G(VIETNAM + "|베트남 국적이에요|베트남 국적입니다"),
+ "l_age": G("스물다섯 살이에요|스물다섯 살입니다|스물다섯 살이요|스물다섯이에요|스물다섯이요|스물다섯입니다|이십오 세예요|이십오 세입니다"),
+ "pl_age": G("서른 살이에요|서른 살입니다|서른 살이요|서른이에요|서른이요|서른입니다|삼십 세예요|삼십 세입니다"),
+ "l_work": G("|".join([join("공장에서", WORK), join("공장에|공장", say("다니다", "now on")), "직장은 공장이에요|직장은 공장입니다"])),
+ "cp4_work_store": G("|".join([join("편의점에서", WORK + "|" + say("아르바이트~하다|아르바이트~ 하다|알바~하다|알바~ 하다", "now on")), join("편의점에|편의점", say("다니다", "now on")), "직장은 편의점이에요|직장은 편의점입니다"])),
+ "cp4_job": G("|".join(["회사원이에요|회사원입니다|회사 직원이에요|회사 직원입니다|회사원인데요|회사 직원인데요", join("회사에|회사", say("다니다", "now on")), join("회사에서", WORK)])),
  "l_like": G("축구", "좋아해요|좋아합니다|좋아요|좋습니다"),
  "m_time": G("여덟 시예요|여덟 시입니다|여덟 시요|여덟 시 정각"), "cp4_time_ten": G("열 시예요|열 시입니다|열 시요|열 시 정각"),
  "a1cap_time_nine": G("아홉 시예요|아홉 시입니다|아홉 시요|아홉 시 정각"),
@@ -141,13 +133,18 @@ CONCEPTS = {
  "n_box": G("상자|박스", BIG), "n_car": G("자동차|차", DEAR), "n_cat": G("고양이|새끼 고양이", SMALL), "pl_big_car": G("자동차|차", BIG),
  "cp4_desc_dog": G("개|강아지|게가|게는|게예요|게입니다|게 커요", BIG), "cp4_desc_room": G("방", SMALL + "|좁아요|좁습니다|좁은|좁네요"), "cp4_desc_bag": G("가방", DEAR),
  "n_weekend": G("지난 주말|지난주 주말|저번 주말", "부산", "갔어요|갔습니다|갔다 왔어요|갔다 왔습니다|다녀왔어요|다녀왔습니다|갔었어요"),
- "n_tomorrow": G("내일", "친구", "만날 거예요|만날 겁니다|만날 것입니다|만나요|만납니다|만날게요|볼 거예요|볼 겁니다"),
+ "n_tomorrow": G("내일", "친구", say("만나다", "now will shall want try") + "|볼 거예요|볼 겁니다|만나러 갈 거예요|만나러 가요|만나러 갑니다"),
 }
+
+
+def each(unit, *thing):
+    """The price of one piece: 하나에, 한 병에, 차 한 병에."""
+    return [f"{t} {u}에".strip() for t in ("", *thing) for u in ("하나", unit)]
 
 
 def price(amount, *thing):
     """Whole answers to a price question: the thing named, pointed at, or left out."""
-    return [f"{t} {amount} 원{e}".strip() for t in ("", *thing, "이거", "이거는", "이건", "이것은", "가격은") for e in ("이에요", "입니다", "이요")]
+    return [f"{t} {amount} 원{e}".strip() for t in ("", *thing, "손님,", "이거", "이거는", "이건", "이것은", "가격은") for e in ("이에요", "입니다", "이요", "인데요")]
 
 
 def weekday(d):
@@ -159,19 +156,25 @@ def birthday(day):
             + [f"{day}이 제 생일{e}" for e in ("이에요", "입니다")] + [f"{t}{day}에 태어났{e}" for t in ("", "저는 ") for e in ("어요", "습니다")])
 
 
+def counted(n):
+    """The number of tickets without the word for ticket, or without a verb: whole answers, so that 사진 두 장 주세요 stays out."""
+    return ([f"{n} 장 {x}" for x in ("주세요", "주십시오", "좀 주세요", "주시겠어요", "부탁합니다", "부탁해요", "부탁드립니다", "필요해요", "필요합니다", "사고 싶어요", "살게요")]
+            + [f"{t}{n} 장{e}" for t in ("", "표 ", "표를 ", "티켓 ", "티켓을 ") for e in ("이요", "요")])
+
+
 WHOLE = {
  "k_excuse": ["저, 죄송합니다"],
  "cp4_thanks_water": ["잘 마시겠습니다", "잘 마실게요"],
  "cp4_congrats": [f"{a}축하{b}" for a in ("", "정말 ", "진심으로 ") for b in ("합니다", "해요", "드립니다", "드려요")],
  "pl_hello": ["반갑습니다", "반가워요"],
- "m_price": price("사천오백", "도시락은", "도시락이", "도시락", "이 도시락은", "이 도시락이"),
- "cp4_price_tea": price("천오백", "차는", "차가", "차", "이 차는", "이 차가", "차 한 병에", "차 한 병은", "녹차는", "녹차가"),
- "a1cap_price_coffee": price("이천", "커피는", "커피가", "커피", "이 커피는", "이 커피가", "커피 한 잔에", "커피 한 잔은"),
+ "m_price": price("사천오백", "도시락은", "도시락이", "도시락", "이 도시락은", "이 도시락이", "도시락 가격은", "도시락 값은", *each("한 개", "도시락", "도시락은", "이 도시락은")),
+ "cp4_price_tea": price("천오백", "차는", "차가", "차", "이 차는", "이 차가", "이 차", "차 한 병은", "녹차는", "녹차가", "차 가격은", "차 값은", *each("한 병", "차", "차는", "이 차는", "녹차", "이거")),
+ "a1cap_price_coffee": price("이천", "커피는", "커피가", "커피", "이 커피는", "이 커피가", "커피 한 잔은", "커피 가격은", "커피 값은", *each("한 잔", "커피", "커피는", "이 커피는", "이거")),
  "m_day": weekday("월요일"), "cp4_day_friday": weekday("금요일"), "a1cap_day_sunday": weekday("일요일"),
  "m_birthday": birthday("오월 십일"), "a1cap_birthday": birthday("구월 이십일"),
- "m_tickets": [f"두 장 {x}" for x in ("주세요", "주십시오", "좀 주세요", "부탁합니다", "부탁해요", "부탁드립니다", "사고 싶어요", "살게요")] + ["두 장이요", "티켓 두 장이요"],
- "cp4_tickets_three": [f"세 장 {x}" for x in ("주세요", "주십시오", "좀 주세요", "부탁합니다", "부탁해요", "부탁드립니다", "사고 싶어요", "살게요")] + ["세 장이요", "티켓 세 장이요"],
- "cp4_desc_bike": [f"{n} {a}{v}" for n in ("자전거가", "자전거는", "자전거", "이 자전거는", "이 자전거가") for a in ("", "아주 ", "정말 ", "너무 ", "진짜 ") for v in ("싸요", "쌉니다")]
+ "m_tickets": counted("두"),
+ "cp4_tickets_three": counted("세"),
+ "cp4_desc_bike": [f"{n} {a}{v}" for n in ("자전거가", "자전거는", "자전거", "이 자전거는", "이 자전거가", "이 자전거") for a in ("", "아주 ", "정말 ", "너무 ", "진짜 ") for v in ("싸요", "쌉니다")]
  + ["자전거가 싸네요", "이 자전거는 싸네요"] + [f"{d}싼 자전거{e}" for d in ("", "이거 ", "이거는 ", "이건 ", "이것은 ", "아주 ") for e in ("예요", "입니다")] + ["싼 자전거가 있어요", "싼 자전거가 있습니다"],
 }
 

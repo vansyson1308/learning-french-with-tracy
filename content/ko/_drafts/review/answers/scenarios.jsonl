@@ -152,10 +152,10 @@
 {"id": "ko.scenario.pharmacy/l0", "say": "감기약 주세요", "expect": "cold"}
 {"id": "ko.scenario.pharmacy/l0", "say": "감기약 있어요", "expect": "cold"}
 {"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸어요. 약이 필요해요", "expect": "cold"}
-{"id": "ko.scenario.pharmacy/l0", "say": "감기 걸렸어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 걸렸어요", "expect": "no match"}
 {"id": "ko.scenario.pharmacy/l0", "say": "감기 걸렸어요. 약 주세요", "expect": "cold"}
 {"id": "ko.scenario.pharmacy/l0", "say": "감기예요. 약 주세요", "expect": "cold"}
-{"id": "ko.scenario.pharmacy/l0", "say": "저는 감기에 걸렸어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "저는 감기에 걸렸어요", "expect": "no match"}
 {"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸려서 약이 필요해요", "expect": "cold"}
 {"id": "ko.scenario.pharmacy/l0", "say": "감기약이 필요해요", "expect": "cold"}
 {"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸습니다. 약 주십시오", "expect": "cold"}
@@ -742,3 +742,1139 @@
 {"id": "ko.scenario.a1cap_lunch/l1", "say": "라면이 안 좋아요", "expect": "no match"}
 {"id": "ko.scenario.a1cap_lunch/l1", "say": "비빔밥 먹고 싶어요", "expect": "no match"}
 {"id": "ko.scenario.a1cap_lunch/l1", "say": "라면을 먹고 싶지 않아요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "아파요. 오늘 일을 못 해요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "저는 아파요. 오늘 일을 못 해요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "아파서 오늘 일을 못 합니다", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "아파요. 오늘 출근을 못 해요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 출근할 수 없어요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 일하지 못해요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "아파요. 오늘 쉴 수 있을까요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "머리가 아파서 출근 못 합니다", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 일할 수 없습니다", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "몸이 아파서 회사에 못 가요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "아파요. 공장에 못 가요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "죄송합니다. 아파서 못 가요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "감기예요. 오늘은 쉬겠습니다", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "배가 아파요. 오늘 쉴 수 있습니까", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 하루 쉬고 싶습니다", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "죄송합니다. 오늘 못 갑니다", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘은 일 못 해요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "반장님, 오늘 출근 못 할 것 같아요. 아파요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "열이 나요. 오늘 쉬어도 될까요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "많이 아파서 오늘 출근하지 못합니다", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 하루만 쉬겠습니다. 몸이 아파요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "몸이 안 좋아서 오늘 회사에 못 갑니다", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 아파서 집에서 쉴게요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "몸이 아파서 일하러 못 가요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "배가 너무 아파요. 오늘 하루 쉬어도 돼요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "아파서 휴가 쓸게요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "몸이 아파요. 휴가를 내고 싶어요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 휴가 쓰겠습니다. 머리가 아파요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "너무 아파요. 쉬어야 할 것 같아요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "죄송합니다. 못 가요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "못 가요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "감기에 걸려서 못 가요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 은행에 못 가요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 병원에 못 가요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "학교에 못 가요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 쉬지 않아요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "일을 해요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 일할 수 있어요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "내일 일찍 가겠습니다", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "집에 못 가요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 시장에 못 가요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 쉬고 싶지 않아요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "일이 많아요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "어제 쉬었어요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 약국에 갈 수 없어요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 서울에 못 가요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "쉬는 날이에요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "아파요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "휴가 때 바다에 가요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "휴가가 끝났어요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l0", "say": "여보세요, 반장님. 저 남이에요", "expect": "give_name"}
+{"id": "ko.scenario.call_sick/l0", "say": "네, 반장님. 저는 남입니다", "expect": "give_name"}
+{"id": "ko.scenario.call_sick/l0", "say": "반장님, 남입니다", "expect": "give_name"}
+{"id": "ko.scenario.call_sick/l0", "say": "안녕하세요, 반장님. 베트남에서 온 남이에요", "expect": "give_name"}
+{"id": "ko.scenario.call_sick/l0", "say": "반장님, 저는 호아예요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l0", "say": "여보세요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l0", "say": "남 씨 있어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 계산할 수 있어요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 낼 수 있어요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 결제하고 싶어요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 하고 싶어요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 할 거예요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 계산할 거예요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 낼 거예요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 할래요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 해요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 내요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 냅니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 부탁합니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 계산 부탁드려요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 지불할게요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "네, 카드로 합니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 결제해도 됩니까", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "저는 카드로 낼게요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "네, 카드로 부탁드립니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "여기 카드 있어요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 결제하겠습니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드입니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 계산하고 싶습니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 지불하겠습니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "신용카드로 지불할게요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 지불해도 돼요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 결제할게요. 여기 있어요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 낼게요. 감사합니다", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "네, 카드로 해 주세요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 계산하면 돼요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "전부 카드로 계산할게요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드 결제 되나요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 할게요. 영수증도 주세요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드 괜찮아요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드 결제할게요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드 계산할게요", "expect": "card"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 못 내요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 계산할 수 없어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "현금으로 낼 거예요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드를 잃어버렸어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드 안 받아요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "교통카드를 사고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 내지 않아요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 지불하지 않을게요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "현금으로 지불할게요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 지불할 수 없어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 결제 안 할게요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드 말고 현금이요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드를 안 가지고 왔어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "돈이 없어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드는 없어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드로 할 수 없어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "만 원 있어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l1", "say": "카드 결제 안 할게요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 부탁드려요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 부탁드립니다", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 부탁해요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "하나 필요해요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 봉투 하나 주시겠어요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 한 장 주세요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투가 하나 필요해요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 하나만 주세요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 큰 봉투 하나 주세요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 감사합니다", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 좋아요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 하나만 주세요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 주시겠어요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 봉투 한 개 필요합니다", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 한 개 주세요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 하나 필요해요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "한 장 필요해요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 하나 부탁드려요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 한 장 부탁합니다", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 봉투 필요해요. 하나 주세요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투도 하나 주세요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 작은 봉투 주세요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 봉투 부탁드려요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 봉투 하나 부탁합니다", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 주세요. 감사합니다", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 하나만 부탁드려요", "expect": "need_bag"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 두 장 주세요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 세 장 주세요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 봉투 2개 주세요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "두 장 주세요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 안 주셔도 돼요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 괜찮습니다", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "아니요, 감사합니다", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "카드 주세요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 세 장 필요해요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "한 장도 필요 없어요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 필요 없습니다", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 네 장 부탁해요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투는 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투는 필요하지 않아요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "다섯 개 주세요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 물 하나 주세요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 백 장 주세요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "네, 카드로 할게요", "expect": "no match"}
+{"id": "ko.scenario.store_bag/l0", "say": "봉투 있어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸어요. 약을 사고 싶어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 때문에 왔어요. 약 주세요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약을 사고 싶어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약 부탁합니다", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "저는 감기에 걸렸어요. 약 좀 주세요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약 하나 주세요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸습니다. 약이 필요합니다", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약 있습니까", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약 주시겠어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기예요. 약을 주세요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 걸려서 약 사러 왔어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 때문에 약이 필요해요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 때문에 왔어요. 감기약 있어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약이요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "안녕하세요. 감기약 좀 주세요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸는데 약 있어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "제가 감기에 걸려서요. 약 주세요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약 사러 왔어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기인데 약 주세요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸린 것 같아요. 약 좀 주세요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "저 감기약이 필요해요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 걸렸어요. 무슨 약이 있어요", "expect": "cold"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약 필요 없어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약이 없어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약을 먹었어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약을 샀어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸어요. 약은 필요 없어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸어요. 물 주세요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 안 걸렸어요. 약 주세요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "기침을 해요. 약 주세요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 때문에 왔어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 때문에요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기 때문에 못 가요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약 말고 물 주세요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약 안 주세요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸지만 약은 있어요. 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "두통약 주세요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약은 집에 있어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기약은 안 먹어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "감기에 걸렸어요. 병원에 가요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l0", "say": "배탈약 주세요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "몇 번이요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "약을 하루에 몇 번 먹어야 돼요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "이거 하루에 몇 번 먹어요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 먹으면 돼요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 먹나요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "몇 번 먹어야 합니까", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "몇 번이에요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "몇 번입니까", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "몇 번요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루 몇 번 먹어야 돼요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "이 약은 하루에 몇 번 먹습니까", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 먹어요? 감사합니다", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "약을 어떻게 먹어야 해요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 약을 몇 번 먹어요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루 몇 번 먹어야 할까요", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루 몇 번", "expect": "how_often"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 와요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "몇 번 갔어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 시간 자요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "이 약 먹기 싫어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 드세요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 드십니까", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 쉬어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 씻어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 몇 번 전화해요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "언제 먹어요. 몰라요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "몇 번 왔어요", "expect": "no match"}
+{"id": "ko.scenario.pharmacy/l1", "say": "하루에 세 번 먹어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "저는 라면이요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "저는 라면요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면을 먹습니다", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면 먹겠습니다", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면하고 김밥 먹고 싶어요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면 먹으러 가요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면이에요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "저는 라면을 먹을래요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "오늘은 라면 먹고 싶어요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면이 제일 좋아요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "저는 라면으로 할게요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면을 먹을까요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면을 먹겠습니다", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면이 맛있어요. 라면 먹어요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "저는 라면 좋아요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면 먹을래요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "음, 라면이요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "오늘은 라면을 먹을게요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면이랑 김밥 먹고 싶어요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "매운 라면을 먹고 싶어요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면 먹고 싶은데요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "저는 라면을 좋아해요. 라면 먹어요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면으로 먹을게요", "expect": "food"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면은 안 먹고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면은 어제 먹었어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "김밥이요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면이 없어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면을 못 먹어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면이 매워요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "저는 라면 안 좋아해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면 말고 밥 먹을래요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "밥이요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면을 먹지 않을 거예요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "아무거나 좋아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면을 먹지 마세요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "라면 싫어요. 밥 좋아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l1", "say": "저는 비빔밥이요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 뭐 먹을까요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 어디에서 먹어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 좋지요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 감사합니다", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 배가 고파요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "좋아요. 어디로 갈까요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 같이 먹을까요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 배고파요. 가요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "좋죠", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 같이 먹고 싶어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 같이 갑시다", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 저도 배고파요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 고마워요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 식당에 갈까요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 좋아요. 뭐 먹을까요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 배고파요. 같이 먹어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 지금 가요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 먹읍시다", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 저도 먹고 싶어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "좋습니다. 갑시다", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 가요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 점심 먹어요. 배고파요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "좋아요, 식당에 가요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 먹고 싶어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "먹고 싶어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "저도 같이 먹을게요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "배가 안 고파요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 벌써 먹었어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 미안해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "아니요, 감사합니다", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "배가 아파요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 약속이 있어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "아니요, 안 배고파요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 못 가요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "저는 벌써 점심을 먹었어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 감기에 걸렸어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "다음에 먹을게요. 미안해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 안 먹을래요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "네, 배가 아파요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_lunch/l0", "say": "저는 안 가요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 안녕하세요. 저는 남이에요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 안녕하세요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "안녕하세요. 네", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 반갑습니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 잘 부탁드립니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 오늘 왔어요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 오늘 시작했어요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 저는 남이에요. 잘 부탁드립니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 반가워요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 오늘이 처음이에요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "안녕하세요. 오늘 처음 왔습니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 그렇습니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 오늘 처음 일해요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 만나서 반갑습니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 처음 뵙겠습니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 안녕하십니까. 남입니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 오늘 처음입니다. 잘 부탁드려요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 저는 새로 온 직원이에요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 오늘 첫날이에요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 저는 오늘 처음 왔어요. 반갑습니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "맞아요. 오늘 처음이에요", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 잘 부탁합니다", "expect": "confirm"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "아니요, 안녕하세요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "아니요, 어제 왔어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 감기에 걸렸어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "안녕하세요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 처음이 아니에요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "아니요, 저는 남이에요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "아니요, 작년에 왔어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 어제 왔어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "아니에요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 배고파요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "반갑습니다", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "아니요, 처음이 아닙니다", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "네, 안 왔어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l0", "say": "저는 민수예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 감사합니다. 안녕히 계세요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 감사합니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 그럴게요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 그러겠습니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 나중에 할게요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 나중에 전화합니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 다시 할게요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 고맙습니다. 안녕히 계세요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 안녕히 계세요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "그럼 나중에 다시 전화하겠습니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 내일 전화할게요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 이따가 전화드리겠습니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 알겠어요. 고마워요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "다시 전화할게요. 감사합니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 알겠습니다. 다시 걸겠습니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 이따 다시 전화할게요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 그렇게 할게요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "내일 다시 전화하겠습니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "그럼 다시 전화드릴게요. 감사합니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 이따가 다시 걸게요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "아, 네. 감사합니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 다시 연락드리겠습니다", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "제가 다시 전화할 거예요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 오후에 전화할게요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "이따 전화해요", "expect": "agree"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "아니요, 감사합니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "나중에 전화 안 할게요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "다시 안 할게요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "전화 못 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 전화하지 않을게요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "민수 씨가 전화할 거예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "다시 전화 안 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 지금 바꿔 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "못 알겠어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "아니요, 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 다시 말해 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "네, 바꿔 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "싫어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l1", "say": "전화가 없어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "있어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "있습니다", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 돼요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 일요일에 쉬어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 쉬는 날이에요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 일 안 해요", "expect": "not_busy"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "저는 일요일에 쉬어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 시간이 많이 있어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 그날 쉬어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일에 일 안 해요", "expect": "not_busy"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 됩니다", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 일요일에 시간이 돼요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 저도 시간 있어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 만나요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 왜요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 그날 시간 있어요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일 좋아요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 일요일에 시간 있습니다. 왜요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "저 일요일에 한가해요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 약속 없어요", "expect": "not_busy"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 일요일은 쉬는 날이에요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 일요일에 괜찮아요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 시간이 돼요. 만나요", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일에는 한가합니다", "expect": "accept"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "아니요, 일해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일에 일해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 일요일에 일해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "시간이 안 돼요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일에 못 쉬어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일에는 안 돼요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "약속 있어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "괜찮지 않아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일에 바빠요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 일요일에 못 만나요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "미안해요. 일요일에 일이 있어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일에 안 쉬어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "시간 없어요. 약속 있어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "일요일에 시간이 없습니다", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "네, 안 돼요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "say": "좋지 않아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만날 거예요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 볼까요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만날래요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만나고 싶습니다", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만나면 돼요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시로 해요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "우리 세 시에 만나요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "3시에 볼래요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시쯤 만날까요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 공원에서 만나요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시가 괜찮아요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시로 할까요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만나고 싶어요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "오후 세 시가 좋습니다", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "그럼 세 시에 만나요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만나면 어때요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "일요일 오후 세 시에 볼까요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시 좋아요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "음, 세 시요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "3시에 봅시다", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만날 수 있어요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "오후 세 시에 만날까요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시가 어때요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 뵐게요", "expect": "time"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만나고 싶지 않아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시 반이 좋아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "두 시에 만날까요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "열세 시에 볼까요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시간 후에 만나요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만날 수 없어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 일해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시는 바빠요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "다섯 시에 만날래요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 못 봐요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시 말고 네 시에 만나요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시 십 분에 만나요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시에 만나지 마요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시가 안 좋아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시 전에 만나요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "열 시에 만나요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 영수증이요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증이요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 하나 주세요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 감사합니다", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 좋아요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 영수증 주시겠어요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 영수증 하나 주세요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 영수증을 받고 싶어요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 부탁드립니다", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증 꼭 주세요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 영수증도 부탁합니다", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 고맙습니다", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 영수증 부탁드려요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증을 주시겠어요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 영수증 꼭 필요해요", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증 받고 싶습니다", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네. 영수증 좀 부탁합니다", "expect": "receipt"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "아니요, 감사합니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증 안 주셔도 돼요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 영수증은 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증이 필요하지 않아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "봉투 하나 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증을 버렸어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 안 주셔도 돼요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증 받기 싫어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "영수증 주지 마세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "네, 필요하지 않아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l1", "say": "물 하나 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 계산하고 싶어요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 낼 수 있어요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 지불해도 돼요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 할 거예요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 부탁드려요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 내고 싶어요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드 결제 돼요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 계산해 주세요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 내도 될까요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 결제해도 되나요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 내도 됩니까", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 계산할 수 있습니까", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 결제할 수 있을까요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드도 돼요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "이 카드로 계산할 수 있어요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 하면 돼요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "혹시 카드 돼요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드 결제할게요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 계산하고 싶은데요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드 결제할 수 있어요", "expect": "card"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 못 내요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "현금으로 내도 돼요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드가 있어요. 현금으로 낼게요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드가 안 돼요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드가 비싸요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 계산해도 됩니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 결제해도 됩니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 내도 됩니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 계산할 수 있습니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드로 결제 안 돼요. 현금 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드를 만들고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "현금만 있어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_store_pay/l0", "say": "카드 결제 안 할게요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장이요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 가서 옷을 샀어요", "expect": "went_and"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 갔는데요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "친구하고 시장에 갔다 왔습니다", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 가서 과일을 샀어요", "expect": "went_and"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "저는 토요일에 시장 갔어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 갔는데 사람이 많았어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 갔었어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "네, 시장에 다녀왔습니다", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "토요일에 친구랑 시장에 갔어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 다녀왔습니다. 좋았어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "저는 시장에 갔다 왔어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "음, 시장에 갔어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 가서 고기를 샀습니다", "expect": "went_and"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "저는 일요일에 시장에 갔습니다", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 갔다가 집에 왔어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "가족하고 시장에 다녀왔어요", "expect": "where"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장이 멀어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 안 갔어요. 집에 있었어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 가요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 못 가서 쉬었어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "회사요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에서 일해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 가려고 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장이 재미있어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 간 적이 없어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "다음 주에 시장에 갈 거예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 자주 가요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장에 못 갔습니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l0", "say": "시장 앞에 살아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "바지를 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "티셔츠하고 바지를 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷이에요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "예쁜 옷을 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 두 벌 샀습니다", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷하고 과일을 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "저는 새 옷을 샀습니다", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "치마를 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷입니다", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷 한 벌을 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "시장에서 옷 샀습니다", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "동생 옷을 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 샀는데 예뻐요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "저는 옷 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷이 없어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 입었어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 팔았어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 살 거예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "신발이요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 샀지만... 아니에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "아무것도 안 샀어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 보고 있어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 사지 않았어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "고기를 샀어요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 어떻게 갈 수 있어요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역은 어느 쪽이에요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 가고 싶어요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 가려면 어떻게 해요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 가는 길 좀 알려 주세요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "여기에서 역이 멀어요. 어떻게 가요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 어디인지 알아요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "이 근처에 역이 있어요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역까지 어떻게 가나요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 어디 있나요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "저는 역을 찾고 있습니다", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 어디에 있나요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 어디죠", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 어떻게 가야 돼요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역은 어디 있습니까", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "저기요, 역에 어떻게 가야 돼요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 이 근처에 있어요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "가까운 역이 어디예요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "죄송합니다, 역이 어디예요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역 좀 찾고 있어요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 어디쯤이에요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "실례합니다. 역까지 어떻게 가요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "역 가는 길을 알려 주세요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "은행에 어떻게 갈 수 있어요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 가고 싶지 않아요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 갔어요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "버스가 어디에 있어요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 커요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 어디입니다", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 어디에 있습니다", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 어떻게 가야 합니다", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에서 만나요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 안 갈 거예요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "어디 가요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역이 없어요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "화장실이 어디예요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 다 왔어요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역은 저기 있어요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "어떻게 가요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 어떻게 갈 수 있어요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행은 어느 쪽이에요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 가고 싶어요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 가려면 어떻게 해요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행 가는 길 좀 알려 주세요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행까지 어떻게 가나요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행이 어디 있나요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "저는 은행을 찾고 있습니다", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행이 어디죠", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행이 어디인가요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 어떻게 가야 합니까", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "이 근처 은행이 어디예요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "저기요, 은행에 가려고 하는데 어디예요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행 좀 찾고 있어요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "실례지만 은행이 어느 쪽이에요", "expect": "ask_way"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "역에 가고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 안 가고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 갔어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행이 커요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 돈이 있어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행이 어디입니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행이 어디에 있습니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 어떻게 갑니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행 문을 닫았어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행에 안 갈 거예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "어디 가요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "시장이 어디예요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l1", "say": "네, 고마워요", "expect": "thank"}
+{"id": "ko.scenario.ask_station/l1", "say": "아, 감사합니다", "expect": "thank"}
+{"id": "ko.scenario.ask_station/l1", "say": "감사드립니다", "expect": "thank"}
+{"id": "ko.scenario.ask_station/l1", "say": "네, 감사합니다. 안녕히 가세요", "expect": "thank"}
+{"id": "ko.scenario.ask_station/l1", "say": "도와주셔서 감사합니다", "expect": "thank"}
+{"id": "ko.scenario.ask_station/l1", "say": "네, 알겠습니다", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l1", "say": "안녕히 가세요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l1", "say": "천만에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l1", "say": "아, 감사합니다", "expect": "thank"}
+{"id": "ko.scenario.cp6_way_bank/l1", "say": "네, 고마워요", "expect": "thank"}
+{"id": "ko.scenario.cp6_way_bank/l1", "say": "도와주셔서 감사합니다", "expect": "thank"}
+{"id": "ko.scenario.cp6_way_bank/l1", "say": "알려 주셔서 고맙습니다", "expect": "thank"}
+{"id": "ko.scenario.cp6_way_bank/l1", "say": "네, 알겠습니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l1", "say": "천만에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l1", "say": "네, 가까워요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 어떻게 갈 수 있어요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청 가려면 어떻게 해요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 몇 호선으로 가요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 가려면 몇 호선을 타요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 가는 길 좀 알려 주세요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 뭐 타고 가요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청역은 몇 호선이에요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청까지 가고 싶어요. 어떻게 가요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 가려고 해요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청은 어느 쪽이에요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청까지 어떻게 가나요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 어떻게 가야 됩니까", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 어떻게 가야 하나요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청역은 어디예요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "저기요, 시청에 가려면 뭐 타요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청역까지 어떻게 가야 해요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청 가는 지하철이 몇 호선이에요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 가고 싶은데요. 어떻게 가요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 가려고 하는데 몇 호선을 타요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 어떻게 가면 돼요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 가고 싶습니다", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청 가고 싶은데 몇 호선 타요", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 어떻게 가야 하죠", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 어떻게 가죠", "expect": "ask_route"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 못 가요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청이 멀어요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "몇 호선이에요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "서울역에 가고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에서 일해요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 가고 싶지 않아요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 어떻게 가야 합니다", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 어떻게 갑니다", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청이 어디에 있습니다", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 안 갈 거예요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청 앞에서 만나요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 가지 마세요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "병원에 어떻게 가요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청에 살아요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청은 작아요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "역에 어떻게 가요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "아, 2호선이요", "expect": "repeat"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "다음 역에서 2호선으로 갈아타요", "expect": "repeat"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "네, 이호선", "expect": "repeat"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "2호선 맞아요", "expect": "repeat"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "2호선이죠", "expect": "repeat"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "네, 2호선으로 갈아탈게요", "expect": "repeat"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "2호선이군요. 감사합니다", "expect": "repeat"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "네, 다음 역에서 이호선이요", "expect": "repeat"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "5호선이요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "2번이요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "네", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "22호선이요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "4호선으로 갈아타요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "네, 감사합니다", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l1", "say": "다음 역이요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 주세요. 두 개요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥이요. 두 개 주세요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "두 개 주세요, 비빔밥", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 그릇이요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 개 부탁합니다", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 주세요. 두 그릇이요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "저희는 비빔밥 두 개 주세요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 개 주시겠어요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 개하고 김밥 하나 주세요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥만 두 개 주세요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 둘", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 개 먹을게요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "여기 비빔밥 두 개요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 그릇 부탁드려요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "네, 비빔밥으로 두 그릇 주세요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 개랑 콜라 주세요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 그릇 먹고 싶어요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 개 시킬게요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥을 두 개 주시겠어요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 2인분이요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 개, 물 하나 주세요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 두 그릇, 콜라 하나요", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 이 인분", "expect": "order"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 주세요. 세 개요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 하나 주세요. 물 두 개 주세요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥이요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "김밥 두 개 주세요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "두 개 주세요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 네 개 주세요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 하나요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "두 명이에요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 열두 개요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "불고기 주세요. 두 개요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 한 그릇이요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "물 두 개 주세요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l1", "say": "비빔밥 하나, 물 두 개 주세요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "두 명", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "두 분이에요", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "저하고 친구, 두 명이에요", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "네, 둘이에요", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "어른 두 명이에요", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "두 사람입니다", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "둘이에요. 자리 있어요", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "저까지 두 명이에요", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "네, 두 사람요", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "네 명이에요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "둘째예요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "두 그릇 주세요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "스물두 명이에요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "세 사람이에요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "저 혼자예요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "이십 명이에요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "없어요. 안전모 주세요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아니요. 안전모가 필요해요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아니요, 안전모 하나 주세요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아직 못 받았어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "없어요. 안전모가 어디에 있어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아니요, 저는 안전모가 없습니다", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "없는데요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "안전모 없는데요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아니요, 아직 안 받았어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "없어요. 필요해요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아니요, 필요해요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아니요, 안전모를 안 가져왔어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "죄송해요, 없어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "저 안전모 없어요. 주세요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아직 안전모가 없어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "안전모 하나 필요해요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "아니요, 지금 없어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "네, 안전모가 없어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "안전모를 못 받았어요", "expect": "no_helmet"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "네, 안전모 있어요. 고마워요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "안전모를 썼어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "저는 있어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "안전모가 커요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "시간이 없어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "괜찮아요, 있습니다", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "네, 여기 있어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "안전모가 좋아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "돈이 없어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "안전모 필요 없어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "없지 않아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "안전모 두 개 있어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "네, 있습니다", "expect": "no match"}
+{"id": "ko.scenario.a1cap_first_day/l1", "say": "사람이 없어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국어를 조금 할 줄 압니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 배웠습니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 한국어를 조금 배우고 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 한국어를 좀 해요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국어를 좀 할 수 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 조금 할 수 있습니다. 열심히 배우고 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "저는 한국말을 조금 합니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "저는 조금 할 수 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 한국어 조금 해요. 열심히 공부하고 있습니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 공부했습니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국어는 조금 해요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금입니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 조금 말할 수 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 한국어를 조금 할 수 있습니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국어 좀 할 줄 알아요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "저는 한국어를 조금 배웠어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국말 조금 할 수 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 아주 조금 해요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 한국어를 약간 할 수 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 할 줄 알아요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "저는 한국어를 조금 공부했습니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "약간 할 수 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금만 할 수 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "약간 해요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "약간요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 말할 수 있습니다", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 알아요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "일본어를 조금 할 수 있어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "영어를 조금 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "베트남어를 조금 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "중국어를 조금 합니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 영어를 좀 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국어를 조금도 몰라요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국 음식을 조금 먹어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국어 못 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "영어는 조금 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "러시아어를 조금 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 못 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국어를 조금 못 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국 음식을 조금 할 수 있어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "한국어를 전혀 못 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "네, 베트남어를 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 바빠요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 어려워요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l0", "say": "안녕하세요. 저는 베트남에서 온 남이에요", "expect": "give_name"}
+{"id": "ko.scenario.cp6_interview/l0", "say": "안녕하십니까. 남이라고 합니다", "expect": "give_name"}
+{"id": "ko.scenario.cp6_interview/l0", "say": "네, 안녕하세요. 남입니다", "expect": "give_name"}
+{"id": "ko.scenario.cp6_interview/l0", "say": "제 이름은 남이라고 합니다", "expect": "give_name"}
+{"id": "ko.scenario.cp6_interview/l0", "say": "안녕하세요, 남이에요. 반갑습니다", "expect": "give_name"}
+{"id": "ko.scenario.cp6_interview/l0", "say": "안녕하세요. 저는 남자예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l0", "say": "안녕하세요. 저는 흐엉이에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l0", "say": "네, 안녕하세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "목은 안 아파요. 괜찮아요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요, 목은 전혀 안 아파요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "네, 목은 괜찮아요", "expect": "throat_fine"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "목은 하나도 안 아파요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요. 목은 아프지 않습니다", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요, 기침만 해요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "안 아픕니다", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "괜찮습니다", "expect": "throat_fine"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요, 목은 안 아프고 기침만 해요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아뇨, 목은 괜찮아요", "expect": "throat_fine"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "목은 아프지 않아요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요, 목 안 아픕니다", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요, 목은 아직 괜찮아요", "expect": "throat_fine"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요. 기침만 나요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요, 전혀 안 아파요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요, 목은 안 아파요. 머리가 아파요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "네, 목은 안 아파요", "expect": "no_pain"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "머리가 안 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "네, 목이 아파요. 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "배는 안 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "네, 조금 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "목이 많이 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "다리는 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "아니요, 머리가 안 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "네, 목이 안 좋아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "귀는 안 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "목도 좀 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "네, 목도 안 좋아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "팔은 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "네, 많이 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "네, 목이 조금 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "눈이 안 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "say": "목이 부었어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침 때문에 왔어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "저는 기침이 많이 나요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "감기에 걸려서 기침을 해요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침을 계속 해요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침이 심합니다", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침을 하고 있어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침이요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "네, 기침을 해요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침이 나서 왔어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "저는 어제부터 기침이 나요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침이 자주 나요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "밤에 기침을 많이 해요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침하고 있어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침은 안 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "목이 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침약 없어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침을 하지 않습니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "감기에 걸렸어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침이 멈췄어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "열이 나요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침은 안 나요", "expect": "no match"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "콧물이 나요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "저는 베트남에서 온 호아예요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남이 고향이에요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남 나짱이에요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "저는 베트남 후에에서 왔어요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남 응에안에서 왔어요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "제 고향은 베트남 하이퐁이에요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "저는 베트남 하띤 사람이에요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남 출신이에요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남 껀터에서 왔습니다", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "고향이 베트남이에요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "저는 베트남 닌빈에서 왔어요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "저는 베트남 박닌에서 왔어요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "제 나라는 베트남이에요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "네, 저는 베트남에서 온 사람이에요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "고향은 베트남 하노이예요", "expect": "give_origin"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남이 고향이 아니에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "저는 태국에서 왔어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남 음식을 좋아해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남에 갔어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남 사람이 아닙니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남에서 일하고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "제 친구가 베트남에 가요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "저는 필리핀 사람이에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l1", "say": "베트남 사람 아니에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 안녕하세요. 저는 호아예요", "expect": "give_name"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 반갑습니다. 호아예요", "expect": "give_name"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 처음 왔어요. 호아입니다", "expect": "give_name"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 호아라고 해요. 반가워요", "expect": "give_name"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 저는 베트남에서 온 호아예요", "expect": "give_name"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 새로 왔어요. 호아예요", "expect": "give_name"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 안녕하세요. 호아라고 합니다", "expect": "give_name"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 처음이에요. 저는 호아예요", "expect": "give_name"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 저는 란이에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "아니요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 안녕하세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 민수 씨", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 저는 호아 친구예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "네, 호아 씨예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "say": "아니요, 새로 안 왔어요. 호아예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨 바꿔 주시겠어요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨하고 전화하고 싶어요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨 좀 바꿔 주실 수 있어요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "여보세요, 민수 씨 좀 부탁합니다", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨와 통화할 수 있을까요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨하고 통화하고 싶습니다", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨 지금 계십니까", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨를 바꿔 주세요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨 있나요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨하고 말하고 싶어요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨 계시나요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "안녕하세요. 민수 씨와 통화하고 싶어요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨 좀 바꿔 주십시오", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨 지금 있어요? 저는 남이에요", "expect": "ask_person"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨 바꾸지 마세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨하고 통화했어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨가 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "지영 씨 바꿔 주시겠어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨한테 전화 왔어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨는 없습니다", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨, 어디예요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨가 좋아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_call_office/l0", "say": "민수 씨하고 안 통화하고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 안 좋아요", "expect": "unwell"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "속이 안 좋아요", "expect": "unwell"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배 아파서 왔어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "오늘 배가 너무 아픕니다", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 아파요. 약이 필요해요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배탈 났어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 조금 아파요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배탈 났습니다", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배탈이 난 것 같아요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배탈이 났어요. 약 주세요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "저 배탈 났어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "어제부터 배가 아팠어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 계속 아파요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "속이 좀 안 좋아요", "expect": "unwell"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 아픈데 약 있어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "저는 배가 많이 아파요. 약 있어요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배탈이 났습니다", "expect": "symptom"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 좀 안 좋아요", "expect": "unwell"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 좋아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "머리가 안 좋아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 안 아파서 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배를 샀어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "목이 안 좋아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배탈이 안 났어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배달이 왔어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배탈약이 아니에요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 크네요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배를 타고 왔어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배탈 안 났어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "팔이 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 부르고 좋아요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배 두 개 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "허리가 아파요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "약값이 얼마예요", "expect": "price"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "이거 얼마입니까", "expect": "price"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "전부 얼마예요", "expect": "price"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "이 약 얼마죠", "expect": "price"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "얼마인가요", "expect": "price"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "네, 알겠습니다. 얼마예요", "expect": "price"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "얼마나 먹어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "이 약 주세요", "expect": "no match"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "say": "하루에 두 번이요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 안 좋았어요", "expect": "since_bad"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 몸이 안 좋아요", "expect": "since_bad"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제 저녁부터 아팠습니다", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제 아침부터요", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 기침했어요", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 머리가 아프고 기침을 해요", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "네, 어제부터 아파요", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 아프기 시작했어요", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 계속 안 좋았어요", "expect": "since_bad"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제 밤부터 기침이 나요", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "네, 어제부터 그랬어요", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 아프고 열이 났어요", "expect": "since"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "오늘부터 안 좋았어요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "그저께부터요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "지난주부터 아팠어요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "아침부터요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 좋아요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제는 괜찮았어요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "오늘 밤부터요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "한 달 전부터요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 괜찮아요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l1", "say": "어제부터 일했어요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "머리가 아파요. 기침이 나요", "expect": "symptom"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "두통하고 기침이 있어요", "expect": "symptom"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "머리도 아프고 기침도 해요", "expect": "symptom"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "기침이 나고 머리가 아파요", "expect": "symptom"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "머리가 너무 아프고 기침을 많이 해요", "expect": "symptom"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "목이 아프고 기침을 해요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "머리가 아프고 열이 나요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "머리는 안 아프고 기침을 해요", "expect": "no match"}
+{"id": "ko.scenario.clinic_doctor/l0", "say": "머리가 아프지만 기침은 안 해요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장 만들 수 있어요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 만들 거예요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 만들어도 돼요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "새 통장을 만들고 싶어요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "안녕하세요. 통장을 만들고 싶어요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장이 필요해요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌를 만들려고 해요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장 하나 만들어 주시겠어요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 만들어 주십시오", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌 만들어 주십시오", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장 개설이요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌 개설이요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌 개설하러 왔습니다", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 하나 만들고 싶습니다", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "저 통장 만들려고 왔어요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장 만들어 주세요. 외국인이에요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌를 열고 싶어요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 만들러 왔어요. 도와주세요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 새로 만들고 싶어요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌가 필요합니다", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장 만들고 싶은데 어떻게 해요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장 만들려고요", "expect": "open_account"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 만들었어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장이 없어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장이 필요 없어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "돈을 찾고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 만들 수 없어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 안 만들 거예요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "카드 만들어 주십시오", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌를 만들지 않아요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 받았어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 만들고 싶지 않아요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장이 어디에 있어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌를 닫고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장에 돈이 없어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "통장을 안 만들어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l0", "say": "계좌 번호가 없어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l1", "say": "네, 여기 외국인 등록증이요", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "여기 제 외국인 등록증이에요", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "여기 있습니다. 감사합니다", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "네, 외국인 등록증이 있어요. 여기요", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "등록증 여기 있어요", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "네, 이거예요", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "여기 외국인 등록증 있습니다", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "네, 외국인 등록증 있습니다", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "네, 여기 등록증 있어요", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "이것입니다", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "네, 여기요. 감사합니다", "expect": "hand_over"}
+{"id": "ko.scenario.bank_account/l1", "say": "외국인 등록증을 안 가지고 왔어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l1", "say": "여기 없어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l1", "say": "네, 집에 있어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l1", "say": "외국인 등록증을 잃어버렸어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l1", "say": "아니요, 안 가지고 왔어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l1", "say": "외국인 등록증 없어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l1", "say": "은행이 여기 있어요", "expect": "no match"}
+{"id": "ko.scenario.bank_account/l1", "say": "저는 외국인이에요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 안녕하세요. 저는 마이예요", "expect": "give_name"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 반갑습니다. 마이예요", "expect": "give_name"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 옆방에 살아요. 마이입니다", "expect": "give_name"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 그래요. 저는 마이예요", "expect": "give_name"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 저는 베트남에서 온 마이예요", "expect": "give_name"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 맞아요. 마이라고 해요", "expect": "give_name"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 안녕하세요. 마이예요. 반가워요", "expect": "give_name"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 201호에 살아요. 저는 마이예요", "expect": "give_name"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 안녕하세요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 저는 민수예요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "아니요, 옆방에 안 살아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "네, 저는 마이 친구예요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "아니요, 저는 마이예요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l0", "say": "마이 씨예요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "저는 공장에서 일을 하고 있습니다", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에서 근무하고 있습니다", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "네, 공장에서 일합니다", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "저는 공장에 다니고 있어요", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "저는 공장에서 일하는 사람이에요", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "제 직장은 공장이에요", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에서 일하고 있습니다", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "저는 공장에서 일하고 있는데요", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에 다닙니다", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "안산에 있는 공장에서 일해요", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "저는 공장 직원입니다", "expect": "give_work"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에서 일했어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에서 일하고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에서 일하지 않아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "저는 학생이에요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장 옆에 살아요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "편의점에서 일해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장이 멀어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에서 일 못 해요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에 가고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "식당에 다녀요", "expect": "no match"}

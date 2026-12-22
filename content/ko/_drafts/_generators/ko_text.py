@@ -290,6 +290,7 @@ def load_lexicon(root):
 # Words a learner may bring from outside the course: known to the variant generator and to the check of accepted answers,
 # never to the check of a text the course itself shows (Index.problems).
 ANSWER_ONLY = [
+    ("약간", "adverb"),
     ("이분", "pronoun"), ("그분", "pronoun"), ("저분", "pronoun"), ("전화기", "noun"), ("메뉴판", "noun"), ("기차역", "noun"), ("지하철역", "noun"),
     ("전철", "noun"), ("연세", "noun"), ("요새", "noun"), ("송금", "noun"), ("결제", "noun"), ("분실", "noun"), ("회사 직원", "noun"), ("직원", "noun"),
     ("치우다", "verb"), ("정리하다", "verb"), ("분실하다", "verb"), ("직진하다", "verb"), ("좌회전하다", "verb"), ("우회전하다", "verb"),
@@ -321,7 +322,7 @@ def _answer_forms(lemma, adjective):
     return out
 
 
-ANSWER_FORMS.update({"누구십니까": "formal", "만납시다": "formal", "봅시다": "formal", "몇이에요": "haeyo", "몇이세요": "haeyo", "몇입니까": "formal", "몇이십니까": "formal", "있으세요": "haeyo", "있으십니까": "formal", "호아라고": "connective", "마이라고": "connective"})  # the names of two scenarios, with -(이)라고 하다
+ANSWER_FORMS.update({"누구십니까": "formal", "만납시다": "formal", "봅시다": "formal", "몇이에요": "haeyo", "몇이세요": "haeyo", "몇입니까": "formal", "몇이십니까": "formal", "있으세요": "haeyo", "있으십니까": "formal", "호아라고": "connective", "마이라고": "connective", "없는데요": "haeyo", "원인데요": "haeyo"})  # the names of two scenarios, with -(이)라고 하다
 
 
 class Index:
