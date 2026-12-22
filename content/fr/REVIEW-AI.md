@@ -67,9 +67,16 @@ Profile `fr-vi` chỉ được ghi `review: { kind: "ai-simulated", … }` sau k
 đánh ☑ dòng `ai-review:fr-vi` trong `plan/OWNER-FINAL-CHECKLIST.md` B. Gate biên
 dịch kiểm tra điều đó (`reviewGateErrors`).
 
-## DELF A1 (P5k, 22/12/2026): CHƯA DUYỆT
+## DELF A1 (P5k, 22/12/2026): AI đã duyệt hai lượt, chưa có người bản ngữ đọc
 
-Kết quả ở trên không gồm phần luyện thi DELF A1. Phần này do agent viết nội dung soạn; chưa ai khác đọc. Cần duyệt cả tiếng Pháp lẫn tiếng Việt và tiếng Anh:
+Kết quả ở trên không gồm phần luyện thi DELF A1. Phần này do agent viết nội dung soạn. Hai agent khác đã đọc trong ngữ cảnh mới, cả tiếng Pháp lẫn tiếng Việt và tiếng Anh:
+
+- Lượt đáp án: 67 phát hiện (35 P0, 14 P1, 18 P2). Cả 82 đáp án nghe và đọc đều khớp. Mọi P0 là câu trả lời đúng mà ứng dụng từ chối, ở phần Nói và Viết.
+- Lượt ngôn ngữ: 45 phát hiện (9 P1, 35 P2, 1 chưa chắc). Bốn bài quá gần đề mẫu chính thức đã được thay bằng bài mới.
+- Phát hiện, quyết định từng dòng và 736 câu thử lại nằm trong `content/fr/_drafts/review/{findings,decisions,answers}/`. Câu thử chạy trong `scripts/__tests__/fr-review-answers.test.ts`.
+- **Bốn bài mới và những câu sửa sau lượt duyệt chưa có agent thứ hai đọc lại.** Chưa chạy lượt audit mẫu ngẫu nhiên.
+
+Nội dung nằm ở:
 
 | Cần đọc | File |
 |---|---|
@@ -79,4 +86,4 @@ Kết quả ở trên không gồm phần luyện thi DELF A1. Phần này do ag
 | 4 bài viết `fr.write.delf_*` | `content/fr/writing/tasks.json` |
 | 6 hội thoại `fr.scenario.delf_*` | `content/fr/interaction/scenarios.json` |
 
-Tất cả sinh từ `content/fr/_drafts/_generators/fr-exam-delf.py` và `fr_exam_delf_gloss.py`: sửa ở đó, chạy lại, rồi `content:compile`. Thử một câu trả lời bằng `bun scripts/grade-answers.ts fr-vi <id> "<câu trả lời>"`. Phát hiện và quyết định ghi vào `content/fr/_drafts/review/findings-delf.json` và `decisions-delf.json`.
+Tất cả sinh từ `content/fr/_drafts/_generators/fr-exam-delf.py` cùng ba file `fr_exam_delf_{gloss,speech,messages}.py`: sửa ở đó, chạy lại, rồi `content:compile`. Thử một câu trả lời bằng `bun scripts/grade-answers.ts fr-vi <id> "<câu trả lời>"`.

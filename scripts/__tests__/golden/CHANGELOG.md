@@ -1784,3 +1784,16 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — stories: merge of the memory and bridge branches
 
 - no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — P5k: DELF A1 texts after the two reviews (four tasks replaced, wider answers, points by turns); fr-en gains records only
+
+- compile: changed  content/reports/context-coverage.json
+- compile: changed  content/reports/reception-audio-census.json
+- compile: changed  src/content/exam/fr-exam-tracks.json
+- compile: changed  src/content/exam/fr-vi-exam-tracks.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-clip-assets.ts
+- compile: changed  src/content/reception/fr-listening.json
+- compile: changed  src/content/reception/fr-reading.json
+- compile: changed  src/content/reception/fr-vi-reading.json

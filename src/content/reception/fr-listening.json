@@ -232,28 +232,28 @@
     "fr.clip.ix_delf_b_echange_3",
     "fr.clip.ix_delf_b_echange_3_s",
     "fr.clip.ix_delf_b_echange_end",
-    "fr.clip.ix_delf_a_cafe_miss",
-    "fr.clip.ix_delf_a_cafe_0",
-    "fr.clip.ix_delf_a_cafe_0_s",
-    "fr.clip.ix_delf_a_cafe_1",
-    "fr.clip.ix_delf_a_cafe_1_s",
-    "fr.clip.ix_delf_a_cafe_2",
-    "fr.clip.ix_delf_a_cafe_2_s",
-    "fr.clip.ix_delf_a_cafe_3",
-    "fr.clip.ix_delf_a_cafe_3_s",
-    "fr.clip.ix_delf_a_cafe_end",
-    "fr.clip.ix_delf_b_gare_miss",
-    "fr.clip.ix_delf_b_gare_0",
-    "fr.clip.ix_delf_b_gare_0_s",
-    "fr.clip.ix_delf_b_gare_1",
-    "fr.clip.ix_delf_b_gare_1_s",
-    "fr.clip.ix_delf_b_gare_2",
-    "fr.clip.ix_delf_b_gare_2_s",
-    "fr.clip.ix_delf_b_gare_3",
-    "fr.clip.ix_delf_b_gare_3_s",
-    "fr.clip.ix_delf_b_gare_4",
-    "fr.clip.ix_delf_b_gare_4_s",
-    "fr.clip.ix_delf_b_gare_end"
+    "fr.clip.ix_delf_a_fleurs_miss",
+    "fr.clip.ix_delf_a_fleurs_0",
+    "fr.clip.ix_delf_a_fleurs_0_s",
+    "fr.clip.ix_delf_a_fleurs_1",
+    "fr.clip.ix_delf_a_fleurs_1_s",
+    "fr.clip.ix_delf_a_fleurs_2",
+    "fr.clip.ix_delf_a_fleurs_2_s",
+    "fr.clip.ix_delf_a_fleurs_3",
+    "fr.clip.ix_delf_a_fleurs_3_s",
+    "fr.clip.ix_delf_a_fleurs_end",
+    "fr.clip.ix_delf_b_velos_miss",
+    "fr.clip.ix_delf_b_velos_0",
+    "fr.clip.ix_delf_b_velos_0_s",
+    "fr.clip.ix_delf_b_velos_1",
+    "fr.clip.ix_delf_b_velos_1_s",
+    "fr.clip.ix_delf_b_velos_2",
+    "fr.clip.ix_delf_b_velos_2_s",
+    "fr.clip.ix_delf_b_velos_3",
+    "fr.clip.ix_delf_b_velos_3_s",
+    "fr.clip.ix_delf_b_velos_4",
+    "fr.clip.ix_delf_b_velos_4_s",
+    "fr.clip.ix_delf_b_velos_end"
   ],
   "byId": {
     "fr.clip.uf_cafe": {
@@ -4203,7 +4203,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Bonjour, c'est Claire, votre voisine. Samedi soir, nous faisons une petite fête dans le jardin de l'immeuble. Ça commence à dix-neuf heures trente. Nous avons déjà les boissons. Vous pouvez apporter un dessert ? Répondez-moi avant vendredi, s'il vous plaît. À bientôt !"
+          "text": "Bonjour, c'est Claire, votre voisine. Jeudi, j'attends un colis, mais je suis au travail toute la journée. Vous pouvez prendre le colis pour moi, s'il vous plaît ? Le livreur passe entre dix heures et midi. Le soir, je viens chez vous avec un gâteau. Merci beaucoup !"
         }
       ],
       "objectiveRefs": [
@@ -4212,17 +4212,18 @@
       "lexemeRefs": [
         "fr:w:bonjour",
         "fr:w:etre",
-        "fr:w:samedi",
-        "fr:w:soir",
-        "fr:w:faire",
+        "fr:w:attendre",
+        "fr:w:journee",
+        "fr:w:prendre",
         "fr:w:heure",
-        "fr:w:avoir"
+        "fr:w:soir",
+        "fr:w:merci"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "575af339b109f7a83480",
+      "assetKey": "5580a5269e66d75c8009",
       "durationSec": null
     },
     "fr.clip.delf_a_h2": {
@@ -4231,7 +4232,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Mesdames et messieurs, votre magasin ferme dans quinze minutes. Allez aux caisses avec vos achats, s'il vous plaît. Demain, dimanche, nous sommes ouverts de neuf heures à treize heures. Et demain seulement, toutes les chaussures sont à moitié prix ! Merci et bonne soirée."
+          "text": "Mesdames et messieurs, votre magasin ferme dans quinze minutes. Merci de passer aux caisses avec vos achats. Demain, dimanche, nous sommes ouverts de neuf heures à treize heures. Et demain seulement, toutes les chaussures sont à moitié prix ! Merci et bonne soirée."
         }
       ],
       "objectiveRefs": [
@@ -4241,20 +4242,19 @@
         "fr:w:magasin",
         "fr:w:fermer",
         "fr:w:minute",
-        "fr:w:aller",
+        "fr:w:merci",
         "fr:w:demain",
         "fr:w:dimanche",
         "fr:w:etre",
         "fr:w:ouvert",
         "fr:w:heure",
-        "fr:w:prix",
-        "fr:w:merci"
+        "fr:w:prix"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "44e8df2e94ecbbe412b4",
+      "assetKey": "8662966e54d4915701b3",
       "durationSec": null
     },
     "fr.clip.delf_a_h3": {
@@ -4403,7 +4403,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Bonjour, deux baguettes et une tarte aux pommes, s'il vous plaît."
+          "text": "Bonjour, deux croissants et un grand pain, s'il vous plaît."
         },
         {
           "speaker": "A",
@@ -4419,7 +4419,7 @@
       ],
       "lexemeRefs": [
         "fr:w:bonjour",
-        "fr:w:pomme",
+        "fr:w:pain",
         "fr:w:etre",
         "fr:w:merci"
       ],
@@ -4427,7 +4427,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "d8d76f8c1b8a5275aa41",
+      "assetKey": "caa30baef827b9d0c7e1",
       "durationSec": null
     },
     "fr.clip.delf_a_h5": {
@@ -4468,7 +4468,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Bonjour, madame Tran. Ici le garage Martin. Votre voiture est prête. Vous pouvez venir aujourd'hui avant dix-huit heures ou lundi matin. Ça coûte cent quatre-vingts euros. Vous pouvez payer par carte ou en espèces. Merci, et bonne journée !"
+          "text": "Bonjour, madame Tran. Ici le garage Martin. Votre voiture est prête. Vous pouvez venir aujourd'hui avant dix-huit heures ou lundi matin. Ça fait cent quatre-vingts euros. Vous pouvez payer par carte ou en espèces. Merci, et bonne journée !"
         }
       ],
       "objectiveRefs": [
@@ -4480,7 +4480,7 @@
         "fr:w:etre",
         "fr:w:heure",
         "fr:w:matin",
-        "fr:w:couter",
+        "fr:w:faire",
         "fr:w:payer",
         "fr:w:carte",
         "fr:w:merci",
@@ -4490,7 +4490,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "a095c1e7d7be6c0f71a3",
+      "assetKey": "ac4b9165c952c8c1161e",
       "durationSec": null
     },
     "fr.clip.delf_b_h2": {
@@ -4499,7 +4499,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Votre attention, s'il vous plaît. Le train de quatorze heures dix pour Lille part aujourd'hui voie six. Attention : voie six, et pas voie deux. Il n'y a pas de bar dans ce train, mais vous pouvez acheter des sandwichs dans la gare. Bon voyage !"
+          "text": "Votre attention, s'il vous plaît. Le train de quatorze heures dix pour Lille partira aujourd'hui voie six. Attention : voie six, et pas voie deux. Les voyageurs avec un vélo montent dans la première voiture. Merci, et bon voyage !"
         }
       ],
       "objectiveRefs": [
@@ -4510,15 +4510,14 @@
         "fr:w:train",
         "fr:w:heure",
         "fr:w:voie",
-        "fr:w:acheter",
-        "fr:w:gare",
+        "fr:w:merci",
         "fr:w:voyage"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "8be06cfa0141123f0633",
+      "assetKey": "76165978725ccb2b15ee",
       "durationSec": null
     },
     "fr.clip.delf_b_h3": {
@@ -4527,7 +4526,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Salut Hoa, c'est Marc, du restaurant. Demain, tu commences à dix heures. Mets un pantalon noir et une chemise blanche. D'abord, tu prépares les tables avec Julie. Et mange avant de venir : la pause est à quinze heures. À demain !"
+          "text": "Salut Linh, c'est Marc, du restaurant. Demain, tu commences à dix heures. Mets un pantalon noir et une chemise blanche. D'abord, tu prépares les tables avec Julie. Et mange avant de venir : la pause est à quinze heures. À demain !"
         }
       ],
       "objectiveRefs": [
@@ -4546,7 +4545,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "a927789305a1711d52db",
+      "assetKey": "7ee9770c3ac4d957aee0",
       "durationSec": null
     },
     "fr.clip.delf_b_h4_01": {
@@ -4690,7 +4689,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Bonjour, monsieur Pham. Ici l'hôtel du Port. Vous avez oublié des choses dans votre chambre : un parapluie, un livre et des lunettes. Il y a aussi un téléphone sur la table. Vous pouvez passer à l'hôtel avant vingt heures. Bonne journée !"
+          "text": "Bonjour, monsieur Pham. Ici l'hôtel du Port. Vous avez oublié des affaires dans votre chambre : un parapluie, un livre et des lunettes. Il y a aussi un téléphone sur la table. Vous pouvez passer à l'hôtel avant vingt heures. Bonne journée !"
         }
       ],
       "objectiveRefs": [
@@ -4709,7 +4708,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "f98f2358e511d521d5e1",
+      "assetKey": "1f570f38994206c9ea33",
       "durationSec": null
     },
     "fr.clip.ix_delf_miss_exam": {
@@ -4851,20 +4850,21 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Quel est votre travail ? Vous êtes étudiant ?"
+          "text": "Vous travaillez ? Vous faites des études ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "fr:w:etre"
+        "fr:w:travailler",
+        "fr:w:faire"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "4f8f4714157b907c3aed",
+      "assetKey": "096cdb3c36312c42d066",
       "durationSec": null
     },
     "fr.clip.ix_delf_a_entretien_3": {
@@ -4921,7 +4921,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Très bien, merci. On passe à la partie deux."
+          "text": "Très bien, merci. On passe à la deuxième partie."
         }
       ],
       "objectiveRefs": [
@@ -4934,7 +4934,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "c886a75ff3a523709b33",
+      "assetKey": "00c7d38f3b0079d23f4e",
       "durationSec": null
     },
     "fr.clip.ix_delf_b_entretien_0": {
@@ -5121,7 +5121,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Très bien, merci. On passe à la partie deux."
+          "text": "Très bien, merci. On passe à la deuxième partie."
         }
       ],
       "objectiveRefs": [
@@ -5134,7 +5134,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "c886a75ff3a523709b33",
+      "assetKey": "00c7d38f3b0079d23f4e",
       "durationSec": null
     },
     "fr.clip.ix_delf_a_echange_0": {
@@ -5188,7 +5188,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "J'ai deux enfants, un garçon et une fille. Deuxième carte : sport."
+          "text": "J'ai deux enfants : Léo et Emma. Deuxième carte : sport."
         }
       ],
       "objectiveRefs": [
@@ -5196,15 +5196,13 @@
       ],
       "lexemeRefs": [
         "fr:w:avoir",
-        "fr:w:garcon",
-        "fr:w:fille",
         "fr:w:carte"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "396423affb53d79c14fd",
+      "assetKey": "c8d107b2ddb3669d4b5b",
       "durationSec": null
     },
     "fr.clip.ix_delf_a_echange_1_s": {
@@ -5235,7 +5233,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Je fais du vélo le dimanche. Troisième carte : voiture."
+          "text": "Je fais du vélo le dimanche. Troisième carte : maison."
         }
       ],
       "objectiveRefs": [
@@ -5244,13 +5242,14 @@
       "lexemeRefs": [
         "fr:w:faire",
         "fr:w:dimanche",
-        "fr:w:carte"
+        "fr:w:carte",
+        "fr:w:maison"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "a28827e285ec85477b91",
+      "assetKey": "ac9cbe15d4fe110c99bd",
       "durationSec": null
     },
     "fr.clip.ix_delf_a_echange_2_s": {
@@ -5259,20 +5258,21 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Et une question avec le mot voiture ?"
+          "text": "Et une question avec le mot maison ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "fr:w:question"
+        "fr:w:question",
+        "fr:w:maison"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "c708acbdfe09a32639cf",
+      "assetKey": "0004279e87fd05460c93",
       "durationSec": null
     },
     "fr.clip.ix_delf_a_echange_3": {
@@ -5281,22 +5281,22 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Je n'ai pas de voiture, je prends le bus. Dernière carte : petit déjeuner."
+          "text": "J'habite dans une petite maison avec un jardin. Dernière carte : petit déjeuner."
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "fr:w:avoir",
-        "fr:w:prendre",
+        "fr:w:habiter",
+        "fr:w:maison",
         "fr:w:carte"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "2dec1a44af71031470ad",
+      "assetKey": "c70f33cf181126acf881",
       "durationSec": null
     },
     "fr.clip.ix_delf_a_echange_3_s": {
@@ -5447,7 +5447,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "J'ai un vieux chat, il s'appelle Félix. Troisième carte : restaurant."
+          "text": "J'ai un vieux chat, il s'appelle Félix. Troisième carte : cuisine."
         }
       ],
       "objectiveRefs": [
@@ -5456,14 +5456,13 @@
       "lexemeRefs": [
         "fr:w:avoir",
         "fr:w:chat",
-        "fr:w:carte",
-        "fr:w:restaurant"
+        "fr:w:carte"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "c4b63aa33f7acd4d8014",
+      "assetKey": "45387bed3c28241f1362",
       "durationSec": null
     },
     "fr.clip.ix_delf_b_echange_2_s": {
@@ -5472,21 +5471,20 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Et une question avec le mot restaurant ?"
+          "text": "Et une question avec le mot cuisine ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "fr:w:question",
-        "fr:w:restaurant"
+        "fr:w:question"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "c57bd586edccfe589b2f",
+      "assetKey": "8866442eed91897b203b",
       "durationSec": null
     },
     "fr.clip.ix_delf_b_echange_3": {
@@ -5495,23 +5493,21 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "Je vais au restaurant le samedi avec mon mari. Dernière carte : vacances."
+          "text": "J'aime la cuisine vietnamienne et je prépare souvent une soupe. Dernière carte : vacances."
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "fr:w:aller",
-        "fr:w:restaurant",
-        "fr:w:samedi",
+        "fr:w:aimer",
         "fr:w:carte"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "9dc375f8fd1dcf63a27b",
+      "assetKey": "3ce25c9c57f3ba370c17",
       "durationSec": null
     },
     "fr.clip.ix_delf_b_echange_3_s": {
@@ -5560,8 +5556,8 @@
       "assetKey": "6025a239483de7103efb",
       "durationSec": null
     },
-    "fr.clip.ix_delf_a_cafe_miss": {
-      "id": "fr.clip.ix_delf_a_cafe_miss",
+    "fr.clip.ix_delf_a_fleurs_miss": {
+      "id": "fr.clip.ix_delf_a_fleurs_miss",
       "kind": "message",
       "transcriptLines": [
         {
@@ -5582,232 +5578,13 @@
       "assetKey": "cbcae2d460a4f2142844",
       "durationSec": null
     },
-    "fr.clip.ix_delf_a_cafe_0": {
-      "id": "fr.clip.ix_delf_a_cafe_0",
+    "fr.clip.ix_delf_a_fleurs_0": {
+      "id": "fr.clip.ix_delf_a_fleurs_0",
       "kind": "message",
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Bonjour ! Qu'est-ce que vous prenez ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:bonjour",
-        "fr:w:etre",
-        "fr:w:prendre"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "6df4ada55f46da73d64b",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_a_cafe_0_s": {
-      "id": "fr.clip.ix_delf_a_cafe_0_s",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Vous désirez ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "7c8da632a7c1d7bfb3fb",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_a_cafe_1": {
-      "id": "fr.clip.ix_delf_a_cafe_1",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Très bien. C'est sur place ou à emporter ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:etre",
-        "fr:w:place"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "a6f10842d635a1411e7b",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_a_cafe_1_s": {
-      "id": "fr.clip.ix_delf_a_cafe_1_s",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Vous mangez ici ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:manger"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "4c80afe59d989153ab85",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_a_cafe_2": {
-      "id": "fr.clip.ix_delf_a_cafe_2",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Voilà votre café et votre sandwich. Et avec ça ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:cafe"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "c25b7779888fdc1f818b",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_a_cafe_2_s": {
-      "id": "fr.clip.ix_delf_a_cafe_2_s",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Vous voulez autre chose ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:vouloir"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "3fd5c8f3c82a4afbc0a7",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_a_cafe_3": {
-      "id": "fr.clip.ix_delf_a_cafe_3",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Ça fait neuf euros."
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:faire"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "c636fbb13d1175a22dd6",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_a_cafe_3_s": {
-      "id": "fr.clip.ix_delf_a_cafe_3_s",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Neuf euros, s'il vous plaît."
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "1a3973f3ac36207a538e",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_a_cafe_end": {
-      "id": "fr.clip.ix_delf_a_cafe_end",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Merci ! Et voilà un euro. Bon appétit !"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:merci"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "384e46f46ff2d27b635a",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_b_gare_miss": {
-      "id": "fr.clip.ix_delf_b_gare_miss",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Désolé, je ne comprends pas. Bonne journée !"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:journee"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "cbcae2d460a4f2142844",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_b_gare_0": {
-      "id": "fr.clip.ix_delf_b_gare_0",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Bonjour, je vous écoute."
+          "text": "Bonjour ! Je vous écoute."
         }
       ],
       "objectiveRefs": [
@@ -5820,16 +5597,16 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "39e1c02e62762cf7a49b",
+      "assetKey": "7e4dcf68cbb7976ee850",
       "durationSec": null
     },
-    "fr.clip.ix_delf_b_gare_0_s": {
-      "id": "fr.clip.ix_delf_b_gare_0_s",
+    "fr.clip.ix_delf_a_fleurs_0_s": {
+      "id": "fr.clip.ix_delf_a_fleurs_0_s",
       "kind": "message",
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Vous voulez un billet pour quelle ville ?"
+          "text": "Vous voulez acheter quoi ?"
         }
       ],
       "objectiveRefs": [
@@ -5837,204 +5614,151 @@
       ],
       "lexemeRefs": [
         "fr:w:vouloir",
-        "fr:w:billet",
-        "fr:w:ville"
+        "fr:w:acheter"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "9dde516e954271ee4dd4",
+      "assetKey": "0f6031f5fa68987ab892",
       "durationSec": null
     },
-    "fr.clip.ix_delf_b_gare_1": {
-      "id": "fr.clip.ix_delf_b_gare_1",
+    "fr.clip.ix_delf_a_fleurs_1": {
+      "id": "fr.clip.ix_delf_a_fleurs_1",
       "kind": "message",
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Très bien. Aller simple ou aller-retour ?"
+          "text": "Nous avons des fleurs rouges et des fleurs jaunes. Vous préférez quelle couleur ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "fr:w:aller"
+        "fr:w:avoir"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "754d4b26b9e02780096b",
+      "assetKey": "7b6c314dcf9827d406bc",
       "durationSec": null
     },
-    "fr.clip.ix_delf_b_gare_1_s": {
-      "id": "fr.clip.ix_delf_b_gare_1_s",
+    "fr.clip.ix_delf_a_fleurs_1_s": {
+      "id": "fr.clip.ix_delf_a_fleurs_1_s",
       "kind": "message",
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Vous rentrez en train aussi ?"
+          "text": "Quelle couleur ? Rouge ou jaune ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "eae2d980a89fba2024bc",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_a_fleurs_2": {
+      "id": "fr.clip.ix_delf_a_fleurs_2",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Voilà un beau bouquet. Vous voulez autre chose ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "fr:w:train"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "33b8ba7e6e3492326a20",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_b_gare_2": {
-      "id": "fr.clip.ix_delf_b_gare_2",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Vous partez le matin ou l'après-midi ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:matin"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "93471eb1b465dbdc5375",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_b_gare_2_s": {
-      "id": "fr.clip.ix_delf_b_gare_2_s",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "À quelle heure voulez-vous partir ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:heure",
         "fr:w:vouloir"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "dac998a17c053669ecca",
+      "assetKey": "29c50501d246c70cc92b",
       "durationSec": null
     },
-    "fr.clip.ix_delf_b_gare_3": {
-      "id": "fr.clip.ix_delf_b_gare_3",
+    "fr.clip.ix_delf_a_fleurs_2_s": {
+      "id": "fr.clip.ix_delf_a_fleurs_2_s",
       "kind": "message",
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Il y a un train à huit heures. Ça va ?"
+          "text": "Et avec ça ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.practical_needs"
       ],
-      "lexemeRefs": [
-        "fr:w:train",
-        "fr:w:heure",
-        "fr:w:aller"
-      ],
+      "lexemeRefs": [],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "8da3074b599d6bdb0f37",
+      "assetKey": "141135a06507eead0ec3",
       "durationSec": null
     },
-    "fr.clip.ix_delf_b_gare_3_s": {
-      "id": "fr.clip.ix_delf_b_gare_3_s",
+    "fr.clip.ix_delf_a_fleurs_3": {
+      "id": "fr.clip.ix_delf_a_fleurs_3",
       "kind": "message",
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Le train est à huit heures. D'accord ?"
+          "text": "Ça fait dix-huit euros. Vous payez comment ?"
         }
       ],
       "objectiveRefs": [
         "fr.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "fr:w:train",
-        "fr:w:etre",
-        "fr:w:heure"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "31fa2c5f22d023707595",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_b_gare_4": {
-      "id": "fr.clip.ix_delf_b_gare_4",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Ça fait soixante-quatre euros."
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
-        "fr:w:faire"
-      ],
-      "scoredPlaybackPolicy": {
-        "maxPlays": 2,
-        "rate": 1
-      },
-      "assetKey": "ae64d8c1982bcc0510b0",
-      "durationSec": null
-    },
-    "fr.clip.ix_delf_b_gare_4_s": {
-      "id": "fr.clip.ix_delf_b_gare_4_s",
-      "kind": "message",
-      "transcriptLines": [
-        {
-          "speaker": "B",
-          "text": "Soixante-quatre euros. Vous payez comment ?"
-        }
-      ],
-      "objectiveRefs": [
-        "fr.obj.interaction.practical_needs"
-      ],
-      "lexemeRefs": [
+        "fr:w:faire",
         "fr:w:payer"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "fd259a976c7253f2de1d",
+      "assetKey": "b1acbd032ad6d1a91fe8",
       "durationSec": null
     },
-    "fr.clip.ix_delf_b_gare_end": {
-      "id": "fr.clip.ix_delf_b_gare_end",
+    "fr.clip.ix_delf_a_fleurs_3_s": {
+      "id": "fr.clip.ix_delf_a_fleurs_3_s",
       "kind": "message",
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "Merci, voilà vos billets. Bon voyage !"
+          "text": "Dix-huit euros. Par carte ou en espèces ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:carte"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "9a550dd64fb7598a566e",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_a_fleurs_end": {
+      "id": "fr.clip.ix_delf_a_fleurs_end",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Merci ! Voilà votre bouquet. Bonne journée !"
         }
       ],
       "objectiveRefs": [
@@ -6042,14 +5766,288 @@
       ],
       "lexemeRefs": [
         "fr:w:merci",
-        "fr:w:billet",
-        "fr:w:voyage"
+        "fr:w:journee"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "ec144f298ddb1d8ae2fe",
+      "assetKey": "1ba996fed8fc9d61f80e",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_miss": {
+      "id": "fr.clip.ix_delf_b_velos_miss",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Désolé, je ne comprends pas. Bonne journée !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:journee"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "cbcae2d460a4f2142844",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_0": {
+      "id": "fr.clip.ix_delf_b_velos_0",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Bonjour ! Je peux vous aider ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "f90031a5e15410f747b0",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_0_s": {
+      "id": "fr.clip.ix_delf_b_velos_0_s",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Qu'est-ce que vous voulez louer ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:vouloir"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "d6ae53aab43bc1514d02",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_1": {
+      "id": "fr.clip.ix_delf_b_velos_1",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Très bien. C'est pour une heure ou pour la journée ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:heure",
+        "fr:w:journee"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "e8ee836a4dae971baaf7",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_1_s": {
+      "id": "fr.clip.ix_delf_b_velos_1_s",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Vous voulez les vélos une heure ou toute la journée ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:vouloir",
+        "fr:w:heure",
+        "fr:w:journee"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "c72dd3142570bcd70249",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_2": {
+      "id": "fr.clip.ix_delf_b_velos_2",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "D'accord. Vous venez quel jour ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:jour"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "415085b77855e52aabbe",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_2_s": {
+      "id": "fr.clip.ix_delf_b_velos_2_s",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Les vélos sont pour quel jour ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:jour"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "7b6a5a7d9403ca1b4ca2",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_3": {
+      "id": "fr.clip.ix_delf_b_velos_3",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Le samedi, nous ouvrons à neuf heures. Ça vous va ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:samedi",
+        "fr:w:heure",
+        "fr:w:aller"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "5de39aa2c9d0077724a6",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_3_s": {
+      "id": "fr.clip.ix_delf_b_velos_3_s",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Vous pouvez venir samedi à neuf heures ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:samedi",
+        "fr:w:heure"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "f478b5c0226266c89a09",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_4": {
+      "id": "fr.clip.ix_delf_b_velos_4",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Ça fait trente euros pour les deux vélos. Vous payez comment ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:faire",
+        "fr:w:payer"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "7230596fccfd0d9b1844",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_4_s": {
+      "id": "fr.clip.ix_delf_b_velos_4_s",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Trente euros. Par carte ou en espèces ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:carte"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "6faa2d00d52c2372f272",
+      "durationSec": null
+    },
+    "fr.clip.ix_delf_b_velos_end": {
+      "id": "fr.clip.ix_delf_b_velos_end",
+      "kind": "message",
+      "transcriptLines": [
+        {
+          "speaker": "B",
+          "text": "Merci ! À samedi, et bonne promenade !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:merci",
+        "fr:w:samedi"
+      ],
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "assetKey": "d5d49fce7d0afb19baa1",
       "durationSec": null
     }
   }

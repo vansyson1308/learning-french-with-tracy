@@ -9,7 +9,7 @@
       "level": "A1",
       "glossaryAfterAnswer": true,
       "title": "Luyện thi DELF A1",
-      "description": "Luyện theo định dạng công khai của kỳ thi DELF A1 tout public (France Éducation international): Nghe, Đọc, Viết và Nói, với số bài, thời gian và cách tính điểm của kỳ thi. Kỳ thi có hai dạng đề đang dùng song song; ở đây là dạng mà mọi câu nghe và đọc đều là câu chọn đáp án. Câu hỏi hiện bằng ngôn ngữ của bạn, còn trong kỳ thi thật là tiếng Pháp. Phần Viết: ứng dụng so từng ô của phiếu, và xem tin nhắn có đủ ý, lời chào, lời kết và độ dài không; ứng dụng không chấm được ngữ pháp. Phần Nói: ứng dụng đóng vai giám khảo và tìm những từ cần có trong câu trả lời; ứng dụng không chấm phát âm hay ngữ pháp. Khoá chỉ dạy 126 từ, nên bài thi có nhiều từ ngoài khoá; nghĩa của chúng hiện ra sau khi bạn trả lời. Mọi câu hỏi do khoá học tự soạn, không phải đề thi thật.",
+      "description": "Luyện theo định dạng công khai của kỳ thi DELF A1 tout public (France Éducation international): Nghe, Đọc, Viết và Nói, với số bài, thời gian và số điểm mỗi phần của kỳ thi; cách chấm phần Viết và Nói thì khác. Kỳ thi có hai dạng đề đang dùng song song; ở đây là dạng mà mọi câu nghe và đọc đều là câu chọn đáp án. Câu hỏi hiện bằng ngôn ngữ của bạn, còn trong kỳ thi thật là tiếng Pháp. Phần Viết: ứng dụng so từng ô của phiếu, và xem tin nhắn có đủ ý, lời chào, lời kết và độ dài không; tin nhắn dưới 20 từ được 0 điểm như trong kỳ thi thật; ứng dụng không chấm được ngữ pháp. Phần Nói: ứng dụng đóng vai giám khảo và tìm những từ cần có trong câu trả lời; ba bài nói bằng điểm nhau, và điểm chia đều cho các lượt bạn trả lời được ngay lần đầu; ứng dụng không chấm phát âm hay ngữ pháp, còn giám khảo thật có chấm. Khoá chỉ dạy 126 từ, nên bài thi có nhiều từ ngoài khoá; nghĩa của chúng hiện ra sau khi bạn trả lời. Mọi câu hỏi do khoá học tự soạn, không phải đề thi thật.",
       "formatSource": {
         "publisher": "France Éducation international",
         "references": [
@@ -31,6 +31,16 @@
           {
             "url": "https://www.france-education-international.fr/document/delf-dalf-a1-tp-candidat-ind-sujet-demo",
             "title": "France Éducation international — Exemple de sujet DELF A1 tout public, épreuve individuelle",
+            "retrieved": "2026-12-22"
+          },
+          {
+            "url": "https://www.france-education-international.fr/document/delf-dalf-a1-tp-surveillant-sujet-demo",
+            "title": "France Éducation international — Exemple de sujet DELF A1 tout public (exemple 1), document du surveillant",
+            "retrieved": "2026-12-22"
+          },
+          {
+            "url": "https://www.france-education-international.fr/document/delf-dalf-a1-tp-correcteur-sujet-demo",
+            "title": "France Éducation international — Exemple de sujet DELF A1 tout public (exemple 1), document du correcteur",
             "retrieved": "2026-12-22"
           },
           {
@@ -161,10 +171,11 @@
             {
               "id": "t2",
               "title": "Exercice 2 — Viết một tin nhắn",
-              "instruction": "Viết tin nhắn ít nhất 40 từ. Điểm ở đây là ước tính: ứng dụng xem đủ ý, lời chào, lời kết và độ dài, không chấm ngữ pháp.",
+              "instruction": "Viết tin nhắn ít nhất 40 từ; dưới 20 từ thì được 0 điểm. Điểm ở đây là ước tính: ứng dụng xem đủ ý, lời chào, lời kết và độ dài, không chấm ngữ pháp.",
               "format": "short_text",
               "itemsPerForm": 1,
-              "points": 15
+              "points": 15,
+              "noPointsBelowWords": 20
             }
           ]
         },
@@ -186,7 +197,8 @@
               "speakingMinutes": {
                 "min": 1,
                 "max": 1.5
-              }
+              },
+              "pointsPerTurn": true
             },
             {
               "id": "t2",
@@ -197,18 +209,20 @@
               "speakingMinutes": {
                 "min": 1.5,
                 "max": 2
-              }
+              },
+              "pointsPerTurn": true
             },
             {
               "id": "t3",
               "title": "Partie 3 — Đóng vai",
-              "instruction": "Mua hoặc gọi thứ gì đó, hỏi giá và trả tiền. (Trong kỳ thi thật bạn chọn một trong hai tình huống.)",
+              "instruction": "Mua hoặc thuê thứ gì đó, hỏi giá và trả tiền. (Trong kỳ thi thật bạn chọn một trong hai tình huống.)",
               "format": "conversation",
               "itemsPerForm": 1,
               "speakingMinutes": {
                 "min": 1.5,
                 "max": 2
-              }
+              },
+              "pointsPerTurn": true
             }
           ]
         }
@@ -250,13 +264,13 @@
             "id": "ready_estimate",
             "minGroupShare": 0.6,
             "label": "Mức sẵn sàng ước tính: tốt",
-            "message": "Ở lần thi thử này, mỗi phần đều được ít nhất 15 trên 25 điểm, cao hơn mức của định dạng thi một khoảng an toàn. Đây là mức sẵn sàng ước tính từ bài luyện của khoá học, không phải điểm thi thật."
+            "message": "Ở lần thi thử này, mỗi phần đều được ít nhất 15 trên 25 điểm, cao hơn mức tối thiểu của kỳ thi. Đây là mức sẵn sàng ước tính từ bài luyện của khoá học, không phải điểm thi thật."
           },
           {
             "id": "getting_close",
             "minGroupShare": 0.5,
             "label": "Mức sẵn sàng ước tính: gần đạt",
-            "message": "Mỗi phần và tổng điểm đều được ít nhất một nửa số điểm, nhưng chưa có khoảng an toàn. Hãy luyện thêm các phần yếu bên dưới."
+            "message": "Mỗi phần và tổng điểm đều được ít nhất một nửa số điểm, nhưng vẫn còn sát mức đó. Hãy luyện thêm các phần yếu bên dưới."
           },
           {
             "id": "not_yet",
@@ -296,12 +310,13 @@
             "fr.obj.listening.short_info"
           ],
           "lexemeRefs": [
-            "fr:w:avoir",
+            "fr:w:attendre",
             "fr:w:bonjour",
             "fr:w:etre",
-            "fr:w:faire",
             "fr:w:heure",
-            "fr:w:samedi",
+            "fr:w:journee",
+            "fr:w:merci",
+            "fr:w:prendre",
             "fr:w:soir"
           ],
           "glossary": [
@@ -310,52 +325,48 @@
               "gloss": "người hàng xóm"
             },
             {
-              "surface": "fête",
-              "gloss": "bữa tiệc, lễ hội"
+              "surface": "jeudi",
+              "gloss": "thứ Năm"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "colis",
+              "gloss": "gói hàng"
             },
             {
-              "surface": "immeuble",
-              "gloss": "toà nhà"
+              "surface": "travail",
+              "gloss": "công việc"
             },
             {
-              "surface": "commence",
-              "gloss": "bắt đầu"
-            },
-            {
-              "surface": "déjà",
-              "gloss": "đã … rồi"
-            },
-            {
-              "surface": "boissons",
-              "gloss": "đồ uống"
+              "surface": "toute la journée",
+              "gloss": "cả ngày"
             },
             {
               "surface": "pouvez",
               "gloss": "có thể"
             },
             {
-              "surface": "apporter",
-              "gloss": "mang đến"
+              "surface": "livreur",
+              "gloss": "người giao hàng"
             },
             {
-              "surface": "dessert",
-              "gloss": "món tráng miệng"
+              "surface": "passe",
+              "gloss": "ghé qua, chuyển sang"
             },
             {
-              "surface": "répondez",
-              "gloss": "trả lời"
+              "surface": "entre",
+              "gloss": "giữa"
             },
             {
-              "surface": "vendredi",
-              "gloss": "thứ Sáu"
+              "surface": "midi",
+              "gloss": "12 giờ trưa"
             },
             {
-              "surface": "bientôt",
-              "gloss": "sớm"
+              "surface": "viens",
+              "gloss": "đến"
+            },
+            {
+              "surface": "gâteau",
+              "gloss": "bánh ngọt"
             }
           ]
         },
@@ -368,16 +379,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-a_h1_02",
             "clipId": "fr.clip.delf_a_h1",
-            "question": "Bữa tiệc diễn ra ở đâu?",
+            "question": "Thứ Năm, vì sao Claire không nhận hàng được?",
             "options": [
               {
-                "text": "Trong vườn của toà nhà"
+                "text": "Cô ấy đi làm"
               },
               {
-                "text": "Trong căn hộ của Claire"
+                "text": "Cô ấy đi nghỉ"
               },
               {
-                "text": "Trong một nhà hàng"
+                "text": "Cô ấy bị ốm"
               }
             ],
             "correct": 0
@@ -386,12 +397,13 @@
             "fr.obj.listening.short_info"
           ],
           "lexemeRefs": [
-            "fr:w:avoir",
+            "fr:w:attendre",
             "fr:w:bonjour",
             "fr:w:etre",
-            "fr:w:faire",
             "fr:w:heure",
-            "fr:w:samedi",
+            "fr:w:journee",
+            "fr:w:merci",
+            "fr:w:prendre",
             "fr:w:soir"
           ],
           "glossary": [
@@ -400,52 +412,48 @@
               "gloss": "người hàng xóm"
             },
             {
-              "surface": "fête",
-              "gloss": "bữa tiệc, lễ hội"
+              "surface": "jeudi",
+              "gloss": "thứ Năm"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "colis",
+              "gloss": "gói hàng"
             },
             {
-              "surface": "immeuble",
-              "gloss": "toà nhà"
+              "surface": "travail",
+              "gloss": "công việc"
             },
             {
-              "surface": "commence",
-              "gloss": "bắt đầu"
-            },
-            {
-              "surface": "déjà",
-              "gloss": "đã … rồi"
-            },
-            {
-              "surface": "boissons",
-              "gloss": "đồ uống"
+              "surface": "toute la journée",
+              "gloss": "cả ngày"
             },
             {
               "surface": "pouvez",
               "gloss": "có thể"
             },
             {
-              "surface": "apporter",
-              "gloss": "mang đến"
+              "surface": "livreur",
+              "gloss": "người giao hàng"
             },
             {
-              "surface": "dessert",
-              "gloss": "món tráng miệng"
+              "surface": "passe",
+              "gloss": "ghé qua, chuyển sang"
             },
             {
-              "surface": "répondez",
-              "gloss": "trả lời"
+              "surface": "entre",
+              "gloss": "giữa"
             },
             {
-              "surface": "vendredi",
-              "gloss": "thứ Sáu"
+              "surface": "midi",
+              "gloss": "12 giờ trưa"
             },
             {
-              "surface": "bientôt",
-              "gloss": "sớm"
+              "surface": "viens",
+              "gloss": "đến"
+            },
+            {
+              "surface": "gâteau",
+              "gloss": "bánh ngọt"
             }
           ]
         },
@@ -458,16 +466,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-a_h1_03",
             "clipId": "fr.clip.delf_a_h1",
-            "question": "Bữa tiệc bắt đầu lúc mấy giờ?",
+            "question": "Người giao hàng đến khoảng mấy giờ?",
             "options": [
               {
-                "text": "17:30"
+                "text": "Từ 8 đến 10 giờ"
               },
               {
-                "text": "19:13"
+                "text": "Từ 12 đến 14 giờ"
               },
               {
-                "text": "19:30"
+                "text": "Từ 10 đến 12 giờ"
               }
             ],
             "correct": 2
@@ -476,12 +484,13 @@
             "fr.obj.listening.short_info"
           ],
           "lexemeRefs": [
-            "fr:w:avoir",
+            "fr:w:attendre",
             "fr:w:bonjour",
             "fr:w:etre",
-            "fr:w:faire",
             "fr:w:heure",
-            "fr:w:samedi",
+            "fr:w:journee",
+            "fr:w:merci",
+            "fr:w:prendre",
             "fr:w:soir"
           ],
           "glossary": [
@@ -490,52 +499,48 @@
               "gloss": "người hàng xóm"
             },
             {
-              "surface": "fête",
-              "gloss": "bữa tiệc, lễ hội"
+              "surface": "jeudi",
+              "gloss": "thứ Năm"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "colis",
+              "gloss": "gói hàng"
             },
             {
-              "surface": "immeuble",
-              "gloss": "toà nhà"
+              "surface": "travail",
+              "gloss": "công việc"
             },
             {
-              "surface": "commence",
-              "gloss": "bắt đầu"
-            },
-            {
-              "surface": "déjà",
-              "gloss": "đã … rồi"
-            },
-            {
-              "surface": "boissons",
-              "gloss": "đồ uống"
+              "surface": "toute la journée",
+              "gloss": "cả ngày"
             },
             {
               "surface": "pouvez",
               "gloss": "có thể"
             },
             {
-              "surface": "apporter",
-              "gloss": "mang đến"
+              "surface": "livreur",
+              "gloss": "người giao hàng"
             },
             {
-              "surface": "dessert",
-              "gloss": "món tráng miệng"
+              "surface": "passe",
+              "gloss": "ghé qua, chuyển sang"
             },
             {
-              "surface": "répondez",
-              "gloss": "trả lời"
+              "surface": "entre",
+              "gloss": "giữa"
             },
             {
-              "surface": "vendredi",
-              "gloss": "thứ Sáu"
+              "surface": "midi",
+              "gloss": "12 giờ trưa"
             },
             {
-              "surface": "bientôt",
-              "gloss": "sớm"
+              "surface": "viens",
+              "gloss": "đến"
+            },
+            {
+              "surface": "gâteau",
+              "gloss": "bánh ngọt"
             }
           ]
         },
@@ -548,16 +553,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-a_h1_04",
             "clipId": "fr.clip.delf_a_h1",
-            "question": "Claire nhờ bạn mang gì?",
+            "question": "Buổi tối, Claire mang gì đến nhà bạn?",
             "options": [
               {
-                "text": "Đồ uống"
+                "text": "Một gói hàng"
               },
               {
-                "text": "Món tráng miệng"
+                "text": "Một cái bánh ngọt"
               },
               {
-                "text": "Hoa"
+                "text": "Một bó hoa"
               }
             ],
             "correct": 1
@@ -566,12 +571,13 @@
             "fr.obj.listening.short_info"
           ],
           "lexemeRefs": [
-            "fr:w:avoir",
+            "fr:w:attendre",
             "fr:w:bonjour",
             "fr:w:etre",
-            "fr:w:faire",
             "fr:w:heure",
-            "fr:w:samedi",
+            "fr:w:journee",
+            "fr:w:merci",
+            "fr:w:prendre",
             "fr:w:soir"
           ],
           "glossary": [
@@ -580,52 +586,48 @@
               "gloss": "người hàng xóm"
             },
             {
-              "surface": "fête",
-              "gloss": "bữa tiệc, lễ hội"
+              "surface": "jeudi",
+              "gloss": "thứ Năm"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "colis",
+              "gloss": "gói hàng"
             },
             {
-              "surface": "immeuble",
-              "gloss": "toà nhà"
+              "surface": "travail",
+              "gloss": "công việc"
             },
             {
-              "surface": "commence",
-              "gloss": "bắt đầu"
-            },
-            {
-              "surface": "déjà",
-              "gloss": "đã … rồi"
-            },
-            {
-              "surface": "boissons",
-              "gloss": "đồ uống"
+              "surface": "toute la journée",
+              "gloss": "cả ngày"
             },
             {
               "surface": "pouvez",
               "gloss": "có thể"
             },
             {
-              "surface": "apporter",
-              "gloss": "mang đến"
+              "surface": "livreur",
+              "gloss": "người giao hàng"
             },
             {
-              "surface": "dessert",
-              "gloss": "món tráng miệng"
+              "surface": "passe",
+              "gloss": "ghé qua, chuyển sang"
             },
             {
-              "surface": "répondez",
-              "gloss": "trả lời"
+              "surface": "entre",
+              "gloss": "giữa"
             },
             {
-              "surface": "vendredi",
-              "gloss": "thứ Sáu"
+              "surface": "midi",
+              "gloss": "12 giờ trưa"
             },
             {
-              "surface": "bientôt",
-              "gloss": "sớm"
+              "surface": "viens",
+              "gloss": "đến"
+            },
+            {
+              "surface": "gâteau",
+              "gloss": "bánh ngọt"
             }
           ]
         },
@@ -638,16 +640,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-a_h2_01",
             "clipId": "fr.clip.delf_a_h2",
-            "question": "Bạn nghe thông báo này ở đâu?",
+            "question": "15 phút nữa có chuyện gì?",
             "options": [
               {
-                "text": "Trong nhà ga"
+                "text": "Đợt giảm giá bắt đầu"
               },
               {
-                "text": "Trong bảo tàng"
+                "text": "Cửa hàng mở thêm một lối ra"
               },
               {
-                "text": "Trong một cửa hàng"
+                "text": "Cửa hàng đóng cửa"
               }
             ],
             "correct": 2
@@ -656,7 +658,6 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:aller",
             "fr:w:demain",
             "fr:w:dimanche",
             "fr:w:etre",
@@ -672,6 +673,10 @@
             {
               "surface": "mesdames et messieurs",
               "gloss": "thưa quý vị"
+            },
+            {
+              "surface": "passer",
+              "gloss": "ghé qua, chuyển sang"
             },
             {
               "surface": "caisses",
@@ -730,7 +735,6 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:aller",
             "fr:w:demain",
             "fr:w:dimanche",
             "fr:w:etre",
@@ -746,6 +750,10 @@
             {
               "surface": "mesdames et messieurs",
               "gloss": "thưa quý vị"
+            },
+            {
+              "surface": "passer",
+              "gloss": "ghé qua, chuyển sang"
             },
             {
               "surface": "caisses",
@@ -804,7 +812,6 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:aller",
             "fr:w:demain",
             "fr:w:dimanche",
             "fr:w:etre",
@@ -820,6 +827,10 @@
             {
               "surface": "mesdames et messieurs",
               "gloss": "thưa quý vị"
+            },
+            {
+              "surface": "passer",
+              "gloss": "ghé qua, chuyển sang"
             },
             {
               "surface": "caisses",
@@ -878,7 +889,6 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:aller",
             "fr:w:demain",
             "fr:w:dimanche",
             "fr:w:etre",
@@ -894,6 +904,10 @@
             {
               "surface": "mesdames et messieurs",
               "gloss": "thưa quý vị"
+            },
+            {
+              "surface": "passer",
+              "gloss": "ghé qua, chuyển sang"
             },
             {
               "surface": "caisses",
@@ -1198,10 +1212,10 @@
                 "text": "Hút thuốc"
               },
               {
-                "text": "Nghe nhạc"
+                "text": "Mang theo thú cưng"
               },
               {
-                "text": "Nấu ăn"
+                "text": "Tổ chức tiệc"
               }
             ],
             "correct": 0
@@ -1517,16 +1531,12 @@
             "fr:w:bonjour",
             "fr:w:etre",
             "fr:w:merci",
-            "fr:w:pomme"
+            "fr:w:pain"
           ],
           "glossary": [
             {
-              "surface": "baguettes",
-              "gloss": "bánh mì dài"
-            },
-            {
-              "surface": "tarte",
-              "gloss": "bánh tạc"
+              "surface": "croissants",
+              "gloss": "bánh sừng bò"
             },
             {
               "surface": "et avec ça",
@@ -1862,8 +1872,8 @@
           "lexemeRefs": [
             "fr:w:bonjour",
             "fr:w:carte",
-            "fr:w:couter",
             "fr:w:etre",
+            "fr:w:faire",
             "fr:w:heure",
             "fr:w:journee",
             "fr:w:madame",
@@ -1873,12 +1883,8 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
-            },
-            {
-              "surface": "garage",
-              "gloss": "xưởng sửa xe"
+              "surface": "ici le garage",
+              "gloss": "đây là xưởng xe (khi gọi điện)"
             },
             {
               "surface": "voiture",
@@ -1921,10 +1927,10 @@
                 "text": "Trước 18 giờ"
               },
               {
-                "text": "Sau 18 giờ"
+                "text": "Từ 18 đến 20 giờ"
               },
               {
-                "text": "Trước 10 giờ"
+                "text": "Sau 20 giờ"
               }
             ],
             "correct": 0
@@ -1935,8 +1941,8 @@
           "lexemeRefs": [
             "fr:w:bonjour",
             "fr:w:carte",
-            "fr:w:couter",
             "fr:w:etre",
+            "fr:w:faire",
             "fr:w:heure",
             "fr:w:journee",
             "fr:w:madame",
@@ -1946,12 +1952,8 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
-            },
-            {
-              "surface": "garage",
-              "gloss": "xưởng sửa xe"
+              "surface": "ici le garage",
+              "gloss": "đây là xưởng xe (khi gọi điện)"
             },
             {
               "surface": "voiture",
@@ -2008,8 +2010,8 @@
           "lexemeRefs": [
             "fr:w:bonjour",
             "fr:w:carte",
-            "fr:w:couter",
             "fr:w:etre",
+            "fr:w:faire",
             "fr:w:heure",
             "fr:w:journee",
             "fr:w:madame",
@@ -2019,12 +2021,8 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
-            },
-            {
-              "surface": "garage",
-              "gloss": "xưởng sửa xe"
+              "surface": "ici le garage",
+              "gloss": "đây là xưởng xe (khi gọi điện)"
             },
             {
               "surface": "voiture",
@@ -2064,13 +2062,13 @@
             "question": "Bà Trần có thể trả tiền thế nào?",
             "options": [
               {
-                "text": "Chỉ bằng thẻ"
+                "text": "Bằng thẻ hoặc séc"
               },
               {
                 "text": "Bằng thẻ hoặc tiền mặt"
               },
               {
-                "text": "Chỉ bằng tiền mặt"
+                "text": "Bằng tiền mặt hoặc séc"
               }
             ],
             "correct": 1
@@ -2081,8 +2079,8 @@
           "lexemeRefs": [
             "fr:w:bonjour",
             "fr:w:carte",
-            "fr:w:couter",
             "fr:w:etre",
+            "fr:w:faire",
             "fr:w:heure",
             "fr:w:journee",
             "fr:w:madame",
@@ -2092,12 +2090,8 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
-            },
-            {
-              "surface": "garage",
-              "gloss": "xưởng sửa xe"
+              "surface": "ici le garage",
+              "gloss": "đây là xưởng xe (khi gọi điện)"
             },
             {
               "surface": "voiture",
@@ -2152,26 +2146,33 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:acheter",
             "fr:w:attention",
-            "fr:w:gare",
             "fr:w:heure",
+            "fr:w:merci",
             "fr:w:train",
             "fr:w:voie",
             "fr:w:voyage"
           ],
           "glossary": [
             {
-              "surface": "bar",
-              "gloss": "quầy bán đồ ăn uống"
+              "surface": "partira",
+              "gloss": "sẽ khởi hành"
             },
             {
-              "surface": "pouvez",
-              "gloss": "có thể"
+              "surface": "voyageurs",
+              "gloss": "hành khách"
             },
             {
-              "surface": "sandwichs",
-              "gloss": "bánh sandwich"
+              "surface": "vélo",
+              "gloss": "xe đạp"
+            },
+            {
+              "surface": "montent",
+              "gloss": "lên (tàu)"
+            },
+            {
+              "surface": "première voiture",
+              "gloss": "toa đầu tiên"
             }
           ]
         },
@@ -2202,26 +2203,33 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:acheter",
             "fr:w:attention",
-            "fr:w:gare",
             "fr:w:heure",
+            "fr:w:merci",
             "fr:w:train",
             "fr:w:voie",
             "fr:w:voyage"
           ],
           "glossary": [
             {
-              "surface": "bar",
-              "gloss": "quầy bán đồ ăn uống"
+              "surface": "partira",
+              "gloss": "sẽ khởi hành"
             },
             {
-              "surface": "pouvez",
-              "gloss": "có thể"
+              "surface": "voyageurs",
+              "gloss": "hành khách"
             },
             {
-              "surface": "sandwichs",
-              "gloss": "bánh sandwich"
+              "surface": "vélo",
+              "gloss": "xe đạp"
+            },
+            {
+              "surface": "montent",
+              "gloss": "lên (tàu)"
+            },
+            {
+              "surface": "première voiture",
+              "gloss": "toa đầu tiên"
             }
           ]
         },
@@ -2252,26 +2260,33 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:acheter",
             "fr:w:attention",
-            "fr:w:gare",
             "fr:w:heure",
+            "fr:w:merci",
             "fr:w:train",
             "fr:w:voie",
             "fr:w:voyage"
           ],
           "glossary": [
             {
-              "surface": "bar",
-              "gloss": "quầy bán đồ ăn uống"
+              "surface": "partira",
+              "gloss": "sẽ khởi hành"
             },
             {
-              "surface": "pouvez",
-              "gloss": "có thể"
+              "surface": "voyageurs",
+              "gloss": "hành khách"
             },
             {
-              "surface": "sandwichs",
-              "gloss": "bánh sandwich"
+              "surface": "vélo",
+              "gloss": "xe đạp"
+            },
+            {
+              "surface": "montent",
+              "gloss": "lên (tàu)"
+            },
+            {
+              "surface": "première voiture",
+              "gloss": "toa đầu tiên"
             }
           ]
         },
@@ -2284,16 +2299,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h2_04",
             "clipId": "fr.clip.delf_b_h2",
-            "question": "Nếu muốn ăn, hành khách làm gì?",
+            "question": "Hành khách có xe đạp lên toa nào?",
             "options": [
               {
-                "text": "Mua bánh sandwich trong nhà ga"
+                "text": "Toa đầu tiên"
               },
               {
-                "text": "Đến quầy bán đồ ăn trên tàu"
+                "text": "Toa số 2"
               },
               {
-                "text": "Chờ đến ga Lille"
+                "text": "Toa số 6"
               }
             ],
             "correct": 0
@@ -2302,26 +2317,33 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:acheter",
             "fr:w:attention",
-            "fr:w:gare",
             "fr:w:heure",
+            "fr:w:merci",
             "fr:w:train",
             "fr:w:voie",
             "fr:w:voyage"
           ],
           "glossary": [
             {
-              "surface": "bar",
-              "gloss": "quầy bán đồ ăn uống"
+              "surface": "partira",
+              "gloss": "sẽ khởi hành"
             },
             {
-              "surface": "pouvez",
-              "gloss": "có thể"
+              "surface": "voyageurs",
+              "gloss": "hành khách"
             },
             {
-              "surface": "sandwichs",
-              "gloss": "bánh sandwich"
+              "surface": "vélo",
+              "gloss": "xe đạp"
+            },
+            {
+              "surface": "montent",
+              "gloss": "lên (tàu)"
+            },
+            {
+              "surface": "première voiture",
+              "gloss": "toa đầu tiên"
             }
           ]
         },
@@ -2334,7 +2356,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h3_01",
             "clipId": "fr.clip.delf_b_h3",
-            "question": "Ngày mai, Hoa bắt đầu làm việc lúc mấy giờ?",
+            "question": "Ngày mai, Linh bắt đầu làm việc lúc mấy giờ?",
             "options": [
               {
                 "text": "12:00"
@@ -2408,7 +2430,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h3_02",
             "clipId": "fr.clip.delf_b_h3",
-            "question": "Hoa phải mặc gì?",
+            "question": "Linh phải mặc gì?",
             "options": [
               {
                 "text": "Quần trắng và áo sơ mi đen"
@@ -2482,7 +2504,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h3_03",
             "clipId": "fr.clip.delf_b_h3",
-            "question": "Việc đầu tiên của Hoa là gì?",
+            "question": "Việc đầu tiên của Linh là gì?",
             "options": [
               {
                 "text": "Rửa bát"
@@ -2556,7 +2578,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h3_04",
             "clipId": "fr.clip.delf_b_h3",
-            "question": "Hoa phải làm gì trước khi đến?",
+            "question": "Linh phải làm gì trước khi đến?",
             "options": [
               {
                 "text": "Ăn"
@@ -2649,7 +2671,7 @@
                 "emoji": "🏨"
               },
               {
-                "text": "E. Chợ trái cây",
+                "text": "E. Chợ hoa quả",
                 "emoji": "🍊"
               },
               {
@@ -2708,7 +2730,7 @@
                 "emoji": "🏨"
               },
               {
-                "text": "E. Chợ trái cây",
+                "text": "E. Chợ hoa quả",
                 "emoji": "🍊"
               },
               {
@@ -2770,7 +2792,7 @@
                 "emoji": "🏨"
               },
               {
-                "text": "E. Chợ trái cây",
+                "text": "E. Chợ hoa quả",
                 "emoji": "🍊"
               },
               {
@@ -2840,7 +2862,7 @@
                 "emoji": "🏨"
               },
               {
-                "text": "E. Chợ trái cây",
+                "text": "E. Chợ hoa quả",
                 "emoji": "🍊"
               },
               {
@@ -2910,16 +2932,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
+              "surface": "ici l'hôtel",
+              "gloss": "đây là khách sạn (khi gọi điện)"
             },
             {
               "surface": "oublié",
               "gloss": "để quên"
             },
             {
-              "surface": "choses",
-              "gloss": "đồ đạc, thứ"
+              "surface": "affaires",
+              "gloss": "đồ đạc"
             },
             {
               "surface": "chambre",
@@ -2956,7 +2978,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h5_02",
             "clipId": "fr.clip.delf_b_h5",
-            "question": "☂️ Bạn có nghe nói đến ô không?",
+            "question": "☂️ Bạn có nghe nói đến cái ô không?",
             "options": [
               {
                 "text": "Có (oui)"
@@ -2981,16 +3003,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
+              "surface": "ici l'hôtel",
+              "gloss": "đây là khách sạn (khi gọi điện)"
             },
             {
               "surface": "oublié",
               "gloss": "để quên"
             },
             {
-              "surface": "choses",
-              "gloss": "đồ đạc, thứ"
+              "surface": "affaires",
+              "gloss": "đồ đạc"
             },
             {
               "surface": "chambre",
@@ -3052,16 +3074,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
+              "surface": "ici l'hôtel",
+              "gloss": "đây là khách sạn (khi gọi điện)"
             },
             {
               "surface": "oublié",
               "gloss": "để quên"
             },
             {
-              "surface": "choses",
-              "gloss": "đồ đạc, thứ"
+              "surface": "affaires",
+              "gloss": "đồ đạc"
             },
             {
               "surface": "chambre",
@@ -3123,16 +3145,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
+              "surface": "ici l'hôtel",
+              "gloss": "đây là khách sạn (khi gọi điện)"
             },
             {
               "surface": "oublié",
               "gloss": "để quên"
             },
             {
-              "surface": "choses",
-              "gloss": "đồ đạc, thứ"
+              "surface": "affaires",
+              "gloss": "đồ đạc"
             },
             {
               "surface": "chambre",
@@ -3194,16 +3216,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "ở đây"
+              "surface": "ici l'hôtel",
+              "gloss": "đây là khách sạn (khi gọi điện)"
             },
             {
               "surface": "oublié",
               "gloss": "để quên"
             },
             {
-              "surface": "choses",
-              "gloss": "đồ đạc, thứ"
+              "surface": "affaires",
+              "gloss": "đồ đạc"
             },
             {
               "surface": "chambre",
@@ -3240,13 +3262,13 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-a_l1_01",
             "readingId": "fr.read.delf_a_l1",
-            "question": "Vì sao bà Girard viết cho ông Lê?",
+            "question": "Vì sao bà Girard viết cho ông Trần?",
             "options": [
               {
-                "text": "Để báo là bà bị lạc mèo"
+                "text": "Để nhờ ông tìm con mèo bị lạc"
               },
               {
-                "text": "Để mời ông đến ăn tối"
+                "text": "Để cảm ơn ông đã trông mèo"
               },
               {
                 "text": "Để nhờ ông cho mèo ăn"
@@ -3266,7 +3288,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -3368,7 +3389,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -3470,7 +3490,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -3546,7 +3565,7 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-a_l1_04",
             "readingId": "fr.read.delf_a_l1",
-            "question": "Ông Lê lấy chìa khoá ở đâu?",
+            "question": "Ông Trần lấy chìa khoá ở đâu?",
             "options": [
               {
                 "text": "Trong bếp của bà Girard"
@@ -3572,7 +3591,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -3648,7 +3666,7 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-a_l1_05",
             "readingId": "fr.read.delf_a_l1",
-            "question": "Ông Lê phải nhớ làm gì?",
+            "question": "Ông Trần phải nhớ làm gì?",
             "options": [
               {
                 "text": "Đóng cửa sổ"
@@ -3674,7 +3692,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -4187,7 +4204,7 @@
                 "text": "Gọi điện cho Karim"
               },
               {
-                "text": "Quay lại bến xe buýt"
+                "text": "Quay lại trạm xe buýt"
               }
             ],
             "correct": 1
@@ -4305,7 +4322,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4403,6 +4419,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "nếu trời mưa"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "diễn ra"
             }
           ]
         },
@@ -4435,7 +4455,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4533,6 +4552,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "nếu trời mưa"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "diễn ra"
             }
           ]
         },
@@ -4545,7 +4568,7 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-a_l3_03",
             "readingId": "fr.read.delf_a_l3",
-            "question": "Bạn muốn mua áo giá rẻ. Bạn đến lúc nào?",
+            "question": "Bạn muốn mua quần áo giá rẻ. Bạn đến lúc nào?",
             "options": [
               {
                 "text": "Lúc 11 giờ"
@@ -4565,7 +4588,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4663,6 +4685,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "nếu trời mưa"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "diễn ra"
             }
           ]
         },
@@ -4695,7 +4721,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4793,6 +4818,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "nếu trời mưa"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "diễn ra"
             }
           ]
         },
@@ -4825,7 +4854,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4923,6 +4951,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "nếu trời mưa"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "diễn ra"
             }
           ]
         },
@@ -4941,10 +4973,10 @@
                 "text": "Một thư viện trên xe buýt"
               },
               {
-                "text": "Một tuyến xe buýt mới"
+                "text": "Một xe buýt bán sách cũ"
               },
               {
-                "text": "Một hiệu sách ở Vannes"
+                "text": "Một thư viện mới ở Vannes"
               }
             ],
             "correct": 0
@@ -5708,13 +5740,13 @@
             "question": "Thứ Sáu, lớp học làm gì?",
             "options": [
               {
-                "text": "Đi tắm biển"
+                "text": "Đi thăm một trường khác"
               },
               {
                 "text": "Đi thăm bảo tàng"
               },
               {
-                "text": "Làm bài thi"
+                "text": "Đi xem phim"
               }
             ],
             "correct": 1
@@ -5791,7 +5823,7 @@
               "gloss": "nếu"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ốm"
             },
             {
@@ -5827,7 +5859,7 @@
                 "text": "Trong lớp học"
               },
               {
-                "text": "Trước bảo tàng"
+                "text": "Ở trạm xe buýt"
               },
               {
                 "text": "Trước cổng trường"
@@ -5907,7 +5939,7 @@
               "gloss": "nếu"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ốm"
             },
             {
@@ -6023,7 +6055,7 @@
               "gloss": "nếu"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ốm"
             },
             {
@@ -6053,16 +6085,16 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-b_l1_04",
             "readingId": "fr.read.delf_b_l1",
-            "question": "Trong bảo tàng, không được làm gì?",
+            "question": "Ở nơi đến thăm, không được làm gì?",
             "options": [
               {
-                "text": "Nói chuyện"
+                "text": "Ăn"
               },
               {
                 "text": "Chụp ảnh"
               },
               {
-                "text": "Uống nước"
+                "text": "Chạy"
               }
             ],
             "correct": 1
@@ -6139,7 +6171,7 @@
               "gloss": "nếu"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ốm"
             },
             {
@@ -6172,7 +6204,7 @@
             "question": "Nếu bị ốm, bạn phải làm gì?",
             "options": [
               {
-                "text": "Gọi điện đến bảo tàng"
+                "text": "Gọi điện đến trường"
               },
               {
                 "text": "Đến trường lúc 9 giờ"
@@ -6255,7 +6287,7 @@
               "gloss": "nếu"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ốm"
             },
             {
@@ -6355,12 +6387,8 @@
               "gloss": "hồ"
             },
             {
-              "surface": "interdit",
-              "gloss": "cấm"
-            },
-            {
-              "surface": "nager",
-              "gloss": "bơi"
+              "surface": "baignade interdite",
+              "gloss": "cấm bơi"
             },
             {
               "surface": "derrière",
@@ -6371,16 +6399,16 @@
               "gloss": "bên cạnh"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "parc à chiens",
+              "gloss": "khu dành cho chó"
             },
             {
               "surface": "autres",
               "gloss": "khác"
             },
             {
-              "surface": "jardins",
-              "gloss": "khu vườn"
+              "surface": "parties",
+              "gloss": "phần"
             },
             {
               "surface": "interdits",
@@ -6467,12 +6495,8 @@
               "gloss": "hồ"
             },
             {
-              "surface": "interdit",
-              "gloss": "cấm"
-            },
-            {
-              "surface": "nager",
-              "gloss": "bơi"
+              "surface": "baignade interdite",
+              "gloss": "cấm bơi"
             },
             {
               "surface": "derrière",
@@ -6483,16 +6507,16 @@
               "gloss": "bên cạnh"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "parc à chiens",
+              "gloss": "khu dành cho chó"
             },
             {
               "surface": "autres",
               "gloss": "khác"
             },
             {
-              "surface": "jardins",
-              "gloss": "khu vườn"
+              "surface": "parties",
+              "gloss": "phần"
             },
             {
               "surface": "interdits",
@@ -6512,13 +6536,13 @@
             "question": "Ở hồ, không được làm gì?",
             "options": [
               {
-                "text": "Đi xe đạp"
+                "text": "Câu cá"
               },
               {
                 "text": "Bơi"
               },
               {
-                "text": "Uống cà phê"
+                "text": "Chèo thuyền"
               }
             ],
             "correct": 1
@@ -6579,12 +6603,8 @@
               "gloss": "hồ"
             },
             {
-              "surface": "interdit",
-              "gloss": "cấm"
-            },
-            {
-              "surface": "nager",
-              "gloss": "bơi"
+              "surface": "baignade interdite",
+              "gloss": "cấm bơi"
             },
             {
               "surface": "derrière",
@@ -6595,16 +6615,16 @@
               "gloss": "bên cạnh"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "parc à chiens",
+              "gloss": "khu dành cho chó"
             },
             {
               "surface": "autres",
               "gloss": "khác"
             },
             {
-              "surface": "jardins",
-              "gloss": "khu vườn"
+              "surface": "parties",
+              "gloss": "phần"
             },
             {
               "surface": "interdits",
@@ -6691,12 +6711,8 @@
               "gloss": "hồ"
             },
             {
-              "surface": "interdit",
-              "gloss": "cấm"
-            },
-            {
-              "surface": "nager",
-              "gloss": "bơi"
+              "surface": "baignade interdite",
+              "gloss": "cấm bơi"
             },
             {
               "surface": "derrière",
@@ -6707,16 +6723,16 @@
               "gloss": "bên cạnh"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "parc à chiens",
+              "gloss": "khu dành cho chó"
             },
             {
               "surface": "autres",
               "gloss": "khác"
             },
             {
-              "surface": "jardins",
-              "gloss": "khu vườn"
+              "surface": "parties",
+              "gloss": "phần"
             },
             {
               "surface": "interdits",
@@ -6736,10 +6752,10 @@
             "question": "Bạn đi dạo với chó. Bạn được vào chỗ nào?",
             "options": [
               {
-                "text": "Khu vườn cạnh quán cà phê"
+                "text": "Khu cạnh quán cà phê"
               },
               {
-                "text": "Mọi khu vườn"
+                "text": "Quanh hồ"
               },
               {
                 "text": "Khu trò chơi trẻ em"
@@ -6803,12 +6819,8 @@
               "gloss": "hồ"
             },
             {
-              "surface": "interdit",
-              "gloss": "cấm"
-            },
-            {
-              "surface": "nager",
-              "gloss": "bơi"
+              "surface": "baignade interdite",
+              "gloss": "cấm bơi"
             },
             {
               "surface": "derrière",
@@ -6819,16 +6831,16 @@
               "gloss": "bên cạnh"
             },
             {
-              "surface": "jardin",
-              "gloss": "khu vườn"
+              "surface": "parc à chiens",
+              "gloss": "khu dành cho chó"
             },
             {
               "surface": "autres",
               "gloss": "khác"
             },
             {
-              "surface": "jardins",
-              "gloss": "khu vườn"
+              "surface": "parties",
+              "gloss": "phần"
             },
             {
               "surface": "interdits",
@@ -6881,6 +6893,10 @@
               "gloss": "tiệm bánh mì"
             },
             {
+              "surface": "réouverture",
+              "gloss": "mở cửa lại"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "hiệu thuốc"
             },
@@ -6893,8 +6909,12 @@
               "gloss": "12 giờ trưa"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "thợ cắt tóc"
+              "surface": "salon de coiffure",
+              "gloss": "tiệm cắt tóc"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "buổi chiều"
             },
             {
               "surface": "rendez-vous",
@@ -6963,6 +6983,10 @@
               "gloss": "tiệm bánh mì"
             },
             {
+              "surface": "réouverture",
+              "gloss": "mở cửa lại"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "hiệu thuốc"
             },
@@ -6975,8 +6999,12 @@
               "gloss": "12 giờ trưa"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "thợ cắt tóc"
+              "surface": "salon de coiffure",
+              "gloss": "tiệm cắt tóc"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "buổi chiều"
             },
             {
               "surface": "rendez-vous",
@@ -7045,6 +7073,10 @@
               "gloss": "tiệm bánh mì"
             },
             {
+              "surface": "réouverture",
+              "gloss": "mở cửa lại"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "hiệu thuốc"
             },
@@ -7057,8 +7089,12 @@
               "gloss": "12 giờ trưa"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "thợ cắt tóc"
+              "surface": "salon de coiffure",
+              "gloss": "tiệm cắt tóc"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "buổi chiều"
             },
             {
               "surface": "rendez-vous",
@@ -7127,6 +7163,10 @@
               "gloss": "tiệm bánh mì"
             },
             {
+              "surface": "réouverture",
+              "gloss": "mở cửa lại"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "hiệu thuốc"
             },
@@ -7139,8 +7179,12 @@
               "gloss": "12 giờ trưa"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "thợ cắt tóc"
+              "surface": "salon de coiffure",
+              "gloss": "tiệm cắt tóc"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "buổi chiều"
             },
             {
               "surface": "rendez-vous",
@@ -7209,6 +7253,10 @@
               "gloss": "tiệm bánh mì"
             },
             {
+              "surface": "réouverture",
+              "gloss": "mở cửa lại"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "hiệu thuốc"
             },
@@ -7221,8 +7269,12 @@
               "gloss": "12 giờ trưa"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "thợ cắt tóc"
+              "surface": "salon de coiffure",
+              "gloss": "tiệm cắt tóc"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "buổi chiều"
             },
             {
               "surface": "rendez-vous",
@@ -7529,7 +7581,7 @@
                 "text": "Ông bán rau"
               },
               {
-                "text": "Ông chỉ dẫn cho người trẻ"
+                "text": "Ông cho người trẻ lời khuyên"
               },
               {
                 "text": "Ông nấu ăn cho mọi người"
@@ -7925,7 +7977,7 @@
             "type": "simpleForm",
             "id": "fr-exx-delf_a1-a_s1_01",
             "writingTaskId": "fr.write.delf_a_fiche",
-            "instruction": "Exercice 1 — Bạn muốn học bơi ở bể bơi thành phố và phải điền phiếu đăng ký. Bạn là phụ nữ Việt, làm y tá ở Lyon. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả, vì ứng dụng so từng chữ.",
+            "instruction": "Exercice 1 — Bạn muốn học bơi ở bể bơi thành phố và phải điền phiếu đăng ký. Bạn là phụ nữ Việt Nam, làm y tá ở Lyon. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả: ứng dụng so từng chữ, còn giám khảo thật bỏ qua lỗi chính tả nếu vẫn đọc ra từ đó.",
             "cueFacts": [
               {
                 "label": "Họ",
@@ -8020,7 +8072,11 @@
                   "variants": [
                     "Mai"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "refused": [
+                    "Nguyen Mai",
+                    "Mai Nguyen"
+                  ]
                 },
                 {
                   "id": "naissance",
@@ -8031,7 +8087,10 @@
                     "14/03/92",
                     "14-03-1992",
                     "14/3/1992",
-                    "14-03-92"
+                    "14-03-92",
+                    "14/3/92",
+                    "14 mars 92",
+                    "14 mar 1992"
                   ],
                   "cueProvided": true
                 },
@@ -8041,8 +8100,8 @@
                   "variants": [
                     "vietnamienne",
                     "vietnamien",
-                    "vietnam",
-                    "viet nam"
+                    "vietnamiene",
+                    "vietnamyenne"
                   ],
                   "cueProvided": false
                 },
@@ -8051,7 +8110,10 @@
                   "description": "nghề nghiệp",
                   "variants": [
                     "infirmière",
-                    "infirmier"
+                    "infirmier",
+                    "infermière",
+                    "infermier",
+                    "infirmiaire"
                   ],
                   "cueProvided": false
                 },
@@ -8067,7 +8129,8 @@
                   "id": "code",
                   "description": "mã bưu chính",
                   "variants": [
-                    "69007"
+                    "69007",
+                    "69 007"
                   ],
                   "cueProvided": true
                 },
@@ -8085,7 +8148,12 @@
                   "variants": [
                     "06 39 98 14 25",
                     "0639981425",
-                    "06 39981425"
+                    "06 39981425",
+                    "+33639981425",
+                    "+33 6 39 98 14 25",
+                    "0033 6 39 98 14 25",
+                    "+33 (0)6 39 98 14 25",
+                    "0033639981425"
                   ],
                   "cueProvided": true
                 },
@@ -8121,7 +8189,7 @@
             "type": "simpleForm",
             "id": "fr-exx-delf_a1-b_s1_01",
             "writingTaskId": "fr.write.delf_b_fiche",
-            "instruction": "Exercice 1 — Bạn đăng ký một lớp học nấu món Pháp và phải điền phiếu. Bạn là đàn ông Việt, làm giáo viên ở Nantes, và muốn học vào thứ Bảy. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả, vì ứng dụng so từng chữ.",
+            "instruction": "Exercice 1 — Bạn đăng ký một lớp học nấu món Pháp và phải điền phiếu. Bạn là nam giới người Việt Nam, làm giáo viên ở Nantes, và muốn học vào thứ Bảy. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả: ứng dụng so từng chữ, còn giám khảo thật bỏ qua lỗi chính tả nếu vẫn đọc ra từ đó.",
             "cueFacts": [
               {
                 "label": "Họ",
@@ -8216,7 +8284,11 @@
                   "variants": [
                     "Duc"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "refused": [
+                    "Pham Duc",
+                    "Duc Pham"
+                  ]
                 },
                 {
                   "id": "age",
@@ -8232,8 +8304,8 @@
                   "variants": [
                     "vietnamienne",
                     "vietnamien",
-                    "vietnam",
-                    "viet nam"
+                    "vietnamiene",
+                    "vietnamyenne"
                   ],
                   "cueProvided": false
                 },
@@ -8247,7 +8319,11 @@
                     "enseignant",
                     "enseignante",
                     "instituteur",
-                    "institutrice"
+                    "institutrice",
+                    "maître d'école",
+                    "proffesseur",
+                    "profeseur",
+                    "proffeseur"
                   ],
                   "cueProvided": false
                 },
@@ -8258,14 +8334,35 @@
                     "8 avenue Mozart",
                     "8 av Mozart"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "refused": [
+                    "18 avenue Mozart",
+                    "18 av Mozart",
+                    "28 avenue Mozart",
+                    "28 av Mozart",
+                    "38 avenue Mozart",
+                    "38 av Mozart",
+                    "48 avenue Mozart",
+                    "48 av Mozart",
+                    "58 avenue Mozart",
+                    "58 av Mozart",
+                    "68 avenue Mozart",
+                    "68 av Mozart",
+                    "78 avenue Mozart",
+                    "78 av Mozart",
+                    "88 avenue Mozart",
+                    "88 av Mozart",
+                    "98 avenue Mozart",
+                    "98 av Mozart"
+                  ]
                 },
                 {
                   "id": "ville",
                   "description": "mã bưu chính và thành phố",
                   "variants": [
                     "44000 Nantes",
-                    "Nantes 44000"
+                    "Nantes 44000",
+                    "44 000 Nantes"
                   ],
                   "cueProvided": true
                 },
@@ -8275,7 +8372,12 @@
                   "variants": [
                     "06 39 98 52 70",
                     "0639985270",
-                    "06 39985270"
+                    "06 39985270",
+                    "+33639985270",
+                    "+33 6 39 98 52 70",
+                    "0033 6 39 98 52 70",
+                    "+33 (0)6 39 98 52 70",
+                    "0033639985270"
                   ],
                   "cueProvided": true
                 },
@@ -8292,7 +8394,9 @@
                   "description": "ngày học đã chọn",
                   "variants": [
                     "samedi",
-                    "samedis"
+                    "samedis",
+                    "samdi",
+                    "sammedi"
                   ],
                   "cueProvided": false
                 }
@@ -8321,7 +8425,7 @@
             "id": "fr-exx-delf_a1-a_s2_01",
             "writingTaskId": "fr.write.delf_a_message",
             "writingMode": "guided",
-            "instruction": "Exercice 2 — Bạn vừa chuyển đến nhà mới. Hãy viết cho một người bạn Pháp là Camille: nói rằng bạn có nhà mới, tả ngôi nhà, và mời Camille đến ăn tối. Có lời chào và lời chào kết. Viết ít nhất 40 từ.",
+            "instruction": "Exercice 2 — Bạn vừa chuyển đến nhà mới. Hãy viết cho một người bạn Pháp là Camille: nói rằng bạn có nhà mới, tả ngôi nhà, và mời Camille đến ăn tối. Có lời chào và lời chào kết. Viết ít nhất 40 từ; dưới 20 từ thì được 0 điểm, như trong kỳ thi thật.",
             "rubric": {
               "requiredSlots": [
                 {
@@ -8346,31 +8450,61 @@
                   "description": "tin bạn có nhà mới",
                   "variants": [
                     "nouvel appartement",
+                    "nouveau appartement",
                     "nouvelle maison",
                     "nouvel appart",
                     "nouveau logement",
+                    "nouvel immeuble",
                     "nouveau studio",
                     "nouvelle adresse",
                     "nouveau chez moi",
                     "nouvelle chambre",
                     "nouveau quartier",
-                    "je déménage",
-                    "j'ai déménagé",
-                    "nous avons déménagé",
-                    "on a déménagé",
-                    "je viens de déménager",
-                    "j'habite maintenant",
-                    "maintenant j'habite",
-                    "j'habite dans un",
-                    "j'habite dans une",
                     "appartement est nouveau",
                     "maison est nouvelle",
                     "appartement nouveau",
                     "maison nouvelle",
+                    "j'ai déménagé",
+                    "nous avons déménagé",
+                    "on a déménagé",
+                    "je viens de déménager",
+                    "nous venons de déménager",
+                    "on vient de déménager",
+                    "j'ai emménagé",
+                    "nous avons emménagé",
+                    "on a emménagé",
+                    "je viens d'emménager",
+                    "nous venons d'emménager",
+                    "on vient d'emménager",
+                    "je déménage",
+                    "j'emménage",
+                    "nous déménageons",
+                    "nous emménageons",
                     "je change de maison",
                     "je change d'appartement",
                     "j'ai changé d'appartement",
-                    "j'ai changé de maison"
+                    "j'ai changé de maison",
+                    "j'ai acheté",
+                    "nous avons acheté",
+                    "on a acheté",
+                    "j'ai trouvé un",
+                    "j'ai trouvé une",
+                    "je loue",
+                    "nous louons",
+                    "on loue",
+                    "j'ai loué",
+                    "nous avons loué",
+                    "j'habite maintenant",
+                    "maintenant j'habite",
+                    "j'habite dans un",
+                    "j'habite dans une",
+                    "nous habitons dans",
+                    "on habite dans",
+                    "je vis dans",
+                    "nous vivons dans",
+                    "on vit dans",
+                    "je vis maintenant",
+                    "maintenant je vis"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -8429,30 +8563,50 @@
                   "variants": [
                     "je t'invite",
                     "je vous invite",
-                    "je voudrais t'inviter",
-                    "je voudrais vous inviter",
-                    "je veux t'inviter",
                     "t'inviter",
                     "vous inviter",
                     "nous t'invitons",
+                    "nous vous invitons",
+                    "on t'invite",
+                    "on vous invite",
                     "tu es invité",
                     "tu es invitée",
-                    "on t'invite",
-                    "viens dîner",
-                    "viens manger",
-                    "venir dîner",
-                    "venir manger",
+                    "vous êtes invités",
+                    "je t'attends",
+                    "je vous attends",
+                    "on t'attend",
+                    "nous t'attendons",
+                    "te recevoir",
+                    "t'accueillir",
+                    "ça te dit",
+                    "ça vous dit",
+                    "es tu libre pour",
+                    "tu es libre pour",
                     "viens chez moi",
                     "venir chez moi",
-                    "venez dîner",
-                    "venez manger",
                     "venez chez moi",
                     "venez chez nous",
                     "viens chez nous",
                     "venir chez nous",
                     "viens à la maison",
                     "venir à la maison",
+                    "venez à la maison",
                     "venir à mon",
+                    "passe à la maison",
+                    "passer à la maison",
+                    "passe chez moi",
+                    "passer chez moi",
+                    "viendras",
+                    "viens tu",
+                    "tu viens",
+                    "est ce que tu viens",
+                    "viens visiter",
+                    "viens voir",
+                    "venir voir",
+                    "venir visiter",
+                    "viens samedi",
+                    "viens dimanche",
+                    "viens vendredi",
                     "tu peux venir",
                     "vous pouvez venir",
                     "peux tu venir",
@@ -8461,25 +8615,76 @@
                     "veux tu venir",
                     "vous voulez venir",
                     "voulez vous venir",
-                    "tu viens",
-                    "viens tu",
-                    "est ce que tu viens",
+                    "tu voudrais venir",
+                    "voudrais tu venir",
+                    "tu pourrais venir",
+                    "pourrais tu venir",
+                    "viens dîner",
+                    "venir dîner",
+                    "venez dîner",
+                    "tu peux dîner",
+                    "peux tu dîner",
+                    "tu veux dîner",
+                    "veux tu dîner",
+                    "tu voudrais dîner",
+                    "voudrais tu dîner",
+                    "tu aimerais dîner",
+                    "viens manger",
+                    "venir manger",
+                    "venez manger",
+                    "tu peux manger",
+                    "peux tu manger",
+                    "tu veux manger",
+                    "veux tu manger",
+                    "tu voudrais manger",
+                    "voudrais tu manger",
+                    "tu aimerais manger",
+                    "viens déjeuner",
+                    "venir déjeuner",
+                    "venez déjeuner",
+                    "tu peux déjeuner",
+                    "peux tu déjeuner",
+                    "tu veux déjeuner",
+                    "veux tu déjeuner",
+                    "tu voudrais déjeuner",
+                    "voudrais tu déjeuner",
+                    "tu aimerais déjeuner",
+                    "viens souper",
+                    "venir souper",
+                    "venez souper",
+                    "tu peux souper",
+                    "peux tu souper",
+                    "tu veux souper",
+                    "veux tu souper",
+                    "tu voudrais souper",
+                    "voudrais tu souper",
+                    "tu aimerais souper",
                     "dîner avec moi",
-                    "manger avec moi",
-                    "dîner chez moi",
-                    "manger chez moi",
                     "dîner avec nous",
-                    "manger avec nous",
-                    "dînons ensemble",
+                    "dîner chez moi",
+                    "dîner chez nous",
+                    "dîner à la maison",
                     "dîner ensemble",
+                    "manger avec moi",
+                    "manger avec nous",
+                    "manger chez moi",
+                    "manger chez nous",
+                    "manger à la maison",
                     "manger ensemble",
-                    "viens samedi",
-                    "viens dimanche",
-                    "viens vendredi",
-                    "viens visiter",
-                    "viens voir",
-                    "venir voir",
-                    "venir visiter"
+                    "déjeuner avec moi",
+                    "déjeuner avec nous",
+                    "déjeuner chez moi",
+                    "déjeuner chez nous",
+                    "déjeuner à la maison",
+                    "déjeuner ensemble",
+                    "souper avec moi",
+                    "souper avec nous",
+                    "souper chez moi",
+                    "souper chez nous",
+                    "souper à la maison",
+                    "souper ensemble",
+                    "dînons ensemble",
+                    "mangeons ensemble"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -8490,15 +8695,20 @@
                   "variants": [
                     "à bientôt",
                     "à très bientôt",
-                    "à samedi",
                     "à plus",
                     "à plus tard",
                     "à tout à l'heure",
                     "à la semaine prochaine",
-                    "à lundi",
-                    "à dimanche",
                     "à demain",
+                    "à lundi",
+                    "à mardi",
+                    "à mercredi",
+                    "à jeudi",
+                    "à vendredi",
+                    "à samedi",
+                    "à dimanche",
                     "bises",
+                    "bise",
                     "grosses bises",
                     "bisous",
                     "gros bisous",
@@ -8533,28 +8743,28 @@
               "minTokens": 40,
               "maxTokens": 120,
               "alsoKnown": [
-                "abord accord achat acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attends autobus autre autres avion avril",
+                "abord absence absent absente accord accueillir achat achete achetee acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien angine anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attend attendons attends autobus autre autres avion avril",
                 "baigne baigner bain balcon banh bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes boulangerie boulot bouteille bronze bronzer",
-                "canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copine copines cote coucou couleur cour courir courses court cousin cousine couverts cuisine cuisiner cuisines culture",
-                "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demenage demenagement demenager dernier derniere derriere desert dessert dessin deteste deuxieme devant diner dit dites divan dois doit dormir dors dort douche droit dur",
-                "ecole ecrire ecris ecrit eglise embrasse embrassons emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice explique",
-                "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo fruits",
-                "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit gros grosse grosses groupe guitare",
-                "ha hanoi hau haut heureuse heureux hier hiver ho hoi horaire hue huit",
+                "cahier canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaud chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copier copine copines cote coucou couleur cour courir cours courses court cousin cousine couverts covid cremaillere cuisine cuisiner cuisines culture",
+                "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demande demander demenage demenagement demenager dernier derniere derriere desert desole desolee dessert dessin deteste deuxieme devant devoir devoirs diner dit dites divan docteur dois doit dommage dormir dors dort dos douche droit dur",
+                "ecole ecrire ecris ecrit eglise embrasse embrassons emmenage emmenager emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice exercices explique",
+                "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier fievre film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo froid fruits",
+                "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit grippe gros grosse grosses groupe guitare",
+                "ha hanoi hau haut heureuse heureux hier hiver ho hoi hopital horaire hue huit",
                 "ici idee ile iles immense immeuble instant interessant interessante invitation invite invitee inviter invites invitons italien",
                 "jamais janvier japonais jardin jardins jaune jean jeu jeudi jeune jeunes jeux joli jolie jolies jolis joue jouer jouet jouons journal juillet juin jumeaux jusqu jusque",
                 "kilometre kilometres",
-                "lac lampe langue laver legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locaux logement loin lointain loisirs long louer lumiere lumineuse lumineux lundi lune lyon",
-                "magasins magnifique magnifiques maillot maintenant maman manque manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
-                "nage nageons nager nang natation nature neige nem nems neuve nha nice noir nom nombreux nord normal nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
+                "lac lampe langue laver lecon lecons legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locataire locaux logement loin lointain loisirs long loue louer louons lumiere lumineuse lumineux lundi lune lyon",
+                "magasins magnifique magnifiques maillot maintenant mal malade maman manque manquer manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais medecin medicament medicaments meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
+                "nage nageons nager nang natation nature neige nem nems neuve nez nha nice noir nom nombreux nord normal note notes nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
                 "occupe occupee ocean octobre oncle orange ordinateur ouest",
-                "papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pense penser perdu personne personnes peu peur peut peux pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
+                "page pages papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pends pense penser perdu personne personnes peu peur peut peux pharmacie pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
                 "quartier quelle quelles quelque quelques quitte",
-                "raconter randonnee rapide recette recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
-                "sable sac saigon saison salade sale salle salon sapa sauce sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
-                "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tout toute toutes trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
+                "raconter randonnee rapide rate rater recette recevoir recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
+                "sable sac saigon saison salade sale salle salon sante sapa sauce sens sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soigne soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
+                "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete the tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tousse tout toute toutes toux trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
                 "universite",
-                "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers voudrais voulez vrai vraiment vue",
+                "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers vomis voudrais voulez vrai vraiment vue",
                 "week weekend wifi",
                 "yeux",
                 "zoo"
@@ -8562,7 +8772,7 @@
             },
             "modelAnswers": [
               "Salut Camille ! Comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est petit mais très calme. Il y a une chambre, une cuisine et un beau balcon. Il est à côté du parc. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. À bientôt ! Mai",
-              "Chère Camille, je t'écris de ma nouvelle maison ! Elle est grande et elle a un jardin avec des fleurs. J'ai deux chambres et une grande cuisine. Est-ce que tu es libre dimanche ? Je t'invite à dîner à sept heures. Mon adresse est 12 rue du Port. Bises, Duc"
+              "Chère Camille, je t'écris de ma nouvelle maison ! Elle est grande et elle a un jardin avec des fleurs. J'ai deux chambres et une grande cuisine. Est-ce que tu es libre dimanche ? Je t'invite à dîner à dix-neuf heures. J'habite au 12 rue du Port. Bises, Duc"
             ]
           },
           "objectiveTargets": [
@@ -8574,6 +8784,7 @@
             "fr:w:dimanche",
             "fr:w:etre",
             "fr:w:faire",
+            "fr:w:habiter",
             "fr:w:heure",
             "fr:w:maison",
             "fr:w:rue",
@@ -8593,7 +8804,7 @@
             "id": "fr-exx-delf_a1-b_s2_01",
             "writingTaskId": "fr.write.delf_b_message",
             "writingMode": "guided",
-            "instruction": "Exercice 2 — Bạn đang đi nghỉ. Hãy viết cho một đồng nghiệp Pháp là Julien: nói bạn đang ở đâu, thời tiết thế nào, bạn làm gì mỗi ngày, và khi nào bạn về. Có lời chào và lời chào kết. Viết ít nhất 40 từ.",
+            "instruction": "Exercice 2 — Hôm nay bạn bị ốm. Hãy viết cho Julien, bạn cùng lớp tiếng Pháp: nói rằng bạn không đến lớp được, tả bạn thấy trong người thế nào, và hỏi bài tập về nhà. Có lời chào và lời chào kết. Viết ít nhất 40 từ; dưới 20 từ thì được 0 điểm, như trong kỳ thi thật.",
             "rubric": {
               "requiredSlots": [
                 {
@@ -8614,159 +8825,166 @@
                   "repeatable": true
                 },
                 {
-                  "id": "place",
-                  "description": "nơi bạn đang ở",
+                  "id": "absent",
+                  "description": "tin bạn không đến lớp",
                   "variants": [
-                    "je suis à",
-                    "je suis au",
-                    "je suis en",
-                    "je suis dans",
-                    "je suis chez",
-                    "nous sommes à",
-                    "nous sommes au",
-                    "nous sommes en",
-                    "nous sommes dans",
-                    "nous sommes chez",
-                    "on est à",
-                    "on est au",
-                    "on est en",
-                    "je suis maintenant à",
-                    "je suis en vacances",
-                    "je passe mes vacances",
-                    "je passe des vacances",
-                    "je passe une semaine",
-                    "nous passons",
-                    "je reste à",
-                    "je reste au",
-                    "en vacances à",
-                    "en vacances au",
-                    "en vacances en",
-                    "vacances à",
-                    "vacances au",
-                    "vacances en",
-                    "je t'écris de",
-                    "je t'écris du",
-                    "je vous écris de",
-                    "je suis avec"
+                    "je ne peux pas venir",
+                    "je ne peux pas aller",
+                    "je ne peux pas être",
+                    "je ne peux pas assister",
+                    "je peux pas venir",
+                    "je peux pas aller",
+                    "je ne peux pas participer",
+                    "je ne pourrai pas",
+                    "je ne viens pas",
+                    "je viens pas",
+                    "je ne vais pas venir",
+                    "je ne vais pas aller",
+                    "je ne viendrai pas",
+                    "je n'irai pas",
+                    "je ne vais pas en classe",
+                    "je ne vais pas en cours",
+                    "je ne vais pas au cours",
+                    "je ne vais pas à l'école",
+                    "je ne vais pas à la classe",
+                    "je ne vais pas à la leçon",
+                    "je vais pas en classe",
+                    "je vais pas en cours",
+                    "je vais pas au cours",
+                    "je vais pas à l'école",
+                    "je vais pas à la classe",
+                    "je vais pas à la leçon",
+                    "je ne suis pas en classe",
+                    "je ne suis pas en cours",
+                    "je ne suis pas au cours",
+                    "je ne suis pas à l'école",
+                    "je ne suis pas à la classe",
+                    "je ne suis pas à la leçon",
+                    "je ne serai pas en classe",
+                    "je ne serai pas en cours",
+                    "je ne serai pas au cours",
+                    "je ne serai pas à l'école",
+                    "je ne serai pas à la classe",
+                    "je ne serai pas à la leçon",
+                    "je suis pas en classe",
+                    "je suis pas en cours",
+                    "je suis pas au cours",
+                    "je suis pas à l'école",
+                    "je suis pas à la classe",
+                    "je suis pas à la leçon",
+                    "je ne suis pas là",
+                    "je ne serai pas là",
+                    "je suis absent",
+                    "je suis absente",
+                    "je serai absent",
+                    "je serai absente",
+                    "je vais être absent",
+                    "je vais être absente",
+                    "je rate",
+                    "je vais rater",
+                    "je manque",
+                    "je vais manquer",
+                    "je reste à la maison",
+                    "je reste chez moi",
+                    "je dois rester",
+                    "je vais rester",
+                    "impossible de venir",
+                    "impossible pour moi de venir",
+                    "mon absence"
                   ],
                   "cueProvided": false,
                   "repeatable": true
                 },
                 {
-                  "id": "weather",
-                  "description": "thời tiết",
+                  "id": "health",
+                  "description": "bạn thấy trong người thế nào",
                   "variants": [
-                    "il fait",
-                    "il ne fait pas",
-                    "il pleut",
-                    "il ne pleut pas",
-                    "il neige",
-                    "il y a du soleil",
-                    "il y a du vent",
-                    "il y a des nuages",
-                    "le soleil",
-                    "du soleil",
-                    "le temps est",
-                    "la météo est",
-                    "le ciel est",
-                    "un temps",
-                    "beau temps",
-                    "mauvais temps",
-                    "chaud",
-                    "froid",
-                    "degrés"
+                    "je suis malade",
+                    "suis très malade",
+                    "suis un peu malade",
+                    "je suis tombé malade",
+                    "je suis tombée malade",
+                    "je me sens",
+                    "je ne me sens pas",
+                    "je vais mal",
+                    "je ne vais pas bien",
+                    "ça ne va pas",
+                    "ça va pas",
+                    "ça va mal",
+                    "mal à la",
+                    "mal à l'",
+                    "mal au",
+                    "mal aux",
+                    "mal partout",
+                    "j'ai très mal",
+                    "fièvre",
+                    "température",
+                    "rhume",
+                    "enrhumé",
+                    "enrhumée",
+                    "grippe",
+                    "covid",
+                    "angine",
+                    "gastro",
+                    "allergie",
+                    "migraine",
+                    "je tousse",
+                    "la toux",
+                    "je vomis",
+                    "nez qui coule",
+                    "nez bouché",
+                    "je suis fatigué",
+                    "je suis fatiguée",
+                    "suis très fatigué",
+                    "suis très fatiguée",
+                    "je dors mal",
+                    "je suis au lit",
+                    "je reste au lit",
+                    "j'ai froid",
+                    "j'ai très froid"
                   ],
                   "cueProvided": false,
                   "repeatable": true
                 },
                 {
-                  "id": "activity",
-                  "description": "việc bạn làm",
+                  "id": "homework",
+                  "description": "câu hỏi về bài tập",
                   "variants": [
-                    "je vais à la",
-                    "je vais au",
-                    "je vais dans",
-                    "je vais nager",
-                    "je vais manger",
-                    "nous allons à la",
-                    "nous allons au",
-                    "on va à la",
-                    "on va au",
-                    "je mange",
-                    "nous mangeons",
-                    "on mange",
-                    "je nage",
-                    "nous nageons",
-                    "on nage",
-                    "je me promène",
-                    "nous nous promenons",
-                    "on se promène",
-                    "je marche",
-                    "nous marchons",
-                    "on marche",
-                    "je visite",
-                    "nous visitons",
-                    "on visite",
-                    "je fais du",
-                    "je fais de la",
-                    "je fais de",
-                    "je fais des",
-                    "nous faisons",
-                    "on fait",
-                    "je lis",
-                    "je dors",
-                    "je joue",
-                    "nous jouons",
-                    "on joue",
-                    "je bois",
-                    "je prends",
-                    "nous prenons",
-                    "je regarde",
-                    "j'achète",
-                    "j'écoute",
-                    "je cuisine",
-                    "je danse",
-                    "je sors",
-                    "nous sortons",
-                    "je vois",
-                    "je me repose",
-                    "je me baigne",
-                    "je découvre",
-                    "je bronze",
-                    "je travaille",
-                    "je ne travaille pas"
+                    "devoirs",
+                    "le devoir",
+                    "un devoir",
+                    "un exercice",
+                    "l'exercice",
+                    "exercices",
+                    "quelle page",
+                    "quelles pages",
+                    "travail à la maison",
+                    "travail à faire",
+                    "le travail pour",
+                    "qu'est ce qu'il faut faire",
+                    "que faut il faire",
+                    "qu'est ce que je dois faire",
+                    "que dois je faire",
+                    "qu'est ce que nous devons faire",
+                    "qu'est ce qu'on doit faire",
+                    "m'envoyer la leçon",
+                    "la leçon à"
                   ],
                   "cueProvided": false,
-                  "repeatable": true
-                },
-                {
-                  "id": "return",
-                  "description": "ngày bạn về",
-                  "variants": [
-                    "je rentre",
-                    "je reviens",
-                    "je retourne",
-                    "nous rentrons",
-                    "nous revenons",
-                    "nous retournons",
-                    "on rentre",
-                    "on revient",
-                    "je vais rentrer",
-                    "je vais revenir",
-                    "je serai",
-                    "je rentrerai",
-                    "je reviendrai",
-                    "je suis de retour",
-                    "de retour",
-                    "mon retour",
-                    "mon avion",
-                    "mon train",
-                    "je finis mes vacances",
-                    "mes vacances finissent",
-                    "je pars d'ici"
-                  ],
-                  "cueProvided": false,
-                  "repeatable": true
+                  "repeatable": true,
+                  "refused": [
+                    "mes devoirs sont",
+                    "fait mes devoirs",
+                    "fini mes devoirs",
+                    "fait les devoirs",
+                    "fini les devoirs",
+                    "fait les exercices",
+                    "fini les exercices",
+                    "fait mes exercices",
+                    "fini mes exercices",
+                    "fais mes devoirs",
+                    "fais mes exercices"
+                  ]
                 },
                 {
                   "id": "closing",
@@ -8774,15 +8992,20 @@
                   "variants": [
                     "à bientôt",
                     "à très bientôt",
-                    "à samedi",
                     "à plus",
                     "à plus tard",
                     "à tout à l'heure",
                     "à la semaine prochaine",
-                    "à lundi",
-                    "à dimanche",
                     "à demain",
+                    "à lundi",
+                    "à mardi",
+                    "à mercredi",
+                    "à jeudi",
+                    "à vendredi",
+                    "à samedi",
+                    "à dimanche",
                     "bises",
+                    "bise",
                     "grosses bises",
                     "bisous",
                     "gros bisous",
@@ -8817,36 +9040,36 @@
               "minTokens": 40,
               "maxTokens": 120,
               "alsoKnown": [
-                "abord accord achat acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attends autobus autre autres avion avril",
+                "abord absence absent absente accord accueillir achat achete achetee acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien angine anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attend attendons attends autobus autre autres avion avril",
                 "baigne baigner bain balcon banh bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes boulangerie boulot bouteille bronze bronzer",
-                "canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copine copines cote coucou couleur cour courir courses court cousin cousine couverts cuisine cuisiner cuisines culture",
-                "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demenage demenagement demenager dernier derniere derriere desert dessert dessin deteste deuxieme devant diner dit dites divan dois doit dormir dors dort douche droit dur",
-                "ecole ecrire ecris ecrit eglise embrasse embrassons emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice explique",
-                "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo fruits",
-                "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit gros grosse grosses groupe guitare",
-                "ha hanoi hau haut heureuse heureux hier hiver ho hoi horaire hue huit",
+                "cahier canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaud chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copier copine copines cote coucou couleur cour courir cours courses court cousin cousine couverts covid cremaillere cuisine cuisiner cuisines culture",
+                "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demande demander demenage demenagement demenager dernier derniere derriere desert desole desolee dessert dessin deteste deuxieme devant devoir devoirs diner dit dites divan docteur dois doit dommage dormir dors dort dos douche droit dur",
+                "ecole ecrire ecris ecrit eglise embrasse embrassons emmenage emmenager emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice exercices explique",
+                "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier fievre film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo froid fruits",
+                "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit grippe gros grosse grosses groupe guitare",
+                "ha hanoi hau haut heureuse heureux hier hiver ho hoi hopital horaire hue huit",
                 "ici idee ile iles immense immeuble instant interessant interessante invitation invite invitee inviter invites invitons italien",
                 "jamais janvier japonais jardin jardins jaune jean jeu jeudi jeune jeunes jeux joli jolie jolies jolis joue jouer jouet jouons journal juillet juin jumeaux jusqu jusque",
                 "kilometre kilometres",
-                "lac lampe langue laver legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locaux logement loin lointain loisirs long louer lumiere lumineuse lumineux lundi lune lyon",
-                "magasins magnifique magnifiques maillot maintenant maman manque manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
-                "nage nageons nager nang natation nature neige nem nems neuve nha nice noir nom nombreux nord normal nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
+                "lac lampe langue laver lecon lecons legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locataire locaux logement loin lointain loisirs long loue louer louons lumiere lumineuse lumineux lundi lune lyon",
+                "magasins magnifique magnifiques maillot maintenant mal malade maman manque manquer manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais medecin medicament medicaments meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
+                "nage nageons nager nang natation nature neige nem nems neuve nez nha nice noir nom nombreux nord normal note notes nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
                 "occupe occupee ocean octobre oncle orange ordinateur ouest",
-                "papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pense penser perdu personne personnes peu peur peut peux pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
+                "page pages papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pends pense penser perdu personne personnes peu peur peut peux pharmacie pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
                 "quartier quelle quelles quelque quelques quitte",
-                "raconter randonnee rapide recette recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
-                "sable sac saigon saison salade sale salle salon sapa sauce sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
-                "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tout toute toutes trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
+                "raconter randonnee rapide rate rater recette recevoir recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
+                "sable sac saigon saison salade sale salle salon sante sapa sauce sens sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soigne soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
+                "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete the tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tousse tout toute toutes toux trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
                 "universite",
-                "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers voudrais voulez vrai vraiment vue",
+                "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers vomis voudrais voulez vrai vraiment vue",
                 "week weekend wifi",
                 "yeux",
                 "zoo"
               ]
             },
             "modelAnswers": [
-              "Bonjour Julien ! Je suis à Da Nang, au Vietnam, avec ma famille. Il fait très chaud et il y a du soleil. Le matin, je vais à la plage et je nage. Le soir, nous mangeons du poisson au restaurant. Je rentre à Paris dimanche. À lundi, au bureau ! Mai",
-              "Cher Julien, je passe mes vacances à Nice. Il ne fait pas froid, mais il pleut un peu. Je visite les musées et je fais du vélo avec mes enfants. L'après-midi, je bois un café devant la mer. Je reviens samedi prochain. Comment ça va au travail ? Amicalement, Duc"
+              "Bonjour Julien ! Aujourd'hui, je ne peux pas venir au cours de français. Je suis malade : j'ai mal à la tête et j'ai de la fièvre. Je reste au lit et je bois du thé. Qu'est-ce que nous avons comme devoirs ? Merci beaucoup et à lundi ! Mai",
+              "Salut Julien, ça va ? Moi, ça ne va pas bien. J'ai un gros rhume et j'ai mal à la gorge. Je ne vais pas en classe ce soir, je reste à la maison. Tu peux m'envoyer les exercices, s'il te plaît ? J'espère revenir mardi. Bonne soirée, Duc"
             ]
           },
           "objectiveTargets": [
@@ -8854,20 +9077,16 @@
           ],
           "lexemeRefs": [
             "fr:w:aller",
+            "fr:w:avoir",
             "fr:w:boire",
             "fr:w:bonjour",
-            "fr:w:bureau",
-            "fr:w:cafe",
-            "fr:w:dimanche",
             "fr:w:etre",
-            "fr:w:faire",
-            "fr:w:matin",
-            "fr:w:musee",
-            "fr:w:plage",
-            "fr:w:poisson",
-            "fr:w:restaurant",
-            "fr:w:samedi",
-            "fr:w:soir"
+            "fr:w:maison",
+            "fr:w:merci",
+            "fr:w:rester",
+            "fr:w:salut",
+            "fr:w:soir",
+            "fr:w:the"
           ]
         },
         {
@@ -8914,12 +9133,8 @@
               "gloss": "nước, quốc gia"
             },
             {
-              "surface": "travail",
-              "gloss": "công việc"
-            },
-            {
-              "surface": "étudiant",
-              "gloss": "sinh viên"
+              "surface": "faites des études",
+              "gloss": "đi học"
             },
             {
               "surface": "week-end",
@@ -8928,6 +9143,10 @@
             {
               "surface": "passe",
               "gloss": "ghé qua, chuyển sang"
+            },
+            {
+              "surface": "deuxième",
+              "gloss": "thứ hai (theo thứ tự)"
             },
             {
               "surface": "partie",
@@ -8999,6 +9218,10 @@
               "gloss": "ghé qua, chuyển sang"
             },
             {
+              "surface": "deuxième",
+              "gloss": "thứ hai (theo thứ tự)"
+            },
+            {
               "surface": "partie",
               "gloss": "phần"
             }
@@ -9056,8 +9279,8 @@
               "gloss": "thứ ba (theo thứ tự)"
             },
             {
-              "surface": "voiture",
-              "gloss": "ô tô"
+              "surface": "jardin",
+              "gloss": "khu vườn"
             },
             {
               "surface": "dernière",
@@ -9105,8 +9328,8 @@
               "gloss": "từ"
             },
             {
-              "surface": "tous",
-              "gloss": "tất cả"
+              "surface": "tous les soirs",
+              "gloss": "mỗi tối"
             },
             {
               "surface": "deuxième",
@@ -9129,8 +9352,24 @@
               "gloss": "thứ ba (theo thứ tự)"
             },
             {
-              "surface": "mari",
-              "gloss": "chồng"
+              "surface": "cuisine",
+              "gloss": "bếp, việc nấu ăn"
+            },
+            {
+              "surface": "vietnamienne",
+              "gloss": "Việt Nam"
+            },
+            {
+              "surface": "prépare",
+              "gloss": "nấu"
+            },
+            {
+              "surface": "souvent",
+              "gloss": "thường xuyên"
+            },
+            {
+              "surface": "soupe",
+              "gloss": "món canh, súp"
             },
             {
               "surface": "dernière",
@@ -9158,7 +9397,7 @@
           "exercise": {
             "type": "interactionScenario",
             "id": "fr-exx-delf_a1-a_p3_01",
-            "scenarioId": "fr.scenario.delf_a_cafe"
+            "scenarioId": "fr.scenario.delf_a_fleurs"
           },
           "objectiveTargets": [
             "fr.obj.interaction.practical_needs"
@@ -9166,40 +9405,36 @@
           "lexemeRefs": [],
           "glossary": [
             {
-              "surface": "désirez",
-              "gloss": "muốn"
+              "surface": "fleurs",
+              "gloss": "hoa"
             },
             {
-              "surface": "sur place",
-              "gloss": "tại chỗ"
+              "surface": "préférez",
+              "gloss": "thích hơn"
             },
             {
-              "surface": "à emporter",
-              "gloss": "mang đi"
+              "surface": "quelle",
+              "gloss": "nào"
             },
             {
-              "surface": "ici",
-              "gloss": "ở đây"
+              "surface": "couleur",
+              "gloss": "màu"
             },
             {
-              "surface": "sandwich",
-              "gloss": "bánh sandwich"
+              "surface": "bouquet",
+              "gloss": "bó hoa"
+            },
+            {
+              "surface": "autre chose",
+              "gloss": "thứ khác"
             },
             {
               "surface": "et avec ça",
               "gloss": "bạn cần gì nữa không"
             },
             {
-              "surface": "autre",
-              "gloss": "khác"
-            },
-            {
-              "surface": "chose",
-              "gloss": "đồ đạc, thứ"
-            },
-            {
-              "surface": "bon appétit",
-              "gloss": "chúc ngon miệng"
+              "surface": "en espèces",
+              "gloss": "bằng tiền mặt"
             }
           ]
         },
@@ -9211,7 +9446,7 @@
           "exercise": {
             "type": "interactionScenario",
             "id": "fr-exx-delf_a1-b_p3_01",
-            "scenarioId": "fr.scenario.delf_b_gare"
+            "scenarioId": "fr.scenario.delf_b_velos"
           },
           "objectiveTargets": [
             "fr.obj.interaction.practical_needs"
@@ -9219,36 +9454,52 @@
           "lexemeRefs": [],
           "glossary": [
             {
-              "surface": "quelle",
-              "gloss": "nào"
+              "surface": "peux",
+              "gloss": "có thể"
             },
             {
-              "surface": "aller simple",
-              "gloss": "một chiều"
+              "surface": "aider",
+              "gloss": "giúp"
             },
             {
-              "surface": "aller-retour",
-              "gloss": "khứ hồi"
+              "surface": "louer",
+              "gloss": "thuê"
             },
             {
-              "surface": "rentrez",
-              "gloss": "trở về"
+              "surface": "vélos",
+              "gloss": "xe đạp"
             },
             {
-              "surface": "partez",
-              "gloss": "khởi hành, đi"
-            },
-            {
-              "surface": "midi",
-              "gloss": "12 giờ trưa"
-            },
-            {
-              "surface": "partir",
-              "gloss": "khởi hành, đi"
+              "surface": "toute la journée",
+              "gloss": "cả ngày"
             },
             {
               "surface": "d'accord",
               "gloss": "được, đồng ý"
+            },
+            {
+              "surface": "venez",
+              "gloss": "đến"
+            },
+            {
+              "surface": "ouvrons",
+              "gloss": "mở cửa"
+            },
+            {
+              "surface": "pouvez",
+              "gloss": "có thể"
+            },
+            {
+              "surface": "venir",
+              "gloss": "đến"
+            },
+            {
+              "surface": "en espèces",
+              "gloss": "bằng tiền mặt"
+            },
+            {
+              "surface": "promenade",
+              "gloss": "chuyến dạo chơi"
             }
           ]
         }

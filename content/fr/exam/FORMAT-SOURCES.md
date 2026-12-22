@@ -17,7 +17,9 @@ HTTP 200; no page refused. "Read" means the full text was read on that date.
 | 4 | Manuel du candidat DELF A1 (PDF, 23 p.) | `/document/manuel-candidat-delf-a1` | Sèvres, Juillet 2026 | exercise by exercise description, points of the oral |
 | 5 | Sample 2, candidate paper (PDF) | `/document/delfa1toutpubliccandidatexemple2` | — | "format 1": item counts and points per exercise |
 | 6 | Sample 2, marker and invigilator papers | `/document/delfa1toutpubliccorrecteurexemple2`, `/document/delfa1toutpublicsurveillantexemple2` | — | points per answer; two listenings |
-| 7 | Sample 1, candidate paper (PDF) and its marker paper | `/document/delf-dalf-a1-tp-candidat-coll-sujet-demo` | — | "format 2", not reproduced |
+| 7 | Sample 1, candidate paper (PDF) | `/document/delf-dalf-a1-tp-candidat-coll-sujet-demo` | — | "format 2", not reproduced |
+| 7a | Sample 1, invigilator paper with the transcript of the recordings | `/document/delf-dalf-a1-tp-surveillant-sujet-demo` | — | read to keep our recordings away from it |
+| 7b | Sample 1, marker paper | `/document/delf-dalf-a1-tp-correcteur-sujet-demo` | — | how a form field is marked |
 | 8 | Individual test, candidate and examiner papers | `/document/delf-dalf-a1-tp-candidat-ind-sujet-demo`, `/document/delf-dalf-a1-tp-examinateur-sujet-demo0` | — | the three parts of the oral |
 | 9 | Marking grids | `/document/grille-pe-a1`, `/document/grille-po-a1` | — | criteria and points of writing and speaking |
 | 10 | Performance descriptors | `/document/descript-perf-pe-a1`, `/document/descript-perf-po-a1` | — | what the criteria mean |
@@ -59,7 +61,8 @@ HTTP 200; no page refused. "Read" means the full text was read on that date.
 ### Writing (documents 4, 5 and 9)
 
 - Exercise 1, a form: 10 points, one per right answer. Spelling is not counted
-  when the answer can be understood.
+  when the answer can be understood. The nationality may stand in either gender,
+  but the name of the country gets 0 (documents 6 and 7b).
 - Exercise 2, a message of at least 40 words: 15 points, five criteria of 3
   points each (task, coherence, sociolinguistic fit, vocabulary, grammar),
   marked 0, 0.5, 2 or 3. A text of 19 words or fewer gets 0.
@@ -82,14 +85,22 @@ HTTP 200; no page refused. "Read" means the full text was read on that date.
   answer is ticked. Format 2 asks for some short written answers and is not in
   the app.
 - **Length of each listening and reading text.** Only the 3-minute total of the
-  recordings is stated. Ours are 18 to 48 words per recording and 60 to 105 per
-  text.
+  recordings is stated. Ours are 17 to 46 words per recording and 56 to 98 per
+  text, counted as the exam counts words (between spaces).
 - **The upper limit of the message.** The documents give only the minimum of 40
   words; the app accepts up to 120 of its own units.
 - **The fields of the form.** They change with the paper. Ours are ten common
   ones, with every fact given in the situation text (the real form may ask for
   the candidate's own details).
-- **Topics.** Chosen by the course; none is taken from the official papers.
+- **Topics.** Chosen by the course and compared with the documents above. No
+  situation of ours repeats one of theirs: the four that came too close in the
+  first draft (a Saturday evening invitation by phone, a holiday message, a
+  café, a station ticket office) were replaced on 2026-12-22. What overlaps is
+  everyday ground that any A1 paper covers: the questions of the interview
+  (name, nationality, work, family, weekend), a train announcement, notices
+  with opening times, a home and a dinner. The flower shop and the bike hire
+  are not among the ten subjects of document 8, and none of our eight word
+  cards is on its sheet of cards.
 - **The points of one question** inside a reading exercise. The papers mix 1
   and 1.5 or 2 points; the app gives every question of an exercise the same
   share of that exercise's points.
@@ -107,13 +118,20 @@ HTTP 200; no page refused. "Read" means the full text was read on that date.
 - The app counts "j'ai" as two units, so its own limit of 40 can be reached
   slightly before 40 exam words. The instructions tell the learner to write 40
   words.
-- The app does not apply the "19 words or fewer gets 0" rule as such; a text
-  that short fails the app's length check.
+- The app applies the "19 words or fewer gets 0" rule, counting between spaces
+  as the exam does, and says so in the instruction (`noPointsBelowWords`).
+- Each field of the form is compared letter by letter, with common slips
+  accepted; the exam accepts any spelling that sounds right. As in the exam, a
+  country in the nationality field gets nothing.
 - Speaking is face to face in the exam. The app plays the examiner with
   recorded lines, uses 4 word cards where the exam has 6, gives one subject
   where the exam lets the candidate choose between two, and does not mark
-  pronunciation. The three parts weigh the same, because 13 of the 25 official
-  points are given across the parts.
+  pronunciation, grammar or politeness. The three parts weigh the same, because
+  13 of the 25 official points are given across the parts.
+- Each speaking part is shared out over its turns: a turn answered at the first
+  try earns its share, a turn understood only after the examiner has rephrased
+  earns nothing, and after two misses the examiner goes on
+  (`pointsPerTurn`). The exam marks the part as a whole.
 - Pictures are emoji with a Vietnamese or English word.
 
 `checkedAgainstOfficialGuide: true` in `content/fr/exam/delf-a1.json` stands for

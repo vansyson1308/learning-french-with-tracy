@@ -117,7 +117,7 @@ const written = (form: string, at: number) => {
 const message = (form: string, text: string) => {
   const { exercise, points } = written(form, 1);
   const evaluation = evaluateWrittenAnswer(exercise, { written: true, kind: "text", text }, "fr-vi")!;
-  return { verdict: evaluation.verdict, missing: evaluation.missingSlots.map((s) => s.id), share: evaluation.knownShare, points: messagePoints(evaluation, points as MessagePointsSpec)?.points ?? null };
+  return { verdict: evaluation.verdict, missing: evaluation.missingSlots.map((s) => s.id), share: evaluation.knownShare, points: messagePoints(evaluation, points as MessagePointsSpec, text)?.points ?? null };
 };
 
 const GOOD_A = [
@@ -127,10 +127,10 @@ const GOOD_A = [
   "Bonsoir Camille, je t'invite à dîner chez moi samedi. J'ai un nouvel appartement, c'est super ! Il y a deux chambres, un salon et une terrasse. La gare est à côté, tu peux prendre le train. N'apporte rien, j'ai tout. À samedi, ton ami Nam",
 ];
 const GOOD_B = [
-  "Salut Julien, ça va ? Je suis en vacances à Hoi An avec mon mari. Il fait beau et chaud, 32 degrés ! Tous les jours, on se promène dans la vieille ville et on mange des spécialités délicieuses. Je reviens au bureau le 5 août. Bonne semaine, Mai",
-  "Bonjour Julien, je t'écris de Marseille. Le temps est magnifique, mais il y a du vent. Le matin, je dors beaucoup et l'après-midi je nage dans la mer. Hier, j'ai visité un musée intéressant. Et toi, tu travailles ? Nous rentrons mardi prochain. À bientôt, Tuan",
-  "Cher Julien, comment allez-vous ? Nous sommes à la montagne, près de Sapa. Il ne fait pas chaud et il pleut souvent. Je fais des randonnées, je lis des romans et je prends des photos. C'est très beau ici. Je serai à Paris lundi matin. Bien cordialement, Hoa",
-  "Coucou Julien ! Nous passons une semaine à Nice, chez ma sœur. Aujourd'hui il fait froid, il n'y a pas de soleil. Je bois du café et je joue avec les enfants. Demain, on visite le marché aux fleurs. Mon train est dimanche soir. Bises et à lundi ! Linh",
+  "Salut Julien, je suis désolée mais je ne viens pas au cours aujourd'hui. J'ai la grippe et je dors beaucoup. J'ai très chaud et je tousse. Est-ce que tu peux me donner les devoirs pour lundi ? Merci d'avance et bonne journée ! Lan",
+  "Cher Julien, ce matin je suis malade et je reste à la maison. J'ai mal au ventre et je ne mange pas. Le médecin vient cet après-midi. Quels exercices est-ce qu'il faut faire ? Tu peux m'appeler ce soir ? Merci, à demain ! Minh",
+  "Bonjour Julien, comment allez-vous ? Moi, je ne me sens pas bien et j'ai de la fièvre. Je ne serai pas en classe demain. Pouvez-vous m'envoyer les devoirs, s'il vous plaît ? Je voudrais les faire à la maison, au lit. Merci beaucoup et à la semaine prochaine. Cordialement, Hoa Pham",
+  "Coucou Julien ! Je ne peux pas aller en classe ce matin. J'ai mal aux dents et je suis très fatigué. Qu'est-ce que je dois faire à la maison pour la semaine prochaine ? Envoie-moi un message, s'il te plaît. Bises et à bientôt, Nam",
 ];
 
 describe("exercise 2, the message: what learners really write", () => {
@@ -146,14 +146,14 @@ describe("exercise 2, the message: what learners really write", () => {
     const noInvite = "Salut Camille ! Comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est petit mais très calme. Il y a une chambre, une cuisine et un beau balcon. Il est à côté du parc et de la gare. Le quartier est très joli et mes voisins sont gentils. À bientôt ! Mai";
     expect(message("a", noInvite)).toMatchObject({ verdict: "does_not_meet_rubric", missing: ["invite"] });
     expect(message("a", noInvite).points!).toBeLessThan(15);
-    const noReturn = "Bonjour Julien ! Je suis à Da Nang, au Vietnam, avec ma famille. Il fait très chaud et il y a du soleil. Le matin, je vais à la plage et je nage. Le soir, nous mangeons du poisson au restaurant. C'est très bon et ce n'est pas cher. À bientôt ! Mai";
-    expect(message("b", noReturn)).toMatchObject({ verdict: "does_not_meet_rubric", missing: ["return"] });
+    const noHomework = "Salut Julien, ça va ? Aujourd'hui, je suis malade et j'ai de la fièvre. Je ne peux pas venir au cours de français. Je reste au lit et je bois du thé. Je regarde des films et je lis un livre. À bientôt et bonne journée ! Mai";
+    expect(message("b", noHomework)).toMatchObject({ verdict: "does_not_meet_rubric", missing: ["homework"] });
     const noGreeting = "J'ai un nouvel appartement à Lyon. Il est petit mais très calme. Il y a une chambre, une cuisine et un beau balcon. Il est à côté du parc. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien avec du riz et du poulet pour toi.";
     expect(message("a", noGreeting).missing).toEqual(["greeting", "closing"]);
   });
 
   test("too short, off the subject, and not French", () => {
-    expect(message("a", "Salut Camille ! J'ai un nouvel appartement. Il est grand. Viens dîner samedi. Bises")).toMatchObject({ verdict: "does_not_meet_rubric", missing: [] });
+    expect(message("a", "Salut Camille ! J'ai un nouvel appartement. Il est grand. Viens dîner samedi. Bises")).toMatchObject({ verdict: "does_not_meet_rubric", missing: [], points: 0 });
     const other = "Bonjour Camille, je travaille beaucoup cette semaine. Le matin, je prends le bus et je bois un café au bureau. Le midi, je mange avec mes collègues. Le soir, je regarde des films et je lis. Je suis fatigué mais content de mon travail. Bonne journée, Minh";
     expect(message("a", other).missing).toEqual(expect.arrayContaining(["home", "invite"]));
     expect(message("a", other).points!).toBeLessThanOrEqual(9);
@@ -216,21 +216,21 @@ const SPOKEN: [string, number, string[], string[]][] = [
   ["b_entretien", 3, ["je parle vietnamien et un peu anglais", "vietnamien et français", "je parle bien anglais"], ["oui", "j'habite à Lyon", "deux"]],
   ["a_echange", 0, ["vous avez des enfants", "est-ce que vous avez des enfants ?", "combien d'enfants avez-vous", "vous avez combien d'enfants", "vos enfants ont quel âge", "comment s'appelle votre fils"], ["j'ai deux enfants", "enfants", "vous aimez le café"]],
   ["a_echange", 1, ["vous faites du sport", "quel sport aimez-vous", "est-ce que vous jouez au tennis", "quel est votre sport préféré"], ["j'aime le sport", "sport", "vous avez un chat"]],
-  ["a_echange", 2, ["vous avez une voiture", "quelle est la couleur de votre voiture", "est-ce que vous venez en voiture"], ["ma voiture est rouge", "voiture", "vous aimez le café"]],
+  ["a_echange", 2, ["vous avez une maison", "quelle est la couleur de votre maison", "est-ce que vous habitez dans un appartement"], ["ma maison est grande", "maison", "vous aimez le café"]],
   ["a_echange", 3, ["qu'est-ce que vous mangez au petit déjeuner", "à quelle heure est votre petit déjeuner", "vous buvez du café le matin", "vous prenez le petit-déjeuner à la maison", "que mangez-vous le matin"], ["je mange du pain", "petit déjeuner", "vous aimez le sport"]],
   ["b_echange", 0, ["vous aimez la musique", "quelle musique écoutez-vous", "est-ce que vous écoutez de la musique", "quel est votre chanteur préféré", "vous jouez du piano"], ["j'aime la musique", "musique", "vous avez une voiture"]],
   ["b_echange", 1, ["vous avez un animal", "est-ce que vous avez un chien", "quels animaux aimez-vous", "vous aimez les chats"], ["j'ai un chien", "animal"]],
-  ["b_echange", 2, ["vous allez au restaurant le week-end", "quel est votre restaurant préféré", "est-ce que vous aimez manger au restaurant", "quel est votre plat préféré"], ["je vais au restaurant", "restaurant"]],
+  ["b_echange", 2, ["vous aimez faire la cuisine", "quel est votre plat préféré", "est-ce que vous aimez manger au restaurant", "qui fait la cuisine à la maison"], ["je fais la cuisine", "cuisine"]],
   ["b_echange", 3, ["vous allez où en vacances", "où partez-vous en vacances", "est-ce que vous aimez voyager", "quand sont vos vacances"], ["je suis en vacances", "vacances"]],
-  ["a_cafe", 0, ["bonjour un café et un sandwich s'il vous plaît", "je voudrais un sandwich au poulet et un café", "je prends un café et un sandwich", "bonjour monsieur je vais prendre un café avec un sandwich"], ["un café", "bonjour", "un thé et un sandwich"]],
-  ["a_cafe", 1, ["sur place", "sur place s'il vous plaît", "je mange ici", "ici merci"], ["à emporter", "à emporter s'il vous plaît", "oui"]],
-  ["a_cafe", 2, ["c'est combien", "non merci ça fait combien", "c'est tout, combien je vous dois", "l'addition s'il vous plaît", "ça coûte combien", "quel est le prix"], ["non merci", "un café", "oui"]],
-  ["a_cafe", 3, ["voilà", "tenez", "voilà dix euros", "voici dix euros merci", "voilà 10 euros"], ["au revoir", "bonjour", "neuf"]],
-  ["b_gare", 0, ["bonjour je voudrais un billet pour Lyon demain s'il vous plaît", "un billet pour Lyon pour demain", "je veux aller à Lyon demain", "demain je vais à Lyon"], ["un billet pour Lyon", "un billet pour Lille demain", "bonjour"]],
-  ["b_gare", 1, ["aller-retour", "un aller-retour s'il vous plaît", "aller et retour", "je voudrais un aller retour"], ["aller simple", "un aller simple s'il vous plaît", "oui"]],
-  ["b_gare", 2, ["le matin", "le matin s'il vous plaît", "je préfère partir le matin", "à neuf heures du matin", "le matin, pas l'après-midi"], ["l'après-midi", "le soir", "oui"]],
-  ["b_gare", 3, ["d'accord c'est combien", "oui ça coûte combien", "très bien quel est le prix du billet", "oui combien coûte le billet"], ["oui", "d'accord", "à huit heures"]],
-  ["b_gare", 4, ["par carte", "je paie par carte s'il vous plaît", "avec ma carte bancaire", "voilà ma carte", "je voudrais payer par carte"], ["en espèces", "voilà soixante-quatre euros", "oui"]],
+  ["a_fleurs", 0, ["bonjour je voudrais un bouquet s'il vous plaît", "je cherche des fleurs pour ma mère", "des roses s'il vous plaît", "vous avez des fleurs"], ["bonjour", "un café", "oui"]],
+  ["a_fleurs", 1, ["jaune", "les jaunes s'il vous plaît", "je préfère le jaune", "les jaunes, pas les rouges"], ["rouge", "les rouges s'il vous plaît", "oui"]],
+  ["a_fleurs", 2, ["c'est combien", "non merci ça fait combien", "c'est tout, combien je vous dois", "je voudrais payer s'il vous plaît", "ça coûte combien", "quel est le prix"], ["non merci", "combien de fleurs", "le prix est bon", "oui"]],
+  ["a_fleurs", 3, ["par carte", "je paie par carte s'il vous plaît", "avec ma carte bancaire", "voilà ma carte", "je voudrais payer par carte"], ["en espèces", "voilà dix-huit euros", "je voudrais une carte postale", "oui"]],
+  ["b_velos", 0, ["bonjour je voudrais louer deux vélos s'il vous plaît", "deux vélos s'il vous plaît", "je voudrais 2 vélos", "on voudrait deux vélos"], ["un vélo", "bonjour", "deux billets"]],
+  ["b_velos", 1, ["toute la journée", "pour la journée s'il vous plaît", "une journée", "pour un jour"], ["une heure", "une demi-journée", "oui"]],
+  ["b_velos", 2, ["samedi", "samedi matin", "je viens samedi", "samedi, pas dimanche"], ["dimanche", "demain", "oui"]],
+  ["b_velos", 3, ["d'accord c'est combien", "oui ça coûte combien", "très bien quel est le prix", "parfait quel est le tarif"], ["oui", "d'accord", "combien de temps"]],
+  ["b_velos", 4, ["en espèces", "je paie en liquide s'il vous plaît", "voilà trente euros", "tenez"], ["par carte", "voilà ma carte", "oui"]],
 ];
 
 describe("speaking: what the app hears", () => {
@@ -246,6 +246,31 @@ describe("speaking: what the app hears", () => {
       expect(wrong.filter((w) => hears(id, turn, w))).toEqual([]);
     });
   }
+});
+
+describe("a turn the app does not understand", () => {
+  test("costs its share only: after the second miss the examiner goes on to the next question", () => {
+    expect(track.sections.find((s) => s.id === "speaking")!.tasks.every((t) => t.pointsPerTurn === true)).toBe(true);
+    for (const s of scenarios.values()) {
+      if (!s.id.startsWith("fr.scenario.delf_")) continue;
+      const nodes = s.nodes as unknown as Record<string, { noMatchNext: string; scored: boolean; next: string }>;
+      const turns = Object.keys(nodes).filter((n) => /^l\d+$/.test(n)).length;
+      for (let i = 0; i < turns; i++) {
+        expect([nodes[`l${i}`].noMatchNext, nodes[`r${i}`].next, nodes[`l${i}`].scored, nodes[`l${i}b`].scored]).toEqual([`r${i}`, `l${i}b`, true, false]);
+        expect(nodes[`l${i}b`].noMatchNext).toBe(i + 1 < turns ? `p${i + 1}` : "t_miss");
+      }
+    }
+  });
+  test("pointsPerTurn belongs to a conversation, noPointsBelowWords to a message with points", () => {
+    const wrong = structuredClone(track);
+    wrong.sections.find((s) => s.id === "reading")!.tasks[0].pointsPerTurn = true;
+    wrong.sections.find((s) => s.id === "writing")!.tasks[0].noPointsBelowWords = 20;
+    const none = new Map();
+    const refs = { objectiveIds: new Set<string>(), readings: none, clips: none, speechIds: new Set<string>(), writingIds: new Set<string>(), scenarioIds: new Set<string>() };
+    const errors = validateExamTrackData({ track: wrong, lang: "fr", pack: loadPacks().find((p) => p.courseId === "fr-vi")!.pack, refs, nativeCodes: ["vi", "en"] }).errors.join("\n");
+    expect(errors).toContain("reading/t1: pointsPerTurn needs a conversation task");
+    expect(errors).toContain("writing/t1: noPointsBelowWords needs a short_text task with points");
+  });
 });
 
 describe("scoring of a mock", () => {
@@ -266,6 +291,10 @@ describe("scoring of a mock", () => {
   test("a form with 8 of 10 fields and a full message gives 23 of 25", () => {
     const [sheet, text] = idsOf("writing");
     expect(sit((id) => id !== sheet, { [sheet]: 0.8, [text]: 1 }).sections.find((s) => s.id === "writing")!.points).toBe(23);
+  });
+  test("one missed turn in each conversation leaves the speaking part near 19 of 25, not at 0", () => {
+    const speaking = idsOf("speaking");
+    expect(sit((id) => !speaking.includes(id), Object.fromEntries(speaking.map((id) => [id, 0.75]))).sections.find((s) => s.id === "speaking")!.points).toBe(18.8);
   });
   test("without the speaking part there is no estimate", () => {
     const ids = form.itemIds.filter((id) => !idsOf("speaking").includes(id));

@@ -17,18 +17,42 @@ rendez-vous | cuộc hẹn | appointment, meeting time
 tout le monde | mọi người | everyone
 en espèces | bằng tiền mặt | in cash
 à moitié prix | giảm nửa giá | half price
-sur place | tại chỗ | here, to eat in
-à emporter | mang đi | to take away
-aller-retour | khứ hồi | return (ticket)
-aller simple | một chiều | one-way (ticket)
 s'il pleut | nếu trời mưa | if it rains
 avez-vous mal/j'ai mal | bị đau | to be in pain
 course à pied | cuộc chạy bộ | running race
 il faut | cần có | is needed
-bon appétit | chúc ngon miệng | enjoy your meal
 d'abord | trước tiên | first
 d'accord | được, đồng ý | OK
 week-end | cuối tuần | weekend
+l'après-midi/après-midi | buổi chiều | afternoon
+ici le garage | đây là xưởng xe (khi gọi điện) | this is the garage (on the phone)
+ici l'hôtel | đây là khách sạn (khi gọi điện) | this is the hotel (on the phone)
+autre chose | thứ khác | something else
+tous les soirs | mỗi tối | every evening
+baignade interdite | cấm bơi | no swimming
+a lieu | diễn ra | takes place
+faites des études | đi học | study, be a student
+parc à chiens | khu dành cho chó | dog park
+affaires | đồ đạc | belongings
+aider | giúp | to help
+bouquet | bó hoa | bouquet
+colis | gói hàng | parcel
+couleur | màu | colour
+gâteau | bánh ngọt | cake
+livreur | người giao hàng | delivery man
+montent | lên (tàu) | get on
+ouvrons | mở cửa | open
+partira | sẽ khởi hành | will leave
+promenade | chuyến dạo chơi | ride, walk
+préférez | thích hơn | prefer
+prépare | nấu | make, prepare
+réouverture | mở cửa lại | reopening
+salon de coiffure | tiệm cắt tóc | hairdresser's
+soupe | món canh, súp | soup
+toute la journée | cả ngày | the whole day
+viens | đến | to come
+voyageurs | hành khách | passengers
+première voiture | toa đầu tiên | first coach
 et avec ça | bạn cần gì nữa không | anything else
 asseyez-vous | mời ngồi | sit down
 vous appelez-vous/s'appelle | tên là | to be called
@@ -39,7 +63,6 @@ apporter/apportez | mang đến | to bring
 bonnes vacances | chúc kỳ nghỉ vui vẻ | enjoy your holiday
 vacances | kỳ nghỉ | holidays
 boulangerie | tiệm bánh mì | bakery
-coiffeur | thợ cắt tóc | hairdresser
 dernière | cuối cùng | last
 derrière | phía sau | behind
 deuxième | thứ hai (theo thứ tự) | second
@@ -56,7 +79,6 @@ pharmacie | hiệu thuốc | pharmacy
 poste | bưu điện | post office
 pouvez/peut/peux | có thể | can
 pouvez-vous | bạn có thể … không | can you
-répondez | trả lời | answer
 visite/visitons | thăm, chuyến thăm | visit
 achats | đồ đã mua | purchases
 adresse | địa chỉ | address
@@ -73,12 +95,8 @@ arrêt | trạm dừng | stop
 autres/autre | khác | other
 avenue | đại lộ | avenue
 avion | máy bay | plane
-baguettes | bánh mì dài | baguettes
-bar | quầy bán đồ ăn uống | bar
 en bas de | ở dưới, tầng trệt của | at the bottom of
-bientôt | sớm | soon
 bleue | màu xanh dương | blue
-boissons | đồ uống | drinks
 bouche | miệng | mouth
 bouteille | chai | bottle
 caisses | quầy thu ngân | tills
@@ -87,7 +105,6 @@ chambre | phòng ngủ | bedroom
 chaque | mỗi | each
 chaussures | giày | shoes
 chemise | áo sơ mi | shirt
-choses/chose | đồ đạc, thứ | things
 classe | lớp học | class
 clé/clés | chìa khoá | key
 code | mã số | code
@@ -102,13 +119,10 @@ croissants | bánh sừng bò | croissants
 cuisine | bếp, việc nấu ăn | kitchen, cooking
 depuis | từ (khi) | since, for
 descends | xuống | get off
-dessert | món tráng miệng | dessert
 devant | phía trước | in front of
 donner/donne | cho | to give
 dit | nói | says
 déjeuner | bữa trưa | lunch
-déjà | đã … rồi | already
-désirez | muốn | would like
 enfants | trẻ em, con cái | children
 ensemble | cùng nhau | together
 entre | giữa | between
@@ -124,7 +138,6 @@ frigo | tủ lạnh | fridge
 frères | anh em trai | brothers
 sœurs | chị em gái | sisters
 fumez | hút thuốc | smoke
-garage | xưởng sửa xe | garage
 gens | mọi người, người ta | people
 gorge | cổ họng | throat
 gratuit/gratuits | miễn phí | free
@@ -144,8 +157,7 @@ lac | hồ | lake
 langues | ngôn ngữ | languages
 louer | thuê | to rent
 lunettes | kính | glasses
-malade | ốm | ill
-mari | chồng | husband
+malade/malades | ốm | ill
 match | trận đấu | match
 menthe | bạc hà | mint
 mer | biển | sea
@@ -154,7 +166,6 @@ mille | nghìn | thousand
 mot/mots | từ | word
 médicament | thuốc | medicine
 même | thậm chí | even
-nager | bơi | to swim
 nationalité | quốc tịch | nationality
 noir | đen | black
 nom | họ, tên | name
@@ -165,8 +176,7 @@ pantalon | quần dài | trousers
 paquet | gói hàng | parcel
 parapluie | ô, dù | umbrella
 parents | bố mẹ | parents
-partez/partir | khởi hành, đi | to leave
-partie | phần | part
+partie/parties | phần | part
 passe/passer | ghé qua, chuyển sang | to come by, to move on
 pause | giờ nghỉ | break
 pays | nước, quốc gia | country
@@ -185,7 +195,6 @@ repas | bữa ăn | meal
 romans | tiểu thuyết | novels
 sac | túi | bag
 salades | rau xà lách | lettuces
-sandwich/sandwichs | bánh sandwich | sandwich
 seul | một mình | alone
 seulement | chỉ | only
 soirée | buổi tối | evening
@@ -194,7 +203,6 @@ souvent | thường xuyên | often
 si | nếu | if
 sport | thể thao | sport
 surtout | chủ yếu là | mostly
-tarte | bánh tạc | tart
 toilettes | nhà vệ sinh | toilets
 toit | mái nhà | roof
 tomates | cà chua | tomatoes
@@ -207,7 +215,8 @@ tête | đầu | head
 venez/venir | đến | to come
 vente | buổi bán | sale
 verte | xanh lá cây | green
-vietnamien | tiếng Việt | Vietnamese
+vietnamien | tiếng Việt | Vietnamese (language)
+vietnamienne | Việt Nam | Vietnamese
 vieux | già | old
 village/villages | làng | village
 voir | xem, nhìn | to see
@@ -231,9 +240,10 @@ for line in ROWS.strip().splitlines():
         GLOSS[form] = (vi, en)
         WORD_OF[form] = forms
 
-NAMES = set("Claire Dupuis Félix Girard Haddad Hoa Isabelle Jean Julie Karim Lilas Lille Marc Marseille Martin Martine Minh Minou Morel Nantes Paix Pham Port Saisons Sophie Thomas Tran Vannes Vietnam Fleurs Centre Mer Le er".split())
+NAMES = set("Claire Dupuis Félix Girard Haddad Hoa Isabelle Jean Julie Karim Lilas Lille Linh Léo Emma Sylvie Marc Marseille Martin Martine Minh Minou Morel Nantes Paix Pham Port Saisons Sophie Thomas Tran Vannes Vietnam Fleurs Centre Mer Le er".split())
 
 KNOWN_A1 = """
+absent absente absence achete achetee angine cahier chaud copier cours covid demande demander desole desolee devoir devoirs docteur dommage dos emmenage emmenager exercices fievre froid grippe hopital immeuble lecon lecons lit loue louons mal malade manquer medecin medicament medicaments nez note notes page pages pharmacie rate rater repos sante sens soigne temperature the tousse toux ventre vomis attend attendons recevoir accueillir cremaillere pends locataire trouve
 abord accord achat acteur adresse adorable adore adorer adorent affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amuse amusant an ancien anglais animal animaux anniversaire ans aout appareil appart appartement appelle appeler appelons
 apporte apporter apprends apprendre appartements arbre arbres armoire arriver arrives arrivons ascenseur assiette attends autre autres autobus avion avril baigne baigner bain balcon bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes bouteille boulangerie boulot bronzer bronze
 canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaude chaudes chaussures chemise cher chere chers cherche cheri chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues commence commencer comme comprends compris concert connais connaitre content contente continue copain copains copine copines cote couleur coucou cour courir courses court cousin cousine couverts

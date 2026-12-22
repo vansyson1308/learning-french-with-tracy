@@ -706,7 +706,7 @@
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "Bonjour Monsieur Le,"
+          "text": "Bonjour Monsieur Tran,"
         },
         {
           "kind": "paragraph",
@@ -718,7 +718,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "Madame Girard, votre voisine"
+          "text": "Sylvie Girard, votre voisine"
         }
       ],
       "objectiveRefs": [
@@ -738,8 +738,7 @@
         "fr:w:fermer",
         "fr:w:aimer",
         "fr:w:dimanche",
-        "fr:w:merci",
-        "fr:w:madame"
+        "fr:w:merci"
       ],
       "supportGlossary": [
         {
@@ -939,7 +938,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "21 h : concert sur la place. S'il pleut, le concert est dans l'école."
+          "text": "21 h : concert sur la place. S'il pleut, le concert a lieu dans l'école."
         }
       ],
       "objectiveRefs": [
@@ -951,8 +950,7 @@
         "fr:w:cafe",
         "fr:w:depart",
         "fr:w:prix",
-        "fr:w:place",
-        "fr:w:etre"
+        "fr:w:place"
       ],
       "supportGlossary": [
         {
@@ -1038,6 +1036,10 @@
         {
           "surface": "s'il pleut",
           "gloss": "if it rains"
+        },
+        {
+          "surface": "a lieu",
+          "gloss": "takes place"
         }
       ],
       "sourceRef": "original-project",
@@ -1219,7 +1221,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "Si vous êtes malade, écrivez-moi jeudi soir."
+          "text": "Si vous êtes malades, écrivez-moi jeudi soir."
         },
         {
           "kind": "paragraph",
@@ -1294,7 +1296,7 @@
           "gloss": "if"
         },
         {
-          "surface": "malade",
+          "surface": "malades",
           "gloss": "ill"
         },
         {
@@ -1339,7 +1341,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "Au centre du parc : le lac. Il est interdit de nager."
+          "text": "Au centre du parc : le lac. Baignade interdite."
         },
         {
           "kind": "paragraph",
@@ -1347,7 +1349,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "À côté du café : le jardin des chiens. Dans les autres jardins, les chiens sont interdits."
+          "text": "À côté du café : le parc à chiens. Dans les autres parties du parc, les chiens sont interdits."
         }
       ],
       "objectiveRefs": [
@@ -1359,10 +1361,10 @@
         "fr:w:droite",
         "fr:w:heure",
         "fr:w:gauche",
-        "fr:w:etre",
         "fr:w:cafe",
         "fr:w:ouvert",
-        "fr:w:chien"
+        "fr:w:chien",
+        "fr:w:etre"
       ],
       "supportGlossary": [
         {
@@ -1406,12 +1408,8 @@
           "gloss": "lake"
         },
         {
-          "surface": "interdit",
-          "gloss": "not allowed"
-        },
-        {
-          "surface": "nager",
-          "gloss": "to swim"
+          "surface": "baignade interdite",
+          "gloss": "no swimming"
         },
         {
           "surface": "derrière",
@@ -1422,16 +1420,16 @@
           "gloss": "next to"
         },
         {
-          "surface": "jardin",
-          "gloss": "garden"
+          "surface": "parc à chiens",
+          "gloss": "dog park"
         },
         {
           "surface": "autres",
           "gloss": "other"
         },
         {
-          "surface": "jardins",
-          "gloss": "garden"
+          "surface": "parties",
+          "gloss": "part"
         },
         {
           "surface": "interdits",
@@ -1451,7 +1449,7 @@
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "Boulangerie Dupuis : fermée du 1er au 20 août. Ouverte le 21 août à 7 h."
+          "text": "Boulangerie Dupuis : fermée du 1er au 20 août. Réouverture le 21 août à 7 h."
         },
         {
           "kind": "paragraph",
@@ -1459,11 +1457,11 @@
         },
         {
           "kind": "paragraph",
-          "text": "Coiffeur Jean : l'après-midi, sans rendez-vous. Fermé le lundi."
+          "text": "Salon de coiffure Jean : l'après-midi, sans rendez-vous. Fermé le lundi."
         },
         {
           "kind": "paragraph",
-          "text": "Poste : en août, ouverte seulement le matin."
+          "text": "La Poste : en août, ouverte seulement le matin."
         },
         {
           "kind": "paragraph",
@@ -1492,6 +1490,10 @@
           "gloss": "bakery"
         },
         {
+          "surface": "réouverture",
+          "gloss": "reopening"
+        },
+        {
           "surface": "pharmacie",
           "gloss": "pharmacy"
         },
@@ -1504,8 +1506,12 @@
           "gloss": "midday"
         },
         {
-          "surface": "coiffeur",
-          "gloss": "hairdresser"
+          "surface": "salon de coiffure",
+          "gloss": "hairdresser's"
+        },
+        {
+          "surface": "l'après-midi",
+          "gloss": "afternoon"
         },
         {
           "surface": "rendez-vous",

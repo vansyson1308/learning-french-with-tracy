@@ -9,7 +9,7 @@
       "level": "A1",
       "glossaryAfterAnswer": true,
       "title": "DELF A1 practice",
-      "description": "Practise the public format of the DELF A1 tout public (France Éducation international): listening, reading, writing and speaking, with the exam's exercises, timing and scoring. Two paper formats are in use; this is the one where every listening and reading answer is ticked. The questions are in your language; in the real exam they are in French. Writing: the app compares each field of the form, and checks that the message has its points, a greeting, a closing and the length; it cannot mark grammar. Speaking: the app plays the examiner and looks for the words an answer needs; it does not mark pronunciation or grammar. The course teaches 126 words, so the papers use many words beyond it; their meaning appears after you answer. Every question is original to this course, never a real exam item.",
+      "description": "Practise the public format of the DELF A1 tout public (France Éducation international): listening, reading, writing and speaking, with the exam's exercises, timing and points per part; Writing and Speaking are marked differently. Two paper formats are in use; this is the one where every listening and reading answer is ticked. The questions are in your language; in the real exam they are in French. Writing: the app compares each field of the form, and checks that the message has its points, a greeting, a closing and the length; a message of fewer than 20 words earns 0, as in the real exam; it cannot mark grammar. Speaking: the app plays the examiner and looks for the words an answer needs; the three parts weigh the same, and each is shared out over the turns you answer at the first try; it does not mark pronunciation or grammar, and a real examiner does. The course teaches 126 words, so the papers use many words beyond it; their meaning appears after you answer. Every question is original to this course, never a real exam item.",
       "formatSource": {
         "publisher": "France Éducation international",
         "references": [
@@ -31,6 +31,16 @@
           {
             "url": "https://www.france-education-international.fr/document/delf-dalf-a1-tp-candidat-ind-sujet-demo",
             "title": "France Éducation international — Exemple de sujet DELF A1 tout public, épreuve individuelle",
+            "retrieved": "2026-12-22"
+          },
+          {
+            "url": "https://www.france-education-international.fr/document/delf-dalf-a1-tp-surveillant-sujet-demo",
+            "title": "France Éducation international — Exemple de sujet DELF A1 tout public (exemple 1), document du surveillant",
+            "retrieved": "2026-12-22"
+          },
+          {
+            "url": "https://www.france-education-international.fr/document/delf-dalf-a1-tp-correcteur-sujet-demo",
+            "title": "France Éducation international — Exemple de sujet DELF A1 tout public (exemple 1), document du correcteur",
             "retrieved": "2026-12-22"
           },
           {
@@ -161,10 +171,11 @@
             {
               "id": "t2",
               "title": "Exercise 2 — Write a message",
-              "instruction": "Write a message of at least 40 words. The points are an estimate: the app checks the points of the task, the greeting, the closing and the length, not the grammar.",
+              "instruction": "Write a message of at least 40 words; fewer than 20 words earn 0. The points are an estimate: the app checks the points of the task, the greeting, the closing and the length, not the grammar.",
               "format": "short_text",
               "itemsPerForm": 1,
-              "points": 15
+              "points": 15,
+              "noPointsBelowWords": 20
             }
           ]
         },
@@ -186,7 +197,8 @@
               "speakingMinutes": {
                 "min": 1,
                 "max": 1.5
-              }
+              },
+              "pointsPerTurn": true
             },
             {
               "id": "t2",
@@ -197,18 +209,20 @@
               "speakingMinutes": {
                 "min": 1.5,
                 "max": 2
-              }
+              },
+              "pointsPerTurn": true
             },
             {
               "id": "t3",
               "title": "Part 3 — Role play",
-              "instruction": "Buy or order something, ask the price and pay. (In the real exam you choose one of two situations.)",
+              "instruction": "Buy or hire something, ask the price and pay. (In the real exam you choose one of two situations.)",
               "format": "conversation",
               "itemsPerForm": 1,
               "speakingMinutes": {
                 "min": 1.5,
                 "max": 2
-              }
+              },
+              "pointsPerTurn": true
             }
           ]
         }
@@ -250,7 +264,7 @@
             "id": "ready_estimate",
             "minGroupShare": 0.6,
             "label": "Estimated readiness: good",
-            "message": "In this mock every part has at least 15 of 25 points, comfortably above the format's thresholds. This is an estimated readiness from the course's practice, not a real exam score."
+            "message": "In this mock every part has at least 15 of 25 points, above the exam's minimum. This is an estimated readiness from the course's practice, not a real exam score."
           },
           {
             "id": "getting_close",
@@ -296,12 +310,13 @@
             "fr.obj.listening.short_info"
           ],
           "lexemeRefs": [
-            "fr:w:avoir",
+            "fr:w:attendre",
             "fr:w:bonjour",
             "fr:w:etre",
-            "fr:w:faire",
             "fr:w:heure",
-            "fr:w:samedi",
+            "fr:w:journee",
+            "fr:w:merci",
+            "fr:w:prendre",
             "fr:w:soir"
           ],
           "glossary": [
@@ -310,52 +325,48 @@
               "gloss": "neighbour"
             },
             {
-              "surface": "fête",
-              "gloss": "party, festival"
+              "surface": "jeudi",
+              "gloss": "Thursday"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "colis",
+              "gloss": "parcel"
             },
             {
-              "surface": "immeuble",
-              "gloss": "building"
+              "surface": "travail",
+              "gloss": "work"
             },
             {
-              "surface": "commence",
-              "gloss": "to start"
-            },
-            {
-              "surface": "déjà",
-              "gloss": "already"
-            },
-            {
-              "surface": "boissons",
-              "gloss": "drinks"
+              "surface": "toute la journée",
+              "gloss": "the whole day"
             },
             {
               "surface": "pouvez",
               "gloss": "can"
             },
             {
-              "surface": "apporter",
-              "gloss": "to bring"
+              "surface": "livreur",
+              "gloss": "delivery man"
             },
             {
-              "surface": "dessert",
-              "gloss": "dessert"
+              "surface": "passe",
+              "gloss": "to come by, to move on"
             },
             {
-              "surface": "répondez",
-              "gloss": "answer"
+              "surface": "entre",
+              "gloss": "between"
             },
             {
-              "surface": "vendredi",
-              "gloss": "Friday"
+              "surface": "midi",
+              "gloss": "midday"
             },
             {
-              "surface": "bientôt",
-              "gloss": "soon"
+              "surface": "viens",
+              "gloss": "to come"
+            },
+            {
+              "surface": "gâteau",
+              "gloss": "cake"
             }
           ]
         },
@@ -368,16 +379,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-a_h1_02",
             "clipId": "fr.clip.delf_a_h1",
-            "question": "Where is the party?",
+            "question": "Why can't Claire take the parcel on Thursday?",
             "options": [
               {
-                "text": "In the garden of the building"
+                "text": "She is at work"
               },
               {
-                "text": "In Claire's flat"
+                "text": "She is on holiday"
               },
               {
-                "text": "In a restaurant"
+                "text": "She is ill"
               }
             ],
             "correct": 0
@@ -386,12 +397,13 @@
             "fr.obj.listening.short_info"
           ],
           "lexemeRefs": [
-            "fr:w:avoir",
+            "fr:w:attendre",
             "fr:w:bonjour",
             "fr:w:etre",
-            "fr:w:faire",
             "fr:w:heure",
-            "fr:w:samedi",
+            "fr:w:journee",
+            "fr:w:merci",
+            "fr:w:prendre",
             "fr:w:soir"
           ],
           "glossary": [
@@ -400,52 +412,48 @@
               "gloss": "neighbour"
             },
             {
-              "surface": "fête",
-              "gloss": "party, festival"
+              "surface": "jeudi",
+              "gloss": "Thursday"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "colis",
+              "gloss": "parcel"
             },
             {
-              "surface": "immeuble",
-              "gloss": "building"
+              "surface": "travail",
+              "gloss": "work"
             },
             {
-              "surface": "commence",
-              "gloss": "to start"
-            },
-            {
-              "surface": "déjà",
-              "gloss": "already"
-            },
-            {
-              "surface": "boissons",
-              "gloss": "drinks"
+              "surface": "toute la journée",
+              "gloss": "the whole day"
             },
             {
               "surface": "pouvez",
               "gloss": "can"
             },
             {
-              "surface": "apporter",
-              "gloss": "to bring"
+              "surface": "livreur",
+              "gloss": "delivery man"
             },
             {
-              "surface": "dessert",
-              "gloss": "dessert"
+              "surface": "passe",
+              "gloss": "to come by, to move on"
             },
             {
-              "surface": "répondez",
-              "gloss": "answer"
+              "surface": "entre",
+              "gloss": "between"
             },
             {
-              "surface": "vendredi",
-              "gloss": "Friday"
+              "surface": "midi",
+              "gloss": "midday"
             },
             {
-              "surface": "bientôt",
-              "gloss": "soon"
+              "surface": "viens",
+              "gloss": "to come"
+            },
+            {
+              "surface": "gâteau",
+              "gloss": "cake"
             }
           ]
         },
@@ -458,16 +466,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-a_h1_03",
             "clipId": "fr.clip.delf_a_h1",
-            "question": "What time does the party start?",
+            "question": "When does the delivery man come?",
             "options": [
               {
-                "text": "17:30"
+                "text": "Between 8 and 10"
               },
               {
-                "text": "19:13"
+                "text": "Between 12 and 2 p.m."
               },
               {
-                "text": "19:30"
+                "text": "Between 10 and 12"
               }
             ],
             "correct": 2
@@ -476,12 +484,13 @@
             "fr.obj.listening.short_info"
           ],
           "lexemeRefs": [
-            "fr:w:avoir",
+            "fr:w:attendre",
             "fr:w:bonjour",
             "fr:w:etre",
-            "fr:w:faire",
             "fr:w:heure",
-            "fr:w:samedi",
+            "fr:w:journee",
+            "fr:w:merci",
+            "fr:w:prendre",
             "fr:w:soir"
           ],
           "glossary": [
@@ -490,52 +499,48 @@
               "gloss": "neighbour"
             },
             {
-              "surface": "fête",
-              "gloss": "party, festival"
+              "surface": "jeudi",
+              "gloss": "Thursday"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "colis",
+              "gloss": "parcel"
             },
             {
-              "surface": "immeuble",
-              "gloss": "building"
+              "surface": "travail",
+              "gloss": "work"
             },
             {
-              "surface": "commence",
-              "gloss": "to start"
-            },
-            {
-              "surface": "déjà",
-              "gloss": "already"
-            },
-            {
-              "surface": "boissons",
-              "gloss": "drinks"
+              "surface": "toute la journée",
+              "gloss": "the whole day"
             },
             {
               "surface": "pouvez",
               "gloss": "can"
             },
             {
-              "surface": "apporter",
-              "gloss": "to bring"
+              "surface": "livreur",
+              "gloss": "delivery man"
             },
             {
-              "surface": "dessert",
-              "gloss": "dessert"
+              "surface": "passe",
+              "gloss": "to come by, to move on"
             },
             {
-              "surface": "répondez",
-              "gloss": "answer"
+              "surface": "entre",
+              "gloss": "between"
             },
             {
-              "surface": "vendredi",
-              "gloss": "Friday"
+              "surface": "midi",
+              "gloss": "midday"
             },
             {
-              "surface": "bientôt",
-              "gloss": "soon"
+              "surface": "viens",
+              "gloss": "to come"
+            },
+            {
+              "surface": "gâteau",
+              "gloss": "cake"
             }
           ]
         },
@@ -548,13 +553,13 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-a_h1_04",
             "clipId": "fr.clip.delf_a_h1",
-            "question": "What does Claire ask you to bring?",
+            "question": "What does Claire bring to your home in the evening?",
             "options": [
               {
-                "text": "Drinks"
+                "text": "A parcel"
               },
               {
-                "text": "A dessert"
+                "text": "A cake"
               },
               {
                 "text": "Flowers"
@@ -566,12 +571,13 @@
             "fr.obj.listening.short_info"
           ],
           "lexemeRefs": [
-            "fr:w:avoir",
+            "fr:w:attendre",
             "fr:w:bonjour",
             "fr:w:etre",
-            "fr:w:faire",
             "fr:w:heure",
-            "fr:w:samedi",
+            "fr:w:journee",
+            "fr:w:merci",
+            "fr:w:prendre",
             "fr:w:soir"
           ],
           "glossary": [
@@ -580,52 +586,48 @@
               "gloss": "neighbour"
             },
             {
-              "surface": "fête",
-              "gloss": "party, festival"
+              "surface": "jeudi",
+              "gloss": "Thursday"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "colis",
+              "gloss": "parcel"
             },
             {
-              "surface": "immeuble",
-              "gloss": "building"
+              "surface": "travail",
+              "gloss": "work"
             },
             {
-              "surface": "commence",
-              "gloss": "to start"
-            },
-            {
-              "surface": "déjà",
-              "gloss": "already"
-            },
-            {
-              "surface": "boissons",
-              "gloss": "drinks"
+              "surface": "toute la journée",
+              "gloss": "the whole day"
             },
             {
               "surface": "pouvez",
               "gloss": "can"
             },
             {
-              "surface": "apporter",
-              "gloss": "to bring"
+              "surface": "livreur",
+              "gloss": "delivery man"
             },
             {
-              "surface": "dessert",
-              "gloss": "dessert"
+              "surface": "passe",
+              "gloss": "to come by, to move on"
             },
             {
-              "surface": "répondez",
-              "gloss": "answer"
+              "surface": "entre",
+              "gloss": "between"
             },
             {
-              "surface": "vendredi",
-              "gloss": "Friday"
+              "surface": "midi",
+              "gloss": "midday"
             },
             {
-              "surface": "bientôt",
-              "gloss": "soon"
+              "surface": "viens",
+              "gloss": "to come"
+            },
+            {
+              "surface": "gâteau",
+              "gloss": "cake"
             }
           ]
         },
@@ -638,16 +640,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-a_h2_01",
             "clipId": "fr.clip.delf_a_h2",
-            "question": "Where do you hear this announcement?",
+            "question": "What happens in 15 minutes?",
             "options": [
               {
-                "text": "In a station"
+                "text": "The sale starts"
               },
               {
-                "text": "In a museum"
+                "text": "The shop opens another exit"
               },
               {
-                "text": "In a shop"
+                "text": "The shop closes"
               }
             ],
             "correct": 2
@@ -656,7 +658,6 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:aller",
             "fr:w:demain",
             "fr:w:dimanche",
             "fr:w:etre",
@@ -672,6 +673,10 @@
             {
               "surface": "mesdames et messieurs",
               "gloss": "ladies and gentlemen"
+            },
+            {
+              "surface": "passer",
+              "gloss": "to come by, to move on"
             },
             {
               "surface": "caisses",
@@ -730,7 +735,6 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:aller",
             "fr:w:demain",
             "fr:w:dimanche",
             "fr:w:etre",
@@ -746,6 +750,10 @@
             {
               "surface": "mesdames et messieurs",
               "gloss": "ladies and gentlemen"
+            },
+            {
+              "surface": "passer",
+              "gloss": "to come by, to move on"
             },
             {
               "surface": "caisses",
@@ -804,7 +812,6 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:aller",
             "fr:w:demain",
             "fr:w:dimanche",
             "fr:w:etre",
@@ -820,6 +827,10 @@
             {
               "surface": "mesdames et messieurs",
               "gloss": "ladies and gentlemen"
+            },
+            {
+              "surface": "passer",
+              "gloss": "to come by, to move on"
             },
             {
               "surface": "caisses",
@@ -878,7 +889,6 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:aller",
             "fr:w:demain",
             "fr:w:dimanche",
             "fr:w:etre",
@@ -894,6 +904,10 @@
             {
               "surface": "mesdames et messieurs",
               "gloss": "ladies and gentlemen"
+            },
+            {
+              "surface": "passer",
+              "gloss": "to come by, to move on"
             },
             {
               "surface": "caisses",
@@ -1198,10 +1212,10 @@
                 "text": "Smoke"
               },
               {
-                "text": "Listen to music"
+                "text": "Bring a pet"
               },
               {
-                "text": "Cook"
+                "text": "Have a party"
               }
             ],
             "correct": 0
@@ -1517,16 +1531,12 @@
             "fr:w:bonjour",
             "fr:w:etre",
             "fr:w:merci",
-            "fr:w:pomme"
+            "fr:w:pain"
           ],
           "glossary": [
             {
-              "surface": "baguettes",
-              "gloss": "baguettes"
-            },
-            {
-              "surface": "tarte",
-              "gloss": "tart"
+              "surface": "croissants",
+              "gloss": "croissants"
             },
             {
               "surface": "et avec ça",
@@ -1862,8 +1872,8 @@
           "lexemeRefs": [
             "fr:w:bonjour",
             "fr:w:carte",
-            "fr:w:couter",
             "fr:w:etre",
+            "fr:w:faire",
             "fr:w:heure",
             "fr:w:journee",
             "fr:w:madame",
@@ -1873,12 +1883,8 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
-            },
-            {
-              "surface": "garage",
-              "gloss": "garage"
+              "surface": "ici le garage",
+              "gloss": "this is the garage (on the phone)"
             },
             {
               "surface": "voiture",
@@ -1921,10 +1927,10 @@
                 "text": "Before 6 p.m."
               },
               {
-                "text": "After 6 p.m."
+                "text": "Between 6 and 8 p.m."
               },
               {
-                "text": "Before 10 a.m."
+                "text": "After 8 p.m."
               }
             ],
             "correct": 0
@@ -1935,8 +1941,8 @@
           "lexemeRefs": [
             "fr:w:bonjour",
             "fr:w:carte",
-            "fr:w:couter",
             "fr:w:etre",
+            "fr:w:faire",
             "fr:w:heure",
             "fr:w:journee",
             "fr:w:madame",
@@ -1946,12 +1952,8 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
-            },
-            {
-              "surface": "garage",
-              "gloss": "garage"
+              "surface": "ici le garage",
+              "gloss": "this is the garage (on the phone)"
             },
             {
               "surface": "voiture",
@@ -2008,8 +2010,8 @@
           "lexemeRefs": [
             "fr:w:bonjour",
             "fr:w:carte",
-            "fr:w:couter",
             "fr:w:etre",
+            "fr:w:faire",
             "fr:w:heure",
             "fr:w:journee",
             "fr:w:madame",
@@ -2019,12 +2021,8 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
-            },
-            {
-              "surface": "garage",
-              "gloss": "garage"
+              "surface": "ici le garage",
+              "gloss": "this is the garage (on the phone)"
             },
             {
               "surface": "voiture",
@@ -2064,13 +2062,13 @@
             "question": "How can Ms Tran pay?",
             "options": [
               {
-                "text": "By card only"
+                "text": "By card or by cheque"
               },
               {
                 "text": "By card or in cash"
               },
               {
-                "text": "In cash only"
+                "text": "In cash or by cheque"
               }
             ],
             "correct": 1
@@ -2081,8 +2079,8 @@
           "lexemeRefs": [
             "fr:w:bonjour",
             "fr:w:carte",
-            "fr:w:couter",
             "fr:w:etre",
+            "fr:w:faire",
             "fr:w:heure",
             "fr:w:journee",
             "fr:w:madame",
@@ -2092,12 +2090,8 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
-            },
-            {
-              "surface": "garage",
-              "gloss": "garage"
+              "surface": "ici le garage",
+              "gloss": "this is the garage (on the phone)"
             },
             {
               "surface": "voiture",
@@ -2152,26 +2146,33 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:acheter",
             "fr:w:attention",
-            "fr:w:gare",
             "fr:w:heure",
+            "fr:w:merci",
             "fr:w:train",
             "fr:w:voie",
             "fr:w:voyage"
           ],
           "glossary": [
             {
-              "surface": "bar",
-              "gloss": "bar"
+              "surface": "partira",
+              "gloss": "will leave"
             },
             {
-              "surface": "pouvez",
-              "gloss": "can"
+              "surface": "voyageurs",
+              "gloss": "passengers"
             },
             {
-              "surface": "sandwichs",
-              "gloss": "sandwich"
+              "surface": "vélo",
+              "gloss": "bike"
+            },
+            {
+              "surface": "montent",
+              "gloss": "get on"
+            },
+            {
+              "surface": "première voiture",
+              "gloss": "first coach"
             }
           ]
         },
@@ -2202,26 +2203,33 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:acheter",
             "fr:w:attention",
-            "fr:w:gare",
             "fr:w:heure",
+            "fr:w:merci",
             "fr:w:train",
             "fr:w:voie",
             "fr:w:voyage"
           ],
           "glossary": [
             {
-              "surface": "bar",
-              "gloss": "bar"
+              "surface": "partira",
+              "gloss": "will leave"
             },
             {
-              "surface": "pouvez",
-              "gloss": "can"
+              "surface": "voyageurs",
+              "gloss": "passengers"
             },
             {
-              "surface": "sandwichs",
-              "gloss": "sandwich"
+              "surface": "vélo",
+              "gloss": "bike"
+            },
+            {
+              "surface": "montent",
+              "gloss": "get on"
+            },
+            {
+              "surface": "première voiture",
+              "gloss": "first coach"
             }
           ]
         },
@@ -2252,26 +2260,33 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:acheter",
             "fr:w:attention",
-            "fr:w:gare",
             "fr:w:heure",
+            "fr:w:merci",
             "fr:w:train",
             "fr:w:voie",
             "fr:w:voyage"
           ],
           "glossary": [
             {
-              "surface": "bar",
-              "gloss": "bar"
+              "surface": "partira",
+              "gloss": "will leave"
             },
             {
-              "surface": "pouvez",
-              "gloss": "can"
+              "surface": "voyageurs",
+              "gloss": "passengers"
             },
             {
-              "surface": "sandwichs",
-              "gloss": "sandwich"
+              "surface": "vélo",
+              "gloss": "bike"
+            },
+            {
+              "surface": "montent",
+              "gloss": "get on"
+            },
+            {
+              "surface": "première voiture",
+              "gloss": "first coach"
             }
           ]
         },
@@ -2284,16 +2299,16 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h2_04",
             "clipId": "fr.clip.delf_b_h2",
-            "question": "What can passengers do if they want to eat?",
+            "question": "Which coach do passengers with a bike take?",
             "options": [
               {
-                "text": "Buy sandwiches in the station"
+                "text": "The first coach"
               },
               {
-                "text": "Go to the bar on the train"
+                "text": "Coach 2"
               },
               {
-                "text": "Wait until Lille"
+                "text": "Coach 6"
               }
             ],
             "correct": 0
@@ -2302,26 +2317,33 @@
             "fr.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "fr:w:acheter",
             "fr:w:attention",
-            "fr:w:gare",
             "fr:w:heure",
+            "fr:w:merci",
             "fr:w:train",
             "fr:w:voie",
             "fr:w:voyage"
           ],
           "glossary": [
             {
-              "surface": "bar",
-              "gloss": "bar"
+              "surface": "partira",
+              "gloss": "will leave"
             },
             {
-              "surface": "pouvez",
-              "gloss": "can"
+              "surface": "voyageurs",
+              "gloss": "passengers"
             },
             {
-              "surface": "sandwichs",
-              "gloss": "sandwich"
+              "surface": "vélo",
+              "gloss": "bike"
+            },
+            {
+              "surface": "montent",
+              "gloss": "get on"
+            },
+            {
+              "surface": "première voiture",
+              "gloss": "first coach"
             }
           ]
         },
@@ -2334,7 +2356,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h3_01",
             "clipId": "fr.clip.delf_b_h3",
-            "question": "What time does Hoa start work tomorrow?",
+            "question": "What time does Linh start work tomorrow?",
             "options": [
               {
                 "text": "12:00"
@@ -2408,7 +2430,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h3_02",
             "clipId": "fr.clip.delf_b_h3",
-            "question": "What must Hoa wear?",
+            "question": "What must Linh wear?",
             "options": [
               {
                 "text": "White trousers and a black shirt"
@@ -2482,7 +2504,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h3_03",
             "clipId": "fr.clip.delf_b_h3",
-            "question": "What is Hoa's first task?",
+            "question": "What is Linh's first task?",
             "options": [
               {
                 "text": "Wash the dishes"
@@ -2556,7 +2578,7 @@
             "type": "listeningComprehension",
             "id": "fr-exx-delf_a1-b_h3_04",
             "clipId": "fr.clip.delf_b_h3",
-            "question": "What must Hoa do before coming?",
+            "question": "What must Linh do before coming?",
             "options": [
               {
                 "text": "Eat"
@@ -2910,16 +2932,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
+              "surface": "ici l'hôtel",
+              "gloss": "this is the hotel (on the phone)"
             },
             {
               "surface": "oublié",
               "gloss": "forgotten"
             },
             {
-              "surface": "choses",
-              "gloss": "things"
+              "surface": "affaires",
+              "gloss": "belongings"
             },
             {
               "surface": "chambre",
@@ -2981,16 +3003,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
+              "surface": "ici l'hôtel",
+              "gloss": "this is the hotel (on the phone)"
             },
             {
               "surface": "oublié",
               "gloss": "forgotten"
             },
             {
-              "surface": "choses",
-              "gloss": "things"
+              "surface": "affaires",
+              "gloss": "belongings"
             },
             {
               "surface": "chambre",
@@ -3052,16 +3074,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
+              "surface": "ici l'hôtel",
+              "gloss": "this is the hotel (on the phone)"
             },
             {
               "surface": "oublié",
               "gloss": "forgotten"
             },
             {
-              "surface": "choses",
-              "gloss": "things"
+              "surface": "affaires",
+              "gloss": "belongings"
             },
             {
               "surface": "chambre",
@@ -3123,16 +3145,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
+              "surface": "ici l'hôtel",
+              "gloss": "this is the hotel (on the phone)"
             },
             {
               "surface": "oublié",
               "gloss": "forgotten"
             },
             {
-              "surface": "choses",
-              "gloss": "things"
+              "surface": "affaires",
+              "gloss": "belongings"
             },
             {
               "surface": "chambre",
@@ -3194,16 +3216,16 @@
           ],
           "glossary": [
             {
-              "surface": "ici",
-              "gloss": "here"
+              "surface": "ici l'hôtel",
+              "gloss": "this is the hotel (on the phone)"
             },
             {
               "surface": "oublié",
               "gloss": "forgotten"
             },
             {
-              "surface": "choses",
-              "gloss": "things"
+              "surface": "affaires",
+              "gloss": "belongings"
             },
             {
               "surface": "chambre",
@@ -3240,13 +3262,13 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-a_l1_01",
             "readingId": "fr.read.delf_a_l1",
-            "question": "Why does Ms Girard write to Mr Le?",
+            "question": "Why does Ms Girard write to Mr Tran?",
             "options": [
               {
-                "text": "To say that her cat is lost"
+                "text": "To ask him to look for her lost cat"
               },
               {
-                "text": "To invite him to dinner"
+                "text": "To thank him for looking after her cat"
               },
               {
                 "text": "To ask him to feed her cat"
@@ -3266,7 +3288,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -3368,7 +3389,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -3470,7 +3490,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -3546,7 +3565,7 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-a_l1_04",
             "readingId": "fr.read.delf_a_l1",
-            "question": "Where does Mr Le find the keys?",
+            "question": "Where does Mr Tran find the keys?",
             "options": [
               {
                 "text": "In Ms Girard's kitchen"
@@ -3572,7 +3591,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -3648,7 +3666,7 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-a_l1_05",
             "readingId": "fr.read.delf_a_l1",
-            "question": "What must Mr Le remember to do?",
+            "question": "What must Mr Tran remember to do?",
             "options": [
               {
                 "text": "Close the window"
@@ -3674,7 +3692,6 @@
             "fr:w:etre",
             "fr:w:fermer",
             "fr:w:jour",
-            "fr:w:madame",
             "fr:w:manger",
             "fr:w:matin",
             "fr:w:merci",
@@ -4305,7 +4322,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4403,6 +4419,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "if it rains"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "takes place"
             }
           ]
         },
@@ -4435,7 +4455,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4533,6 +4552,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "if it rains"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "takes place"
             }
           ]
         },
@@ -4565,7 +4588,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4663,6 +4685,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "if it rains"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "takes place"
             }
           ]
         },
@@ -4695,7 +4721,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4793,6 +4818,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "if it rains"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "takes place"
             }
           ]
         },
@@ -4825,7 +4854,6 @@
           "lexemeRefs": [
             "fr:w:cafe",
             "fr:w:depart",
-            "fr:w:etre",
             "fr:w:place",
             "fr:w:prix",
             "fr:w:rue",
@@ -4923,6 +4951,10 @@
             {
               "surface": "s'il pleut",
               "gloss": "if it rains"
+            },
+            {
+              "surface": "a lieu",
+              "gloss": "takes place"
             }
           ]
         },
@@ -4938,13 +4970,13 @@
             "question": "What is the article about?",
             "options": [
               {
-                "text": "A library in a bus"
+                "text": "A library on a bus"
               },
               {
-                "text": "A new bus line"
+                "text": "A bus that sells old books"
               },
               {
-                "text": "A bookshop in Vannes"
+                "text": "A new library in Vannes"
               }
             ],
             "correct": 0
@@ -5708,13 +5740,13 @@
             "question": "What does the class do on Friday?",
             "options": [
               {
-                "text": "Goes to the seaside"
+                "text": "Visits another school"
               },
               {
                 "text": "Visits a museum"
               },
               {
-                "text": "Takes a test"
+                "text": "Goes to the cinema"
               }
             ],
             "correct": 1
@@ -5791,7 +5823,7 @@
               "gloss": "if"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ill"
             },
             {
@@ -5827,7 +5859,7 @@
                 "text": "In the classroom"
               },
               {
-                "text": "In front of the museum"
+                "text": "At the bus stop"
               },
               {
                 "text": "In front of the school"
@@ -5907,7 +5939,7 @@
               "gloss": "if"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ill"
             },
             {
@@ -6023,7 +6055,7 @@
               "gloss": "if"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ill"
             },
             {
@@ -6053,16 +6085,16 @@
             "type": "readingComprehension",
             "id": "fr-exx-delf_a1-b_l1_04",
             "readingId": "fr.read.delf_b_l1",
-            "question": "What is not allowed in the museum?",
+            "question": "What is not allowed at the place they visit?",
             "options": [
               {
-                "text": "Talking"
+                "text": "Eating"
               },
               {
                 "text": "Taking photos"
               },
               {
-                "text": "Drinking water"
+                "text": "Running"
               }
             ],
             "correct": 1
@@ -6139,7 +6171,7 @@
               "gloss": "if"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ill"
             },
             {
@@ -6172,7 +6204,7 @@
             "question": "What must you do if you are ill?",
             "options": [
               {
-                "text": "Call the museum"
+                "text": "Call the school"
               },
               {
                 "text": "Come to school at 9"
@@ -6255,7 +6287,7 @@
               "gloss": "if"
             },
             {
-              "surface": "malade",
+              "surface": "malades",
               "gloss": "ill"
             },
             {
@@ -6355,12 +6387,8 @@
               "gloss": "lake"
             },
             {
-              "surface": "interdit",
-              "gloss": "not allowed"
-            },
-            {
-              "surface": "nager",
-              "gloss": "to swim"
+              "surface": "baignade interdite",
+              "gloss": "no swimming"
             },
             {
               "surface": "derrière",
@@ -6371,16 +6399,16 @@
               "gloss": "next to"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "parc à chiens",
+              "gloss": "dog park"
             },
             {
               "surface": "autres",
               "gloss": "other"
             },
             {
-              "surface": "jardins",
-              "gloss": "garden"
+              "surface": "parties",
+              "gloss": "part"
             },
             {
               "surface": "interdits",
@@ -6467,12 +6495,8 @@
               "gloss": "lake"
             },
             {
-              "surface": "interdit",
-              "gloss": "not allowed"
-            },
-            {
-              "surface": "nager",
-              "gloss": "to swim"
+              "surface": "baignade interdite",
+              "gloss": "no swimming"
             },
             {
               "surface": "derrière",
@@ -6483,16 +6507,16 @@
               "gloss": "next to"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "parc à chiens",
+              "gloss": "dog park"
             },
             {
               "surface": "autres",
               "gloss": "other"
             },
             {
-              "surface": "jardins",
-              "gloss": "garden"
+              "surface": "parties",
+              "gloss": "part"
             },
             {
               "surface": "interdits",
@@ -6512,13 +6536,13 @@
             "question": "What is not allowed at the lake?",
             "options": [
               {
-                "text": "Riding a bike"
+                "text": "Fishing"
               },
               {
                 "text": "Swimming"
               },
               {
-                "text": "Drinking coffee"
+                "text": "Rowing"
               }
             ],
             "correct": 1
@@ -6579,12 +6603,8 @@
               "gloss": "lake"
             },
             {
-              "surface": "interdit",
-              "gloss": "not allowed"
-            },
-            {
-              "surface": "nager",
-              "gloss": "to swim"
+              "surface": "baignade interdite",
+              "gloss": "no swimming"
             },
             {
               "surface": "derrière",
@@ -6595,16 +6615,16 @@
               "gloss": "next to"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "parc à chiens",
+              "gloss": "dog park"
             },
             {
               "surface": "autres",
               "gloss": "other"
             },
             {
-              "surface": "jardins",
-              "gloss": "garden"
+              "surface": "parties",
+              "gloss": "part"
             },
             {
               "surface": "interdits",
@@ -6691,12 +6711,8 @@
               "gloss": "lake"
             },
             {
-              "surface": "interdit",
-              "gloss": "not allowed"
-            },
-            {
-              "surface": "nager",
-              "gloss": "to swim"
+              "surface": "baignade interdite",
+              "gloss": "no swimming"
             },
             {
               "surface": "derrière",
@@ -6707,16 +6723,16 @@
               "gloss": "next to"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "parc à chiens",
+              "gloss": "dog park"
             },
             {
               "surface": "autres",
               "gloss": "other"
             },
             {
-              "surface": "jardins",
-              "gloss": "garden"
+              "surface": "parties",
+              "gloss": "part"
             },
             {
               "surface": "interdits",
@@ -6736,10 +6752,10 @@
             "question": "You are walking your dog. Where can you go?",
             "options": [
               {
-                "text": "To the garden next to the café"
+                "text": "To the area next to the café"
               },
               {
-                "text": "To every garden"
+                "text": "Around the lake"
               },
               {
                 "text": "To the children's play area"
@@ -6803,12 +6819,8 @@
               "gloss": "lake"
             },
             {
-              "surface": "interdit",
-              "gloss": "not allowed"
-            },
-            {
-              "surface": "nager",
-              "gloss": "to swim"
+              "surface": "baignade interdite",
+              "gloss": "no swimming"
             },
             {
               "surface": "derrière",
@@ -6819,16 +6831,16 @@
               "gloss": "next to"
             },
             {
-              "surface": "jardin",
-              "gloss": "garden"
+              "surface": "parc à chiens",
+              "gloss": "dog park"
             },
             {
               "surface": "autres",
               "gloss": "other"
             },
             {
-              "surface": "jardins",
-              "gloss": "garden"
+              "surface": "parties",
+              "gloss": "part"
             },
             {
               "surface": "interdits",
@@ -6881,6 +6893,10 @@
               "gloss": "bakery"
             },
             {
+              "surface": "réouverture",
+              "gloss": "reopening"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "pharmacy"
             },
@@ -6893,8 +6909,12 @@
               "gloss": "midday"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "hairdresser"
+              "surface": "salon de coiffure",
+              "gloss": "hairdresser's"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "afternoon"
             },
             {
               "surface": "rendez-vous",
@@ -6963,6 +6983,10 @@
               "gloss": "bakery"
             },
             {
+              "surface": "réouverture",
+              "gloss": "reopening"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "pharmacy"
             },
@@ -6975,8 +6999,12 @@
               "gloss": "midday"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "hairdresser"
+              "surface": "salon de coiffure",
+              "gloss": "hairdresser's"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "afternoon"
             },
             {
               "surface": "rendez-vous",
@@ -7045,6 +7073,10 @@
               "gloss": "bakery"
             },
             {
+              "surface": "réouverture",
+              "gloss": "reopening"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "pharmacy"
             },
@@ -7057,8 +7089,12 @@
               "gloss": "midday"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "hairdresser"
+              "surface": "salon de coiffure",
+              "gloss": "hairdresser's"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "afternoon"
             },
             {
               "surface": "rendez-vous",
@@ -7127,6 +7163,10 @@
               "gloss": "bakery"
             },
             {
+              "surface": "réouverture",
+              "gloss": "reopening"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "pharmacy"
             },
@@ -7139,8 +7179,12 @@
               "gloss": "midday"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "hairdresser"
+              "surface": "salon de coiffure",
+              "gloss": "hairdresser's"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "afternoon"
             },
             {
               "surface": "rendez-vous",
@@ -7209,6 +7253,10 @@
               "gloss": "bakery"
             },
             {
+              "surface": "réouverture",
+              "gloss": "reopening"
+            },
+            {
               "surface": "pharmacie",
               "gloss": "pharmacy"
             },
@@ -7221,8 +7269,12 @@
               "gloss": "midday"
             },
             {
-              "surface": "coiffeur",
-              "gloss": "hairdresser"
+              "surface": "salon de coiffure",
+              "gloss": "hairdresser's"
+            },
+            {
+              "surface": "l'après-midi",
+              "gloss": "afternoon"
             },
             {
               "surface": "rendez-vous",
@@ -7925,7 +7977,7 @@
             "type": "simpleForm",
             "id": "fr-exx-delf_a1-a_s1_01",
             "writingTaskId": "fr.write.delf_a_fiche",
-            "instruction": "Exercise 1 — You want to take swimming lessons at the city pool and must fill in the registration form. You are a woman from Hanoi, and you work as a nurse in Lyon. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter.",
+            "instruction": "Exercise 1 — You want to take swimming lessons at the city pool and must fill in the registration form. You are a Vietnamese woman, and you work as a nurse in Lyon. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter, while a real examiner forgives a slip if the word still sounds right.",
             "cueFacts": [
               {
                 "label": "Surname",
@@ -8020,7 +8072,11 @@
                   "variants": [
                     "Mai"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "refused": [
+                    "Nguyen Mai",
+                    "Mai Nguyen"
+                  ]
                 },
                 {
                   "id": "naissance",
@@ -8031,7 +8087,10 @@
                     "14/03/92",
                     "14-03-1992",
                     "14/3/1992",
-                    "14-03-92"
+                    "14-03-92",
+                    "14/3/92",
+                    "14 mars 92",
+                    "14 mar 1992"
                   ],
                   "cueProvided": true
                 },
@@ -8041,8 +8100,8 @@
                   "variants": [
                     "vietnamienne",
                     "vietnamien",
-                    "vietnam",
-                    "viet nam"
+                    "vietnamiene",
+                    "vietnamyenne"
                   ],
                   "cueProvided": false
                 },
@@ -8051,7 +8110,10 @@
                   "description": "the job",
                   "variants": [
                     "infirmière",
-                    "infirmier"
+                    "infirmier",
+                    "infermière",
+                    "infermier",
+                    "infirmiaire"
                   ],
                   "cueProvided": false
                 },
@@ -8067,7 +8129,8 @@
                   "id": "code",
                   "description": "the postcode",
                   "variants": [
-                    "69007"
+                    "69007",
+                    "69 007"
                   ],
                   "cueProvided": true
                 },
@@ -8085,7 +8148,12 @@
                   "variants": [
                     "06 39 98 14 25",
                     "0639981425",
-                    "06 39981425"
+                    "06 39981425",
+                    "+33639981425",
+                    "+33 6 39 98 14 25",
+                    "0033 6 39 98 14 25",
+                    "+33 (0)6 39 98 14 25",
+                    "0033639981425"
                   ],
                   "cueProvided": true
                 },
@@ -8121,7 +8189,7 @@
             "type": "simpleForm",
             "id": "fr-exx-delf_a1-b_s1_01",
             "writingTaskId": "fr.write.delf_b_fiche",
-            "instruction": "Exercise 1 — You are signing up for a French cooking class and must fill in the form. You are a man from Hanoi, you work as a teacher in Nantes, and you want the class on Saturdays. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter.",
+            "instruction": "Exercise 1 — You are signing up for a French cooking class and must fill in the form. You are a Vietnamese man, you work as a teacher in Nantes, and you want the class on Saturdays. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter, while a real examiner forgives a slip if the word still sounds right.",
             "cueFacts": [
               {
                 "label": "Surname",
@@ -8216,7 +8284,11 @@
                   "variants": [
                     "Duc"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "refused": [
+                    "Pham Duc",
+                    "Duc Pham"
+                  ]
                 },
                 {
                   "id": "age",
@@ -8232,8 +8304,8 @@
                   "variants": [
                     "vietnamienne",
                     "vietnamien",
-                    "vietnam",
-                    "viet nam"
+                    "vietnamiene",
+                    "vietnamyenne"
                   ],
                   "cueProvided": false
                 },
@@ -8247,7 +8319,11 @@
                     "enseignant",
                     "enseignante",
                     "instituteur",
-                    "institutrice"
+                    "institutrice",
+                    "maître d'école",
+                    "proffesseur",
+                    "profeseur",
+                    "proffeseur"
                   ],
                   "cueProvided": false
                 },
@@ -8258,14 +8334,35 @@
                     "8 avenue Mozart",
                     "8 av Mozart"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "refused": [
+                    "18 avenue Mozart",
+                    "18 av Mozart",
+                    "28 avenue Mozart",
+                    "28 av Mozart",
+                    "38 avenue Mozart",
+                    "38 av Mozart",
+                    "48 avenue Mozart",
+                    "48 av Mozart",
+                    "58 avenue Mozart",
+                    "58 av Mozart",
+                    "68 avenue Mozart",
+                    "68 av Mozart",
+                    "78 avenue Mozart",
+                    "78 av Mozart",
+                    "88 avenue Mozart",
+                    "88 av Mozart",
+                    "98 avenue Mozart",
+                    "98 av Mozart"
+                  ]
                 },
                 {
                   "id": "ville",
                   "description": "the postcode and city",
                   "variants": [
                     "44000 Nantes",
-                    "Nantes 44000"
+                    "Nantes 44000",
+                    "44 000 Nantes"
                   ],
                   "cueProvided": true
                 },
@@ -8275,7 +8372,12 @@
                   "variants": [
                     "06 39 98 52 70",
                     "0639985270",
-                    "06 39985270"
+                    "06 39985270",
+                    "+33639985270",
+                    "+33 6 39 98 52 70",
+                    "0033 6 39 98 52 70",
+                    "+33 (0)6 39 98 52 70",
+                    "0033639985270"
                   ],
                   "cueProvided": true
                 },
@@ -8292,7 +8394,9 @@
                   "description": "the chosen day",
                   "variants": [
                     "samedi",
-                    "samedis"
+                    "samedis",
+                    "samdi",
+                    "sammedi"
                   ],
                   "cueProvided": false
                 }
@@ -8321,7 +8425,7 @@
             "id": "fr-exx-delf_a1-a_s2_01",
             "writingTaskId": "fr.write.delf_a_message",
             "writingMode": "guided",
-            "instruction": "Exercise 2 — You have just moved. Write to your French friend Camille: say that you have a new home, describe it, and invite Camille to dinner. Start with a greeting and end with a closing. Write at least 40 words.",
+            "instruction": "Exercise 2 — You have just moved. Write to your French friend Camille: say that you have a new home, describe it, and invite Camille to dinner. Start with a greeting and end with a closing. Write at least 40 words; fewer than 20 words earn 0 points, as in the real exam.",
             "rubric": {
               "requiredSlots": [
                 {
@@ -8346,31 +8450,61 @@
                   "description": "the news of your new home",
                   "variants": [
                     "nouvel appartement",
+                    "nouveau appartement",
                     "nouvelle maison",
                     "nouvel appart",
                     "nouveau logement",
+                    "nouvel immeuble",
                     "nouveau studio",
                     "nouvelle adresse",
                     "nouveau chez moi",
                     "nouvelle chambre",
                     "nouveau quartier",
-                    "je déménage",
-                    "j'ai déménagé",
-                    "nous avons déménagé",
-                    "on a déménagé",
-                    "je viens de déménager",
-                    "j'habite maintenant",
-                    "maintenant j'habite",
-                    "j'habite dans un",
-                    "j'habite dans une",
                     "appartement est nouveau",
                     "maison est nouvelle",
                     "appartement nouveau",
                     "maison nouvelle",
+                    "j'ai déménagé",
+                    "nous avons déménagé",
+                    "on a déménagé",
+                    "je viens de déménager",
+                    "nous venons de déménager",
+                    "on vient de déménager",
+                    "j'ai emménagé",
+                    "nous avons emménagé",
+                    "on a emménagé",
+                    "je viens d'emménager",
+                    "nous venons d'emménager",
+                    "on vient d'emménager",
+                    "je déménage",
+                    "j'emménage",
+                    "nous déménageons",
+                    "nous emménageons",
                     "je change de maison",
                     "je change d'appartement",
                     "j'ai changé d'appartement",
-                    "j'ai changé de maison"
+                    "j'ai changé de maison",
+                    "j'ai acheté",
+                    "nous avons acheté",
+                    "on a acheté",
+                    "j'ai trouvé un",
+                    "j'ai trouvé une",
+                    "je loue",
+                    "nous louons",
+                    "on loue",
+                    "j'ai loué",
+                    "nous avons loué",
+                    "j'habite maintenant",
+                    "maintenant j'habite",
+                    "j'habite dans un",
+                    "j'habite dans une",
+                    "nous habitons dans",
+                    "on habite dans",
+                    "je vis dans",
+                    "nous vivons dans",
+                    "on vit dans",
+                    "je vis maintenant",
+                    "maintenant je vis"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -8429,30 +8563,50 @@
                   "variants": [
                     "je t'invite",
                     "je vous invite",
-                    "je voudrais t'inviter",
-                    "je voudrais vous inviter",
-                    "je veux t'inviter",
                     "t'inviter",
                     "vous inviter",
                     "nous t'invitons",
+                    "nous vous invitons",
+                    "on t'invite",
+                    "on vous invite",
                     "tu es invité",
                     "tu es invitée",
-                    "on t'invite",
-                    "viens dîner",
-                    "viens manger",
-                    "venir dîner",
-                    "venir manger",
+                    "vous êtes invités",
+                    "je t'attends",
+                    "je vous attends",
+                    "on t'attend",
+                    "nous t'attendons",
+                    "te recevoir",
+                    "t'accueillir",
+                    "ça te dit",
+                    "ça vous dit",
+                    "es tu libre pour",
+                    "tu es libre pour",
                     "viens chez moi",
                     "venir chez moi",
-                    "venez dîner",
-                    "venez manger",
                     "venez chez moi",
                     "venez chez nous",
                     "viens chez nous",
                     "venir chez nous",
                     "viens à la maison",
                     "venir à la maison",
+                    "venez à la maison",
                     "venir à mon",
+                    "passe à la maison",
+                    "passer à la maison",
+                    "passe chez moi",
+                    "passer chez moi",
+                    "viendras",
+                    "viens tu",
+                    "tu viens",
+                    "est ce que tu viens",
+                    "viens visiter",
+                    "viens voir",
+                    "venir voir",
+                    "venir visiter",
+                    "viens samedi",
+                    "viens dimanche",
+                    "viens vendredi",
                     "tu peux venir",
                     "vous pouvez venir",
                     "peux tu venir",
@@ -8461,25 +8615,76 @@
                     "veux tu venir",
                     "vous voulez venir",
                     "voulez vous venir",
-                    "tu viens",
-                    "viens tu",
-                    "est ce que tu viens",
+                    "tu voudrais venir",
+                    "voudrais tu venir",
+                    "tu pourrais venir",
+                    "pourrais tu venir",
+                    "viens dîner",
+                    "venir dîner",
+                    "venez dîner",
+                    "tu peux dîner",
+                    "peux tu dîner",
+                    "tu veux dîner",
+                    "veux tu dîner",
+                    "tu voudrais dîner",
+                    "voudrais tu dîner",
+                    "tu aimerais dîner",
+                    "viens manger",
+                    "venir manger",
+                    "venez manger",
+                    "tu peux manger",
+                    "peux tu manger",
+                    "tu veux manger",
+                    "veux tu manger",
+                    "tu voudrais manger",
+                    "voudrais tu manger",
+                    "tu aimerais manger",
+                    "viens déjeuner",
+                    "venir déjeuner",
+                    "venez déjeuner",
+                    "tu peux déjeuner",
+                    "peux tu déjeuner",
+                    "tu veux déjeuner",
+                    "veux tu déjeuner",
+                    "tu voudrais déjeuner",
+                    "voudrais tu déjeuner",
+                    "tu aimerais déjeuner",
+                    "viens souper",
+                    "venir souper",
+                    "venez souper",
+                    "tu peux souper",
+                    "peux tu souper",
+                    "tu veux souper",
+                    "veux tu souper",
+                    "tu voudrais souper",
+                    "voudrais tu souper",
+                    "tu aimerais souper",
                     "dîner avec moi",
-                    "manger avec moi",
-                    "dîner chez moi",
-                    "manger chez moi",
                     "dîner avec nous",
-                    "manger avec nous",
-                    "dînons ensemble",
+                    "dîner chez moi",
+                    "dîner chez nous",
+                    "dîner à la maison",
                     "dîner ensemble",
+                    "manger avec moi",
+                    "manger avec nous",
+                    "manger chez moi",
+                    "manger chez nous",
+                    "manger à la maison",
                     "manger ensemble",
-                    "viens samedi",
-                    "viens dimanche",
-                    "viens vendredi",
-                    "viens visiter",
-                    "viens voir",
-                    "venir voir",
-                    "venir visiter"
+                    "déjeuner avec moi",
+                    "déjeuner avec nous",
+                    "déjeuner chez moi",
+                    "déjeuner chez nous",
+                    "déjeuner à la maison",
+                    "déjeuner ensemble",
+                    "souper avec moi",
+                    "souper avec nous",
+                    "souper chez moi",
+                    "souper chez nous",
+                    "souper à la maison",
+                    "souper ensemble",
+                    "dînons ensemble",
+                    "mangeons ensemble"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -8490,15 +8695,20 @@
                   "variants": [
                     "à bientôt",
                     "à très bientôt",
-                    "à samedi",
                     "à plus",
                     "à plus tard",
                     "à tout à l'heure",
                     "à la semaine prochaine",
-                    "à lundi",
-                    "à dimanche",
                     "à demain",
+                    "à lundi",
+                    "à mardi",
+                    "à mercredi",
+                    "à jeudi",
+                    "à vendredi",
+                    "à samedi",
+                    "à dimanche",
                     "bises",
+                    "bise",
                     "grosses bises",
                     "bisous",
                     "gros bisous",
@@ -8533,28 +8743,28 @@
               "minTokens": 40,
               "maxTokens": 120,
               "alsoKnown": [
-                "abord accord achat acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attends autobus autre autres avion avril",
+                "abord absence absent absente accord accueillir achat achete achetee acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien angine anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attend attendons attends autobus autre autres avion avril",
                 "baigne baigner bain balcon banh bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes boulangerie boulot bouteille bronze bronzer",
-                "canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copine copines cote coucou couleur cour courir courses court cousin cousine couverts cuisine cuisiner cuisines culture",
-                "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demenage demenagement demenager dernier derniere derriere desert dessert dessin deteste deuxieme devant diner dit dites divan dois doit dormir dors dort douche droit dur",
-                "ecole ecrire ecris ecrit eglise embrasse embrassons emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice explique",
-                "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo fruits",
-                "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit gros grosse grosses groupe guitare",
-                "ha hanoi hau haut heureuse heureux hier hiver ho hoi horaire hue huit",
+                "cahier canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaud chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copier copine copines cote coucou couleur cour courir cours courses court cousin cousine couverts covid cremaillere cuisine cuisiner cuisines culture",
+                "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demande demander demenage demenagement demenager dernier derniere derriere desert desole desolee dessert dessin deteste deuxieme devant devoir devoirs diner dit dites divan docteur dois doit dommage dormir dors dort dos douche droit dur",
+                "ecole ecrire ecris ecrit eglise embrasse embrassons emmenage emmenager emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice exercices explique",
+                "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier fievre film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo froid fruits",
+                "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit grippe gros grosse grosses groupe guitare",
+                "ha hanoi hau haut heureuse heureux hier hiver ho hoi hopital horaire hue huit",
                 "ici idee ile iles immense immeuble instant interessant interessante invitation invite invitee inviter invites invitons italien",
                 "jamais janvier japonais jardin jardins jaune jean jeu jeudi jeune jeunes jeux joli jolie jolies jolis joue jouer jouet jouons journal juillet juin jumeaux jusqu jusque",
                 "kilometre kilometres",
-                "lac lampe langue laver legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locaux logement loin lointain loisirs long louer lumiere lumineuse lumineux lundi lune lyon",
-                "magasins magnifique magnifiques maillot maintenant maman manque manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
-                "nage nageons nager nang natation nature neige nem nems neuve nha nice noir nom nombreux nord normal nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
+                "lac lampe langue laver lecon lecons legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locataire locaux logement loin lointain loisirs long loue louer louons lumiere lumineuse lumineux lundi lune lyon",
+                "magasins magnifique magnifiques maillot maintenant mal malade maman manque manquer manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais medecin medicament medicaments meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
+                "nage nageons nager nang natation nature neige nem nems neuve nez nha nice noir nom nombreux nord normal note notes nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
                 "occupe occupee ocean octobre oncle orange ordinateur ouest",
-                "papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pense penser perdu personne personnes peu peur peut peux pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
+                "page pages papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pends pense penser perdu personne personnes peu peur peut peux pharmacie pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
                 "quartier quelle quelles quelque quelques quitte",
-                "raconter randonnee rapide recette recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
-                "sable sac saigon saison salade sale salle salon sapa sauce sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
-                "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tout toute toutes trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
+                "raconter randonnee rapide rate rater recette recevoir recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
+                "sable sac saigon saison salade sale salle salon sante sapa sauce sens sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soigne soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
+                "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete the tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tousse tout toute toutes toux trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
                 "universite",
-                "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers voudrais voulez vrai vraiment vue",
+                "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers vomis voudrais voulez vrai vraiment vue",
                 "week weekend wifi",
                 "yeux",
                 "zoo"
@@ -8562,7 +8772,7 @@
             },
             "modelAnswers": [
               "Salut Camille ! Comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est petit mais très calme. Il y a une chambre, une cuisine et un beau balcon. Il est à côté du parc. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. À bientôt ! Mai",
-              "Chère Camille, je t'écris de ma nouvelle maison ! Elle est grande et elle a un jardin avec des fleurs. J'ai deux chambres et une grande cuisine. Est-ce que tu es libre dimanche ? Je t'invite à dîner à sept heures. Mon adresse est 12 rue du Port. Bises, Duc"
+              "Chère Camille, je t'écris de ma nouvelle maison ! Elle est grande et elle a un jardin avec des fleurs. J'ai deux chambres et une grande cuisine. Est-ce que tu es libre dimanche ? Je t'invite à dîner à dix-neuf heures. J'habite au 12 rue du Port. Bises, Duc"
             ]
           },
           "objectiveTargets": [
@@ -8574,6 +8784,7 @@
             "fr:w:dimanche",
             "fr:w:etre",
             "fr:w:faire",
+            "fr:w:habiter",
             "fr:w:heure",
             "fr:w:maison",
             "fr:w:rue",
@@ -8593,7 +8804,7 @@
             "id": "fr-exx-delf_a1-b_s2_01",
             "writingTaskId": "fr.write.delf_b_message",
             "writingMode": "guided",
-            "instruction": "Exercise 2 — You are on holiday. Write to your French colleague Julien: say where you are, what the weather is like, what you do every day, and when you come back. Start with a greeting and end with a closing. Write at least 40 words.",
+            "instruction": "Exercise 2 — You are ill today. Write to Julien, who is in your French class: say that you cannot come to class, describe how you feel, and ask what the homework is. Start with a greeting and end with a closing. Write at least 40 words; fewer than 20 words earn 0 points, as in the real exam.",
             "rubric": {
               "requiredSlots": [
                 {
@@ -8614,159 +8825,166 @@
                   "repeatable": true
                 },
                 {
-                  "id": "place",
-                  "description": "where you are",
+                  "id": "absent",
+                  "description": "that you are not coming to class",
                   "variants": [
-                    "je suis à",
-                    "je suis au",
-                    "je suis en",
-                    "je suis dans",
-                    "je suis chez",
-                    "nous sommes à",
-                    "nous sommes au",
-                    "nous sommes en",
-                    "nous sommes dans",
-                    "nous sommes chez",
-                    "on est à",
-                    "on est au",
-                    "on est en",
-                    "je suis maintenant à",
-                    "je suis en vacances",
-                    "je passe mes vacances",
-                    "je passe des vacances",
-                    "je passe une semaine",
-                    "nous passons",
-                    "je reste à",
-                    "je reste au",
-                    "en vacances à",
-                    "en vacances au",
-                    "en vacances en",
-                    "vacances à",
-                    "vacances au",
-                    "vacances en",
-                    "je t'écris de",
-                    "je t'écris du",
-                    "je vous écris de",
-                    "je suis avec"
+                    "je ne peux pas venir",
+                    "je ne peux pas aller",
+                    "je ne peux pas être",
+                    "je ne peux pas assister",
+                    "je peux pas venir",
+                    "je peux pas aller",
+                    "je ne peux pas participer",
+                    "je ne pourrai pas",
+                    "je ne viens pas",
+                    "je viens pas",
+                    "je ne vais pas venir",
+                    "je ne vais pas aller",
+                    "je ne viendrai pas",
+                    "je n'irai pas",
+                    "je ne vais pas en classe",
+                    "je ne vais pas en cours",
+                    "je ne vais pas au cours",
+                    "je ne vais pas à l'école",
+                    "je ne vais pas à la classe",
+                    "je ne vais pas à la leçon",
+                    "je vais pas en classe",
+                    "je vais pas en cours",
+                    "je vais pas au cours",
+                    "je vais pas à l'école",
+                    "je vais pas à la classe",
+                    "je vais pas à la leçon",
+                    "je ne suis pas en classe",
+                    "je ne suis pas en cours",
+                    "je ne suis pas au cours",
+                    "je ne suis pas à l'école",
+                    "je ne suis pas à la classe",
+                    "je ne suis pas à la leçon",
+                    "je ne serai pas en classe",
+                    "je ne serai pas en cours",
+                    "je ne serai pas au cours",
+                    "je ne serai pas à l'école",
+                    "je ne serai pas à la classe",
+                    "je ne serai pas à la leçon",
+                    "je suis pas en classe",
+                    "je suis pas en cours",
+                    "je suis pas au cours",
+                    "je suis pas à l'école",
+                    "je suis pas à la classe",
+                    "je suis pas à la leçon",
+                    "je ne suis pas là",
+                    "je ne serai pas là",
+                    "je suis absent",
+                    "je suis absente",
+                    "je serai absent",
+                    "je serai absente",
+                    "je vais être absent",
+                    "je vais être absente",
+                    "je rate",
+                    "je vais rater",
+                    "je manque",
+                    "je vais manquer",
+                    "je reste à la maison",
+                    "je reste chez moi",
+                    "je dois rester",
+                    "je vais rester",
+                    "impossible de venir",
+                    "impossible pour moi de venir",
+                    "mon absence"
                   ],
                   "cueProvided": false,
                   "repeatable": true
                 },
                 {
-                  "id": "weather",
-                  "description": "the weather",
+                  "id": "health",
+                  "description": "how you feel",
                   "variants": [
-                    "il fait",
-                    "il ne fait pas",
-                    "il pleut",
-                    "il ne pleut pas",
-                    "il neige",
-                    "il y a du soleil",
-                    "il y a du vent",
-                    "il y a des nuages",
-                    "le soleil",
-                    "du soleil",
-                    "le temps est",
-                    "la météo est",
-                    "le ciel est",
-                    "un temps",
-                    "beau temps",
-                    "mauvais temps",
-                    "chaud",
-                    "froid",
-                    "degrés"
+                    "je suis malade",
+                    "suis très malade",
+                    "suis un peu malade",
+                    "je suis tombé malade",
+                    "je suis tombée malade",
+                    "je me sens",
+                    "je ne me sens pas",
+                    "je vais mal",
+                    "je ne vais pas bien",
+                    "ça ne va pas",
+                    "ça va pas",
+                    "ça va mal",
+                    "mal à la",
+                    "mal à l'",
+                    "mal au",
+                    "mal aux",
+                    "mal partout",
+                    "j'ai très mal",
+                    "fièvre",
+                    "température",
+                    "rhume",
+                    "enrhumé",
+                    "enrhumée",
+                    "grippe",
+                    "covid",
+                    "angine",
+                    "gastro",
+                    "allergie",
+                    "migraine",
+                    "je tousse",
+                    "la toux",
+                    "je vomis",
+                    "nez qui coule",
+                    "nez bouché",
+                    "je suis fatigué",
+                    "je suis fatiguée",
+                    "suis très fatigué",
+                    "suis très fatiguée",
+                    "je dors mal",
+                    "je suis au lit",
+                    "je reste au lit",
+                    "j'ai froid",
+                    "j'ai très froid"
                   ],
                   "cueProvided": false,
                   "repeatable": true
                 },
                 {
-                  "id": "activity",
-                  "description": "what you do",
+                  "id": "homework",
+                  "description": "the question about the homework",
                   "variants": [
-                    "je vais à la",
-                    "je vais au",
-                    "je vais dans",
-                    "je vais nager",
-                    "je vais manger",
-                    "nous allons à la",
-                    "nous allons au",
-                    "on va à la",
-                    "on va au",
-                    "je mange",
-                    "nous mangeons",
-                    "on mange",
-                    "je nage",
-                    "nous nageons",
-                    "on nage",
-                    "je me promène",
-                    "nous nous promenons",
-                    "on se promène",
-                    "je marche",
-                    "nous marchons",
-                    "on marche",
-                    "je visite",
-                    "nous visitons",
-                    "on visite",
-                    "je fais du",
-                    "je fais de la",
-                    "je fais de",
-                    "je fais des",
-                    "nous faisons",
-                    "on fait",
-                    "je lis",
-                    "je dors",
-                    "je joue",
-                    "nous jouons",
-                    "on joue",
-                    "je bois",
-                    "je prends",
-                    "nous prenons",
-                    "je regarde",
-                    "j'achète",
-                    "j'écoute",
-                    "je cuisine",
-                    "je danse",
-                    "je sors",
-                    "nous sortons",
-                    "je vois",
-                    "je me repose",
-                    "je me baigne",
-                    "je découvre",
-                    "je bronze",
-                    "je travaille",
-                    "je ne travaille pas"
+                    "devoirs",
+                    "le devoir",
+                    "un devoir",
+                    "un exercice",
+                    "l'exercice",
+                    "exercices",
+                    "quelle page",
+                    "quelles pages",
+                    "travail à la maison",
+                    "travail à faire",
+                    "le travail pour",
+                    "qu'est ce qu'il faut faire",
+                    "que faut il faire",
+                    "qu'est ce que je dois faire",
+                    "que dois je faire",
+                    "qu'est ce que nous devons faire",
+                    "qu'est ce qu'on doit faire",
+                    "m'envoyer la leçon",
+                    "la leçon à"
                   ],
                   "cueProvided": false,
-                  "repeatable": true
-                },
-                {
-                  "id": "return",
-                  "description": "when you come back",
-                  "variants": [
-                    "je rentre",
-                    "je reviens",
-                    "je retourne",
-                    "nous rentrons",
-                    "nous revenons",
-                    "nous retournons",
-                    "on rentre",
-                    "on revient",
-                    "je vais rentrer",
-                    "je vais revenir",
-                    "je serai",
-                    "je rentrerai",
-                    "je reviendrai",
-                    "je suis de retour",
-                    "de retour",
-                    "mon retour",
-                    "mon avion",
-                    "mon train",
-                    "je finis mes vacances",
-                    "mes vacances finissent",
-                    "je pars d'ici"
-                  ],
-                  "cueProvided": false,
-                  "repeatable": true
+                  "repeatable": true,
+                  "refused": [
+                    "mes devoirs sont",
+                    "fait mes devoirs",
+                    "fini mes devoirs",
+                    "fait les devoirs",
+                    "fini les devoirs",
+                    "fait les exercices",
+                    "fini les exercices",
+                    "fait mes exercices",
+                    "fini mes exercices",
+                    "fais mes devoirs",
+                    "fais mes exercices"
+                  ]
                 },
                 {
                   "id": "closing",
@@ -8774,15 +8992,20 @@
                   "variants": [
                     "à bientôt",
                     "à très bientôt",
-                    "à samedi",
                     "à plus",
                     "à plus tard",
                     "à tout à l'heure",
                     "à la semaine prochaine",
-                    "à lundi",
-                    "à dimanche",
                     "à demain",
+                    "à lundi",
+                    "à mardi",
+                    "à mercredi",
+                    "à jeudi",
+                    "à vendredi",
+                    "à samedi",
+                    "à dimanche",
                     "bises",
+                    "bise",
                     "grosses bises",
                     "bisous",
                     "gros bisous",
@@ -8817,36 +9040,36 @@
               "minTokens": 40,
               "maxTokens": 120,
               "alsoKnown": [
-                "abord accord achat acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attends autobus autre autres avion avril",
+                "abord absence absent absente accord accueillir achat achete achetee acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien angine anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attend attendons attends autobus autre autres avion avril",
                 "baigne baigner bain balcon banh bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes boulangerie boulot bouteille bronze bronzer",
-                "canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copine copines cote coucou couleur cour courir courses court cousin cousine couverts cuisine cuisiner cuisines culture",
-                "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demenage demenagement demenager dernier derniere derriere desert dessert dessin deteste deuxieme devant diner dit dites divan dois doit dormir dors dort douche droit dur",
-                "ecole ecrire ecris ecrit eglise embrasse embrassons emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice explique",
-                "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo fruits",
-                "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit gros grosse grosses groupe guitare",
-                "ha hanoi hau haut heureuse heureux hier hiver ho hoi horaire hue huit",
+                "cahier canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaud chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copier copine copines cote coucou couleur cour courir cours courses court cousin cousine couverts covid cremaillere cuisine cuisiner cuisines culture",
+                "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demande demander demenage demenagement demenager dernier derniere derriere desert desole desolee dessert dessin deteste deuxieme devant devoir devoirs diner dit dites divan docteur dois doit dommage dormir dors dort dos douche droit dur",
+                "ecole ecrire ecris ecrit eglise embrasse embrassons emmenage emmenager emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice exercices explique",
+                "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier fievre film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo froid fruits",
+                "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit grippe gros grosse grosses groupe guitare",
+                "ha hanoi hau haut heureuse heureux hier hiver ho hoi hopital horaire hue huit",
                 "ici idee ile iles immense immeuble instant interessant interessante invitation invite invitee inviter invites invitons italien",
                 "jamais janvier japonais jardin jardins jaune jean jeu jeudi jeune jeunes jeux joli jolie jolies jolis joue jouer jouet jouons journal juillet juin jumeaux jusqu jusque",
                 "kilometre kilometres",
-                "lac lampe langue laver legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locaux logement loin lointain loisirs long louer lumiere lumineuse lumineux lundi lune lyon",
-                "magasins magnifique magnifiques maillot maintenant maman manque manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
-                "nage nageons nager nang natation nature neige nem nems neuve nha nice noir nom nombreux nord normal nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
+                "lac lampe langue laver lecon lecons legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locataire locaux logement loin lointain loisirs long loue louer louons lumiere lumineuse lumineux lundi lune lyon",
+                "magasins magnifique magnifiques maillot maintenant mal malade maman manque manquer manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais medecin medicament medicaments meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
+                "nage nageons nager nang natation nature neige nem nems neuve nez nha nice noir nom nombreux nord normal note notes nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
                 "occupe occupee ocean octobre oncle orange ordinateur ouest",
-                "papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pense penser perdu personne personnes peu peur peut peux pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
+                "page pages papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pends pense penser perdu personne personnes peu peur peut peux pharmacie pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
                 "quartier quelle quelles quelque quelques quitte",
-                "raconter randonnee rapide recette recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
-                "sable sac saigon saison salade sale salle salon sapa sauce sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
-                "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tout toute toutes trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
+                "raconter randonnee rapide rate rater recette recevoir recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
+                "sable sac saigon saison salade sale salle salon sante sapa sauce sens sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soigne soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
+                "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete the tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tousse tout toute toutes toux trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
                 "universite",
-                "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers voudrais voulez vrai vraiment vue",
+                "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers vomis voudrais voulez vrai vraiment vue",
                 "week weekend wifi",
                 "yeux",
                 "zoo"
               ]
             },
             "modelAnswers": [
-              "Bonjour Julien ! Je suis à Da Nang, au Vietnam, avec ma famille. Il fait très chaud et il y a du soleil. Le matin, je vais à la plage et je nage. Le soir, nous mangeons du poisson au restaurant. Je rentre à Paris dimanche. À lundi, au bureau ! Mai",
-              "Cher Julien, je passe mes vacances à Nice. Il ne fait pas froid, mais il pleut un peu. Je visite les musées et je fais du vélo avec mes enfants. L'après-midi, je bois un café devant la mer. Je reviens samedi prochain. Comment ça va au travail ? Amicalement, Duc"
+              "Bonjour Julien ! Aujourd'hui, je ne peux pas venir au cours de français. Je suis malade : j'ai mal à la tête et j'ai de la fièvre. Je reste au lit et je bois du thé. Qu'est-ce que nous avons comme devoirs ? Merci beaucoup et à lundi ! Mai",
+              "Salut Julien, ça va ? Moi, ça ne va pas bien. J'ai un gros rhume et j'ai mal à la gorge. Je ne vais pas en classe ce soir, je reste à la maison. Tu peux m'envoyer les exercices, s'il te plaît ? J'espère revenir mardi. Bonne soirée, Duc"
             ]
           },
           "objectiveTargets": [
@@ -8854,20 +9077,16 @@
           ],
           "lexemeRefs": [
             "fr:w:aller",
+            "fr:w:avoir",
             "fr:w:boire",
             "fr:w:bonjour",
-            "fr:w:bureau",
-            "fr:w:cafe",
-            "fr:w:dimanche",
             "fr:w:etre",
-            "fr:w:faire",
-            "fr:w:matin",
-            "fr:w:musee",
-            "fr:w:plage",
-            "fr:w:poisson",
-            "fr:w:restaurant",
-            "fr:w:samedi",
-            "fr:w:soir"
+            "fr:w:maison",
+            "fr:w:merci",
+            "fr:w:rester",
+            "fr:w:salut",
+            "fr:w:soir",
+            "fr:w:the"
           ]
         },
         {
@@ -8914,12 +9133,8 @@
               "gloss": "country"
             },
             {
-              "surface": "travail",
-              "gloss": "work"
-            },
-            {
-              "surface": "étudiant",
-              "gloss": "student"
+              "surface": "faites des études",
+              "gloss": "study, be a student"
             },
             {
               "surface": "week-end",
@@ -8928,6 +9143,10 @@
             {
               "surface": "passe",
               "gloss": "to come by, to move on"
+            },
+            {
+              "surface": "deuxième",
+              "gloss": "second"
             },
             {
               "surface": "partie",
@@ -8988,7 +9207,7 @@
             },
             {
               "surface": "vietnamien",
-              "gloss": "Vietnamese"
+              "gloss": "Vietnamese (language)"
             },
             {
               "surface": "anglais",
@@ -8997,6 +9216,10 @@
             {
               "surface": "passe",
               "gloss": "to come by, to move on"
+            },
+            {
+              "surface": "deuxième",
+              "gloss": "second"
             },
             {
               "surface": "partie",
@@ -9056,8 +9279,8 @@
               "gloss": "third"
             },
             {
-              "surface": "voiture",
-              "gloss": "car"
+              "surface": "jardin",
+              "gloss": "garden"
             },
             {
               "surface": "dernière",
@@ -9105,8 +9328,8 @@
               "gloss": "word"
             },
             {
-              "surface": "tous",
-              "gloss": "all"
+              "surface": "tous les soirs",
+              "gloss": "every evening"
             },
             {
               "surface": "deuxième",
@@ -9129,8 +9352,24 @@
               "gloss": "third"
             },
             {
-              "surface": "mari",
-              "gloss": "husband"
+              "surface": "cuisine",
+              "gloss": "kitchen, cooking"
+            },
+            {
+              "surface": "vietnamienne",
+              "gloss": "Vietnamese"
+            },
+            {
+              "surface": "prépare",
+              "gloss": "make, prepare"
+            },
+            {
+              "surface": "souvent",
+              "gloss": "often"
+            },
+            {
+              "surface": "soupe",
+              "gloss": "soup"
             },
             {
               "surface": "dernière",
@@ -9158,7 +9397,7 @@
           "exercise": {
             "type": "interactionScenario",
             "id": "fr-exx-delf_a1-a_p3_01",
-            "scenarioId": "fr.scenario.delf_a_cafe"
+            "scenarioId": "fr.scenario.delf_a_fleurs"
           },
           "objectiveTargets": [
             "fr.obj.interaction.practical_needs"
@@ -9166,40 +9405,36 @@
           "lexemeRefs": [],
           "glossary": [
             {
-              "surface": "désirez",
-              "gloss": "would like"
+              "surface": "fleurs",
+              "gloss": "flowers"
             },
             {
-              "surface": "sur place",
-              "gloss": "here, to eat in"
+              "surface": "préférez",
+              "gloss": "prefer"
             },
             {
-              "surface": "à emporter",
-              "gloss": "to take away"
+              "surface": "quelle",
+              "gloss": "which"
             },
             {
-              "surface": "ici",
-              "gloss": "here"
+              "surface": "couleur",
+              "gloss": "colour"
             },
             {
-              "surface": "sandwich",
-              "gloss": "sandwich"
+              "surface": "bouquet",
+              "gloss": "bouquet"
+            },
+            {
+              "surface": "autre chose",
+              "gloss": "something else"
             },
             {
               "surface": "et avec ça",
               "gloss": "anything else"
             },
             {
-              "surface": "autre",
-              "gloss": "other"
-            },
-            {
-              "surface": "chose",
-              "gloss": "things"
-            },
-            {
-              "surface": "bon appétit",
-              "gloss": "enjoy your meal"
+              "surface": "en espèces",
+              "gloss": "in cash"
             }
           ]
         },
@@ -9211,7 +9446,7 @@
           "exercise": {
             "type": "interactionScenario",
             "id": "fr-exx-delf_a1-b_p3_01",
-            "scenarioId": "fr.scenario.delf_b_gare"
+            "scenarioId": "fr.scenario.delf_b_velos"
           },
           "objectiveTargets": [
             "fr.obj.interaction.practical_needs"
@@ -9219,36 +9454,52 @@
           "lexemeRefs": [],
           "glossary": [
             {
-              "surface": "quelle",
-              "gloss": "which"
+              "surface": "peux",
+              "gloss": "can"
             },
             {
-              "surface": "aller simple",
-              "gloss": "one-way (ticket)"
+              "surface": "aider",
+              "gloss": "to help"
             },
             {
-              "surface": "aller-retour",
-              "gloss": "return (ticket)"
+              "surface": "louer",
+              "gloss": "to rent"
             },
             {
-              "surface": "rentrez",
-              "gloss": "to come back"
+              "surface": "vélos",
+              "gloss": "bike"
             },
             {
-              "surface": "partez",
-              "gloss": "to leave"
-            },
-            {
-              "surface": "midi",
-              "gloss": "midday"
-            },
-            {
-              "surface": "partir",
-              "gloss": "to leave"
+              "surface": "toute la journée",
+              "gloss": "the whole day"
             },
             {
               "surface": "d'accord",
               "gloss": "OK"
+            },
+            {
+              "surface": "venez",
+              "gloss": "to come"
+            },
+            {
+              "surface": "ouvrons",
+              "gloss": "open"
+            },
+            {
+              "surface": "pouvez",
+              "gloss": "can"
+            },
+            {
+              "surface": "venir",
+              "gloss": "to come"
+            },
+            {
+              "surface": "en espèces",
+              "gloss": "in cash"
+            },
+            {
+              "surface": "promenade",
+              "gloss": "ride, walk"
             }
           ]
         }

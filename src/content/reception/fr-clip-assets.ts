@@ -183,5 +183,5 @@ export const RECEPTION_CLIP_ASSETS: Record<string, number> = {
   "fr.clip.ix_a1cap_invitation_invite_ask": require("../../../assets/audio/fr-reception/1d39619f89a049f77eee.mp3"),
   "fr.clip.ix_a1cap_invitation_confirm_s": require("../../../assets/audio/fr-reception/a51d53b5eedd44c3d0f0.mp3"),
   "fr.clip.ix_a1cap_invitation_confirm_ask": require("../../../assets/audio/fr-reception/f535d3368d2686cc510b.mp3"),
-  "fr.clip.ix_delf_a_cafe_2_s": require("../../../assets/audio/fr-reception/3fd5c8f3c82a4afbc0a7.mp3"),
+  "fr.clip.ix_delf_b_velos_0": require("../../../assets/audio/fr-reception/f90031a5e15410f747b0.mp3"),
 };

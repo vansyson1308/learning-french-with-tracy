@@ -734,7 +734,7 @@
    "blocks": [
     {
      "kind": "paragraph",
-     "text": "Bonjour Monsieur Le,"
+     "text": "Bonjour Monsieur Tran,"
     },
     {
      "kind": "paragraph",
@@ -746,7 +746,7 @@
     },
     {
      "kind": "paragraph",
-     "text": "Madame Girard, votre voisine"
+     "text": "Sylvie Girard, votre voisine"
     }
    ],
    "objectiveRefs": [
@@ -766,8 +766,7 @@
     "fr:w:fermer",
     "fr:w:aimer",
     "fr:w:dimanche",
-    "fr:w:merci",
-    "fr:w:madame"
+    "fr:w:merci"
    ],
    "supportGlossary": [
     {
@@ -1062,7 +1061,7 @@
     },
     {
      "kind": "paragraph",
-     "text": "21 h : concert sur la place. S'il pleut, le concert est dans l'école."
+     "text": "21 h : concert sur la place. S'il pleut, le concert a lieu dans l'école."
     }
    ],
    "objectiveRefs": [
@@ -1074,8 +1073,7 @@
     "fr:w:cafe",
     "fr:w:depart",
     "fr:w:prix",
-    "fr:w:place",
-    "fr:w:etre"
+    "fr:w:place"
    ],
    "supportGlossary": [
     {
@@ -1223,6 +1221,13 @@
      "gloss": {
       "vi": "nếu trời mưa",
       "en": "if it rains"
+     }
+    },
+    {
+     "surface": "a lieu",
+     "gloss": {
+      "vi": "diễn ra",
+      "en": "takes place"
      }
     }
    ],
@@ -1491,7 +1496,7 @@
     },
     {
      "kind": "paragraph",
-     "text": "Si vous êtes malade, écrivez-moi jeudi soir."
+     "text": "Si vous êtes malades, écrivez-moi jeudi soir."
     },
     {
      "kind": "paragraph",
@@ -1605,7 +1610,7 @@
      }
     },
     {
-     "surface": "malade",
+     "surface": "malades",
      "gloss": {
       "vi": "ốm",
       "en": "ill"
@@ -1666,7 +1671,7 @@
     },
     {
      "kind": "paragraph",
-     "text": "Au centre du parc : le lac. Il est interdit de nager."
+     "text": "Au centre du parc : le lac. Baignade interdite."
     },
     {
      "kind": "paragraph",
@@ -1674,7 +1679,7 @@
     },
     {
      "kind": "paragraph",
-     "text": "À côté du café : le jardin des chiens. Dans les autres jardins, les chiens sont interdits."
+     "text": "À côté du café : le parc à chiens. Dans les autres parties du parc, les chiens sont interdits."
     }
    ],
    "objectiveRefs": [
@@ -1686,10 +1691,10 @@
     "fr:w:droite",
     "fr:w:heure",
     "fr:w:gauche",
-    "fr:w:etre",
     "fr:w:cafe",
     "fr:w:ouvert",
-    "fr:w:chien"
+    "fr:w:chien",
+    "fr:w:etre"
    ],
    "supportGlossary": [
     {
@@ -1763,17 +1768,10 @@
      }
     },
     {
-     "surface": "interdit",
+     "surface": "baignade interdite",
      "gloss": {
-      "vi": "cấm",
-      "en": "not allowed"
-     }
-    },
-    {
-     "surface": "nager",
-     "gloss": {
-      "vi": "bơi",
-      "en": "to swim"
+      "vi": "cấm bơi",
+      "en": "no swimming"
      }
     },
     {
@@ -1791,10 +1789,10 @@
      }
     },
     {
-     "surface": "jardin",
+     "surface": "parc à chiens",
      "gloss": {
-      "vi": "khu vườn",
-      "en": "garden"
+      "vi": "khu dành cho chó",
+      "en": "dog park"
      }
     },
     {
@@ -1805,10 +1803,10 @@
      }
     },
     {
-     "surface": "jardins",
+     "surface": "parties",
      "gloss": {
-      "vi": "khu vườn",
-      "en": "garden"
+      "vi": "phần",
+      "en": "part"
      }
     },
     {
@@ -1833,7 +1831,7 @@
    "blocks": [
     {
      "kind": "paragraph",
-     "text": "Boulangerie Dupuis : fermée du 1er au 20 août. Ouverte le 21 août à 7 h."
+     "text": "Boulangerie Dupuis : fermée du 1er au 20 août. Réouverture le 21 août à 7 h."
     },
     {
      "kind": "paragraph",
@@ -1841,11 +1839,11 @@
     },
     {
      "kind": "paragraph",
-     "text": "Coiffeur Jean : l'après-midi, sans rendez-vous. Fermé le lundi."
+     "text": "Salon de coiffure Jean : l'après-midi, sans rendez-vous. Fermé le lundi."
     },
     {
      "kind": "paragraph",
-     "text": "Poste : en août, ouverte seulement le matin."
+     "text": "La Poste : en août, ouverte seulement le matin."
     },
     {
      "kind": "paragraph",
@@ -1880,6 +1878,13 @@
      }
     },
     {
+     "surface": "réouverture",
+     "gloss": {
+      "vi": "mở cửa lại",
+      "en": "reopening"
+     }
+    },
+    {
      "surface": "pharmacie",
      "gloss": {
       "vi": "hiệu thuốc",
@@ -1901,10 +1906,17 @@
      }
     },
     {
-     "surface": "coiffeur",
+     "surface": "salon de coiffure",
      "gloss": {
-      "vi": "thợ cắt tóc",
-      "en": "hairdresser"
+      "vi": "tiệm cắt tóc",
+      "en": "hairdresser's"
+     }
+    },
+    {
+     "surface": "l'après-midi",
+     "gloss": {
+      "vi": "buổi chiều",
+      "en": "afternoon"
      }
     },
     {
