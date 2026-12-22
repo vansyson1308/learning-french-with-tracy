@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "language": "zh",
+  "nativeCode": "vi",
+  "unit": "char",
+  "classes": {
+    "num": [
+      "一",
+      "二",
+      "两",
+      "三",
+      "四",
+      "五",
+      "六",
+      "七",
+      "八",
+      "九",
+      "十",
+      "几"
+    ],
+    "mw": [
+      "本",
+      "张",
+      "只",
+      "件",
+      "双",
+      "条",
+      "辆"
+    ],
+    "allmw": [
+      "本",
+      "张",
+      "只",
+      "件",
+      "双",
+      "条",
+      "辆",
+      "把",
+      "个",
+      "杯",
+      "瓶",
+      "次",
+      "口"
+    ],
+    "adj": [
+      "高",
+      "大",
+      "小",
+      "冷",
+      "热",
+      "贵",
+      "便宜",
+      "漂亮",
+      "忙",
+      "累",
+      "好",
+      "新",
+      "旧",
+      "干净",
+      "重",
+      "轻",
+      "年轻",
+      "热情",
+      "远",
+      "近",
+      "快",
+      "慢",
+      "辣",
+      "可爱"
+    ],
+    "verb": [
+      "工作",
+      "上班",
+      "吃饭",
+      "休息",
+      "加班",
+      "学习",
+      "睡觉",
+      "看电视",
+      "开会",
+      "买东西",
+      "吃早饭",
+      "喝咖啡",
+      "吃午饭"
+    ],
+    "time": [
+      "明天",
+      "昨天",
+      "今天",
+      "后天",
+      "星期一",
+      "星期二",
+      "星期三",
+      "星期四",
+      "星期五",
+      "星期六",
+      "星期天",
+      "晚上",
+      "早上",
+      "下午",
+      "上午",
+      "每天",
+      "周末",
+      "现在"
+    ],
+    "who": [
+      "我",
+      "你",
+      "他",
+      "她",
+      "我们",
+      "你们",
+      "他们"
+    ],
+    "noun": [
+      "手机",
+      "书",
+      "朋友",
+      "衣服",
+      "房间",
+      "名字",
+      "妈妈",
+      "爸爸",
+      "哥哥",
+      "姐姐",
+      "弟弟",
+      "妹妹",
+      "车",
+      "包",
+      "鞋",
+      "护照",
+      "钱包",
+      "电话",
+      "老师",
+      "同事",
+      "家",
+      "公司",
+      "妻子",
+      "丈夫",
+      "孩子"
+    ],
+    "place": [
+      "里",
+      "上",
+      "下",
+      "旁边",
+      "对面",
+      "左边",
+      "右边",
+      "外边",
+      "前边",
+      "后边"
+    ]
+  },
+  "rules": [
+    {
+      "id": "zh:rule:bu-mei",
+      "conceptId": "zh:concept:bu-mei",
+      "title": "不 hay 没",
+      "explain": "有 luôn phủ định bằng 没: 没有. Việc đã không xảy ra cũng dùng 没: 昨天没去. Thói quen, ý định và 是 dùng 不.",
+      "contrast": {
+        "native": "Tôi không có tiền. Hôm qua tôi không đi.",
+        "target": "我没有钱。我昨天没去。",
+        "note": "Tiếng Việt dùng \"không\" cho cả hai. Tiếng Trung tách 不 và 没."
+      },
+      "examples": [
+        {
+          "wrong": "我不有钱。",
+          "right": "我没有钱。",
+          "accept": [
+            "我没钱。"
+          ],
+          "native": "Tôi không có tiền."
+        },
+        {
+          "wrong": "我昨天不去。",
+          "right": "我昨天没去。",
+          "accept": [
+            "昨天我没去。",
+            "我昨天没有去。"
+          ],
+          "native": "Hôm qua tôi không đi."
+        },
+        {
+          "wrong": "我没是学生。",
+          "right": "我不是学生。",
+          "native": "Tôi không phải là học sinh."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "不>没",
+          "after": "有"
+        },
+        {
+          "pair": "不有>没有?"
+        },
+        {
+          "pair": "不>没(?:有)?",
+          "before": ".*昨天.*"
+        },
+        {
+          "pair": "没>不",
+          "after": "(?:是|会)"
+        },
+        {
+          "pair": "没>不",
+          "before": ".*明天.*"
+        }
+      ]
+    },
+    {
+      "id": "zh:rule:hen-adjective",
+      "conceptId": "zh:concept:hen-adjective",
+      "title": "Tính từ: dùng 很, không dùng 是",
+      "explain": "Nói 他很高, 今天很冷. Giữa chủ ngữ và tính từ không có 是. 很 ở đây thường không cần dịch là \"rất\".",
+      "examples": [
+        {
+          "wrong": "他是高。",
+          "right": "他很高。",
+          "accept": [
+            "他高。"
+          ],
+          "native": "Anh ấy cao."
+        },
+        {
+          "wrong": "今天是冷。",
+          "right": "今天很冷。",
+          "accept": [
+            "今天冷。"
+          ],
+          "native": "Hôm nay lạnh."
+        },
+        {
+          "wrong": "我是忙。",
+          "right": "我很忙。",
+          "accept": [
+            "我忙。"
+          ],
+          "native": "Tôi bận."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "是>很",
+          "after": "{adj}(?!的)(?:$|，)"
+        },
+        {
+          "pair": "是>",
+          "before": "(?:非常|特别)?",
+          "after": "{adj}$"
+        }
+      ]
+    },
+    {
+      "id": "zh:rule:measure-word",
+      "conceptId": "zh:concept:measure-words",
+      "title": "Số + lượng từ + danh từ",
+      "explain": "Giữa số và danh từ phải có lượng từ, và mỗi loại vật có từ riêng: 三本书, 一件衣服, 两张票, 一双鞋.",
+      "contrast": {
+        "native": "ba quyển sách, hai cái vé",
+        "target": "三本书，两张票",
+        "note": "Tiếng Việt cũng có lượng từ, nhưng cách chia loại khác: \"cái\" không phải lúc nào cũng là 个."
+      },
+      "examples": [
+        {
+          "wrong": "我有三书。",
+          "right": "我有三本书。",
+          "native": "Tôi có ba quyển sách."
+        },
+        {
+          "wrong": "我买一个衣服。",
+          "right": "我买一件衣服。",
+          "native": "Tôi mua một bộ quần áo."
+        },
+        {
+          "wrong": "我要两本票。",
+          "right": "我要两张票。",
+          "native": "Tôi cần hai vé."
+        }
+      ],
+      "detect": [
+        {
+          "pair": ">(?:{mw}|个)",
+          "before": "{num}",
+          "after": "(?!家)(?:{noun}|票|猫|狗|桌子|椅子|鱼|苹果|工人|学生|哥哥|弟弟|东西)"
+        },
+        {
+          "pair": "(?:本|张|件|条|辆|杯|瓶|口)>(?:{mw})|双>(?:本|张|只|件|条|辆)|只>(?:本|张|件|辆)",
+          "before": "(?:{num}|这|那)",
+          "after": "(?!\\S{0,3}狗)"
+        },
+        {
+          "pair": "个>(?:{mw})",
+          "before": "{num}",
+          "after": "\\S{0,5}(?:书|票|衣服|鞋|猫|鱼)"
+        }
+      ]
+    },
+    {
+      "id": "zh:rule:er-liang",
+      "conceptId": "zh:concept:liang-er",
+      "title": "Hai cái: 两, không phải 二",
+      "explain": "Trước lượng từ dùng 两: 两个人, 两本书. Khi đếm số và trong số lớn hơn mười dùng 二: 二, 十二, 二十.",
+      "contrast": {
+        "native": "hai người, mười hai",
+        "target": "两个人，十二",
+        "note": "Tiếng Việt chỉ có một từ \"hai\". Tiếng Trung tách 两 và 二."
+      },
+      "examples": [
+        {
+          "wrong": "我有二个孩子。",
+          "right": "我有两个孩子。",
+          "native": "Tôi có hai con."
+        },
+        {
+          "wrong": "我要二张票。",
+          "right": "我要两张票。",
+          "native": "Tôi cần hai vé."
+        },
+        {
+          "wrong": "现在二点。",
+          "right": "现在两点。",
+          "accept": [
+            "现在是两点。"
+          ],
+          "native": "Bây giờ là hai giờ."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "二>两",
+          "before": "(?:^|[^十一二三四五六七八九百第])",
+          "after": "(?:{allmw}|点|碗|块|天)"
+        },
+        {
+          "pair": "两>二",
+          "before": "十"
+        }
+      ]
+    },
+    {
+      "id": "zh:rule:modifier-first",
+      "conceptId": "zh:concept:de-modifier",
+      "title": "Từ bổ nghĩa đứng trước danh từ",
+      "explain": "Người sở hữu và tính từ đứng trước danh từ: 我的手机, 漂亮的衣服, 越南人. Danh từ chính luôn ở cuối.",
+      "contrast": {
+        "native": "điện thoại của tôi, người Việt Nam",
+        "target": "我的手机，越南人",
+        "note": "Tiếng Việt đặt phần bổ nghĩa sau danh từ. Tiếng Trung đặt trước."
+      },
+      "examples": [
+        {
+          "wrong": "这是手机我的。",
+          "right": "这是我的手机。",
+          "native": "Đây là điện thoại của tôi."
+        },
+        {
+          "wrong": "他是朋友我。",
+          "right": "他是我朋友。",
+          "accept": [
+            "他是我的朋友。"
+          ],
+          "native": "Anh ấy là bạn tôi."
+        },
+        {
+          "wrong": "我是人越南。",
+          "right": "我是越南人。",
+          "native": "Tôi là người Việt Nam."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({noun})的?({who})的?>\\2的?\\1"
+        },
+        {
+          "pair": "({noun})({adj})的?>\\2的?\\1"
+        },
+        {
+          "pair": "人(越南|中国)>\\1人"
+        },
+        {
+          "pair": "({noun})(新|旧|大|小)>\\2\\1"
+        }
+      ]
+    },
+    {
+      "id": "zh:rule:place-before-verb",
+      "conceptId": "zh:concept:time-place-order",
+      "title": "Nơi chốn và thời gian đứng trước động từ",
+      "explain": "Thứ tự là: ai, khi nào, ở đâu, làm gì. 我在工厂工作, 我明天去超市.",
+      "contrast": {
+        "native": "Tôi làm việc ở nhà máy.",
+        "target": "我在工厂工作。",
+        "note": "Tiếng Việt nói nơi chốn ở cuối câu. Tiếng Trung nói trước động từ."
+      },
+      "examples": [
+        {
+          "wrong": "我工作在工厂。",
+          "right": "我在工厂工作。",
+          "native": "Tôi làm việc ở nhà máy."
+        },
+        {
+          "wrong": "我去超市明天。",
+          "right": "我明天去超市。",
+          "accept": [
+            "明天我去超市。"
+          ],
+          "native": "Ngày mai tôi đi siêu thị."
+        },
+        {
+          "wrong": "我休息在家。",
+          "right": "我在家休息。",
+          "native": "Tôi nghỉ ở nhà."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({verb})(在\\S{1,5})>\\2\\1",
+          "after": "$"
+        },
+        {
+          "pair": "(\\S{2,9}?)({time})>\\2\\1",
+          "before": "(?:^|(?:{who}|我妈妈|我爸爸|我哥哥|我姐姐|我朋友|经理))",
+          "after": "$"
+        }
+      ]
+    },
+    {
+      "id": "zh:rule:ma-question",
+      "conceptId": "zh:concept:questions-ma",
+      "title": "Đã có từ để hỏi thì không thêm 吗",
+      "explain": "吗 biến câu kể thành câu hỏi có/không: 你是学生吗? Khi đã có 什么, 谁, 哪儿, 几 thì bỏ 吗.",
+      "examples": [
+        {
+          "wrong": "这是什么吗？",
+          "right": "这是什么？",
+          "native": "Đây là cái gì?"
+        },
+        {
+          "wrong": "洗手间在哪儿吗？",
+          "right": "洗手间在哪儿？",
+          "accept": [
+            "洗手间在哪里？"
+          ],
+          "native": "Nhà vệ sinh ở đâu?"
+        },
+        {
+          "wrong": "现在几点吗？",
+          "right": "现在几点？",
+          "accept": [
+            "现在几点了？"
+          ],
+          "native": "Bây giờ là mấy giờ?"
+        }
+      ],
+      "detect": [
+        {
+          "pair": "吗>",
+          "before": ".*(?:是什么|是谁|在哪儿|在哪里|几点|几个|几号|多少钱|星期几)",
+          "after": "$"
+        }
+      ]
+    },
+    {
+      "id": "zh:rule:you-zai",
+      "conceptId": "zh:concept:you-zai",
+      "title": "有: có cái gì; 在: ở đâu",
+      "explain": "Nơi chốn + 有 + vật: 桌子上有书. Vật + 在 + nơi chốn: 书在桌子上.",
+      "contrast": {
+        "native": "Trên bàn có sách. Sách ở trên bàn.",
+        "target": "桌子上有书。书在桌子上。",
+        "note": "\"Có\" là 有, \"ở\" là 在. Hãy xem câu bắt đầu bằng nơi chốn hay bằng vật."
+      },
+      "examples": [
+        {
+          "wrong": "手机有桌子上。",
+          "right": "手机在桌子上。",
+          "native": "Điện thoại ở trên bàn."
+        },
+        {
+          "wrong": "洗手间有哪儿？",
+          "right": "洗手间在哪儿？",
+          "accept": [
+            "洗手间在哪里？"
+          ],
+          "native": "Nhà vệ sinh ở đâu?"
+        },
+        {
+          "wrong": "宿舍里在洗手间。",
+          "right": "宿舍里有洗手间。",
+          "native": "Trong ký túc xá có nhà vệ sinh."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:有|是)>在",
+          "after": "(?:哪儿|哪里|.*{place}$)"
+        },
+        {
+          "pair": "在>有",
+          "before": ".*{place}"
+        }
+      ]
+    },
+    {
+      "id": "zh:rule:bi-comparison",
+      "conceptId": "zh:concept:comparison-bi",
+      "title": "So sánh: A 比 B + tính từ",
+      "explain": "今天比昨天冷. Phần so sánh đứng trước tính từ, và trước tính từ không có 很.",
+      "contrast": {
+        "native": "Hôm nay lạnh hơn hôm qua.",
+        "target": "今天比昨天冷。",
+        "note": "Tiếng Việt nói \"lạnh hơn hôm qua\". Tiếng Trung đặt \"hôm qua\" trước \"lạnh\"."
+      },
+      "examples": [
+        {
+          "wrong": "今天比昨天很冷。",
+          "right": "今天比昨天冷。",
+          "accept": [
+            "今天比昨天更冷。"
+          ],
+          "native": "Hôm nay lạnh hơn hôm qua."
+        },
+        {
+          "wrong": "这个大比那个。",
+          "right": "这个比那个大。",
+          "accept": [
+            "这个比那个更大。"
+          ],
+          "native": "Cái này to hơn cái kia."
+        },
+        {
+          "wrong": "他高比我。",
+          "right": "他比我高。",
+          "accept": [
+            "他比我更高。"
+          ],
+          "native": "Anh ấy cao hơn tôi."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:很|是|太|非常)>",
+          "before": ".*比.+",
+          "after": "{adj}$"
+        },
+        {
+          "pair": "(?:很)?({adj})(比\\S{1,5})>\\2\\1",
+          "after": "$"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "language": "it",
+  "nativeCode": "vi",
+  "unit": "word",
+  "classes": {
+    "num": [
+      "due",
+      "tre",
+      "quattro",
+      "cinque",
+      "sei",
+      "sette",
+      "otto",
+      "nove",
+      "dieci",
+      "undici",
+      "dodici",
+      "venti",
+      "trenta",
+      "quaranta",
+      "cinquanta",
+      "cento",
+      "molti",
+      "molte"
+    ],
+    "adjo": [
+      "nuov",
+      "piccol",
+      "ross",
+      "ner",
+      "bianc",
+      "alt",
+      "bass",
+      "vecchi",
+      "bell",
+      "buon",
+      "cald",
+      "fredd",
+      "car",
+      "malat",
+      "stanc",
+      "apert",
+      "chius",
+      "content"
+    ],
+    "stem": [
+      "abit",
+      "parl",
+      "lavor",
+      "mang",
+      "bev",
+      "compr",
+      "prend",
+      "cap",
+      "prefer",
+      "dorm",
+      "legg",
+      "studi",
+      "arriv",
+      "gioc",
+      "cammin",
+      "guard",
+      "cucin",
+      "ascolt"
+    ],
+    "noun": [
+      "mela",
+      "bambino",
+      "ragazza",
+      "ragazzo",
+      "latte",
+      "signora",
+      "succo",
+      "frutta",
+      "formaggio",
+      "pizza",
+      "strada",
+      "biglietto",
+      "mappa",
+      "museo",
+      "libro",
+      "casa",
+      "scuola",
+      "chiave",
+      "nome",
+      "tavolo",
+      "sedia",
+      "porta",
+      "gatto",
+      "cane",
+      "nonna",
+      "nonno",
+      "moglie",
+      "marito",
+      "madre",
+      "padre",
+      "sorella",
+      "fratello",
+      "figlio",
+      "figlia",
+      "film",
+      "computer",
+      "problema",
+      "foto",
+      "minuto",
+      "treno",
+      "stazione",
+      "macchina",
+      "telefono",
+      "camera",
+      "ristorante",
+      "bar",
+      "pane",
+      "vino",
+      "pollo",
+      "riso",
+      "caffe",
+      "calcio",
+      "borsa",
+      "valigia",
+      "citta",
+      "letto",
+      "conto",
+      "menu",
+      "lavoro",
+      "medico",
+      "farmacia",
+      "ospedale",
+      "farmaco",
+      "giorno",
+      "settimana"
+    ],
+    "essere": [
+      "sono",
+      "sei",
+      "e",
+      "siamo",
+      "siete"
+    ],
+    "avere": [
+      "ho",
+      "hai",
+      "ha",
+      "abbiamo",
+      "avete",
+      "hanno"
+    ],
+    "moto": [
+      "andat",
+      "arrivat",
+      "venut",
+      "partit",
+      "tornat",
+      "uscit"
+    ],
+    "fatto": [
+      "mangiato",
+      "parlato",
+      "dormito",
+      "letto",
+      "comprato",
+      "lavorato",
+      "bevuto",
+      "visto",
+      "fatto",
+      "preso",
+      "studiato"
+    ]
+  },
+  "rules": [
+    {
+      "id": "it:rule:article-gender",
+      "conceptId": "it:concept:definite-articles",
+      "title": "il, lo, la, l': chọn đúng mạo từ",
+      "explain": "Giống đực: il libro, lo zaino (trước z, s + phụ âm), l'amico. Giống cái: la casa, l'amica. Số nhiều: i, gli, le.",
+      "contrast": {
+        "native": "ngôi nhà, quyển sách",
+        "target": "la casa, il libro",
+        "note": "Danh từ tiếng Việt không có mạo từ và không có giống. Tiếng Ý cần cả hai."
+      },
+      "examples": [
+        {
+          "wrong": "Il casa è grande.",
+          "right": "La casa è grande.",
+          "native": "Ngôi nhà to."
+        },
+        {
+          "wrong": "Il zaino è nuovo.",
+          "right": "Lo zaino è nuovo.",
+          "native": "Ba lô mới."
+        },
+        {
+          "wrong": "La acqua è fredda.",
+          "right": "L'acqua è fredda.",
+          "native": "Nước lạnh."
+        },
+        {
+          "wrong": "I amici sono qui.",
+          "right": "Gli amici sono qui.",
+          "native": "Các bạn đang ở đây."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:il|lo|la)>(?:il|lo|la)",
+          "after": "(?:{noun}|zaino|studente|sport)"
+        },
+        {
+          "pair": "(?:il|lo|la) ([aeiou]\\w+)>l\\1"
+        },
+        {
+          "pair": "l([b-df-z]\\w+)>(?:il|lo|la) \\1"
+        },
+        {
+          "pair": "(?:i|gli|le)>(?:i|gli|le)",
+          "after": "(?:amici|case|libri|zaini|studenti|chiavi|ragazzi|ragazze|scarpe|gatti|uova|amiche)"
+        }
+      ]
+    },
+    {
+      "id": "it:rule:un-uno-una",
+      "conceptId": "it:concept:indefinite-articles",
+      "title": "un, uno, una, un'",
+      "explain": "Giống đực: un libro, un amico, uno zaino. Giống cái: una casa, un'amica. Chỉ giống cái mới có dấu lược.",
+      "examples": [
+        {
+          "wrong": "Ho uno libro.",
+          "right": "Ho un libro.",
+          "accept": [
+            "Io ho un libro."
+          ],
+          "native": "Tôi có một quyển sách."
+        },
+        {
+          "wrong": "Ho un zaino.",
+          "right": "Ho uno zaino.",
+          "accept": [
+            "Io ho uno zaino."
+          ],
+          "native": "Tôi có một cái ba lô."
+        },
+        {
+          "wrong": "Vorrei un camera.",
+          "right": "Vorrei una camera.",
+          "accept": [
+            "Io vorrei una camera."
+          ],
+          "native": "Tôi muốn một phòng."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:un|uno|una)>(?:un|uno|una)",
+          "after": "(?:{noun}|zaino|studente|amico|albergo|appuntamento|ospedale)"
+        },
+        {
+          "pair": "(?:un|uno|una) ([aeiou]\\w+)>un\\1"
+        },
+        {
+          "pair": "un([aeiou]\\w+)>un \\1"
+        }
+      ]
+    },
+    {
+      "id": "it:rule:avere-age",
+      "conceptId": "it:concept:essere-avere",
+      "title": "Tuổi, đói, khát, buồn ngủ: avere",
+      "explain": "Người Ý \"có\" tuổi, \"có\" cơn đói: Ho venti anni, ho fame, ho sonno. Không dùng essere ở đây.",
+      "examples": [
+        {
+          "wrong": "Sono venti anni.",
+          "right": "Ho venti anni.",
+          "accept": [
+            "Ho vent'anni.",
+            "Io ho venti anni."
+          ],
+          "native": "Tôi hai mươi tuổi."
+        },
+        {
+          "wrong": "Sono fame.",
+          "right": "Ho fame.",
+          "accept": [
+            "Io ho fame."
+          ],
+          "native": "Tôi đói."
+        },
+        {
+          "wrong": "Lui è trenta anni.",
+          "right": "Lui ha trenta anni.",
+          "accept": [
+            "Ha trenta anni.",
+            "Lui ha trent'anni."
+          ],
+          "native": "Anh ấy ba mươi tuổi."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "{essere}>{avere}",
+          "after": "(?:(?:\\w+ ){0,2}\\w*anni|(?:molta |molto )?(?:fame|sete|sonno|caldo|freddo)$|mal di)"
+        }
+      ]
+    },
+    {
+      "id": "it:rule:ce-ci-sono",
+      "conceptId": "it:concept:c-e-ci-sono",
+      "title": "Có cái gì ở đâu: c'è, ci sono",
+      "explain": "C'è với một thứ, ci sono với nhiều thứ: C'è un bar, ci sono due letti. Avere chỉ dùng khi ai đó sở hữu.",
+      "contrast": {
+        "native": "Ở đây có một quán bar.",
+        "target": "Qui c'è un bar.",
+        "note": "Tiếng Việt dùng \"có\" cho cả sở hữu lẫn tồn tại. Tiếng Ý tách avere và c'è."
+      },
+      "examples": [
+        {
+          "wrong": "Ha un bar qui vicino.",
+          "right": "C'è un bar qui vicino.",
+          "accept": [
+            "Qui vicino c'è un bar."
+          ],
+          "native": "Gần đây có một quán bar."
+        },
+        {
+          "wrong": "C'è due letti.",
+          "right": "Ci sono due letti.",
+          "native": "Có hai cái giường."
+        },
+        {
+          "wrong": "Ha due chiavi qui.",
+          "right": "Ci sono due chiavi qui.",
+          "accept": [
+            "Qui ci sono due chiavi."
+          ],
+          "native": "Ở đây có hai chìa khóa."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:ha|hanno|e|ce|sono)>ci sono",
+          "after": "(?:{num}|molti|molte|i|gli|le)"
+        },
+        {
+          "pair": "(?:ha|hanno|e|ci sono|sono)>ce",
+          "before": "(?:^|qui|qui vicino|non|in .*|a .*)",
+          "after": "(?:un\\w*|il|la|l\\w+) ?\\w*"
+        }
+      ]
+    },
+    {
+      "id": "it:rule:verb-person",
+      "conceptId": "it:concept:present-regular",
+      "title": "Đuôi động từ theo chủ ngữ",
+      "explain": "Io parlo, tu parli, lei parla, noi parliamo, voi parlate, loro parlano. Không để động từ ở nguyên thể sau chủ ngữ.",
+      "contrast": {
+        "native": "Tôi nói, cô ấy nói.",
+        "target": "Io parlo, lei parla.",
+        "note": "Động từ tiếng Việt không đổi. Động từ tiếng Ý đổi đuôi theo chủ ngữ."
+      },
+      "examples": [
+        {
+          "wrong": "Io parlare italiano.",
+          "right": "Io parlo italiano.",
+          "accept": [
+            "Parlo italiano."
+          ],
+          "native": "Tôi nói tiếng Ý."
+        },
+        {
+          "wrong": "Lei lavoro a Roma.",
+          "right": "Lei lavora a Roma.",
+          "accept": [
+            "Lavora a Roma."
+          ],
+          "native": "Cô ấy làm việc ở Roma."
+        },
+        {
+          "wrong": "Noi abita a Milano.",
+          "right": "Noi abitiamo a Milano.",
+          "accept": [
+            "Abitiamo a Milano."
+          ],
+          "native": "Chúng tôi sống ở Milano."
+        },
+        {
+          "wrong": "Il treno arrivo alle otto.",
+          "right": "Il treno arriva alle otto.",
+          "native": "Tàu đến lúc tám giờ."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({stem})(?:o|i|a|e|iamo|ate|ete|ite|ano|ono|are|ere|ire|isco|isci|isce|iscono)>\\1(?:o|i|a|e|iamo|ate|ete|ite|ano|ono|are|ere|ire|isco|isci|isce|iscono)",
+          "before": "(?:io|tu|lui|lei|noi|voi|loro|marco|anna|paolo|(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane))(?: non)?"
+        },
+        {
+          "pair": "(?:{essere}|essere)>{essere}|(?:{avere}|avere)>{avere}",
+          "before": "(?:io|tu|lui|lei|noi|voi|marco|anna|paolo)(?: non)?"
+        }
+      ]
+    },
+    {
+      "id": "it:rule:mi-piace",
+      "conceptId": "it:concept:mi-piace",
+      "title": "Thích: mi piace, mi piacciono",
+      "explain": "Mi piace với một thứ hay một việc: Mi piace la pizza. Mi piacciono với nhiều thứ: Mi piacciono i gatti. Không nói io piaccio.",
+      "contrast": {
+        "native": "Tôi thích pizza.",
+        "target": "Mi piace la pizza.",
+        "note": "Tiếng Việt: người thích đứng đầu câu. Tiếng Ý: thứ được thích mới là chủ ngữ của piace."
+      },
+      "examples": [
+        {
+          "wrong": "Io piaccio la pizza.",
+          "right": "Mi piace la pizza.",
+          "accept": [
+            "A me piace la pizza."
+          ],
+          "native": "Tôi thích pizza."
+        },
+        {
+          "wrong": "Mi piace i gatti.",
+          "right": "Mi piacciono i gatti.",
+          "accept": [
+            "A me piacciono i gatti."
+          ],
+          "native": "Tôi thích mèo."
+        },
+        {
+          "wrong": "Non mi piaccio il caffè.",
+          "right": "Non mi piace il caffè.",
+          "accept": [
+            "A me non piace il caffè."
+          ],
+          "native": "Tôi không thích cà phê."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:piace|piaci|piaccio)>piacciono",
+          "before": "(?:mi|ti|gli|le|ci|vi)",
+          "after": "(?:i|gli|le) \\w+$"
+        },
+        {
+          "pair": "(?:piacciono|piaci|piaccio)>piace",
+          "before": "(?:mi|ti|gli|le|ci|vi)"
+        },
+        {
+          "pair": "io (?:mi )?piac\\w+>mi piac(?:e|ciono)"
+        }
+      ]
+    },
+    {
+      "id": "it:rule:adjective-agreement",
+      "conceptId": "it:concept:adjective-agreement",
+      "title": "Tính từ theo giống và số của danh từ",
+      "explain": "Il libro è nuovo, la casa è nuova, i libri sono nuovi, le scarpe sono nuove. Tính từ đuôi -e như grande chỉ có hai dạng: grande, grandi.",
+      "contrast": {
+        "native": "ngôi nhà nhỏ, quyển sách nhỏ",
+        "target": "la casa piccola, il libro piccolo",
+        "note": "Tính từ tiếng Việt không đổi. Tính từ tiếng Ý đổi theo danh từ."
+      },
+      "examples": [
+        {
+          "wrong": "La casa è piccolo.",
+          "right": "La casa è piccola.",
+          "native": "Ngôi nhà nhỏ."
+        },
+        {
+          "wrong": "Le scarpe sono nero.",
+          "right": "Le scarpe sono nere.",
+          "native": "Đôi giày màu đen."
+        },
+        {
+          "wrong": "I ragazzi sono alto.",
+          "right": "I ragazzi sono alti.",
+          "native": "Các cậu bé cao."
+        },
+        {
+          "wrong": "La macchina è nuovo.",
+          "right": "La macchina è nuova.",
+          "native": "Chiếc ô tô mới."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({adjo}h?)(?:o|a|i|e)>\\1(?:o|a|i|e)|(vecch)(?:io|ia|i|ie)>\\2(?:io|ia|i|ie)|(grand|gentil|verd)(?:o|a|i|e)>\\3(?:e|i)",
+          "before": "^(?!.*\\b(?:io|tu|sei|siamo|siete|mi)\\b).*\\b(?:il|lo|la|i|gli|le|un|uno|una|mio|mia|{num}|l\\w+|un\\w+)(?: .*)?"
+        }
+      ]
+    },
+    {
+      "id": "it:rule:plural-after-number",
+      "conceptId": "it:concept:plurals",
+      "title": "Hai cái trở lên: danh từ ở số nhiều",
+      "explain": "Đuôi -o và -e thành -i, đuôi -a thành -e: due libri, due chiavi, due case. Từ mượn như film không đổi.",
+      "contrast": {
+        "native": "Tôi có hai quyển sách.",
+        "target": "Ho due libri.",
+        "note": "Danh từ tiếng Việt không đổi khi có số đếm. Danh từ tiếng Ý đổi: libro, libri."
+      },
+      "examples": [
+        {
+          "wrong": "Ho due libro.",
+          "right": "Ho due libri.",
+          "accept": [
+            "Io ho due libri."
+          ],
+          "native": "Tôi có hai quyển sách."
+        },
+        {
+          "wrong": "Ci sono due chiave.",
+          "right": "Ci sono due chiavi.",
+          "native": "Có hai chìa khóa."
+        },
+        {
+          "wrong": "Ho tre casa.",
+          "right": "Ho tre case.",
+          "accept": [
+            "Io ho tre case."
+          ],
+          "native": "Tôi có ba ngôi nhà."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(\\w+)[oe]>\\1i|(\\w+)a>\\2e|(\\w+)io>\\3i|(\\w+)a>\\4i",
+          "before": "(?:{num}|\\d+)"
+        }
+      ]
+    },
+    {
+      "id": "it:rule:passato-prossimo",
+      "conceptId": "it:concept:passato-prossimo",
+      "title": "Quá khứ: avere hoặc essere + phân từ",
+      "explain": "Ho mangiato, ho dormito; nhưng động từ di chuyển đi với essere: sono andato, sono arrivata. Sau đó là phân từ, không phải nguyên thể.",
+      "examples": [
+        {
+          "wrong": "Ho andato a Roma.",
+          "right": "Sono andato a Roma.",
+          "accept": [
+            "Sono andata a Roma."
+          ],
+          "native": "Tôi đã đi Roma."
+        },
+        {
+          "wrong": "Ho mangiare la pizza.",
+          "right": "Ho mangiato la pizza.",
+          "accept": [
+            "Io ho mangiato la pizza."
+          ],
+          "native": "Tôi đã ăn pizza."
+        },
+        {
+          "wrong": "Siamo mangiato la pasta.",
+          "right": "Abbiamo mangiato la pasta.",
+          "accept": [
+            "Noi abbiamo mangiato la pasta."
+          ],
+          "native": "Chúng tôi đã ăn mì."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "{avere}>{essere}",
+          "after": "(?:{moto})[oaie]"
+        },
+        {
+          "pair": "{essere}>{avere}",
+          "after": "{fatto}"
+        },
+        {
+          "pair": "(\\w+)are>\\1at[oaie]|(\\w+)ire>\\2it[oaie]|leggere>letto|prendere>preso|bere>bevuto|vedere>visto|fare>fatto",
+          "before": "(?:{avere}|{essere})"
+        }
+      ]
+    }
+  ]
+}

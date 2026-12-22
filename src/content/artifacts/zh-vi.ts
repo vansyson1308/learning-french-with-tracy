@@ -18,8 +18,9 @@ import scenarios from "../interaction/zh-scenarios.json";
 import examTracks from "../exam/zh-exam-tracks.json";
 import dailyWords from "../lexicon/zh-daily.json";
 import bridge from "../bridge/zh.json";
+import grammar from "../grammar/zh.json";
 import stories from "../stories/zh-stories.json";
 import { STORY_SENTENCE_ASSETS as storyAssets } from "../stories/zh-story-assets";
 import type { CourseArtifacts } from "../../lib/content-registry";
 
-export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, stories, storyAssets };
+export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, grammar, stories, storyAssets };

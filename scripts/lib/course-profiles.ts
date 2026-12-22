@@ -67,6 +67,7 @@ function artifactPathsFor(
     examTracks: pick(`${root}/exam/${nativePrefix}-exam-tracks.json`),
     dailyWords: pick(`${root}/lexicon/${code}-daily.json`),
     bridge: nativeCode === "vi" ? pick(`${root}/bridge/${code}.json`) : undefined,
+    grammar: pick(`${root}/grammar/${nativePrefix}.json`),
     stories: pick(`${root}/stories/${nativePrefix}-stories.json`),
     storyAssets: pick(`${root}/stories/${code}-story-assets.ts`),
   };
@@ -286,6 +287,7 @@ function renderArtifactModule(root: string, profile: CourseProfile): string {
   add("examTracks", a.examTracks);
   add("dailyWords", a.dailyWords);
   add("bridge", a.bridge);
+  add("grammar", a.grammar);
   add("stories", a.stories);
   add("storyAssets", a.storyAssets, "STORY_SENTENCE_ASSETS");
   lines.push(`import type { CourseArtifacts } from "${importFrom(dir, "src/lib/content-registry")}";`, "");

@@ -1,0 +1,587 @@
+{
+  "version": 1,
+  "language": "ko",
+  "nativeCode": "vi",
+  "unit": "char",
+  "classes": {
+    "tv": [
+      "먹",
+      "마셔",
+      "마시",
+      "읽",
+      "봐",
+      "보",
+      "사",
+      "만나",
+      "해",
+      "공부해",
+      "들어",
+      "들으",
+      "써",
+      "배워",
+      "기다려",
+      "만들",
+      "타"
+    ],
+    "place": [
+      "공장",
+      "회사",
+      "학교",
+      "집",
+      "도서관",
+      "식당",
+      "역",
+      "시장",
+      "가게",
+      "편의점",
+      "병원",
+      "은행",
+      "방",
+      "기숙사",
+      "하노이",
+      "베트남",
+      "한국",
+      "사무실",
+      "공원"
+    ],
+    "act": [
+      "일",
+      "공부",
+      "먹",
+      "만나",
+      "사",
+      "봐",
+      "운동",
+      "쉬",
+      "요리",
+      "읽",
+      "자"
+    ],
+    "sino": [
+      "일",
+      "이",
+      "삼",
+      "사",
+      "오",
+      "육",
+      "칠",
+      "팔",
+      "구",
+      "십"
+    ],
+    "nat": [
+      "한",
+      "두",
+      "세",
+      "네",
+      "다섯",
+      "여섯",
+      "일곱",
+      "여덟",
+      "아홉",
+      "열"
+    ],
+    "cnt": [
+      "시",
+      "개",
+      "명",
+      "살",
+      "마리",
+      "잔",
+      "병",
+      "권",
+      "장",
+      "번"
+    ],
+    "iss": [
+      "있",
+      "없",
+      "아파",
+      "아프",
+      "많",
+      "필요",
+      "좋",
+      "맛있",
+      "재미있",
+      "비싸",
+      "예뻐",
+      "커",
+      "작"
+    ],
+    "v": [
+      "일",
+      "공부",
+      "청소",
+      "운동",
+      "빨래",
+      "요리",
+      "전화",
+      "숙제"
+    ]
+  },
+  "rules": [
+    {
+      "id": "ko:rule:particle-shape",
+      "conceptId": "ko:concept:small-particles",
+      "title": "은/는, 이/가, 을/를: theo âm cuối",
+      "explain": "Sau phụ âm cuối dùng 은, 이, 을: 밥을, 이름은. Sau nguyên âm dùng 는, 가, 를: 커피를, 저는.",
+      "examples": [
+        {
+          "wrong": "밥를 먹어요.",
+          "right": "밥을 먹어요.",
+          "accept": [
+            "저는 밥을 먹어요."
+          ],
+          "native": "Tôi ăn cơm."
+        },
+        {
+          "wrong": "커피을 마셔요.",
+          "right": "커피를 마셔요.",
+          "accept": [
+            "저는 커피를 마셔요."
+          ],
+          "native": "Tôi uống cà phê."
+        },
+        {
+          "wrong": "제 이름는 란이에요.",
+          "right": "제 이름은 란이에요.",
+          "native": "Tên tôi là Lan."
+        },
+        {
+          "wrong": "친구이 있어요.",
+          "right": "친구가 있어요.",
+          "accept": [
+            "저는 친구가 있어요."
+          ],
+          "native": "Tôi có bạn."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "를>을|는>은|가>이|와>과",
+          "before": "{hangul-closed}"
+        },
+        {
+          "pair": "을>를|은>는|이>가|과>와",
+          "before": "(?!나$){hangul-open}"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:copula-shape",
+      "conceptId": "ko:concept:copula",
+      "title": "이에요 hay 예요",
+      "explain": "Danh từ có phụ âm cuối + 이에요: 학생이에요. Danh từ kết thúc bằng nguyên âm + 예요: 의사예요.",
+      "examples": [
+        {
+          "wrong": "저는 학생예요.",
+          "right": "저는 학생이에요.",
+          "accept": [
+            "학생이에요.",
+            "저는 학생입니다."
+          ],
+          "native": "Tôi là học sinh."
+        },
+        {
+          "wrong": "어머니는 의사이에요.",
+          "right": "어머니는 의사예요.",
+          "accept": [
+            "우리 어머니는 의사예요."
+          ],
+          "native": "Mẹ tôi là bác sĩ."
+        },
+        {
+          "wrong": "저는 회사원예요.",
+          "right": "저는 회사원이에요.",
+          "accept": [
+            "회사원이에요."
+          ],
+          "native": "Tôi là nhân viên công ty."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "예요>이에요",
+          "before": "{hangul-closed}"
+        },
+        {
+          "pair": "이에요>예요",
+          "before": "{hangul-open}"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:subject-with-issda",
+      "conceptId": "ko:concept:itda-eopda",
+      "title": "Có, không có, đau, nhiều: dùng 이/가",
+      "explain": "Thứ mà bạn có hay bộ phận bị đau là chủ ngữ trong tiếng Hàn: 시간이 있어요, 머리가 아파요. Không dùng 을/를.",
+      "contrast": {
+        "native": "Tôi có thời gian.",
+        "target": "저는 시간이 있어요.",
+        "note": "Tiếng Việt coi \"thời gian\" là tân ngữ của \"có\". Tiếng Hàn coi đó là chủ ngữ của 있어요."
+      },
+      "examples": [
+        {
+          "wrong": "시간을 있어요.",
+          "right": "시간이 있어요.",
+          "accept": [
+            "저는 시간이 있어요."
+          ],
+          "native": "Tôi có thời gian."
+        },
+        {
+          "wrong": "돈을 없어요.",
+          "right": "돈이 없어요.",
+          "accept": [
+            "저는 돈이 없어요."
+          ],
+          "native": "Tôi không có tiền."
+        },
+        {
+          "wrong": "머리를 아파요.",
+          "right": "머리가 아파요.",
+          "accept": [
+            "저는 머리가 아파요."
+          ],
+          "native": "Tôi đau đầu."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "을>이",
+          "before": "{hangul-closed}",
+          "after": "(?:{iss})"
+        },
+        {
+          "pair": "를>가",
+          "before": "{hangul-open}",
+          "after": "(?:{iss})"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:object-eul-reul",
+      "conceptId": "ko:concept:object-eul-reul",
+      "title": "Tân ngữ đi với 을/를",
+      "explain": "Thứ bạn ăn, uống, đọc, gặp đi với 을/를: 책을 읽어요, 친구를 만나요. 이/가 chỉ người làm.",
+      "contrast": {
+        "native": "Tôi gặp bạn.",
+        "target": "저는 친구를 만나요.",
+        "note": "Tiếng Việt biết tân ngữ nhờ vị trí. Tiếng Hàn đánh dấu tân ngữ bằng 을/를."
+      },
+      "examples": [
+        {
+          "wrong": "빵이 먹어요.",
+          "right": "빵을 먹어요.",
+          "accept": [
+            "저는 빵을 먹어요."
+          ],
+          "native": "Tôi ăn bánh mì."
+        },
+        {
+          "wrong": "친구가 만나요.",
+          "right": "친구를 만나요.",
+          "accept": [
+            "저는 친구를 만나요."
+          ],
+          "native": "Tôi gặp bạn."
+        },
+        {
+          "wrong": "책이 읽어요.",
+          "right": "책을 읽어요.",
+          "accept": [
+            "저는 책을 읽어요."
+          ],
+          "native": "Tôi đọc sách."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:이|에)>을",
+          "before": "(?:밥|빵|물|책|음악|김밥|텔레비전|옷|동생|영화|선생님)",
+          "after": "(?:{tv})(?!고싶)"
+        },
+        {
+          "pair": "(?:가|에)>를",
+          "before": "(?:친구|커피|영화|과자|김치|고기|한국어|차|버스|주스)",
+          "after": "(?:{tv})(?!고싶)"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:e-eseo",
+      "conceptId": "ko:concept:e-eseo",
+      "title": "Ở đâu: 에서 cho hành động, 에 cho sự có mặt",
+      "explain": "공장에서 일해요: làm gì ở đâu thì dùng 에서. 집에 있어요: có mặt ở đâu thì dùng 에.",
+      "contrast": {
+        "native": "Tôi làm việc ở nhà máy. Tôi ở nhà.",
+        "target": "공장에서 일해요. 집에 있어요.",
+        "note": "Tiếng Việt dùng \"ở\" cho cả hai. Tiếng Hàn tách 에서 và 에."
+      },
+      "examples": [
+        {
+          "wrong": "공장에 일해요.",
+          "right": "공장에서 일해요.",
+          "accept": [
+            "저는 공장에서 일해요."
+          ],
+          "native": "Tôi làm việc ở nhà máy."
+        },
+        {
+          "wrong": "도서관에 공부해요.",
+          "right": "도서관에서 공부해요.",
+          "accept": [
+            "저는 도서관에서 공부해요."
+          ],
+          "native": "Tôi học ở thư viện."
+        },
+        {
+          "wrong": "방에서 침대가 있어요.",
+          "right": "방에 침대가 있어요.",
+          "accept": [
+            "침대가 방에 있어요."
+          ],
+          "native": "Trong phòng có cái giường."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "에>에서",
+          "before": "{place}",
+          "after": "(?:\\S{0,6}[을를])?(?:{act})"
+        },
+        {
+          "pair": "에서>에",
+          "before": "(?:{place}|여기|거기|저기|위|옆|앞|뒤|안)",
+          "after": "(?!수업|시험|회의|약속|파티|일이|행사)(?:\\S{0,6}[이가])?(?:있|없|많)"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:verb-last",
+      "conceptId": "ko:concept:haeyo-present",
+      "title": "Động từ đứng cuối câu",
+      "explain": "Tiếng Hàn nói \"tôi cơm ăn\": 저는 밥을 먹어요. Tân ngữ và nơi chốn đứng trước động từ.",
+      "contrast": {
+        "native": "Tôi ăn cơm.",
+        "target": "저는 밥을 먹어요.",
+        "note": "Tiếng Việt đặt động từ trước tân ngữ. Tiếng Hàn đặt động từ ở cuối."
+      },
+      "examples": [
+        {
+          "wrong": "저는 먹어요 밥을.",
+          "right": "저는 밥을 먹어요.",
+          "accept": [
+            "밥을 먹어요."
+          ],
+          "native": "Tôi ăn cơm."
+        },
+        {
+          "wrong": "저는 마셔요 물을.",
+          "right": "저는 물을 마셔요.",
+          "accept": [
+            "물을 마셔요."
+          ],
+          "native": "Tôi uống nước."
+        },
+        {
+          "wrong": "저는 가요 회사에.",
+          "right": "저는 회사에 가요.",
+          "accept": [
+            "회사에 가요."
+          ],
+          "native": "Tôi đi đến công ty."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "((?:먹어|마셔|읽어|봐|만나|사|가|와|일해|공부해|해|들어|써|타)요)(\\S{1,7}(?:[을를에]|에서))>\\2\\1",
+          "after": "$"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:haeyo-forms",
+      "conceptId": "ko:concept:irregular-stems",
+      "title": "Đuôi 아요/어요: các dạng hay sai",
+      "explain": "하다 thành 해요. Gốc có ㅏ, ㅗ đi với 아요, còn lại đi với 어요. 춥다 thành 추워요, 듣다 thành 들어요, 쓰다 thành 써요.",
+      "examples": [
+        {
+          "wrong": "저는 한국어를 공부하요.",
+          "right": "저는 한국어를 공부해요.",
+          "accept": [
+            "한국어를 공부해요."
+          ],
+          "native": "Tôi học tiếng Hàn."
+        },
+        {
+          "wrong": "오늘은 춥어요.",
+          "right": "오늘은 추워요.",
+          "accept": [
+            "오늘은 날씨가 추워요."
+          ],
+          "native": "Hôm nay lạnh."
+        },
+        {
+          "wrong": "음악을 듣어요.",
+          "right": "음악을 들어요.",
+          "accept": [
+            "저는 음악을 들어요."
+          ],
+          "native": "Tôi nghe nhạc."
+        },
+        {
+          "wrong": "방이 작어요.",
+          "right": "방이 작아요.",
+          "native": "Căn phòng nhỏ."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "하요>해요|춥어요>추워요|덥어요>더워요|맵어요>매워요|가깝어요>가까워요|어렵어요>어려워요|쉽어요>쉬워요|듣어요>들어요|걷어요>걸어요|쓰어요>써요|예쁘어요>예뻐요|크어요>커요|바쁘어요>바빠요|아프어요>아파요|모르아요>몰라요|모르어요>몰라요|마시요>마셔요|가아요>가요|가어요>가요|보요>봐요"
+        },
+        {
+          "pair": "작어요>작아요|앉어요>앉아요|많어요>많아요|좋어요>좋아요|살어요>살아요|알어요>알아요|먹아요>먹어요|읽아요>읽어요|열아요>열어요|멀아요>멀어요|있아요>있어요|없아요>없어요|맛있아요>맛있어요|재미있아요>재미있어요"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:native-sino-numbers",
+      "conceptId": "ko:concept:native-numbers",
+      "title": "Hai bộ số: 한, 두, 세 và 일, 이, 삼",
+      "explain": "Đếm cái, người, tuổi, giờ dùng 한, 두, 세: 두 개, 세 시, 네 명. Phút, ngày, tháng, tiền dùng 일, 이, 삼: 십 분, 오월.",
+      "contrast": {
+        "native": "ba giờ, mười phút",
+        "target": "세 시, 십 분",
+        "note": "Tiếng Việt dùng một bộ số cho mọi thứ. Tiếng Hàn có hai bộ."
+      },
+      "examples": [
+        {
+          "wrong": "지금 삼 시예요.",
+          "right": "지금 세 시예요.",
+          "accept": [
+            "지금은 세 시예요."
+          ],
+          "native": "Bây giờ là ba giờ."
+        },
+        {
+          "wrong": "사과 둘 개 주세요.",
+          "right": "사과 두 개 주세요.",
+          "native": "Cho tôi hai quả táo."
+        },
+        {
+          "wrong": "세 시 열 분이에요.",
+          "right": "세 시 십 분이에요.",
+          "native": "Ba giờ mười phút."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:{sino})>(?:{nat})",
+          "after": "(?:시(?![간작])|개(?!월)|명|살|마리|잔|병|권)"
+        },
+        {
+          "pair": "하나>한|둘>두|셋>세|넷>네|스물>스무",
+          "after": "(?:{cnt})"
+        },
+        {
+          "pair": "(?:{nat}|하나)>(?:{sino})",
+          "after": "(?:분|원|월|일)"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:an-before-haeyo",
+      "conceptId": "ko:concept:negation-an-mot",
+      "title": "Động từ 하다: 공부 안 해요",
+      "explain": "Với động từ danh từ + 하다, 안 đứng ngay trước 해요: 공부 안 해요, 일 안 해요. Các động từ khác: 안 가요, 안 먹어요.",
+      "contrast": {
+        "native": "Tôi không học.",
+        "target": "저는 공부 안 해요.",
+        "note": "Tiếng Việt đặt \"không\" trước cả động từ. Tiếng Hàn tách 공부 và 해요 rồi đặt 안 ở giữa."
+      },
+      "examples": [
+        {
+          "wrong": "오늘은 안 일해요.",
+          "right": "오늘은 일 안 해요.",
+          "accept": [
+            "오늘은 일하지 않아요.",
+            "오늘 일 안 해요."
+          ],
+          "native": "Hôm nay tôi không làm việc."
+        },
+        {
+          "wrong": "저는 안 공부해요.",
+          "right": "저는 공부 안 해요.",
+          "accept": [
+            "저는 공부하지 않아요.",
+            "공부 안 해요."
+          ],
+          "native": "Tôi không học."
+        },
+        {
+          "wrong": "주말에 안 청소해요.",
+          "right": "주말에 청소 안 해요.",
+          "accept": [
+            "주말에 청소하지 않아요.",
+            "주말에는 청소 안 해요."
+          ],
+          "native": "Cuối tuần tôi không dọn dẹp."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "안({v})>\\1안",
+          "after": "(?:해|했|할)"
+        },
+        {
+          "pair": "안({v})해요>\\1하지않아요"
+        }
+      ]
+    },
+    {
+      "id": "ko:rule:past-ending",
+      "conceptId": "ko:concept:past",
+      "title": "Việc đã qua: 았어요, 었어요",
+      "explain": "Với 어제, động từ phải ở quá khứ: 어제 친구를 만났어요, 어제 병원에 갔어요.",
+      "contrast": {
+        "native": "Hôm qua tôi gặp bạn.",
+        "target": "어제 친구를 만났어요.",
+        "note": "Tiếng Việt chỉ cần \"hôm qua\". Tiếng Hàn vẫn phải đổi đuôi động từ."
+      },
+      "examples": [
+        {
+          "wrong": "어제 친구를 만나요.",
+          "right": "어제 친구를 만났어요.",
+          "accept": [
+            "저는 어제 친구를 만났어요."
+          ],
+          "native": "Hôm qua tôi gặp bạn."
+        },
+        {
+          "wrong": "어제 병원에 가요.",
+          "right": "어제 병원에 갔어요.",
+          "accept": [
+            "저는 어제 병원에 갔어요."
+          ],
+          "native": "Hôm qua tôi đi bệnh viện."
+        },
+        {
+          "wrong": "어제 일해요.",
+          "right": "어제 일했어요.",
+          "accept": [
+            "저는 어제 일했어요."
+          ],
+          "native": "Hôm qua tôi làm việc."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "가요>갔어요|만나요>만났어요|먹어요>먹었어요|해요>했어요|봐요>봤어요|와요>왔어요|마셔요>마셨어요|사요>샀어요|읽어요>읽었어요|있어요>있었어요|추워요>추웠어요|쉬어요>쉬었어요|바빠요>바빴어요|피곤해요>피곤했어요",
+          "before": ".*(?:어제|지난주).*",
+          "after": "$"
+        }
+      ]
+    }
+  ]
+}

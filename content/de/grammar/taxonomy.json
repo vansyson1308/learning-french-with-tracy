@@ -1,0 +1,873 @@
+{
+  "version": 1,
+  "language": "de",
+  "unit": "word",
+  "classes": {
+    "noun": [
+      "mann",
+      "frau",
+      "kind",
+      "apfel",
+      "tisch",
+      "tasche",
+      "haus",
+      "wohnung",
+      "kuche",
+      "bett",
+      "stuhl",
+      "tur",
+      "auto",
+      "bus",
+      "zug",
+      "bahnhof",
+      "hotel",
+      "museum",
+      "strasse",
+      "stadt",
+      "brot",
+      "milch",
+      "kaffee",
+      "tee",
+      "wasser",
+      "hund",
+      "katze",
+      "bruder",
+      "schwester",
+      "freund",
+      "freundin",
+      "name",
+      "tag",
+      "nacht",
+      "abend",
+      "morgen",
+      "handy",
+      "telefon",
+      "foto",
+      "bild",
+      "buch",
+      "uhr",
+      "weg",
+      "film",
+      "ticket",
+      "flughafen",
+      "termin",
+      "arzt",
+      "brief",
+      "junge",
+      "kase",
+      "zucker",
+      "ei",
+      "obst",
+      "tante",
+      "geburtstag",
+      "chef",
+      "pizza",
+      "internet",
+      "schlafzimmer",
+      "krankenhaus",
+      "supermarkt",
+      "fahrrad"
+    ],
+    "same": [
+      "zimmer",
+      "fenster",
+      "madchen",
+      "onkel",
+      "schlussel",
+      "computer"
+    ],
+    "subj": [
+      "ich",
+      "du",
+      "er",
+      "sie",
+      "es",
+      "wir",
+      "ihr",
+      "lan",
+      "minh",
+      "anna"
+    ],
+    "time": [
+      "heute",
+      "morgen",
+      "jetzt",
+      "dann",
+      "abends",
+      "morgens",
+      "danach",
+      "ubermorgen",
+      "samstags",
+      "sonntags"
+    ],
+    "day": [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag",
+      "wochenende",
+      "morgen",
+      "abend",
+      "nachmittag",
+      "vormittag"
+    ],
+    "num": [
+      "zwei",
+      "drei",
+      "vier",
+      "funf",
+      "sechs",
+      "sieben",
+      "acht",
+      "neun",
+      "zehn",
+      "elf",
+      "zwolf",
+      "zwanzig",
+      "dreissig",
+      "vierzig",
+      "funfzig",
+      "hundert",
+      "viele"
+    ],
+    "stem": [
+      "wohn",
+      "arbeit",
+      "komm",
+      "trink",
+      "spiel",
+      "kauf",
+      "lern",
+      "mach",
+      "geh",
+      "heiss",
+      "sprech",
+      "ess",
+      "fahr",
+      "bezahl",
+      "koch",
+      "schlaf",
+      "les",
+      "nehm",
+      "treff",
+      "bekomm",
+      "hor",
+      "such",
+      "brauch",
+      "frag"
+    ],
+    "part": [
+      "gegangen",
+      "gekommen",
+      "gefahren",
+      "geflogen",
+      "aufgestanden",
+      "geblieben"
+    ],
+    "hpart": [
+      "gegessen",
+      "getrunken",
+      "gearbeitet",
+      "gewohnt",
+      "gespielt",
+      "gemacht",
+      "gekauft",
+      "gesprochen",
+      "gelernt",
+      "gelesen",
+      "gesehen",
+      "gehort",
+      "gekocht",
+      "geschlafen"
+    ],
+    "modal": [
+      "kann",
+      "kannst",
+      "konnen",
+      "konnt",
+      "muss",
+      "musst",
+      "mussen",
+      "mochte",
+      "mochtest",
+      "mochten",
+      "will",
+      "willst",
+      "wollen"
+    ],
+    "inf": [
+      "arbeiten",
+      "wohnen",
+      "sprechen",
+      "essen",
+      "trinken",
+      "kaufen",
+      "gehen",
+      "kommen",
+      "fahren",
+      "lernen",
+      "spielen",
+      "machen",
+      "bezahlen",
+      "kochen",
+      "schlafen",
+      "lesen",
+      "sehen",
+      "nehmen"
+    ],
+    "adj": [
+      "gross",
+      "klein",
+      "neu",
+      "alt",
+      "schon",
+      "gut",
+      "kalt",
+      "warm",
+      "teuer",
+      "billig",
+      "mude",
+      "krank",
+      "kaputt",
+      "offen",
+      "geschlossen",
+      "schwer",
+      "lang",
+      "richtig",
+      "frei"
+    ],
+    "city": [
+      "berlin",
+      "koln",
+      "hamburg",
+      "bonn",
+      "munchen",
+      "vietnam",
+      "hanoi",
+      "deutschland",
+      "saigon"
+    ]
+  },
+  "rules": [
+    {
+      "id": "de:rule:article-gender",
+      "concept": "de:concept:three-genders",
+      "title": {
+        "vi": "der, die, das: mỗi danh từ một giống",
+        "en": "der, die, das: each noun has its own"
+      },
+      "explain": {
+        "vi": "Mỗi danh từ có giống cố định: der Tisch, die Tasche, das Haus. Hãy học danh từ cùng với mạo từ của nó.",
+        "en": "Each noun has a fixed gender: der Tisch, die Tasche, das Haus. Learn the noun together with its article."
+      },
+      "contrast": {
+        "vi": "ngôi nhà, cái túi",
+        "target": "das Haus, die Tasche",
+        "note": {
+          "vi": "Danh từ tiếng Việt không có giống. Tiếng Đức có ba giống và mạo từ đổi theo."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "Der Haus ist groß.",
+          "right": "Das Haus ist groß.",
+          "native": {
+            "vi": "Ngôi nhà to.",
+            "en": "The house is big."
+          }
+        },
+        {
+          "wrong": "Das ist ein Tasche.",
+          "right": "Das ist eine Tasche.",
+          "native": {
+            "vi": "Đây là một cái túi.",
+            "en": "This is a bag."
+          }
+        },
+        {
+          "wrong": "Die Hund ist klein.",
+          "right": "Der Hund ist klein.",
+          "native": {
+            "vi": "Con chó nhỏ.",
+            "en": "The dog is small."
+          }
+        },
+        {
+          "wrong": "Wo ist der Museum?",
+          "right": "Wo ist das Museum?",
+          "native": {
+            "vi": "Bảo tàng ở đâu?",
+            "en": "Where is the museum?"
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:der|die|das|den)>(?:der|die|das)",
+          "before": "^",
+          "after": "(?:{adj}(?:e|er|es) )?{noun}"
+        },
+        {
+          "pair": "(?:der|die|das)>(?:der|die|das)",
+          "before": "(?:wo ist|das ist|hier ist|wie ist|ist)",
+          "after": "{noun}"
+        },
+        {
+          "pair": "(?:der|das|den)>(?:der|das)",
+          "before": "^",
+          "after": "{same}"
+        },
+        {
+          "pair": "eine>ein|ein>eine|keine>kein|kein>keine",
+          "before": "(?:das|hier|er|sie|es) ist",
+          "after": "(?:{noun}|{same})"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:accusative",
+      "concept": "de:concept:accusative",
+      "title": {
+        "vi": "Tân ngữ giống đực: den, einen, keinen",
+        "en": "Masculine objects: den, einen, keinen"
+      },
+      "explain": {
+        "vi": "Khi danh từ giống đực là tân ngữ, der thành den, ein thành einen, kein thành keinen: Ich habe einen Hund. Giống cái và giống trung không đổi.",
+        "en": "When a masculine noun is the object, der becomes den, ein becomes einen, kein becomes keinen: Ich habe einen Hund. Feminine and neuter do not change."
+      },
+      "contrast": {
+        "vi": "Con chó to. Tôi có một con chó.",
+        "target": "Der Hund ist groß. Ich habe einen Hund.",
+        "note": {
+          "vi": "Danh từ tiếng Việt giữ nguyên ở mọi vị trí. Tiếng Đức đổi mạo từ khi danh từ là tân ngữ."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "Ich habe ein Hund.",
+          "right": "Ich habe einen Hund.",
+          "native": {
+            "vi": "Tôi có một con chó.",
+            "en": "I have a dog."
+          }
+        },
+        {
+          "wrong": "Ich nehme der Bus.",
+          "right": "Ich nehme den Bus.",
+          "native": {
+            "vi": "Tôi đi xe buýt.",
+            "en": "I take the bus."
+          }
+        },
+        {
+          "wrong": "Wir haben kein Tisch.",
+          "right": "Wir haben keinen Tisch.",
+          "native": {
+            "vi": "Chúng tôi không có bàn.",
+            "en": "We have no table."
+          }
+        },
+        {
+          "wrong": "Das ist einen Stuhl.",
+          "right": "Das ist ein Stuhl.",
+          "native": {
+            "vi": "Đây là một cái ghế.",
+            "en": "This is a chair."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "der>den|ein>einen|kein>keinen|mein>meinen|dein>deinen"
+        },
+        {
+          "pair": "einen>ein|keinen>kein|den>der|meinen>mein",
+          "before": "(?:.* )?(?:ist|sind)"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:verb-second",
+      "concept": "de:concept:verb-second",
+      "title": {
+        "vi": "Động từ luôn ở vị trí thứ hai",
+        "en": "The verb is always second"
+      },
+      "explain": {
+        "vi": "Khi câu bắt đầu bằng thời gian, động từ đứng ngay sau đó rồi mới đến chủ ngữ: Heute arbeite ich.",
+        "en": "When the sentence starts with a time word, the verb comes next and the subject after it: Heute arbeite ich."
+      },
+      "contrast": {
+        "vi": "Hôm nay tôi làm việc.",
+        "target": "Heute arbeite ich.",
+        "note": {
+          "vi": "Tiếng Việt giữ \"tôi làm việc\" sau \"hôm nay\". Tiếng Đức đưa động từ lên trước chủ ngữ."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "Heute ich arbeite.",
+          "right": "Heute arbeite ich.",
+          "accept": [
+            "Ich arbeite heute."
+          ],
+          "native": {
+            "vi": "Hôm nay tôi làm việc.",
+            "en": "Today I work."
+          }
+        },
+        {
+          "wrong": "Morgen wir fahren nach Berlin.",
+          "right": "Morgen fahren wir nach Berlin.",
+          "accept": [
+            "Wir fahren morgen nach Berlin."
+          ],
+          "native": {
+            "vi": "Ngày mai chúng tôi đi Berlin.",
+            "en": "Tomorrow we go to Berlin."
+          }
+        },
+        {
+          "wrong": "Jetzt ich trinke Kaffee.",
+          "right": "Jetzt trinke ich Kaffee.",
+          "accept": [
+            "Ich trinke jetzt Kaffee."
+          ],
+          "native": {
+            "vi": "Bây giờ tôi uống cà phê.",
+            "en": "Now I drink coffee."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({subj}) (\\w+)>\\2 \\1",
+          "before": "(?:{time}|(?:am|um|im) \\w+(?: uhr)?)"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:verb-ending",
+      "concept": "de:concept:present-endings",
+      "title": {
+        "vi": "Đuôi động từ theo chủ ngữ",
+        "en": "The verb ending follows the subject"
+      },
+      "explain": {
+        "vi": "Hiện tại: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. Ví dụ: ich wohne, du wohnst, er wohnt.",
+        "en": "Present: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. For example ich wohne, du wohnst, er wohnt."
+      },
+      "contrast": {
+        "vi": "Tôi sống, anh ấy sống.",
+        "target": "Ich wohne, er wohnt.",
+        "note": {
+          "vi": "Động từ tiếng Việt không đổi. Động từ tiếng Đức đổi đuôi theo chủ ngữ."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "Ich wohnen in Hanoi.",
+          "right": "Ich wohne in Hanoi.",
+          "native": {
+            "vi": "Tôi sống ở Hà Nội.",
+            "en": "I live in Hanoi."
+          }
+        },
+        {
+          "wrong": "Er trinken Kaffee.",
+          "right": "Er trinkt Kaffee.",
+          "native": {
+            "vi": "Anh ấy uống cà phê.",
+            "en": "He drinks coffee."
+          }
+        },
+        {
+          "wrong": "Du kommen aus Vietnam.",
+          "right": "Du kommst aus Vietnam.",
+          "native": {
+            "vi": "Bạn đến từ Việt Nam.",
+            "en": "You come from Vietnam."
+          }
+        },
+        {
+          "wrong": "Wir lerne Deutsch.",
+          "right": "Wir lernen Deutsch.",
+          "native": {
+            "vi": "Chúng tôi học tiếng Đức.",
+            "en": "We learn German."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({stem})(?:e|st|t|en|est|et)>\\1(?:e|st|t|en|est|et)",
+          "before": "(?:ich|du|er|es|wir|ihr|mein \\w+|meine \\w+|minh|anna|lan)"
+        },
+        {
+          "pair": "({stem})(?:e|st|est)>\\1(?:e|st|t|en|est|et)",
+          "before": "sie"
+        },
+        {
+          "pair": "({stem})(?:e|st|t|en|est|et)>\\1(?:e|st|t|en|est|et)",
+          "after": "(?:ich|du|er|es|wir|ihr)"
+        },
+        {
+          "pair": "heissen>heisst|heissst>heisst|heisse>heisst",
+          "before": "(?:er|sie|es|du|mein \\w+|meine \\w+)"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:sein-needed",
+      "concept": "de:concept:sein-haben",
+      "title": {
+        "vi": "Phải có bin, ist, sind",
+        "en": "Use bin, ist, sind"
+      },
+      "explain": {
+        "vi": "Câu nói ai đó là gì, thế nào hay ở đâu cần sein: ich bin müde, das Haus ist groß, wir sind hier. Chọn dạng theo chủ ngữ.",
+        "en": "A sentence that says what, how or where someone is needs sein: ich bin müde, das Haus ist groß, wir sind hier. The form follows the subject."
+      },
+      "contrast": {
+        "vi": "Tôi bị ốm.",
+        "target": "Ich bin krank.",
+        "note": {
+          "vi": "Tiếng Việt nối chủ ngữ thẳng với tính từ. Tiếng Đức phải có bin, ist, sind ở giữa."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "Das Haus groß.",
+          "right": "Das Haus ist groß.",
+          "native": {
+            "vi": "Ngôi nhà to.",
+            "en": "The house is big."
+          }
+        },
+        {
+          "wrong": "Ich krank.",
+          "right": "Ich bin krank.",
+          "native": {
+            "vi": "Tôi bị ốm.",
+            "en": "I am ill."
+          }
+        },
+        {
+          "wrong": "Mein Bruder hier.",
+          "right": "Mein Bruder ist hier.",
+          "native": {
+            "vi": "Anh trai tôi ở đây.",
+            "en": "My brother is here."
+          }
+        },
+        {
+          "wrong": "Wir ist eine Familie.",
+          "right": "Wir sind eine Familie.",
+          "native": {
+            "vi": "Chúng tôi là một gia đình.",
+            "en": "We are a family."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": ">(?:bin|bist|ist|sind|seid)",
+          "before": "(?:ich|du|er|sie|es|wir|ihr|das|(?:der|die|das|mein|meine|dein|deine) \\w+)",
+          "after": "\\w+"
+        },
+        {
+          "pair": "(?:bin|bist|ist|sind|seid)>bin",
+          "before": "ich"
+        },
+        {
+          "pair": "(?:bin|bist|ist|sind|seid)>bist",
+          "before": "du"
+        },
+        {
+          "pair": "(?:bin|bist|sind|seid)>ist",
+          "before": "(?:er|es|das|(?:der|das|mein|dein) \\w+)"
+        },
+        {
+          "pair": "(?:bin|bist|ist|seid)>sind",
+          "before": "wir"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:plural-after-number",
+      "concept": "de:concept:plurals",
+      "title": {
+        "vi": "Hai cái trở lên: danh từ ở số nhiều",
+        "en": "Two or more: the plural form"
+      },
+      "explain": {
+        "vi": "Sau zwei, drei, viele, danh từ đổi sang số nhiều: zwei Tische, zwei Taschen, zwei Häuser. Đuôi số nhiều học cùng với từ.",
+        "en": "After zwei, drei, viele the noun takes its plural form: zwei Tische, zwei Taschen, zwei Häuser. Learn the plural with the word."
+      },
+      "contrast": {
+        "vi": "Tôi có hai quyển sách.",
+        "target": "Ich habe zwei Bücher.",
+        "note": {
+          "vi": "Danh từ tiếng Việt không đổi khi có số đếm. Danh từ tiếng Đức đổi: Buch, Bücher."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "Ich habe zwei Kind.",
+          "right": "Ich habe zwei Kinder.",
+          "native": {
+            "vi": "Tôi có hai con.",
+            "en": "I have two children."
+          }
+        },
+        {
+          "wrong": "Ich habe drei Tasche.",
+          "right": "Ich habe drei Taschen.",
+          "native": {
+            "vi": "Tôi có ba cái túi.",
+            "en": "I have three bags."
+          }
+        },
+        {
+          "wrong": "Wir haben zwei Hund.",
+          "right": "Wir haben zwei Hunde.",
+          "native": {
+            "vi": "Chúng tôi có hai con chó.",
+            "en": "We have two dogs."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "tischs?>tische|bett(?:e|es)?>betten|haus(?:e|en)?>hauser|kind(?:e|en|s)?>kinder|hund(?:en|s)?>hunde|jahr>jahre|buch(?:e|en|s)?>bucher|tasche>taschen|katze>katzen|frau>frauen|minute>minuten|stunde>stunden|freund>freunde|schwester>schwestern|stuhl>stuhle|monat>monate|tag>tage|woche>wochen|wohnung>wohnungen|foto>fotos|mann>manner",
+          "before": "(?:{num}|\\d+)"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:perfekt",
+      "concept": "de:concept:perfekt",
+      "title": {
+        "vi": "Quá khứ: haben hoặc sein + phân từ",
+        "en": "The past: haben or sein + participle"
+      },
+      "explain": {
+        "vi": "Ich habe gearbeitet, ich bin gefahren. Động từ di chuyển như gehen, kommen, fahren đi với sein; phần lớn động từ khác đi với haben.",
+        "en": "Ich habe gearbeitet, ich bin gefahren. Verbs of movement such as gehen, kommen, fahren take sein; most others take haben."
+      },
+      "examples": [
+        {
+          "wrong": "Ich habe nach Berlin gefahren.",
+          "right": "Ich bin nach Berlin gefahren.",
+          "native": {
+            "vi": "Tôi đã đi Berlin.",
+            "en": "I went to Berlin."
+          }
+        },
+        {
+          "wrong": "Ich habe heute arbeiten.",
+          "right": "Ich habe heute gearbeitet.",
+          "native": {
+            "vi": "Hôm nay tôi đã làm việc.",
+            "en": "I worked today."
+          }
+        },
+        {
+          "wrong": "Wir sind Pizza gegessen.",
+          "right": "Wir haben Pizza gegessen.",
+          "native": {
+            "vi": "Chúng tôi đã ăn pizza.",
+            "en": "We ate pizza."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "habe>bin|hast>bist|hat>ist|haben>sind|habt>seid",
+          "after": "(?:.* )?{part}"
+        },
+        {
+          "pair": "bin>habe|bist>hast|ist>hat|sind>haben|seid>habt",
+          "after": "(?:.* )?{hpart}"
+        },
+        {
+          "pair": "({inf})>(?:{part}|{hpart})",
+          "before": "(?:habe|hast|hat|haben|habt|bin|bist|ist|sind)(?: .*)?",
+          "after": "$"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:kein",
+      "concept": "de:concept:ein-kein",
+      "title": {
+        "vi": "Không có gì: kein, không phải nicht",
+        "en": "Not a thing: kein, not nicht"
+      },
+      "explain": {
+        "vi": "Phủ định danh từ dùng kein: Ich habe kein Auto. Nicht dùng cho động từ, tính từ: Ich komme nicht.",
+        "en": "To say no with a noun use kein: Ich habe kein Auto. Nicht goes with verbs and adjectives: Ich komme nicht."
+      },
+      "contrast": {
+        "vi": "Tôi không có ô tô.",
+        "target": "Ich habe kein Auto.",
+        "note": {
+          "vi": "Tiếng Việt dùng \"không\" cho mọi trường hợp. Tiếng Đức dùng kein trước danh từ."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "Ich habe nicht Auto.",
+          "right": "Ich habe kein Auto.",
+          "native": {
+            "vi": "Tôi không có ô tô.",
+            "en": "I have no car."
+          }
+        },
+        {
+          "wrong": "Ich habe nicht Zeit.",
+          "right": "Ich habe keine Zeit.",
+          "native": {
+            "vi": "Tôi không có thời gian.",
+            "en": "I have no time."
+          }
+        },
+        {
+          "wrong": "Das ist nicht eine Tasche.",
+          "right": "Das ist keine Tasche.",
+          "native": {
+            "vi": "Đây không phải là cái túi.",
+            "en": "This is not a bag."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "nicht(?: ein(?:e|en)?)?>kein(?:e|en)?"
+        },
+        {
+          "pair": "nicht(?: ein(?:e|en)?)? (\\w+)>kein(?:e|en)? \\1"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:modal-verb-last",
+      "concept": "de:concept:modal-verbs",
+      "title": {
+        "vi": "Sau können, müssen: động từ thứ hai ở cuối câu",
+        "en": "After können, müssen: the second verb goes last"
+      },
+      "explain": {
+        "vi": "Kann, muss, möchte đứng thứ hai; động từ kia giữ nguyên thể và đứng cuối câu: Ich kann Deutsch sprechen.",
+        "en": "Kann, muss, möchte stand second; the other verb stays in the infinitive at the end: Ich kann Deutsch sprechen."
+      },
+      "contrast": {
+        "vi": "Tôi muốn uống cà phê.",
+        "target": "Ich möchte Kaffee trinken.",
+        "note": {
+          "vi": "Tiếng Việt đặt hai động từ cạnh nhau. Tiếng Đức đẩy động từ thứ hai xuống cuối câu."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "Ich kann sprechen Deutsch.",
+          "right": "Ich kann Deutsch sprechen.",
+          "native": {
+            "vi": "Tôi nói được tiếng Đức.",
+            "en": "I can speak German."
+          }
+        },
+        {
+          "wrong": "Ich möchte trinken Kaffee.",
+          "right": "Ich möchte Kaffee trinken.",
+          "accept": [
+            "Ich möchte einen Kaffee trinken."
+          ],
+          "native": {
+            "vi": "Tôi muốn uống cà phê.",
+            "en": "I would like to drink coffee."
+          }
+        },
+        {
+          "wrong": "Er muss arbeiten heute.",
+          "right": "Er muss heute arbeiten.",
+          "accept": [
+            "Heute muss er arbeiten."
+          ],
+          "native": {
+            "vi": "Hôm nay anh ấy phải làm việc.",
+            "en": "He has to work today."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({inf}) (.+)>\\2 \\1",
+          "before": "(?:.* )?{modal}(?: \\w+)?",
+          "after": "$"
+        }
+      ]
+    },
+    {
+      "id": "de:rule:from-in-to",
+      "concept": "de:concept:place-prepositions",
+      "title": {
+        "vi": "Nơi chốn: in, aus, nach",
+        "en": "Places: in, aus, nach"
+      },
+      "explain": {
+        "vi": "In khi ở đâu: Ich wohne in Köln. Aus khi đến từ đâu: Ich komme aus Vietnam. Nach khi đi tới thành phố hay nước: Ich fahre nach Berlin.",
+        "en": "In for where you are: Ich wohne in Köln. Aus for where you are from: Ich komme aus Vietnam. Nach for going to a city or country: Ich fahre nach Berlin."
+      },
+      "examples": [
+        {
+          "wrong": "Ich komme von Vietnam.",
+          "right": "Ich komme aus Vietnam.",
+          "accept": [
+            "Ich bin aus Vietnam."
+          ],
+          "native": {
+            "vi": "Tôi đến từ Việt Nam.",
+            "en": "I come from Vietnam."
+          }
+        },
+        {
+          "wrong": "Ich fahre zu Berlin.",
+          "right": "Ich fahre nach Berlin.",
+          "native": {
+            "vi": "Tôi đi Berlin.",
+            "en": "I am going to Berlin."
+          }
+        },
+        {
+          "wrong": "Ich wohne aus Köln.",
+          "right": "Ich wohne in Köln.",
+          "native": {
+            "vi": "Tôi sống ở Köln.",
+            "en": "I live in Cologne."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:von|in|um|zu)>aus",
+          "before": "\\w+ komm\\w*",
+          "after": "{city}"
+        },
+        {
+          "pair": "(?:zu|in|an|um)>nach",
+          "before": "(?:.* )?(?:fahr|geh|flieg|reis)\\w*(?: \\w+)?",
+          "after": "{city}"
+        },
+        {
+          "pair": "(?:aus|nach|um|zu|an)>in",
+          "before": "(?:.* )?(?:wohn|arbeit|leb|bin|ist)\\w*",
+          "after": "{city}"
+        }
+      ]
+    }
+  ]
+}
