@@ -577,6 +577,21 @@
       "notes": "P4b stage 2: Sino-Vietnamese words only (ja on'yomi kanji compounds, zh hanzi words, ko Sino-Korean words with hanja); readings pending the D-10 review (content/hanviet/REVIEW.md). Ships under the repository's MIT grant like the course packs."
     },
     {
+      "id": "original-language-bridge",
+      "name": "Learning French with Tracy — authored links between languages (Hán-Việt and English)",
+      "kind": "authored word links (same, shifted or false friend) with Vietnamese notes, their drafts and D-10 review files",
+      "license": "MIT",
+      "url": "https://github.com/vansyson1308/learning-french-with-tracy",
+      "attribution": "Links between course words and the Vietnamese or English words a learner already has, authored by the Learning French with Tracy project; Hán-Việt readings checked against the Unihan Database.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "content/bridge/",
+        "content/hanviet/_drafts/bridge/",
+        "src/content/bridge/"
+      ],
+      "notes": "P5h: no cognate list or dictionary was copied; every line is an authored decision about words of this project's own lexicons. The sound rules are computed from these files. Ships under the repository's MIT grant like the course packs."
+    },
+    {
       "id": "tts-engine-kokoro",
       "name": "Kokoro-82M (hexgrad) — neural TTS engine and model",
       "kind": "TTS engine used at pipeline time (never shipped)",
