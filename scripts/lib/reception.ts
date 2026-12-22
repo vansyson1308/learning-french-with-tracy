@@ -20,6 +20,7 @@ import {
 import { receptionClipRecipe } from "./audio-recipe";
 import { localizeReading } from "./native-text";
 import { canonicalJson, readJson, safeResolve, type ValidationResult } from "./pipeline";
+import { spokenText } from "./spoken";
 
 export const RECEPTION_PIPELINE_VERSION = 1;
 
@@ -89,7 +90,7 @@ export function receptionAssetKey(
 ): string {
   const canonical = JSON.stringify([
     lang,
-    segments.map((s) => [s.voiceId, s.speaker, s.text]),
+    segments.map((s) => [s.voiceId, s.speaker, spokenText(lang, s.text)]),
     1.0,
     pipelineVersion,
     ...(recipe === null ? [] : [recipe]),

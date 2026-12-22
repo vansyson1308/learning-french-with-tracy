@@ -10,7 +10,7 @@ import os from "os";
 import path from "path";
 
 import { asrCacheKey, asrModelId, mergeAsrResults, splitPlanByCache, type AsrPlan } from "../lib/asr-cache";
-import { assetsToMakeAgain, ownerListeningLines, splitReview, techQaDoc, wordsBeyond } from "../lib/audio-qa";
+import { assetsToMakeAgain, misheardWord, offScript, ownerListeningLines, splitReview, techQaDoc } from "../lib/audio-qa";
 import { packClipRecipe, resynthesisProblems } from "../lib/audio-recipe";
 import { packAssetKey, parseDecodedSec, parseEdgeSilence, QA_THRESHOLDS, technicalIssues, type ClipMeasurement, type TechnicalQa } from "../lib/piper-audio";
 import { buildSynthScript, loadEngines, type Voice } from "../lib/tts";
@@ -242,26 +242,47 @@ describe("re-synthesis of flagged clips with Piper (§3.4)", () => {
   });
 });
 
-describe("a voice that goes on with words of its own (run 51084502476)", () => {
+describe("a sampled voice that leaves its script (runs 41364808723, 51084502476, 51098028470)", () => {
   const bad = [
     ["Bonjour, deux croissants et un grand pain, s'il vous plaît. Voilà. Et avec ça ? C'est tout, merci.", "Bonjour, deux croissants et un grand pain, s'il-vous-plaît, 5 euros au chêne. Curry, vigne, foin, fin, vertu zeim. Voilà qui avec ça. C'est tout, merci."],
     ["Dix-huit euros. Par carte ou en espèces ?", "fin 18 euros par carte ou en espèce fin fin de l'est"],
+    ["Im Hotel duschen beide, und dann gehen sie essen.", "Im Hotel duschen beide."],
+    ["Hier ist die Firma Müller.", ""],
+    ["Salut, c'est Daniel. Le film commence à huit heures, on se retrouve devant la gare. Prends de l'eau pour demain. Et prends un grand sac ! Merci, à ce soir.", "Salut, c'est Daniel. Le film commence à huit heures, on se retrouve devant la gare. Prends de l'eau pour demain."],
   ] as const;
   const good = [
     ["Bonjour, un billet pour Nantes, s'il vous plaît. Ça fait quarante-deux euros.", "Bonjour, un billet pour Nantes s'il vous plait. Ça fait 42 euros."],
-    ["Vous parlez vietnamien ? Anglais ?", "Vous parlez Vietnamiens-Anglais."],
-    ["白", "拜 你好 吗 我"],
+    ["Wie ist deine Telefonnummer? Null, eins, sieben, sechs.", "Wie ist deine Telefonnummer? 0176"],
+    ["Le numéro est le zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit.", "Le numéro est le 06 12 34 56 78."],
+    ["Danke schön! Einen schönen Tag!", "Dankeschön, einen schönen Tag!"],
+    ["da", "Das war's für heute. Bis zum nächsten Mal."],
   ] as const;
+  const voices = ["parler-fr-daniel", "kokoro-ff_siwis"];
 
-  test("is told from numbers written as digits and from words misheard", () => {
-    for (const [text, heard] of bad) expect(wordsBeyond(text, heard)).toBeGreaterThanOrEqual(3);
-    for (const [text, heard] of good) expect(wordsBeyond(text, heard)).toBeLessThan(3);
+  test("words added or left out are told from digits, spelling and the recogniser's own inventions", () => {
+    for (const [text, heard] of bad) expect(offScript(voices, text, heard)).not.toBeNull();
+    for (const [text, heard] of good) expect(offScript(voices, text, heard)).toBeNull();
+    expect(offScript(voices, bad[0][0], undefined)).toBeNull();
+    expect(offScript(["kokoro-ff_siwis"], ...bad[0])).toBeNull();
   });
 
   test("its clip is made again when a run is reused, like one that failed the technical checks", () => {
-    const plan = [...bad, ...good].map(([text], i) => ({ clipId: `c${i}`, assetKey: `k${i}`, text }));
+    const plan = [...bad, ...good].map(([text], i) => ({ clipId: `c${i}`, assetKey: `k${i}`, text, segments: [{ voiceId: voices[0]! }] }));
     const asr = Object.fromEntries([...bad, ...good].map(([, text], i) => [`c${i}`, { text }]));
-    const tech = plan.map((c) => ({ assetKey: c.assetKey, technical: c.assetKey === "k2" ? ("fail" as const) : ("pass" as const) }));
-    expect(assetsToMakeAgain(tech, plan, asr).sort()).toEqual(["k0", "k1", "k2"]);
+    const tech = plan.map((c) => ({ assetKey: c.assetKey, technical: c.assetKey === "k5" ? ("fail" as const) : ("pass" as const) }));
+    expect(assetsToMakeAgain(tech, plan, asr).sort()).toEqual(["k0", "k1", "k2", "k3", "k4", "k5"]);
+  });
+
+  test("a word or noun the recogniser did not understand is taken again on request only", () => {
+    const nicole = ["parler-de-nicole"];
+    for (const [text, heard] of [["der Fußball", "Yes, who's Paul?"], ["der Junge", "Ja Junge"], ["das Hähnchen", "Das Hähnchen-Riemen"], ["der Name", ""]] as const) {
+      expect(misheardWord(nicole, text, heard)).toBe(true);
+      expect(misheardWord(["kokoro-if_sara"], text, heard)).toBe(false);
+    }
+    for (const [text, heard] of [["Danke schön!", "Dankeschön."], ["der Fuß", "Der Fuss"], ["acht", "8"], ["Ich wohne in der Stadt.", "Ich wohne in der Start."]] as const) expect(misheardWord(nicole, text, heard)).toBe(false);
+    const plan = [{ clipId: "c", assetKey: "k", text: "der Junge", segments: [{ voiceId: nicole[0]! }] }];
+    const tech = [{ assetKey: "k", technical: "pass" as const }];
+    expect(assetsToMakeAgain(tech, plan, { c: { text: "Ja Junge" } })).toEqual([]);
+    expect(assetsToMakeAgain(tech, plan, { c: { text: "Ja Junge" } }, true)).toEqual(["k"]);
   });
 });

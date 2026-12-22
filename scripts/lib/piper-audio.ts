@@ -16,6 +16,7 @@ import { execFileSync, spawnSync } from "child_process";
 import { readFileSync } from "fs";
 
 import { CLIPPING, clippingIssue, ffClipping, type ClippingStats } from "./audio-clipping";
+import { spokenText } from "./spoken";
 
 export type VoiceFile = { path: string; sha256: string | null; bytes: number | null };
 export type VoiceFiles = Record<"model" | "config" | "modelCard", VoiceFile>;
@@ -407,6 +408,6 @@ export function packAssetKey(
   pipelineVersion: number,
   recipe: string | null = null
 ): string {
-  const canonical = JSON.stringify(["pack", courseId, voiceId, speaker, text, 1.0, pipelineVersion, ...(recipe === null ? [] : [recipe])]);
+  const canonical = JSON.stringify(["pack", courseId, voiceId, speaker, spokenText(courseId.split("-")[0]!, text), 1.0, pipelineVersion, ...(recipe === null ? [] : [recipe])]);
   return createHash("sha256").update(canonical).digest("hex").slice(0, 20);
 }
