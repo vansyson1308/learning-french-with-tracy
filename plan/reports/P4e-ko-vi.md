@@ -29,13 +29,13 @@ ko-vi bundles none (D-11, QC 2026-11-05 §2). Listening is graded through the ph
 - **Language pass:** 12 P0, 119 P1, 150 P2.
 - **Answer pass 2, in full:** 92 P0, 13 P1, 11 P2.
 - **Decisions checked against the content:** 13 of 705 had been carried out only in part; all are fixed.
-- **Independent audit:** 395 lines no pass had named, 1 with a P1, 0.25 % (limit 2 %): passed. Of 30 sampled fixes 3 still held a P0 or P1 (10 %), so two fresh reviewers reread all 504 other fixes: 30 P0, 19 P1, 8 P2. A third fresh reader tried those corrections: 2 P0, 21 P1, 8 P2. All settled. A fourth is trying the next ones. The very last corrections had no further reader; the reviewers' examples hold them in CI. Every round still found right answers the app refused, so some will remain after release.
-- **Regression:** 5,290 right and wrong answers are graded by the real engines in CI.
+- **Independent audit:** 395 lines no pass had named, 1 with a P1, 0.25 % (limit 2 %): passed. Of 30 sampled fixes 3 still held a P0 or P1 (10 %), so two fresh reviewers reread all 504 other fixes: 30 P0, 19 P1, 8 P2. A third fresh reader tried those corrections: 2 P0, 21 P1, 8 P2. A fourth tried the next ones: 1 P0, 13 P1, 2 P2. All settled. The very last corrections had no further reader; the reviewers' examples hold them in CI. Every round still found right answers the app refused, so some will remain after release.
+- **Regression:** 5,369 right and wrong answers are graded by the real engines in CI.
 
 This is an AI-simulated review. The profile stays `betaUntilReviewed` until the owner ticks `ai-review:ko-vi`.
 
 ## Gates
-`gates.sh full` on 2a8fe2ad and `gates.sh web` on 24bcd4f8, both all green: typecheck, lint, i18n, goldens, unit tests, integration tests, content drift, audio baseline, release identity; web export, no diagnostics, entry budget, browser smoke, user-guide walk.
+`gates.sh full` and `gates.sh web` on d5ea002c, both all green: typecheck, lint, i18n, goldens, unit, integration, content, audio, identity; export, no-diagnostics, entry budget, e2e web, e2e guide
 
 ## Open
 - Not seen on a phone: the Korean voice (digits before 번 and 호선, two speakers read by one voice), the ko-KR recogniser, a Hangul keyboard with typed answers.

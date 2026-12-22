@@ -16,7 +16,7 @@ Theo QC 2026-12-22 §1.4, khoá mới nào cũng có hai lượt đáp án đọ
 | Đáp án, lượt 2 (22/12/2026) | lại toàn bộ mục có chấm điểm, sau các sửa đổi lượt 1; mỗi câu gõ, ô chữ và bài nói thử ít nhất ba cách nói đúng và một câu sai qua chính bộ chấm của app (4 phần, 4 người đọc) | 92 | 13 | 11 | 116 | 4 |
 | Soát quyết định (22/12/2026) | 705 quyết định của các lượt trên, từng cái một, đối chiếu với nội dung đã promote | 12 | 1 | 0 | 13 | 0 |
 | **Audit độc lập** | 395 dòng mà các lượt trên không nêu, rút ngẫu nhiên (hạt giống 20261222) trên commit 23da9e21: 100 mục có chấm điểm và 295 dòng ngôn ngữ; thêm 30 bản sửa rút từ 535 bản | 1 | 3 | 15 | 19 | 0 |
-| Soát lại mọi bản sửa (22/12/2026) | 504 bản sửa còn lại, từng bản một, thử qua bộ chấm (2 người đọc); rồi hai người đọc nữa, mỗi người soát lần sửa ngay trước đó | 32 | 40 | 16 | 88 | 1 |
+| Soát lại mọi bản sửa (22/12/2026) | 504 bản sửa còn lại, từng bản một, thử qua bộ chấm (2 người đọc); rồi hai người đọc nữa, mỗi người soát lần sửa ngay trước đó | 33 | 53 | 18 | 104 | 1 |
 
 Lượt 1 tìm thấy rất nhiều P0, phần lớn cùng một dạng: **câu trả lời đúng của người học bị chấm sai**. Tiếng Hàn đổi trật tự
 từ khá tự do, hay bỏ chủ ngữ và trợ từ, viết số bằng chữ hoặc chữ số, và một lời đề nghị tiếng Việt có thể nói bằng nhiều
@@ -31,7 +31,7 @@ có thể có hơn một dòng quyết định khi nó chạm hai lớp nội du
 
 | Quyết định | Lượt 1 | Ngôn ngữ | Lượt 2 | Soát quyết định | Audit | Soát bản sửa | Tổng |
 |---|---|---|---|---|---|---|---|
-| Chấp nhận | 245 | 201 | 114 | 11 | 13 | 80 | 664 |
+| Chấp nhận | 245 | 201 | 114 | 11 | 13 | 96 | 680 |
 | Sửa theo cách khác | 92 | 90 | 5 | 2 | 5 | 8 | 202 |
 | Từ chối, có lý do | 1 | 2 | 1 | 0 | 1 | 1 | 6 |
 
@@ -57,7 +57,7 @@ Các quy tắc nằm trong `content/ko/_drafts/_generators/ko_text.py` (danh sá
 | Câu nói về người khác không trả lời câu hỏi về bản thân, trừ khi đề nêu người đó (`src/lib/languages/other-person.ts`) | 제 친구는 남이에요 không qua ở bài "nói tên bạn"; 제 동생이 아파서 약 주세요 vẫn qua |
 | Biểu mẫu: một ô được so sánh trọn vẹn | "안산 아니에요 수원" không còn qua thay "안산" |
 
-5.290 câu trả lời mà người duyệt và người sửa đã thử (đúng và sai) nằm trong `content/ko/_drafts/review/answers/`.
+5.369 câu trả lời mà người duyệt và người sửa đã thử (đúng và sai) nằm trong `content/ko/_drafts/review/answers/`.
 `scripts/__tests__/ko-review-answers.test.ts` chấm lại tất cả bằng bộ chấm thật ở mỗi lần chạy CI, nên một lần sửa sau này
 không thể âm thầm làm hỏng chúng. `scripts/__tests__/ko-spacing.test.ts` thử mọi đáp án gõ khi thiếu dấu cách.
 
@@ -74,7 +74,7 @@ Ba người đọc khác, ngữ cảnh mới, chỉ đọc. Mẫu bài tập và
 hoặc P1 (10 %). Vì vậy 504 bản sửa còn lại được hai người khác đọc lại **hết**, không lấy mẫu; họ thấy thêm 30 P0 và 19 P1.
 Phần lớn vẫn là một cách nói đúng chưa được nhận, nhưng có hai bản sửa đã làm app nhận câu sai (저는 제 나이는…, 한 명하고 친구 만나요).
 Tất cả đã sửa, và mỗi câu ví dụ của họ nằm trong bộ câu trả lời mà CI chấm lại. Một người đọc thứ ba thử chính các sửa đổi
-đó: 2 P0, 21 P1, 8 P2, đã sửa. Người thứ tư đang thử lần sửa ấy. Lần sửa cuối cùng chỉ được giữ bằng các câu thử, chưa có
+đó: 2 P0, 21 P1, 8 P2, đã sửa. Người thứ tư thử lần sửa ấy: 1 P0, 13 P1, 2 P2, đã sửa. Lần sửa cuối cùng chỉ được giữ bằng các câu thử, chưa có
 người đọc thêm. Mỗi lượt vẫn còn thấy cách nói đúng mà app chưa nhận, nên sau khi phát hành chắc chắn sẽ còn.
 
 Ba lỗi gốc lộ ra ở bước này, sửa cho cả khoá:
