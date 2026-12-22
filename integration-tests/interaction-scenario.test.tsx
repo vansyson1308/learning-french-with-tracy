@@ -122,8 +122,10 @@ function Harness({
   status = "none",
   onResult,
   onSkip,
+  courseId = "fr-en",
 }: {
   scored: boolean;
+  courseId?: string;
   status?: Status;
   onResult?: (a: InteractionAnswer) => void;
   onSkip?: () => void;
@@ -137,7 +139,7 @@ function Harness({
   };
   return (
     <InteractionScenarioStep
-      courseId="fr-en"
+      courseId={courseId}
       targetLanguage="French"
       exercise={exercise}
       answer={answer}
@@ -283,6 +285,28 @@ describe("supportive interlocutor (§29)", () => {
       passedFirstTry: true, // support never fails the learner
       supportUsed: 2,
     });
+  });
+});
+
+describe("asking again, said aloud", () => {
+  test("it is the button's help, not an answer, also in a scored conversation", async () => {
+    const results: InteractionAnswer[] = [];
+    render(<Harness scored courseId="en-vi" onResult={(a) => results.push(a)} />);
+    await waitFor(() => expect(screen.getByTestId("interaction-prompt")).toBeTruthy());
+    const partnerTurns = screen.getAllByTestId("interaction-partner-turn").length;
+
+    await speakOnce("Sorry, I don't understand");
+    // The simpler wording is given once, and the learner's own words are shown.
+    await waitFor(() => expect(screen.getByText("“Sorry, I don't understand”")).toBeTruthy());
+    expect(screen.queryByTestId("interaction-rephrase")).toBeNull();
+    await speakOnce("can you say that again please");
+    await waitFor(() => expect(screen.getAllByTestId("interaction-learner-turn")).toHaveLength(2));
+    expect(screen.getAllByTestId("interaction-partner-turn")).toHaveLength(partnerTurns);
+
+    await speakOnce("je voudrais un café");
+    await speakOnce("non merci");
+    await waitFor(() => expect(results).toHaveLength(1));
+    expect(results[0]).toMatchObject({ goalMet: true, passedFirstTry: true, supportUsed: 2, repairMoves: 0 });
   });
 });
 
