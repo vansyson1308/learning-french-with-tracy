@@ -66,6 +66,9 @@ Anh không cần biết ngôn ngữ đó: chỉ nghe xem âm thanh có bị **m�
 ### C2. Tiếng Pháp: nói "xin nhắc lại" trong hội thoại
 - ☐ Bảy khoá kia đã coi câu "xin nói lại", "nói chậm thôi", "tôi không hiểu" (nói bằng ngôn ngữ đang học) là nhờ giúp, giống nút **Nghe lại**: không chấm, không mất lượt đầu. Khoá tiếng Pháp chưa đổi vì quy tắc giữ tiếng Pháp nguyên vẹn. Đề xuất: áp dụng luôn, vì `content/fr/interaction/RESEARCH.md` §29 đã nói nhờ nhắc lại là một phần của kỹ năng A1. Đánh ☑ để Claude làm (một danh sách câu và một lượt đọc duyệt).
 
+### C3. Đề xuất: trang "Câu khẩn cấp" (từ lần dream 22/12/2026)
+- ☐ **Anh quyết: có thêm vào v1.1 không.** Kiểm tra ba khoá đức, hàn, nhật: không khoá nào dạy "tôi bị dị ứng với …", và khoá tiếng Đức chưa có câu gọi cấp cứu hay "tôi bị lạc". Đề xuất: mỗi khoá một trang khoảng 12 câu có âm thanh (dị ứng chọn từ danh sách có sẵn, cấp cứu, lạc đường, mất giấy tờ, xin gọi giúp công an), qua đúng quy trình duyệt như bài học. Không chặn bản v1.0.
+
 ## D. Một lượt nghiệm thu duy nhất trên điện thoại (bản v1.0 candidate)
 Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm chữ P2a, đi một vòng fr-vi P2b, đi một vòng es-vi P3e, checklist RC4 — RC4 đã gác lại, không test). Claude sẽ viết bản đầy đủ bằng tiếng Việt (≤ 30 phút) vào `release/V1_ACCEPTANCE.md` khi candidate sẵn sàng; khung:
 - ☐ **Cài đè lên RC3** (không gỡ): tiến độ RC3 (streak, XP, bài đã học, thẻ cần ôn, điểm bắt đầu) còn nguyên.
