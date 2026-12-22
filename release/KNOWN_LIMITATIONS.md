@@ -504,6 +504,7 @@ itself.
 - French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
 - A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The word "better" can still be wrong for about 1 in 20 learners who did not improve, per contrast; with four contrasts, for about 1 in 5 on at least one. The check a month later gives no verdict.
 - The check before training comes after the explanation, so what the explanation alone changed is not in "before and after". The checks are the same each time; the app never plays their clips in training, but a learner can remember them.
+- Korean uses 189 recordings of 12 real speakers (Zeroth-Korean, news and talk read aloud). Recognisers and an AI reader of the text checked them; no person has listened. 6 to 13 of the 18 to 24 probe questions have a voice never trained with.
 - In Korean the recordings are whole sentences of 7 to 15 words. The buttons show only the letters of the sound (ㅅ or ㅆ), because the word would give the answer. The place to listen at was measured by a speech recogniser and can be off by a little.
 - A session ends when the app is closed by the system; nothing of it is kept then.
 - With TalkBack the options are read by the phone's own voice, in its language. It says the spelling, not which one is right, but the task is about sound and spelling together, so it is harder that way. Not tried on a device.

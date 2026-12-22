@@ -4,14 +4,14 @@ Ngày 2026-12-22 · nhánh `phase-5/ear-lab` · prompt `plan/prompts/P5g-ear-lab
 
 ## Tóm tắt (tiếng Việt)
 
-1. **Phòng luyện tai đã xong phần máy, màn hình và dữ liệu, nhưng chưa khoá nào hiện ra.** Mỗi thứ tiếng chỉ mở khi có đủ đoạn âm thanh. Chưa có đoạn nào trong kho.
-2. **Tiếng Hàn chờ giọng người thật.** Ba nhóm âm: thường – căng – bật hơi, ㅅ/ㅆ, ㅓ/ㅗ. Có sẵn lệnh nhập đoạn thu từ workflow.
-3. **Tiếng Anh, Trung và Nhật dùng giọng máy, ghi rõ "Giọng máy" trên màn hình.** Chạy workflow `audio.yml` một lần cho mỗi thứ tiếng là có.
+1. **Phòng luyện tai mở cho hai khoá: tiếng Anh và tiếng Hàn.** Mỗi thứ tiếng chỉ mở khi đủ đoạn âm thanh qua cổng kiểm tra.
+2. **Tiếng Hàn dùng giọng người thật:** 189 đoạn trích từ bộ Zeroth-Korean (CC BY 4.0), 12 người đọc, ba nhóm âm: thường – căng – bật hơi, ㅅ/ㅆ, ㅓ/ㅗ.
+3. **Tiếng Anh dùng giọng máy, ghi rõ "Giọng máy":** 334 đoạn, bốn nhóm âm. **Tiếng Trung và tiếng Nhật chưa có:** giọng máy đọc từ đơn không rõ, máy nhận dạng nghe nhầm quá nửa, nên app không đưa vào.
 4. **Người học chỉ được mời luyện khi bài kiểm tra ngắn cho thấy họ nghe lẫn** (dưới 85 %). Ai nghe ra rồi thì app nói luôn là không cần.
 5. **Kết quả "trước và sau" nói đúng những gì bài kiểm tra đo được,** kể cả "chưa thấy tiến bộ" và "có thể do may rủi".
 6. **Không ảnh hưởng gì đến lịch ôn, điểm, thử nghiệm và trình độ ước tính.** Có test chặn việc các phần đó đọc kết quả luyện tai.
 7. **Đã sửa sau phản biện:** trước đó bài kiểm tra tiếng Hàn có thể đoán đúng mà không cần nghe, và đoạn giọng máy mà máy nhận dạng không hiểu vẫn được dùng. Xem mục "After the refutation".
-8. **Chưa làm được:** chưa ai nghe các đoạn giọng máy, chưa thử trên điện thoại, phần giải thích phát âm chưa được giáo viên hay nhà ngữ âm xem.
+8. **Chưa làm được:** chưa ai nghe các đoạn âm thanh, chưa thử trên điện thoại, phần giải thích phát âm chưa được giáo viên hay nhà ngữ âm xem.
 
 ## What changed
 
@@ -98,7 +98,6 @@ Run on the development VM on 2026-12-22, on this branch with `phase-5/grammar-mi
 - Integration: `ear` (8), `today`, `trial`, `stories`, `bridge`: 29 passed. The other integration files were not run.
 - **Not run:** the web gate, the five time zones, anything on a device or emulator, the Maestro flow, a real synthesis run, the import of real recordings.
 - **Language and phonetics pass** (AI-simulated reviewer, no sound): 31 findings in `plan/reports/P5g-findings.jsonl` (1 P0, 8 P1, 18 P2, 4 only listening can settle). The P0 was a false cue: ㅅ does not start low, so pitch does not separate it from ㅆ. All P0 and P1 and most P2 are carried out; six English and Japanese pairs were replaced and the held-out pairs of three contrasts chosen again. Not taken: 생- words and 신 are not in the Korean list of words said otherwise, because they would also drop 생각 and 신문.
-- **Not done:** the Korean words, which come with the import.
 - **After the refutation:** `gates.sh quick`, `content:validate`, `content:check`, `audio:check` passed; unit suite 4,142 passed, 0 failed, 10 skipped (one time zone); integration `ear` (10), `today-tab`, `trial`, `bridge-two-courses`: 23 passed. Still not run: the web gate, a device, a synthesis with the pinned torch, the Korean import.
 
 ## Korean recordings of people (22/12/2026)
@@ -112,6 +111,18 @@ What changed before the second extraction:
 - 50 of the first 176 sentences are refused: religious texts, news about named people and companies, politics and armed forces, generalisations, cut sentences, non-standard Korean. The extraction leaves refused sentences out, and more topics are filtered.
 - 사이다 and 세차다 joined the words that are commonly said otherwise than written.
 - Six women and six men are asked for instead of four and four, because reading takes sentences out afterwards.
+
+**Second extraction, run 51088526755, imported.** Two independent recognisers heard the asked word in 97 to 98 % of the clips. All 287 sentences were read; 116 are refused. A training clip whose sentence says a held-out word is dropped now, because that word would no longer be new. Then a fresh reviewer (an AI, by text and phonology only) read all 213 clips: no wrong key, four P1. 다른 and 설 are commonly said with the other sound, so their three clips are out and the words are on the list; one ungrammatical sentence is out, and so are eleven weaker ones.
+
+| Contrast | Clips | Words | Voices in training + probe | Probe: questions, with a new voice, with a new word |
+|---|---|---|---|---|
+| ko.laryngeal | 59 | 38 | 10 + 2 | 18, 7, 16 |
+| ko.s-ss | 49 | 37 | 9 + 2 | 20, 6, 18 |
+| ko.eo-o | 81 | 60 | 10 + 2 | 24, 13, 24 |
+
+1.75 MB. Not known without listening: whether each speaker made the contrast clearly. The recognisers can guess a word from its sentence, so 98 % is a check of the cut, not of the sound.
+
+**An accidental find, fixed on this branch.** "はい、食べません" and "Yes, but I can't" passed as accepting an invitation, in 26 checkpoint turns of seven languages and in some lessons. A yes that comes with a refusal answers nothing now (`LanguageRules.agreement`, test `agreement-refusal.test.ts` for all nine languages).
 
 ## Synthetic voices: what the runs gave (22/12/2026)
 

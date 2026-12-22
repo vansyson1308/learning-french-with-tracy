@@ -2089,3 +2089,10 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      content/reports/ear-source.json
 - compile: new      src/content/ear/ko-ear-assets.ts
 - compile: new      src/content/ear/ko-ear.json
+
+## 2026-12-22 — P5g: 189 recorded Korean sentences for the ear lab
+
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/ear/ko-ear-assets.ts
+- compile: changed  src/content/ear/ko-ear.json
