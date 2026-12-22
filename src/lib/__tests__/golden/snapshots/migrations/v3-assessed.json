@@ -170,10 +170,11 @@
         "keepWarm",
         "memoryFits",
         "encounters",
-        "storyRecall"
+        "storyRecall",
+        "trials"
       ]
     },
-    "persistVersion": 13
+    "persistVersion": 15
   },
   "fromVersion": 3,
   "invariants": [],
@@ -464,6 +465,7 @@
     "storyRecall": true,
     "streak": 5,
     "themePreference": "dark",
+    "trials": {},
     "uiLanguage": "system"
   },
   "staged": {
@@ -759,8 +761,9 @@
       "storyRecall": true,
       "streak": 5,
       "themePreference": "dark",
+      "trials": {},
       "uiLanguage": "system"
     }
   },
-  "toVersion": 13
+  "toVersion": 15
 }

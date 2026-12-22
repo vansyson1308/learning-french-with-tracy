@@ -103,6 +103,10 @@ export const es: LanguageRules = latinRules(
     negation: NEGATION,
     repair: REPAIR_PHRASES.es,
     numberToWords: spanishNumber,
+    beforeNoun: {
+      clear: ["el", "un", "una", "unos", "unas", "al", "del", "mi", "su", "mis", "tus", "sus", "nuestro", "nuestra", "nuestros", "nuestras"],
+      unclear: ["la", "los", "las", "tu"],
+    },
     spellDigits: spellSpanishDigits,
     foldSpoken: (text) => foldSpokenLatin(spokenNumberFormats(text)),
     // P3e: Peninsular person labels (vosotros taught for recognition; ustedes accepted).

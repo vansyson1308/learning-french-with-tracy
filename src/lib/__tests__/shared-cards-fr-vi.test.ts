@@ -80,7 +80,11 @@ async function switchTo(courseId: string): Promise<void> {
 
 describe("fr-vi and fr-en share French learner memory (D-4, store level)", () => {
   beforeEach(() => resetWorld("fr-vi"));
-  afterEach(() => __setLearnerStoreForTests(null));
+  afterEach(() => {
+    __setLearnerStoreForTests(null);
+    // The clock is shared with every test file that runs after this one.
+    setSystemTime();
+  });
 
   test("both courses ship, with the same capabilities and the same card id space", () => {
     expect(catalog.courses.map((c) => c.id)).toContain("fr-vi");

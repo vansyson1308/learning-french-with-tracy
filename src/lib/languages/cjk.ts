@@ -130,6 +130,53 @@ export function maximalMatch(folded: string, dict: CjkDictionary, ignoreSpaces =
   return out;
 }
 
+/** Keys of any length a text is split with: unlike CjkDictionary, one-character words (は, 的) count. */
+export type KeyDictionary = { readonly keys: ReadonlySet<string>; readonly maxLength: number };
+
+export function keyDictionary(words: Iterable<string>): KeyDictionary {
+  const keys = new Set<string>();
+  let maxLength = 1;
+  for (const w of words) {
+    if (w.length === 0) continue;
+    keys.add(w);
+    maxLength = Math.max(maxLength, [...w].length);
+  }
+  return { keys, maxLength };
+}
+
+/**
+ * Maximal match over one chunk (no spaces) with one step of lookahead, for texts that are read (graded stories, the
+ * learner's own texts): the longest key wins unless the character after it would start no key, no number and no
+ * punctuation while a shorter key (down to a one-character particle) leaves a clean start — パンはいくら is
+ * パン は いくら, not パン はい く ら. Deterministic; no Intl.Segmenter.
+ */
+export function lookaheadMatch(chunk: string, dict: KeyDictionary): string[] {
+  const cps = [...chunk];
+  const { keys, maxLength } = dict;
+  const keyAt = (i: number, len: number) => keys.has(cps.slice(i, i + len).join(""));
+  const cleanStart = (j: number): boolean => {
+    if (j >= cps.length) return true;
+    if (!/\p{L}/u.test(cps[j]!)) return true; // digits, punctuation
+    for (let len = Math.min(maxLength, cps.length - j); len >= 1; len--) if (keyAt(j, len)) return true;
+    return false;
+  };
+  const out: string[] = [];
+  let i = 0;
+  while (i < cps.length) {
+    const lengths: number[] = [];
+    for (let len = Math.min(maxLength, cps.length - i); len >= 1; len--) if (keyAt(i, len)) lengths.push(len);
+    let end = 0;
+    if (lengths.length > 0) end = i + (lengths.find((len) => cleanStart(i + len)) ?? lengths[0]!);
+    else if (/[\p{Script=Latin}\p{Nd}]/u.test(cps[i]!)) {
+      end = i + 1;
+      while (end < cps.length && /[\p{Script=Latin}\p{Nd}]/u.test(cps[end]!)) end++;
+    } else end = i + 1;
+    out.push(cps.slice(i, end).join(""));
+    i = end;
+  }
+  return out;
+}
+
 /**
  * Longest-first replacement of whole keys ("學生" → "学生", "學" → "学"),
  * one left-to-right pass; text no key covers is kept as is. Used for

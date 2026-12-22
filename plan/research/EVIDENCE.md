@@ -79,6 +79,36 @@ Source of rows E1–E43: Undermind deep searches R1–R6, 2026-12-22, workspace 
 | E42 | 12 weeks of an app at about 10 minutes a day gave measurable gains, speech included | B (54 learners, no control group) | [Loewen 2020](https://doi.org/10.1111/flan.12454) | 10 minutes a day is a fair default goal |
 | E43 | Repeating sentences you hear tracks general proficiency (r = .66) | A | [Kostromitina 2021](https://doi.org/10.1017/S0272263121000395) | Candidate for a monthly speaking check; needs a test of the phone's recogniser first |
 
+## R7 — Asking again, and other ways to keep a conversation going
+
+| # | Claim | Strength | Source | What we do with it |
+|---|---|---|---|---|
+| E44 | A 12-week course that taught conversation strategies raised oral test scores; the class without them did not improve significantly | B (62 women, Japan) | [Nakatani 2005](https://doi.org/10.1111/J.0026-7902.2005.00266.X) | Asking again belongs in every role play, not in one lesson |
+| E45 | Teaching set phrases for clarifying made learners say them more, **not** discuss better; the control group gained most | B (one university) | [Benson 2013](https://doi.org/10.14746/SSLLT.2013.3.2.5) | Never count repair phrases as progress; claim only "bạn hỏi lại được", not "nghe hiểu tốt hơn" |
+| E46 | Sorting out a word in talk helps to understand it; to **say** it later, learners must also produce it in that talk | B | [de la Fuente 2002](https://doi.org/10.1017/S0272263102001043) | After the partner repeats or simplifies, the learner answers aloud; the turn is not passed on |
+| E47 | At home with a voice assistant, learners mostly gave up when it did not understand them | B (14 students, 2 months) | [Dizon 2020](https://doi.org/10.29140/jaltcall.v16n2.273) | A failed turn always offers a next step on screen; never a dead end |
+
+## R8 — Address terms: Vietnamese as the starting point
+
+| # | Claim | Strength | Source | What we do with it |
+|---|---|---|---|---|
+| E48 | Vietnamese learners of Korean differ from native speakers in 7 of 10 address situations, most in public places; living in Korea helps only partly | B (questionnaire) | [Cao Xuan Anh Tu 2026](https://doi.org/10.31827/eklc.2026.20.1.2) | Teach how to call a stranger, a waiter, a clerk as its own point; contrast with "anh/chị ơi" |
+| E49 | Speakers of languages with several words for "you" find the French system **harder**, not easier | C (perceived difficulty, 102 learners) | [Dewaele 2006](https://www.semanticscholar.org/paper/8cbea524d532c330207619e2535337d9adc0ec36) | Do not tell learners that Vietnamese makes *tu/vous* or speech levels easy |
+| E50 | Teaching politeness works, with a large average effect (29 studies, 1,898 learners); longer teaching works better | A (effects depend on the kind of test) | [Ren 2022](https://doi.org/10.1093/applin/amac055) | Spread speech levels over the whole course |
+| E51 | High beginners in Korean improved in honorifics after writing e-mails with corrections, still at the delayed test; alone or in pairs made no difference | B (32 learners, no untaught group) | [Cho 2019](https://doi.org/10.1515/APPLIREV-2018-0075) | Writing tasks to a professor or a clerk with form feedback are worth keeping; no partner needed |
+| – | Whether Vietnamese speakers have an advantage in learning politeness | – | not found in R8 | Make no such claim |
+
+## R9 — Showing learners their own results (P5j)
+
+| # | Claim | Strength | Source | What we do with it |
+|---|---|---|---|---|
+| E52 | Learners who saw that recall had worked better for them after 7 days chose it more often later | B (two experiments; only those who had benefited) | [Hui 2021](https://doi.org/10.1007/s10648-021-09604-x) | The reason to build P5j; whether they then learn more was not shown |
+| E53 | Spacing was better for 90 % of learners, and 72 % believed that cramming had been better | B | [Kornell 2009](https://doi.org/10.1002/ACP.1537) | Feeling is a poor judge: show counts, not impressions |
+| E54 | People notice a large difference between two methods in their own results, hardly a small one | B | [Rivers 2022](https://doi.org/10.1080/09658211.2022.2120204) | Give the counts of each way side by side; say when nothing can be concluded |
+| E55 | A plain explanation changed beliefs as much as one's own results did | B | [Rivers 2023](https://doi.org/10.3390/jintelligence11070147) | A trial is an option for the curious, never the only way to give advice |
+| E56 | Learners think guessing first is worse than reading, even after repeated experience, until they are shown the results | B (five experiments) | [Pan 2023](https://doi.org/10.3758/s13421-022-01392-1) | "Đoán trước khi học" is a good first question for a trial |
+| E57 | In health, single-person trials did not lower stress more than usual care, and many people did not choose what their own trial recommended | B (212 adults) | [Goodwin 2026](https://doi.org/10.3390/jpm16010023) | P5j promises an answer, not better learning |
+
 ## Ideas the evidence killed (do not reopen without new evidence)
 - A graph- or embedding-based scheduler to replace FSRS (E19).
 - Counting story reading as a correct review: nothing was answered, so nothing was observed.
@@ -87,3 +117,5 @@ Source of rows E1–E43: Undermind deep searches R1–R6, 2026-12-22, workspace 
 - App-timed notifications, minutes as a measure of progress, and any hours-to-level table (E40, E41).
 - "Học hết app là đạt C2" (E26).
 - "Người Việt có thanh điệu nên học tiếng Trung dễ" as a design assumption or marketing line (E7).
+- "Người Việt quen xưng hô nên học kính ngữ dễ" (E48, E49).
+- Counting asked-again phrases as a skill (E45).

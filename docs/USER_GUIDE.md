@@ -124,6 +124,8 @@ Below the session, **Story for today** suggests a short graded story (see *Read 
 
 **A second language.** When you start another course, words you remember in the first can help. If six or more words of the new course share both origin and meaning with words you remember, Today shows **words you nearly know**: look through them and try up to six. A word you get right first time counts as known and comes back for review; the others are taught as new words. If words of the other language are due, Today also offers **Keep … warm**, a review of at most five of them; it leaves out words that mean the same as today's new words. Turn it off under Profile → **Keep the other language warm**. If you close the app in the middle of that review, it opens in the other course; switch back from the course picker.
 
+**Your own trial.** In Profile you can compare two ways of learning on your own words: guessing a word before it is taught, reviewing a word inside a story, or meeting a word in a new sentence. The app offers only comparisons for which the course has enough words. When you start one, the app splits your words into two groups at random; each group is taught one way, and both ways are good teaching. A word counts only when you answer it again after at least 7 days, so a result usually takes months, and a trial ends after a year. The app can see only large differences, so often there is no conclusion. The result stays on the phone; if you share it, the file holds counts only. You can stop at any time.
+
 ## 13. Review
 
 Practice → **Review words**, **Review listening** and **Review speaking** each open a review session for that skill. In a review you can tap **Undo this review** right after answering if you tapped the wrong thing. Skipped speaking reviews stay due.
@@ -174,6 +176,20 @@ In the reader:
 **Questions inside a story.** If a word of the story is due for review and you probably still know it, a small card after its sentence asks what the word means. Your answer counts as a review of that word. You can skip the card and read on: then nothing is recorded. The voice stops at the end of that sentence, never inside it; **Keep listening** goes on. There is at most one question in eight sentences and five in a story, none on your first reading of a hard story, and none about a word whose meaning you have already opened. A due word you have probably forgotten is not asked: its meaning stands under the sentence, and the word stays due. **Stop asking in stories** on the card, or Profile → **Ask about words in stories**, turns both off.
 
 Among stories at your level the easier ones come first; within the same level, the one with more words due for review. A story you read in the last seven days waits behind the others.
+
+### Your own texts
+
+Practice → **Read & listen** → **Read something of your own** opens texts you bring yourself, in every course that has stories. Paste a text, or open a `.txt`, `.srt`, `.vtt` or `.epub` file. A book or a very long text is added one chapter or part at a time. A book locked with DRM cannot be opened.
+
+- **What you know:** a line such as *You know about 82% of the words in this text.* It counts words that are in your reviews. Numbers and small grammar words are left out. Names and words outside the course can make the figure lower. It is an estimate about this text, not about your level.
+- **Tap a word** for its meaning. Underlined words are not learned yet; words on grey are being learned. If a form can belong to two words, you see both. Reading and tapping never add a word to your reviews.
+- **Word links are found by spelling and can be wrong.** Where the sentence speaks for another word (*la comida*, the food, is no form of *comer* there), the app says that it is not sure, and you can write down the meaning yourself.
+- **Words to learn** lists the unknown words, the ones used most in the text first. Tick up to eight and tap **Learn**: each is shown once and asked once, and then comes back in your reviews.
+- **Words the app does not have:** write the meaning yourself and save. You review these words in **Your own texts** → **Words you added**. They count neither as words of the course nor in the level estimate.
+- **Listen** uses your phone's offline voice, as for a story without bundled audio.
+- **Next page** marks the page as read and keeps your place. The bin deletes a text or a word; words you learned from the course's list stay.
+
+Texts stay on your device and are part of the backups you make. Limits: 50 texts, 200,000 characters each, files up to 5 MB, books up to 30 MB. If a few characters of a file are damaged, the app says so and shows � in their place. If a file shows wrong letters, save it again as UTF-8.
 
 ## 21. Checkpoints
 

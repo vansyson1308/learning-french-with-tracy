@@ -11,6 +11,8 @@ import type { LexemeMeta } from "../learning/lexicon-index";
 import type { FsrsCardState } from "../learning/scheduler";
 import { buildSelect } from "../learning/today";
 import { hashSeed, seededRng } from "../review-builder";
+import { awaitsOutcome, enrol, usesTriedWay, type EligibleWord, type Trial } from "../trial/trial";
+import { trialWord } from "../trial/word";
 import type { SelectExercise, Word } from "../types";
 
 import type { CompiledStory } from "./content";
@@ -31,7 +33,8 @@ export const GLOSS_MAX = 8;
 export const READING_TIME = { wordsPerMinute: 100, askSeconds: 8, glossSeconds: 2, extraShare: 0.3 };
 
 export type StoryWordSpot = { sentence: number; lexeme: string };
-export type StoryRecallPlan = { asks: StoryWordSpot[]; glosses: StoryWordSpot[] };
+/** `trialWords`: P5j, the words that join the trial when the story is read to its end, asked or not. */
+export type StoryRecallPlan = { asks: StoryWordSpot[]; glosses: StoryWordSpot[]; trialWords?: EligibleWord[] };
 
 const NOTHING: StoryRecallPlan = { asks: [], glosses: [] };
 
@@ -52,6 +55,8 @@ export function planStoryRecall(args: {
   encounters: readonly Encounter[];
   now: number;
   weights?: readonly number[];
+  /** P5j: the running trial of these questions. */
+  trial?: Trial;
   /** The learner's switch. Off: the story as it always was. */
   enabled: boolean;
 }): StoryRecallPlan {
@@ -70,7 +75,7 @@ export function planStoryRecall(args: {
     const recall = scheduler.retrievability(card, now);
     if (!Number.isFinite(recall)) continue;
     if (recall < ASK_MIN_RECALL) weak.push({ lexeme, recall });
-    else if (!introduced.has(lexeme) && !recent.has(lexeme)) strong.push({ lexeme, recall });
+    else if (!introduced.has(lexeme) && !recent.has(lexeme) && !awaitsOutcome(args.trial, lexeme) && usesTriedWay(args.trial, "storyRecall", lexeme)) strong.push({ lexeme, recall });
   }
 
   // The first reading of a story that is still hard: no questions, the meanings help. None either in a story read a
@@ -90,7 +95,19 @@ export function planStoryRecall(args: {
     .flatMap(({ lexeme }) => sentencesInSense(courseId, story, lexeme).slice(0, 1).map((sentence) => ({ sentence, lexeme })))
     .slice(0, Math.min(GLOSS_MAX, Math.floor((extraSeconds - asks.length * READING_TIME.askSeconds) / READING_TIME.glossSeconds)));
   const inOrder = (a: StoryWordSpot, b: StoryWordSpot) => a.sentence - b.sentence;
-  return { asks: asks.sort(inOrder), glosses: glosses.sort(inOrder) };
+  const plan: StoryRecallPlan = { asks: asks.sort(inOrder), glosses: glosses.sort(inOrder) };
+  if (args.trial === undefined || args.trial.endedAt !== undefined) return plan;
+  // A word that would be asked for the first time goes to an arm; in the other arm it stays a card for Today.
+  let trial = args.trial;
+  const trialWords: EligibleWord[] = [];
+  for (const { lexeme } of plan.asks) {
+    const word = trialWord(courseId, lexeme);
+    if (word === null) continue;
+    trial = enrol(trial, [word], now);
+    const arm = trial.words[lexeme]?.arm;
+    if (arm !== undefined) trialWords.push({ ...word, arm });
+  }
+  return { ...plan, asks: plan.asks.filter((a) => usesTriedWay(trial, "storyRecall", a.lexeme)), trialWords };
 }
 
 /**

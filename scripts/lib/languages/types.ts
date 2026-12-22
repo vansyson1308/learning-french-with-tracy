@@ -180,4 +180,28 @@ export type BuildLanguagePlugin = BuildLanguage & {
   storyEndings?: readonly (readonly [RegExp, string])[];
   /** Stories: the words of a multi-word lexeme may be joined by hyphens (Portuguese "segunda-feira", "guarda-chuva"); default false. */
   storyHyphens?: boolean;
+  /** Nouns are written with a capital letter (German): the letter chooses between a noun and another word of the same form. */
+  capitalNouns?: boolean;
+  /**
+   * P5c: every written form of a one-word lexeme for reading the learner's own texts (scripts/lib/forms.ts), from its
+   * morphology rows and authored lists. Default: the rows as they are.
+   */
+  writtenForms?(word: WrittenFormSource): string[];
+  /** P5c: story function words that are forms of a verb in the lexicon ("was", "siamo"): a reader wants the verb. */
+  verbFunctionWords?: readonly string[];
+  /** P5c (ko): "stem | stem before a vowel | 아/어 form" of a predicate, or null (ko-stems.ts). */
+  predicateStems?(lemma: string): string | null;
+};
+
+export type WrittenFormSource = {
+  lemma: string;
+  partOfSpeech: string;
+  rows: { mot: string; infoVer: string }[];
+  /** The stated rows of another verb: the base of a prefixed or reflexive one. */
+  rowsOf(lemma: string): { mot: string; infoVer: string }[];
+  /** The kana reading (ja). */
+  kana?: string;
+  /** The entry of the language's noun-plurals.json, in its own notation. */
+  plural?: string;
+  irregularVerb?: { past: string; participle: string };
 };

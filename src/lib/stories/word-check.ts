@@ -55,7 +55,7 @@ export function storyWords(
 
 export function composeStoryWordCheck(args: {
   courseId: string;
-  story: CompiledStory;
+  story: Pick<CompiledStory, "id" | "lexemes" | "newLexemes">;
   cards: Record<string, unknown> | undefined;
   /** Lexemes the learner asked to learn while reading (in tap order). */
   picked?: readonly string[];

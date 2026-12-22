@@ -181,6 +181,26 @@ describe("German inflection endings (P3d de)", () => {
     expect(resolve("freundinnen")).toEqual({ kind: "lexeme", lexemeId: "de:w:freundin" });
   });
 
+  test("the capital letter chooses between a noun and another word of the same form", () => {
+    const written = (key: string, w?: "capital" | "small") => {
+      const r = resolveToken(key, { index, functionWords: new Set<string>(), tokenMap: {}, endings, written: w });
+      return r.kind === "lexeme" ? r.lexemeId : r.kind;
+    };
+    expect(written("macht", "small")).toBe("de:w:machen");
+    expect(written("macht", "capital")).toBe("de:w:macht");
+    expect(written("weg", "small")).toBe("de:w:weg-adverb");
+    expect(written("weg", "capital")).toBe("de:w:weg");
+    expect(written("junge", "small")).toBe("de:w:jung"); // jung + -e before the noun
+    expect(written("essen", "capital")).toBe("de:w:essen"); // our lexicon has only the verb
+    expect(written("leid", "small")).toBe("de:w:leid"); // our lexicon has only the noun
+  });
+
+  test("in the compiled stories a word written small is a noun only where the lexicon has nothing else", () => {
+    const compiled = JSON.parse(readFileSync("src/content/stories/de-stories.json", "utf8")) as { byId: Record<string, { sentences: { pieces: [string, string?][] }[] }> };
+    const small = new Set(Object.values(compiled.byId).flatMap((s) => s.sentences.flatMap((x) => x.pieces)).filter(([text, id]) => id !== undefined && /^\p{Ll}/u.test(text) && index.pos.get(id) === "noun").map(([text]) => text));
+    expect([...small].sort()).toEqual(["abends", "ernst", "leid", "planen"]);
+  });
+
   test("umlaut plurals are not guessed (they go in tokenMap, explicitly)", () => {
     expect(resolve("männer")).toEqual({ kind: "unresolved" });
   });

@@ -284,6 +284,7 @@ export const pt: LanguageRules = latinRules(
     repair: REPAIR_PHRASES.pt,
     yesNo: { yes: ["sim"], no: ["não"] },
     otherPerson: OTHER_PERSON,
+    beforeNoun: { clear: ["um", "uma", "uns", "umas", "ao", "à", "aos", "às", "do", "da", "dos", "das", "no", "na", "nos", "nas", "pelo", "pela"], unclear: ["o", "a", "os", "as"] },
     grammarLabels: {
       persons: { "pre:1s": "eu", "pre:2s": "tu", "pre:3s": "você, ele, ela", "pre:1p": "nós", "pre:3p": "vocês, eles, elas" },
       presentTense: "presente",

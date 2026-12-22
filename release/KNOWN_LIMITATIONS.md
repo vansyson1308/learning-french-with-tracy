@@ -482,3 +482,32 @@ itself.
 - The app does not say that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`).
 - A "Giữ ấm" review runs in the other course. If the app is closed in the middle, it opens in that course.
 - No bridge for Portuguese until its course for Vietnamese speakers ships.
+
+## Your own texts (P5c, 2026-12-22)
+- Nothing was tried on a phone or an emulator: the system picker, the device voice, the speed on a slow phone and the reader with large text are open (`plan/OWNER-FINAL-CHECKLIST.md`).
+- The share of known words is an estimate about one text. It counts a word as known when it has a recognition card, whatever happened outside the app, and an ambiguous form as known when one of its words is.
+- The word lists are small, 777 to 1,288 words, and 126 for French. Most words of an ordinary French text are therefore "not in the app's dictionary", and the share of known words is low.
+- Verb forms come from the kaikki data; plurals and feminines come from authored lists and spelling rules, and Korean forms from rules, which read 97.8 % of the forms kaikki lists. In the course's own stories the reader finds 98 to 100 % of the words that are linked there. Those stories were written with the course's words, so a text from outside does worse. German compounds and superlatives, German nouns in -in, and most pronouns joined to a Spanish or Italian imperative or gerund count as words outside the dictionary.
+- In Japanese and Chinese, words we do not have are cut by the device's own segmenter where it has one, and otherwise character by character. The tapped piece can be shorter or longer than the real word; the learner can correct it before saving.
+- Offered in the courses with a review schedule (all `-vi` courses and `fr-en`), not in the basic packs and not in Portuguese.
+- Words are found by their spelling, so a link can be wrong, and the reader says so. One rule of grammar helps: after an article a word is a noun (*un vino*, not a form of *venir*), and a form that is only a verb in our lexicon is taken for a word we do not have (*un bus*) or marked as unsure where a verb is still possible (*la comida*). Elsewhere a noun missing from our lexicon can still be shown as the verb form it looks like (Spanish *compra*). A form of two words shows both, and "Pick the first …" leaves such words out unless another form settles it.
+- Korean words of one syllable before a particle are matched beside the predicate they look like (입은: mouth, or worn). 오는, 사는 and 한 are read as the predicate or the determiner only.
+- Japanese written in kana alone is cut less well than text with kanji: nouns of two kana inside a longer stretch (ねこが) can be missed.
+- Expressions of several words are read word by word.
+- Names are recognised only by a capital letter inside a sentence that never appears in lower case, or by standing at the start of three sentences. Other names count as unknown words and make the known share lower. In German, where every noun has a capital, and in Chinese, Japanese and Korean no name is recognised.
+- "This text does not look like …" needs at least 30 words and is only a hint. Closely related languages can pass it.
+- Files: `.txt`, `.srt`, `.vtt` and `.epub`. No PDF, no Word files, no web addresses. Pictures, tables and ruby readings in a book are left out. Encodings without a mark are guessed (UTF-8, UTF-16, Windows-1258 and the common Asian and Western ones); Mac Roman, ISO-2022-JP, TCVN3 and VNI are not. A few damaged bytes are shown as � and the reader says so.
+- A word the learner added has one kind of question and a schedule with the default settings. It is not in Today; its review starts from **Your own texts**.
+- Safety copies and backups made before a text was deleted still contain it.
+- The app does not say that reading own texts makes learning faster.
+
+## Trials on the learner's own words (P5j, 2026-12-22)
+
+- A trial sees only very large differences. A simulated learner of one course collects about 90 answered words of each way in a year. With that many, a real difference of 20 points was found in 64–77 % of simulated trials, 10 points in about 13 %, 5 points in 3–4 %. "No conclusion" is the most likely end.
+- The first figures appear after months: day 143 (guess, 15 new words a day) and day 200 (stories) in the simulation. A trial ends after a year.
+- A course offers a trial only when at least 200 of its words could join. The French course has too few for any; guesses in the European courses need words of an English course.
+- With no real difference the app names a winner in 2–4 % of simulated trials; the screen says "up to 5 of 100". When it names one, the difference shown is larger than the real one on average, and the screen says so.
+- The schedule goes on as usual and asks well-remembered words later, which makes the two groups look more alike than they are. The screen shows after how many days each group was asked again.
+- About half of the guesses for Chinese, Korean and Japanese ask for a reading, not a meaning. The outcome is always the meaning.
+- The words of different languages are mixed in one trial. A trial says nothing about another learner.
+- Nobody has run a trial to its end yet.

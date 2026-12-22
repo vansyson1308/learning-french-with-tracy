@@ -17,9 +17,11 @@ import { hasCapability } from "../course-profile";
 import { msg, type Message } from "../i18n/message";
 import { normalizeMemoryFits } from "../learning/memory-fit";
 import { normalizeEncounters } from "../stories/encounters";
+import { normalizeOwnData } from "../own-text/stored";
 import { isPrimerPassedRecord } from "../learning/primer-progress";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
+import { areTrials } from "../trial/trial";
 import type { SrsEntry } from "../srs";
 
 import { learnerDataFromBlob } from "./learner";
@@ -41,7 +43,7 @@ export type BackupEnvelope = {
   envelopeVersion: number;
   persistVersion: number;
   exportedAt: string;
-  manifest: { topLevelKeys: string[]; courses: string[]; cards: number; reviewLog: number };
+  manifest: { topLevelKeys: string[]; courses: string[]; cards: number; reviewLog: number; ownTexts?: number; ownWords?: number };
   /** The settings/progress blob — no cards, no review log (v2). */
   state: PersistedProgress;
   /** Every FSRS card and review-log entry (v2). */
@@ -86,6 +88,7 @@ export function createEnvelope(
       courses: Object.keys(blob.courses ?? {}),
       cards: countCards(learner),
       reviewLog: learner.reviewLog.length,
+      ...(learner.own !== undefined ? { ownTexts: learner.own.texts.length, ownWords: learner.own.words.length } : {}),
     },
     state: blob,
     learner,
@@ -351,6 +354,9 @@ export function runInvariants(state: PersistedProgress, now: Date, learner?: Lea
   if (state.storyRecall !== undefined && typeof state.storyRecall !== "boolean") {
     problems.push("invalid story question setting");
   }
+  if (state.trials !== undefined && !areTrials(state.trials)) {
+    problems.push("invalid trials");
+  }
 
   if (!Array.isArray(learnerData.reviewLog)) {
     problems.push("invalid review log");
@@ -416,10 +422,11 @@ function validCard(key: string, card: FsrsCardState, maxTimestamp: number): bool
 function learnerSection(value: unknown): LearnerData | null {
   if (value === undefined) return emptyLearnerData();
   if (!value || typeof value !== "object") return null;
-  const raw = value as { cards?: unknown; reviewLog?: unknown };
+  const raw = value as { cards?: unknown; reviewLog?: unknown; own?: unknown };
   if (!raw.cards || typeof raw.cards !== "object" || !Array.isArray(raw.reviewLog)) return null;
   // Backups written before P2b key cards by course id; the store keys by target language.
-  return { cards: normalizeLearnerCards(raw.cards as LearnerData["cards"]), reviewLog: raw.reviewLog as ReviewLogEntry[] };
+  const own = normalizeOwnData(raw.own);
+  return { cards: normalizeLearnerCards(raw.cards as LearnerData["cards"]), reviewLog: raw.reviewLog as ReviewLogEntry[], ...(own !== undefined ? { own } : {}) };
 }
 
 /**
@@ -494,7 +501,7 @@ export function stageImport(raw: string, now: Date): StagedImport {
   const cards: LearnerData["cards"] = {};
   for (const [courseId, byKey] of Object.entries(inline.cards)) cards[courseId] = { ...byKey };
   for (const [courseId, byKey] of Object.entries(section.cards)) cards[courseId] = { ...(cards[courseId] ?? {}), ...byKey };
-  const learner: LearnerData = { cards, reviewLog: [...inline.reviewLog, ...section.reviewLog] };
+  const learner: LearnerData = { cards, reviewLog: [...inline.reviewLog, ...section.reviewLog], ...(section.own !== undefined ? { own: section.own } : {}) };
 
   const problems = runInvariants(state, now, learner);
   if (problems.length > 0) {
