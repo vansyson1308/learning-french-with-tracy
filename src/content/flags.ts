@@ -13,6 +13,7 @@ export const FLAG_ASSETS: Record<string, number> = {
   "ja-en": require("../../assets/images/flags/jp.svg"),
   "ja-vi": require("../../assets/images/flags/jp.svg"),
   "ko-en": require("../../assets/images/flags/kr.svg"),
+  "ko-vi": require("../../assets/images/flags/kr.svg"),
   "pt-en": require("../../assets/images/flags/br.svg"),
   "zh-en": require("../../assets/images/flags/cn.svg"),
   "zh-vi": require("../../assets/images/flags/cn.svg"),

@@ -11,6 +11,7 @@ import { ARTIFACTS as it_vi } from "./it-vi";
 import { ARTIFACTS as ja_en } from "./ja-en";
 import { ARTIFACTS as ja_vi } from "./ja-vi";
 import { ARTIFACTS as ko_en } from "./ko-en";
+import { ARTIFACTS as ko_vi } from "./ko-vi";
 import { ARTIFACTS as pt_en } from "./pt-en";
 import { ARTIFACTS as zh_en } from "./zh-en";
 import { ARTIFACTS as zh_vi } from "./zh-vi";
@@ -29,6 +30,7 @@ export const COURSE_ARTIFACTS: Record<string, CourseArtifacts> = {
   "ja-en": ja_en,
   "ja-vi": ja_vi,
   "ko-en": ko_en,
+  "ko-vi": ko_vi,
   "pt-en": pt_en,
   "zh-en": zh_en,
   "zh-vi": zh_vi,

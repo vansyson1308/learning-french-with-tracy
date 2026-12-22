@@ -25,73 +25,109 @@
               "target": "남자",
               "native": "the man",
               "emoji": "👨",
-              "romanization": "namja"
+              "romanization": "namja",
+              "reading": {
+                "rr": "namja"
+              }
             },
             {
               "target": "여자",
               "native": "the woman",
               "emoji": "👩",
-              "romanization": "yeoja"
+              "romanization": "yeoja",
+              "reading": {
+                "rr": "yeoja"
+              }
             },
             {
               "target": "소년",
               "native": "the boy",
               "emoji": "👦",
-              "romanization": "sonyeon"
+              "romanization": "sonyeon",
+              "reading": {
+                "rr": "sonyeon"
+              }
             },
             {
               "target": "소녀",
               "native": "the girl",
               "emoji": "👧",
-              "romanization": "sonyeo"
+              "romanization": "sonyeo",
+              "reading": {
+                "rr": "sonyeo"
+              }
             },
             {
               "target": "사과",
               "native": "the apple",
               "emoji": "🍎",
-              "romanization": "sagwa"
+              "romanization": "sagwa",
+              "reading": {
+                "rr": "sagwa"
+              }
             },
             {
               "target": "빵",
               "native": "the bread",
               "emoji": "🍞",
-              "romanization": "ppang"
+              "romanization": "ppang",
+              "reading": {
+                "rr": "ppang"
+              }
             },
             {
               "target": "물",
               "native": "the water",
               "emoji": "💧",
-              "romanization": "mul"
+              "romanization": "mul",
+              "reading": {
+                "rr": "mul"
+              }
             },
             {
               "target": "우유",
               "native": "the milk",
               "emoji": "🥛",
-              "romanization": "uyu"
+              "romanization": "uyu",
+              "reading": {
+                "rr": "uyu"
+              }
             },
             {
               "target": "먹다",
               "native": "to eat",
               "emoji": "🍽️",
-              "romanization": "meokda"
+              "romanization": "meokda",
+              "reading": {
+                "rr": "meokda"
+              }
             },
             {
               "target": "마시다",
               "native": "to drink",
               "emoji": "🥤",
-              "romanization": "masida"
+              "romanization": "masida",
+              "reading": {
+                "rr": "masida"
+              }
             },
             {
               "target": "저",
               "native": "I (humble)",
               "emoji": "🙋",
-              "romanization": "jeo"
+              "romanization": "jeo",
+              "reading": {
+                "rr": "jeo"
+              }
             },
             {
               "target": "예요",
               "native": "to be (polite)",
               "emoji": "✨",
-              "romanization": "yeyo"
+              "romanization": "yeyo",
+              "reading": {
+                "rr": "yeyo"
+              }
             }
           ],
           "lessons": [
@@ -123,7 +159,10 @@
                       "emoji": "👧"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:namja"
+                  ]
                 },
                 {
                   "type": "select",
@@ -149,7 +188,10 @@
                       "emoji": "👩"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:yeoja"
+                  ]
                 },
                 {
                   "type": "select",
@@ -175,7 +217,10 @@
                       "emoji": "🥤"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:sonyeon"
+                  ]
                 },
                 {
                   "type": "select",
@@ -201,7 +246,10 @@
                       "emoji": "🙋"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:namja"
+                  ]
                 },
                 {
                   "type": "select",
@@ -227,7 +275,10 @@
                       "emoji": "🍽️"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:yeoja"
+                  ]
                 },
                 {
                   "type": "select",
@@ -249,7 +300,10 @@
                       "text": "물"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:namja"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -333,6 +387,13 @@
                       "target": "예요",
                       "native": "to be (polite)"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:namja",
+                    "ko:w:yeoja",
+                    "ko:w:sonyeon",
+                    "ko:w:masida",
+                    "ko:w:yeyo"
                   ]
                 },
                 {
@@ -376,7 +437,10 @@
                       "emoji": "👧"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:sonyeo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -402,7 +466,10 @@
                       "emoji": "👨"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:sagwa"
+                  ]
                 },
                 {
                   "type": "select",
@@ -428,7 +495,10 @@
                       "emoji": "🍽️"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:ppang"
+                  ]
                 },
                 {
                   "type": "select",
@@ -454,7 +524,10 @@
                       "emoji": "👩"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:sonyeo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -480,7 +553,10 @@
                       "emoji": "👨"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:sagwa"
+                  ]
                 },
                 {
                   "type": "select",
@@ -502,7 +578,10 @@
                       "text": "먹다"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:sagwa"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -586,6 +665,13 @@
                       "target": "저",
                       "native": "I (humble)"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:sonyeo",
+                    "ko:w:sagwa",
+                    "ko:w:ppang",
+                    "ko:w:yeoja",
+                    "ko:w:jeo"
                   ]
                 },
                 {
@@ -629,7 +715,10 @@
                       "emoji": "💧"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:mul"
+                  ]
                 },
                 {
                   "type": "select",
@@ -655,7 +744,10 @@
                       "emoji": "👨"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:uyu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -681,7 +773,10 @@
                       "emoji": "🍽️"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:meokda"
+                  ]
                 },
                 {
                   "type": "select",
@@ -707,7 +802,10 @@
                       "emoji": "🙋"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:mul"
+                  ]
                 },
                 {
                   "type": "select",
@@ -733,7 +831,10 @@
                       "emoji": "🥛"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:uyu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -755,7 +856,10 @@
                       "text": "여자"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:meokda"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -837,6 +941,13 @@
                       "target": "빵",
                       "native": "the bread"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:mul",
+                    "ko:w:uyu",
+                    "ko:w:meokda",
+                    "ko:w:sonyeon",
+                    "ko:w:ppang"
                   ]
                 },
                 {
@@ -881,7 +992,10 @@
                       "emoji": "✨"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:masida"
+                  ]
                 },
                 {
                   "type": "select",
@@ -907,7 +1021,10 @@
                       "emoji": "👨"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:jeo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -933,7 +1050,10 @@
                       "emoji": "🙋"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:yeyo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -959,7 +1079,10 @@
                       "emoji": "👧"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:masida"
+                  ]
                 },
                 {
                   "type": "select",
@@ -985,7 +1108,10 @@
                       "emoji": "🙋"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:jeo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1007,7 +1133,10 @@
                       "text": "물"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:masida"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -1087,6 +1216,13 @@
                       "target": "남자",
                       "native": "the man"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:masida",
+                    "ko:w:jeo",
+                    "ko:w:yeyo",
+                    "ko:w:ppang",
+                    "ko:w:namja"
                   ]
                 },
                 {
@@ -1115,73 +1251,109 @@
               "target": "안녕하세요",
               "native": "Hello",
               "emoji": "👋",
-              "romanization": "annyeonghaseyo"
+              "romanization": "annyeonghaseyo",
+              "reading": {
+                "rr": "annyeonghaseyo"
+              }
             },
             {
               "target": "안녕",
               "native": "Hi (informal)",
               "emoji": "🙋",
-              "romanization": "annyeong"
+              "romanization": "annyeong",
+              "reading": {
+                "rr": "annyeong"
+              }
             },
             {
               "target": "잘 가요",
               "native": "Goodbye",
               "emoji": "👋",
-              "romanization": "jal gayo"
+              "romanization": "jal gayo",
+              "reading": {
+                "rr": "jal gayo"
+              }
             },
             {
               "target": "감사합니다",
               "native": "Thank you",
               "emoji": "🙏",
-              "romanization": "gamsahamnida"
+              "romanization": "gamsahamnida",
+              "reading": {
+                "rr": "gamsahamnida"
+              }
             },
             {
               "target": "고마워요",
               "native": "Thanks (casual)",
               "emoji": "😊",
-              "romanization": "gomawoyo"
+              "romanization": "gomawoyo",
+              "reading": {
+                "rr": "gomawoyo"
+              }
             },
             {
               "target": "죄송합니다",
               "native": "I'm sorry",
               "emoji": "🙇",
-              "romanization": "joesonghamnida"
+              "romanization": "joesonghamnida",
+              "reading": {
+                "rr": "joesonghamnida"
+              }
             },
             {
               "target": "괜찮아요",
               "native": "It's okay",
               "emoji": "👍",
-              "romanization": "gwaenchanayo"
+              "romanization": "gwaenchanayo",
+              "reading": {
+                "rr": "gwaenchanayo"
+              }
             },
             {
               "target": "네",
               "native": "Yes",
               "emoji": "✅",
-              "romanization": "ne"
+              "romanization": "ne",
+              "reading": {
+                "rr": "ne"
+              }
             },
             {
               "target": "아니요",
               "native": "No",
               "emoji": "❌",
-              "romanization": "aniyo"
+              "romanization": "aniyo",
+              "reading": {
+                "rr": "aniyo"
+              }
             },
             {
               "target": "아침",
               "native": "the morning",
               "emoji": "🌅",
-              "romanization": "achim"
+              "romanization": "achim",
+              "reading": {
+                "rr": "achim"
+              }
             },
             {
               "target": "저녁",
               "native": "the evening",
               "emoji": "🌆",
-              "romanization": "jeonyeok"
+              "romanization": "jeonyeok",
+              "reading": {
+                "rr": "jeonyeok"
+              }
             },
             {
               "target": "밤",
               "native": "the night",
               "emoji": "🌙",
-              "romanization": "bam"
+              "romanization": "bam",
+              "reading": {
+                "rr": "bam"
+              }
             }
           ],
           "lessons": [
@@ -1213,7 +1385,10 @@
                       "emoji": "❌"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:annyeonghaseyo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1239,7 +1414,10 @@
                       "emoji": "🙇"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:annyeong"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1265,7 +1443,10 @@
                       "emoji": "🙇"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:jal-gayo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1287,7 +1468,10 @@
                       "text": "안녕하세요"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:annyeonghaseyo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1313,7 +1497,10 @@
                       "emoji": "🌅"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:annyeong"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1335,7 +1522,10 @@
                       "text": "괜찮아요"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:annyeonghaseyo"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -1421,6 +1611,13 @@
                       "target": "감사합니다",
                       "native": "Thank you"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:annyeonghaseyo",
+                    "ko:w:annyeong",
+                    "ko:w:jal-gayo",
+                    "ko:w:gomawoyo",
+                    "ko:w:gamsahamnida"
                   ]
                 },
                 {
@@ -1466,7 +1663,10 @@
                       "emoji": "👋"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gamsahamnida"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1492,7 +1692,10 @@
                       "emoji": "🌅"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:gomawoyo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1518,7 +1721,10 @@
                       "emoji": "👋"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:joesonghamnida"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1544,7 +1750,10 @@
                       "emoji": "🌆"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:gamsahamnida"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1570,7 +1779,10 @@
                       "emoji": "❌"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gomawoyo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1592,7 +1804,10 @@
                       "text": "고마워요"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:gomawoyo"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -1672,6 +1887,13 @@
                       "target": "안녕",
                       "native": "Hi (informal)"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:gamsahamnida",
+                    "ko:w:gomawoyo",
+                    "ko:w:joesonghamnida",
+                    "ko:w:ne",
+                    "ko:w:annyeong"
                   ]
                 },
                 {
@@ -1716,7 +1938,10 @@
                       "emoji": "🙋"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gwaenchanayo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1742,7 +1967,10 @@
                       "emoji": "😊"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:ne"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1768,7 +1996,10 @@
                       "emoji": "🙋"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:aniyo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1794,7 +2025,10 @@
                       "emoji": "🙋"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gwaenchanayo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1820,7 +2054,10 @@
                       "emoji": "✅"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:ne"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1842,7 +2079,10 @@
                       "text": "아니요"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:aniyo"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -1922,6 +2162,13 @@
                       "target": "고마워요",
                       "native": "Thanks (casual)"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:gwaenchanayo",
+                    "ko:w:ne",
+                    "ko:w:aniyo",
+                    "ko:w:bam",
+                    "ko:w:gomawoyo"
                   ]
                 },
                 {
@@ -1966,7 +2213,10 @@
                       "emoji": "👍"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:achim"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1992,7 +2242,10 @@
                       "emoji": "🌆"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:jeonyeok"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2018,7 +2271,10 @@
                       "emoji": "❌"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:bam"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2044,7 +2300,10 @@
                       "emoji": "🌅"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:achim"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2070,7 +2329,10 @@
                       "emoji": "🌙"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:jeonyeok"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2092,7 +2354,10 @@
                       "text": "아침"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:achim"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -2178,6 +2443,13 @@
                       "target": "네",
                       "native": "Yes"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:achim",
+                    "ko:w:jeonyeok",
+                    "ko:w:bam",
+                    "ko:w:joesonghamnida",
+                    "ko:w:ne"
                   ]
                 },
                 {
@@ -2207,55 +2479,82 @@
               "target": "밥",
               "native": "the rice",
               "emoji": "🍚",
-              "romanization": "bap"
+              "romanization": "bap",
+              "reading": {
+                "rr": "bap"
+              }
             },
             {
               "target": "고기",
               "native": "the meat",
               "emoji": "🥩",
-              "romanization": "gogi"
+              "romanization": "gogi",
+              "reading": {
+                "rr": "gogi"
+              }
             },
             {
               "target": "생선",
               "native": "the fish",
               "emoji": "🐟",
-              "romanization": "saengseon"
+              "romanization": "saengseon",
+              "reading": {
+                "rr": "saengseon"
+              }
             },
             {
               "target": "계란",
               "native": "the egg",
               "emoji": "🥚",
-              "romanization": "gyeran"
+              "romanization": "gyeran",
+              "reading": {
+                "rr": "gyeran"
+              }
             },
             {
               "target": "치즈",
               "native": "the cheese",
               "emoji": "🧀",
-              "romanization": "chijeu"
+              "romanization": "chijeu",
+              "reading": {
+                "rr": "chijeu"
+              }
             },
             {
               "target": "과일",
               "native": "the fruit",
               "emoji": "🍎",
-              "romanization": "gwail"
+              "romanization": "gwail",
+              "reading": {
+                "rr": "gwail"
+              }
             },
             {
               "target": "커피",
               "native": "the coffee",
               "emoji": "☕",
-              "romanization": "keopi"
+              "romanization": "keopi",
+              "reading": {
+                "rr": "keopi"
+              }
             },
             {
               "target": "주스",
               "native": "the juice",
               "emoji": "🧃",
-              "romanization": "juseu"
+              "romanization": "juseu",
+              "reading": {
+                "rr": "juseu"
+              }
             },
             {
               "target": "차",
               "native": "the tea",
               "emoji": "🍵",
-              "romanization": "cha"
+              "romanization": "cha",
+              "reading": {
+                "rr": "cha"
+              }
             }
           ],
           "lessons": [
@@ -2287,7 +2586,10 @@
                       "emoji": "🍚"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:bap"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2313,7 +2615,10 @@
                       "emoji": "🍵"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:ppang"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2339,7 +2644,10 @@
                       "emoji": "🍵"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gogi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2365,7 +2673,10 @@
                       "emoji": "🍵"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:bap"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2391,7 +2702,10 @@
                       "emoji": "🍚"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:ppang"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2413,7 +2727,10 @@
                       "text": "주스"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:bap"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -2493,6 +2810,13 @@
                       "target": "물",
                       "native": "the water"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:bap",
+                    "ko:w:ppang",
+                    "ko:w:gogi",
+                    "ko:w:juseu",
+                    "ko:w:mul"
                   ]
                 },
                 {
@@ -2536,7 +2860,10 @@
                       "emoji": "🧀"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:saengseon"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2562,7 +2889,10 @@
                       "emoji": "🍎"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gyeran"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2588,7 +2918,10 @@
                       "emoji": "🧃"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:chijeu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2614,7 +2947,10 @@
                       "emoji": "🍞"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:saengseon"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2640,7 +2976,10 @@
                       "emoji": "🐟"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gyeran"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2662,7 +3001,10 @@
                       "text": "차"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:gyeran"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -2738,6 +3080,13 @@
                       "target": "과일",
                       "native": "the fruit"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:saengseon",
+                    "ko:w:gyeran",
+                    "ko:w:chijeu",
+                    "ko:w:keopi",
+                    "ko:w:gwail"
                   ]
                 },
                 {
@@ -2783,7 +3132,10 @@
                       "emoji": "🍎"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:gwail"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2809,7 +3161,10 @@
                       "emoji": "☕"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:keopi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2835,7 +3190,10 @@
                       "emoji": "🥚"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:juseu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2861,7 +3219,10 @@
                       "emoji": "🍎"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:gwail"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2887,7 +3248,10 @@
                       "emoji": "🍞"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:keopi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2909,7 +3273,10 @@
                       "text": "과일"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:juseu"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -2989,6 +3356,13 @@
                       "target": "빵",
                       "native": "the bread"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:gwail",
+                    "ko:w:keopi",
+                    "ko:w:juseu",
+                    "ko:w:cha",
+                    "ko:w:ppang"
                   ]
                 },
                 {
@@ -3032,7 +3406,10 @@
                       "emoji": "💧"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:mul"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3058,7 +3435,10 @@
                       "emoji": "🍵"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:uyu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3084,7 +3464,10 @@
                       "emoji": "🧀"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:cha"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3110,7 +3493,10 @@
                       "emoji": "🍚"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:mul"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3136,7 +3522,10 @@
                       "emoji": "🥛"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:uyu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3158,7 +3547,10 @@
                       "text": "빵"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:mul"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -3238,6 +3630,13 @@
                       "target": "계란",
                       "native": "the egg"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:mul",
+                    "ko:w:uyu",
+                    "ko:w:cha",
+                    "ko:w:gogi",
+                    "ko:w:gyeran"
                   ]
                 },
                 {
@@ -3265,73 +3664,109 @@
               "target": "개",
               "native": "the dog",
               "emoji": "🐶",
-              "romanization": "gae"
+              "romanization": "gae",
+              "reading": {
+                "rr": "gae"
+              }
             },
             {
               "target": "고양이",
               "native": "the cat",
               "emoji": "🐱",
-              "romanization": "goyangi"
+              "romanization": "goyangi",
+              "reading": {
+                "rr": "goyang-i"
+              }
             },
             {
               "target": "말",
               "native": "the horse",
               "emoji": "🐴",
-              "romanization": "mal"
+              "romanization": "mal",
+              "reading": {
+                "rr": "mal"
+              }
             },
             {
               "target": "새",
               "native": "the bird",
               "emoji": "🐦",
-              "romanization": "sae"
+              "romanization": "sae",
+              "reading": {
+                "rr": "sae"
+              }
             },
             {
               "target": "물고기",
               "native": "the fish",
               "emoji": "🐟",
-              "romanization": "mulgogi"
+              "romanization": "mulgogi",
+              "reading": {
+                "rr": "mulgogi"
+              }
             },
             {
               "target": "소",
               "native": "the cow",
               "emoji": "🐮",
-              "romanization": "so"
+              "romanization": "so",
+              "reading": {
+                "rr": "so"
+              }
             },
             {
               "target": "토끼",
               "native": "the rabbit",
               "emoji": "🐰",
-              "romanization": "tokki"
+              "romanization": "tokki",
+              "reading": {
+                "rr": "tokki"
+              }
             },
             {
               "target": "호랑이",
               "native": "the tiger",
               "emoji": "🐯",
-              "romanization": "horangi"
+              "romanization": "horangi",
+              "reading": {
+                "rr": "horang-i"
+              }
             },
             {
               "target": "코끼리",
               "native": "the elephant",
               "emoji": "🐘",
-              "romanization": "kokkiri"
+              "romanization": "kokkiri",
+              "reading": {
+                "rr": "kokkiri"
+              }
             },
             {
               "target": "원숭이",
               "native": "the monkey",
               "emoji": "🐵",
-              "romanization": "wonsungi"
+              "romanization": "wonsungi",
+              "reading": {
+                "rr": "wonsung-i"
+              }
             },
             {
               "target": "강아지",
               "native": "the puppy",
               "emoji": "🐕",
-              "romanization": "gangaji"
+              "romanization": "gangaji",
+              "reading": {
+                "rr": "gang-aji"
+              }
             },
             {
               "target": "새끼 고양이",
               "native": "the kitten",
               "emoji": "😺",
-              "romanization": "saekki goyangi"
+              "romanization": "saekki goyangi",
+              "reading": {
+                "rr": "saekki goyang-i"
+              }
             }
           ],
           "lessons": [
@@ -3363,7 +3798,10 @@
                       "emoji": "🐕"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:gae"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3389,7 +3827,10 @@
                       "emoji": "🐯"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:goyang-i"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3415,7 +3856,10 @@
                       "emoji": "🐦"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:mal"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3441,7 +3885,10 @@
                       "emoji": "🐶"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:gae"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3467,7 +3914,10 @@
                       "emoji": "🐰"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:goyang-i"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3489,7 +3939,10 @@
                       "text": "코끼리"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gae"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -3573,6 +4026,13 @@
                       "target": "토끼",
                       "native": "the rabbit"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:gae",
+                    "ko:w:goyang-i",
+                    "ko:w:mal",
+                    "ko:w:sae",
+                    "ko:w:tokki"
                   ]
                 },
                 {
@@ -3617,7 +4077,10 @@
                       "emoji": "🐵"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:sae"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3643,7 +4106,10 @@
                       "emoji": "🐕"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:mulgogi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3669,7 +4135,10 @@
                       "emoji": "🐴"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:so"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3695,7 +4164,10 @@
                       "emoji": "🐕"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:sae"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3721,7 +4193,10 @@
                       "emoji": "😺"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:mulgogi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3743,7 +4218,10 @@
                       "text": "원숭이"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:mulgogi"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -3831,6 +4309,13 @@
                       "target": "코끼리",
                       "native": "the elephant"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:sae",
+                    "ko:w:mulgogi",
+                    "ko:w:so",
+                    "ko:w:gae",
+                    "ko:w:kokkiri"
                   ]
                 },
                 {
@@ -3875,7 +4360,10 @@
                       "emoji": "🐰"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:tokki"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3901,7 +4389,10 @@
                       "emoji": "🐦"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:horang-i"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3927,7 +4418,10 @@
                       "emoji": "🐟"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:kokkiri"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3953,7 +4447,10 @@
                       "emoji": "🐮"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:tokki"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3979,7 +4476,10 @@
                       "emoji": "🐴"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:horang-i"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4001,7 +4501,10 @@
                       "text": "강아지"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:kokkiri"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -4089,6 +4592,13 @@
                       "target": "새끼 고양이",
                       "native": "the kitten"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:tokki",
+                    "ko:w:horang-i",
+                    "ko:w:kokkiri",
+                    "ko:w:sae",
+                    "ko:w:saekki-goyang-i"
                   ]
                 },
                 {
@@ -4133,7 +4643,10 @@
                       "emoji": "🐕"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:wonsung-i"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4159,7 +4672,10 @@
                       "emoji": "🐶"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gang-aji"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4185,7 +4701,10 @@
                       "emoji": "🐴"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:saekki-goyang-i"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4211,7 +4730,10 @@
                       "emoji": "🐯"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:wonsung-i"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4237,7 +4759,10 @@
                       "emoji": "🐘"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gang-aji"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4259,7 +4784,10 @@
                       "text": "코끼리"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:wonsung-i"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -4345,6 +4873,13 @@
                       "target": "호랑이",
                       "native": "the tiger"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:wonsung-i",
+                    "ko:w:gang-aji",
+                    "ko:w:saekki-goyang-i",
+                    "ko:w:goyang-i",
+                    "ko:w:horang-i"
                   ]
                 },
                 {
@@ -4373,73 +4908,109 @@
               "target": "도시",
               "native": "the city",
               "emoji": "🏙️",
-              "romanization": "dosi"
+              "romanization": "dosi",
+              "reading": {
+                "rr": "dosi"
+              }
             },
             {
               "target": "기차",
               "native": "the train",
               "emoji": "🚆",
-              "romanization": "gicha"
+              "romanization": "gicha",
+              "reading": {
+                "rr": "gicha"
+              }
             },
             {
               "target": "비행기",
               "native": "the airplane",
               "emoji": "✈️",
-              "romanization": "bihaenggi"
+              "romanization": "bihaenggi",
+              "reading": {
+                "rr": "bihaenggi"
+              }
             },
             {
               "target": "공항",
               "native": "the airport",
               "emoji": "🛫",
-              "romanization": "gonghang"
+              "romanization": "gonghang",
+              "reading": {
+                "rr": "gonghang"
+              }
             },
             {
               "target": "호텔",
               "native": "the hotel",
               "emoji": "🏨",
-              "romanization": "hotel"
+              "romanization": "hotel",
+              "reading": {
+                "rr": "hotel"
+              }
             },
             {
               "target": "거리",
               "native": "the street",
               "emoji": "🛣️",
-              "romanization": "geori"
+              "romanization": "geori",
+              "reading": {
+                "rr": "geori"
+              }
             },
             {
               "target": "박물관",
               "native": "the museum",
               "emoji": "🏛️",
-              "romanization": "bangmulgwan"
+              "romanization": "bangmulgwan",
+              "reading": {
+                "rr": "bangmulgwan"
+              }
             },
             {
               "target": "지하철",
               "native": "the subway",
               "emoji": "🚇",
-              "romanization": "jihacheol"
+              "romanization": "jihacheol",
+              "reading": {
+                "rr": "jihacheol"
+              }
             },
             {
               "target": "버스",
               "native": "the bus",
               "emoji": "🚌",
-              "romanization": "beoseu"
+              "romanization": "beoseu",
+              "reading": {
+                "rr": "beoseu"
+              }
             },
             {
               "target": "택시",
               "native": "the taxi",
               "emoji": "🚕",
-              "romanization": "taeksi"
+              "romanization": "taeksi",
+              "reading": {
+                "rr": "taeksi"
+              }
             },
             {
               "target": "여권",
               "native": "the passport",
               "emoji": "🛂",
-              "romanization": "yeogwon"
+              "romanization": "yeogwon",
+              "reading": {
+                "rr": "yeogwon"
+              }
             },
             {
               "target": "지도",
               "native": "the map",
               "emoji": "🗺️",
-              "romanization": "jido"
+              "romanization": "jido",
+              "reading": {
+                "rr": "jido"
+              }
             }
           ],
           "lessons": [
@@ -4471,7 +5042,10 @@
                       "emoji": "🚕"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:dosi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4497,7 +5071,10 @@
                       "emoji": "🚌"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:gicha"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4523,7 +5100,10 @@
                       "emoji": "🛂"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:bihaenggi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4549,7 +5129,10 @@
                       "emoji": "✈️"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:dosi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4575,7 +5158,10 @@
                       "emoji": "🚇"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:gicha"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4597,7 +5183,10 @@
                       "text": "여권"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:dosi"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -4685,6 +5274,13 @@
                       "target": "버스",
                       "native": "the bus"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:dosi",
+                    "ko:w:gicha",
+                    "ko:w:bihaenggi",
+                    "ko:w:taeksi",
+                    "ko:w:beoseu"
                   ]
                 },
                 {
@@ -4729,7 +5325,10 @@
                       "emoji": "🏛️"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:gonghang"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4755,7 +5354,10 @@
                       "emoji": "✈️"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:hotel"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4781,7 +5383,10 @@
                       "emoji": "✈️"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:geori"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4807,7 +5412,10 @@
                       "emoji": "🏨"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:gonghang"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4833,7 +5441,10 @@
                       "emoji": "🚇"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:hotel"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4855,7 +5466,10 @@
                       "text": "거리"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:hotel"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -4943,6 +5557,13 @@
                       "target": "버스",
                       "native": "the bus"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:gonghang",
+                    "ko:w:hotel",
+                    "ko:w:geori",
+                    "ko:w:dosi",
+                    "ko:w:beoseu"
                   ]
                 },
                 {
@@ -4987,7 +5608,10 @@
                       "emoji": "🛣️"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:bangmulgwan"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5013,7 +5637,10 @@
                       "emoji": "✈️"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:jihacheol"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5039,7 +5666,10 @@
                       "emoji": "🛣️"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:beoseu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5065,7 +5695,10 @@
                       "emoji": "🏛️"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:bangmulgwan"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5091,7 +5724,10 @@
                       "emoji": "🚇"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:jihacheol"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5113,7 +5749,10 @@
                       "text": "거리"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "ko:w:beoseu"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -5211,6 +5850,13 @@
                       "target": "기차",
                       "native": "the train"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:bangmulgwan",
+                    "ko:w:jihacheol",
+                    "ko:w:beoseu",
+                    "ko:w:yeogwon",
+                    "ko:w:gicha"
                   ]
                 },
                 {
@@ -5255,7 +5901,10 @@
                       "emoji": "🚌"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:taeksi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5281,7 +5930,10 @@
                       "emoji": "🚇"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:yeogwon"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5307,7 +5959,10 @@
                       "emoji": "🛣️"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "ko:w:jido"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5333,7 +5988,10 @@
                       "emoji": "🚕"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "ko:w:taeksi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5359,7 +6017,10 @@
                       "emoji": "🏛️"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:yeogwon"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5381,7 +6042,10 @@
                       "text": "버스"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "ko:w:taeksi"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -5471,6 +6135,13 @@
                       "target": "거리",
                       "native": "the street"
                     }
+                  ],
+                  "gradeTargets": [
+                    "ko:w:taeksi",
+                    "ko:w:yeogwon",
+                    "ko:w:jido",
+                    "ko:w:beoseu",
+                    "ko:w:geori"
                   ]
                 },
                 {

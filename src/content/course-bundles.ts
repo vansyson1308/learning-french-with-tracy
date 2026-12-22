@@ -13,6 +13,7 @@ import { COURSE as it_vi } from "./courses/it-vi";
 import { COURSE as ja_en } from "./courses/ja-en";
 import { COURSE as ja_vi } from "./courses/ja-vi";
 import { COURSE as ko_en } from "./courses/ko-en";
+import { COURSE as ko_vi } from "./courses/ko-vi";
 import { COURSE as pt_en } from "./courses/pt-en";
 import { COURSE as zh_en } from "./courses/zh-en";
 import { COURSE as zh_vi } from "./courses/zh-vi";
@@ -31,6 +32,7 @@ export const ALL_COURSE_BUNDLES: CourseBundle[] = [
   ja_en,
   ja_vi,
   ko_en,
+  ko_vi,
   pt_en,
   zh_en,
   zh_vi,

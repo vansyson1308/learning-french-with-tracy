@@ -1,0 +1,357 @@
+{
+  "generator": "scripts/lib/context-coverage.ts",
+  "rule": "a syllabus lexeme has context when a lesson exercise grades it, a reading or listening clip references it, or a graded story uses it — counted only from sources whose band is at or below the lexeme's CEFR level (lesson: its unit's band; reading/clip: the earliest unit using it, else the level's last band; story: its band)",
+  "level": "A1",
+  "syllabus": 783,
+  "withContext": 688,
+  "share": 0.8787,
+  "bySource": {
+    "lessons": 376,
+    "readings": 359,
+    "listening": 348,
+    "stories": 552
+  },
+  "aboveLevelOnly": 25,
+  "units": [
+    {
+      "unitId": "ko-vi:unit-1",
+      "total": 23,
+      "withContext": 22,
+      "missing": [
+        "ko:w:ye"
+      ],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-2",
+      "total": 24,
+      "withContext": 20,
+      "missing": [
+        "ko:w:hamkke",
+        "ko:w:nim",
+        "ko:w:oegugin",
+        "ko:w:ieyo"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:hamkke"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-3",
+      "total": 23,
+      "withContext": 23,
+      "missing": [],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-4",
+      "total": 44,
+      "withContext": 40,
+      "missing": [
+        "ko:w:sogeum",
+        "ko:w:kolla",
+        "ko:w:dalgogi",
+        "ko:w:sogogi"
+      ],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-5",
+      "total": 31,
+      "withContext": 30,
+      "missing": [
+        "ko:w:seumu"
+      ],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-a",
+      "total": 32,
+      "withContext": 22,
+      "missing": [
+        "ko:w:igeot",
+        "ko:w:sasil",
+        "ko:w:neun",
+        "ko:w:do",
+        "ko:w:ege",
+        "ko:w:eun",
+        "ko:w:ui",
+        "ko:w:jul",
+        "ko:w:hago",
+        "ko:w:hante"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:sasil",
+        "ko:w:jul"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-b",
+      "total": 46,
+      "withContext": 39,
+      "missing": [
+        "ko:w:imi",
+        "ko:w:banggeum",
+        "ko:w:akka",
+        "ko:w:ittaga",
+        "ko:w:reul",
+        "ko:w:billida",
+        "ko:w:eseo"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:akka"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-c",
+      "total": 116,
+      "withContext": 101,
+      "missing": [
+        "ko:w:geuman",
+        "ko:w:mullon",
+        "ko:w:anida",
+        "ko:w:mae-u",
+        "ko:w:gyeongchal",
+        "ko:w:gilda",
+        "ko:w:geonmul",
+        "ko:w:juchajang",
+        "ko:w:ga",
+        "ko:w:kkamata",
+        "ko:w:natda",
+        "ko:w:nopda",
+        "ko:w:byeok",
+        "ko:w:jopda",
+        "ko:w:jjalda"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:mullon",
+        "ko:w:anida",
+        "ko:w:gyeongchal",
+        "ko:w:geonmul",
+        "ko:w:juchajang",
+        "ko:w:nopda"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-d",
+      "total": 65,
+      "withContext": 58,
+      "missing": [
+        "ko:w:olhae",
+        "ko:w:naenyeon",
+        "ko:w:kkaji",
+        "ko:w:buteo",
+        "ko:w:yoil",
+        "ko:w:wol",
+        "ko:w:hyu-il"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:olhae"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-e",
+      "total": 33,
+      "withContext": 24,
+      "missing": [
+        "ko:w:siheom",
+        "ko:w:daehakgyo",
+        "ko:w:sukje",
+        "ko:w:doseogwan",
+        "ko:w:godeunghaksaeng",
+        "ko:w:gyosil",
+        "ko:w:daehaksaeng",
+        "ko:w:oe-uda",
+        "ko:w:ihaehada"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:siheom",
+        "ko:w:daehaksaeng",
+        "ko:w:oe-uda"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-f",
+      "total": 29,
+      "withContext": 28,
+      "missing": [
+        "ko:w:gang"
+      ],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-g",
+      "total": 56,
+      "withContext": 52,
+      "missing": [
+        "ko:w:malsseum",
+        "ko:w:gabyeopda",
+        "ko:w:yorisa",
+        "ko:w:japda"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:japda"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-h",
+      "total": 26,
+      "withContext": 22,
+      "missing": [
+        "ko:w:neurida",
+        "ko:w:ro",
+        "ko:w:sonjabi",
+        "ko:w:euro"
+      ],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-i",
+      "total": 10,
+      "withContext": 10,
+      "missing": [],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-j",
+      "total": 31,
+      "withContext": 25,
+      "missing": [
+        "ko:w:an-gyeong",
+        "ko:w:chima",
+        "ko:w:dakda",
+        "ko:w:beotda",
+        "ko:w:syawohada",
+        "ko:w:sesuhada"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:dakda",
+        "ko:w:syawohada"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-k",
+      "total": 14,
+      "withContext": 14,
+      "missing": [],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-l",
+      "total": 29,
+      "withContext": 20,
+      "missing": [
+        "ko:w:sarang",
+        "ko:w:ma-eum",
+        "ko:w:silta",
+        "ko:w:seulpeuda",
+        "ko:w:meositda",
+        "ko:w:nappeuda",
+        "ko:w:mianhada",
+        "ko:w:sireohada",
+        "ko:w:jeomda"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:ma-eum",
+        "ko:w:silta",
+        "ko:w:mianhada"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-m",
+      "total": 33,
+      "withContext": 28,
+      "missing": [
+        "ko:w:geim",
+        "ko:w:nolda",
+        "ko:w:gasu",
+        "ko:w:yeohaenghada",
+        "ko:w:yeonghwagwan"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:geim",
+        "ko:w:nolda"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-n",
+      "total": 9,
+      "withContext": 9,
+      "missing": [],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-o",
+      "total": 8,
+      "withContext": 8,
+      "missing": [],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-p",
+      "total": 9,
+      "withContext": 9,
+      "missing": [],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-q",
+      "total": 8,
+      "withContext": 8,
+      "missing": [],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-r",
+      "total": 9,
+      "withContext": 9,
+      "missing": [],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-s",
+      "total": 15,
+      "withContext": 14,
+      "missing": [
+        "ko:w:palda"
+      ],
+      "aboveLevelOnly": []
+    },
+    {
+      "unitId": "ko-vi:unit-t",
+      "total": 21,
+      "withContext": 19,
+      "missing": [
+        "ko:w:naeryeogada",
+        "ko:w:dolda"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:naeryeogada",
+        "ko:w:dolda"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-u",
+      "total": 29,
+      "withContext": 25,
+      "missing": [
+        "ko:w:geon-ganghada",
+        "ko:w:deung",
+        "ko:w:ip",
+        "ko:w:ki"
+      ],
+      "aboveLevelOnly": [
+        "ko:w:geon-ganghada"
+      ]
+    },
+    {
+      "unitId": "ko-vi:unit-v",
+      "total": 10,
+      "withContext": 9,
+      "missing": [
+        "ko:w:nyuseu"
+      ],
+      "aboveLevelOnly": []
+    }
+  ]
+}

@@ -1,0 +1,1087 @@
+{
+  "generator": "scripts/lib/speech.ts",
+  "version": 1,
+  "order": [
+    "ko.speak.k_rep_annyeong",
+    "ko.speak.k_greet_leader",
+    "ko.speak.k_rep_sugo",
+    "ko.speak.k_sugo",
+    "ko.speak.k_thanks",
+    "ko.speak.k_rep_meonjeo",
+    "ko.speak.k_leave_first",
+    "ko.speak.k_sorry",
+    "ko.speak.k_excuse",
+    "ko.speak.l_rep_cheoeum",
+    "ko.speak.l_name",
+    "ko.speak.l_from",
+    "ko.speak.l_age",
+    "ko.speak.l_work",
+    "ko.speak.l_like",
+    "ko.speak.l_rep_butak",
+    "ko.speak.m_rep_price",
+    "ko.speak.m_price",
+    "ko.speak.m_time",
+    "ko.speak.m_rep_half",
+    "ko.speak.m_day",
+    "ko.speak.m_birthday",
+    "ko.speak.m_tickets",
+    "ko.speak.n_rep_keoyo",
+    "ko.speak.n_box",
+    "ko.speak.n_car",
+    "ko.speak.n_cat",
+    "ko.speak.n_rep_past",
+    "ko.speak.n_weekend",
+    "ko.speak.n_tomorrow"
+  ],
+  "byId": {
+    "ko.speak.k_rep_annyeong": {
+      "id": "ko.speak.k_rep_annyeong",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "안녕하세요.",
+      "acceptedVariants": [
+        "안녕하세요",
+        "안녕하십니까"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:annyeonghaseyo"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.uk_model_rep_annyeong",
+      "allowedAttempts": 2
+    },
+    "ko.speak.k_greet_leader": {
+      "id": "ko.speak.k_greet_leader",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": "Buổi sáng, bạn gặp tổ trưởng ở nhà máy. Hãy chào."
+      },
+      "target": "반장님, 안녕하세요.",
+      "acceptedVariants": [
+        "반장님, 안녕하세요",
+        "반장님, 안녕하십니까",
+        "안녕하세요",
+        "안녕하십니까",
+        "안녕하세요, 반장님"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:banjangnim",
+        "ko:w:annyeonghaseyo"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:banjangnim",
+        "ko:w:annyeonghaseyo"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.uk_model_greet_leader",
+      "allowedAttempts": 2
+    },
+    "ko.speak.k_rep_sugo": {
+      "id": "ko.speak.k_rep_sugo",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "수고하셨습니다.",
+      "acceptedVariants": [
+        "수고하셨습니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:sugohasyeotseumnida"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.uk_model_rep_sugo",
+      "allowedAttempts": 2
+    },
+    "ko.speak.k_sugo": {
+      "id": "ko.speak.k_sugo",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": "Hết ca, mọi người cùng về. Hãy chào đồng nghiệp theo cách ở chỗ làm."
+      },
+      "target": "수고하셨습니다.",
+      "acceptedVariants": [
+        "수고하셨습니다",
+        "오늘도 수고하셨습니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:sugohasyeotseumnida"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:sugohasyeotseumnida"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.uk_model_sugo",
+      "allowedAttempts": 2
+    },
+    "ko.speak.k_thanks": {
+      "id": "ko.speak.k_thanks",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": "Một đồng nghiệp giúp bạn khiêng thùng hàng. Hãy cảm ơn."
+      },
+      "target": "감사합니다.",
+      "acceptedVariants": [
+        "감사합니다",
+        "고맙습니다",
+        "정말 감사합니다",
+        "고마워요"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:gamsahamnida"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:gamsahamnida"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.uk_model_thanks",
+      "allowedAttempts": 2
+    },
+    "ko.speak.k_rep_meonjeo": {
+      "id": "ko.speak.k_rep_meonjeo",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "먼저 가보겠습니다.",
+      "acceptedVariants": [
+        "먼저 가보겠습니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:meonjeo-gabogetseumnida"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.uk_model_rep_meonjeo",
+      "allowedAttempts": 2
+    },
+    "ko.speak.k_leave_first": {
+      "id": "ko.speak.k_leave_first",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": "Ca của bạn đã hết, đồng nghiệp vẫn làm. Hãy xin phép về trước."
+      },
+      "target": "먼저 가보겠습니다.",
+      "acceptedVariants": [
+        "먼저 가보겠습니다",
+        "먼저 가보겠습니다. 수고하세요",
+        "수고하세요"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:meonjeo-gabogetseumnida"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:meonjeo-gabogetseumnida"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.uk_model_leave_first",
+      "allowedAttempts": 2
+    },
+    "ko.speak.k_sorry": {
+      "id": "ko.speak.k_sorry",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": "Bạn đến muộn năm phút. Hãy xin lỗi tổ trưởng."
+      },
+      "target": "늦어서 죄송합니다.",
+      "acceptedVariants": [
+        "늦어서 죄송합니다",
+        "죄송합니다",
+        "늦었어요. 죄송합니다",
+        "늦었습니다. 죄송합니다",
+        "늦어서 미안해요",
+        "늦어서 미안합니다",
+        "반장님, 죄송합니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:neutda",
+        "ko:w:joesonghamnida"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:neutda",
+        "ko:w:joesonghamnida"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.uk_model_sorry",
+      "allowedAttempts": 2
+    },
+    "ko.speak.k_excuse": {
+      "id": "ko.speak.k_excuse",
+      "taskFamily": "formulaic_exchange",
+      "elicitationType": "situation_prompt",
+      "prompt": {
+        "instruction": "Bạn muốn hỏi đường một người lạ. Hãy mở lời lịch sự."
+      },
+      "target": "실례합니다.",
+      "acceptedVariants": [
+        "실례합니다",
+        "저기요",
+        "저기요, 실례합니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.formulaic"
+      ],
+      "lexemeRefs": [
+        "ko:w:sillyehamnida"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:sillyehamnida"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.uk_model_excuse",
+      "allowedAttempts": 2
+    },
+    "ko.speak.l_rep_cheoeum": {
+      "id": "ko.speak.l_rep_cheoeum",
+      "taskFamily": "self_introduction",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "처음 뵙겠습니다.",
+      "acceptedVariants": [
+        "처음 뵙겠습니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "ko:w:cheo-eum-boepgetseumnida"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.ul_model_rep_cheoeum",
+      "allowedAttempts": 2
+    },
+    "ko.speak.l_name": {
+      "id": "ko.speak.l_name",
+      "taskFamily": "self_introduction",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Hãy nói tên của bạn.",
+        "cueFacts": [
+          {
+            "label": "Tên",
+            "value": "Nam"
+          }
+        ]
+      },
+      "target": "저는 남이에요.",
+      "acceptedVariants": [
+        "저는 남이에요",
+        "남이에요",
+        "저는 남입니다",
+        "남입니다",
+        "제 이름은 남이에요",
+        "이름은 남이에요",
+        "제 이름은 남입니다",
+        "이름은 남입니다",
+        "처음 뵙겠습니다. 남입니다",
+        "저는 응우옌 남이에요",
+        "응우옌 남이에요",
+        "저는 응우옌 남입니다",
+        "응우옌 남입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "ko:w:jeo"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.ul_model_name",
+      "allowedAttempts": 2
+    },
+    "ko.speak.l_from": {
+      "id": "ko.speak.l_from",
+      "taskFamily": "self_introduction",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Hãy nói bạn đến từ đâu.",
+        "cueFacts": [
+          {
+            "label": "Nước",
+            "value": "Việt Nam"
+          }
+        ]
+      },
+      "target": "베트남에서 왔어요.",
+      "acceptedVariants": [
+        "베트남에서 왔어요",
+        "베트남에서 왔습니다",
+        "저는 베트남 사람이에요",
+        "베트남 사람이에요",
+        "저는 베트남 사람입니다",
+        "베트남 사람입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "ko:w:beteunam",
+        "ko:w:oda"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:beteunam",
+        "ko:w:oda"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.ul_model_from",
+      "allowedAttempts": 2
+    },
+    "ko.speak.l_age": {
+      "id": "ko.speak.l_age",
+      "taskFamily": "self_introduction",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Hãy nói tuổi của bạn.",
+        "cueFacts": [
+          {
+            "label": "Tuổi",
+            "value": "25"
+          }
+        ]
+      },
+      "target": "스물다섯 살이에요.",
+      "acceptedVariants": [
+        "스물다섯 살이에요",
+        "스물다섯 살입니다",
+        "저는 스물다섯 살이에요",
+        "저는 스물다섯 살입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "ko:w:sal"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.ul_model_age",
+      "allowedAttempts": 2
+    },
+    "ko.speak.l_work": {
+      "id": "ko.speak.l_work",
+      "taskFamily": "self_introduction",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Hãy nói bạn làm việc ở đâu.",
+        "cueFacts": [
+          {
+            "label": "Nơi làm việc",
+            "value": "nhà máy"
+          }
+        ]
+      },
+      "target": "공장에서 일해요.",
+      "acceptedVariants": [
+        "공장에서 일해요",
+        "공장에서 일합니다",
+        "저는 공장에서 일해요",
+        "저는 공장에서 일합니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "ko:w:gongjang",
+        "ko:w:ilhada"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:gongjang",
+        "ko:w:ilhada"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.ul_model_work",
+      "allowedAttempts": 2
+    },
+    "ko.speak.l_like": {
+      "id": "ko.speak.l_like",
+      "taskFamily": "self_introduction",
+      "elicitationType": "semantic_prompt",
+      "prompt": {
+        "instruction": "Hãy nói rằng bạn thích bóng đá.",
+        "cueEmoji": "⚽"
+      },
+      "target": "축구를 좋아해요.",
+      "acceptedVariants": [
+        "축구를 좋아해요",
+        "축구 좋아해요",
+        "축구를 좋아합니다",
+        "축구 좋아합니다",
+        "축구가 좋아요",
+        "축구가 좋습니다",
+        "축구는 좋아요",
+        "축구는 좋습니다",
+        "제 취미는 축구예요",
+        "제 취미는 축구입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "ko:w:chukgu",
+        "ko:w:joahada"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:chukgu",
+        "ko:w:joahada"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.ul_model_like",
+      "allowedAttempts": 2
+    },
+    "ko.speak.l_rep_butak": {
+      "id": "ko.speak.l_rep_butak",
+      "taskFamily": "self_introduction",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "잘 부탁드립니다.",
+      "acceptedVariants": [
+        "잘 부탁드립니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.self_intro"
+      ],
+      "lexemeRefs": [
+        "ko:w:jal-butakdeurimnida"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.ul_model_rep_butak",
+      "allowedAttempts": 2
+    },
+    "ko.speak.m_rep_price": {
+      "id": "ko.speak.m_rep_price",
+      "taskFamily": "information_giving",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "오천 원이에요.",
+      "acceptedVariants": [
+        "오천 원이에요",
+        "오천 원입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "ko:w:won"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.um_model_rep_price",
+      "allowedAttempts": 2
+    },
+    "ko.speak.m_price": {
+      "id": "ko.speak.m_price",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Một vị khách hỏi giá hộp cơm. Hãy trả lời.",
+        "cueFacts": [
+          {
+            "label": "Giá",
+            "value": "4.500 won"
+          }
+        ]
+      },
+      "target": "사천오백 원이에요.",
+      "acceptedVariants": [
+        "사천오백 원이에요",
+        "사천오백 원입니다",
+        "도시락은 사천오백 원이에요",
+        "도시락은 사천오백 원입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "ko:w:won"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:won"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.um_model_price",
+      "allowedAttempts": 2
+    },
+    "ko.speak.m_time": {
+      "id": "ko.speak.m_time",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Có người hỏi giờ. Hãy trả lời.",
+        "cueEmoji": "🕗",
+        "cueFacts": [
+          {
+            "label": "Giờ",
+            "value": "8 giờ"
+          }
+        ]
+      },
+      "target": "여덟 시예요.",
+      "acceptedVariants": [
+        "여덟 시예요",
+        "여덟 시입니다",
+        "지금 여덟 시예요",
+        "지금은 여덟 시예요",
+        "지금 여덟 시입니다",
+        "지금은 여덟 시입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "ko:w:yeodeol",
+        "ko:w:si"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:yeodeol"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.um_model_time",
+      "allowedAttempts": 2
+    },
+    "ko.speak.m_rep_half": {
+      "id": "ko.speak.m_rep_half",
+      "taskFamily": "information_giving",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "세 시 반이에요.",
+      "acceptedVariants": [
+        "세 시 반이에요",
+        "세 시 반입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "ko:w:se",
+        "ko:w:si",
+        "ko:w:ban"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.um_model_rep_half",
+      "allowedAttempts": 2
+    },
+    "ko.speak.m_day": {
+      "id": "ko.speak.m_day",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Hãy nói hôm nay là thứ mấy.",
+        "cueFacts": [
+          {
+            "label": "Hôm nay",
+            "value": "thứ Hai"
+          }
+        ]
+      },
+      "target": "오늘은 월요일이에요.",
+      "acceptedVariants": [
+        "오늘은 월요일이에요",
+        "오늘 월요일이에요",
+        "오늘은 월요일입니다",
+        "오늘 월요일입니다",
+        "월요일이에요",
+        "월요일입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "ko:w:oneul",
+        "ko:w:woryoil"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:oneul",
+        "ko:w:woryoil"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.um_model_day",
+      "allowedAttempts": 2
+    },
+    "ko.speak.m_birthday": {
+      "id": "ko.speak.m_birthday",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Hãy nói sinh nhật của bạn.",
+        "cueEmoji": "🎂",
+        "cueFacts": [
+          {
+            "label": "Sinh nhật",
+            "value": "ngày 10 tháng 5"
+          }
+        ]
+      },
+      "target": "제 생일은 오월 십일이에요.",
+      "acceptedVariants": [
+        "제 생일은 오월 십일이에요",
+        "제 생일은 오월 십일입니다",
+        "오월 십일이에요",
+        "오월 십일입니다",
+        "생일은 오월 십일이에요",
+        "생일은 오월 십일입니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "ko:w:je",
+        "ko:w:saeng-il"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:saeng-il"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.um_model_birthday",
+      "allowedAttempts": 2
+    },
+    "ko.speak.m_tickets": {
+      "id": "ko.speak.m_tickets",
+      "taskFamily": "information_giving",
+      "elicitationType": "information_prompt",
+      "prompt": {
+        "instruction": "Ở ga, bạn mua vé. Hãy nói bạn muốn hai vé.",
+        "cueEmoji": "🎫",
+        "cueFacts": [
+          {
+            "label": "Số vé",
+            "value": "2"
+          }
+        ]
+      },
+      "target": "표 두 장 주세요.",
+      "acceptedVariants": [
+        "표 두 장 주세요",
+        "표 두 장 주십시오",
+        "표를 두 장 주세요",
+        "표를 두 장 주십시오",
+        "두 장 주세요",
+        "두 장 주십시오",
+        "표 두 장이요"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.give_info"
+      ],
+      "lexemeRefs": [
+        "ko:w:pyo",
+        "ko:w:du",
+        "ko:w:jang",
+        "ko:w:juseyo"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:pyo",
+        "ko:w:juseyo"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.um_model_tickets",
+      "allowedAttempts": 2
+    },
+    "ko.speak.n_rep_keoyo": {
+      "id": "ko.speak.n_rep_keoyo",
+      "taskFamily": "description",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "이 상자는 커요.",
+      "acceptedVariants": [
+        "이 상자는 커요",
+        "이 상자는 큽니다",
+        "이 상자가 커요",
+        "이 상자가 큽니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "ko:w:i",
+        "ko:w:sangja",
+        "ko:w:keuda"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.un_model_rep_keoyo",
+      "allowedAttempts": 2
+    },
+    "ko.speak.n_box": {
+      "id": "ko.speak.n_box",
+      "taskFamily": "description",
+      "elicitationType": "picture_prompt",
+      "prompt": {
+        "instruction": "Nhìn hình: cái thùng to. Hãy nói câu đó bằng tiếng Hàn.",
+        "cueEmoji": "📦"
+      },
+      "target": "상자가 커요.",
+      "acceptedVariants": [
+        "상자가 커요",
+        "상자가 큽니다",
+        "상자는 커요",
+        "상자는 큽니다",
+        "큰 상자예요",
+        "큰 상자입니다",
+        "커요",
+        "큽니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "ko:w:sangja",
+        "ko:w:keuda"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:sangja",
+        "ko:w:keuda"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.un_model_box",
+      "allowedAttempts": 2
+    },
+    "ko.speak.n_car": {
+      "id": "ko.speak.n_car",
+      "taskFamily": "description",
+      "elicitationType": "picture_prompt",
+      "prompt": {
+        "instruction": "Nhìn hình: chiếc ô tô đắt tiền. Hãy nói câu đó bằng tiếng Hàn.",
+        "cueEmoji": "🚗"
+      },
+      "target": "자동차가 비싸요.",
+      "acceptedVariants": [
+        "자동차가 비싸요",
+        "자동차가 비쌉니다",
+        "자동차는 비싸요",
+        "자동차는 비쌉니다",
+        "비싼 자동차예요",
+        "비싼 자동차입니다",
+        "비싸요",
+        "비쌉니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "ko:w:jadongcha",
+        "ko:w:bissada"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:jadongcha",
+        "ko:w:bissada"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.un_model_car",
+      "allowedAttempts": 2
+    },
+    "ko.speak.n_cat": {
+      "id": "ko.speak.n_cat",
+      "taskFamily": "description",
+      "elicitationType": "picture_prompt",
+      "prompt": {
+        "instruction": "Nhìn hình: con mèo nhỏ. Hãy nói câu đó bằng tiếng Hàn.",
+        "cueEmoji": "🐈"
+      },
+      "target": "고양이가 작아요.",
+      "acceptedVariants": [
+        "고양이가 작아요",
+        "고양이가 작습니다",
+        "고양이는 작아요",
+        "고양이는 작습니다",
+        "작은 고양이예요",
+        "작은 고양이입니다",
+        "작아요",
+        "작습니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "ko:w:goyang-i",
+        "ko:w:jakda"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:goyang-i",
+        "ko:w:jakda"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.un_model_cat",
+      "allowedAttempts": 2
+    },
+    "ko.speak.n_rep_past": {
+      "id": "ko.speak.n_rep_past",
+      "taskFamily": "description",
+      "elicitationType": "repetition",
+      "prompt": {
+        "instruction": "Nghe, rồi nói lại."
+      },
+      "target": "어제 영화를 봤어요.",
+      "acceptedVariants": [
+        "어제 영화를 봤어요",
+        "어제 영화 봤어요",
+        "어제는 영화를 봤어요",
+        "어제 영화를 봤습니다",
+        "어제는 영화 봤어요",
+        "어제 영화 봤습니다",
+        "어제는 영화를 봤습니다",
+        "어제는 영화 봤습니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "ko:w:eoje",
+        "ko:w:yeonghwa",
+        "ko:w:boda"
+      ],
+      "evidenceLexemeRefs": [],
+      "assistancePolicy": {
+        "allowContextualBias": true,
+        "revealTargetAfterAttempts": null
+      },
+      "scoredEligibility": false,
+      "modelAudioRef": "ko.clip.un_model_rep_past",
+      "allowedAttempts": 2
+    },
+    "ko.speak.n_weekend": {
+      "id": "ko.speak.n_weekend",
+      "taskFamily": "description",
+      "elicitationType": "semantic_prompt",
+      "prompt": {
+        "instruction": "Hãy nói: cuối tuần trước bạn đã đi Busan."
+      },
+      "target": "지난 주말에 부산에 갔어요.",
+      "acceptedVariants": [
+        "지난 주말에 부산에 갔어요",
+        "지난 주말에 부산에 갔습니다",
+        "주말에 부산에 갔어요",
+        "주말에는 부산에 갔어요",
+        "주말에 부산에 갔습니다",
+        "주말에는 부산에 갔습니다",
+        "지난주에 부산에 갔어요",
+        "지난주에 부산에 갔습니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "ko:w:jinada",
+        "ko:w:jumal",
+        "ko:w:busan",
+        "ko:w:gada"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:jinada",
+        "ko:w:jumal",
+        "ko:w:busan",
+        "ko:w:gada"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.un_model_weekend",
+      "allowedAttempts": 2
+    },
+    "ko.speak.n_tomorrow": {
+      "id": "ko.speak.n_tomorrow",
+      "taskFamily": "description",
+      "elicitationType": "semantic_prompt",
+      "prompt": {
+        "instruction": "Hãy nói: ngày mai bạn sẽ gặp bạn bè."
+      },
+      "target": "내일 친구를 만날 거예요.",
+      "acceptedVariants": [
+        "내일 친구를 만날 거예요",
+        "내일 친구 만날 거예요",
+        "내일은 친구를 만날 거예요",
+        "내일 친구를 만날 겁니다",
+        "내일은 친구 만날 거예요",
+        "내일 친구 만날 겁니다",
+        "내일은 친구를 만날 겁니다",
+        "내일은 친구 만날 겁니다",
+        "내일 친구를 만나요",
+        "내일 친구 만나요",
+        "내일은 친구를 만나요",
+        "내일 친구를 만납니다",
+        "내일은 친구 만나요",
+        "내일 친구 만납니다",
+        "내일은 친구를 만납니다",
+        "내일은 친구 만납니다"
+      ],
+      "objectiveRefs": [
+        "ko.obj.speaking.describe"
+      ],
+      "lexemeRefs": [
+        "ko:w:naeil",
+        "ko:w:chin-gu",
+        "ko:w:mannada"
+      ],
+      "evidenceLexemeRefs": [
+        "ko:w:naeil",
+        "ko:w:chin-gu",
+        "ko:w:mannada"
+      ],
+      "assistancePolicy": {
+        "allowContextualBias": false,
+        "revealTargetAfterAttempts": 2
+      },
+      "scoredEligibility": true,
+      "modelAudioRef": "ko.clip.un_model_tomorrow",
+      "allowedAttempts": 2
+    }
+  }
+}

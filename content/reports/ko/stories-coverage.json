@@ -1,0 +1,555 @@
+{
+  "generator": "scripts/lib/stories.ts",
+  "rule": "every token resolves; ≥ 95 % of tokens known at the story's band; 150–400 tokens; 3–5 declared new lexemes",
+  "stories": [
+    {
+      "id": "ko.story.micro_first_meeting",
+      "band": "A1-0",
+      "tokens": 73,
+      "coverage": 0.9589,
+      "distinctLexemes": 26,
+      "newLexemes": [
+        "ko:w:ssi",
+        "ko:w:chin-gu",
+        "ko:w:banjangnim"
+      ]
+    },
+    {
+      "id": "ko.story.micro_family_photo",
+      "band": "A1-0",
+      "tokens": 78,
+      "coverage": 0.9615,
+      "distinctLexemes": 30,
+      "newLexemes": [
+        "ko:w:sajin",
+        "ko:w:oppa",
+        "ko:w:ai"
+      ]
+    },
+    {
+      "id": "ko.story.a11a_dorm_roommate",
+      "band": "A1-1",
+      "tokens": 163,
+      "coverage": 0.9571,
+      "distinctLexemes": 80,
+      "newLexemes": [
+        "ko:w:gisuksa",
+        "ko:w:chimdae",
+        "ko:w:gabang"
+      ]
+    },
+    {
+      "id": "ko.story.a11a_mart_breakfast",
+      "band": "A1-1",
+      "tokens": 162,
+      "coverage": 0.9691,
+      "distinctLexemes": 61,
+      "newLexemes": [
+        "ko:w:sada",
+        "ko:w:bongtu",
+        "ko:w:yeongsujeung"
+      ]
+    },
+    {
+      "id": "ko.story.a11a_call_home",
+      "band": "A1-1",
+      "tokens": 167,
+      "coverage": 0.9641,
+      "distinctLexemes": 74,
+      "newLexemes": [
+        "ko:w:jeonhwahada",
+        "ko:w:yeoboseyo",
+        "ko:w:bogo-sipeoyo"
+      ]
+    },
+    {
+      "id": "ko.story.a11a_kimchi_stew",
+      "band": "A1-1",
+      "tokens": 165,
+      "coverage": 0.9758,
+      "distinctLexemes": 66,
+      "newLexemes": [
+        "ko:w:naengjanggo",
+        "ko:w:mandeulda",
+        "ko:w:maepda"
+      ]
+    },
+    {
+      "id": "ko.story.a11a_park_walk",
+      "band": "A1-1",
+      "tokens": 162,
+      "coverage": 0.963,
+      "distinctLexemes": 68,
+      "newLexemes": [
+        "ko:w:dongnyo",
+        "ko:w:nalssi",
+        "ko:w:makda",
+        "ko:w:sanchaekada"
+      ]
+    },
+    {
+      "id": "ko.story.a11a_lost_wallet",
+      "band": "A1-1",
+      "tokens": 156,
+      "coverage": 0.9551,
+      "distinctLexemes": 75,
+      "newLexemes": [
+        "ko:w:gabang",
+        "ko:w:chimdae",
+        "ko:w:kadeu",
+        "ko:w:eoje"
+      ]
+    },
+    {
+      "id": "ko.story.a11b_night_class",
+      "band": "A1-1",
+      "tokens": 157,
+      "coverage": 0.9682,
+      "distinctLexemes": 60,
+      "newLexemes": [
+        "ko:w:han-gugeo",
+        "ko:w:sueop",
+        "ko:w:pigonhada"
+      ]
+    },
+    {
+      "id": "ko.story.a11b_market_change",
+      "band": "A1-1",
+      "tokens": 161,
+      "coverage": 0.9752,
+      "distinctLexemes": 65,
+      "newLexemes": [
+        "ko:w:deurida",
+        "ko:w:bappeuda",
+        "ko:w:gyesanhada"
+      ]
+    },
+    {
+      "id": "ko.story.a11b_baby_gift",
+      "band": "A1-1",
+      "tokens": 163,
+      "coverage": 0.9632,
+      "distinctLexemes": 68,
+      "newLexemes": [
+        "ko:w:sada",
+        "ko:w:ot",
+        "ko:w:yeppeuda",
+        "ko:w:utda"
+      ]
+    },
+    {
+      "id": "ko.story.a11b_new_apartment",
+      "band": "A1-1",
+      "tokens": 163,
+      "coverage": 0.9632,
+      "distinctLexemes": 78,
+      "newLexemes": [
+        "ko:w:salda",
+        "ko:w:deopda",
+        "ko:w:kyeoda",
+        "ko:w:jipju-in"
+      ]
+    },
+    {
+      "id": "ko.story.a11b_late_friend",
+      "band": "A1-1",
+      "tokens": 163,
+      "coverage": 0.9693,
+      "distinctLexemes": 71,
+      "newLexemes": [
+        "ko:w:jeonhwa",
+        "ko:w:mianhaeyo",
+        "ko:w:neutda",
+        "ko:w:sada"
+      ]
+    },
+    {
+      "id": "ko.story.a11b_blue_cups",
+      "band": "A1-1",
+      "tokens": 166,
+      "coverage": 0.9518,
+      "distinctLexemes": 68,
+      "newLexemes": [
+        "ko:w:sada",
+        "ko:w:yeongsujeung",
+        "ko:w:bakkuda",
+        "ko:w:utda"
+      ]
+    },
+    {
+      "id": "ko.story.a12a_first_day_factory",
+      "band": "A1-2",
+      "tokens": 166,
+      "coverage": 0.9699,
+      "distinctLexemes": 105,
+      "newLexemes": [
+        "ko:w:anjeonmo",
+        "ko:w:anjeonhwa",
+        "ko:w:janggap"
+      ]
+    },
+    {
+      "id": "ko.story.a12a_machine_stops",
+      "band": "A1-2",
+      "tokens": 160,
+      "coverage": 0.9563,
+      "distinctLexemes": 90,
+      "newLexemes": [
+        "ko:w:gigye",
+        "ko:w:gochida",
+        "ko:w:meomchuda"
+      ]
+    },
+    {
+      "id": "ko.story.a12a_lunch_spicy",
+      "band": "A1-2",
+      "tokens": 154,
+      "coverage": 0.9675,
+      "distinctLexemes": 76,
+      "newLexemes": [
+        "ko:w:jeomsimsigan",
+        "ko:w:maepda",
+        "ko:w:dongnyo"
+      ]
+    },
+    {
+      "id": "ko.story.a12a_salary_day_off",
+      "band": "A1-2",
+      "tokens": 153,
+      "coverage": 0.9739,
+      "distinctLexemes": 90,
+      "newLexemes": [
+        "ko:w:wolgeup",
+        "ko:w:hyuga",
+        "ko:w:samusil"
+      ]
+    },
+    {
+      "id": "ko.story.a12a_cut_hand_pharmacy",
+      "band": "A1-2",
+      "tokens": 152,
+      "coverage": 0.9539,
+      "distinctLexemes": 78,
+      "newLexemes": [
+        "ko:w:dachida",
+        "ko:w:yakguk",
+        "ko:w:yak"
+      ]
+    },
+    {
+      "id": "ko.story.a12a_cold_clinic",
+      "band": "A1-2",
+      "tokens": 152,
+      "coverage": 0.9671,
+      "distinctLexemes": 88,
+      "newLexemes": [
+        "ko:w:gamgi",
+        "ko:w:gichim",
+        "ko:w:jeopsu"
+      ]
+    },
+    {
+      "id": "ko.story.a12a_farm_summer_heat",
+      "band": "A1-2",
+      "tokens": 153,
+      "coverage": 0.9608,
+      "distinctLexemes": 92,
+      "newLexemes": [
+        "ko:w:nongjang",
+        "ko:w:deopda",
+        "ko:w:moja"
+      ]
+    },
+    {
+      "id": "ko.story.a12a_defect_check",
+      "band": "A1-2",
+      "tokens": 156,
+      "coverage": 0.9551,
+      "distinctLexemes": 76,
+      "newLexemes": [
+        "ko:w:bullyang",
+        "ko:w:jepum",
+        "ko:w:sangja",
+        "ko:w:hwaginhada"
+      ]
+    },
+    {
+      "id": "ko.story.a12b_subway_transfer",
+      "band": "A1-2",
+      "tokens": 162,
+      "coverage": 0.963,
+      "distinctLexemes": 83,
+      "newLexemes": [
+        "ko:w:hoseon",
+        "ko:w:bokjapada",
+        "ko:w:miri"
+      ]
+    },
+    {
+      "id": "ko.story.a12b_weekend_bus",
+      "band": "A1-2",
+      "tokens": 162,
+      "coverage": 0.9753,
+      "distinctLexemes": 90,
+      "newLexemes": [
+        "ko:w:sageori",
+        "ko:w:sinhodeung",
+        "ko:w:geumbang"
+      ]
+    },
+    {
+      "id": "ko.story.a12b_late_convenience_store",
+      "band": "A1-2",
+      "tokens": 164,
+      "coverage": 0.9817,
+      "distinctLexemes": 90,
+      "newLexemes": [
+        "ko:w:gyesandae",
+        "ko:w:harin",
+        "ko:w:bujokada"
+      ]
+    },
+    {
+      "id": "ko.story.a12b_broken_charger",
+      "band": "A1-2",
+      "tokens": 157,
+      "coverage": 0.9618,
+      "distinctLexemes": 79,
+      "newLexemes": [
+        "ko:w:isanghada",
+        "ko:w:bakkuda",
+        "ko:w:yeollakada"
+      ]
+    },
+    {
+      "id": "ko.story.a12b_birthday_noraebang",
+      "band": "A1-2",
+      "tokens": 153,
+      "coverage": 0.9739,
+      "distinctLexemes": 78,
+      "newLexemes": [
+        "ko:w:chinhada",
+        "ko:w:yeyakada",
+        "ko:w:yumyeonghada"
+      ]
+    },
+    {
+      "id": "ko.story.a12b_winter_clothes",
+      "band": "A1-2",
+      "tokens": 160,
+      "coverage": 0.9625,
+      "distinctLexemes": 81,
+      "newLexemes": [
+        "ko:w:dukkeopda",
+        "ko:w:yalda",
+        "ko:w:saijeu"
+      ]
+    },
+    {
+      "id": "ko.story.a12b_sea_trip_train",
+      "band": "A1-2",
+      "tokens": 164,
+      "coverage": 0.9817,
+      "distinctLexemes": 83,
+      "newLexemes": [
+        "ko:w:simsimhada",
+        "ko:w:dahaenghi",
+        "ko:w:deudieo"
+      ]
+    },
+    {
+      "id": "ko.story.a12b_quiet_evening",
+      "band": "A1-2",
+      "tokens": 160,
+      "coverage": 0.9625,
+      "distinctLexemes": 89,
+      "newLexemes": [
+        "ko:w:oeropda",
+        "ko:w:oraetdong-an",
+        "ko:w:jikjeop"
+      ]
+    },
+    {
+      "id": "ko.story.a21a_night_shift",
+      "band": "A2-1",
+      "tokens": 187,
+      "coverage": 0.9626,
+      "distinctLexemes": 101,
+      "newLexemes": [
+        "ko:w:gyodae",
+        "ko:w:jugan",
+        "ko:w:yagan"
+      ]
+    },
+    {
+      "id": "ko.story.a21a_wet_floor",
+      "band": "A2-1",
+      "tokens": 179,
+      "coverage": 0.9777,
+      "distinctLexemes": 101,
+      "newLexemes": [
+        "ko:w:mikkeureopda",
+        "ko:w:neomeojida",
+        "ko:w:bohogu"
+      ]
+    },
+    {
+      "id": "ko.story.a21a_overtime",
+      "band": "A2-1",
+      "tokens": 178,
+      "coverage": 0.9607,
+      "distinctLexemes": 107,
+      "newLexemes": [
+        "ko:w:janeop",
+        "ko:w:jollida",
+        "ko:w:jolda"
+      ]
+    },
+    {
+      "id": "ko.story.a21a_fire_drill",
+      "band": "A2-1",
+      "tokens": 175,
+      "coverage": 0.96,
+      "distinctLexemes": 83,
+      "newLexemes": [
+        "ko:w:hwajae",
+        "ko:w:daepi",
+        "ko:w:allida"
+      ]
+    },
+    {
+      "id": "ko.story.a21a_visa_extension",
+      "band": "A2-1",
+      "tokens": 172,
+      "coverage": 0.9593,
+      "distinctLexemes": 99,
+      "newLexemes": [
+        "ko:w:yeonjang",
+        "ko:w:sincheongseo",
+        "ko:w:sinbunjeung"
+      ]
+    },
+    {
+      "id": "ko.story.a21a_bank_account",
+      "band": "A2-1",
+      "tokens": 169,
+      "coverage": 0.9645,
+      "distinctLexemes": 90,
+      "newLexemes": [
+        "ko:w:tongjang",
+        "ko:w:songgeum",
+        "ko:w:susuryo"
+      ]
+    },
+    {
+      "id": "ko.story.a21a_forklift",
+      "band": "A2-1",
+      "tokens": 176,
+      "coverage": 0.9602,
+      "distinctLexemes": 93,
+      "newLexemes": [
+        "ko:w:jigecha",
+        "ko:w:chagyonghada",
+        "ko:w:budichida"
+      ]
+    },
+    {
+      "id": "ko.story.a21a_late_once",
+      "band": "A2-1",
+      "tokens": 171,
+      "coverage": 0.9591,
+      "distinctLexemes": 94,
+      "newLexemes": [
+        "ko:w:jigak",
+        "ko:w:jigakada",
+        "ko:w:yeollakada"
+      ]
+    },
+    {
+      "id": "ko.story.a21b_chuseok_coworker_family",
+      "band": "A2-1",
+      "tokens": 197,
+      "coverage": 0.9594,
+      "distinctLexemes": 101,
+      "newLexemes": [
+        "ko:w:chuseok",
+        "ko:w:myeongjeol",
+        "ko:w:munhwa"
+      ]
+    },
+    {
+      "id": "ko.story.a21b_noisy_neighbour",
+      "band": "A2-1",
+      "tokens": 182,
+      "coverage": 0.9615,
+      "distinctLexemes": 100,
+      "newLexemes": [
+        "ko:w:iut",
+        "ko:w:jondaenmal",
+        "ko:w:hwanada"
+      ]
+    },
+    {
+      "id": "ko.story.a21b_toothache_dentist",
+      "band": "A2-1",
+      "tokens": 180,
+      "coverage": 0.9556,
+      "distinctLexemes": 108,
+      "newLexemes": [
+        "ko:w:chigwa",
+        "ko:w:jintongje",
+        "ko:w:yeyakada",
+        "ko:w:dutong"
+      ]
+    },
+    {
+      "id": "ko.story.a21b_lost_bag_police",
+      "band": "A2-1",
+      "tokens": 184,
+      "coverage": 0.9565,
+      "distinctLexemes": 97,
+      "newLexemes": [
+        "ko:w:gyeongchalseo",
+        "ko:w:sinbunjeung",
+        "ko:w:yeollakada"
+      ]
+    },
+    {
+      "id": "ko.story.a21b_shoe_exchange",
+      "band": "A2-1",
+      "tokens": 181,
+      "coverage": 0.9669,
+      "distinctLexemes": 92,
+      "newLexemes": [
+        "ko:w:gyohwan",
+        "ko:w:hwanbul",
+        "ko:w:saijeu"
+      ]
+    },
+    {
+      "id": "ko.story.a21b_saving_trip_home",
+      "band": "A2-1",
+      "tokens": 185,
+      "coverage": 0.973,
+      "distinctLexemes": 102,
+      "newLexemes": [
+        "ko:w:jeochukada",
+        "ko:w:akkida",
+        "ko:w:mo-euda"
+      ]
+    },
+    {
+      "id": "ko.story.a21b_farewell_dinner",
+      "band": "A2-1",
+      "tokens": 191,
+      "coverage": 0.9529,
+      "distinctLexemes": 101,
+      "newLexemes": [
+        "ko:w:samgyeopsal",
+        "ko:w:naengmyeon",
+        "ko:w:seoro",
+        "ko:w:gieokada"
+      ]
+    }
+  ]
+}

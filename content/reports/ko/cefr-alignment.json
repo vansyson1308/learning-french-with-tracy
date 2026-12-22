@@ -1,0 +1,298 @@
+{
+  "generator": "scripts/lib/assessment-reports.ts",
+  "levels": [
+    {
+      "level": "PRE_A1",
+      "scales": [
+        {
+          "scaleName": "Conversation (spoken interaction)",
+          "sourceRef": "cefr-cv-2020:conversation",
+          "direct": [],
+          "supports": [
+            "ko.obj.greetings.basic"
+          ]
+        },
+        {
+          "scaleName": "Overall listening comprehension",
+          "sourceRef": "cefr-cv-2020:overall-listening-comprehension",
+          "direct": [
+            "ko.obj.listening.familiar_words"
+          ],
+          "supports": [
+            "ko.obj.listening.short_info"
+          ]
+        },
+        {
+          "scaleName": "Overall oral production",
+          "sourceRef": "cefr-cv-2020:overall-oral-production",
+          "direct": [],
+          "supports": [
+            "ko.obj.speaking.formulaic"
+          ]
+        },
+        {
+          "scaleName": "Overall reading comprehension",
+          "sourceRef": "cefr-cv-2020:overall-reading-comprehension",
+          "direct": [
+            "ko.obj.reading.familiar_words"
+          ],
+          "supports": [
+            "ko.obj.script.hangul"
+          ]
+        },
+        {
+          "scaleName": "Vocabulary range",
+          "sourceRef": "cefr-cv-2020:vocabulary-range",
+          "direct": [],
+          "supports": [
+            "ko.obj.vocab.everyday_basics"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "A1",
+      "scales": [
+        {
+          "scaleName": "Conversation (spoken interaction)",
+          "sourceRef": "cefr-cv-2020:conversation",
+          "direct": [
+            "ko.obj.interaction.everyday_conversation"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Correspondence",
+          "sourceRef": "cefr-cv-2020:correspondence",
+          "direct": [
+            "ko.obj.writing.short_message"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Grammatical accuracy",
+          "sourceRef": "cefr-cv-2020:grammatical-accuracy",
+          "direct": [],
+          "supports": [
+            "ko.obj.existence.itda",
+            "ko.obj.negation.an_mot",
+            "ko.obj.particles.core",
+            "ko.obj.questions.question_words",
+            "ko.obj.sentences.copula",
+            "ko.obj.verbs.haeyo_present",
+            "ko.obj.verbs.past_future",
+            "ko.obj.verbs.requests_rules",
+            "ko.obj.writing.phrases_sentences"
+          ]
+        },
+        {
+          "scaleName": "Identifying cues and inferring (reception strategy)",
+          "sourceRef": "cefr-cv-2020:identifying-cues-inferring",
+          "direct": [],
+          "supports": [
+            "ko.obj.strategy.hanviet_loanwords"
+          ]
+        },
+        {
+          "scaleName": "Information exchange",
+          "sourceRef": "cefr-cv-2020:information-exchange",
+          "direct": [
+            "ko.obj.interaction.practical_needs"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Listening to announcements and instructions",
+          "sourceRef": "cefr-cv-2020:announcements-instructions",
+          "direct": [
+            "ko.obj.listening.announcements"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Listening to audio media and recordings",
+          "sourceRef": "cefr-cv-2020:audio-media-recordings",
+          "direct": [
+            "ko.obj.listening.short_info"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Notes, messages and forms",
+          "sourceRef": "cefr-cv-2020:notes-messages-forms",
+          "direct": [
+            "ko.obj.writing.form_filling"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Obtaining goods and services",
+          "sourceRef": "cefr-cv-2020:obtaining-goods-services",
+          "direct": [
+            "ko.obj.interaction.practical_needs"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Orthographic control",
+          "sourceRef": "cefr-cv-2020:orthographic-control",
+          "direct": [],
+          "supports": [
+            "ko.obj.script.hangul",
+            "ko.obj.writing.hangul_input",
+            "ko.obj.writing.personal_info"
+          ]
+        },
+        {
+          "scaleName": "Overall listening comprehension",
+          "sourceRef": "cefr-cv-2020:overall-listening-comprehension",
+          "direct": [],
+          "supports": [
+            "ko.obj.listening.familiar_words"
+          ]
+        },
+        {
+          "scaleName": "Overall oral interaction",
+          "sourceRef": "cefr-cv-2020:overall-oral-interaction",
+          "direct": [
+            "ko.obj.interaction.everyday_conversation"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Overall oral production",
+          "sourceRef": "cefr-cv-2020:overall-oral-production",
+          "direct": [
+            "ko.obj.speaking.describe",
+            "ko.obj.speaking.formulaic"
+          ],
+          "supports": [
+            "ko.obj.speaking.give_info",
+            "ko.obj.speaking.self_intro"
+          ]
+        },
+        {
+          "scaleName": "Overall reading comprehension",
+          "sourceRef": "cefr-cv-2020:overall-reading-comprehension",
+          "direct": [
+            "ko.obj.reading.short_texts"
+          ],
+          "supports": [
+            "ko.obj.reading.familiar_words"
+          ]
+        },
+        {
+          "scaleName": "Overall written interaction",
+          "sourceRef": "cefr-cv-2020:overall-written-interaction",
+          "direct": [
+            "ko.obj.writing.personal_info",
+            "ko.obj.writing.short_message"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Overall written production",
+          "sourceRef": "cefr-cv-2020:overall-written-production",
+          "direct": [
+            "ko.obj.writing.personal_info",
+            "ko.obj.writing.phrases_sentences"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Phonological control",
+          "sourceRef": "cefr-cv-2020:phonological-control",
+          "direct": [],
+          "supports": [
+            "ko.obj.pronunciation.batchim_sounds"
+          ]
+        },
+        {
+          "scaleName": "Reading correspondence",
+          "sourceRef": "cefr-cv-2020:reading-correspondence",
+          "direct": [
+            "ko.obj.reading.short_messages"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Reading for orientation",
+          "sourceRef": "cefr-cv-2020:reading-orientation",
+          "direct": [
+            "ko.obj.reading.notices_info"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Sociolinguistic appropriateness",
+          "sourceRef": "cefr-cv-2020:sociolinguistic-appropriateness",
+          "direct": [],
+          "supports": [
+            "ko.obj.greetings.basic",
+            "ko.obj.politeness.speech_levels",
+            "ko.obj.speaking.formulaic"
+          ]
+        },
+        {
+          "scaleName": "Sustained monologue: describing experience",
+          "sourceRef": "cefr-cv-2020:sustained-monologue-describing",
+          "direct": [
+            "ko.obj.speaking.self_intro"
+          ],
+          "supports": [
+            "ko.obj.speaking.describe"
+          ]
+        },
+        {
+          "scaleName": "Sustained monologue: giving information",
+          "sourceRef": "cefr-cv-2020:sustained-monologue-giving-information",
+          "direct": [
+            "ko.obj.speaking.give_info"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Understanding conversation between other speakers",
+          "sourceRef": "cefr-cv-2020:understanding-conversation",
+          "direct": [
+            "ko.obj.listening.short_dialogues"
+          ],
+          "supports": []
+        },
+        {
+          "scaleName": "Vocabulary range",
+          "sourceRef": "cefr-cv-2020:vocabulary-range",
+          "direct": [],
+          "supports": [
+            "ko.obj.numbers.two_systems",
+            "ko.obj.script.hanviet",
+            "ko.obj.vocab.everyday_basics",
+            "ko.obj.vocab.time_calendar",
+            "ko.obj.vocab.work_korea"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "A2",
+      "scales": [
+        {
+          "scaleName": "Grammatical accuracy",
+          "sourceRef": "cefr-cv-2020:grammatical-accuracy",
+          "direct": [],
+          "supports": [
+            "ko.obj.wants.goshipda"
+          ]
+        },
+        {
+          "scaleName": "Overall reading comprehension",
+          "sourceRef": "cefr-cv-2020:overall-reading-comprehension",
+          "direct": [],
+          "supports": [
+            "ko.obj.reading.short_texts"
+          ]
+        }
+      ]
+    }
+  ]
+}

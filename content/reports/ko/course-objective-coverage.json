@@ -1,0 +1,1261 @@
+{
+  "generator": "scripts/lib/assessment-reports.ts",
+  "objectives": [
+    {
+      "id": "ko.obj.greetings.basic",
+      "title": "Lời chào và câu nói cố định",
+      "category": "lexical",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Conversation (spoken interaction)",
+          "relation": "supports"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Sociolinguistic appropriateness",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:u0-l0",
+        "ko-vi:u0-l1",
+        "ko-vi:u0-l2",
+        "ko-vi:u0-l3",
+        "ko-vi:uk-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:greetings"
+      ],
+      "exercisesPracticing": 44,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.vocab.everyday_basics",
+      "title": "Từ thông dụng hằng ngày",
+      "category": "lexical",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:u1-l0",
+        "ko-vi:u1-l1",
+        "ko-vi:u1-l2",
+        "ko-vi:u1-l3",
+        "ko-vi:u2-l0",
+        "ko-vi:u2-l1",
+        "ko-vi:u2-l2",
+        "ko-vi:u2-l3",
+        "ko-vi:u3-l0",
+        "ko-vi:u3-l1",
+        "ko-vi:u3-l2",
+        "ko-vi:u3-l3",
+        "ko-vi:ua-l2",
+        "ko-vi:ub-l1",
+        "ko-vi:uc-l1",
+        "ko-vi:uc-l2",
+        "ko-vi:uf-l0",
+        "ko-vi:uh-l0",
+        "ko-vi:ui-l0",
+        "ko-vi:uj-l0",
+        "ko-vi:un-l1",
+        "ko-vi:uu-l0"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:homographs",
+        "ko:concept:demonstratives",
+        "ko:concept:family-address"
+      ],
+      "exercisesPracticing": 198,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.vocab.work_korea",
+      "title": "Từ về công việc và cuộc sống ở Hàn Quốc",
+      "category": "lexical",
+      "essential": false,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ug-l0",
+        "ko-vi:ur-l0"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 23,
+      "exercisesTargeting": 0,
+      "checkpointItems": 0,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.vocab.time_calendar",
+      "title": "Giờ, thứ và ngày tháng",
+      "category": "lexical",
+      "essential": false,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ud-l0",
+        "ko-vi:ud-l2",
+        "ko-vi:uf-l2",
+        "ko-vi:um-l1",
+        "ko-vi:uq-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:time-dates"
+      ],
+      "exercisesPracticing": 48,
+      "exercisesTargeting": 0,
+      "checkpointItems": 0,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.numbers.two_systems",
+      "title": "Hai hệ số đếm và lượng từ",
+      "category": "lexical",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:u4-l0",
+        "ko-vi:u4-l1",
+        "ko-vi:u4-l2",
+        "ko-vi:u4-l3",
+        "ko-vi:ud-l0",
+        "ko-vi:ud-l1",
+        "ko-vi:ud-l2",
+        "ko-vi:ud-l3",
+        "ko-vi:ui-l2",
+        "ko-vi:um-l0",
+        "ko-vi:ur-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:sino-numbers",
+        "ko:concept:native-numbers",
+        "ko:concept:time-dates",
+        "ko:concept:homographs"
+      ],
+      "exercisesPracticing": 93,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.script.hangul",
+      "title": "Đọc chữ Hangul",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Overall reading comprehension",
+          "relation": "supports"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Orthographic control",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ue-l0"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:hangul",
+        "ko:concept:consonant-series"
+      ],
+      "exercisesPracticing": 9,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.script.hanviet",
+      "title": "Từ Hán-Hàn và âm Hán-Việt",
+      "category": "written_reception",
+      "essential": false,
+      "prerequisites": [
+        "ko.obj.script.hangul"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ue-l2"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:hanviet-loanwords"
+      ],
+      "exercisesPracticing": 9,
+      "exercisesTargeting": 0,
+      "checkpointItems": 0,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.reading.familiar_words",
+      "title": "Đọc từ và cụm từ quen thuộc",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.script.hangul"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Overall reading comprehension",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall reading comprehension",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:u0-l0",
+        "ko-vi:u0-l1",
+        "ko-vi:u0-l2",
+        "ko-vi:u0-l3",
+        "ko-vi:u2-l0",
+        "ko-vi:u2-l1",
+        "ko-vi:u2-l2",
+        "ko-vi:u2-l3",
+        "ko-vi:u3-l0",
+        "ko-vi:u3-l1",
+        "ko-vi:u3-l2",
+        "ko-vi:u3-l3",
+        "ko-vi:u4-l0",
+        "ko-vi:u4-l1",
+        "ko-vi:u4-l2",
+        "ko-vi:u4-l3"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:hangul"
+      ],
+      "exercisesPracticing": 129,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.writing.hangul_input",
+      "title": "Gõ tiếng Hàn bằng Hangul",
+      "category": "written_production",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.script.hangul"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Orthographic control",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ub-l3",
+        "ko-vi:uc-l3",
+        "ko-vi:ud-l3",
+        "ko-vi:ue-l1",
+        "ko-vi:uo-l0",
+        "ko-vi:uo-l2"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:batchim"
+      ],
+      "exercisesPracticing": 51,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.sentences.copula",
+      "title": "Câu danh từ với 이에요 / 예요",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:u1-l0",
+        "ko-vi:u1-l1",
+        "ko-vi:u1-l2",
+        "ko-vi:u1-l3",
+        "ko-vi:ua-l0",
+        "ko-vi:ua-l1",
+        "ko-vi:ua-l3",
+        "ko-vi:ul-l0",
+        "ko-vi:uo-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:copula",
+        "ko:concept:topic-eun-neun"
+      ],
+      "exercisesPracticing": 78,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.particles.core",
+      "title": "Các tiểu từ cơ bản",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.sentences.copula"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ua-l0",
+        "ko-vi:ua-l2",
+        "ko-vi:ub-l0",
+        "ko-vi:ub-l2",
+        "ko-vi:uc-l0"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:copula",
+        "ko:concept:topic-eun-neun",
+        "ko:concept:subject-i-ga",
+        "ko:concept:object-eul-reul",
+        "ko:concept:e-eseo",
+        "ko:concept:small-particles",
+        "ko:concept:itda-eopda",
+        "ko:concept:want-like"
+      ],
+      "exercisesPracticing": 42,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.verbs.haeyo_present",
+      "title": "Động từ ở thể 해요",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.particles.core"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ub-l0",
+        "ko-vi:ub-l1",
+        "ko-vi:ub-l2",
+        "ko-vi:ub-l3",
+        "ko-vi:uc-l2",
+        "ko-vi:up-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:object-eul-reul",
+        "ko:concept:haeyo-present",
+        "ko:concept:irregular-stems",
+        "ko:concept:adjectives",
+        "ko:concept:negation-an-mot"
+      ],
+      "exercisesPracticing": 51,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.verbs.past_future",
+      "title": "Quá khứ và tương lai",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:un-l0",
+        "ko-vi:un-l2",
+        "ko-vi:up-l3",
+        "ko-vi:uq-l2"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:past",
+        "ko:concept:future"
+      ],
+      "exercisesPracticing": 33,
+      "exercisesTargeting": 0,
+      "checkpointItems": 0,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.verbs.requests_rules",
+      "title": "Lời nhờ và nội quy chỗ làm",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ug-l1",
+        "ko-vi:uj-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:requests",
+        "ko:concept:rules-permission"
+      ],
+      "exercisesPracticing": 21,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.negation.an_mot",
+      "title": "Phủ định: 안, 못 và -지 않아요",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:up-l0",
+        "ko-vi:up-l2"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:negation-an-mot"
+      ],
+      "exercisesPracticing": 19,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.existence.itda",
+      "title": "있어요 và 없어요",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.particles.core"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uc-l0",
+        "ko-vi:uc-l1",
+        "ko-vi:uc-l3",
+        "ko-vi:uj-l2"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:subject-i-ga",
+        "ko:concept:e-eseo",
+        "ko:concept:itda-eopda"
+      ],
+      "exercisesPracticing": 34,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.questions.question_words",
+      "title": "Câu hỏi",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "ko.obj.sentences.copula"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ua-l1",
+        "ko-vi:ud-l1",
+        "ko-vi:um-l2",
+        "ko-vi:ut-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:question-words",
+        "ko:concept:demonstratives"
+      ],
+      "exercisesPracticing": 33,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.wants.goshipda",
+      "title": "Muốn và thích",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A2",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ul-l2"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:want-like"
+      ],
+      "exercisesPracticing": 9,
+      "exercisesTargeting": 0,
+      "checkpointItems": 0,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.politeness.speech_levels",
+      "title": "Mức độ lời nói: 해요, 합니다, 반말",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Sociolinguistic appropriateness",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ua-l3",
+        "ko-vi:uk-l0",
+        "ko-vi:uk-l2",
+        "ko-vi:ul-l1",
+        "ko-vi:uq-l0",
+        "ko-vi:uv-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:speech-levels",
+        "ko:concept:family-address"
+      ],
+      "exercisesPracticing": 55,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.pronunciation.batchim_sounds",
+      "title": "Phụ âm cuối và biến âm",
+      "category": "phonology",
+      "essential": false,
+      "prerequisites": [
+        "ko.obj.script.hangul"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Phonological control",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ue-l0",
+        "ko-vi:ue-l1",
+        "ko-vi:ue-l3"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:consonant-series",
+        "ko:concept:batchim",
+        "ko:concept:sound-changes"
+      ],
+      "exercisesPracticing": 25,
+      "exercisesTargeting": 0,
+      "checkpointItems": 0,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.strategy.hanviet_loanwords",
+      "title": "Hán-Việt, từ mượn và “bạn giả”",
+      "category": "strategy",
+      "essential": false,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Identifying cues and inferring (reception strategy)",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ue-l2",
+        "ko-vi:ue-l3",
+        "ko-vi:ug-l2",
+        "ko-vi:uh-l1"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:sino-numbers",
+        "ko:concept:hanviet-loanwords"
+      ],
+      "exercisesPracticing": 41,
+      "exercisesTargeting": 0,
+      "checkpointItems": 0,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.listening.familiar_words",
+      "title": "Nghe từ và cụm từ quen thuộc",
+      "category": "spoken_reception",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.vocab.everyday_basics"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Overall listening comprehension",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall listening comprehension",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uf-l0",
+        "ko-vi:uf-l1",
+        "ko-vi:uf-l3"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:sound-changes"
+      ],
+      "exercisesPracticing": 43,
+      "exercisesTargeting": 5,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.listening.short_info",
+      "title": "Nghe thông tin trong đoạn ghi âm ngắn",
+      "category": "spoken_reception",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.listening.familiar_words",
+        "ko.obj.numbers.two_systems"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Listening to audio media and recordings",
+          "relation": "direct"
+        },
+        {
+          "level": "PRE_A1",
+          "scaleName": "Overall listening comprehension",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uf-l1",
+        "ko-vi:uf-l2",
+        "ko-vi:uh-l2",
+        "ko-vi:ui-l2",
+        "ko-vi:ut-l0",
+        "ko-vi:uu-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 68,
+      "exercisesTargeting": 0,
+      "checkpointItems": 8,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.listening.announcements",
+      "title": "Thông báo và chỉ dẫn an toàn",
+      "category": "spoken_reception",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.listening.familiar_words"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Listening to announcements and instructions",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ug-l1",
+        "ko-vi:ug-l3",
+        "ko-vi:uh-l0",
+        "ko-vi:uh-l2",
+        "ko-vi:uh-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 56,
+      "exercisesTargeting": 0,
+      "checkpointItems": 5,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.listening.short_dialogues",
+      "title": "Nghe hiểu hội thoại ngắn",
+      "category": "spoken_reception",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.listening.familiar_words",
+        "ko.obj.greetings.basic"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Understanding conversation between other speakers",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ui-l0",
+        "ko-vi:ui-l1",
+        "ko-vi:ui-l3",
+        "ko-vi:us-l1",
+        "ko-vi:ut-l3",
+        "ko-vi:uu-l1"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 56,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.reading.short_messages",
+      "title": "Đọc tin nhắn ngắn",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.reading.familiar_words"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Reading correspondence",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ui-l1",
+        "ko-vi:uj-l1",
+        "ko-vi:uq-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 29,
+      "exercisesTargeting": 0,
+      "checkpointItems": 8,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.reading.notices_info",
+      "title": "Biển báo, thông báo và lịch",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.reading.familiar_words"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Reading for orientation",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ug-l0",
+        "ko-vi:ug-l2",
+        "ko-vi:ug-l3",
+        "ko-vi:uh-l1",
+        "ko-vi:uh-l3",
+        "ko-vi:uj-l0",
+        "ko-vi:uj-l3",
+        "ko-vi:ur-l3"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:rules-permission"
+      ],
+      "exercisesPracticing": 92,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.reading.short_texts",
+      "title": "Đọc đoạn văn rất ngắn",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.reading.familiar_words",
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall reading comprehension",
+          "relation": "direct"
+        },
+        {
+          "level": "A2",
+          "scaleName": "Overall reading comprehension",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uf-l3",
+        "ko-vi:ui-l3",
+        "ko-vi:uj-l2",
+        "ko-vi:uj-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 45,
+      "exercisesTargeting": 0,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.speaking.formulaic",
+      "title": "Nói các câu cố định thành tiếng",
+      "category": "spoken_production",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.greetings.basic"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Overall oral production",
+          "relation": "supports"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall oral production",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Sociolinguistic appropriateness",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uk-l0",
+        "ko-vi:uk-l1",
+        "ko-vi:uk-l2",
+        "ko-vi:uk-l3",
+        "ko-vi:us-l0",
+        "ko-vi:uv-l0"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:greetings",
+        "ko:concept:speech-levels",
+        "ko:concept:requests"
+      ],
+      "exercisesPracticing": 58,
+      "exercisesTargeting": 12,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.speaking.self_intro",
+      "title": "Tự giới thiệu",
+      "category": "spoken_production",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.sentences.copula",
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Sustained monologue: describing experience",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall oral production",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:ul-l0",
+        "ko-vi:ul-l1",
+        "ko-vi:ul-l2",
+        "ko-vi:ul-l3",
+        "ko-vi:un-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 47,
+      "exercisesTargeting": 13,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.speaking.give_info",
+      "title": "Nói thông tin đơn giản",
+      "category": "spoken_production",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.numbers.two_systems"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Sustained monologue: giving information",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall oral production",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:um-l0",
+        "ko-vi:um-l1",
+        "ko-vi:um-l2",
+        "ko-vi:um-l3",
+        "ko-vi:us-l3",
+        "ko-vi:ut-l2",
+        "ko-vi:uu-l2",
+        "ko-vi:uv-l2"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 65,
+      "exercisesTargeting": 10,
+      "checkpointItems": 8,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.speaking.describe",
+      "title": "Mô tả thành tiếng",
+      "category": "spoken_production",
+      "essential": false,
+      "prerequisites": [
+        "ko.obj.vocab.everyday_basics",
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall oral production",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Sustained monologue: describing experience",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:un-l0",
+        "ko-vi:un-l1",
+        "ko-vi:un-l2",
+        "ko-vi:un-l3"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:adjectives"
+      ],
+      "exercisesPracticing": 38,
+      "exercisesTargeting": 10,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.writing.personal_info",
+      "title": "Viết về bản thân",
+      "category": "written_production",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.writing.hangul_input",
+        "ko.obj.sentences.copula"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall written production",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall written interaction",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Orthographic control",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uo-l0",
+        "ko-vi:uo-l1",
+        "ko-vi:uo-l2",
+        "ko-vi:uo-l3",
+        "ko-vi:ur-l2"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 43,
+      "exercisesTargeting": 6,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.writing.phrases_sentences",
+      "title": "Viết câu đơn giản",
+      "category": "written_production",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.writing.personal_info",
+        "ko.obj.verbs.haeyo_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall written production",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:up-l0",
+        "ko-vi:up-l1",
+        "ko-vi:up-l2",
+        "ko-vi:up-l3"
+      ],
+      "conceptsTeaching": [
+        "ko:concept:connectors"
+      ],
+      "exercisesPracticing": 35,
+      "exercisesTargeting": 8,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.writing.short_message",
+      "title": "Viết tin nhắn ngắn",
+      "category": "written_production",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.writing.personal_info",
+        "ko.obj.vocab.time_calendar"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Correspondence",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall written interaction",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uq-l0",
+        "ko-vi:uq-l1",
+        "ko-vi:uq-l2",
+        "ko-vi:uq-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 32,
+      "exercisesTargeting": 4,
+      "checkpointItems": 8,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.writing.form_filling",
+      "title": "Điền biểu mẫu",
+      "category": "written_production",
+      "essential": false,
+      "prerequisites": [
+        "ko.obj.writing.hangul_input",
+        "ko.obj.numbers.two_systems"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Notes, messages and forms",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uo-l3",
+        "ko-vi:ur-l0",
+        "ko-vi:ur-l1",
+        "ko-vi:ur-l2",
+        "ko-vi:ur-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 41,
+      "exercisesTargeting": 2,
+      "checkpointItems": 4,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.interaction.everyday_conversation",
+      "title": "Trò chuyện ngắn",
+      "category": "interaction",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.speaking.formulaic",
+        "ko.obj.speaking.self_intro",
+        "ko.obj.listening.short_dialogues"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall oral interaction",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Conversation (spoken interaction)",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:uk-l3",
+        "ko-vi:ul-l3",
+        "ko-vi:us-l2",
+        "ko-vi:ut-l1",
+        "ko-vi:uu-l2",
+        "ko-vi:uv-l1",
+        "ko-vi:uv-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 52,
+      "exercisesTargeting": 7,
+      "checkpointItems": 8,
+      "placementItems": 0
+    },
+    {
+      "id": "ko.obj.interaction.practical_needs",
+      "title": "Việc thực tế ở Hàn Quốc",
+      "category": "interaction",
+      "essential": true,
+      "prerequisites": [
+        "ko.obj.speaking.give_info",
+        "ko.obj.listening.short_info",
+        "ko.obj.numbers.two_systems"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Obtaining goods and services",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Information exchange",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "ko-vi:um-l3",
+        "ko-vi:us-l0",
+        "ko-vi:us-l1",
+        "ko-vi:us-l2",
+        "ko-vi:us-l3",
+        "ko-vi:ut-l0",
+        "ko-vi:ut-l2",
+        "ko-vi:ut-l3",
+        "ko-vi:uu-l0",
+        "ko-vi:uu-l1",
+        "ko-vi:uu-l3",
+        "ko-vi:uv-l0",
+        "ko-vi:uv-l2",
+        "ko-vi:uv-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 107,
+      "exercisesTargeting": 10,
+      "checkpointItems": 4,
+      "placementItems": 0
+    }
+  ]
+}
