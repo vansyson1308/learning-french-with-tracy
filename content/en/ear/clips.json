@@ -1,0 +1,5501 @@
+{
+  "version": 1,
+  "language": "en",
+  "source": "synthetic",
+  "registryIds": [
+    "kokoro-voice-af_heart",
+    "kokoro-voice-am_michael",
+    "kokoro-voice-af_bella",
+    "kokoro-voice-am_fenrir",
+    "kokoro-voice-af_sarah",
+    "kokoro-voice-am_echo",
+    "kokoro-voice-af_kore",
+    "kokoro-voice-am_puck"
+  ],
+  "heard": {
+    "en.final-voicing": {
+      "voiced": {
+        "target": 33,
+        "foil": 5,
+        "unclear": 10
+      },
+      "voiceless": {
+        "target": 38,
+        "foil": 1,
+        "unclear": 9
+      }
+    },
+    "en.ih-ee": {
+      "ih": {
+        "target": 25,
+        "foil": 0,
+        "unclear": 23
+      },
+      "ee": {
+        "target": 24,
+        "foil": 1,
+        "unclear": 23
+      }
+    },
+    "en.th-t": {
+      "th": {
+        "target": 27,
+        "foil": 0,
+        "unclear": 12
+      },
+      "t": {
+        "target": 22,
+        "foil": 0,
+        "unclear": 17
+      }
+    },
+    "en.ae-e": {
+      "ae": {
+        "target": 35,
+        "foil": 3,
+        "unclear": 10
+      },
+      "e": {
+        "target": 28,
+        "foil": 6,
+        "unclear": 14
+      }
+    }
+  },
+  "clips": [
+    {
+      "key": "01443e57c9dee21dce91",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "beg",
+      "foil": {
+        "category": "ae",
+        "word": "bag",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.817,
+      "bytes": 1499,
+      "heard": "target"
+    },
+    {
+      "key": "018cbf14d09356409f3f",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "race",
+      "foil": {
+        "category": "voiced",
+        "word": "raise",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.607,
+      "bytes": 1357,
+      "heard": "target"
+    },
+    {
+      "key": "03443b9d2b6f001e3b00",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "rise",
+      "foil": {
+        "category": "voiceless",
+        "word": "rice",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.697,
+      "bytes": 1486,
+      "heard": "target"
+    },
+    {
+      "key": "03aa7a41242bae24ccb7",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thank",
+      "foil": {
+        "category": "t",
+        "word": "tank",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.526,
+      "bytes": 1202,
+      "heard": "unclear"
+    },
+    {
+      "key": "03e9734e8039de9c9b07",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "leaf",
+      "foil": {
+        "category": "voiced",
+        "word": "leave",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.617,
+      "bytes": 1361,
+      "heard": "target"
+    },
+    {
+      "key": "044f8efbf95fecffd85e",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "trill",
+      "foil": {
+        "category": "th",
+        "word": "thrill",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.577,
+      "bytes": 1359,
+      "heard": "target"
+    },
+    {
+      "key": "04c00f04efbee358b6b2",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thorn",
+      "foil": {
+        "category": "t",
+        "word": "torn",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.546,
+      "bytes": 1296,
+      "heard": "target"
+    },
+    {
+      "key": "04e2c14f35542f06cee0",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "raise",
+      "foil": {
+        "category": "voiceless",
+        "word": "race",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1320,
+      "heard": "target"
+    },
+    {
+      "key": "053d4d1e8f8be1bd96a8",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "track",
+      "foil": {
+        "category": "e",
+        "word": "trek",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.702,
+      "bytes": 1585,
+      "heard": "unclear"
+    },
+    {
+      "key": "0561814f6cbf0e43aa2a",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "trill",
+      "foil": {
+        "category": "th",
+        "word": "thrill",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1331,
+      "heard": "target"
+    },
+    {
+      "key": "05ee49a04d29ebc7a3ad",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "lad",
+      "foil": {
+        "category": "e",
+        "word": "led",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.837,
+      "bytes": 1555,
+      "heard": "target"
+    },
+    {
+      "key": "0608be1f4b4f82439ccf",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thrill",
+      "foil": {
+        "category": "t",
+        "word": "trill",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.496,
+      "bytes": 1139,
+      "heard": "target"
+    },
+    {
+      "key": "061619fc89055a1c7e9a",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "bed",
+      "foil": {
+        "category": "ae",
+        "word": "bad",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.781,
+      "bytes": 1377,
+      "heard": "target"
+    },
+    {
+      "key": "0a428eaef6dc81b11672",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "steel",
+      "foil": {
+        "category": "ih",
+        "word": "still",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.776,
+      "bytes": 1756,
+      "heard": "target"
+    },
+    {
+      "key": "0a507555c3656d22fe98",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "sick",
+      "foil": {
+        "category": "ee",
+        "word": "seek",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.526,
+      "bytes": 1180,
+      "heard": "unclear"
+    },
+    {
+      "key": "0b456f6ef1a5227f8134",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "neat",
+      "foil": {
+        "category": "voiced",
+        "word": "need",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1358,
+      "heard": "target"
+    },
+    {
+      "key": "0d21abc293a61599387d",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "gas",
+      "foil": {
+        "category": "e",
+        "word": "guess",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.906,
+      "bytes": 1633,
+      "heard": "target"
+    },
+    {
+      "key": "0d55af5bff8de0aa01db",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "dad",
+      "foil": {
+        "category": "e",
+        "word": "dead",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.817,
+      "bytes": 1561,
+      "heard": "target"
+    },
+    {
+      "key": "0d6319b0217dada7090f",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "fill",
+      "foil": {
+        "category": "ee",
+        "word": "feel",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.516,
+      "bytes": 1167,
+      "heard": "target"
+    },
+    {
+      "key": "0de507a876a639a204a3",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "mess",
+      "foil": {
+        "category": "ae",
+        "word": "mass",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.686,
+      "bytes": 1595,
+      "heard": "target"
+    },
+    {
+      "key": "0ef794ea64053315bb55",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "reach",
+      "foil": {
+        "category": "ih",
+        "word": "rich",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.617,
+      "bytes": 1393,
+      "heard": "unclear"
+    },
+    {
+      "key": "0fef55032df955eddb82",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "send",
+      "foil": {
+        "category": "ae",
+        "word": "sand",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1316,
+      "heard": "target"
+    },
+    {
+      "key": "100b508e8ad805ba68e4",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "pick",
+      "foil": {
+        "category": "ee",
+        "word": "peak",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.536,
+      "bytes": 1160,
+      "heard": "target"
+    },
+    {
+      "key": "1230063b4d4e2a42739e",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "seek",
+      "foil": {
+        "category": "ih",
+        "word": "sick",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.681,
+      "bytes": 1591,
+      "heard": "unclear"
+    },
+    {
+      "key": "1284104293c220ee5a3a",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thought",
+      "foil": {
+        "category": "t",
+        "word": "taught",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.567,
+      "bytes": 1317,
+      "heard": "target"
+    },
+    {
+      "key": "136e2752eca1212ac635",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "said",
+      "foil": {
+        "category": "ae",
+        "word": "sad",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.546,
+      "bytes": 1218,
+      "heard": "target"
+    },
+    {
+      "key": "138bde9ec4a0868d98aa",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tick",
+      "foil": {
+        "category": "th",
+        "word": "thick",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.617,
+      "bytes": 1483,
+      "heard": "unclear"
+    },
+    {
+      "key": "138eba78ab3efbd2b639",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thank",
+      "foil": {
+        "category": "t",
+        "word": "tank",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.676,
+      "bytes": 1473,
+      "heard": "target"
+    },
+    {
+      "key": "14bcfe349cf817f23f3a",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "sight",
+      "foil": {
+        "category": "voiced",
+        "word": "side",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.536,
+      "bytes": 1318,
+      "heard": "target"
+    },
+    {
+      "key": "15773032f025f4d94634",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "feel",
+      "foil": {
+        "category": "ih",
+        "word": "fill",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1372,
+      "heard": "target"
+    },
+    {
+      "key": "175f75bd8e1e8af96296",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "true",
+      "foil": {
+        "category": "th",
+        "word": "threw",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.646,
+      "bytes": 1517,
+      "heard": "target"
+    },
+    {
+      "key": "195d1a714824d132e70b",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "still",
+      "foil": {
+        "category": "ee",
+        "word": "steel",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.587,
+      "bytes": 1309,
+      "heard": "target"
+    },
+    {
+      "key": "19d3aacdd990e476a5bd",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "meal",
+      "foil": {
+        "category": "ih",
+        "word": "mill",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1291,
+      "heard": "target"
+    },
+    {
+      "key": "1a6ddb69ecc9f001b4a5",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "beat",
+      "foil": {
+        "category": "ih",
+        "word": "bit",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.666,
+      "bytes": 1562,
+      "heard": "unclear"
+    },
+    {
+      "key": "1a900cd6cdea043bbdb2",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "price",
+      "foil": {
+        "category": "voiced",
+        "word": "prize",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.587,
+      "bytes": 1298,
+      "heard": "target"
+    },
+    {
+      "key": "1af2067381570ecc09b5",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "peace",
+      "foil": {
+        "category": "voiced",
+        "word": "peas",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.607,
+      "bytes": 1345,
+      "heard": "target"
+    },
+    {
+      "key": "1bf7d3d71f41c712a9fc",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "eyes",
+      "foil": {
+        "category": "voiceless",
+        "word": "ice",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.556,
+      "bytes": 1236,
+      "heard": "target"
+    },
+    {
+      "key": "1c16bcdd3ffd0c862d88",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tank",
+      "foil": {
+        "category": "th",
+        "word": "thank",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.587,
+      "bytes": 1274,
+      "heard": "target"
+    },
+    {
+      "key": "1c4180d28e19e1003fb8",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "meal",
+      "foil": {
+        "category": "ih",
+        "word": "mill",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.556,
+      "bytes": 1301,
+      "heard": "unclear"
+    },
+    {
+      "key": "1d877be2af7ca9897734",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "slip",
+      "foil": {
+        "category": "ee",
+        "word": "sleep",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1308,
+      "heard": "target"
+    },
+    {
+      "key": "1dd5cd079ea28616980e",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "safe",
+      "foil": {
+        "category": "voiced",
+        "word": "save",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.607,
+      "bytes": 1420,
+      "heard": "target"
+    },
+    {
+      "key": "1e962986e25fadc3323d",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "heel",
+      "foil": {
+        "category": "ih",
+        "word": "hill",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.546,
+      "bytes": 1309,
+      "heard": "target"
+    },
+    {
+      "key": "1eb49a69dcc258242210",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "sat",
+      "foil": {
+        "category": "e",
+        "word": "set",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.901,
+      "bytes": 1750,
+      "heard": "unclear"
+    },
+    {
+      "key": "1edc3c8dda2575734f4f",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tie",
+      "foil": {
+        "category": "th",
+        "word": "thigh",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.776,
+      "bytes": 1444,
+      "heard": "unclear"
+    },
+    {
+      "key": "1ee2fe782225ce139f08",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "true",
+      "foil": {
+        "category": "th",
+        "word": "threw",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.617,
+      "bytes": 1360,
+      "heard": "target"
+    },
+    {
+      "key": "1f494b4087a81041c958",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thrust",
+      "foil": {
+        "category": "t",
+        "word": "trust",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.636,
+      "bytes": 1454,
+      "heard": "target"
+    },
+    {
+      "key": "1f68f9c3ff6e4f89f2b9",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "build",
+      "foil": {
+        "category": "voiceless",
+        "word": "built",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1331,
+      "heard": "unclear"
+    },
+    {
+      "key": "20a7fb34e07b7788ad66",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "mat",
+      "foil": {
+        "category": "e",
+        "word": "met",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.796,
+      "bytes": 1426,
+      "heard": "unclear"
+    },
+    {
+      "key": "20a9bdb70524eec3bb82",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "back",
+      "foil": {
+        "category": "voiced",
+        "word": "bag",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.666,
+      "bytes": 1544,
+      "heard": "target"
+    },
+    {
+      "key": "20d4e3659393d199e91a",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "cheap",
+      "foil": {
+        "category": "ih",
+        "word": "chip",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.697,
+      "bytes": 1629,
+      "heard": "unclear"
+    },
+    {
+      "key": "227023f24cc10b21de4a",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "seed",
+      "foil": {
+        "category": "voiceless",
+        "word": "seat",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.707,
+      "bytes": 1655,
+      "heard": "unclear"
+    },
+    {
+      "key": "22d560c781d38fb05cb4",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "side",
+      "foil": {
+        "category": "voiceless",
+        "word": "sight",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.587,
+      "bytes": 1320,
+      "heard": "target"
+    },
+    {
+      "key": "24a8e59d265db5d1b8c4",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "bag",
+      "foil": {
+        "category": "voiceless",
+        "word": "back",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.947,
+      "bytes": 1880,
+      "heard": "target"
+    },
+    {
+      "key": "24b7d400094c0898acbd",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "seat",
+      "foil": {
+        "category": "ih",
+        "word": "sit",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.597,
+      "bytes": 1383,
+      "heard": "unclear"
+    },
+    {
+      "key": "26212dc6e5890b941d8d",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "met",
+      "foil": {
+        "category": "ae",
+        "word": "mat",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.817,
+      "bytes": 1467,
+      "heard": "target"
+    },
+    {
+      "key": "2628fdd8c139184c5620",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tin",
+      "foil": {
+        "category": "th",
+        "word": "thin",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.796,
+      "bytes": 1379,
+      "heard": "target"
+    },
+    {
+      "key": "2683b3228602ff672960",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "steel",
+      "foil": {
+        "category": "ih",
+        "word": "still",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.617,
+      "bytes": 1349,
+      "heard": "target"
+    },
+    {
+      "key": "27c2e8b869301127cc49",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "heat",
+      "foil": {
+        "category": "ih",
+        "word": "hit",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.556,
+      "bytes": 1194,
+      "heard": "target"
+    },
+    {
+      "key": "28aca3c80abbefa50926",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "rich",
+      "foil": {
+        "category": "ee",
+        "word": "reach",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1335,
+      "heard": "target"
+    },
+    {
+      "key": "28b2ff06c325a358b3bc",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "save",
+      "foil": {
+        "category": "voiceless",
+        "word": "safe",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.676,
+      "bytes": 1560,
+      "heard": "target"
+    },
+    {
+      "key": "29b9a5a51ccde656e413",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "hit",
+      "foil": {
+        "category": "ee",
+        "word": "heat",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.786,
+      "bytes": 1424,
+      "heard": "target"
+    },
+    {
+      "key": "2a3332b6875ac1f48006",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "neat",
+      "foil": {
+        "category": "voiced",
+        "word": "need",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.636,
+      "bytes": 1442,
+      "heard": "target"
+    },
+    {
+      "key": "2a9698b8db77d1160445",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "pat",
+      "foil": {
+        "category": "e",
+        "word": "pet",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.796,
+      "bytes": 1426,
+      "heard": "target"
+    },
+    {
+      "key": "2ac642cc932e0609fa07",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "trek",
+      "foil": {
+        "category": "ae",
+        "word": "track",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.556,
+      "bytes": 1207,
+      "heard": "unclear"
+    },
+    {
+      "key": "2ae487f85c7229d0c6ca",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "threw",
+      "foil": {
+        "category": "t",
+        "word": "true",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.636,
+      "bytes": 1415,
+      "heard": "target"
+    },
+    {
+      "key": "2b056713caaf45b8bcb3",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tick",
+      "foil": {
+        "category": "th",
+        "word": "thick",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.496,
+      "bytes": 1115,
+      "heard": "target"
+    },
+    {
+      "key": "2b12fbac341636275048",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "chip",
+      "foil": {
+        "category": "ee",
+        "word": "cheap",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.556,
+      "bytes": 1283,
+      "heard": "unclear"
+    },
+    {
+      "key": "2c53f3fd5fde292a09ad",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thread",
+      "foil": {
+        "category": "t",
+        "word": "tread",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.766,
+      "bytes": 1733,
+      "heard": "target"
+    },
+    {
+      "key": "2cca62aa2f418f7cdc06",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "man",
+      "foil": {
+        "category": "e",
+        "word": "men",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.786,
+      "bytes": 1416,
+      "heard": "target"
+    },
+    {
+      "key": "2f257de4cadccacb4715",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "sleep",
+      "foil": {
+        "category": "ih",
+        "word": "slip",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1430,
+      "heard": "target"
+    },
+    {
+      "key": "3154595171eed3844524",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "seed",
+      "foil": {
+        "category": "voiceless",
+        "word": "seat",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1344,
+      "heard": "target"
+    },
+    {
+      "key": "315e0e792c4bdfed0a11",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "prize",
+      "foil": {
+        "category": "voiceless",
+        "word": "price",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.607,
+      "bytes": 1363,
+      "heard": "target"
+    },
+    {
+      "key": "31f4d404a996a66d3b11",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "led",
+      "foil": {
+        "category": "ae",
+        "word": "lad",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.926,
+      "bytes": 1843,
+      "heard": "target"
+    },
+    {
+      "key": "32fcebb775930149f816",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thought",
+      "foil": {
+        "category": "t",
+        "word": "taught",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.536,
+      "bytes": 1196,
+      "heard": "unclear"
+    },
+    {
+      "key": "33652a2cef716ed5acd4",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "back",
+      "foil": {
+        "category": "voiced",
+        "word": "bag",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.567,
+      "bytes": 1264,
+      "heard": "target"
+    },
+    {
+      "key": "33bca6cefbe2b3c1f17e",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "back",
+      "foil": {
+        "category": "voiced",
+        "word": "bag",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.587,
+      "bytes": 1316,
+      "heard": "target"
+    },
+    {
+      "key": "33f11d655921f65663f5",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "bit",
+      "foil": {
+        "category": "ee",
+        "word": "beat",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.796,
+      "bytes": 1474,
+      "heard": "target"
+    },
+    {
+      "key": "352e323701ad2ebd3b3c",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "feel",
+      "foil": {
+        "category": "ih",
+        "word": "fill",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.597,
+      "bytes": 1301,
+      "heard": "unclear"
+    },
+    {
+      "key": "358d59e47def3629211a",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "rich",
+      "foil": {
+        "category": "ee",
+        "word": "reach",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.636,
+      "bytes": 1489,
+      "heard": "target"
+    },
+    {
+      "key": "35fea19521d2d588e028",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "rise",
+      "foil": {
+        "category": "voiceless",
+        "word": "rice",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.646,
+      "bytes": 1469,
+      "heard": "target"
+    },
+    {
+      "key": "361f9a221e4d7fdf7d48",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "beg",
+      "foil": {
+        "category": "ae",
+        "word": "bag",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.817,
+      "bytes": 1478,
+      "heard": "target"
+    },
+    {
+      "key": "364dce69d9e0b8f8f6cc",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "ship",
+      "foil": {
+        "category": "ee",
+        "word": "sheep",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.546,
+      "bytes": 1279,
+      "heard": "target"
+    },
+    {
+      "key": "36683549fd90482fe393",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "raise",
+      "foil": {
+        "category": "voiceless",
+        "word": "race",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.617,
+      "bytes": 1338,
+      "heard": "target"
+    },
+    {
+      "key": "36b577bf52f7b587743b",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "sick",
+      "foil": {
+        "category": "ee",
+        "word": "seek",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.587,
+      "bytes": 1340,
+      "heard": "unclear"
+    },
+    {
+      "key": "378f78120f8368bf0680",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "hill",
+      "foil": {
+        "category": "ee",
+        "word": "heel",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.626,
+      "bytes": 1453,
+      "heard": "target"
+    },
+    {
+      "key": "3794784c383ca62ebca4",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "white",
+      "foil": {
+        "category": "voiced",
+        "word": "wide",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1299,
+      "heard": "target"
+    },
+    {
+      "key": "37d797f888ac312b29bb",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tin",
+      "foil": {
+        "category": "th",
+        "word": "thin",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.776,
+      "bytes": 1484,
+      "heard": "unclear"
+    },
+    {
+      "key": "3821f4db52383e03eea5",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "sand",
+      "foil": {
+        "category": "e",
+        "word": "send",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.617,
+      "bytes": 1345,
+      "heard": "target"
+    },
+    {
+      "key": "38575f35722b18f4044f",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "flash",
+      "foil": {
+        "category": "e",
+        "word": "flesh",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.697,
+      "bytes": 1609,
+      "heard": "unclear"
+    },
+    {
+      "key": "38638bc6b9c89289280d",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "bin",
+      "foil": {
+        "category": "ee",
+        "word": "bean",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.786,
+      "bytes": 1397,
+      "heard": "target"
+    },
+    {
+      "key": "395344287fc4ac96b47c",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "save",
+      "foil": {
+        "category": "voiceless",
+        "word": "safe",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.656,
+      "bytes": 1488,
+      "heard": "target"
+    },
+    {
+      "key": "3be0b63daa8ffeb9cab3",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "leap",
+      "foil": {
+        "category": "ih",
+        "word": "lip",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.587,
+      "bytes": 1266,
+      "heard": "target"
+    },
+    {
+      "key": "3d1dbfad6a41a08fc801",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tin",
+      "foil": {
+        "category": "th",
+        "word": "thin",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.857,
+      "bytes": 1669,
+      "heard": "unclear"
+    },
+    {
+      "key": "3d29239c6df19f36caab",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "white",
+      "foil": {
+        "category": "voiced",
+        "word": "wide",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.577,
+      "bytes": 1322,
+      "heard": "target"
+    },
+    {
+      "key": "3e01a52b69af8da2fd57",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "men",
+      "foil": {
+        "category": "ae",
+        "word": "man",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.776,
+      "bytes": 1482,
+      "heard": "target"
+    },
+    {
+      "key": "403141005bdbaab08a99",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "bed",
+      "foil": {
+        "category": "voiceless",
+        "word": "bet",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.697,
+      "bytes": 1355,
+      "heard": "unclear"
+    },
+    {
+      "key": "403141005bdbaab08a99",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "bed",
+      "foil": {
+        "category": "ae",
+        "word": "bad",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.697,
+      "bytes": 1355,
+      "heard": "unclear"
+    },
+    {
+      "key": "4031afb603b3a535e081",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thrust",
+      "foil": {
+        "category": "t",
+        "word": "trust",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.597,
+      "bytes": 1312,
+      "heard": "target"
+    },
+    {
+      "key": "406667025d09826b9bae",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "man",
+      "foil": {
+        "category": "e",
+        "word": "men",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.886,
+      "bytes": 1756,
+      "heard": "target"
+    },
+    {
+      "key": "40ee2dcde18560e48b09",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "leave",
+      "foil": {
+        "category": "voiceless",
+        "word": "leaf",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.636,
+      "bytes": 1436,
+      "heard": "target"
+    },
+    {
+      "key": "4154467156aa025a45a4",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "build",
+      "foil": {
+        "category": "voiceless",
+        "word": "built",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.567,
+      "bytes": 1253,
+      "heard": "target"
+    },
+    {
+      "key": "424d8d3bd1da8b727ffa",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "side",
+      "foil": {
+        "category": "voiceless",
+        "word": "sight",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.646,
+      "bytes": 1508,
+      "heard": "target"
+    },
+    {
+      "key": "4281ac81af98765dc3da",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "wrote",
+      "foil": {
+        "category": "voiced",
+        "word": "road",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1318,
+      "heard": "target"
+    },
+    {
+      "key": "42cbafd81ece45040e94",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "mess",
+      "foil": {
+        "category": "ae",
+        "word": "mass",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.636,
+      "bytes": 1488,
+      "heard": "target"
+    },
+    {
+      "key": "4435721ffd789da1708c",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "led",
+      "foil": {
+        "category": "ae",
+        "word": "lad",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.806,
+      "bytes": 1533,
+      "heard": "target"
+    },
+    {
+      "key": "4480776dc46e3fce6686",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "trust",
+      "foil": {
+        "category": "th",
+        "word": "thrust",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.597,
+      "bytes": 1281,
+      "heard": "target"
+    },
+    {
+      "key": "45942b27de44fe7c1463",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tick",
+      "foil": {
+        "category": "th",
+        "word": "thick",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.567,
+      "bytes": 1273,
+      "heard": "unclear"
+    },
+    {
+      "key": "4664f3cd50b6a5f9f67d",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "deep",
+      "foil": {
+        "category": "ih",
+        "word": "dip",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1298,
+      "heard": "unclear"
+    },
+    {
+      "key": "4686481c679a1cf41547",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "slip",
+      "foil": {
+        "category": "ee",
+        "word": "sleep",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.597,
+      "bytes": 1379,
+      "heard": "unclear"
+    },
+    {
+      "key": "490848d72f5ed9c0aefb",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "seek",
+      "foil": {
+        "category": "ih",
+        "word": "sick",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.567,
+      "bytes": 1266,
+      "heard": "unclear"
+    },
+    {
+      "key": "494a63e840e2a369c69f",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "sheep",
+      "foil": {
+        "category": "ih",
+        "word": "ship",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.617,
+      "bytes": 1316,
+      "heard": "unclear"
+    },
+    {
+      "key": "496c505b77b8e163a154",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "taught",
+      "foil": {
+        "category": "th",
+        "word": "thought",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.587,
+      "bytes": 1294,
+      "heard": "unclear"
+    },
+    {
+      "key": "4973503aed852de73a28",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "torn",
+      "foil": {
+        "category": "th",
+        "word": "thorn",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1332,
+      "heard": "target"
+    },
+    {
+      "key": "497682400108b659da83",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "heel",
+      "foil": {
+        "category": "ih",
+        "word": "hill",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1284,
+      "heard": "target"
+    },
+    {
+      "key": "49e9703dba9bba9481d0",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "seat",
+      "foil": {
+        "category": "ih",
+        "word": "sit",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.577,
+      "bytes": 1246,
+      "heard": "unclear"
+    },
+    {
+      "key": "4c0c1e8a9079c99b2fa9",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "mess",
+      "foil": {
+        "category": "ae",
+        "word": "mass",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1397,
+      "heard": "target"
+    },
+    {
+      "key": "4c8c8845a7484c2cc27c",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "bet",
+      "foil": {
+        "category": "voiced",
+        "word": "bed",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.786,
+      "bytes": 1493,
+      "heard": "unclear"
+    },
+    {
+      "key": "4d746ad68084a433d6d9",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "men",
+      "foil": {
+        "category": "ae",
+        "word": "man",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.827,
+      "bytes": 1507,
+      "heard": "target"
+    },
+    {
+      "key": "4d777e15d8448b9b246c",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "cattle",
+      "foil": {
+        "category": "e",
+        "word": "kettle",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.656,
+      "bytes": 1455,
+      "heard": "target"
+    },
+    {
+      "key": "4ddfa21ab51cbc371962",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "bet",
+      "foil": {
+        "category": "voiced",
+        "word": "bed",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.776,
+      "bytes": 1411,
+      "heard": "unclear"
+    },
+    {
+      "key": "4f099122a667ef3a1bfe",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "send",
+      "foil": {
+        "category": "ae",
+        "word": "sand",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.646,
+      "bytes": 1508,
+      "heard": "target"
+    },
+    {
+      "key": "4f7c5c6402e1619b7309",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "chip",
+      "foil": {
+        "category": "ee",
+        "word": "cheap",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.681,
+      "bytes": 1588,
+      "heard": "unclear"
+    },
+    {
+      "key": "4faa7fb27a4d0a1e88a2",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thick",
+      "foil": {
+        "category": "t",
+        "word": "tick",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.546,
+      "bytes": 1175,
+      "heard": "target"
+    },
+    {
+      "key": "502ac7b77c89027d2fb6",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "sit",
+      "foil": {
+        "category": "ee",
+        "word": "seat",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.776,
+      "bytes": 1424,
+      "heard": "target"
+    },
+    {
+      "key": "5100fcfb86ce860a93c8",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "leaf",
+      "foil": {
+        "category": "voiced",
+        "word": "leave",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.607,
+      "bytes": 1446,
+      "heard": "target"
+    },
+    {
+      "key": "51684fd339d5058462bf",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "road",
+      "foil": {
+        "category": "voiceless",
+        "word": "wrote",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.686,
+      "bytes": 1603,
+      "heard": "target"
+    },
+    {
+      "key": "51944939974426f475f1",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tread",
+      "foil": {
+        "category": "th",
+        "word": "thread",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.556,
+      "bytes": 1279,
+      "heard": "unclear"
+    },
+    {
+      "key": "51e07ce7f8927eefdf8f",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "need",
+      "foil": {
+        "category": "voiceless",
+        "word": "neat",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.656,
+      "bytes": 1538,
+      "heard": "target"
+    },
+    {
+      "key": "5224f3440ef15699ad5e",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "bean",
+      "foil": {
+        "category": "ih",
+        "word": "bin",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.577,
+      "bytes": 1262,
+      "heard": "target"
+    },
+    {
+      "key": "54273ffa14edc1582aad",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tin",
+      "foil": {
+        "category": "th",
+        "word": "thin",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.817,
+      "bytes": 1512,
+      "heard": "unclear"
+    },
+    {
+      "key": "54e75800589338d0857c",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "neat",
+      "foil": {
+        "category": "voiced",
+        "word": "need",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.707,
+      "bytes": 1598,
+      "heard": "unclear"
+    },
+    {
+      "key": "54ec367e804ec16ebff3",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thin",
+      "foil": {
+        "category": "t",
+        "word": "tin",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.626,
+      "bytes": 1470,
+      "heard": "target"
+    },
+    {
+      "key": "56b188edeaff4303c998",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "built",
+      "foil": {
+        "category": "voiced",
+        "word": "build",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1317,
+      "heard": "target"
+    },
+    {
+      "key": "58e66f273ea3c9dd6107",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "men",
+      "foil": {
+        "category": "ae",
+        "word": "man",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.827,
+      "bytes": 1536,
+      "heard": "target"
+    },
+    {
+      "key": "592f0462bada91559f60",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "sight",
+      "foil": {
+        "category": "voiced",
+        "word": "side",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.556,
+      "bytes": 1245,
+      "heard": "target"
+    },
+    {
+      "key": "5ad38dfe4f14a23ff4f3",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "met",
+      "foil": {
+        "category": "ae",
+        "word": "mat",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.776,
+      "bytes": 1453,
+      "heard": "unclear"
+    },
+    {
+      "key": "5ae7fb4cfeb6d92900da",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "eyes",
+      "foil": {
+        "category": "voiceless",
+        "word": "ice",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1287,
+      "heard": "target"
+    },
+    {
+      "key": "5af86d9ef49ed17ea7d4",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "flesh",
+      "foil": {
+        "category": "ae",
+        "word": "flash",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.676,
+      "bytes": 1556,
+      "heard": "unclear"
+    },
+    {
+      "key": "5b44d30683c7a855d806",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "dad",
+      "foil": {
+        "category": "e",
+        "word": "dead",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.796,
+      "bytes": 1426,
+      "heard": "target"
+    },
+    {
+      "key": "5de82a938f6f2c2567bd",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "sight",
+      "foil": {
+        "category": "voiced",
+        "word": "side",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1284,
+      "heard": "target"
+    },
+    {
+      "key": "5f7d9888a30aaca01755",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "safe",
+      "foil": {
+        "category": "voiced",
+        "word": "save",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.567,
+      "bytes": 1208,
+      "heard": "target"
+    },
+    {
+      "key": "60d79b6687fee9ffc1a8",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thin",
+      "foil": {
+        "category": "t",
+        "word": "tin",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1263,
+      "heard": "target"
+    },
+    {
+      "key": "618a5881d9274847a333",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "three",
+      "foil": {
+        "category": "t",
+        "word": "tree",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.676,
+      "bytes": 1565,
+      "heard": "target"
+    },
+    {
+      "key": "61eb71933e6585c69767",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tree",
+      "foil": {
+        "category": "th",
+        "word": "three",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.646,
+      "bytes": 1507,
+      "heard": "target"
+    },
+    {
+      "key": "620e950a70fafa214b33",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "side",
+      "foil": {
+        "category": "voiceless",
+        "word": "sight",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1352,
+      "heard": "target"
+    },
+    {
+      "key": "627f5d45351afe03d606",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "steel",
+      "foil": {
+        "category": "ih",
+        "word": "still",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.707,
+      "bytes": 1548,
+      "heard": "unclear"
+    },
+    {
+      "key": "628b88bffed1c1a48229",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thigh",
+      "foil": {
+        "category": "t",
+        "word": "tie",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.526,
+      "bytes": 1224,
+      "heard": "unclear"
+    },
+    {
+      "key": "63523df5bda0121ecfc8",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "save",
+      "foil": {
+        "category": "voiceless",
+        "word": "safe",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.587,
+      "bytes": 1252,
+      "heard": "target"
+    },
+    {
+      "key": "641d212756b419389258",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "dead",
+      "foil": {
+        "category": "ae",
+        "word": "dad",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.496,
+      "bytes": 1116,
+      "heard": "target"
+    },
+    {
+      "key": "642d5efa66ae02ccba5c",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tree",
+      "foil": {
+        "category": "th",
+        "word": "three",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.607,
+      "bytes": 1333,
+      "heard": "target"
+    },
+    {
+      "key": "64a5be23e183b4ceb932",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "men",
+      "foil": {
+        "category": "ae",
+        "word": "man",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.886,
+      "bytes": 1748,
+      "heard": "target"
+    },
+    {
+      "key": "66d382dcf176f7c33334",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "true",
+      "foil": {
+        "category": "th",
+        "word": "threw",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1378,
+      "heard": "target"
+    },
+    {
+      "key": "6706221029f7e5df0cf3",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "leap",
+      "foil": {
+        "category": "ih",
+        "word": "lip",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.536,
+      "bytes": 1201,
+      "heard": "target"
+    },
+    {
+      "key": "68f9a3f2f7b1b23a6155",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thick",
+      "foil": {
+        "category": "t",
+        "word": "tick",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1352,
+      "heard": "target"
+    },
+    {
+      "key": "690f7d2fb1e6e36e23d3",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "guess",
+      "foil": {
+        "category": "ae",
+        "word": "gas",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.646,
+      "bytes": 1403,
+      "heard": "target"
+    },
+    {
+      "key": "693420d017aadf95a9e2",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "mat",
+      "foil": {
+        "category": "e",
+        "word": "met",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.796,
+      "bytes": 1484,
+      "heard": "unclear"
+    },
+    {
+      "key": "697554c3a61ba0bd1a37",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "hill",
+      "foil": {
+        "category": "ee",
+        "word": "heel",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.546,
+      "bytes": 1301,
+      "heard": "target"
+    },
+    {
+      "key": "6988ec79c3e0b35873ce",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "sad",
+      "foil": {
+        "category": "e",
+        "word": "said",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.796,
+      "bytes": 1428,
+      "heard": "unclear"
+    },
+    {
+      "key": "6bcccdba8d8438b1a98e",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "trust",
+      "foil": {
+        "category": "th",
+        "word": "thrust",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.617,
+      "bytes": 1403,
+      "heard": "target"
+    },
+    {
+      "key": "6bd8be68e9c63dd77c4f",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "taught",
+      "foil": {
+        "category": "th",
+        "word": "thought",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.567,
+      "bytes": 1261,
+      "heard": "unclear"
+    },
+    {
+      "key": "6c72f08ddc9ac80a156e",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "theme",
+      "foil": {
+        "category": "t",
+        "word": "team",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.567,
+      "bytes": 1245,
+      "heard": "unclear"
+    },
+    {
+      "key": "6e0fe931837c46a5ef60",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "kettle",
+      "foil": {
+        "category": "ae",
+        "word": "cattle",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.617,
+      "bytes": 1395,
+      "heard": "target"
+    },
+    {
+      "key": "6f11caf78e2230aa1825",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "sat",
+      "foil": {
+        "category": "e",
+        "word": "set",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.806,
+      "bytes": 1477,
+      "heard": "unclear"
+    },
+    {
+      "key": "6f92eb334a99817f3877",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tread",
+      "foil": {
+        "category": "th",
+        "word": "thread",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.506,
+      "bytes": 1189,
+      "heard": "target"
+    },
+    {
+      "key": "7129f3f89bc5d3ebf8b4",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "heat",
+      "foil": {
+        "category": "ih",
+        "word": "hit",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.631,
+      "bytes": 1500,
+      "heard": "unclear"
+    },
+    {
+      "key": "720c62e475c5c5a9edd6",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "slip",
+      "foil": {
+        "category": "ee",
+        "word": "sleep",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.556,
+      "bytes": 1219,
+      "heard": "target"
+    },
+    {
+      "key": "7274778727373ac337fc",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "peak",
+      "foil": {
+        "category": "ih",
+        "word": "pick",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1313,
+      "heard": "unclear"
+    },
+    {
+      "key": "7334df39e52547a36c5d",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "pick",
+      "foil": {
+        "category": "ee",
+        "word": "peak",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.526,
+      "bytes": 1182,
+      "heard": "target"
+    },
+    {
+      "key": "759db8fb0027f84466b5",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "lad",
+      "foil": {
+        "category": "e",
+        "word": "led",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.936,
+      "bytes": 1878,
+      "heard": "target"
+    },
+    {
+      "key": "75e4c94623ee5e36fc9c",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "rice",
+      "foil": {
+        "category": "voiced",
+        "word": "rise",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.666,
+      "bytes": 1470,
+      "heard": "target"
+    },
+    {
+      "key": "761b9396d73e31726898",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "hit",
+      "foil": {
+        "category": "ee",
+        "word": "heat",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.872,
+      "bytes": 1704,
+      "heard": "unclear"
+    },
+    {
+      "key": "762b3c6786937c1574a1",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "bit",
+      "foil": {
+        "category": "ee",
+        "word": "beat",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.806,
+      "bytes": 1460,
+      "heard": "target"
+    },
+    {
+      "key": "76eed8ca8224ac6a6b4a",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "fill",
+      "foil": {
+        "category": "ee",
+        "word": "feel",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1347,
+      "heard": "target"
+    },
+    {
+      "key": "7704ed26a4db25778022",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thick",
+      "foil": {
+        "category": "t",
+        "word": "tick",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1325,
+      "heard": "unclear"
+    },
+    {
+      "key": "7a914063150815fd88d6",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "rice",
+      "foil": {
+        "category": "voiced",
+        "word": "rise",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1369,
+      "heard": "target"
+    },
+    {
+      "key": "7ca0471468decfa6cf90",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "dip",
+      "foil": {
+        "category": "ee",
+        "word": "deep",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.737,
+      "bytes": 1328,
+      "heard": "unclear"
+    },
+    {
+      "key": "7d170b43d1084604dbe6",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "sleep",
+      "foil": {
+        "category": "ih",
+        "word": "slip",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.697,
+      "bytes": 1595,
+      "heard": "target"
+    },
+    {
+      "key": "7d6841dc1529e555187e",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "hill",
+      "foil": {
+        "category": "ee",
+        "word": "heel",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.587,
+      "bytes": 1309,
+      "heard": "target"
+    },
+    {
+      "key": "7dd08c7924f70d55ce06",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tank",
+      "foil": {
+        "category": "th",
+        "word": "thank",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.617,
+      "bytes": 1489,
+      "heard": "unclear"
+    },
+    {
+      "key": "7f76e58e52596d9f48fa",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "wide",
+      "foil": {
+        "category": "voiceless",
+        "word": "white",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.567,
+      "bytes": 1365,
+      "heard": "target"
+    },
+    {
+      "key": "80927741edf934a2fc2f",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "bean",
+      "foil": {
+        "category": "ih",
+        "word": "bin",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.577,
+      "bytes": 1307,
+      "heard": "unclear"
+    },
+    {
+      "key": "80a6a9e55b02f460b3e5",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tank",
+      "foil": {
+        "category": "th",
+        "word": "thank",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.666,
+      "bytes": 1457,
+      "heard": "target"
+    },
+    {
+      "key": "8163f403fe14ca2dff99",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "seat",
+      "foil": {
+        "category": "ih",
+        "word": "sit",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.577,
+      "bytes": 1283,
+      "heard": "unclear"
+    },
+    {
+      "key": "839a22af8e746896bad6",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "price",
+      "foil": {
+        "category": "voiced",
+        "word": "prize",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1440,
+      "heard": "target"
+    },
+    {
+      "key": "84066ecbc5a16b69a279",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "peas",
+      "foil": {
+        "category": "voiceless",
+        "word": "peace",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1309,
+      "heard": "target"
+    },
+    {
+      "key": "842149717e61a4625e91",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thank",
+      "foil": {
+        "category": "t",
+        "word": "tank",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.671,
+      "bytes": 1610,
+      "heard": "unclear"
+    },
+    {
+      "key": "869cf0f1d0dc6913abf5",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "chip",
+      "foil": {
+        "category": "ee",
+        "word": "cheap",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.506,
+      "bytes": 1177,
+      "heard": "unclear"
+    },
+    {
+      "key": "87a690c01e8543f58437",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "cattle",
+      "foil": {
+        "category": "e",
+        "word": "kettle",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.666,
+      "bytes": 1488,
+      "heard": "target"
+    },
+    {
+      "key": "8845b88eceb055934a55",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "lip",
+      "foil": {
+        "category": "ee",
+        "word": "leap",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.766,
+      "bytes": 1432,
+      "heard": "target"
+    },
+    {
+      "key": "88e379b7fa3abf3a9ae3",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "bed",
+      "foil": {
+        "category": "voiceless",
+        "word": "bet",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.697,
+      "bytes": 1301,
+      "heard": "unclear"
+    },
+    {
+      "key": "891e3e6b26903da8f363",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "guess",
+      "foil": {
+        "category": "ae",
+        "word": "gas",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.577,
+      "bytes": 1254,
+      "heard": "target"
+    },
+    {
+      "key": "8999b1c535f2b7b2bf3b",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "road",
+      "foil": {
+        "category": "voiceless",
+        "word": "wrote",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.727,
+      "bytes": 1718,
+      "heard": "target"
+    },
+    {
+      "key": "89ca3e2d51763ee567d4",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "seat",
+      "foil": {
+        "category": "voiced",
+        "word": "seed",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.651,
+      "bytes": 1533,
+      "heard": "unclear"
+    },
+    {
+      "key": "89f10a65b5a51508b4da",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "seat",
+      "foil": {
+        "category": "ih",
+        "word": "sit",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.567,
+      "bytes": 1294,
+      "heard": "target"
+    },
+    {
+      "key": "8a07a52c29b7243e0698",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "prize",
+      "foil": {
+        "category": "voiceless",
+        "word": "price",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.676,
+      "bytes": 1541,
+      "heard": "target"
+    },
+    {
+      "key": "8a27e822d52625f3d02e",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "need",
+      "foil": {
+        "category": "voiceless",
+        "word": "neat",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.717,
+      "bytes": 1667,
+      "heard": "unclear"
+    },
+    {
+      "key": "8a712b04a56b05db4747",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "leave",
+      "foil": {
+        "category": "voiceless",
+        "word": "leaf",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.666,
+      "bytes": 1582,
+      "heard": "target"
+    },
+    {
+      "key": "8bc79e571ce8b9e831ec",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "bat",
+      "foil": {
+        "category": "e",
+        "word": "bet",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.756,
+      "bytes": 1501,
+      "heard": "target"
+    },
+    {
+      "key": "8c0a3e1cad386eebd824",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "sit",
+      "foil": {
+        "category": "ee",
+        "word": "seat",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.776,
+      "bytes": 1423,
+      "heard": "unclear"
+    },
+    {
+      "key": "8e58d9c7502358d3db5b",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "bag",
+      "foil": {
+        "category": "voiceless",
+        "word": "back",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.857,
+      "bytes": 1550,
+      "heard": "target"
+    },
+    {
+      "key": "8e58d9c7502358d3db5b",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "bag",
+      "foil": {
+        "category": "e",
+        "word": "beg",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.857,
+      "bytes": 1550,
+      "heard": "target"
+    },
+    {
+      "key": "90e35ad36bebf902c25a",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "theme",
+      "foil": {
+        "category": "t",
+        "word": "team",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1347,
+      "heard": "unclear"
+    },
+    {
+      "key": "91da2aef1a63b63c67c4",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thank",
+      "foil": {
+        "category": "t",
+        "word": "tank",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.526,
+      "bytes": 1231,
+      "heard": "unclear"
+    },
+    {
+      "key": "933da3736986880af653",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "heat",
+      "foil": {
+        "category": "ih",
+        "word": "hit",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.617,
+      "bytes": 1362,
+      "heard": "target"
+    },
+    {
+      "key": "93626ed62d81f368c5f9",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "guess",
+      "foil": {
+        "category": "ae",
+        "word": "gas",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1385,
+      "heard": "target"
+    },
+    {
+      "key": "938c1e783ceaf791c5ec",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tread",
+      "foil": {
+        "category": "th",
+        "word": "thread",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.496,
+      "bytes": 1111,
+      "heard": "unclear"
+    },
+    {
+      "key": "93964beaa1836900a8a1",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tick",
+      "foil": {
+        "category": "th",
+        "word": "thick",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.526,
+      "bytes": 1161,
+      "heard": "unclear"
+    },
+    {
+      "key": "93ac61816c32f796f6e9",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thin",
+      "foil": {
+        "category": "t",
+        "word": "tin",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.486,
+      "bytes": 1067,
+      "heard": "target"
+    },
+    {
+      "key": "9586db118abfc7e0b038",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "sheep",
+      "foil": {
+        "category": "ih",
+        "word": "ship",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.646,
+      "bytes": 1519,
+      "heard": "target"
+    },
+    {
+      "key": "95cf09b31e4ee4c8d308",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thought",
+      "foil": {
+        "category": "t",
+        "word": "taught",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.516,
+      "bytes": 1171,
+      "heard": "target"
+    },
+    {
+      "key": "968ca04a1518eb1f896a",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "sheep",
+      "foil": {
+        "category": "ih",
+        "word": "ship",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1406,
+      "heard": "target"
+    },
+    {
+      "key": "9734ad708921bacafeb0",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "set",
+      "foil": {
+        "category": "ae",
+        "word": "sat",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.872,
+      "bytes": 1703,
+      "heard": "unclear"
+    },
+    {
+      "key": "991514776465f9d4200e",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "bag",
+      "foil": {
+        "category": "voiceless",
+        "word": "back",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.837,
+      "bytes": 1533,
+      "heard": "target"
+    },
+    {
+      "key": "991514776465f9d4200e",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "bag",
+      "foil": {
+        "category": "e",
+        "word": "beg",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.837,
+      "bytes": 1533,
+      "heard": "target"
+    },
+    {
+      "key": "991954706c5f5cb5fb73",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "mass",
+      "foil": {
+        "category": "e",
+        "word": "mess",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.636,
+      "bytes": 1423,
+      "heard": "target"
+    },
+    {
+      "key": "99a98967564b56955d76",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "pat",
+      "foil": {
+        "category": "e",
+        "word": "pet",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.806,
+      "bytes": 1488,
+      "heard": "unclear"
+    },
+    {
+      "key": "9a27a5180e04ce30bfde",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "wrote",
+      "foil": {
+        "category": "voiced",
+        "word": "road",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.717,
+      "bytes": 1673,
+      "heard": "target"
+    },
+    {
+      "key": "9a500ff54f96358f3f58",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "set",
+      "foil": {
+        "category": "ae",
+        "word": "sat",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.717,
+      "bytes": 1282,
+      "heard": "unclear"
+    },
+    {
+      "key": "9b552f08a7b5804751ca",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "still",
+      "foil": {
+        "category": "ee",
+        "word": "steel",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.747,
+      "bytes": 1703,
+      "heard": "target"
+    },
+    {
+      "key": "9c7b3772ec7aa0fc5617",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "need",
+      "foil": {
+        "category": "voiceless",
+        "word": "neat",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.587,
+      "bytes": 1336,
+      "heard": "unclear"
+    },
+    {
+      "key": "9d939d924cbe0ad9a8f9",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "bit",
+      "foil": {
+        "category": "ee",
+        "word": "beat",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.881,
+      "bytes": 1728,
+      "heard": "unclear"
+    },
+    {
+      "key": "9ddd177e8deeeabf7fff",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "said",
+      "foil": {
+        "category": "ae",
+        "word": "sad",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.546,
+      "bytes": 1246,
+      "heard": "target"
+    },
+    {
+      "key": "9e7505086d156d049b44",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "leave",
+      "foil": {
+        "category": "voiceless",
+        "word": "leaf",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1431,
+      "heard": "target"
+    },
+    {
+      "key": "9ecfb14093782263db2b",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "gas",
+      "foil": {
+        "category": "e",
+        "word": "guess",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.857,
+      "bytes": 1633,
+      "heard": "target"
+    },
+    {
+      "key": "9ef215bc8895c2c556c9",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "sit",
+      "foil": {
+        "category": "ee",
+        "word": "seat",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.827,
+      "bytes": 1472,
+      "heard": "unclear"
+    },
+    {
+      "key": "9f198a3f078fda3ce9d7",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "team",
+      "foil": {
+        "category": "th",
+        "word": "theme",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.607,
+      "bytes": 1356,
+      "heard": "target"
+    },
+    {
+      "key": "a10c1cf85994d468f2ff",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thread",
+      "foil": {
+        "category": "t",
+        "word": "tread",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.727,
+      "bytes": 1682,
+      "heard": "target"
+    },
+    {
+      "key": "a288949babed6144ca0e",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "mill",
+      "foil": {
+        "category": "ee",
+        "word": "meal",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.506,
+      "bytes": 1175,
+      "heard": "unclear"
+    },
+    {
+      "key": "a2ce12d5f7a341110a7b",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "man",
+      "foil": {
+        "category": "e",
+        "word": "men",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.827,
+      "bytes": 1559,
+      "heard": "target"
+    },
+    {
+      "key": "a3a515fdbcb75a2d68f9",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "three",
+      "foil": {
+        "category": "t",
+        "word": "tree",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1345,
+      "heard": "target"
+    },
+    {
+      "key": "a4cf0ad3f7d1b22f8bd5",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thin",
+      "foil": {
+        "category": "t",
+        "word": "tin",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.567,
+      "bytes": 1335,
+      "heard": "target"
+    },
+    {
+      "key": "a5b05db048dbb1657dd4",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thrill",
+      "foil": {
+        "category": "t",
+        "word": "trill",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1388,
+      "heard": "target"
+    },
+    {
+      "key": "a5c948ead3a6760c2550",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "threw",
+      "foil": {
+        "category": "t",
+        "word": "true",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1406,
+      "heard": "target"
+    },
+    {
+      "key": "a604e37ab6dd5526fa01",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "bat",
+      "foil": {
+        "category": "e",
+        "word": "bet",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.786,
+      "bytes": 1410,
+      "heard": "target"
+    },
+    {
+      "key": "a6ff5a982a1440a3b81b",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tank",
+      "foil": {
+        "category": "th",
+        "word": "thank",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.577,
+      "bytes": 1321,
+      "heard": "target"
+    },
+    {
+      "key": "a79dec24a4f76102f431",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thread",
+      "foil": {
+        "category": "t",
+        "word": "tread",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.636,
+      "bytes": 1435,
+      "heard": "target"
+    },
+    {
+      "key": "a8bb9a6af88e8f0da62e",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thread",
+      "foil": {
+        "category": "t",
+        "word": "tread",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1373,
+      "heard": "target"
+    },
+    {
+      "key": "a9963ee71d30e0b2ab17",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tree",
+      "foil": {
+        "category": "th",
+        "word": "three",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.567,
+      "bytes": 1320,
+      "heard": "target"
+    },
+    {
+      "key": "aa00958e13c9b55cc26b",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "ice",
+      "foil": {
+        "category": "voiced",
+        "word": "eyes",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.827,
+      "bytes": 1482,
+      "heard": "target"
+    },
+    {
+      "key": "aa6a154639b850f1a4aa",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "seat",
+      "foil": {
+        "category": "voiced",
+        "word": "seed",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1322,
+      "heard": "unclear"
+    },
+    {
+      "key": "ad181a1affe173a95ab2",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "hit",
+      "foil": {
+        "category": "ee",
+        "word": "heat",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.817,
+      "bytes": 1485,
+      "heard": "target"
+    },
+    {
+      "key": "aeaed45db393d1496c5d",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "bed",
+      "foil": {
+        "category": "voiceless",
+        "word": "bet",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1213,
+      "heard": "unclear"
+    },
+    {
+      "key": "aeaed45db393d1496c5d",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "bed",
+      "foil": {
+        "category": "ae",
+        "word": "bad",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1213,
+      "heard": "unclear"
+    },
+    {
+      "key": "af91e72320ffc988e5c8",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "seek",
+      "foil": {
+        "category": "ih",
+        "word": "sick",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.617,
+      "bytes": 1363,
+      "heard": "unclear"
+    },
+    {
+      "key": "b030c4731930fdf26fb6",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "track",
+      "foil": {
+        "category": "e",
+        "word": "trek",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1284,
+      "heard": "unclear"
+    },
+    {
+      "key": "b0c08415fa97e9ab0cb4",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "sight",
+      "foil": {
+        "category": "voiced",
+        "word": "side",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.546,
+      "bytes": 1253,
+      "heard": "unclear"
+    },
+    {
+      "key": "b164fc68bac3c874ffcb",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "seat",
+      "foil": {
+        "category": "voiced",
+        "word": "seed",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1293,
+      "heard": "unclear"
+    },
+    {
+      "key": "b2e02f301860281d5cdd",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "cheap",
+      "foil": {
+        "category": "ih",
+        "word": "chip",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1351,
+      "heard": "target"
+    },
+    {
+      "key": "b300133f9720d83b5562",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "three",
+      "foil": {
+        "category": "t",
+        "word": "tree",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.577,
+      "bytes": 1304,
+      "heard": "target"
+    },
+    {
+      "key": "b38dd56cb447ad940565",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "bad",
+      "foil": {
+        "category": "e",
+        "word": "bed",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.817,
+      "bytes": 1475,
+      "heard": "target"
+    },
+    {
+      "key": "b4eb4eac404405a349c9",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "ship",
+      "foil": {
+        "category": "ee",
+        "word": "sheep",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.567,
+      "bytes": 1313,
+      "heard": "unclear"
+    },
+    {
+      "key": "b579363fcdcb24a341de",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "taught",
+      "foil": {
+        "category": "th",
+        "word": "thought",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.567,
+      "bytes": 1243,
+      "heard": "unclear"
+    },
+    {
+      "key": "b5a2427d52aaa1e3209e",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "trek",
+      "foil": {
+        "category": "ae",
+        "word": "track",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.676,
+      "bytes": 1543,
+      "heard": "unclear"
+    },
+    {
+      "key": "b881e665d4d1054837eb",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "wide",
+      "foil": {
+        "category": "voiceless",
+        "word": "white",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1343,
+      "heard": "target"
+    },
+    {
+      "key": "b97a743638df118ee639",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "reach",
+      "foil": {
+        "category": "ih",
+        "word": "rich",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.656,
+      "bytes": 1515,
+      "heard": "target"
+    },
+    {
+      "key": "b99fca636613ecd01438",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "heel",
+      "foil": {
+        "category": "ih",
+        "word": "hill",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.636,
+      "bytes": 1492,
+      "heard": "target"
+    },
+    {
+      "key": "bad355b9154f2a7b46a2",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thick",
+      "foil": {
+        "category": "t",
+        "word": "tick",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.561,
+      "bytes": 1366,
+      "heard": "unclear"
+    },
+    {
+      "key": "bc60bc74ea8f31e13499",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "taught",
+      "foil": {
+        "category": "th",
+        "word": "thought",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.546,
+      "bytes": 1264,
+      "heard": "target"
+    },
+    {
+      "key": "c10894ceff38b6783799",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "sad",
+      "foil": {
+        "category": "e",
+        "word": "said",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.827,
+      "bytes": 1527,
+      "heard": "target"
+    },
+    {
+      "key": "c20798d754de06335c82",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "bet",
+      "foil": {
+        "category": "voiced",
+        "word": "bed",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.827,
+      "bytes": 1568,
+      "heard": "target"
+    },
+    {
+      "key": "c35070e51e00773c8e16",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "seed",
+      "foil": {
+        "category": "voiceless",
+        "word": "seat",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1374,
+      "heard": "unclear"
+    },
+    {
+      "key": "c4bda013ce51fb68c53a",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "bed",
+      "foil": {
+        "category": "voiceless",
+        "word": "bet",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1039,
+      "heard": "unclear"
+    },
+    {
+      "key": "c52fd782793de1df03e4",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "leaf",
+      "foil": {
+        "category": "voiced",
+        "word": "leave",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1332,
+      "heard": "target"
+    },
+    {
+      "key": "c5689e474b3678db38ac",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "road",
+      "foil": {
+        "category": "voiceless",
+        "word": "wrote",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.607,
+      "bytes": 1378,
+      "heard": "target"
+    },
+    {
+      "key": "c5a7f77c9ba7e27a79b5",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tread",
+      "foil": {
+        "category": "th",
+        "word": "thread",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.617,
+      "bytes": 1449,
+      "heard": "unclear"
+    },
+    {
+      "key": "c726e1b69a8b655ea60d",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "leap",
+      "foil": {
+        "category": "ih",
+        "word": "lip",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1289,
+      "heard": "target"
+    },
+    {
+      "key": "c8094288ec09da3eed7f",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "bag",
+      "foil": {
+        "category": "voiceless",
+        "word": "back",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.806,
+      "bytes": 1548,
+      "heard": "target"
+    },
+    {
+      "key": "c8475213440eeada831d",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "bin",
+      "foil": {
+        "category": "ee",
+        "word": "bean",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.727,
+      "bytes": 1326,
+      "heard": "unclear"
+    },
+    {
+      "key": "c8fc43eaf88f68930705",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "rich",
+      "foil": {
+        "category": "ee",
+        "word": "reach",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.827,
+      "bytes": 1831,
+      "heard": "unclear"
+    },
+    {
+      "key": "caed98974019357df02c",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "ship",
+      "foil": {
+        "category": "ee",
+        "word": "sheep",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.516,
+      "bytes": 1140,
+      "heard": "unclear"
+    },
+    {
+      "key": "ccf22fc75252198b050a",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "sand",
+      "foil": {
+        "category": "e",
+        "word": "send",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.676,
+      "bytes": 1568,
+      "heard": "target"
+    },
+    {
+      "key": "ce021a165f9dd5c1055c",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "sand",
+      "foil": {
+        "category": "e",
+        "word": "send",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1362,
+      "heard": "target"
+    },
+    {
+      "key": "cfd717991ac2f84afc00",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "dead",
+      "foil": {
+        "category": "ae",
+        "word": "dad",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.496,
+      "bytes": 1152,
+      "heard": "target"
+    },
+    {
+      "key": "d118bdd21a6e07bf88e9",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "dip",
+      "foil": {
+        "category": "ee",
+        "word": "deep",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.707,
+      "bytes": 1277,
+      "heard": "unclear"
+    },
+    {
+      "key": "d173f0db2b8f21d58706",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thrust",
+      "foil": {
+        "category": "t",
+        "word": "trust",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.717,
+      "bytes": 1611,
+      "heard": "unclear"
+    },
+    {
+      "key": "d1e8ea95be8a156fa900",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "mass",
+      "foil": {
+        "category": "e",
+        "word": "mess",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.676,
+      "bytes": 1551,
+      "heard": "target"
+    },
+    {
+      "key": "d352177b9210c566a760",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "ice",
+      "foil": {
+        "category": "voiced",
+        "word": "eyes",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.776,
+      "bytes": 1404,
+      "heard": "target"
+    },
+    {
+      "key": "d3eb5d788abecb1c2bc9",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "rise",
+      "foil": {
+        "category": "voiceless",
+        "word": "rice",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.766,
+      "bytes": 1780,
+      "heard": "target"
+    },
+    {
+      "key": "d448ff004a5bd7f5050e",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "three",
+      "foil": {
+        "category": "t",
+        "word": "tree",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.587,
+      "bytes": 1375,
+      "heard": "target"
+    },
+    {
+      "key": "d57dc97827a373fe483a",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "sit",
+      "foil": {
+        "category": "ee",
+        "word": "seat",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.827,
+      "bytes": 1607,
+      "heard": "unclear"
+    },
+    {
+      "key": "d5c07f2c8b45648451f6",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "said",
+      "foil": {
+        "category": "ae",
+        "word": "sad",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.587,
+      "bytes": 1251,
+      "heard": "target"
+    },
+    {
+      "key": "d6828233c470d49c8535",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "peak",
+      "foil": {
+        "category": "ih",
+        "word": "pick",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1291,
+      "heard": "unclear"
+    },
+    {
+      "key": "d7d5c066bd9fb172e602",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "gas",
+      "foil": {
+        "category": "e",
+        "word": "guess",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.817,
+      "bytes": 1485,
+      "heard": "target"
+    },
+    {
+      "key": "d8189fe9cfad7aabdce3",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "threw",
+      "foil": {
+        "category": "t",
+        "word": "true",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.717,
+      "bytes": 1672,
+      "heard": "target"
+    },
+    {
+      "key": "d879422dcc019069d79d",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thrill",
+      "foil": {
+        "category": "t",
+        "word": "trill",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.617,
+      "bytes": 1457,
+      "heard": "target"
+    },
+    {
+      "key": "d8e138ca5b4360833f5e",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thought",
+      "foil": {
+        "category": "t",
+        "word": "taught",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.617,
+      "bytes": 1347,
+      "heard": "unclear"
+    },
+    {
+      "key": "da04b60c44ee77c2f4e7",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "fill",
+      "foil": {
+        "category": "ee",
+        "word": "feel",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.506,
+      "bytes": 1118,
+      "heard": "unclear"
+    },
+    {
+      "key": "da922bfa2760cf9c83d7",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tree",
+      "foil": {
+        "category": "th",
+        "word": "three",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.607,
+      "bytes": 1367,
+      "heard": "unclear"
+    },
+    {
+      "key": "daeeee0789ecde70b1a6",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "lip",
+      "foil": {
+        "category": "ee",
+        "word": "leap",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.756,
+      "bytes": 1439,
+      "heard": "target"
+    },
+    {
+      "key": "dbb31491388633755d7e",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "mill",
+      "foil": {
+        "category": "ee",
+        "word": "meal",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.526,
+      "bytes": 1157,
+      "heard": "target"
+    },
+    {
+      "key": "dbb32bf44c7dfe2602e4",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thigh",
+      "foil": {
+        "category": "t",
+        "word": "tie",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.516,
+      "bytes": 1146,
+      "heard": "unclear"
+    },
+    {
+      "key": "dbe9ec6a5dc73069d5df",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "race",
+      "foil": {
+        "category": "voiced",
+        "word": "raise",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.617,
+      "bytes": 1352,
+      "heard": "target"
+    },
+    {
+      "key": "dc7520fea84eb98981b4",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "tie",
+      "foil": {
+        "category": "th",
+        "word": "thigh",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.776,
+      "bytes": 1420,
+      "heard": "unclear"
+    },
+    {
+      "key": "dceb2869e46a1e7813d3",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "lip",
+      "foil": {
+        "category": "ee",
+        "word": "leap",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.776,
+      "bytes": 1365,
+      "heard": "unclear"
+    },
+    {
+      "key": "df9c5600357cea515a51",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "pet",
+      "foil": {
+        "category": "ae",
+        "word": "pat",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.756,
+      "bytes": 1349,
+      "heard": "unclear"
+    },
+    {
+      "key": "e081cf72af763b3ca31b",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "safe",
+      "foil": {
+        "category": "voiced",
+        "word": "save",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1354,
+      "heard": "unclear"
+    },
+    {
+      "key": "e0b2e135e5c0aca8b755",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "bet",
+      "foil": {
+        "category": "voiced",
+        "word": "bed",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.827,
+      "bytes": 1605,
+      "heard": "target"
+    },
+    {
+      "key": "e0b2e135e5c0aca8b755",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "bet",
+      "foil": {
+        "category": "ae",
+        "word": "bat",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.827,
+      "bytes": 1605,
+      "heard": "target"
+    },
+    {
+      "key": "e12902300910bcdcf95b",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "wrote",
+      "foil": {
+        "category": "voiced",
+        "word": "road",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.626,
+      "bytes": 1472,
+      "heard": "target"
+    },
+    {
+      "key": "e1412def1875245fadfa",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "bad",
+      "foil": {
+        "category": "e",
+        "word": "bed",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.786,
+      "bytes": 1510,
+      "heard": "target"
+    },
+    {
+      "key": "e2b095820ec563ba8d38",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "price",
+      "foil": {
+        "category": "voiced",
+        "word": "prize",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.707,
+      "bytes": 1535,
+      "heard": "unclear"
+    },
+    {
+      "key": "e30164085875e43178da",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "man",
+      "foil": {
+        "category": "e",
+        "word": "men",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.786,
+      "bytes": 1547,
+      "heard": "target"
+    },
+    {
+      "key": "e3be6a93687aac1f4aa2",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "back",
+      "foil": {
+        "category": "voiced",
+        "word": "bag",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.546,
+      "bytes": 1196,
+      "heard": "target"
+    },
+    {
+      "key": "e3d57d33ef6275a915d5",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "reach",
+      "foil": {
+        "category": "ih",
+        "word": "rich",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.776,
+      "bytes": 1732,
+      "heard": "unclear"
+    },
+    {
+      "key": "e790ab1b1b26b3aa7fbd",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "feel",
+      "foil": {
+        "category": "ih",
+        "word": "fill",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.697,
+      "bytes": 1511,
+      "heard": "target"
+    },
+    {
+      "key": "e7c8951406ee64345745",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "sheep",
+      "foil": {
+        "category": "ih",
+        "word": "ship",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.577,
+      "bytes": 1295,
+      "heard": "unclear"
+    },
+    {
+      "key": "e7f818079500b8f2b56b",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "beat",
+      "foil": {
+        "category": "ih",
+        "word": "bit",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.597,
+      "bytes": 1356,
+      "heard": "unclear"
+    },
+    {
+      "key": "e81178755925ca23dbda",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "prize",
+      "foil": {
+        "category": "voiceless",
+        "word": "price",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.666,
+      "bytes": 1447,
+      "heard": "target"
+    },
+    {
+      "key": "e913349d8505eb86611b",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "beat",
+      "foil": {
+        "category": "ih",
+        "word": "bit",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1400,
+      "heard": "unclear"
+    },
+    {
+      "key": "eacc530dafeec2c63fcd",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "bet",
+      "foil": {
+        "category": "ae",
+        "word": "bat",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.776,
+      "bytes": 1405,
+      "heard": "unclear"
+    },
+    {
+      "key": "eb714fade0e529b842fb",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "sleep",
+      "foil": {
+        "category": "ih",
+        "word": "slip",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.636,
+      "bytes": 1368,
+      "heard": "target"
+    },
+    {
+      "key": "ebaa2838f360b736161b",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "mass",
+      "foil": {
+        "category": "e",
+        "word": "mess",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.697,
+      "bytes": 1604,
+      "heard": "unclear"
+    },
+    {
+      "key": "ebb484b091884393cc31",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "bed",
+      "foil": {
+        "category": "ae",
+        "word": "bad",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.646,
+      "bytes": 1130,
+      "heard": "unclear"
+    },
+    {
+      "key": "ed89b5719c11d1b37d86",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "fill",
+      "foil": {
+        "category": "ee",
+        "word": "feel",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.556,
+      "bytes": 1313,
+      "heard": "target"
+    },
+    {
+      "key": "ede59cfb8654931ccb4c",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "sick",
+      "foil": {
+        "category": "ee",
+        "word": "seek",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.607,
+      "bytes": 1465,
+      "heard": "unclear"
+    },
+    {
+      "key": "f01b6dae658deaef0924",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "send",
+      "foil": {
+        "category": "ae",
+        "word": "sand",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.626,
+      "bytes": 1392,
+      "heard": "unclear"
+    },
+    {
+      "key": "f0a73275631f8e8d8bfd",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "still",
+      "foil": {
+        "category": "ee",
+        "word": "steel",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.666,
+      "bytes": 1429,
+      "heard": "target"
+    },
+    {
+      "key": "f1317987cfe5ebaeac32",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "built",
+      "foil": {
+        "category": "voiced",
+        "word": "build",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.597,
+      "bytes": 1265,
+      "heard": "target"
+    },
+    {
+      "key": "f182ce204ad151c8b6b6",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "kettle",
+      "foil": {
+        "category": "ae",
+        "word": "cattle",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.656,
+      "bytes": 1420,
+      "heard": "target"
+    },
+    {
+      "key": "f1b2d5fe69b8abfb8c32",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "bad",
+      "foil": {
+        "category": "e",
+        "word": "bed",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.857,
+      "bytes": 1698,
+      "heard": "target"
+    },
+    {
+      "key": "f26872b9bceddf7d02f2",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "cheap",
+      "foil": {
+        "category": "ih",
+        "word": "chip",
+        "real": true
+      },
+      "voice": "kokoro-am_michael",
+      "sex": "m",
+      "durationSec": 0.607,
+      "bytes": 1394,
+      "heard": "unclear"
+    },
+    {
+      "key": "f38f94819c12bb39211e",
+      "contrast": "en.ae-e",
+      "category": "e",
+      "word": "pet",
+      "foil": {
+        "category": "ae",
+        "word": "pat",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.776,
+      "bytes": 1384,
+      "heard": "unclear"
+    },
+    {
+      "key": "f5a05f0949caaf4a1a4a",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "trust",
+      "foil": {
+        "category": "th",
+        "word": "thrust",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.697,
+      "bytes": 1512,
+      "heard": "target"
+    },
+    {
+      "key": "f5d81aef87c5c23278bc",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "team",
+      "foil": {
+        "category": "th",
+        "word": "theme",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1283,
+      "heard": "target"
+    },
+    {
+      "key": "f7ad6f55422cd7037f5e",
+      "contrast": "en.ih-ee",
+      "category": "ih",
+      "word": "ship",
+      "foil": {
+        "category": "ee",
+        "word": "sheep",
+        "real": true
+      },
+      "voice": "kokoro-af_heart",
+      "sex": "f",
+      "durationSec": 0.556,
+      "bytes": 1304,
+      "heard": "unclear"
+    },
+    {
+      "key": "f8e461b5ee9b46a0c0c3",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "bad",
+      "foil": {
+        "category": "e",
+        "word": "bed",
+        "real": true
+      },
+      "voice": "kokoro-am_puck",
+      "sex": "m",
+      "heldOut": "voice",
+      "durationSec": 0.806,
+      "bytes": 1533,
+      "heard": "target"
+    },
+    {
+      "key": "f9a6989140fae984a7ff",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "torn",
+      "foil": {
+        "category": "th",
+        "word": "thorn",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1282,
+      "heard": "target"
+    },
+    {
+      "key": "fa40cfc790ba78665d02",
+      "contrast": "en.th-t",
+      "category": "t",
+      "word": "trill",
+      "foil": {
+        "category": "th",
+        "word": "thrill",
+        "real": true
+      },
+      "voice": "kokoro-am_fenrir",
+      "sex": "m",
+      "durationSec": 0.476,
+      "bytes": 1084,
+      "heard": "unclear"
+    },
+    {
+      "key": "fa8c2fefff5f562473d1",
+      "contrast": "en.final-voicing",
+      "category": "voiced",
+      "word": "side",
+      "foil": {
+        "category": "voiceless",
+        "word": "sight",
+        "real": true
+      },
+      "voice": "kokoro-af_bella",
+      "sex": "f",
+      "durationSec": 0.587,
+      "bytes": 1352,
+      "heard": "target"
+    },
+    {
+      "key": "fa9ff5752a93c908d21a",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "feel",
+      "foil": {
+        "category": "ih",
+        "word": "fill",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.567,
+      "bytes": 1307,
+      "heard": "target"
+    },
+    {
+      "key": "fad7a08850243bed4335",
+      "contrast": "en.final-voicing",
+      "category": "voiceless",
+      "word": "rice",
+      "foil": {
+        "category": "voiced",
+        "word": "rise",
+        "real": true
+      },
+      "voice": "kokoro-am_echo",
+      "sex": "m",
+      "durationSec": 0.727,
+      "bytes": 1703,
+      "heard": "target"
+    },
+    {
+      "key": "fcec90bdd17df6125e64",
+      "contrast": "en.th-t",
+      "category": "th",
+      "word": "thorn",
+      "foil": {
+        "category": "t",
+        "word": "torn",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.607,
+      "bytes": 1354,
+      "heard": "target"
+    },
+    {
+      "key": "fcf44287000f1c3583e9",
+      "contrast": "en.ih-ee",
+      "category": "ee",
+      "word": "deep",
+      "foil": {
+        "category": "ih",
+        "word": "dip",
+        "real": true
+      },
+      "voice": "kokoro-af_kore",
+      "sex": "f",
+      "heldOut": "voice",
+      "durationSec": 0.587,
+      "bytes": 1304,
+      "heard": "target"
+    },
+    {
+      "key": "fd27dd0e3fe3246dcda1",
+      "contrast": "en.ae-e",
+      "category": "ae",
+      "word": "sad",
+      "foil": {
+        "category": "e",
+        "word": "said",
+        "real": true
+      },
+      "voice": "kokoro-af_sarah",
+      "sex": "f",
+      "durationSec": 0.847,
+      "bytes": 1517,
+      "heard": "target"
+    }
+  ]
+}

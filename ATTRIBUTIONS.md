@@ -105,6 +105,17 @@ Vietnamese glosses and example translations derived from the Vietnamese Wiktiona
 
 > P3a: the primary source of `glosses.vi` / `translations.vi`. Entries that only redirect are skipped; a lexeme without a Vietnamese sense carries the draft marker TODO:vi until the authoring toolkit (P3c) fills it — the marker blocks compile for any -vi course.
 
+## Kokoro-82M voice kokoro-af_bella
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_bella.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
 ## Kokoro-82M voice kokoro-af_heart
 
 - **License:** Apache-2.0
@@ -116,6 +127,50 @@ Course audio for en (no course yet) synthesized with Kokoro-82M (hexgrad, Apache
 
 > Selected by the audio canary ASR audit (mean WER/CER 0.1331 over 12 sampled strings, 0 technical failures). Model weights are never committed.
 
+## Kokoro-82M voice kokoro-af_kore
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_kore.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
+## Kokoro-82M voice kokoro-af_sarah
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_sarah.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
+## Kokoro-82M voice kokoro-am_echo
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_echo.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
+## Kokoro-82M voice kokoro-am_fenrir
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_fenrir.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
 ## Kokoro-82M voice kokoro-am_michael
 
 - **License:** Apache-2.0
@@ -126,6 +181,17 @@ Course audio for en (no course yet) synthesized with Kokoro-82M (hexgrad, Apache
 Course audio for en (no course yet) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_michael.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
 
 > Selected by the audio canary ASR audit (mean WER/CER 0.1238 over 12 sampled strings, 0 technical failures). Model weights are never committed.
+
+## Kokoro-82M voice kokoro-am_puck
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_puck.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
 
 ## Kokoro-82M voice kokoro-ef_dora
 

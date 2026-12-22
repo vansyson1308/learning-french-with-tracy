@@ -1986,3 +1986,15 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — ko ear lab waits for a new extraction with measured marks
 
 - no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — audio.yml en generate (ear) run 51080403642, applied from its artifact because the branch had moved
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/artifacts/en-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      content/reports/en/audio-quality-ear.json
+- compile: new      src/content/ear/en-ear-assets.ts
+- compile: new      src/content/ear/en-ear.json
