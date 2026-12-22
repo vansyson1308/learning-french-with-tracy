@@ -1,6 +1,7 @@
 /**
  * P5c: the words of one text, counted. Independent of what the learner knows, so that adding a word only changes the
- * figures, never the text. Names, numbers and small function words are no vocabulary and are left out of every figure.
+ * figures, never the text. Numbers, small function words and what is plainly a name are no vocabulary and are
+ * left out of every figure; a name that cannot be told from a word stays in and makes the known share lower, not higher.
  */
 import type { TextReader, TextToken } from "./tokens";
 
@@ -9,6 +10,8 @@ export type TextWord = {
   key: string;
   kind: "word" | "own" | "outside";
   ids: readonly string[];
+  /** It may be another word that we do not have (tokens.ts). */
+  unsure?: true;
   /** As first met, and where. */
   text: string;
   sentence: number;
@@ -68,19 +71,26 @@ export function countWords(sentences: TextToken[][], nounsCapitalised: boolean):
       const key = wordKeyOf(t)!;
       const seen = words.get(key);
       if (seen !== undefined) seen.count += 1;
-      else words.set(key, { key, kind: t.kind, ids: t.ids ?? [], text: t.text, sentence, count: 1 });
+      else words.set(key, { key, kind: t.kind, ids: t.ids ?? [], text: t.text, sentence, count: 1, ...(t.unsure ? { unsure: true as const } : {}) });
     }
   });
   const all = recognised + outside;
   return { sentences, words: [...words.values()], otherLanguage: all >= OTHER_LANGUAGE_MIN_WORDS && recognised / all < OTHER_LANGUAGE_SHARE };
 }
 
-/** The key a token is counted under; undefined for what is no vocabulary. */
-export const wordKeyOf = (t: TextToken): string | undefined => (t.kind === "outside" ? t.key : t.ids?.join(" "));
+/** The key a token is counted under; undefined for what is no vocabulary. An unsure word is counted apart. */
+export const wordKeyOf = (t: TextToken): string | undefined => (t.kind === "outside" ? t.key : t.unsure ? `?${t.ids!.join(" ")}` : t.ids?.join(" "));
 
-/** Words outside the lexicon with a capital inside a sentence and never without one. */
+/** So often at the start of sentences and nowhere in small letters, a word is a name; "Aunque" comes in small letters too. */
+const NAME_AT_START = 3;
+
+/**
+ * Words outside the lexicon with a capital inside a sentence and never without one. A capital at the start of a
+ * sentence says nothing by itself: a word is counted there rather than taken for a name and hidden from the figure.
+ */
 function namesIn(sentences: readonly TextToken[][]): Set<string> {
   const capital = new Set<string>();
+  const opening = new Map<string, number>();
   const small = new Set<string>();
   for (const tokens of sentences) {
     let start = true;
@@ -93,10 +103,12 @@ function namesIn(sentences: readonly TextToken[][]): Set<string> {
       if (t.kind === "outside") {
         if (!NAME.test(t.text)) small.add(t.key!);
         else if (!start) capital.add(t.key!);
+        else opening.set(t.key!, (opening.get(t.key!) ?? 0) + 1);
       }
       start = false;
     }
   }
+  for (const [key, times] of opening) if (times >= NAME_AT_START) capital.add(key);
   return new Set([...capital].filter((k) => !small.has(k)));
 }
 
@@ -117,4 +129,27 @@ export function knownShare(words: readonly TextWord[], known: ReadonlySet<string
 /** Unknown words, the most frequent in this text first, then in order of appearance. */
 export function unknownWords(words: readonly TextWord[], known: ReadonlySet<string>): TextWord[] {
   return words.filter((w) => !isKnown(w, known)).sort((a, b) => b.count - a.count || a.sentence - b.sentence);
+}
+
+export type WordToLearn = {
+  id: string;
+  /** Times in the text. */
+  count: number;
+  /** Set when every form met can also be another word: one such form. The learner decides, never the app. */
+  maybe?: string;
+};
+
+/** The course words behind unknown forms, each once, in the order of the forms. */
+export function wordsToLearn(unknown: readonly TextWord[]): WordToLearn[] {
+  const rows = new Map<string, WordToLearn>();
+  for (const w of unknown) {
+    if (w.kind !== "word") continue;
+    for (const id of w.ids) {
+      const row = rows.get(id) ?? { id, count: 0, maybe: w.text };
+      row.count += w.count;
+      if (w.ids.length === 1 && !w.unsure) delete row.maybe;
+      rows.set(id, row);
+    }
+  }
+  return [...rows.values()].sort((a, b) => b.count - a.count);
 }

@@ -20,7 +20,7 @@ import { parseCardKey } from "../learning/card-key";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
 import type { OwnWord } from "../own-text/own-words";
-import { headOf, isEmptyOwn, normalizeOwnData, type OwnText, type OwnTextHead } from "../own-text/stored";
+import { headOf, isEmptyOwn, normalizeOwnData, parseStored, type OwnText, type OwnTextHead } from "../own-text/stored";
 
 import {
   LEARNER_LOG_WINDOW,
@@ -228,7 +228,7 @@ export class SqlLearnerStore implements LearnerStore {
     }
     const logRows = await this.exec.all<{ entry_json: string }>(SQL.allLog);
     const texts = await this.exec.all<OwnTextRow & { sentences_json: string }>(SQL.allOwnTexts);
-    const own = normalizeOwnData({ texts: texts.map((r) => ({ ...headRow(r), sentences: JSON.parse(r.sentences_json) as string[] })), words: await this.ownWords() });
+    const own = normalizeOwnData({ texts: texts.map((r) => ({ ...headRow(r), sentences: parseStored(r.sentences_json) })), words: await this.ownWords() });
     return { cards, reviewLog: logRows.map((row) => JSON.parse(row.entry_json) as ReviewLogEntry), ...(isEmptyOwn(own) ? {} : { own }) };
   }
 
@@ -261,7 +261,8 @@ export class SqlLearnerStore implements LearnerStore {
 
   async ownText(id: string): Promise<OwnText | null> {
     const row = await this.exec.first<OwnTextRow & { sentences_json: string }>(SQL.ownText, [id]);
-    return row === null ? null : { ...headRow(row), sentences: JSON.parse(row.sentences_json) as string[] };
+    // An unreadable text stays in the list, where the learner can delete it, and costs nothing else.
+    return row === null ? null : (normalizeOwnData({ texts: [{ ...headRow(row), sentences: parseStored(row.sentences_json) }] })?.texts[0] ?? null);
   }
 
   async putOwnText(text: OwnText): Promise<void> {
@@ -278,7 +279,8 @@ export class SqlLearnerStore implements LearnerStore {
   }
 
   async ownWords(): Promise<OwnWord[]> {
-    return (await this.exec.all<{ doc_json: string }>(SQL.ownWords)).map((r) => JSON.parse(r.doc_json) as OwnWord);
+    const rows = await this.exec.all<{ doc_json: string }>(SQL.ownWords);
+    return normalizeOwnData({ words: rows.map((r) => parseStored(r.doc_json)) })?.words ?? [];
   }
 
   async putOwnWord(word: OwnWord): Promise<void> {

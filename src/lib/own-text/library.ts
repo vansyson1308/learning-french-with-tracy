@@ -40,6 +40,9 @@ function queued<T>(work: () => Promise<T>): Promise<T> {
   return run;
 }
 
+/** The list still shows what is still stored. */
+const warn = (error: unknown) => console.warn("own texts could not be changed", error);
+
 export const ownLibrary = () => library;
 
 export function useOwnLibrary(): OwnLibrary {
@@ -108,7 +111,7 @@ export function setOwnTextPlace(id: string, readTo: number): Promise<void> {
   return queued(async () => {
     await (await learnerStore()).setOwnTextPlace(id, readTo);
     set({ texts: library.texts.map((t) => (t.id === id ? { ...t, readTo } : t)) });
-  });
+  }).catch(warn);
 }
 
 /** Words added from the text stay: they are the learner's, with their own delete. */
@@ -116,7 +119,7 @@ export function deleteOwnText(id: string): Promise<void> {
   return queued(async () => {
     await (await learnerStore()).deleteOwnText(id);
     set({ texts: library.texts.filter((t) => t.id !== id) });
-  });
+  }).catch(warn);
 }
 
 /** Adds a word, or changes the meaning of one already there; its schedule stays. False when it could not be kept. */
@@ -141,7 +144,7 @@ export function deleteOwnWord(id: string): Promise<void> {
   return queued(async () => {
     await (await learnerStore()).deleteOwnWord(id);
     set({ words: library.words.filter((w) => w.id !== id) });
-  });
+  }).catch(warn);
 }
 
 /**
@@ -168,6 +171,6 @@ export function reviewOwnWord(ev: ReviewEvidence, weights?: readonly number[], n
     // Deleted meanwhile: it stays deleted.
     const latest = library.words.find((w) => w.id === next.id);
     if (latest !== undefined) await (await learnerStore()).putOwnWord(latest);
-  }).catch((error) => console.warn("own word could not be kept", error));
+  }).catch(warn);
   return true;
 }

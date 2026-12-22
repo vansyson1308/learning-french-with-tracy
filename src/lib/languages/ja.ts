@@ -267,6 +267,7 @@ export function createJapaneseRules(lexicon?: CourseLexicon): LanguageRules {
   return {
     code: "ja",
     repair: REPAIR_PHRASES.ja,
+    unlistedWords: ["こと", "とき", "もの", "こんな", "そんな", "あんな"],
     ttsLocale: "ja-JP",
     recognitionLocale: "ja-JP",
     negation: NEGATION,

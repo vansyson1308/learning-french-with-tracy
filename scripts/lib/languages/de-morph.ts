@@ -21,6 +21,29 @@ export function germanPluralForms(singular: string, note: string): string[] {
   return /[ns]$/.test(plural) ? [plural] : [plural, `${plural}n`];
 }
 
+/**
+ * Plurals with an umlaut, or irregular ones, of nouns that noun-plurals.json does not list, in its notation. The other
+ * nouns only add an ending, which the reader takes off (storyEndings).
+ */
+const MORE_PLURALS: Record<string, string> = {
+  "¨": "Boden Garten Großmutter Großvater Hafen Kindergarten Magen Vogel",
+  "¨-e":
+    "Abflug Anfang Angst Ankunft Anschluss Anwalt Arbeitsplatz Arzt Aufzug Ausflug Ausgang Auskunft Ball Bauch Baum Braut Brust Einbruch Eingang Fall Fuß Fußball Gang Gast Glückwunsch Grund Gruß Hand Hut Kampf Koch Kopf Kraft Kuh Kühlschrank Lauf Luft Macht Markt Maus Palast Pass Plan Platz Raum Reisepass Satz Schatz Schlag Schluss Schrank Spaß Stand Stock Strand Strom Sturm Supermarkt Topf Turm Vertrag Vorfall Vorschlag Wand Wolf Wurst Zoll",
+  "¨-er": "Bad Band Buch Dach Dorf Ehemann Fass Glas Gott Hausmann Land Loch Schloss Schwimmbad Volk Wald Wort",
+  Basen: "Basis",
+  Daten: "Datum",
+  Firmen: "Firma",
+  Hauptleute: "Hauptmann",
+  Konten: "Konto",
+  Praktika: "Praktikum",
+  Praxen: "Praxis",
+  Studien: "Studium",
+  Themen: "Thema",
+  Viren: "Virus",
+};
+const LISTED = new Map(Object.entries(MORE_PLURALS).flatMap(([note, nouns]) => nouns.split(" ").map((n) => [n, note] as const)));
+export const germanPluralNote = (noun: string): string | undefined => LISTED.get(noun);
+
 const SEPARABLE = /^(ab|an|auf|aus|ein|mit|vor|zu|zurück|nach|weg|los)(?=.{4,}$)/;
 const INSEPARABLE = /^(über|unter|be|ver|er|ent|zer)(?=.{4,}$)/;
 

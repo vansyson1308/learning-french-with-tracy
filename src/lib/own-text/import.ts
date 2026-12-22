@@ -22,14 +22,13 @@ export const OWN_TEXT_LIMITS = {
 /** A longer plain text is offered in parts of this size. */
 const PART_CHARS = 100_000;
 
-export type ImportProblem = "empty" | "binary" | "encoding" | "damaged" | "encrypted" | "bookTooLarge" | "fileTooLarge" | "textTooLong";
+export type ImportProblem = "empty" | "binary" | "encoding" | "damaged" | "encrypted" | "bookTooLarge" | "fileTooLarge";
 
 export type ImportPart = { title: string | null };
-export type ImportResult =
-  | { kind: "text"; source: OwnTextSource; title: string; sentences: string[] }
-  | { kind: "parts"; source: OwnTextSource; title: string; language: string; parts: ImportPart[]; read(part: number): PartResult }
-  | { kind: "problem"; reason: ImportProblem };
-export type PartResult = { kind: "text"; sentences: string[] } | { kind: "problem"; reason: ImportProblem };
+export type ImportParts = { kind: "parts"; source: OwnTextSource; title: string; language: string; parts: ImportPart[]; read(part: number): PartResult };
+export type ImportResult = { kind: "text"; source: OwnTextSource; title: string; sentences: string[] } | ImportParts | { kind: "problem"; reason: ImportProblem };
+/** A chapter longer than the cap comes back as parts of its own. */
+export type PartResult = { kind: "text"; sentences: string[] } | ImportParts | { kind: "problem"; reason: ImportProblem };
 
 const problem = (reason: ImportProblem) => ({ kind: "problem", reason }) as const;
 export const charsOf = (sentences: readonly string[]) => sentences.reduce((n, s) => n + s.length, 0);
@@ -98,7 +97,8 @@ function importBook(bytes: Uint8Array, fileTitle: string): ImportResult {
         guarded((): PartResult => {
           const sentences = spoken(book.read(n));
           if (sentences.length === 0) return problem("empty");
-          return charsOf(sentences) > OWN_TEXT_LIMITS.textChars ? problem("textTooLong") : { kind: "text", sentences };
+          const chapter = plain(sentences, "epub", book.chapters[n]?.title ?? "");
+          return chapter.kind === "text" ? { kind: "text", sentences } : chapter;
         }),
     };
   });

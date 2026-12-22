@@ -173,6 +173,8 @@ export type BuildLanguagePlugin = BuildLanguage & {
    * Stem changes (umlaut plurals) are never guessed — tokenMap.
    */
   storyEndings?: readonly (readonly [RegExp, string])[];
+  /** Nouns are written with a capital letter (German): the letter chooses between a noun and another word of the same form. */
+  capitalNouns?: boolean;
   /**
    * P5c: every written form of a one-word lexeme for reading the learner's own texts (scripts/lib/forms.ts), from its
    * morphology rows and authored lists. Default: the rows as they are.

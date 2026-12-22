@@ -39,7 +39,9 @@ deployed pages over HTTPS. Policy **1.3 (2026-11-05)** — this branch — only
 removes the French-only wording ("teaches beginner French", "French language
 pack") so the policy matches a multi-course listing; nothing about data
 handling changed. Policy **1.4 (2026-12-22)** names two new records that stay on
-the device (words met in stories, the fitted review schedule). After merge, the Pages run publishes it; the owner opens the
+the device (words met in stories, the fitted review schedule). Policy **1.5
+(2026-12-22)** adds the texts and words that learners add themselves; they stay on
+the device too. After merge, the Pages run publishes it; the owner opens the
 URL once before entering it in the Console.
 
 ## Vietnamese listing (default)
@@ -168,7 +170,7 @@ mid-dialog; no empty states. Record the RC build number in
 
 | Section | Answer | Basis |
 |---|---|---|
-| Privacy policy | URL above | `PRIVACY_POLICY.md` 1.4 |
+| Privacy policy | URL above | `PRIVACY_POLICY.md` 1.5 |
 | App access | All functionality is available without special access (no login) | no accounts |
 | Ads | No, the app does not contain ads | `MONETIZATION_POLICY_V1.md` |
 | Content rating (IARC) | Email = contact email · Category: **Reference, News, or Educational** (VERIFY name in Console) · Violence: No · Sexual content / nudity: No · Profanity / crude humour: No · Controlled substances: **references only** — food-and-drink vocabulary and café/restaurant dialogues name drinks such as wine and beer (e.g. *vin*, *Bier*, *wine*, ビール); no use is shown or encouraged — answer *yes, references* if the question covers mentions · Gambling / simulated gambling: No · Fear / horror: No · User-generated content shared with others: No · Users interact or communicate: No · Shares user location: No · Digital purchases: No · Unrestricted internet / web browser: No (the app opens no web pages) | content grep 2026-11-05; `src/` has no external link |
