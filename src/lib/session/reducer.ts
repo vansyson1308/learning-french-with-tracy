@@ -9,7 +9,7 @@
  */
 
 import { checkAnswer, productionWritingEvaluation, readingOnlyAnswer, type Answer } from "../grading";
-import { messagePoints } from "../writing/message-points";
+import { formShare, messagePoints } from "../writing/message-points";
 import type { Exercise } from "../types";
 
 import type { ExerciseStep, SessionKind, SessionStep } from "./types";
@@ -150,13 +150,14 @@ function advance(state: SessionMachineState, requeueCurrent: boolean): SessionMa
 }
 
 /**
- * Rubric credit of an exam message answer (share of its points), or null when it is no evidence.
+ * Rubric credit of an exam message (or a form marked per field, P5k) as a share of its points, or null when it is no evidence.
  * Scored per slot on the production view (P4b): a slot realized only through the reading notation earns nothing.
  */
 function writingCredit(step: ExerciseStep, answer: Answer, courseId: string | undefined): number | null {
   if (!step.writingPoints || !courseId || (step.exercise.type !== "guidedWriting" && step.exercise.type !== "simpleForm")) return null;
   const evaluation = productionWritingEvaluation(step.exercise, answer, courseId);
-  const points = evaluation ? messagePoints(evaluation, step.writingPoints) : null;
+  if (evaluation && "fieldSlotIds" in step.writingPoints) return formShare(evaluation, step.writingPoints);
+  const points = evaluation && "pointSlotIds" in step.writingPoints ? messagePoints(evaluation, step.writingPoints) : null;
   return points === null ? null : points.points / points.maxPoints;
 }
 

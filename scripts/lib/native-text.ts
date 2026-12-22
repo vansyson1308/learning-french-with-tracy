@@ -260,6 +260,7 @@ export function localizeRubric(rubric: WritingRubricSource, nativeCode: string, 
     minTokens: rubric.minTokens,
     maxTokens: rubric.maxTokens,
     ...(rubric.requireSentenceVerbs !== undefined ? { requireSentenceVerbs: rubric.requireSentenceVerbs } : {}),
+    ...(rubric.alsoKnown !== undefined ? { alsoKnown: rubric.alsoKnown } : {}),
   };
 }
 
