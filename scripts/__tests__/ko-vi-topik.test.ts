@@ -3,7 +3,8 @@
  * figures of the NIIED regulation it cites — two disjoint forms of 30 listening + 40 reading items, 40 + 60 minutes,
  * a total of 200 with the 1급 threshold 80 — and is honest about what was read: the regulation (with its retrieval
  * date), not topik.go.kr (no date, and the note says so). The schema and validator run in content:validate /
- * course-draft validate; this test pins the facts the coordinator asked for.
+ * course-draft validate; this test pins the facts the coordinator asked for. The flag is false (review D-10): the guide
+ * itself was not read, and false makes the track page show the note.
  */
 import { describe, expect, test } from "bun:test";
 import { existsSync } from "fs";
@@ -39,7 +40,7 @@ describe("ko-vi TOPIK I track", () => {
   test.skipIf(!existsSync(PATH))("checkedAgainstOfficialGuide is honest: the regulation was read, topik.go.kr was not", () => {
     const track = examTrackSchema("ko").parse(readJson(PATH));
     const src = track.formatSource;
-    expect(src.checkedAgainstOfficialGuide).toBe(true);
+    expect(src.checkedAgainstOfficialGuide).toBe(false);
     const regulation = src.references.find((r) => r.url.includes("niied.go.kr"));
     const guide = src.references.find((r) => r.url.includes("topik.go.kr"));
     expect(regulation?.retrieved).toBe("2026-11-05");

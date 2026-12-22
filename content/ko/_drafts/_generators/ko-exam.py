@@ -6,7 +6,10 @@ by ko-topik-format.py in exam/topik-i-format.json): TOPIK I has two sections, �
 60 min, and the level by the total score, 1급 80-139 and 2급 140-200 of 200. What it does not fix, and the course chose:
 the item types (the tasks below are the course's own design, on the kinds of text the course teaches), four options per
 item, 100 points a section shared equally by its items, two plays of a recording. topik.go.kr renders by JavaScript and
-was not read; no sample paper was compared.
+was not read. One published paper (the 60th test, TOPIK I form B, a copy on a test centre's site) was opened on
+2026-12-22 for its layout only: its questions and options are all in Korean, four options an item, 2 to 4 points an item, and has kinds
+of items this track does not (pictures, main idea, sentence order). Nothing in it was copied or compared item by item,
+so checkedAgainstOfficialGuide is false and the track's page shows the note.
 
 Listening is heard through the device's ko-KR voice (ko-vi bundles no audio, D-11): with no voice the mock skips the
 listening section, which stays unscored, and the result reports reading only and says so (src/app/exam/run.tsx).
@@ -119,7 +122,8 @@ L1_Q = "Bạn nghe một câu nói. Chọn câu đáp lại phù hợp nhất."
 L2_Q = "Hai người đang ở đâu?"
 L3_Q = "Hai người đang nói về chuyện gì?"
 L4_Q = "Câu nào đúng với nội dung bạn nghe?"
-R1_Q = "Hai câu này nói về chuyện gì?"
+R1_Q = "Hai câu này nói về chủ đề gì?"
+R1_TITLE = "짧은 이야기"  # the same neutral title on every r1 text: a title must not name the topic
 R4_Q = "Câu nào đúng với nội dung đoạn văn?"
 
 
@@ -139,11 +143,9 @@ def build(form, mod):
             listening_item(form, "l5", n, segs, q, key, wrong, LA if len({s for s, _ in segs}) == 1 else LI)
         return
     for n, (text, key, wrong) in enumerate(data.R1, 1):
-        check(f"r1 {form}{n}", text)
-        _vi_options(f"r1 {form}{n}", key, wrong)
-        o, p = place(f"r1 {form}{n}", key, wrong)
-        item(form, "r1", n, {"type": "select", "mode": "targetToNative", "prompt": text, "audioTarget": text, "options": [{"text": t} for t in o], "correct": p}, RT,
-             content_refs(text) or None)
+        # A reading item (a text and a question), not a select: a select asks "what does this mean" and has a speaker.
+        rid = reading_record(f"ko.read.topik_{form}_r1_{n:02d}", "description", R1_TITLE, [text], RT, 2)
+        rc(form, "r1", n, rid, R1_Q, key, wrong, RT)
     for n, (sentence, key, wrong, obj) in enumerate(data.R2, 1):
         where = f"r2 {form}{n}"
         if sentence.count(GAP) != 1:
@@ -156,7 +158,8 @@ def build(form, mod):
         if obj not in GAP_OBJECTIVES:
             PROBLEMS.append(f"{where}: objective {obj!r} is not one of {sorted(GAP_OBJECTIVES)}")
         o, p = place(where, key, wrong)
-        item(form, "r2", n, {"type": "select", "mode": "nativeToTarget", "prompt": sentence, "audioTarget": full, "options": [{"text": t} for t in o], "correct": p},
+        # No audioTarget: the completed sentence read aloud would give the answer (ja and zh exam items have none either).
+        item(form, "r2", n, {"type": "select", "mode": "nativeToTarget", "prompt": sentence, "options": [{"text": t} for t in o], "correct": p},
              GAP_OBJECTIVES.get(obj, RT), content_refs(full) or None)
     for n, (kind, title, blocks, q, key, wrong) in enumerate(data.R3, 1):
         obj = RM if kind == "message" else RN
@@ -213,6 +216,7 @@ def task(tid, title, instr, n, fmt="mcq4", **kw):
 
 
 REGULATION = "https://www.niied.go.kr/convert/preview/1764681490990/index.html"
+PAPER = "https://www.mitoyocenter.com/wp-content/uploads/2019/04/60th-TOPIK-I-Test-Papers.pdf"
 VOICE = ("Phần Nghe dùng giọng đọc tiếng Hàn cài trên máy (khoá học chưa có âm thanh thu sẵn): nếu máy chưa có giọng đọc, "
          "phần Nghe được bỏ qua, không tính điểm, và kết quả chỉ báo phần Đọc.")
 track = {
@@ -222,6 +226,7 @@ track = {
                   "theo Quy chế vận hành TOPIK số 204 (ngày 12/9/2024): phần Nghe 30 câu trong 40 phút, phần Đọc 40 câu trong 60 phút, tổng điểm tối đa 200, "
                   "cấp 1 từ 80 điểm và cấp 2 từ 140 điểm. Quy chế không nêu dạng câu hỏi, số lựa chọn hay điểm của từng câu, nên các dạng câu hỏi ở đây do khoá học tự thiết kế: "
                   "mỗi câu có bốn lựa chọn, mỗi phần tính 100 điểm chia đều cho các câu, mỗi đoạn nghe được phát hai lần. "
+                  "Câu hỏi và phần lớn lựa chọn ở đây viết bằng tiếng Việt; đề thi thật viết bằng tiếng Hàn nên thường khó hơn. "
                   "Mọi câu hỏi đều do khoá học tự soạn, không lấy từ đề thi hay đề mẫu. " + VOICE +
                   " Cấp TOPIK không phải một bậc của khung CEFR, và đây không phải kỳ thi chính thức."),
  "formatSource": {
@@ -229,13 +234,14 @@ track = {
   "references": [
    {"url": REGULATION, "title": "한국어능력시험(TOPIK) 기본운영규정, 규정 제204호 (2024.9.12): 제3조제2항 (sections, items, times), 별표 1 (levels by total score)", "retrieved": "2026-11-05"},
    {"url": "https://www.topik.go.kr/TWGUIDE/TWGUIDE0010.do", "title": "topik.go.kr test guide — not read: the page renders by JavaScript and returned only its title on 2026-11-05; to compare by hand"},
+   {"url": PAPER, "title": "제60회 한국어능력시험 TOPIK Ⅰ B (2018), a copy on a test centre's site: layout only (language of the paper, options and points per item)", "retrieved": "2026-12-22"},
   ],
-  "checkedAgainstOfficialGuide": True,
-  "checkedBy": "coding agent (owner-delegated)",
-  "checkedAt": "2026-11-05",
-  "note": T("Số câu, thời gian của hai phần và ngưỡng điểm cấp 1–2 được đối chiếu với Quy chế vận hành TOPIK số 204 của NIIED ngày 2026-11-05. "
-            "Trang hướng dẫn topik.go.kr hiển thị bằng JavaScript nên chưa đọc được, và chưa đối chiếu với đề mẫu nào. "
-            "Những điều quy chế không nêu do khoá học chọn: dạng câu hỏi, bốn lựa chọn mỗi câu, 100 điểm mỗi phần và hai lần nghe."),
+  # False (review D-10): the regulation was read, the test guide on topik.go.kr was not. False also shows the note.
+  "checkedAgainstOfficialGuide": False,
+  "note": T("Số câu, thời gian của hai phần và ngưỡng điểm cấp 1–2 được đối chiếu với Quy chế vận hành TOPIK số 204 của NIIED ngày 5/11/2026. "
+            "Khoá học chưa đọc được trang hướng dẫn topik.go.kr. Một đề đã công bố (kỳ thi thứ 60, năm 2018) chỉ được mở xem cách trình bày: "
+            "câu hỏi và lựa chọn đều bằng tiếng Hàn, mỗi câu có bốn lựa chọn và được 2–4 điểm, và có những dạng câu mà bài luyện này không có, như chọn tranh, tìm ý chính và sắp xếp câu. "
+            "Dạng câu hỏi, 100 điểm chia đều trong mỗi phần và hai lần nghe là do khoá học chọn."),
  },
  "sections": [
   {"id": "listening", "skill": "listening", "title": T("Nghe hiểu (듣기)"), "minutes": 40, "maxPoints": 100, "playsPerRecording": 2, "tasks": [
@@ -245,7 +251,7 @@ track = {
     task("l4", "Dạng 4 — Nội dung đúng", "Nghe hội thoại và chọn câu đúng với nội dung.", PER_FORM["l4"]),
     task("l5", "Dạng 5 — Thông báo và hội thoại dài hơn", "Nghe thông báo hoặc hội thoại và trả lời câu hỏi.", PER_FORM["l5"])]},
   {"id": "reading", "skill": "reading", "title": T("Đọc hiểu (읽기)"), "minutes": 60, "maxPoints": 100, "tasks": [
-    task("r1", "Dạng 1 — Chủ đề", "Đọc hai câu và chọn chuyện hai câu nói tới.", PER_FORM["r1"]),
+    task("r1", "Dạng 1 — Chủ đề", "Đọc hai câu rồi chọn chủ đề phù hợp.", PER_FORM["r1"]),
     task("r2", "Dạng 2 — Điền vào chỗ trống", "Chọn từ hoặc dạng đúng cho chỗ (   ).", PER_FORM["r2"], skill="structures"),
     task("r3", "Dạng 3 — Biển báo, thông báo, tin nhắn", "Đọc biển báo, thông báo hoặc tin nhắn và trả lời câu hỏi.", PER_FORM["r3"]),
     task("r4", "Dạng 4 — Nội dung đúng", "Đọc đoạn văn ngắn và chọn câu đúng với nội dung.", PER_FORM["r4"]),

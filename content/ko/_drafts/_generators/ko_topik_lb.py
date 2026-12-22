@@ -56,7 +56,7 @@ L4 = [
     ([("A", "준호 씨, 무슨 운동을 좋아해요?"), ("B", "축구를 좋아해요. 매주 토요일에 회사 동료하고 축구를 해요. 린 씨는요?"),
       ("A", "저는 운동을 별로 안 좋아해요. 집에서 영화를 자주 봐요.")],
      "Chị Linh không thích thể thao lắm.",
-     ["Jun-ho đá bóng vào mỗi Chủ nhật.", "Jun-ho thường đá bóng một mình.", "Chị Linh ít khi xem phim."]),
+     ["Jun-ho đá bóng vào mỗi Chủ nhật.", "Jun-ho thường đá bóng một mình vào cuối tuần.", "Chị Linh ít khi xem phim."]),
     ([("B", "흐엉 씨, 내일 저녁에 시간 있어요?"), ("A", "미안해요. 내일은 야근이 있어요. 금요일은 괜찮아요."),
       ("B", "그러면 금요일 저녁에 같이 밥 먹어요.")],
      "Hai người sẽ ăn tối cùng nhau vào thứ Sáu.",
@@ -67,7 +67,7 @@ L4 = [
     ([("A", "민수 씨, 주말에 뭐 했어요?"), ("B", "토요일에는 집에서 쉬었어요. 일요일에는 친구하고 시내를 구경했어요."),
       ("A", "저는 일요일에 박물관에 갔어요.")],
      "Min-su đi tham quan trung tâm thành phố cùng bạn.",
-     ["Min-su nghỉ ở nhà cả hai ngày.", "Min-su đi bảo tàng vào Chủ nhật.", "Người hỏi đi bảo tàng vào thứ Bảy."]),
+     ["Min-su nghỉ ở nhà cả hai ngày.", "Min-su đi bảo tàng cùng với người hỏi vào Chủ nhật.", "Người hỏi đi bảo tàng vào thứ Bảy."]),
 ]
 
 # L5: four announcements (one voice, 합쇼체), then four longer dialogues.
@@ -76,10 +76,10 @@ L5 = [
      "Muốn đổi tiền thì phải đến đâu?", "Tầng ba", ["Tầng bốn", "Tầng một", "Quầy ở lối vào"]),
     ([("B", "환자 여러분께 알립니다. 오늘 내과는 오후 한 시부터 두 시까지 쉽니다. 치과는 오후에도 문을 엽니다.")],
      "Hôm nay khoa nội nghỉ vào lúc nào?", "Từ 1 giờ đến 2 giờ chiều", ["Từ 12 giờ đến 1 giờ chiều", "Cả buổi chiều", "Từ 2 giờ đến 3 giờ chiều"]),
-    ([("A", "손님 여러분, 소포를 보내는 손님은 삼 층으로 올라가십시오. 일 층에서는 송금만 할 수 있습니다.")],
+    ([("A", "손님 여러분, 소포 접수는 삼 층에서 합니다. 삼 층으로 올라가십시오. 일 층에서는 송금만 할 수 있습니다.")],
      "Người muốn gửi bưu kiện phải làm gì?", "Đi lên tầng ba", ["Ở lại tầng một", "Chờ ở lối vào", "Quay lại vào ngày mai"]),
     ([("B", "내일 날씨입니다. 오전에는 맑습니다. 그러나 오후부터 비가 많이 옵니다. 우산을 꼭 가져가십시오.")],
-     "Ngày mai trời bắt đầu mưa từ khi nào?", "Từ buổi chiều", ["Từ sáng sớm", "Từ ban đêm", "Mưa cả ngày"]),
+     "Ngày mai trời bắt đầu mưa từ khi nào?", "Từ buổi chiều", ["Từ sáng sớm", "Từ ban đêm", "Từ tối hôm trước"]),
     ([("A", "어떻게 오셨어요?"), ("B", "어제부터 머리가 아프고 기침이 나요."), ("A", "처음 오셨어요? 외국인 등록증을 주세요."),
       ("B", "여기 있어요. 오래 기다려요?"), ("A", "아니요, 십 분 정도 기다리세요.")],
      "Bệnh nhân phải chờ bao lâu?", "Khoảng 10 phút", ["Khoảng 30 phút", "Khoảng 1 tiếng", "Không phải chờ"]),

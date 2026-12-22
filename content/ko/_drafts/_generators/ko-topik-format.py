@@ -8,6 +8,8 @@ Read 2026-11-05:
  - 한국어능력시험(TOPIK) 기본운영규정, 규정 제204호, 2024.9.12 (8차 개정), published by the test administrator,
    국립국제교육원 (NIIED): https://www.niied.go.kr/convert/preview/1764681490990/index.html — 제3조제2항 (composition),
    〔별표 1〕 under 제4조제1항 (level by total score).
+ - 제60회 한국어능력시험 TOPIK Ⅰ B (2018), a copy of the published paper on a test centre's site, opened 2026-12-22 for its
+   layout only (language, options and points per item); not on an official host, no item copied or compared.
  - NIIED's TOPIK page https://www.niied.go.kr/web/niied/contents/niied_topik (the administrator's overview).
 The course gives an aligned estimate of readiness, never a TOPIK result or certificate (CLAUDE.md non-negotiable 3).
 usage: python -I ko-topik-format.py <repo root>
@@ -19,6 +21,8 @@ READ = "2026-11-05"
 REG = "https://www.niied.go.kr/convert/preview/1764681490990/index.html"
 OVERVIEW = "https://www.niied.go.kr/web/niied/contents/niied_topik"
 TOPIK = "https://www.topik.go.kr/TWGUIDE/TWGUIDE0010.do"
+PAPER = "https://www.mitoyocenter.com/wp-content/uploads/2019/04/60th-TOPIK-I-Test-Papers.pdf"
+PAPER_READ = "2026-12-22"
 
 FORMAT = {
     "generator": "content/ko/_drafts/_generators/ko-topik-format.py",
@@ -28,6 +32,8 @@ FORMAT = {
         {"url": OVERVIEW, "title": "사업 > 한국어능력시험 > 한국어능력시험(TOPIK)", "publisher": "국립국제교육원 (NIIED)", "used": False},
         {"url": TOPIK, "title": "TOPIK 한국어능력시험 (시험 안내)", "publisher": "국립국제교육원 (NIIED)", "used": False,
          "note": "rendered by JavaScript: only the page title was returned on " + READ + "; no figure is taken from it"},
+        {"url": PAPER, "title": "제60회 한국어능력시험 TOPIK Ⅰ B (2018)", "publisher": "a test centre's copy of the published paper", "used": False,
+         "note": "opened " + PAPER_READ + " for the layout only: questions and options all in Korean, four options an item, 2-4 points an item"},
     ],
     "pbt": {
         "where": "제3조제2항",
@@ -73,6 +79,7 @@ CEFR levels, and the app never says they are.
 | [한국어능력시험(TOPIK) 기본운영규정, 규정 제204호 (2024.9.12)]({REG}) | 국립국제교육원 (NIIED), the test administrator | yes |
 | [사업 > 한국어능력시험 > TOPIK]({OVERVIEW}) | NIIED | overview only |
 | [topik.go.kr 시험 안내]({TOPIK}) | NIIED | no — the page is rendered by JavaScript; on {READ} the fetch returned only the title |
+| [제60회 TOPIK Ⅰ B (2018)]({PAPER}) | a test centre's copy of the published paper, not an official host | layout only, opened {PAPER_READ} |
 
 ## TOPIK I (paper-based, PBT) — 제3조제2항, 〔별표 1〕
 
@@ -93,11 +100,23 @@ Level by the total of the section scores: **1급 80–139**, **2급 140–200**.
 - points per item and per section (only level ranges by total score);
 - the number of answer options; the item types within each section.
 
+## Seen in one published paper (제60회, 2018; layout only)
+
+Questions, instructions and options are all in Korean (the cover also gives its rules in English). Every item has four options and is worth 2, 3
+or 4 points. It has kinds of items the course's track does not have: choosing a picture, the main idea, putting
+sentences in order, placing a sentence in a text. Nothing was copied, and no item was compared with the course's items.
+
 ## What the course does with it
 
-- Section 3 (understanding) and the reading / listening items of the capstone are the TOPIK I-aligned practice: listening
-  and reading of the kinds TOPIK I tests (signs, notices, short messages, short dialogues, announcements).
-- Course choice: these items are 4-option choices.
+- Section 3 (understanding) and the reading / listening items of the capstone prepare for the two skills TOPIK I tests,
+  listening and reading. Their kinds of text (signs, notices, short messages, short dialogues, announcements) are the
+  course's choice.
+- The practice track `ko.exam.topik_i` (2 forms of 30 listening + 40 reading items) follows the PBT item counts, times and
+  level thresholds. Its item types, four options, 100 points a section shared equally and two plays of a recording are
+  course choices. Its questions and most options are in Vietnamese, and the track's description says so.
+- `checkedAgainstOfficialGuide` is `false`: the regulation was read, the test guide on topik.go.kr was not. The track's
+  page shows the note that says what was read. **Owner:** open the guide in a browser before release.
+- Every checkpoint item on these texts is a 4-option choice (a course choice).
 - No TOPIK item is reproduced; every item is original.
 """
 
