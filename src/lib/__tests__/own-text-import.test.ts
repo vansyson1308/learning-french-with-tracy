@@ -1,0 +1,237 @@
+/** P5c: files a learner may bring, the broken and hostile ones included: each gives text or a plain reason, in bounded time. */
+import { describe, expect, test } from "bun:test";
+import { deflateRawSync } from "zlib";
+
+import { decodeText } from "../own-text/decode";
+import { importFile, importPasted, OWN_TEXT_LIMITS, sizeProblem, titleOfFile, type ImportResult } from "../own-text/import";
+import { paragraphsOf } from "../own-text/markup";
+import { MAX_SENTENCE_CHARS, paragraphsOfText, sentencesOf } from "../own-text/sentences";
+import { subtitleLines } from "../own-text/subtitles";
+import { inflate, readZipEntry, zipEntries, ZipError } from "../own-text/zip";
+import { epubOf, zipOf } from "./helpers/epub";
+
+const utf8 = (s: string) => new TextEncoder().encode(s);
+const utf16 = (s: string, bigEndian = false, mark = true) => {
+  const text = mark ? `\ufeff${s}` : s;
+  const out = new Uint8Array(text.length * 2);
+  const v = new DataView(out.buffer);
+  for (let i = 0; i < text.length; i++) v.setUint16(2 * i, text.charCodeAt(i), !bigEndian);
+  return out;
+};
+const text = (r: ImportResult) => {
+  if (r.kind !== "text") throw new Error(JSON.stringify(r));
+  return r.sentences;
+};
+const reason = (r: { kind: string; reason?: string }) => (r.kind === "problem" ? r.reason : r.kind);
+const parts = (r: ImportResult) => {
+  if (r.kind !== "parts") throw new Error(JSON.stringify(r));
+  return r;
+};
+
+describe("encodings", () => {
+  const spanish = "El niño comió piñas. ¿Dónde está?";
+  test("UTF-8 and UTF-16, with and without a mark", () => {
+    for (const bytes of [utf8(spanish), utf8(`\ufeff${spanish}`), utf16(spanish), utf16(spanish, true), utf16(spanish, false, false), utf16(spanish, true, false)]) {
+      expect(decodeText(bytes)).toEqual({ ok: true, text: spanish });
+    }
+  });
+
+  test("Windows-1252 keeps Italian and French letters", () => {
+    const italian = "Perché no? È così, però può andare più giù. “Sì”, disse.";
+    const cp: Record<string, number> = { "“": 0x93, "”": 0x94 };
+    expect(decodeText(Uint8Array.from(italian, (c) => cp[c] ?? c.charCodeAt(0)))).toEqual({ ok: true, text: italian });
+  });
+
+  test("Windows-1258 is Vietnamese again, with its tone marks joined", () => {
+    // "Tiếng Việt rất đẹp, tôi học mỗi ngày": vowel byte, then tone byte.
+    const bytes = Uint8Array.from([
+      ...[0x54, 0x69, 0xea, 0xec, 0x6e, 0x67, 0x20, 0x56, 0x69, 0xea, 0xf2, 0x74, 0x20],
+      ...[0x72, 0xe2, 0xec, 0x74, 0x20, 0xf0, 0x65, 0xf2, 0x70, 0x2c, 0x20],
+      ...[0x74, 0xf4, 0x69, 0x20, 0x68, 0x6f, 0xf2, 0x63, 0x20, 0x6d, 0xf4, 0xde, 0x69, 0x20, 0x6e, 0x67, 0x61, 0xcc, 0x79],
+    ]);
+    expect(decodeText(bytes)).toEqual({ ok: true, text: "Tiếng Việt rất đẹp, tôi học mỗi ngày" });
+  });
+
+  test("an old Japanese file is read where the device knows the code page, and refused with advice where it does not", () => {
+    const sjis = Uint8Array.from([0x93, 0xfa, 0x96, 0x7b, 0x8c, 0xea, 0x81, 0x42]);
+    expect(decodeText(sjis, "japanese")).toEqual({ ok: true, text: "日本語。" });
+    const kept = globalThis.TextDecoder;
+    (globalThis as { TextDecoder?: unknown }).TextDecoder = undefined;
+    try {
+      expect(decodeText(sjis, "japanese")).toEqual({ ok: false, reason: "encoding" });
+    } finally {
+      globalThis.TextDecoder = kept;
+    }
+  });
+
+  test("a picture is not a text; malformed UTF-8 never throws", () => {
+    const png = Uint8Array.from({ length: 4000 }, (_, i) => (i * 37) % 256);
+    expect(reason(importFile(png, "a.txt", "latin"))).toBe("binary");
+    for (const bad of [[0xc0, 0xaf], [0xed, 0xa0, 0x80], [0xf5, 0x80, 0x80, 0x80], [0xe2, 0x82]]) expect(() => decodeText(Uint8Array.from(bad))).not.toThrow();
+  });
+});
+
+describe("plain text", () => {
+  test("wrapped lines are one paragraph, an empty line starts another", () => {
+    const wrapped = "Era una mañana fría de invierno y nadie quería salir de\r\nla casa grande.\r\n\r\nLuego salió el sol.";
+    expect(paragraphsOfText(wrapped)).toEqual(["Era una mañana fría de invierno y nadie quería salir de la casa grande.", "Luego salió el sol."]);
+    expect(paragraphsOfText("uno\ndos\ntres")).toEqual(["uno", "dos", "tres"]);
+  });
+
+  test("sentences end where they end in each language", () => {
+    expect(sentencesOf("Mr. Smith paid 3.50 dollars. \"Really?\" she asked. Yes!")).toEqual(["Mr. Smith paid 3.50 dollars.", "\"Really?\" she asked.", "Yes!"]);
+    expect(sentencesOf("Am 3. Mai kommt er z. B. mit dem Zug. Gut.")).toEqual(["Am 3. Mai kommt er z. B. mit dem Zug.", "Gut."]);
+    expect(sentencesOf("「行きますか。」と聞いた。はい！")).toEqual(["「行きますか。」と聞いた。", "はい！"]);
+    expect(sentencesOf("你好吗？我很好。")).toEqual(["你好吗？", "我很好。"]);
+  });
+
+  test("nothing is longer than a block the reader shows, and no character is lost", () => {
+    const long = Array.from({ length: 400 }, (_, i) => `palabra${i}`).join(" ");
+    const cut = sentencesOf(long);
+    expect(Math.max(...cut.map((s) => s.length))).toBeLessThanOrEqual(MAX_SENTENCE_CHARS);
+    expect(cut.join(" ")).toBe(long);
+    const emoji = "😀".repeat(400);
+    expect(sentencesOf(emoji).join("")).toBe(emoji);
+    expect(sentencesOf(emoji).every((s) => !/[\ud800-\udbff]$/.test(s))).toBe(true);
+  });
+
+  test("empty text, spaces and numbers only", () => {
+    for (const empty of ["", " \n\n\t", "123 456\n***", "\u200b\ufeff"]) expect(reason(importPasted(empty))).toBe("empty");
+    expect(reason(importFile(new Uint8Array(0), "a.txt", "latin"))).toBe("empty");
+  });
+
+  test("a text above the cap comes in parts that together are the whole text", () => {
+    const line = "Los niños juegan en el parque y comen pan con queso. ";
+    const long = line.repeat(8000);
+    const r = parts(importFile(utf8(long), "novela_larga.txt", "latin"));
+    expect(r.title).toBe("novela larga");
+    expect(r.parts.length).toBeGreaterThan(2);
+    const back = r.parts.flatMap((_, i) => {
+      const part = r.read(i);
+      if (part.kind !== "text") throw new Error(part.reason);
+      expect(part.sentences.join("").length).toBeLessThanOrEqual(OWN_TEXT_LIMITS.textChars);
+      return part.sentences;
+    });
+    expect(back).toHaveLength(8000);
+    expect(reason(r.read(99))).toBe("empty");
+  });
+
+  test("5 MB is read, more is refused, and nothing hangs", () => {
+    const started = Date.now();
+    const five = new Uint8Array(OWN_TEXT_LIMITS.fileBytes).fill(0x61);
+    expect(importFile(five, "a.txt", "latin").kind).toBe("parts");
+    expect(reason(importFile(new Uint8Array(OWN_TEXT_LIMITS.fileBytes + 1).fill(0x61), "a.txt", "latin"))).toBe("fileTooLarge");
+    for (const nasty of ["<", "[", "(", "{\\", "&", "a.", "\n", "-->", "<p", "\"", "( "]) importFile(utf8(`00:01 --> 00:02\n${nasty.repeat(200_000)}`), "a.srt", "latin");
+    expect(Date.now() - started).toBeLessThan(20_000);
+    expect(sizeProblem("a.epub", OWN_TEXT_LIMITS.bookBytes + 1)).toBe("bookTooLarge");
+    expect(sizeProblem("a.srt", OWN_TEXT_LIMITS.fileBytes + 1)).toBe("fileTooLarge");
+    expect(sizeProblem("a.srt", undefined)).toBeNull();
+  });
+
+  test("titles", () => {
+    expect(titleOfFile("content://x/mi_libro.es.txt")).toBe("mi libro.es");
+    const r = importPasted("Una frase bastante larga que no cabe en el título de la lista. Otra.");
+    expect(r.kind === "text" && r.title).toBe("Una frase bastante larga que no cabe en…");
+  });
+});
+
+describe("subtitles", () => {
+  const srt = `1\r\n00:00:01,000 --> 00:00:02,500\r\n<i>Hola, {\\an8}Marta.</i>\r\n\r\n2\r\n00:00:03,000 --> 00:00:04,000\r\n[música]\r\n\r\n3\r\n00:00:05,000 --> 00:00:06,000\r\n<font color="#ff0000">No sé dónde</font>\r\n\r\n4\r\n00:00:06,000 --> 00:00:07,000\r\nestá mi perro.\r\n\r\n5\r\n00:00:08,000 --> 00:00:09,000\r\n- ¿Vienes?\r\n- Sí &amp; no.\r\n`;
+  test("srt: no numbers, times, tags or sounds; a sentence over two cues is one", () => {
+    expect(text(importFile(utf8(srt), "peli.srt", "latin"))).toEqual(["Hola, Marta.", "No sé dónde está mi perro.", "¿Vienes?", "Sí & no."]);
+  });
+
+  test("vtt: header, notes, settings, voices and rolling captions", () => {
+    const vtt = `WEBVTT - x\n\nNOTE this is\na note\n\nSTYLE\n::cue { color: red }\n\nintro\n00:01.000 --> 00:02.000 align:start\n<v Ana>Buenos <00:01.500><c>días</c>\n\n00:02.000 --> 00:03.000\nBuenos días\n\n00:03.000 --> 00:04.000\n♪ La la ♪\n`;
+    const r = importFile(utf8(vtt), "x.vtt", "latin");
+    expect(r.kind === "text" && r.source).toBe("subtitles");
+    expect(text(r)).toEqual(["Buenos días", "La la"]);
+  });
+
+  test("Japanese cues join without a space; pasted subtitles are recognised", () => {
+    expect(subtitleLines("1\n00:00:01,000 --> 00:00:02,000\n明日は\n雨です。")).toEqual(["明日は雨です。"]);
+    expect(text(importPasted(srt))[0]).toBe("Hola, Marta.");
+  });
+});
+
+describe("zip", () => {
+  test("what zlib packs comes back, at every level and size", () => {
+    for (const size of [0, 1, 300, 70_000]) {
+      const raw = Uint8Array.from({ length: size }, (_, i) => (i * i) % 251);
+      for (const level of [0, 1, 9]) expect(inflate(new Uint8Array(deflateRawSync(raw, { level })), 1 << 20)).toEqual(raw);
+    }
+  });
+
+  const problemOf = (work: () => unknown) => {
+    try {
+      work();
+    } catch (e) {
+      if (e instanceof ZipError) return e.reason;
+      throw e;
+    }
+    return "none";
+  };
+  const read = (zip: Uint8Array, name: string, limit = 1 << 20) => readZipEntry(zip, zipEntries(zip).get(name)!, limit);
+
+  test("a bomb stops at the limit, whatever size it claims", () => {
+    const zeros = new Uint8Array(50_000_000);
+    expect(problemOf(() => read(zipOf([{ name: "a", data: zeros }]), "a"))).toBe("tooLarge");
+    expect(problemOf(() => read(zipOf([{ name: "a", data: zeros, lie: { size: 10 } }]), "a"))).not.toBe("none");
+    expect(problemOf(() => inflate(new Uint8Array(deflateRawSync(zeros)), 1000))).toBe("tooLarge");
+  });
+
+  test("a wrong checksum, a locked entry, a cut file and noise are refused", () => {
+    expect(problemOf(() => read(zipOf([{ name: "a", data: "hola", lie: { crc: 1 } }]), "a"))).toBe("damaged");
+    expect(problemOf(() => read(zipOf([{ name: "a", data: "hola", lie: { flags: 1 } }]), "a"))).toBe("encrypted");
+    const whole = zipOf([{ name: "a", data: "hola ".repeat(500) }]);
+    for (let n = 0; n < whole.length; n += 7) expect(problemOf(() => read(whole.slice(0, n), "a"))).toBe("damaged");
+    for (let seed = 1; seed < 200; seed++) {
+      const noisy = whole.slice();
+      noisy[(seed * 7919) % noisy.length]! ^= 1 + (seed % 255);
+      expect(() => {
+        try {
+          const e = zipEntries(noisy).get("a");
+          if (e !== undefined) readZipEntry(noisy, e, 1 << 20);
+        } catch (err) {
+          if (!(err instanceof ZipError)) throw err;
+        }
+      }).not.toThrow();
+    }
+  });
+});
+
+describe("epub", () => {
+  test("title, language, chapters by name, text of one chapter; pages without a name go with the chapter before", () => {
+    const r = parts(
+      importFile(
+        epubOf({ title: "Don &amp; Co", language: "es-ES", chapters: [{ title: "Uno", body: "<h1>Uno</h1><p>El perro duerme. El gato come.</p>" }, { body: "<p>Sigue el cap&iacute;tulo.</p>" }, { title: "Dos", body: "<p>Fin.</p>" }] }),
+        "x.epub",
+        "latin"
+      )
+    );
+    expect([r.title, r.language, r.parts]).toEqual(["Don & Co", "es-es", [{ title: "Uno" }, { title: "Dos" }]]);
+    expect(r.read(0)).toEqual({ kind: "text", sentences: ["Uno", "El perro duerme.", "El gato come.", "Sigue el capítulo."] });
+    expect(r.read(1)).toEqual({ kind: "text", sentences: ["Fin."] });
+  });
+
+  test("scripts, styles, hidden readings and pictures give no text; broken markup still gives its words", () => {
+    const body = `<script>if (a < b) { document.write("<p>malo</p>") }</script><p onclick="alert('x')">Hola <b>mun</b>do<!-- <p>no</p> --></p><svg><text>no</text></svg><p>私は<ruby>本<rp>(</rp><rt>ほん</rt><rp>)</rp></ruby>が好き。<p>sin cerrar <a href="javascript:alert(1)">aquí</a> 1 < 2`;
+    expect(paragraphsOf(body)).toEqual(["Hola mundo", "私は本が好き。", "sin cerrar aquí 1 < 2"]);
+  });
+
+  test("a book under DRM is refused as such; hidden fonts are not DRM", () => {
+    const enc = (algorithm: string) => [{ name: "META-INF/encryption.xml", data: `<encryption><enc:EncryptedData><enc:EncryptionMethod Algorithm="${algorithm}"/></enc:EncryptedData></encryption>` }];
+    const chapters = [{ title: "Uno", body: "<p>Hola.</p>" }];
+    expect(reason(importFile(epubOf({ chapters, extra: enc("http://www.w3.org/2001/04/xmlenc#aes128-cbc") }), "x.epub", "latin"))).toBe("encrypted");
+    expect(importFile(epubOf({ chapters, extra: enc("http://www.idpf.org/2008/embedding") }), "x.epub", "latin").kind).toBe("parts");
+  });
+
+  test("a zip that is no book, a book without pages, an empty and an oversized chapter", () => {
+    expect(reason(importFile(zipOf([{ name: "a.txt", data: "hola" }]), "x.epub", "latin"))).toBe("damaged");
+    expect(reason(importFile(epubOf({ chapters: [], opf: "<package><manifest/><spine/></package>" }), "x.epub", "latin"))).toBe("empty");
+    const r = parts(importFile(epubOf({ chapters: [{ title: "Foto", body: "<img src='a.png'/>" }, { title: "Bomba", body: "<p>a</p>".repeat(700_000) }, { title: "Largo", body: "<p>Hola a todos los amigos de aquí.</p>".repeat(9000) }] }), "x.epub", "latin"));
+    expect(reason(r.read(0))).toBe("empty");
+    expect(reason(r.read(1))).toBe("bookTooLarge");
+    expect(reason(r.read(2))).toBe("textTooLong");
+  });
+});
