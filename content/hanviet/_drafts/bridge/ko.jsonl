@@ -419,8 +419,8 @@
 {"id": "ko:w:jageop", "word": "작업", "chars": "作業", "reading": "tác nghiệp", "status": "link", "match": "shifted", "pos": "different", "viWord": "tác nghiệp", "viSense": "làm việc chuyên môn tại hiện trường", "note": "작업 là danh từ, chỉ công việc sản xuất; tác nghiệp hay nói về phóng viên, bộ đội."}
 {"id": "ko:w:gigye", "word": "기계", "chars": "機械", "reading": "cơ giới", "status": "link", "match": "shifted", "pos": "same", "viWord": "cơ giới", "viSense": "xe và máy có động cơ", "note": "기계 là máy móc nói chung; cơ giới chủ yếu gặp trong \"xe cơ giới\", \"cơ giới hoá\"."}
 {"id": "ko:w:anjeon", "word": "안전", "chars": "安全", "reading": "an toàn", "status": "link", "match": "same", "pos": "different", "viWord": "an toàn", "viSense": "không có nguy hiểm", "note": "안전 là danh từ \"sự an toàn\"; tính từ là 안전하다."}
-{"id": "ko:w:anjeonmo", "word": "안전모", "chars": "安全帽", "reading": "an toàn mạo", "status": "link", "viWord": "an toàn", "match": "shifted", "viSense": "không có nguy hiểm", "note": "안전 là an toàn, 모 là mũ: 안전모 là mũ bảo hộ.", "pos": "same"}
-{"id": "ko:w:anjeonhwa", "word": "안전화", "chars": "安全靴", "reading": "an toàn ngoa", "status": "link", "viWord": "an toàn", "match": "shifted", "viSense": "không có nguy hiểm", "note": "안전 là an toàn, 화 là giày: 안전화 là giày bảo hộ.", "pos": "same"}
+{"id": "ko:w:anjeonmo", "word": "안전모", "chars": "安全帽", "reading": "an toàn mạo", "status": "link", "viWord": "an toàn", "match": "shifted", "viSense": "không có nguy hiểm", "note": "안전 là an toàn, 모 là mũ: 안전모 là mũ bảo hộ.", "pos": "different"}
+{"id": "ko:w:anjeonhwa", "word": "안전화", "chars": "安全靴", "reading": "an toàn ngoa", "status": "link", "viWord": "an toàn", "match": "shifted", "viSense": "không có nguy hiểm", "note": "안전 là an toàn, 화 là giày: 안전화 là giày bảo hộ.", "pos": "different"}
 {"id": "ko:w:janggap", "word": "장갑", "chars": "掌匣", "reading": "chưởng hạp", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:jageopbok", "word": "작업복", "chars": "作業服", "reading": "tác nghiệp phục", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:maseukeu", "word": "마스크", "chars": null, "reading": null, "status": "none", "why": "loanword"}
@@ -686,7 +686,7 @@
 {"id": "ko:w:daepi", "word": "대피", "chars": "待避", "reading": "đãi tị", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:gugeupcha", "word": "구급차", "chars": "救急車", "reading": "cứu cấp xa", "status": "none", "why": "no Vietnamese word (Vietnamese has the reverse, cấp cứu)"}
 {"id": "ko:w:eunggeupsil", "word": "응급실", "chars": "應急室", "reading": "ứng cấp thất", "status": "none", "why": "no Vietnamese word"}
-{"id": "ko:w:bohogu", "word": "보호구", "chars": "保護具", "reading": "bảo hộ cụ", "status": "link", "viWord": "bảo hộ", "match": "shifted", "viSense": "che chở, giữ cho an toàn", "note": "보호 là bảo hộ, 구 là đồ dùng: 보호구 là đồ bảo hộ.", "pos": "same"}
+{"id": "ko:w:bohogu", "word": "보호구", "chars": "保護具", "reading": "bảo hộ cụ", "status": "link", "viWord": "bảo hộ", "match": "shifted", "viSense": "che chở, giữ cho an toàn", "note": "보호 là bảo hộ, 구 là đồ dùng: 보호구 là đồ bảo hộ.", "pos": "different"}
 {"id": "ko:w:gwimagae", "word": "귀마개", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:boan-gyeong", "word": "보안경", "chars": "保眼鏡", "reading": "bảo nhãn kính", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:jigecha", "word": "지게차", "chars": "車", "reading": "xa", "status": "none", "why": "mixed (native 지게 + 車); no Vietnamese word"}
@@ -719,7 +719,7 @@
 {"id": "ko:w:jeungsang", "word": "증상", "chars": "症狀", "reading": "chứng trạng", "status": "none", "why": "archaic (today Vietnamese says triệu chứng)"}
 {"id": "ko:w:chigwa", "word": "치과", "chars": "齒科", "reading": "xỉ khoa", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:naegwa", "word": "내과", "chars": "內科", "reading": "nội khoa", "status": "link", "match": "same", "pos": "same", "viWord": "nội khoa", "viSense": "ngành chữa bệnh không cần mổ"}
-{"id": "ko:w:sohwaje", "word": "소화제", "chars": "消化劑", "reading": "tiêu hoá tễ", "status": "link", "viWord": "tiêu hoá", "match": "shifted", "viSense": "biến thức ăn thành chất nuôi cơ thể", "note": "소화 là tiêu hoá, 제 là thuốc: 소화제 là thuốc tiêu hoá.", "pos": "same"}
+{"id": "ko:w:sohwaje", "word": "소화제", "chars": "消化劑", "reading": "tiêu hoá tễ", "status": "link", "viWord": "tiêu hoá", "match": "shifted", "viSense": "biến thức ăn thành chất nuôi cơ thể", "note": "소화 là tiêu hoá, 제 là thuốc: 소화제 là thuốc tiêu hoá.", "pos": "different"}
 {"id": "ko:w:jintongje", "word": "진통제", "chars": "鎭痛劑", "reading": "trấn thống tễ", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:sangcheo", "word": "상처", "chars": "傷處", "reading": "thương xứ", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:samgyeopsal", "word": "삼겹살", "chars": "三", "reading": "tam", "status": "none", "why": "mixed (三 + native 겹살); no Vietnamese word"}
@@ -848,7 +848,7 @@
 {"id": "ko:w:soljiki", "word": "솔직히", "chars": "率直", "reading": "suất trực", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:jeonghwaki", "word": "정확히", "chars": "正確", "reading": "chính xác", "status": "link", "match": "same", "pos": "same", "viWord": "chính xác", "viSense": "đúng hoàn toàn, không sai lệch"}
 {"id": "ko:w:chungbunhi", "word": "충분히", "chars": "充分", "reading": "sung phận", "status": "none", "why": "no Vietnamese word"}
-{"id": "ko:w:bunmyeonghi", "word": "분명히", "chars": "分明", "reading": "phân minh", "status": "link", "match": "shifted", "pos": "same", "viWord": "phân minh", "viSense": "rõ ràng, sòng phẳng, đúng sai rạch ròi", "note": "분명히 là \"chắc chắn, rõ ràng là\"; phân minh là đúng sai rạch ròi."}
+{"id": "ko:w:bunmyeonghi", "word": "분명히", "chars": "分明", "reading": "phân minh", "status": "link", "match": "shifted", "pos": "different", "viWord": "phân minh", "viSense": "rõ ràng, sòng phẳng, đúng sai rạch ròi", "note": "분명히 là \"chắc chắn, rõ ràng là\"; phân minh là đúng sai rạch ròi."}
 {"id": "ko:w:yeoksi", "word": "역시", "chars": "亦是", "reading": "diệc thị", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:jeogeodo", "word": "적어도", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:geureona", "word": "그러나", "chars": null, "reading": null, "status": "none", "why": "native word"}

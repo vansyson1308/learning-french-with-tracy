@@ -1612,3 +1612,12 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+## 2026-12-22 — P5h: the independent audit of the word links (12 findings)
+
+- compile: changed  src/content/bridge/de.json
+- compile: changed  src/content/bridge/es.json
+- compile: changed  src/content/bridge/fr.json
+- compile: changed  src/content/bridge/it.json
+- compile: changed  src/content/bridge/ja.json
+- compile: changed  src/content/bridge/ko.json
+- compile: changed  src/content/bridge/zh.json
