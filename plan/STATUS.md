@@ -1,5 +1,13 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P5g phòng luyện tai (22/12/2026): xong cho tiếng Anh và tiếng Hàn.** Người học nghe những cặp âm người Việt hay lẫn, làm bài kiểm tra trước và sau, rồi thấy tai mình khá lên hay chưa.
+> - **Tiếng Hàn dùng giọng người thật:** 189 đoạn ghi âm của 12 người. Em đọc cả 287 câu và bỏ 116 câu về chính trị, tôn giáo, vụ án, hoặc sai ngữ pháp.
+> - **Tiếng Anh dùng giọng máy**, màn hình ghi rõ. **Tiếng Trung và tiếng Nhật chưa mở** vì giọng máy đọc từ đơn không đủ rõ.
+> - Chưa ai nghe các đoạn này, và chưa thử trên điện thoại thật.
+> - **Lỗi lộ ra khi phản biện, đã sửa:** trong bài đóng vai, trả lời "Vâng, nhưng tôi không đi được" vẫn được chấm là nhận lời, ở bảy ngôn ngữ, cả trong bài kiểm tra. Bản sửa đầu lại từ chối nhầm nhiều câu đúng; bản đang dùng không từ chối nhầm câu nào trong 156 câu thử, và bắt được 144 trong 223 câu từ chối.
+> - **Mơ:** 18 ý tưởng mới, không ý nào đủ mạnh để dựng ngay. Hai ý bản nhỏ để dành cho v1.1: tự kiểm tra 20 từ ngẫu nhiên sau kỳ nghỉ dài, và nút "Ngừng hỏi" cho từ mình không cần.
+> - Báo cáo: `plan/reports/P5g.md`.
+
 > **P5e ngữ pháp từ lỗi của bạn (22/12/2026): xong, chung một PR với P5d và P5f.** Trả lời sai thì app gọi tên quy tắc, bắt làm lại đúng, rồi hẹn ôn quy tắc đó. Tám ngôn ngữ, mỗi ngôn ngữ 9 hoặc 10 quy tắc.
 > - Không chắc thì app im lặng. Bản đầu gán nhầm lỗi cho 1.889 trong 26.896 câu đúng; giờ không còn câu nào trong bộ đó.
 > - Đã qua hai lượt duyệt ngôn ngữ, một lượt phản biện máy và một lượt đọc lại chỗ sửa, đều bằng AI. Chưa có người bản ngữ đọc.

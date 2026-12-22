@@ -136,6 +136,15 @@ Practice → **Review words**, **Review listening** and **Review speaking** each
 
 Listening exercises play a recorded clip (**Play audio**, then **Play again**). Tap **Slow** for a slowed replay. In practice you can replay as often as you like; in scored checks the number of plays is limited and shown. Answer the comprehension question, then **Check**.
 
+**Ear lab.** Some courses have sounds that are easy to mix up. Where the app has enough clips for them, Practice shows the card **Ear lab**; a course without clips has no card. You need sound; headphones help. For each pair of sounds:
+
+1. A **short check** of 12 questions: you hear a word or a sentence and choose the spelling that matches the sound. In a sentence a bar shows where to listen; the sentence itself appears only after your answer, in training. The app does not say right or wrong. With 85 % or more right there is nothing to train, and the app says so.
+2. **How to tell them apart**: where tongue and breath go, compared with sounds you know.
+3. A longer **check before training**, then **sessions** of about 60 questions, at most 10 minutes, one a day. You start with one voice at a time; when you do well, the voices are mixed. After a mistake the app plays the clip, another one with the other sound, and the clip again. Sessions with fewer than 20 questions are not counted.
+4. After six sessions the same **check again**, and once more 30 days later. The app compares before and after, and says so when there is no progress or when the difference can be luck. The last check is one more number for you, without a verdict.
+
+In the checks before and after training, every question has a voice or a word that is not used in training. Not both: many questions use a word you did train, said by a new voice. The result tells you how many questions have a new voice and how many a new word. The short check at the start uses clips from the training. The label **Computer voice** means the clips were not spoken by people. Hearing the sounds better does not by itself improve your pronunciation. Nothing here changes your reviews, points or estimated level. If a check showed that you mix sounds up, Today may remind you, at most once a week.
+
 ## 15. Speaking practice
 
 Speaking exercises come in two kinds: **repeat after the model** (you hear a model clip and say it back) and **say it yourself** (you get a situation and facts, and produce the sentence). Tap **Record your answer**, speak, tap **Stop recording**. The app shows *I heard: …* with what your device's recogniser understood, and either *Sounds right — check to continue!* or *Not quite. Try again, or check what you have.* You can **Play back my recording** before you decide. You have two attempts; then the model answer is shown.

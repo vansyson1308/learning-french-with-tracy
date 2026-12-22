@@ -495,6 +495,25 @@ itself.
 - The words of different languages are mixed in one trial. A trial says nothing about another learner.
 - Nobody has run a trial to its end yet.
 
+## Yes, but no (2026-12-22)
+
+- In a role play, "yes" with a refusal in unusual words still counts as a yes. 144 of 223 such answers written by a reviewer are caught; the rest pass, because the app would rather miss one than refuse a right answer.
+
+## Ear lab (P5g, 2026-12-22)
+
+- Mandarin has none: the synthetic voices said single characters so badly that a recogniser heard the right word in 10 to 42 % of the clips, and half is needed.
+- Japanese has none: both contrasts are about length, and the synthetic voices draw out a word said alone. The recogniser heard 11 of 48 short-vowel words and 9 of 48 words with a double consonant as the word asked.
+- English uses synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
+- A contrast with synthetic voices is offered only when a speech recogniser hears at least half of its clips as the word asked, on each side, and at least three times as many as the other word. Clips it heard as neither word stay; `content/reports/ear-lab.json` counts them. No person has listened to the synthetic clips.
+- French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
+- A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The word "better" can still be wrong for about 1 in 20 learners who did not improve, per contrast; with four contrasts, for about 1 in 5 on at least one. The check a month later gives no verdict.
+- The check before training comes after the explanation, so what the explanation alone changed is not in "before and after". The checks are the same each time; the app never plays their clips in training, but a learner can remember them.
+- Korean uses 189 recordings of 12 real speakers (Zeroth-Korean, news and talk read aloud). Recognisers and an AI reader of the text checked them; no person has listened. 6 to 13 of the 18 to 24 probe questions have a voice never trained with.
+- In Korean the recordings are whole sentences of 7 to 15 words. The buttons show only the letters of the sound (ㅅ or ㅆ), because the word would give the answer. The place to listen at was measured by a speech recogniser and can be off by a little.
+- A session ends when the app is closed by the system; nothing of it is kept then.
+- With TalkBack the options are read by the phone's own voice, in its language. It says the spelling, not which one is right, but the task is about sound and spelling together, so it is harder that way. Not tried on a device.
+- The explanations were written by AI and have not been reviewed by a phonetician or a teacher.
+
 ## Grammar rules from your mistakes (P5e, 2026-12-22)
 
 - Six to ten rules per language, not a grammar checker. The app stays silent when it cannot name the mistake for certain, so many mistakes get no rule.

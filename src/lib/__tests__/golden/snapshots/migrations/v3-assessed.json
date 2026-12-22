@@ -172,10 +172,11 @@
         "encounters",
         "storyRecall",
         "trials",
-        "grammar"
+        "grammar",
+        "ear"
       ]
     },
-    "persistVersion": 16
+    "persistVersion": 17
   },
   "fromVersion": 3,
   "invariants": [],
@@ -375,6 +376,9 @@
     "dailyNewWords": 5,
     "dailyXp": 30,
     "dailyXpDay": "2026-01-10",
+    "ear": {
+      "contrasts": {}
+    },
     "encounters": [],
     "grammar": {},
     "hearts": 3,
@@ -750,6 +754,9 @@
       "dailyNewWords": 5,
       "dailyXp": 30,
       "dailyXpDay": "2026-01-10",
+      "ear": {
+        "contrasts": {}
+      },
       "encounters": [],
       "grammar": {},
       "hearts": 3,
@@ -768,5 +775,5 @@
       "uiLanguage": "system"
     }
   },
-  "toVersion": 16
+  "toVersion": 17
 }

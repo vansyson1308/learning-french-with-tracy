@@ -60,6 +60,8 @@ export function attachKokoroPhonemes<C extends { clipId: string; segments: S[] }
 ): { clips: C[]; problems: string[] } {
   const languageOf = (s: PhonemeSegment): string | null => {
     const v = voicesById.get(s.voiceId);
+    // P5g: an ear lab word brings the phonemes of its authored pinyin or kana.
+    if (s.phonemes !== undefined) return null;
     return v !== undefined && v.engine === "kokoro" && kokoroFrontend(engines, v.language) === "course-readings" ? v.language : null;
   };
   if (!clips.some((c) => c.segments.some((s) => languageOf(s) !== null))) return { clips: [...clips], problems: [] };

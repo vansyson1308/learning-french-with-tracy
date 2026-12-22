@@ -28,7 +28,9 @@ export type NearWord = { itemId: string; via: string };
 export function nearlyKnown(bridge: Bridge | null, held: ReadonlySet<string>, cards: Cards): NearWord[] {
   if (bridge === null) return [];
   return Object.entries(bridge.near).flatMap(([itemId, twins]) => {
-    if (cards?.[`${itemId}|recognize`] !== undefined) return [];
+    // "new": its only answer was undone, so the word was never asked.
+    const card = cards?.[`${itemId}|recognize`];
+    if (card !== undefined && card.state !== "new") return [];
     const via = twins.find((id) => held.has(id));
     return via === undefined ? [] : [{ itemId, via }];
   });

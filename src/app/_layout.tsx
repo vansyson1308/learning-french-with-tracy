@@ -127,6 +127,8 @@ export default function RootLayout() {
         <Stack.Screen name="text/index" />
         <Stack.Screen name="text/[id]" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="story/[id]" options={{ presentation: "fullScreenModal" }} />
+        <Stack.Screen name="ear/index" />
+        <Stack.Screen name="ear/[id]" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="checkpoint/[id]" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="placement/intro" options={{ presentation: "modal" }} />
         <Stack.Screen name="placement/run" options={{ presentation: "fullScreenModal" }} />

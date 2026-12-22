@@ -1,0 +1,4597 @@
+{
+  "language": "en",
+  "contrasts": [
+    {
+      "id": "en.final-voicing",
+      "name": "Phụ âm cuối: bed và bet",
+      "categories": [
+        {
+          "id": "voiced",
+          "label": "cuối là d, z, g, v (cổ họng còn rung)"
+        },
+        {
+          "id": "voiceless",
+          "label": "cuối là t, s, k, f (cổ họng không rung)"
+        }
+      ],
+      "explain": {
+        "intro": "Ở cuối tiếng, tiếng Việt chỉ có m, n, ng, nh, các âm lướt như i, o và p, t, c, ch không bật ra. Tiếng Anh có thêm d, g, v, z và cả s, f. Nhiều từ chỉ khác nhau ở chính âm cuối này.",
+        "points": [
+          {
+            "category": "voiced",
+            "text": "bed, bag, prize: dây thanh thường còn rung một chút khi khép âm cuối. Nguyên âm phía trước được kéo dài rõ rệt."
+          },
+          {
+            "category": "voiceless",
+            "text": "bet, back: âm cuối tắt gọn. price, leaf: tiếng xì rõ và mạnh. Dây thanh không rung, nguyên âm phía trước ngắn hơn."
+          }
+        ],
+        "listenFor": "Đừng chỉ chờ phụ âm cuối vì nó thường rất nhẹ. Hãy nghe độ dài của nguyên âm: dài là bed, ngắn là bet."
+      },
+      "synthetic": true,
+      "probe": {
+        "voices": [
+          "f",
+          "m"
+        ],
+        "questions": 20,
+        "newVoice": 20,
+        "newWord": 14
+      },
+      "clips": [
+        {
+          "key": "018cbf14d09356409f3f",
+          "category": "voiceless",
+          "word": "race",
+          "foil": {
+            "category": "voiced",
+            "word": "raise",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.607
+        },
+        {
+          "key": "03443b9d2b6f001e3b00",
+          "category": "voiced",
+          "word": "rise",
+          "foil": {
+            "category": "voiceless",
+            "word": "rice",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.697
+        },
+        {
+          "key": "03e9734e8039de9c9b07",
+          "category": "voiceless",
+          "word": "leaf",
+          "foil": {
+            "category": "voiced",
+            "word": "leave",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.617
+        },
+        {
+          "key": "04e2c14f35542f06cee0",
+          "category": "voiced",
+          "word": "raise",
+          "foil": {
+            "category": "voiceless",
+            "word": "race",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "0b456f6ef1a5227f8134",
+          "category": "voiceless",
+          "word": "neat",
+          "foil": {
+            "category": "voiced",
+            "word": "need",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "14bcfe349cf817f23f3a",
+          "category": "voiceless",
+          "word": "sight",
+          "foil": {
+            "category": "voiced",
+            "word": "side",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.536
+        },
+        {
+          "key": "1a900cd6cdea043bbdb2",
+          "category": "voiceless",
+          "word": "price",
+          "foil": {
+            "category": "voiced",
+            "word": "prize",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.587
+        },
+        {
+          "key": "1af2067381570ecc09b5",
+          "category": "voiceless",
+          "word": "peace",
+          "foil": {
+            "category": "voiced",
+            "word": "peas",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.607
+        },
+        {
+          "key": "1bf7d3d71f41c712a9fc",
+          "category": "voiced",
+          "word": "eyes",
+          "foil": {
+            "category": "voiceless",
+            "word": "ice",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.556
+        },
+        {
+          "key": "1dd5cd079ea28616980e",
+          "category": "voiceless",
+          "word": "safe",
+          "foil": {
+            "category": "voiced",
+            "word": "save",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.607
+        },
+        {
+          "key": "1f68f9c3ff6e4f89f2b9",
+          "category": "voiced",
+          "word": "build",
+          "foil": {
+            "category": "voiceless",
+            "word": "built",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "20a9bdb70524eec3bb82",
+          "category": "voiceless",
+          "word": "back",
+          "foil": {
+            "category": "voiced",
+            "word": "bag",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.666
+        },
+        {
+          "key": "227023f24cc10b21de4a",
+          "category": "voiced",
+          "word": "seed",
+          "foil": {
+            "category": "voiceless",
+            "word": "seat",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.707
+        },
+        {
+          "key": "22d560c781d38fb05cb4",
+          "category": "voiced",
+          "word": "side",
+          "foil": {
+            "category": "voiceless",
+            "word": "sight",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.587
+        },
+        {
+          "key": "24a8e59d265db5d1b8c4",
+          "category": "voiced",
+          "word": "bag",
+          "foil": {
+            "category": "voiceless",
+            "word": "back",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.947
+        },
+        {
+          "key": "28b2ff06c325a358b3bc",
+          "category": "voiced",
+          "word": "save",
+          "foil": {
+            "category": "voiceless",
+            "word": "safe",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.676
+        },
+        {
+          "key": "2a3332b6875ac1f48006",
+          "category": "voiceless",
+          "word": "neat",
+          "foil": {
+            "category": "voiced",
+            "word": "need",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.636
+        },
+        {
+          "key": "3154595171eed3844524",
+          "category": "voiced",
+          "word": "seed",
+          "foil": {
+            "category": "voiceless",
+            "word": "seat",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "315e0e792c4bdfed0a11",
+          "category": "voiced",
+          "word": "prize",
+          "foil": {
+            "category": "voiceless",
+            "word": "price",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.607
+        },
+        {
+          "key": "33652a2cef716ed5acd4",
+          "category": "voiceless",
+          "word": "back",
+          "foil": {
+            "category": "voiced",
+            "word": "bag",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.567
+        },
+        {
+          "key": "33bca6cefbe2b3c1f17e",
+          "category": "voiceless",
+          "word": "back",
+          "foil": {
+            "category": "voiced",
+            "word": "bag",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.587
+        },
+        {
+          "key": "35fea19521d2d588e028",
+          "category": "voiced",
+          "word": "rise",
+          "foil": {
+            "category": "voiceless",
+            "word": "rice",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.646
+        },
+        {
+          "key": "36683549fd90482fe393",
+          "category": "voiced",
+          "word": "raise",
+          "foil": {
+            "category": "voiceless",
+            "word": "race",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.617
+        },
+        {
+          "key": "3794784c383ca62ebca4",
+          "category": "voiceless",
+          "word": "white",
+          "foil": {
+            "category": "voiced",
+            "word": "wide",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "395344287fc4ac96b47c",
+          "category": "voiced",
+          "word": "save",
+          "foil": {
+            "category": "voiceless",
+            "word": "safe",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.656
+        },
+        {
+          "key": "3d29239c6df19f36caab",
+          "category": "voiceless",
+          "word": "white",
+          "foil": {
+            "category": "voiced",
+            "word": "wide",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.577
+        },
+        {
+          "key": "403141005bdbaab08a99",
+          "category": "voiced",
+          "word": "bed",
+          "foil": {
+            "category": "voiceless",
+            "word": "bet",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.697
+        },
+        {
+          "key": "40ee2dcde18560e48b09",
+          "category": "voiced",
+          "word": "leave",
+          "foil": {
+            "category": "voiceless",
+            "word": "leaf",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.636
+        },
+        {
+          "key": "4154467156aa025a45a4",
+          "category": "voiced",
+          "word": "build",
+          "foil": {
+            "category": "voiceless",
+            "word": "built",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.567
+        },
+        {
+          "key": "424d8d3bd1da8b727ffa",
+          "category": "voiced",
+          "word": "side",
+          "foil": {
+            "category": "voiceless",
+            "word": "sight",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.646
+        },
+        {
+          "key": "4281ac81af98765dc3da",
+          "category": "voiceless",
+          "word": "wrote",
+          "foil": {
+            "category": "voiced",
+            "word": "road",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "4c8c8845a7484c2cc27c",
+          "category": "voiceless",
+          "word": "bet",
+          "foil": {
+            "category": "voiced",
+            "word": "bed",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.786
+        },
+        {
+          "key": "4ddfa21ab51cbc371962",
+          "category": "voiceless",
+          "word": "bet",
+          "foil": {
+            "category": "voiced",
+            "word": "bed",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.776
+        },
+        {
+          "key": "5100fcfb86ce860a93c8",
+          "category": "voiceless",
+          "word": "leaf",
+          "foil": {
+            "category": "voiced",
+            "word": "leave",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.607
+        },
+        {
+          "key": "51684fd339d5058462bf",
+          "category": "voiced",
+          "word": "road",
+          "foil": {
+            "category": "voiceless",
+            "word": "wrote",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.686
+        },
+        {
+          "key": "51e07ce7f8927eefdf8f",
+          "category": "voiced",
+          "word": "need",
+          "foil": {
+            "category": "voiceless",
+            "word": "neat",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.656
+        },
+        {
+          "key": "54e75800589338d0857c",
+          "category": "voiceless",
+          "word": "neat",
+          "foil": {
+            "category": "voiced",
+            "word": "need",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.707
+        },
+        {
+          "key": "56b188edeaff4303c998",
+          "category": "voiceless",
+          "word": "built",
+          "foil": {
+            "category": "voiced",
+            "word": "build",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "592f0462bada91559f60",
+          "category": "voiceless",
+          "word": "sight",
+          "foil": {
+            "category": "voiced",
+            "word": "side",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.556
+        },
+        {
+          "key": "5ae7fb4cfeb6d92900da",
+          "category": "voiced",
+          "word": "eyes",
+          "foil": {
+            "category": "voiceless",
+            "word": "ice",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "5de82a938f6f2c2567bd",
+          "category": "voiceless",
+          "word": "sight",
+          "foil": {
+            "category": "voiced",
+            "word": "side",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "5f7d9888a30aaca01755",
+          "category": "voiceless",
+          "word": "safe",
+          "foil": {
+            "category": "voiced",
+            "word": "save",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.567
+        },
+        {
+          "key": "620e950a70fafa214b33",
+          "category": "voiced",
+          "word": "side",
+          "foil": {
+            "category": "voiceless",
+            "word": "sight",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "63523df5bda0121ecfc8",
+          "category": "voiced",
+          "word": "save",
+          "foil": {
+            "category": "voiceless",
+            "word": "safe",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.587
+        },
+        {
+          "key": "75e4c94623ee5e36fc9c",
+          "category": "voiceless",
+          "word": "rice",
+          "foil": {
+            "category": "voiced",
+            "word": "rise",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.666
+        },
+        {
+          "key": "7a914063150815fd88d6",
+          "category": "voiceless",
+          "word": "rice",
+          "foil": {
+            "category": "voiced",
+            "word": "rise",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "7f76e58e52596d9f48fa",
+          "category": "voiced",
+          "word": "wide",
+          "foil": {
+            "category": "voiceless",
+            "word": "white",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.567
+        },
+        {
+          "key": "839a22af8e746896bad6",
+          "category": "voiceless",
+          "word": "price",
+          "foil": {
+            "category": "voiced",
+            "word": "prize",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "84066ecbc5a16b69a279",
+          "category": "voiced",
+          "word": "peas",
+          "foil": {
+            "category": "voiceless",
+            "word": "peace",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "88e379b7fa3abf3a9ae3",
+          "category": "voiced",
+          "word": "bed",
+          "foil": {
+            "category": "voiceless",
+            "word": "bet",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.697
+        },
+        {
+          "key": "8999b1c535f2b7b2bf3b",
+          "category": "voiced",
+          "word": "road",
+          "foil": {
+            "category": "voiceless",
+            "word": "wrote",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.727
+        },
+        {
+          "key": "89ca3e2d51763ee567d4",
+          "category": "voiceless",
+          "word": "seat",
+          "foil": {
+            "category": "voiced",
+            "word": "seed",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.651
+        },
+        {
+          "key": "8a07a52c29b7243e0698",
+          "category": "voiced",
+          "word": "prize",
+          "foil": {
+            "category": "voiceless",
+            "word": "price",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.676
+        },
+        {
+          "key": "8a27e822d52625f3d02e",
+          "category": "voiced",
+          "word": "need",
+          "foil": {
+            "category": "voiceless",
+            "word": "neat",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.717
+        },
+        {
+          "key": "8a712b04a56b05db4747",
+          "category": "voiced",
+          "word": "leave",
+          "foil": {
+            "category": "voiceless",
+            "word": "leaf",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.666
+        },
+        {
+          "key": "8e58d9c7502358d3db5b",
+          "category": "voiced",
+          "word": "bag",
+          "foil": {
+            "category": "voiceless",
+            "word": "back",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.857
+        },
+        {
+          "key": "991514776465f9d4200e",
+          "category": "voiced",
+          "word": "bag",
+          "foil": {
+            "category": "voiceless",
+            "word": "back",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.837
+        },
+        {
+          "key": "9a27a5180e04ce30bfde",
+          "category": "voiceless",
+          "word": "wrote",
+          "foil": {
+            "category": "voiced",
+            "word": "road",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.717
+        },
+        {
+          "key": "9c7b3772ec7aa0fc5617",
+          "category": "voiced",
+          "word": "need",
+          "foil": {
+            "category": "voiceless",
+            "word": "neat",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.587
+        },
+        {
+          "key": "9e7505086d156d049b44",
+          "category": "voiced",
+          "word": "leave",
+          "foil": {
+            "category": "voiceless",
+            "word": "leaf",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "aa00958e13c9b55cc26b",
+          "category": "voiceless",
+          "word": "ice",
+          "foil": {
+            "category": "voiced",
+            "word": "eyes",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.827
+        },
+        {
+          "key": "aa6a154639b850f1a4aa",
+          "category": "voiceless",
+          "word": "seat",
+          "foil": {
+            "category": "voiced",
+            "word": "seed",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "aeaed45db393d1496c5d",
+          "category": "voiced",
+          "word": "bed",
+          "foil": {
+            "category": "voiceless",
+            "word": "bet",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "b0c08415fa97e9ab0cb4",
+          "category": "voiceless",
+          "word": "sight",
+          "foil": {
+            "category": "voiced",
+            "word": "side",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.546
+        },
+        {
+          "key": "b164fc68bac3c874ffcb",
+          "category": "voiceless",
+          "word": "seat",
+          "foil": {
+            "category": "voiced",
+            "word": "seed",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "b881e665d4d1054837eb",
+          "category": "voiced",
+          "word": "wide",
+          "foil": {
+            "category": "voiceless",
+            "word": "white",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "c20798d754de06335c82",
+          "category": "voiceless",
+          "word": "bet",
+          "foil": {
+            "category": "voiced",
+            "word": "bed",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.827
+        },
+        {
+          "key": "c35070e51e00773c8e16",
+          "category": "voiced",
+          "word": "seed",
+          "foil": {
+            "category": "voiceless",
+            "word": "seat",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "c4bda013ce51fb68c53a",
+          "category": "voiced",
+          "word": "bed",
+          "foil": {
+            "category": "voiceless",
+            "word": "bet",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "c52fd782793de1df03e4",
+          "category": "voiceless",
+          "word": "leaf",
+          "foil": {
+            "category": "voiced",
+            "word": "leave",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "c5689e474b3678db38ac",
+          "category": "voiced",
+          "word": "road",
+          "foil": {
+            "category": "voiceless",
+            "word": "wrote",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "c8094288ec09da3eed7f",
+          "category": "voiced",
+          "word": "bag",
+          "foil": {
+            "category": "voiceless",
+            "word": "back",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.806
+        },
+        {
+          "key": "d352177b9210c566a760",
+          "category": "voiceless",
+          "word": "ice",
+          "foil": {
+            "category": "voiced",
+            "word": "eyes",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.776
+        },
+        {
+          "key": "d3eb5d788abecb1c2bc9",
+          "category": "voiced",
+          "word": "rise",
+          "foil": {
+            "category": "voiceless",
+            "word": "rice",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.766
+        },
+        {
+          "key": "dbe9ec6a5dc73069d5df",
+          "category": "voiceless",
+          "word": "race",
+          "foil": {
+            "category": "voiced",
+            "word": "raise",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.617
+        },
+        {
+          "key": "e081cf72af763b3ca31b",
+          "category": "voiceless",
+          "word": "safe",
+          "foil": {
+            "category": "voiced",
+            "word": "save",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "e0b2e135e5c0aca8b755",
+          "category": "voiceless",
+          "word": "bet",
+          "foil": {
+            "category": "voiced",
+            "word": "bed",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.827
+        },
+        {
+          "key": "e12902300910bcdcf95b",
+          "category": "voiceless",
+          "word": "wrote",
+          "foil": {
+            "category": "voiced",
+            "word": "road",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.626
+        },
+        {
+          "key": "e2b095820ec563ba8d38",
+          "category": "voiceless",
+          "word": "price",
+          "foil": {
+            "category": "voiced",
+            "word": "prize",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.707
+        },
+        {
+          "key": "e3be6a93687aac1f4aa2",
+          "category": "voiceless",
+          "word": "back",
+          "foil": {
+            "category": "voiced",
+            "word": "bag",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.546
+        },
+        {
+          "key": "e81178755925ca23dbda",
+          "category": "voiced",
+          "word": "prize",
+          "foil": {
+            "category": "voiceless",
+            "word": "price",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.666
+        },
+        {
+          "key": "f1317987cfe5ebaeac32",
+          "category": "voiceless",
+          "word": "built",
+          "foil": {
+            "category": "voiced",
+            "word": "build",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "fa8c2fefff5f562473d1",
+          "category": "voiced",
+          "word": "side",
+          "foil": {
+            "category": "voiceless",
+            "word": "sight",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.587
+        },
+        {
+          "key": "fad7a08850243bed4335",
+          "category": "voiceless",
+          "word": "rice",
+          "foil": {
+            "category": "voiced",
+            "word": "rise",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.727
+        }
+      ]
+    },
+    {
+      "id": "en.ih-ee",
+      "name": "ship và sheep",
+      "categories": [
+        {
+          "id": "ih",
+          "label": "ɪ như ship"
+        },
+        {
+          "id": "ee",
+          "label": "iː như sheep"
+        }
+      ],
+      "explain": {
+        "intro": "Tiếng Việt chỉ có một âm i. Hai âm tiếng Anh này khác nhau cả ở vị trí của lưỡi, không chỉ ở độ dài.",
+        "points": [
+          {
+            "category": "ih",
+            "text": "ship: lưỡi thấp hơn và lùi hơn so với i, môi thả lỏng, âm ngắn. Nghe như nằm giữa i và ê của tiếng Việt."
+          },
+          {
+            "category": "ee",
+            "text": "sheep: lưỡi nâng cao ra trước, môi hơi dẹt như khi cười. Gần giống i trong \"đi\", kéo dài hơn. Trước l (feel), âm này trượt nhẹ sang ơ."
+          }
+        ],
+        "listenFor": "Nghe xem âm có pha chút ê không. Có pha ê là ship, i rõ và căng là sheep."
+      },
+      "synthetic": true,
+      "probe": {
+        "voices": [
+          "f",
+          "m"
+        ],
+        "questions": 22,
+        "newVoice": 22,
+        "newWord": 16
+      },
+      "clips": [
+        {
+          "key": "0a428eaef6dc81b11672",
+          "category": "ee",
+          "word": "steel",
+          "foil": {
+            "category": "ih",
+            "word": "still",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.776
+        },
+        {
+          "key": "0a507555c3656d22fe98",
+          "category": "ih",
+          "word": "sick",
+          "foil": {
+            "category": "ee",
+            "word": "seek",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.526
+        },
+        {
+          "key": "0d6319b0217dada7090f",
+          "category": "ih",
+          "word": "fill",
+          "foil": {
+            "category": "ee",
+            "word": "feel",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.516
+        },
+        {
+          "key": "0ef794ea64053315bb55",
+          "category": "ee",
+          "word": "reach",
+          "foil": {
+            "category": "ih",
+            "word": "rich",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.617
+        },
+        {
+          "key": "100b508e8ad805ba68e4",
+          "category": "ih",
+          "word": "pick",
+          "foil": {
+            "category": "ee",
+            "word": "peak",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.536
+        },
+        {
+          "key": "1230063b4d4e2a42739e",
+          "category": "ee",
+          "word": "seek",
+          "foil": {
+            "category": "ih",
+            "word": "sick",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.681
+        },
+        {
+          "key": "15773032f025f4d94634",
+          "category": "ee",
+          "word": "feel",
+          "foil": {
+            "category": "ih",
+            "word": "fill",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "195d1a714824d132e70b",
+          "category": "ih",
+          "word": "still",
+          "foil": {
+            "category": "ee",
+            "word": "steel",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.587
+        },
+        {
+          "key": "19d3aacdd990e476a5bd",
+          "category": "ee",
+          "word": "meal",
+          "foil": {
+            "category": "ih",
+            "word": "mill",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "1a6ddb69ecc9f001b4a5",
+          "category": "ee",
+          "word": "beat",
+          "foil": {
+            "category": "ih",
+            "word": "bit",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.666
+        },
+        {
+          "key": "1c4180d28e19e1003fb8",
+          "category": "ee",
+          "word": "meal",
+          "foil": {
+            "category": "ih",
+            "word": "mill",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.556
+        },
+        {
+          "key": "1d877be2af7ca9897734",
+          "category": "ih",
+          "word": "slip",
+          "foil": {
+            "category": "ee",
+            "word": "sleep",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "1e962986e25fadc3323d",
+          "category": "ee",
+          "word": "heel",
+          "foil": {
+            "category": "ih",
+            "word": "hill",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.546
+        },
+        {
+          "key": "20d4e3659393d199e91a",
+          "category": "ee",
+          "word": "cheap",
+          "foil": {
+            "category": "ih",
+            "word": "chip",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.697
+        },
+        {
+          "key": "24b7d400094c0898acbd",
+          "category": "ee",
+          "word": "seat",
+          "foil": {
+            "category": "ih",
+            "word": "sit",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.597
+        },
+        {
+          "key": "2683b3228602ff672960",
+          "category": "ee",
+          "word": "steel",
+          "foil": {
+            "category": "ih",
+            "word": "still",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.617
+        },
+        {
+          "key": "27c2e8b869301127cc49",
+          "category": "ee",
+          "word": "heat",
+          "foil": {
+            "category": "ih",
+            "word": "hit",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.556
+        },
+        {
+          "key": "28aca3c80abbefa50926",
+          "category": "ih",
+          "word": "rich",
+          "foil": {
+            "category": "ee",
+            "word": "reach",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "29b9a5a51ccde656e413",
+          "category": "ih",
+          "word": "hit",
+          "foil": {
+            "category": "ee",
+            "word": "heat",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.786
+        },
+        {
+          "key": "2b12fbac341636275048",
+          "category": "ih",
+          "word": "chip",
+          "foil": {
+            "category": "ee",
+            "word": "cheap",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.556
+        },
+        {
+          "key": "2f257de4cadccacb4715",
+          "category": "ee",
+          "word": "sleep",
+          "foil": {
+            "category": "ih",
+            "word": "slip",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "33f11d655921f65663f5",
+          "category": "ih",
+          "word": "bit",
+          "foil": {
+            "category": "ee",
+            "word": "beat",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.796
+        },
+        {
+          "key": "352e323701ad2ebd3b3c",
+          "category": "ee",
+          "word": "feel",
+          "foil": {
+            "category": "ih",
+            "word": "fill",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.597
+        },
+        {
+          "key": "358d59e47def3629211a",
+          "category": "ih",
+          "word": "rich",
+          "foil": {
+            "category": "ee",
+            "word": "reach",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.636
+        },
+        {
+          "key": "364dce69d9e0b8f8f6cc",
+          "category": "ih",
+          "word": "ship",
+          "foil": {
+            "category": "ee",
+            "word": "sheep",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.546
+        },
+        {
+          "key": "36b577bf52f7b587743b",
+          "category": "ih",
+          "word": "sick",
+          "foil": {
+            "category": "ee",
+            "word": "seek",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.587
+        },
+        {
+          "key": "378f78120f8368bf0680",
+          "category": "ih",
+          "word": "hill",
+          "foil": {
+            "category": "ee",
+            "word": "heel",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.626
+        },
+        {
+          "key": "38638bc6b9c89289280d",
+          "category": "ih",
+          "word": "bin",
+          "foil": {
+            "category": "ee",
+            "word": "bean",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.786
+        },
+        {
+          "key": "3be0b63daa8ffeb9cab3",
+          "category": "ee",
+          "word": "leap",
+          "foil": {
+            "category": "ih",
+            "word": "lip",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.587
+        },
+        {
+          "key": "4664f3cd50b6a5f9f67d",
+          "category": "ee",
+          "word": "deep",
+          "foil": {
+            "category": "ih",
+            "word": "dip",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "4686481c679a1cf41547",
+          "category": "ih",
+          "word": "slip",
+          "foil": {
+            "category": "ee",
+            "word": "sleep",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.597
+        },
+        {
+          "key": "490848d72f5ed9c0aefb",
+          "category": "ee",
+          "word": "seek",
+          "foil": {
+            "category": "ih",
+            "word": "sick",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.567
+        },
+        {
+          "key": "494a63e840e2a369c69f",
+          "category": "ee",
+          "word": "sheep",
+          "foil": {
+            "category": "ih",
+            "word": "ship",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.617
+        },
+        {
+          "key": "497682400108b659da83",
+          "category": "ee",
+          "word": "heel",
+          "foil": {
+            "category": "ih",
+            "word": "hill",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "49e9703dba9bba9481d0",
+          "category": "ee",
+          "word": "seat",
+          "foil": {
+            "category": "ih",
+            "word": "sit",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.577
+        },
+        {
+          "key": "4f7c5c6402e1619b7309",
+          "category": "ih",
+          "word": "chip",
+          "foil": {
+            "category": "ee",
+            "word": "cheap",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.681
+        },
+        {
+          "key": "502ac7b77c89027d2fb6",
+          "category": "ih",
+          "word": "sit",
+          "foil": {
+            "category": "ee",
+            "word": "seat",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.776
+        },
+        {
+          "key": "5224f3440ef15699ad5e",
+          "category": "ee",
+          "word": "bean",
+          "foil": {
+            "category": "ih",
+            "word": "bin",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.577
+        },
+        {
+          "key": "627f5d45351afe03d606",
+          "category": "ee",
+          "word": "steel",
+          "foil": {
+            "category": "ih",
+            "word": "still",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.707
+        },
+        {
+          "key": "6706221029f7e5df0cf3",
+          "category": "ee",
+          "word": "leap",
+          "foil": {
+            "category": "ih",
+            "word": "lip",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.536
+        },
+        {
+          "key": "697554c3a61ba0bd1a37",
+          "category": "ih",
+          "word": "hill",
+          "foil": {
+            "category": "ee",
+            "word": "heel",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.546
+        },
+        {
+          "key": "7129f3f89bc5d3ebf8b4",
+          "category": "ee",
+          "word": "heat",
+          "foil": {
+            "category": "ih",
+            "word": "hit",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.631
+        },
+        {
+          "key": "720c62e475c5c5a9edd6",
+          "category": "ih",
+          "word": "slip",
+          "foil": {
+            "category": "ee",
+            "word": "sleep",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.556
+        },
+        {
+          "key": "7274778727373ac337fc",
+          "category": "ee",
+          "word": "peak",
+          "foil": {
+            "category": "ih",
+            "word": "pick",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "7334df39e52547a36c5d",
+          "category": "ih",
+          "word": "pick",
+          "foil": {
+            "category": "ee",
+            "word": "peak",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.526
+        },
+        {
+          "key": "761b9396d73e31726898",
+          "category": "ih",
+          "word": "hit",
+          "foil": {
+            "category": "ee",
+            "word": "heat",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.872
+        },
+        {
+          "key": "762b3c6786937c1574a1",
+          "category": "ih",
+          "word": "bit",
+          "foil": {
+            "category": "ee",
+            "word": "beat",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.806
+        },
+        {
+          "key": "76eed8ca8224ac6a6b4a",
+          "category": "ih",
+          "word": "fill",
+          "foil": {
+            "category": "ee",
+            "word": "feel",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "7ca0471468decfa6cf90",
+          "category": "ih",
+          "word": "dip",
+          "foil": {
+            "category": "ee",
+            "word": "deep",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.737
+        },
+        {
+          "key": "7d170b43d1084604dbe6",
+          "category": "ee",
+          "word": "sleep",
+          "foil": {
+            "category": "ih",
+            "word": "slip",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.697
+        },
+        {
+          "key": "7d6841dc1529e555187e",
+          "category": "ih",
+          "word": "hill",
+          "foil": {
+            "category": "ee",
+            "word": "heel",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.587
+        },
+        {
+          "key": "80927741edf934a2fc2f",
+          "category": "ee",
+          "word": "bean",
+          "foil": {
+            "category": "ih",
+            "word": "bin",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.577
+        },
+        {
+          "key": "8163f403fe14ca2dff99",
+          "category": "ee",
+          "word": "seat",
+          "foil": {
+            "category": "ih",
+            "word": "sit",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.577
+        },
+        {
+          "key": "869cf0f1d0dc6913abf5",
+          "category": "ih",
+          "word": "chip",
+          "foil": {
+            "category": "ee",
+            "word": "cheap",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.506
+        },
+        {
+          "key": "8845b88eceb055934a55",
+          "category": "ih",
+          "word": "lip",
+          "foil": {
+            "category": "ee",
+            "word": "leap",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.766
+        },
+        {
+          "key": "89f10a65b5a51508b4da",
+          "category": "ee",
+          "word": "seat",
+          "foil": {
+            "category": "ih",
+            "word": "sit",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.567
+        },
+        {
+          "key": "8c0a3e1cad386eebd824",
+          "category": "ih",
+          "word": "sit",
+          "foil": {
+            "category": "ee",
+            "word": "seat",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.776
+        },
+        {
+          "key": "933da3736986880af653",
+          "category": "ee",
+          "word": "heat",
+          "foil": {
+            "category": "ih",
+            "word": "hit",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.617
+        },
+        {
+          "key": "9586db118abfc7e0b038",
+          "category": "ee",
+          "word": "sheep",
+          "foil": {
+            "category": "ih",
+            "word": "ship",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.646
+        },
+        {
+          "key": "968ca04a1518eb1f896a",
+          "category": "ee",
+          "word": "sheep",
+          "foil": {
+            "category": "ih",
+            "word": "ship",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "9b552f08a7b5804751ca",
+          "category": "ih",
+          "word": "still",
+          "foil": {
+            "category": "ee",
+            "word": "steel",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.747
+        },
+        {
+          "key": "9d939d924cbe0ad9a8f9",
+          "category": "ih",
+          "word": "bit",
+          "foil": {
+            "category": "ee",
+            "word": "beat",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.881
+        },
+        {
+          "key": "9ef215bc8895c2c556c9",
+          "category": "ih",
+          "word": "sit",
+          "foil": {
+            "category": "ee",
+            "word": "seat",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.827
+        },
+        {
+          "key": "a288949babed6144ca0e",
+          "category": "ih",
+          "word": "mill",
+          "foil": {
+            "category": "ee",
+            "word": "meal",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.506
+        },
+        {
+          "key": "ad181a1affe173a95ab2",
+          "category": "ih",
+          "word": "hit",
+          "foil": {
+            "category": "ee",
+            "word": "heat",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.817
+        },
+        {
+          "key": "af91e72320ffc988e5c8",
+          "category": "ee",
+          "word": "seek",
+          "foil": {
+            "category": "ih",
+            "word": "sick",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.617
+        },
+        {
+          "key": "b2e02f301860281d5cdd",
+          "category": "ee",
+          "word": "cheap",
+          "foil": {
+            "category": "ih",
+            "word": "chip",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "b4eb4eac404405a349c9",
+          "category": "ih",
+          "word": "ship",
+          "foil": {
+            "category": "ee",
+            "word": "sheep",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.567
+        },
+        {
+          "key": "b97a743638df118ee639",
+          "category": "ee",
+          "word": "reach",
+          "foil": {
+            "category": "ih",
+            "word": "rich",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.656
+        },
+        {
+          "key": "b99fca636613ecd01438",
+          "category": "ee",
+          "word": "heel",
+          "foil": {
+            "category": "ih",
+            "word": "hill",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.636
+        },
+        {
+          "key": "c726e1b69a8b655ea60d",
+          "category": "ee",
+          "word": "leap",
+          "foil": {
+            "category": "ih",
+            "word": "lip",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "c8475213440eeada831d",
+          "category": "ih",
+          "word": "bin",
+          "foil": {
+            "category": "ee",
+            "word": "bean",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.727
+        },
+        {
+          "key": "c8fc43eaf88f68930705",
+          "category": "ih",
+          "word": "rich",
+          "foil": {
+            "category": "ee",
+            "word": "reach",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.827
+        },
+        {
+          "key": "caed98974019357df02c",
+          "category": "ih",
+          "word": "ship",
+          "foil": {
+            "category": "ee",
+            "word": "sheep",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.516
+        },
+        {
+          "key": "d118bdd21a6e07bf88e9",
+          "category": "ih",
+          "word": "dip",
+          "foil": {
+            "category": "ee",
+            "word": "deep",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.707
+        },
+        {
+          "key": "d57dc97827a373fe483a",
+          "category": "ih",
+          "word": "sit",
+          "foil": {
+            "category": "ee",
+            "word": "seat",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.827
+        },
+        {
+          "key": "d6828233c470d49c8535",
+          "category": "ee",
+          "word": "peak",
+          "foil": {
+            "category": "ih",
+            "word": "pick",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.597
+        },
+        {
+          "key": "da04b60c44ee77c2f4e7",
+          "category": "ih",
+          "word": "fill",
+          "foil": {
+            "category": "ee",
+            "word": "feel",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.506
+        },
+        {
+          "key": "daeeee0789ecde70b1a6",
+          "category": "ih",
+          "word": "lip",
+          "foil": {
+            "category": "ee",
+            "word": "leap",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.756
+        },
+        {
+          "key": "dbb31491388633755d7e",
+          "category": "ih",
+          "word": "mill",
+          "foil": {
+            "category": "ee",
+            "word": "meal",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.526
+        },
+        {
+          "key": "dceb2869e46a1e7813d3",
+          "category": "ih",
+          "word": "lip",
+          "foil": {
+            "category": "ee",
+            "word": "leap",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.776
+        },
+        {
+          "key": "e3d57d33ef6275a915d5",
+          "category": "ee",
+          "word": "reach",
+          "foil": {
+            "category": "ih",
+            "word": "rich",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.776
+        },
+        {
+          "key": "e790ab1b1b26b3aa7fbd",
+          "category": "ee",
+          "word": "feel",
+          "foil": {
+            "category": "ih",
+            "word": "fill",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.697
+        },
+        {
+          "key": "e7c8951406ee64345745",
+          "category": "ee",
+          "word": "sheep",
+          "foil": {
+            "category": "ih",
+            "word": "ship",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "e7f818079500b8f2b56b",
+          "category": "ee",
+          "word": "beat",
+          "foil": {
+            "category": "ih",
+            "word": "bit",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "e913349d8505eb86611b",
+          "category": "ee",
+          "word": "beat",
+          "foil": {
+            "category": "ih",
+            "word": "bit",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "eb714fade0e529b842fb",
+          "category": "ee",
+          "word": "sleep",
+          "foil": {
+            "category": "ih",
+            "word": "slip",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.636
+        },
+        {
+          "key": "ed89b5719c11d1b37d86",
+          "category": "ih",
+          "word": "fill",
+          "foil": {
+            "category": "ee",
+            "word": "feel",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.556
+        },
+        {
+          "key": "ede59cfb8654931ccb4c",
+          "category": "ih",
+          "word": "sick",
+          "foil": {
+            "category": "ee",
+            "word": "seek",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.607
+        },
+        {
+          "key": "f0a73275631f8e8d8bfd",
+          "category": "ih",
+          "word": "still",
+          "foil": {
+            "category": "ee",
+            "word": "steel",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.666
+        },
+        {
+          "key": "f26872b9bceddf7d02f2",
+          "category": "ee",
+          "word": "cheap",
+          "foil": {
+            "category": "ih",
+            "word": "chip",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.607
+        },
+        {
+          "key": "f7ad6f55422cd7037f5e",
+          "category": "ih",
+          "word": "ship",
+          "foil": {
+            "category": "ee",
+            "word": "sheep",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.556
+        },
+        {
+          "key": "fa9ff5752a93c908d21a",
+          "category": "ee",
+          "word": "feel",
+          "foil": {
+            "category": "ih",
+            "word": "fill",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.567
+        },
+        {
+          "key": "fcf44287000f1c3583e9",
+          "category": "ee",
+          "word": "deep",
+          "foil": {
+            "category": "ih",
+            "word": "dip",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        }
+      ]
+    },
+    {
+      "id": "en.th-t",
+      "name": "thin và tin",
+      "categories": [
+        {
+          "id": "th",
+          "label": "θ như thin"
+        },
+        {
+          "id": "t",
+          "label": "t như tin"
+        }
+      ],
+      "explain": {
+        "intro": "Chữ th tiếng Anh không đọc như th tiếng Việt. Ngược lại, âm t ở đầu từ tiếng Anh có bật hơi, gần giống th trong \"thi\".",
+        "points": [
+          {
+            "category": "th",
+            "text": "thin: đầu lưỡi chạm nhẹ vào răng trên, hơi thoát ra liên tục thành tiếng xì nhỏ. Không có tiếng bật."
+          },
+          {
+            "category": "t",
+            "text": "tin: đầu lưỡi chặn hơi ở lợi trên rồi bật ra. Gần giống th trong \"thi\" của tiếng Việt. Trước r (tree, true), âm t nghe gần như ch cong lưỡi."
+          }
+        ],
+        "listenFor": "Nghe đầu từ: tiếng xì nhẹ kéo dài là thin, tiếng bật là tin."
+      },
+      "synthetic": true,
+      "probe": {
+        "voices": [
+          "f",
+          "m"
+        ],
+        "questions": 24,
+        "newVoice": 24,
+        "newWord": 12
+      },
+      "clips": [
+        {
+          "key": "03aa7a41242bae24ccb7",
+          "category": "th",
+          "word": "thank",
+          "foil": {
+            "category": "t",
+            "word": "tank",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.526
+        },
+        {
+          "key": "044f8efbf95fecffd85e",
+          "category": "t",
+          "word": "trill",
+          "foil": {
+            "category": "th",
+            "word": "thrill",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.577
+        },
+        {
+          "key": "04c00f04efbee358b6b2",
+          "category": "th",
+          "word": "thorn",
+          "foil": {
+            "category": "t",
+            "word": "torn",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.546
+        },
+        {
+          "key": "0561814f6cbf0e43aa2a",
+          "category": "t",
+          "word": "trill",
+          "foil": {
+            "category": "th",
+            "word": "thrill",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "0608be1f4b4f82439ccf",
+          "category": "th",
+          "word": "thrill",
+          "foil": {
+            "category": "t",
+            "word": "trill",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.496
+        },
+        {
+          "key": "1284104293c220ee5a3a",
+          "category": "th",
+          "word": "thought",
+          "foil": {
+            "category": "t",
+            "word": "taught",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.567
+        },
+        {
+          "key": "138bde9ec4a0868d98aa",
+          "category": "t",
+          "word": "tick",
+          "foil": {
+            "category": "th",
+            "word": "thick",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.617
+        },
+        {
+          "key": "138eba78ab3efbd2b639",
+          "category": "th",
+          "word": "thank",
+          "foil": {
+            "category": "t",
+            "word": "tank",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.676
+        },
+        {
+          "key": "175f75bd8e1e8af96296",
+          "category": "t",
+          "word": "true",
+          "foil": {
+            "category": "th",
+            "word": "threw",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.646
+        },
+        {
+          "key": "1c16bcdd3ffd0c862d88",
+          "category": "t",
+          "word": "tank",
+          "foil": {
+            "category": "th",
+            "word": "thank",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.587
+        },
+        {
+          "key": "1edc3c8dda2575734f4f",
+          "category": "t",
+          "word": "tie",
+          "foil": {
+            "category": "th",
+            "word": "thigh",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.776
+        },
+        {
+          "key": "1ee2fe782225ce139f08",
+          "category": "t",
+          "word": "true",
+          "foil": {
+            "category": "th",
+            "word": "threw",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.617
+        },
+        {
+          "key": "1f494b4087a81041c958",
+          "category": "th",
+          "word": "thrust",
+          "foil": {
+            "category": "t",
+            "word": "trust",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.636
+        },
+        {
+          "key": "2628fdd8c139184c5620",
+          "category": "t",
+          "word": "tin",
+          "foil": {
+            "category": "th",
+            "word": "thin",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.796
+        },
+        {
+          "key": "2ae487f85c7229d0c6ca",
+          "category": "th",
+          "word": "threw",
+          "foil": {
+            "category": "t",
+            "word": "true",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.636
+        },
+        {
+          "key": "2b056713caaf45b8bcb3",
+          "category": "t",
+          "word": "tick",
+          "foil": {
+            "category": "th",
+            "word": "thick",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.496
+        },
+        {
+          "key": "2c53f3fd5fde292a09ad",
+          "category": "th",
+          "word": "thread",
+          "foil": {
+            "category": "t",
+            "word": "tread",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.766
+        },
+        {
+          "key": "32fcebb775930149f816",
+          "category": "th",
+          "word": "thought",
+          "foil": {
+            "category": "t",
+            "word": "taught",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.536
+        },
+        {
+          "key": "37d797f888ac312b29bb",
+          "category": "t",
+          "word": "tin",
+          "foil": {
+            "category": "th",
+            "word": "thin",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.776
+        },
+        {
+          "key": "3d1dbfad6a41a08fc801",
+          "category": "t",
+          "word": "tin",
+          "foil": {
+            "category": "th",
+            "word": "thin",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.857
+        },
+        {
+          "key": "4031afb603b3a535e081",
+          "category": "th",
+          "word": "thrust",
+          "foil": {
+            "category": "t",
+            "word": "trust",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.597
+        },
+        {
+          "key": "4480776dc46e3fce6686",
+          "category": "t",
+          "word": "trust",
+          "foil": {
+            "category": "th",
+            "word": "thrust",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.597
+        },
+        {
+          "key": "45942b27de44fe7c1463",
+          "category": "t",
+          "word": "tick",
+          "foil": {
+            "category": "th",
+            "word": "thick",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.567
+        },
+        {
+          "key": "496c505b77b8e163a154",
+          "category": "t",
+          "word": "taught",
+          "foil": {
+            "category": "th",
+            "word": "thought",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.587
+        },
+        {
+          "key": "4973503aed852de73a28",
+          "category": "t",
+          "word": "torn",
+          "foil": {
+            "category": "th",
+            "word": "thorn",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "4faa7fb27a4d0a1e88a2",
+          "category": "th",
+          "word": "thick",
+          "foil": {
+            "category": "t",
+            "word": "tick",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.546
+        },
+        {
+          "key": "51944939974426f475f1",
+          "category": "t",
+          "word": "tread",
+          "foil": {
+            "category": "th",
+            "word": "thread",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.556
+        },
+        {
+          "key": "54273ffa14edc1582aad",
+          "category": "t",
+          "word": "tin",
+          "foil": {
+            "category": "th",
+            "word": "thin",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.817
+        },
+        {
+          "key": "54ec367e804ec16ebff3",
+          "category": "th",
+          "word": "thin",
+          "foil": {
+            "category": "t",
+            "word": "tin",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.626
+        },
+        {
+          "key": "60d79b6687fee9ffc1a8",
+          "category": "th",
+          "word": "thin",
+          "foil": {
+            "category": "t",
+            "word": "tin",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "618a5881d9274847a333",
+          "category": "th",
+          "word": "three",
+          "foil": {
+            "category": "t",
+            "word": "tree",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.676
+        },
+        {
+          "key": "61eb71933e6585c69767",
+          "category": "t",
+          "word": "tree",
+          "foil": {
+            "category": "th",
+            "word": "three",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.646
+        },
+        {
+          "key": "628b88bffed1c1a48229",
+          "category": "th",
+          "word": "thigh",
+          "foil": {
+            "category": "t",
+            "word": "tie",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.526
+        },
+        {
+          "key": "642d5efa66ae02ccba5c",
+          "category": "t",
+          "word": "tree",
+          "foil": {
+            "category": "th",
+            "word": "three",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.607
+        },
+        {
+          "key": "66d382dcf176f7c33334",
+          "category": "t",
+          "word": "true",
+          "foil": {
+            "category": "th",
+            "word": "threw",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "68f9a3f2f7b1b23a6155",
+          "category": "th",
+          "word": "thick",
+          "foil": {
+            "category": "t",
+            "word": "tick",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "6bcccdba8d8438b1a98e",
+          "category": "t",
+          "word": "trust",
+          "foil": {
+            "category": "th",
+            "word": "thrust",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.617
+        },
+        {
+          "key": "6bd8be68e9c63dd77c4f",
+          "category": "t",
+          "word": "taught",
+          "foil": {
+            "category": "th",
+            "word": "thought",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.567
+        },
+        {
+          "key": "6c72f08ddc9ac80a156e",
+          "category": "th",
+          "word": "theme",
+          "foil": {
+            "category": "t",
+            "word": "team",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.567
+        },
+        {
+          "key": "6f92eb334a99817f3877",
+          "category": "t",
+          "word": "tread",
+          "foil": {
+            "category": "th",
+            "word": "thread",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.506
+        },
+        {
+          "key": "7704ed26a4db25778022",
+          "category": "th",
+          "word": "thick",
+          "foil": {
+            "category": "t",
+            "word": "tick",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "7dd08c7924f70d55ce06",
+          "category": "t",
+          "word": "tank",
+          "foil": {
+            "category": "th",
+            "word": "thank",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.617
+        },
+        {
+          "key": "80a6a9e55b02f460b3e5",
+          "category": "t",
+          "word": "tank",
+          "foil": {
+            "category": "th",
+            "word": "thank",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.666
+        },
+        {
+          "key": "842149717e61a4625e91",
+          "category": "th",
+          "word": "thank",
+          "foil": {
+            "category": "t",
+            "word": "tank",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.671
+        },
+        {
+          "key": "90e35ad36bebf902c25a",
+          "category": "th",
+          "word": "theme",
+          "foil": {
+            "category": "t",
+            "word": "team",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "91da2aef1a63b63c67c4",
+          "category": "th",
+          "word": "thank",
+          "foil": {
+            "category": "t",
+            "word": "tank",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.526
+        },
+        {
+          "key": "938c1e783ceaf791c5ec",
+          "category": "t",
+          "word": "tread",
+          "foil": {
+            "category": "th",
+            "word": "thread",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.496
+        },
+        {
+          "key": "93964beaa1836900a8a1",
+          "category": "t",
+          "word": "tick",
+          "foil": {
+            "category": "th",
+            "word": "thick",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.526
+        },
+        {
+          "key": "93ac61816c32f796f6e9",
+          "category": "th",
+          "word": "thin",
+          "foil": {
+            "category": "t",
+            "word": "tin",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.486
+        },
+        {
+          "key": "95cf09b31e4ee4c8d308",
+          "category": "th",
+          "word": "thought",
+          "foil": {
+            "category": "t",
+            "word": "taught",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.516
+        },
+        {
+          "key": "9f198a3f078fda3ce9d7",
+          "category": "t",
+          "word": "team",
+          "foil": {
+            "category": "th",
+            "word": "theme",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.607
+        },
+        {
+          "key": "a10c1cf85994d468f2ff",
+          "category": "th",
+          "word": "thread",
+          "foil": {
+            "category": "t",
+            "word": "tread",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.727
+        },
+        {
+          "key": "a3a515fdbcb75a2d68f9",
+          "category": "th",
+          "word": "three",
+          "foil": {
+            "category": "t",
+            "word": "tree",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "a4cf0ad3f7d1b22f8bd5",
+          "category": "th",
+          "word": "thin",
+          "foil": {
+            "category": "t",
+            "word": "tin",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.567
+        },
+        {
+          "key": "a5b05db048dbb1657dd4",
+          "category": "th",
+          "word": "thrill",
+          "foil": {
+            "category": "t",
+            "word": "trill",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "a5c948ead3a6760c2550",
+          "category": "th",
+          "word": "threw",
+          "foil": {
+            "category": "t",
+            "word": "true",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "a6ff5a982a1440a3b81b",
+          "category": "t",
+          "word": "tank",
+          "foil": {
+            "category": "th",
+            "word": "thank",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.577
+        },
+        {
+          "key": "a79dec24a4f76102f431",
+          "category": "th",
+          "word": "thread",
+          "foil": {
+            "category": "t",
+            "word": "tread",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.636
+        },
+        {
+          "key": "a8bb9a6af88e8f0da62e",
+          "category": "th",
+          "word": "thread",
+          "foil": {
+            "category": "t",
+            "word": "tread",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "a9963ee71d30e0b2ab17",
+          "category": "t",
+          "word": "tree",
+          "foil": {
+            "category": "th",
+            "word": "three",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.567
+        },
+        {
+          "key": "b300133f9720d83b5562",
+          "category": "th",
+          "word": "three",
+          "foil": {
+            "category": "t",
+            "word": "tree",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.577
+        },
+        {
+          "key": "b579363fcdcb24a341de",
+          "category": "t",
+          "word": "taught",
+          "foil": {
+            "category": "th",
+            "word": "thought",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.567
+        },
+        {
+          "key": "bad355b9154f2a7b46a2",
+          "category": "th",
+          "word": "thick",
+          "foil": {
+            "category": "t",
+            "word": "tick",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.561
+        },
+        {
+          "key": "bc60bc74ea8f31e13499",
+          "category": "t",
+          "word": "taught",
+          "foil": {
+            "category": "th",
+            "word": "thought",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.546
+        },
+        {
+          "key": "c5a7f77c9ba7e27a79b5",
+          "category": "t",
+          "word": "tread",
+          "foil": {
+            "category": "th",
+            "word": "thread",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.617
+        },
+        {
+          "key": "d173f0db2b8f21d58706",
+          "category": "th",
+          "word": "thrust",
+          "foil": {
+            "category": "t",
+            "word": "trust",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.717
+        },
+        {
+          "key": "d448ff004a5bd7f5050e",
+          "category": "th",
+          "word": "three",
+          "foil": {
+            "category": "t",
+            "word": "tree",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.587
+        },
+        {
+          "key": "d8189fe9cfad7aabdce3",
+          "category": "th",
+          "word": "threw",
+          "foil": {
+            "category": "t",
+            "word": "true",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.717
+        },
+        {
+          "key": "d879422dcc019069d79d",
+          "category": "th",
+          "word": "thrill",
+          "foil": {
+            "category": "t",
+            "word": "trill",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.617
+        },
+        {
+          "key": "d8e138ca5b4360833f5e",
+          "category": "th",
+          "word": "thought",
+          "foil": {
+            "category": "t",
+            "word": "taught",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.617
+        },
+        {
+          "key": "da922bfa2760cf9c83d7",
+          "category": "t",
+          "word": "tree",
+          "foil": {
+            "category": "th",
+            "word": "three",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.607
+        },
+        {
+          "key": "dbb32bf44c7dfe2602e4",
+          "category": "th",
+          "word": "thigh",
+          "foil": {
+            "category": "t",
+            "word": "tie",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.516
+        },
+        {
+          "key": "dc7520fea84eb98981b4",
+          "category": "t",
+          "word": "tie",
+          "foil": {
+            "category": "th",
+            "word": "thigh",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.776
+        },
+        {
+          "key": "f5a05f0949caaf4a1a4a",
+          "category": "t",
+          "word": "trust",
+          "foil": {
+            "category": "th",
+            "word": "thrust",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.697
+        },
+        {
+          "key": "f5d81aef87c5c23278bc",
+          "category": "t",
+          "word": "team",
+          "foil": {
+            "category": "th",
+            "word": "theme",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "f9a6989140fae984a7ff",
+          "category": "t",
+          "word": "torn",
+          "foil": {
+            "category": "th",
+            "word": "thorn",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.587
+        },
+        {
+          "key": "fa40cfc790ba78665d02",
+          "category": "t",
+          "word": "trill",
+          "foil": {
+            "category": "th",
+            "word": "thrill",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.476
+        },
+        {
+          "key": "fcec90bdd17df6125e64",
+          "category": "th",
+          "word": "thorn",
+          "foil": {
+            "category": "t",
+            "word": "torn",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.607
+        }
+      ]
+    },
+    {
+      "id": "en.ae-e",
+      "name": "bad và bed",
+      "categories": [
+        {
+          "id": "ae",
+          "label": "æ như bad"
+        },
+        {
+          "id": "e",
+          "label": "ɛ như bed"
+        }
+      ],
+      "explain": {
+        "intro": "Tiếng Việt có âm e gần giống âm trong bed. Âm trong bad thì không có, nên người Việt hay nghe cả hai thành e.",
+        "points": [
+          {
+            "category": "ae",
+            "text": "bad: hàm hạ thấp, miệng mở rộng sang hai bên. Âm nằm giữa a và e của tiếng Việt, thường dài hơn. Trước n (man, sand), người Mỹ đọc âm này cao hơn và trượt, gần như ê rồi ơ."
+          },
+          {
+            "category": "e",
+            "text": "bed: miệng mở vừa. Gần giống e trong \"me\", ngắn và gọn."
+          }
+        ],
+        "listenFor": "Nghe độ mở của miệng: âm ngả về a là bad, e gọn là bed. Trước n thì nghe độ dài và chỗ trượt: man dài và trượt, men ngắn gọn."
+      },
+      "synthetic": true,
+      "probe": {
+        "voices": [
+          "f",
+          "m"
+        ],
+        "questions": 24,
+        "newVoice": 24,
+        "newWord": 16
+      },
+      "clips": [
+        {
+          "key": "01443e57c9dee21dce91",
+          "category": "e",
+          "word": "beg",
+          "foil": {
+            "category": "ae",
+            "word": "bag",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.817
+        },
+        {
+          "key": "053d4d1e8f8be1bd96a8",
+          "category": "ae",
+          "word": "track",
+          "foil": {
+            "category": "e",
+            "word": "trek",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.702
+        },
+        {
+          "key": "05ee49a04d29ebc7a3ad",
+          "category": "ae",
+          "word": "lad",
+          "foil": {
+            "category": "e",
+            "word": "led",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.837
+        },
+        {
+          "key": "061619fc89055a1c7e9a",
+          "category": "e",
+          "word": "bed",
+          "foil": {
+            "category": "ae",
+            "word": "bad",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.781
+        },
+        {
+          "key": "0d21abc293a61599387d",
+          "category": "ae",
+          "word": "gas",
+          "foil": {
+            "category": "e",
+            "word": "guess",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.906
+        },
+        {
+          "key": "0d55af5bff8de0aa01db",
+          "category": "ae",
+          "word": "dad",
+          "foil": {
+            "category": "e",
+            "word": "dead",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.817
+        },
+        {
+          "key": "0de507a876a639a204a3",
+          "category": "e",
+          "word": "mess",
+          "foil": {
+            "category": "ae",
+            "word": "mass",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.686
+        },
+        {
+          "key": "0fef55032df955eddb82",
+          "category": "e",
+          "word": "send",
+          "foil": {
+            "category": "ae",
+            "word": "sand",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.577
+        },
+        {
+          "key": "136e2752eca1212ac635",
+          "category": "e",
+          "word": "said",
+          "foil": {
+            "category": "ae",
+            "word": "sad",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.546
+        },
+        {
+          "key": "1eb49a69dcc258242210",
+          "category": "ae",
+          "word": "sat",
+          "foil": {
+            "category": "e",
+            "word": "set",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.901
+        },
+        {
+          "key": "20a7fb34e07b7788ad66",
+          "category": "ae",
+          "word": "mat",
+          "foil": {
+            "category": "e",
+            "word": "met",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.796
+        },
+        {
+          "key": "26212dc6e5890b941d8d",
+          "category": "e",
+          "word": "met",
+          "foil": {
+            "category": "ae",
+            "word": "mat",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.817
+        },
+        {
+          "key": "2a9698b8db77d1160445",
+          "category": "ae",
+          "word": "pat",
+          "foil": {
+            "category": "e",
+            "word": "pet",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.796
+        },
+        {
+          "key": "2ac642cc932e0609fa07",
+          "category": "e",
+          "word": "trek",
+          "foil": {
+            "category": "ae",
+            "word": "track",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.556
+        },
+        {
+          "key": "2cca62aa2f418f7cdc06",
+          "category": "ae",
+          "word": "man",
+          "foil": {
+            "category": "e",
+            "word": "men",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.786
+        },
+        {
+          "key": "31f4d404a996a66d3b11",
+          "category": "e",
+          "word": "led",
+          "foil": {
+            "category": "ae",
+            "word": "lad",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.926
+        },
+        {
+          "key": "361f9a221e4d7fdf7d48",
+          "category": "e",
+          "word": "beg",
+          "foil": {
+            "category": "ae",
+            "word": "bag",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.817
+        },
+        {
+          "key": "3821f4db52383e03eea5",
+          "category": "ae",
+          "word": "sand",
+          "foil": {
+            "category": "e",
+            "word": "send",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.617
+        },
+        {
+          "key": "38575f35722b18f4044f",
+          "category": "ae",
+          "word": "flash",
+          "foil": {
+            "category": "e",
+            "word": "flesh",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.697
+        },
+        {
+          "key": "3e01a52b69af8da2fd57",
+          "category": "e",
+          "word": "men",
+          "foil": {
+            "category": "ae",
+            "word": "man",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.776
+        },
+        {
+          "key": "403141005bdbaab08a99",
+          "category": "e",
+          "word": "bed",
+          "foil": {
+            "category": "ae",
+            "word": "bad",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.697
+        },
+        {
+          "key": "406667025d09826b9bae",
+          "category": "ae",
+          "word": "man",
+          "foil": {
+            "category": "e",
+            "word": "men",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.886
+        },
+        {
+          "key": "42cbafd81ece45040e94",
+          "category": "e",
+          "word": "mess",
+          "foil": {
+            "category": "ae",
+            "word": "mass",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.636
+        },
+        {
+          "key": "4435721ffd789da1708c",
+          "category": "e",
+          "word": "led",
+          "foil": {
+            "category": "ae",
+            "word": "lad",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.806
+        },
+        {
+          "key": "4c0c1e8a9079c99b2fa9",
+          "category": "e",
+          "word": "mess",
+          "foil": {
+            "category": "ae",
+            "word": "mass",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "4d746ad68084a433d6d9",
+          "category": "e",
+          "word": "men",
+          "foil": {
+            "category": "ae",
+            "word": "man",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.827
+        },
+        {
+          "key": "4d777e15d8448b9b246c",
+          "category": "ae",
+          "word": "cattle",
+          "foil": {
+            "category": "e",
+            "word": "kettle",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.656
+        },
+        {
+          "key": "4f099122a667ef3a1bfe",
+          "category": "e",
+          "word": "send",
+          "foil": {
+            "category": "ae",
+            "word": "sand",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.646
+        },
+        {
+          "key": "58e66f273ea3c9dd6107",
+          "category": "e",
+          "word": "men",
+          "foil": {
+            "category": "ae",
+            "word": "man",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.827
+        },
+        {
+          "key": "5ad38dfe4f14a23ff4f3",
+          "category": "e",
+          "word": "met",
+          "foil": {
+            "category": "ae",
+            "word": "mat",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.776
+        },
+        {
+          "key": "5af86d9ef49ed17ea7d4",
+          "category": "e",
+          "word": "flesh",
+          "foil": {
+            "category": "ae",
+            "word": "flash",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.676
+        },
+        {
+          "key": "5b44d30683c7a855d806",
+          "category": "ae",
+          "word": "dad",
+          "foil": {
+            "category": "e",
+            "word": "dead",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.796
+        },
+        {
+          "key": "641d212756b419389258",
+          "category": "e",
+          "word": "dead",
+          "foil": {
+            "category": "ae",
+            "word": "dad",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.496
+        },
+        {
+          "key": "64a5be23e183b4ceb932",
+          "category": "e",
+          "word": "men",
+          "foil": {
+            "category": "ae",
+            "word": "man",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.886
+        },
+        {
+          "key": "690f7d2fb1e6e36e23d3",
+          "category": "e",
+          "word": "guess",
+          "foil": {
+            "category": "ae",
+            "word": "gas",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.646
+        },
+        {
+          "key": "693420d017aadf95a9e2",
+          "category": "ae",
+          "word": "mat",
+          "foil": {
+            "category": "e",
+            "word": "met",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.796
+        },
+        {
+          "key": "6988ec79c3e0b35873ce",
+          "category": "ae",
+          "word": "sad",
+          "foil": {
+            "category": "e",
+            "word": "said",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.796
+        },
+        {
+          "key": "6e0fe931837c46a5ef60",
+          "category": "e",
+          "word": "kettle",
+          "foil": {
+            "category": "ae",
+            "word": "cattle",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.617
+        },
+        {
+          "key": "6f11caf78e2230aa1825",
+          "category": "ae",
+          "word": "sat",
+          "foil": {
+            "category": "e",
+            "word": "set",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.806
+        },
+        {
+          "key": "759db8fb0027f84466b5",
+          "category": "ae",
+          "word": "lad",
+          "foil": {
+            "category": "e",
+            "word": "led",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.936
+        },
+        {
+          "key": "87a690c01e8543f58437",
+          "category": "ae",
+          "word": "cattle",
+          "foil": {
+            "category": "e",
+            "word": "kettle",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.666
+        },
+        {
+          "key": "891e3e6b26903da8f363",
+          "category": "e",
+          "word": "guess",
+          "foil": {
+            "category": "ae",
+            "word": "gas",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.577
+        },
+        {
+          "key": "8bc79e571ce8b9e831ec",
+          "category": "ae",
+          "word": "bat",
+          "foil": {
+            "category": "e",
+            "word": "bet",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.756
+        },
+        {
+          "key": "8e58d9c7502358d3db5b",
+          "category": "ae",
+          "word": "bag",
+          "foil": {
+            "category": "e",
+            "word": "beg",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.857
+        },
+        {
+          "key": "93626ed62d81f368c5f9",
+          "category": "e",
+          "word": "guess",
+          "foil": {
+            "category": "ae",
+            "word": "gas",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.607
+        },
+        {
+          "key": "9734ad708921bacafeb0",
+          "category": "e",
+          "word": "set",
+          "foil": {
+            "category": "ae",
+            "word": "sat",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.872
+        },
+        {
+          "key": "991514776465f9d4200e",
+          "category": "ae",
+          "word": "bag",
+          "foil": {
+            "category": "e",
+            "word": "beg",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.837
+        },
+        {
+          "key": "991954706c5f5cb5fb73",
+          "category": "ae",
+          "word": "mass",
+          "foil": {
+            "category": "e",
+            "word": "mess",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.636
+        },
+        {
+          "key": "99a98967564b56955d76",
+          "category": "ae",
+          "word": "pat",
+          "foil": {
+            "category": "e",
+            "word": "pet",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.806
+        },
+        {
+          "key": "9a500ff54f96358f3f58",
+          "category": "e",
+          "word": "set",
+          "foil": {
+            "category": "ae",
+            "word": "sat",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.717
+        },
+        {
+          "key": "9ddd177e8deeeabf7fff",
+          "category": "e",
+          "word": "said",
+          "foil": {
+            "category": "ae",
+            "word": "sad",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.546
+        },
+        {
+          "key": "9ecfb14093782263db2b",
+          "category": "ae",
+          "word": "gas",
+          "foil": {
+            "category": "e",
+            "word": "guess",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.857
+        },
+        {
+          "key": "a2ce12d5f7a341110a7b",
+          "category": "ae",
+          "word": "man",
+          "foil": {
+            "category": "e",
+            "word": "men",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.827
+        },
+        {
+          "key": "a604e37ab6dd5526fa01",
+          "category": "ae",
+          "word": "bat",
+          "foil": {
+            "category": "e",
+            "word": "bet",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.786
+        },
+        {
+          "key": "aeaed45db393d1496c5d",
+          "category": "e",
+          "word": "bed",
+          "foil": {
+            "category": "ae",
+            "word": "bad",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "b030c4731930fdf26fb6",
+          "category": "ae",
+          "word": "track",
+          "foil": {
+            "category": "e",
+            "word": "trek",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "b38dd56cb447ad940565",
+          "category": "ae",
+          "word": "bad",
+          "foil": {
+            "category": "e",
+            "word": "bed",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.817
+        },
+        {
+          "key": "b5a2427d52aaa1e3209e",
+          "category": "e",
+          "word": "trek",
+          "foil": {
+            "category": "ae",
+            "word": "track",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.676
+        },
+        {
+          "key": "c10894ceff38b6783799",
+          "category": "ae",
+          "word": "sad",
+          "foil": {
+            "category": "e",
+            "word": "said",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.827
+        },
+        {
+          "key": "ccf22fc75252198b050a",
+          "category": "ae",
+          "word": "sand",
+          "foil": {
+            "category": "e",
+            "word": "send",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.676
+        },
+        {
+          "key": "ce021a165f9dd5c1055c",
+          "category": "ae",
+          "word": "sand",
+          "foil": {
+            "category": "e",
+            "word": "send",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.597
+        },
+        {
+          "key": "cfd717991ac2f84afc00",
+          "category": "e",
+          "word": "dead",
+          "foil": {
+            "category": "ae",
+            "word": "dad",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.496
+        },
+        {
+          "key": "d1e8ea95be8a156fa900",
+          "category": "ae",
+          "word": "mass",
+          "foil": {
+            "category": "e",
+            "word": "mess",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.676
+        },
+        {
+          "key": "d5c07f2c8b45648451f6",
+          "category": "e",
+          "word": "said",
+          "foil": {
+            "category": "ae",
+            "word": "sad",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.587
+        },
+        {
+          "key": "d7d5c066bd9fb172e602",
+          "category": "ae",
+          "word": "gas",
+          "foil": {
+            "category": "e",
+            "word": "guess",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.817
+        },
+        {
+          "key": "df9c5600357cea515a51",
+          "category": "e",
+          "word": "pet",
+          "foil": {
+            "category": "ae",
+            "word": "pat",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.756
+        },
+        {
+          "key": "e0b2e135e5c0aca8b755",
+          "category": "e",
+          "word": "bet",
+          "foil": {
+            "category": "ae",
+            "word": "bat",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.827
+        },
+        {
+          "key": "e1412def1875245fadfa",
+          "category": "ae",
+          "word": "bad",
+          "foil": {
+            "category": "e",
+            "word": "bed",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.786
+        },
+        {
+          "key": "e30164085875e43178da",
+          "category": "ae",
+          "word": "man",
+          "foil": {
+            "category": "e",
+            "word": "men",
+            "real": true
+          },
+          "voice": "kokoro-af_bella",
+          "sex": "f",
+          "durationSec": 0.786
+        },
+        {
+          "key": "eacc530dafeec2c63fcd",
+          "category": "e",
+          "word": "bet",
+          "foil": {
+            "category": "ae",
+            "word": "bat",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.776
+        },
+        {
+          "key": "ebaa2838f360b736161b",
+          "category": "ae",
+          "word": "mass",
+          "foil": {
+            "category": "e",
+            "word": "mess",
+            "real": true
+          },
+          "voice": "kokoro-am_echo",
+          "sex": "m",
+          "durationSec": 0.697
+        },
+        {
+          "key": "ebb484b091884393cc31",
+          "category": "e",
+          "word": "bed",
+          "foil": {
+            "category": "ae",
+            "word": "bad",
+            "real": true
+          },
+          "voice": "kokoro-am_fenrir",
+          "sex": "m",
+          "durationSec": 0.646
+        },
+        {
+          "key": "f01b6dae658deaef0924",
+          "category": "e",
+          "word": "send",
+          "foil": {
+            "category": "ae",
+            "word": "sand",
+            "real": true
+          },
+          "voice": "kokoro-af_heart",
+          "sex": "f",
+          "durationSec": 0.626
+        },
+        {
+          "key": "f182ce204ad151c8b6b6",
+          "category": "e",
+          "word": "kettle",
+          "foil": {
+            "category": "ae",
+            "word": "cattle",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.656
+        },
+        {
+          "key": "f1b2d5fe69b8abfb8c32",
+          "category": "ae",
+          "word": "bad",
+          "foil": {
+            "category": "e",
+            "word": "bed",
+            "real": true
+          },
+          "voice": "kokoro-am_michael",
+          "sex": "m",
+          "durationSec": 0.857
+        },
+        {
+          "key": "f38f94819c12bb39211e",
+          "category": "e",
+          "word": "pet",
+          "foil": {
+            "category": "ae",
+            "word": "pat",
+            "real": true
+          },
+          "voice": "kokoro-af_kore",
+          "sex": "f",
+          "heldOut": "voice",
+          "durationSec": 0.776
+        },
+        {
+          "key": "f8e461b5ee9b46a0c0c3",
+          "category": "ae",
+          "word": "bad",
+          "foil": {
+            "category": "e",
+            "word": "bed",
+            "real": true
+          },
+          "voice": "kokoro-am_puck",
+          "sex": "m",
+          "heldOut": "voice",
+          "durationSec": 0.806
+        },
+        {
+          "key": "fd27dd0e3fe3246dcda1",
+          "category": "ae",
+          "word": "sad",
+          "foil": {
+            "category": "e",
+            "word": "said",
+            "real": true
+          },
+          "voice": "kokoro-af_sarah",
+          "sex": "f",
+          "durationSec": 0.847
+        }
+      ]
+    }
+  ]
+}

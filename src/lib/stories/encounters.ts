@@ -137,6 +137,12 @@ export const STABLE_DAYS = 21;
 export const LOOKED_UP_MAX = 3;
 const LOOKED_UP_DAYS = 30;
 
+/** Words whose meaning was looked up so lately that a review now would only ask what was just read. */
+export function justLookedUp(log: readonly Encounter[], courseId: string, now: number): ReadonlySet<string> {
+  const target = targetCodeOfCourse(courseId);
+  return new Set(log.flatMap((e) => (e.kind === "gloss-tap" && targetCodeOfCourse(e.courseId) === target && now - e.at < ASK_AGAIN_AFTER_MS ? [e.lexeme] : [])));
+}
+
 /**
  * Well-known words whose meaning was looked up in a story and that were not reviewed since: Today asks them first.
  * Looking a word up is not a failed review; it only says that the word is worth asking soon, though not within

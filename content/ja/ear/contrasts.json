@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "language": "ja",
+  "source": "synthetic",
+  "contrasts": [
+    {
+      "id": "ja.long-vowel",
+      "name": {
+        "vi": "Nguyên âm ngắn và dài"
+      },
+      "categories": [
+        {
+          "id": "short",
+          "label": {
+            "vi": "ngắn"
+          }
+        },
+        {
+          "id": "long",
+          "label": {
+            "vi": "dài"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Trong tiếng Nhật, kéo dài một nguyên âm có thể thành từ khác. Tiếng Việt chỉ dùng độ dài ở vài cặp như ă và a, nên tai ít chú ý đến nó."
+        },
+        "points": [
+          {
+            "category": "short",
+            "text": {
+              "vi": "Ngắn: nguyên âm chiếm một nhịp, bằng các tiếng khác trong từ. おばさん là cô, dì, bác gái."
+            }
+          },
+          {
+            "category": "long",
+            "text": {
+              "vi": "Dài: nguyên âm giữ thêm một nhịp nữa, giọng không ngắt và miệng không đổi. おばあさん là bà."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Gõ nhịp theo từng chữ kana. Nguyên âm dài chiếm hai nhịp, nên cả từ dài thêm một nhịp. Đừng dựa vào giọng lên hay xuống."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "おばさん"
+            },
+            {
+              "word": "おばあさん"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "おじさん"
+            },
+            {
+              "word": "おじいさん"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "雪",
+              "reading": "ゆき"
+            },
+            {
+              "word": "勇気",
+              "reading": "ゆうき"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "鳥",
+              "reading": "とり"
+            },
+            {
+              "word": "通り",
+              "reading": "とおり"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "靴",
+              "reading": "くつ"
+            },
+            {
+              "word": "苦痛",
+              "reading": "くつう"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "家",
+              "reading": "いえ"
+            },
+            {
+              "word": "いいえ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "角",
+              "reading": "かど"
+            },
+            {
+              "word": "カード"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "琴",
+              "reading": "こと"
+            },
+            {
+              "word": "コート"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "都市",
+              "reading": "とし"
+            },
+            {
+              "word": "投資",
+              "reading": "とうし"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "泥",
+              "reading": "どろ"
+            },
+            {
+              "word": "道路",
+              "reading": "どうろ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "底",
+              "reading": "そこ"
+            },
+            {
+              "word": "倉庫",
+              "reading": "そうこ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "規模",
+              "reading": "きぼ"
+            },
+            {
+              "word": "希望",
+              "reading": "きぼう"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "ビル"
+            },
+            {
+              "word": "ビール"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "地図",
+              "reading": "ちず"
+            },
+            {
+              "word": "チーズ"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "黒",
+              "reading": "くろ"
+            },
+            {
+              "word": "苦労",
+              "reading": "くろう"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "好き",
+              "reading": "すき"
+            },
+            {
+              "word": "スキー"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    },
+    {
+      "id": "ja.sokuon",
+      "name": {
+        "vi": "Có っ và không có っ"
+      },
+      "categories": [
+        {
+          "id": "single",
+          "label": {
+            "vi": "không có っ"
+          }
+        },
+        {
+          "id": "double",
+          "label": {
+            "vi": "có っ"
+          }
+        }
+      ],
+      "explain": {
+        "intro": {
+          "vi": "Chữ っ nhỏ không phải là một âm mà là một nhịp chờ. Lưỡi (hoặc môi) đã vào vị trí của phụ âm đứng sau nhưng chưa bật ra."
+        },
+        "points": [
+          {
+            "category": "single",
+            "text": {
+              "vi": "Không có っ: đọc liền từ tiếng này sang tiếng kia. おと là âm thanh."
+            }
+          },
+          {
+            "category": "double",
+            "text": {
+              "vi": "Có っ: giọng dừng lại một nhịp trước phụ âm. おっと (chồng) gần giống như giữ t ở cuối \"ốt\" rồi mới đọc tiếp \"tô\"."
+            }
+          }
+        ],
+        "listenFor": {
+          "vi": "Nghe khoảng lặng ngắn ở giữa từ. Có khoảng lặng bằng một nhịp là có っ. Đừng dựa vào giọng lên hay xuống."
+        }
+      },
+      "pairs": [
+        {
+          "words": [
+            {
+              "word": "音",
+              "reading": "おと"
+            },
+            {
+              "word": "夫",
+              "reading": "おっと"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "町",
+              "reading": "まち"
+            },
+            {
+              "word": "マッチ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "世間",
+              "reading": "せけん"
+            },
+            {
+              "word": "石けん",
+              "reading": "せっけん"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "坂",
+              "reading": "さか"
+            },
+            {
+              "word": "作家",
+              "reading": "さっか"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "板",
+              "reading": "いた"
+            },
+            {
+              "word": "行った",
+              "reading": "いった"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "猫",
+              "reading": "ねこ"
+            },
+            {
+              "word": "根っこ",
+              "reading": "ねっこ"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "部下",
+              "reading": "ぶか"
+            },
+            {
+              "word": "物価",
+              "reading": "ぶっか"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "柿",
+              "reading": "かき"
+            },
+            {
+              "word": "活気",
+              "reading": "かっき"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "事件",
+              "reading": "じけん"
+            },
+            {
+              "word": "実験",
+              "reading": "じっけん"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "先",
+              "reading": "さき"
+            },
+            {
+              "word": "さっき"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "歌",
+              "reading": "うた"
+            },
+            {
+              "word": "売った",
+              "reading": "うった"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "肩",
+              "reading": "かた"
+            },
+            {
+              "word": "買った",
+              "reading": "かった"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "来て",
+              "reading": "きて"
+            },
+            {
+              "word": "切って",
+              "reading": "きって"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "過去",
+              "reading": "かこ"
+            },
+            {
+              "word": "括弧",
+              "reading": "かっこ"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "元",
+              "reading": "もと"
+            },
+            {
+              "word": "もっと"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "息",
+              "reading": "いき"
+            },
+            {
+              "word": "一気",
+              "reading": "いっき"
+            }
+          ],
+          "heldOut": true
+        }
+      ]
+    }
+  ]
+}

@@ -1796,6 +1796,17 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
 
+## 2026-12-22 — P5g: ear lab contrasts and report (no clips yet, so no course offers it); one more attribution
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/attributions.json
+- compile: new      content/reports/ear-lab.json
+
+## 2026-12-22 — P5g: three new recon reports for the ear lab voices of en, ja and zh (audio-recon-ear.json); no existing output changes
+
+- compile: new      content/reports/en/audio-recon-ear.json
+- compile: new      content/reports/ja/audio-recon-ear.json
+- compile: new      content/reports/zh/audio-recon-ear.json
 ## 2026-12-22 — P5e: grammar rule files for eight languages; French gets new files src/content/grammar/{fr,fr-vi}.json and one line in its artifact modules and profiles; no existing French text changes
 
 - compile: changed  ATTRIBUTIONS.md
@@ -1830,6 +1841,80 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — merge of phase-5/grammar-mistakes into phase-5/ear-lab: the manifest holds the outputs of both, nothing else changes
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/en-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      src/content/grammar/de.json
+- compile: new      src/content/grammar/en.json
+- compile: new      src/content/grammar/es.json
+- compile: new      src/content/grammar/fr-vi.json
+- compile: new      src/content/grammar/fr.json
+- compile: new      src/content/grammar/it.json
+- compile: new      src/content/grammar/ja.json
+- compile: new      src/content/grammar/ko.json
+- compile: new      src/content/grammar/zh.json
+
+## 2026-12-22 — P5g: persist v17 adds the field ear (results of the ear lab, empty for every existing learner); no French output changes
+
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — merge of main (P5h language bridge) into the ear lab branch: both sides' outputs, no French change of its own
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/en-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      content/reports/ear-lab.json
+- compile: new      content/reports/en/audio-recon-ear.json
+- compile: new      content/reports/ja/audio-recon-ear.json
+- compile: new      content/reports/self-trial-simulation.json
+- compile: new      content/reports/zh/audio-recon-ear.json
+- compile: new      src/content/forms/de.json
+- compile: new      src/content/forms/en.json
+- compile: new      src/content/forms/es.json
+- compile: new      src/content/forms/fr.json
+- compile: new      src/content/forms/it.json
+- compile: new      src/content/forms/ja.json
+- compile: new      src/content/forms/ko.json
+- compile: new      src/content/forms/loaders.ts
+- compile: new      src/content/forms/zh.json
+- compile: new      src/content/grammar/de.json
+- compile: new      src/content/grammar/en.json
+- compile: new      src/content/grammar/es.json
+- compile: new      src/content/grammar/fr-vi.json
+- compile: new      src/content/grammar/fr.json
+- compile: new      src/content/grammar/it.json
+- compile: new      src/content/grammar/ja.json
+- compile: new      src/content/grammar/ko.json
+- compile: new      src/content/grammar/zh.json
+
+## 2026-12-22 — ear lab: the report counts what the recogniser heard per contrast and side, and why a contrast is not offered
+
+- compile: changed  content/reports/ear-lab.json
 ## 2026-12-22 — P5j: the simulation report also gives the power with the words of one course; no French output moves
 
 - compile: changed  content/reports/self-trial-simulation.json
@@ -1867,6 +1952,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 
 - compile: changed  src/content/packs/ko-vi.json
 
+## 2026-12-22 — merge of phase-5/self-trial into phase-5/ear-lab: the ear lab (P5g) and the German story links and Korean answer fix of the other branch, both blessed there
 ## 2026-12-22 — merge of phase-5/self-trial into phase-5/grammar-mistakes: the grammar rules (P5e) and the German story links and Korean answer fix of the other branch, both blessed there
 
 - compile: changed  ATTRIBUTIONS.md
@@ -1880,6 +1966,11 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/artifacts/ko-vi.ts
 - compile: changed  src/content/artifacts/zh-vi.ts
 - compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      content/reports/ear-lab.json
+- compile: new      content/reports/en/audio-recon-ear.json
+- compile: new      content/reports/ja/audio-recon-ear.json
+- compile: new      content/reports/zh/audio-recon-ear.json
 - compile: changed  src/content/concepts/zh-concepts.json
 - compile: changed  src/content/course-profiles.json
 - compile: changed  src/content/packs/en-vi.json
@@ -1895,6 +1986,46 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      src/content/grammar/ko.json
 - compile: new      src/content/grammar/zh.json
 
+## 2026-12-22 — ko ear lab: 178 recordings of people for three contrasts (extract run 51067340214)
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      content/reports/ear-source.json
+- compile: new      src/content/ear/ko-ear-assets.ts
+- compile: new      src/content/ear/ko-ear.json
+
+## 2026-12-22 — ko ear lab waits for a new extraction with measured marks
+## 2026-12-22 — audio.yml zh generate (ear) run 51080430430
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: missing  content/reports/ear-source.json
+- compile: missing  src/content/ear/ko-ear-assets.ts
+- compile: missing  src/content/ear/ko-ear.json
+
+## 2026-12-22 — ko ear lab waits for a new extraction with measured marks
+
+- no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — audio.yml en generate (ear) run 51080403642, applied from its artifact because the branch had moved
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/artifacts/en-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      content/reports/en/audio-quality-ear.json
+- compile: new      src/content/ear/en-ear-assets.ts
+- compile: new      src/content/ear/en-ear.json
 ## 2026-12-22 — P5e recheck: grammar detectors narrowed to closed lists; es-vi and it-vi accept their right answers with the subject pronoun too
 
 - compile: changed  src/content/assessment/it-checkpoints.json
@@ -1918,3 +2049,50 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — es gustar detectors stay silent on the past tense gustó
 
 - compile: changed  src/content/grammar/es.json
+
+## 2026-12-22 — merge of the practice pack into the ear lab
+
+- no golden changed (manifest and snapshots identical)
+- compile: changed  src/content/attributions.json
+- compile: new      content/reports/zh/audio-quality-ear.json
+
+## 2026-12-22 — audio.yml zh generate (ear) run 51080430430, merged
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/attributions.json
+- compile: new      content/reports/zh/audio-quality-ear.json
+
+## 2026-12-22 — Mandarin ear clips left out: they fail the recogniser gate
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/attributions.json
+
+## 2026-12-22 — zh: no claim that a tonal mother tongue makes Mandarin tones easy (E7); ja ear report; French unchanged
+
+- compile: changed  content/zh/primer/REVIEW.md
+- compile: changed  src/content/concepts/zh-concepts.json
+- compile: changed  src/content/primer/zh.json
+- compile: new      content/reports/ja/audio-quality-ear.json
+
+## 2026-12-22 — P5g: 213 recorded Korean sentences for the ear lab; a yes with a refusal answers nothing
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      content/reports/ear-source.json
+- compile: new      src/content/ear/ko-ear-assets.ts
+- compile: new      src/content/ear/ko-ear.json
+
+## 2026-12-22 — P5g: 189 recorded Korean sentences for the ear lab
+
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/ear/ko-ear-assets.ts
+- compile: changed  src/content/ear/ko-ear.json

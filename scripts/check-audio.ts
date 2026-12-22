@@ -6,7 +6,7 @@
  * intentionally blessing a new one with a recorded reason, never in CI.
  */
 import { baselineGroupOf, buildAudioBaseline, checkAudio, writeLanguageBaseline, writeManifestBaseline, writeSfxBaseline } from "./lib/audio";
-import { audioSizeErrors, audioSizeSummary, measureAudioSizes, writeAudioSizeReport } from "./lib/audio-size";
+import { audioSizeErrors, audioSizeSummary, languageOfAudioDir, measureAudioSizes, writeAudioSizeReport } from "./lib/audio-size";
 
 if (process.argv.includes("--write-baseline")) {
   // P3b: one baseline file per language group under content/audio/baseline/
@@ -18,7 +18,7 @@ if (process.argv.includes("--write-baseline")) {
   if (lang) {
     writeLanguageBaseline(lang);
   } else {
-    const langs = new Set(Object.keys(baseline.files).map(baselineGroupOf).filter((g) => g !== "sfx" && g !== "other").map((g) => g.replace(/-reception$/, "")));
+    const langs = new Set(Object.keys(baseline.files).map(baselineGroupOf).filter((g) => g !== "sfx" && g !== "other").map(languageOfAudioDir));
     for (const l of langs) writeLanguageBaseline(l);
     writeSfxBaseline();
   }
