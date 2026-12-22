@@ -9,6 +9,7 @@ import {
   type PersistedAssessmentState,
   type PlacementResult,
 } from "./assessment/types";
+import { forgetOtherCourses } from "./bridge/other-courses";
 import { defaultCourseId } from "./course-profile";
 import { dayString, localWeek } from "./dates";
 import { serializeCardKey } from "./learning/card-key";
@@ -703,6 +704,7 @@ export function whenLearnerReady(): Promise<void> {
  * treating memory as a pre-v4 blob to import.
  */
 export function resetLearnerMemory(): void {
+  forgetOtherCourses();
   useProgress.setState((current) => ({
     courses: withoutLearnerData(current.courses),
     reviewLog: [],

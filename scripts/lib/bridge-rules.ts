@@ -1,12 +1,12 @@
 /**
  * P5h: sound and spelling rules between a language the learner has and the one they learn, COMPUTED from the reviewed
- * bridge files, never written by hand: Hán-Việt final -c ↔ Korean ㄱ, English -tion ↔ Spanish -ción. A rule is shown
+ * bridge files, never written by hand: Hán-Việt final -c ↔ Korean ㄱ. A rule is shown
  * only with at least MIN_EXAMPLES cases and MIN_SHARE of them right, always with its real figure and with an exception
  * when there is one. HELD_OUT of the cases never appear as examples: the app asks them as unseen words (EVIDENCE E12).
  *
  * The unit of a Han rule is one character with one reading, counted once however many words use it.
  */
-import type { BridgeFile, BridgeLexeme, EnglishEntry, HanEntry } from "./bridge";
+import type { BridgeFile, BridgeLexeme, HanEntry } from "./bridge";
 import { hangulReadings, initialSoundLaw, onReadings } from "./hanviet";
 import type { UnihanReadings } from "./hanviet-unihan";
 
@@ -27,8 +27,8 @@ export type RuleCase = {
 };
 export type BridgeRule = {
   id: string;
-  /** Which part of the syllable or word the rule speaks of. */
-  part: "final" | "initial" | "tone" | "ending";
+  /** Which part of the syllable the rule speaks of; `toneOpen`: the tone of a syllable that does not end in c, ch, p, t. */
+  part: "final" | "initial" | "tone" | "toneOpen";
   from: string;
   to: string;
   hits: number;
@@ -102,7 +102,7 @@ export function viParts(syllable: string): { onset: string; coda: string; tone: 
   return { onset: VI_ONSETS.find((o) => letters.startsWith(o)) ?? "", coda: VI_CODAS.find(([c]) => letters.endsWith(c))?.[1] ?? "", tone };
 }
 
-/** Up to three wrong readings that differ from the right one only in the part the rule speaks of. */
+/** Up to three wrong readings that differ from the right one only in the part the rule speaks of, and that break the rule. */
 function wrongReadings(part: BridgeRule["part"], to: string, right: ReadonlySet<string>): string[] {
   const out: string[] = [];
   const h = hangulParts(to);
@@ -110,13 +110,14 @@ function wrongReadings(part: BridgeRule["part"], to: string, right: ReadonlySet<
     const make = (initial: string, final: string) => String.fromCodePoint((to.codePointAt(0)! - 0xac00) - HANGUL_INITIALS.indexOf(h.initial) * 588 - HANGUL_FINALS.indexOf(h.final) + 0xac00 + HANGUL_INITIALS.indexOf(initial) * 588 + HANGUL_FINALS.indexOf(final));
     if (part === "final") for (const f of ["ㄱ", "ㄴ", "ㄹ", "ㅁ", "ㅂ", "ㅇ"]) if (f !== h.final) out.push(make(h.initial, f));
     if (part === "initial") for (const i of ["ㄱ", "ㅇ", "ㅂ", "ㅎ", "ㅈ", "ㅁ", "ㄷ"]) if (i !== h.initial) out.push(make(i, h.final));
-  } else if (part === "tone") {
+  } else if (part === "tone" || part === "toneOpen") {
     const plain = to.normalize("NFD").replace(/[\u0304\u0301\u030c\u0300]/gu, "");
     const at = [...to.normalize("NFD")].findIndex((c) => PINYIN_TONES[c] !== undefined);
     for (const mark of Object.keys(PINYIN_TONES)) out.push((plain.slice(0, at) + mark + plain.slice(at)).normalize("NFC"));
   } else if (/[ぁ-ん]$/u.test(to)) {
     const stem = to.slice(0, -1);
-    for (const end of ["く", "つ", "ん", "う"]) out.push(stem + end);
+    // -t → つ, ち: beside にち the reading につ would obey the rule too.
+    for (const end of ["く", "つ", "ん", "う"]) if (onEnding(stem + end) !== onEnding(to)) out.push(stem + end);
   }
   return out.filter((w) => w !== to && !right.has(w)).slice(0, 3);
 }
@@ -137,7 +138,7 @@ function onEnding(on: string): string {
   return /[うい]$/u.test(on) && [...on].length > 1 ? "う, い" : "";
 }
 
-/** The on'yomi each character of a kana chain is read with (undoing rendaku and the small っ), or null. */
+/** The on'yomi each character of a kana chain is read with (undoing rendaku and the small っ, so as long as heard), or null. */
 export function onChain(chars: readonly string[], kana: string, unihan: UnihanReadings): string[] | null {
   const voiced = (s: string) => s.normalize("NFD").replace(/[゙゚]/gu, "").normalize("NFC");
   const walk = (i: number, at: number): string[] | null => {
@@ -163,7 +164,7 @@ function pinyinTone(syllable: string): string {
 
 function hanObservations(file: BridgeFile, lexemes: readonly BridgeLexeme[], unihan: UnihanReadings): Observation[] {
   const byId = new Map(lexemes.map((l) => [l.id, l]));
-  const seen = new Set<string>();
+  const seen = new Map<string, Observation>();
   const out: Observation[] = [];
   for (const e of file.entries as HanEntry[]) {
     const lexeme = byId.get(e.id);
@@ -178,8 +179,15 @@ function hanObservations(file: BridgeFile, lexemes: readonly BridgeLexeme[], uni
     chars.forEach((char, i) => {
       const to = target[i]!;
       const key = `${char} ${hv[i]!.toLowerCase()} ${to}`;
-      if (seen.has(key)) return;
-      seen.add(key);
+      // 薬 is やく but sounds やっ in 薬局: only a word where the character sounds as asked can be the question.
+      const at = target.slice(0, i).join("").length;
+      const asHeard = file.language !== "ja" || lexeme.reading!.kana!.slice(at, at + to.length) === to;
+      const shown = !asHeard ? undefined : file.language === "ko" ? [...lexeme.surface].map((c, j) => (j === i ? "□" : c)).join("") : lexeme.surface;
+      const before = seen.get(key);
+      if (before !== undefined) {
+        if (before.case.shown === undefined && shown !== undefined) Object.assign(before.case, { id: e.id, shown });
+        return;
+      }
       const v = viParts(hv[i]!);
       const features: Feature[] = [];
       if (file.language === "ko") {
@@ -191,43 +199,25 @@ function hanObservations(file: BridgeFile, lexemes: readonly BridgeLexeme[], uni
       } else if (file.language === "ja") {
         if (v.coda !== "") features.push({ part: "final", from: CODA_LABEL[v.coda]!, to: onEnding(to) });
       } else {
-        // -c, -ch, -t, -p are gone in Mandarin and those syllables scattered over all four tones: no rule for them.
+        // -c, -ch, -t, -p are gone in Mandarin and those syllables scattered over all four tones: no rule for them. Only
+        // sắc and nặng occur on such syllables, so only there must the rule say that it leaves them out.
         const tone = pinyinTone(to);
-        if (tone !== "" && !["c", "t", "p"].includes(v.coda)) features.push({ part: "tone", from: v.tone, to: tone });
+        const part = v.tone === "sắc" || v.tone === "nặng" ? "toneOpen" : "tone";
+        if (tone !== "" && !["c", "t", "p"].includes(v.coda)) features.push({ part, from: v.tone, to: tone });
       }
       const right = new Set(file.language === "ko" ? hangulReadings(char, unihan) : file.language === "ja" ? onReadings(char, unihan) : []);
-      const shown = file.language === "ko" ? [...lexeme.surface].map((c, j) => (j === i ? "□" : c)).join("") : lexeme.surface;
-      out.push({ case: { id: e.id, from: hv[i]!.toLowerCase(), to, char, shown }, features: features.map((f) => ({ ...f, wrong: wrongReadings(f.part, to, right) })) });
+      const found: Observation = {
+        case: { id: e.id, from: hv[i]!.toLowerCase(), to, char, ...(shown !== undefined ? { shown } : {}) },
+        features: features.map((f) => ({ ...f, wrong: wrongReadings(f.part, to, right) })),
+      };
+      seen.set(key, found);
+      out.push(found);
     });
   }
   return out;
 }
 
-/** English endings worth a rule, longest first; the other side is whatever ending the course words show. */
-const ENGLISH_ENDINGS = ["tion", "sion", "ment", "ance", "ence", "able", "ible", "ture", "ical", "ity", "ous", "ory", "ary", "ist", "ism", "ant", "ent", "ive", "ic", "al", "or", "er", "ct", "y", "e"];
-const TARGET_ENDINGS: Readonly<Record<string, readonly string[]>> = {
-  de: ["tion", "sion", "ment", "anz", "enz", "abel", "ibel", "tur", "isch", "tät", "ös", "ar", "är", "ist", "ismus", "ant", "ent", "iv", "ik", "al", "or", "er", "kt", "ie", "e", "en"],
-  es: ["ción", "sión", "mento", "ancia", "encia", "able", "ible", "tura", "ico", "ica", "dad", "oso", "orio", "ario", "ista", "ismo", "ante", "ente", "ivo", "al", "or", "ero", "cto", "ia", "ía", "o", "a", "e", "ar"],
-  fr: ["tion", "sion", "ment", "ance", "ence", "able", "ible", "ture", "ique", "té", "eux", "oire", "aire", "iste", "isme", "ant", "ent", "if", "al", "eur", "ier", "er", "ie", "e"],
-  it: ["zione", "sione", "mento", "anza", "enza", "abile", "ibile", "tura", "ico", "ica", "tà", "oso", "orio", "ario", "ista", "ismo", "ante", "ente", "ivo", "ale", "ore", "iere", "tto", "ia", "o", "a", "e", "are"],
-  pt: ["ção", "são", "mento", "ância", "ência", "ável", "ível", "tura", "ico", "ica", "dade", "oso", "ório", "ário", "ista", "ismo", "ante", "ente", "ivo", "al", "or", "eiro", "to", "ia", "o", "a", "e", "ar"],
-};
-
-function englishObservations(file: BridgeFile, lexemes: readonly BridgeLexeme[], english: ReadonlyMap<string, string>): Observation[] {
-  const byId = new Map(lexemes.map((l) => [l.id, l]));
-  const endings = TARGET_ENDINGS[file.language] ?? [];
-  const lastWord = (s: string) => s.toLowerCase().normalize("NFC").split(/[\s'’]+/u).pop()!;
-  return (file.entries as EnglishEntry[]).flatMap((e) => {
-    const from = english.get(e.enId);
-    const to = byId.get(e.id)?.surface;
-    if (from === undefined || to === undefined || e.match === "false") return [];
-    const ending = ENGLISH_ENDINGS.find((x) => x.length > 1 && lastWord(from).endsWith(x) && lastWord(from).length > x.length + 1);
-    if (ending === undefined) return [];
-    const target = [...endings].sort((a, b) => b.length - a.length).find((x) => lastWord(to).endsWith(x)) ?? "";
-    return [{ case: { id: e.id, from, to }, features: [{ part: "ending" as const, from: `-${ending}`, to: target === "" ? "" : `-${target}` }] }];
-  });
-}
-
-export function bridgeRules(file: BridgeFile, lexemes: readonly BridgeLexeme[], english: ReadonlyMap<string, string>, unihan: UnihanReadings): BridgeRule[] {
-  return rulesFrom(file.from === "vi" ? hanObservations(file, lexemes, unihan) : englishObservations(file, lexemes, english));
+/** The rules of one course; none for a course that is met through English (its words give no rule the app can ask). */
+export function bridgeRules(file: BridgeFile, lexemes: readonly BridgeLexeme[], unihan: UnihanReadings): BridgeRule[] {
+  return file.from === "vi" ? rulesFrom(hanObservations(file, lexemes, unihan)) : [];
 }

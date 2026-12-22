@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { BRIDGE_DIR, bridgeLexemes, ENGLISH_BRIDGES, HAN_BRIDGES, renderBridgeFile, type BridgeFile, type BridgeLang } from "./lib/bridge";
 import { safeResolve } from "./lib/pipeline";
 
-type Draft = { id: string; status?: string; chars?: string | null; reading?: string | null; match?: string; pos?: string; viWord?: string; viSense?: string; enId?: string; enSense?: string; note?: string | null; why?: string };
+type Draft = { id: string; status?: string; chars?: string | null; reading?: string | null; match?: string; pos?: string; viWord?: string; viSense?: string; enId?: string; enSense?: string; note?: string | null; why?: string; ask?: false };
 
 function importOne(lang: BridgeLang): void {
   const han = (HAN_BRIDGES as readonly string[]).includes(lang);
@@ -19,7 +19,7 @@ function importOne(lang: BridgeLang): void {
   drafts.sort((a, b) => (order.get(a.id) ?? 1e9) - (order.get(b.id) ?? 1e9));
   const note = (d: Draft) => (d.note ? { note: { vi: d.note } } : {});
   const entries = drafts.map((d) => {
-    if (!han) return { id: d.id, status: "link", match: d.match, pos: d.pos, sense: { vi: d.enSense }, ...note(d), enId: d.enId };
+    if (!han) return { id: d.id, status: "link", match: d.match, pos: d.pos, sense: { vi: d.enSense }, ...note(d), enId: d.enId, ...(d.ask === false ? { ask: false } : {}) };
     const script = { ...(d.chars ? { chars: d.chars } : {}), ...(d.reading ? { reading: d.reading } : {}) };
     if (d.status === "none") return { id: d.id, ...script, status: "none", why: d.why };
     return { id: d.id, ...script, status: "link", match: d.match, pos: d.pos, sense: { vi: d.viSense }, ...note(d), word: d.viWord };
