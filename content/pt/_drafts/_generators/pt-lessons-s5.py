@@ -19,7 +19,7 @@ WR o_home
 f Escreva seu [endereço] aqui. | Hãy viết địa chỉ của bạn vào đây. | aluguel, lixo, bairro
 f O [aluguel] é muito caro. | Tiền thuê nhà rất đắt. | endereço, sabonete, chuveiro
 w Falta uma toalha no quarto. | Trong phòng thiếu một cái khăn tắm. | sabonete um
-y O sabonete está no banheiro. | Xà phòng ở trong phòng tắm.
+y O sabonete está no banheiro. | Xà phòng ở trong phòng tắm. | O (sabonete/sabão) (está/fica) no banheiro; (Tem/Há) (sabonete/sabão) no banheiro
 s Bạn nói vòi sen bị hỏng. | O chuveiro não funciona. | O chuveiro está quente.; O fogão não funciona.; O chuveiro é novo.
 """)
 lesson("uo-l2", "cuidar parecer famoso especial forte mudar vestir tirar", """
@@ -27,7 +27,7 @@ WR o_family
 f Minha avó [cuida] das crianças. | Bà tôi chăm sóc bọn trẻ. | cuido, tira, veste
 f Você [parece] cansado. | Trông bạn mệt. | pareço, cuida, muda
 w Hoje é um dia especial. | Hôm nay là một ngày đặc biệt. | uma está
-y Eu mudo de casa em maio. | Tôi chuyển nhà vào tháng Năm. | Vou mudar de casa em maio.; Eu me mudo em maio.; Em maio eu mudo de casa.
+y Eu mudo de casa em maio. | Tôi chuyển nhà vào tháng Năm. | (Eu/) (vou me mudar/me mudo/vou mudar/mudo/mudo-me) (de casa/) em maio; Em maio (eu/) (vou me mudar/me mudo/vou mudar/mudo) (de casa/)
 y Ele é um cantor famoso. | Anh ấy là ca sĩ nổi tiếng. | Ele é cantor famoso.; Ele é um famoso cantor.; Ele é cantor famoso.
 """)
 lesson("uo-l3", "interessante dificil facil perigoso legal acontecer muita-gente tao bastante", """
@@ -36,7 +36,7 @@ f O que [aconteceu]? | Chuyện gì đã xảy ra? | acontecem, aconteci, aconte
 f O Rio é [tão] bonito! | Rio đẹp quá! | mal, só, também
 w Tem muita gente na praia. | Trên bãi biển có nhiều người. | muito nas
 y O livro é interessante. | Quyển sách thú vị. | Este livro é interessante.
-y A prova é fácil. | Bài kiểm tra dễ. | O teste é fácil.
+y A prova é muito fácil. | Bài kiểm tra dễ lắm. | (A/Esta/Essa) prova (é/está/foi/estava) (muito fácil/bem fácil/fácil/fácil demais/bastante fácil); (O/Este/Esse) (teste/exame) (é/está/foi/estava) (muito fácil/bem fácil/fácil)
 n tao: bastante dificil facil
 x @perigoso | Con đường này nguy hiểm vào buổi sáng.; Con đường này an toàn vào ban đêm.; Con đường này tối vào ban đêm.
 """)
@@ -57,7 +57,7 @@ f Estou cansado [porque] trabalho muito. | Tôi mệt vì tôi làm việc nhi�
 f Você quer chá [ou] café? | Bạn muốn trà hay cà phê? | mas, se, porque
 WR p_ask
 w Acho que ela está em casa. | Tôi nghĩ là cô ấy ở nhà. | se na
-y Tenho só dez reais. | Tôi chỉ có mười real. | Eu só tenho dez reais.; Tenho apenas dez reais.; Eu tenho só dez reais.
+y Tenho só dez reais. | Tôi chỉ có mười real. | (Eu/) só tenho (dez/10) reais; (Eu/) tenho (só/somente/apenas) (dez/10) reais
 """)
 lesson("up-l2", "tambem mais menos demais gostoso doce salgado fresco bom ruim otimo", """
 WR p_like
@@ -65,7 +65,7 @@ f Eu [também] gosto de música. | Tôi cũng thích âm nhạc. | mais, menos, 
 f A sopa está [salgada]. | Súp bị mặn. | salgado, doce, fresca
 f Quero [mais] arroz. | Tôi muốn thêm cơm. | mas, menos, demais
 w O feijão está gostoso. | Món đậu ngon. | gostosa são
-y O jantar está ótimo! | Bữa tối tuyệt vời! | O jantar é ótimo!; O jantar está excelente!
+y O jantar está ótimo! | Bữa tối tuyệt vời! | O jantar (está/é/foi/estava) (ótimo/excelente/maravilhoso/uma delícia/delicioso/muito bom)!; Que jantar (ótimo/maravilhoso/excelente/delicioso)!
 y Você trabalha demais! | Bạn làm việc quá nhiều! | Você está trabalhando demais!; Você trabalha muito!
 """)
 lesson("up-l3", "juntos ocupado pronto funcionar lhe mais-ou-menos dentro fora", """
@@ -84,7 +84,7 @@ s Bạn kết thúc tin nhắn cho bạn thân. | Um abraço, Lan | Com licença
 f Eu [ligo] para você à noite. | Tối tôi gọi cho bạn. | liga, ligar, envio
 f Ela [convida] os amigos. | Cô ấy mời bạn bè. | liga, envia, convido
 w O presente é para minha mãe. | Món quà là cho mẹ tôi. | por meu
-y Eu envio a foto hoje. | Hôm nay tôi gửi tấm ảnh. | Vou enviar a foto hoje.; Eu mando a foto hoje.
+y Eu envio a foto hoje. | Hôm nay tôi gửi tấm ảnh. | (Eu/) (envio/mando/vou enviar/vou mandar) (a/uma) foto hoje; Hoje (eu/) (envio/mando/vou enviar/vou mandar) (a/uma) foto
 """)
 lesson("uq-l1", "livre sabado ate-amanha lugar teatro museu centro onde", """
 WR q_meet
@@ -92,7 +92,7 @@ f Você está [livre] no sábado? | Thứ Bảy bạn rảnh không? | pronto, l
 f [Onde] a gente se encontra? | Chúng mình gặp nhau ở đâu? | Quando, Como, Quem
 s Bạn hẹn mai gặp lại Pedro. | Até amanhã, Pedro! | Até sábado, Pedro!; Bem-vindo, Pedro!; Bom apetite, Pedro!
 w O teatro fica no centro. | Nhà hát ở trung tâm. | na está
-y O museu fecha às cinco. | Bảo tàng đóng cửa lúc năm giờ. | O museu fecha às cinco horas.; O museu fecha às 5 horas.; O museu fecha às 17 horas.
+y O museu fecha às cinco. | Bảo tàng đóng cửa lúc năm giờ. | O museu fecha às (cinco/5) (horas/) (da tarde/); O museu fecha às (17h/17 horas/dezessete horas/5h)
 """)
 lesson("uq-l2", "chefe reuniao escritorio consulta reservar eu-gostaria-de motorista", """
 WR q_polite
@@ -100,14 +100,14 @@ f A [reunião] é às três. | Cuộc họp lúc ba giờ. | chefe, escritório,
 f O escritório [é] no quinto andar. | Văn phòng ở tầng năm. | tem, são, estou
 s Trong nhà hàng, bạn gọi trà một cách lịch sự. | Eu gostaria de um chá, por favor. | Eu gosto de um chá, por favor.; Me dá chá!; Eu reservo um chá, por favor.
 w Quero reservar um quarto. | Tôi muốn đặt một phòng. | uma reservo
-y O chefe chega às nove. | Sếp đến lúc chín giờ. | Meu chefe chega às nove.; O chefe chega às 9 horas.; O chefe vem às nove.
+y O chefe chega às nove. | Sếp đến lúc chín giờ. | (O/A/O meu/A minha/Meu/Minha) (chefe) (chega/vem) às (nove/9) (horas/) (da manhã/); (O/A) chefe chega às 9h; Às (nove/9) (horas/) (o/a) chefe chega
 """)
 lesson("uq-l3", "site senha biblioteca correio hospital banco passar", """
 WR q_late
 f Qual é a [senha] da internet? | Mật khẩu mạng là gì? | site, correio, senhas
 f O horário está no [site]. | Giờ mở cửa có trên trang web. | senha, sites, banco
 w O ônibus passa aqui. | Xe buýt đi qua đây. | na passo
-y O banco abre às dez. | Ngân hàng mở cửa lúc mười giờ. | O banco abre às dez horas.; O banco abre às 10 horas.
+y O banco abre às dez. | Ngân hàng mở cửa lúc mười giờ. | O banco abre às (dez/10) (horas/) (da manhã/); O banco abre às 10h
 y Ela trabalha no hospital. | Cô ấy làm việc ở bệnh viện. | Ela trabalha num hospital.
 """)
 # ---- unit r: forms
@@ -117,15 +117,15 @@ f [Preencha] o formulário, por favor. | Xin điền tờ khai. | Assine, Envie,
 f [Assine] aqui, por favor. | Xin ký vào đây. | Preencha, Escute, Assino
 w Escreva seu e-mail aqui. | Hãy viết e-mail của bạn vào đây. | sua escrevo
 s Tờ khai hỏi "Sobrenome". Bạn viết gì? | Nguyen | 25 anos; Vietnã; Rua das Flores
-y Preencha seu nome aqui. | Hãy điền tên bạn vào đây. | Escreva seu nome aqui.; Escreva seu nome aqui.
+y Preencha seu nome aqui. | Hãy điền tên bạn vào đây. | (Por favor,/) (preencha/escreva/coloque/ponha) (o/) seu nome aqui; (Preencha/Escreva/Coloque/Ponha) aqui (o/) seu nome
 """)
 lesson("ur-l1", "ida-e-volta gratis subir descer aqui ali ai recibo", """
 WR r_hotel
 f A entrada é [grátis]. | Vào cửa miễn phí. | barato, recibo, aberto
-w Suba a escada. | Hãy đi lên cầu thang. | desça na
-y Quero o recibo, por favor. | Cho tôi xin biên nhận. | O recibo, por favor.; Eu gostaria do recibo, por favor.; Quero um recibo, por favor.; O recibo, por favor.; Um recibo, por favor.
+w Suba a escada. | Hãy đi lên cầu thang. | desça o
+y Quero o recibo, por favor. | Cho tôi xin biên nhận. | (O/Um/Meu) recibo(, por favor/); (Eu/) (quero um/quero meu/queria um/gostaria de um/preciso de um/preciso do) recibo(, por favor/)
 s Bạn hỏi người đối diện đang cầm gì. | O que você tem aí? | O que eu tenho aqui?; O que ele tem lá?; O que tem ali?
-y Eu desço no próximo ponto. | Tôi xuống ở trạm tới. | Vou descer no próximo ponto.; Eu desço na próxima parada.
+y Eu desço no próximo ponto. | Tôi xuống ở trạm tới. | (Eu/) (desço/vou descer) (no próximo ponto/na próxima parada/na próxima estação/na próxima paragem/na próxima)
 x @ida-e-volta | Tôi muốn một vé một chiều.; Tôi muốn hai vé khứ hồi.; Tôi muốn đổi vé khứ hồi.
 """)
 lesson("ur-l2", "em-cima embaixo atras ao-lado em-frente perto longe lado", """
@@ -134,8 +134,8 @@ f O livro está em [cima] da mesa. | Quyển sách ở trên bàn. | dentro, fre
 f O gato está [embaixo] da cama. | Con mèo ở dưới giường. | em cima, atrás, longe
 f O jardim fica [atrás] da casa. | Khu vườn ở phía sau nhà. | em frente, dentro, ao lado
 w Minha casa fica longe daqui. | Nhà tôi xa đây. | perto meu
-y A escola fica perto. | Trường học ở gần. | A escola é perto.; A escola fica perto daqui.; A escola fica aqui perto.
-y A padaria fica ao lado do cinema. | Tiệm bánh ở cạnh rạp chiếu phim. | A padaria é ao lado do cinema.; A padaria fica do lado do cinema.; A padaria está ao lado do cinema.
+y A escola fica perto. | Trường học ở gần. | A escola (fica/é/está) (perto/aqui perto/perto daqui/próxima/próxima daqui/pertinho/pertinho daqui)
+y A padaria fica ao lado do cinema. | Tiệm bánh ở cạnh rạp chiếu phim. | A padaria (fica/é/está) (ao lado do/do lado do/junto ao/junto do) cinema
 """)
 lesson("ur-l3", "aceitar garcom vendedor fabrica jornal corpo rosto cabelo olho", """
 WR r_clinic

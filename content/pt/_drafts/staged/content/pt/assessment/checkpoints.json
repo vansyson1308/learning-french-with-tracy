@@ -114,20 +114,16 @@
             "prompt": "phô mai",
             "options": [
               {
-                "text": "o pão",
-                "emoji": "🍞"
+                "text": "o pão"
               },
               {
-                "text": "o leite",
-                "emoji": "🥛"
+                "text": "o leite"
               },
               {
-                "text": "o ovo",
-                "emoji": "🥚"
+                "text": "o ovo"
               },
               {
-                "text": "o queijo",
-                "emoji": "🧀"
+                "text": "o queijo"
               }
             ],
             "correct": 3
@@ -300,20 +296,16 @@
             "prompt": "sân bay",
             "options": [
               {
-                "text": "a estação",
-                "emoji": "🚉"
+                "text": "a estação"
               },
               {
-                "text": "o aeroporto",
-                "emoji": "🛫"
+                "text": "o aeroporto"
               },
               {
-                "text": "o hotel",
-                "emoji": "🏨"
+                "text": "o hotel"
               },
               {
-                "text": "a rua",
-                "emoji": "🛣️"
+                "text": "a rua"
               }
             ],
             "correct": 1
@@ -919,7 +911,7 @@
                 "text": "pão"
               },
               {
-                "text": "pau"
+                "text": "pá"
               },
               {
                 "text": "pai"
@@ -1270,7 +1262,7 @@
             "type": "listeningComprehension",
             "id": "pt-cpx-s3-ann_train",
             "clipId": "pt.clip.cp3_trem",
-            "question": "Tàu đi Santos chạy lúc mấy giờ?",
+            "question": "Xe buýt đi Santos chạy lúc mấy giờ?",
             "options": [
               {
                 "text": "2 giờ"
@@ -1447,10 +1439,10 @@
             "question": "Chủ nhật Lucas làm gì?",
             "options": [
               {
-                "text": "Đi Santos bằng xe buýt"
+                "text": "Đi Santos bằng xe hơi"
               },
               {
-                "text": "Đi Santos bằng tàu"
+                "text": "Đi Santos bằng xe buýt"
               },
               {
                 "text": "Đến nhà Mai"
@@ -1473,7 +1465,7 @@
             "type": "readingComprehension",
             "id": "pt-cpx-s3-msg_time",
             "readingId": "pt.read.cp3_mensagem",
-            "question": "Tàu chạy lúc mấy giờ?",
+            "question": "Xe buýt chạy lúc mấy giờ?",
             "options": [
               {
                 "text": "6 giờ"
@@ -1544,7 +1536,7 @@
                 "text": "Từ 10 đến 19 giờ"
               },
               {
-                "text": "Cả ngày đóng cửa"
+                "text": "Đóng cửa cả ngày"
               }
             ],
             "correct": 0
@@ -1736,7 +1728,23 @@
               "Boa noite, tudo bem",
               "Oi, tudo bem",
               "Boa noite, senhor",
-              "Boa noite, senhora"
+              "Boa noite, senhora",
+              "Olá",
+              "Oi"
+            ],
+            "requiredConcepts": [
+              [
+                "boa noite",
+                "oi",
+                "olá",
+                "opa"
+              ]
+            ],
+            "refusedConcepts": [
+              "bom dia",
+              "boa tarde",
+              "tchau",
+              "até"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -1764,9 +1772,22 @@
               "Muito obrigado",
               "Muito obrigada",
               "Obrigado, senhor",
-              "Obrigado, senhora",
+              "Obrigada, senhora",
               "Valeu",
               "Obrigado, você é muito gentil"
+            ],
+            "requiredConcepts": [
+              [
+                "obrigado",
+                "obrigada",
+                "valeu",
+                "agradeço",
+                "obrigadão"
+              ]
+            ],
+            "refusedConcepts": [
+              "não obrigado",
+              "não obrigada"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -1807,13 +1828,19 @@
               ],
               [
                 "por favor",
+                "por gentileza",
                 "gostaria",
                 "queria",
-                "pode me"
+                "poderia",
+                "pode me",
+                "pode trazer",
+                "pode dar"
               ]
             ],
             "refusedConcepts": [
-              "não quero"
+              "não quero",
+              "água não",
+              "sem água"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -1854,6 +1881,19 @@
               "O meu nome é Lan",
               "Chamo-me Lan"
             ],
+            "requiredConcepts": [
+              [
+                "me chamo",
+                "nome é",
+                "eu sou",
+                "sou a",
+                "sou o",
+                "chamo-me"
+              ],
+              [
+                "Lan"
+              ]
+            ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
             "allowContextualBias": false,
@@ -1889,6 +1929,19 @@
               "Estou morando em Santos",
               "Agora moro em Santos",
               "Moro na cidade de Santos"
+            ],
+            "requiredConcepts": [
+              [
+                "moro",
+                "vivo",
+                "morando"
+              ],
+              [
+                "Santos"
+              ]
+            ],
+            "refusedConcepts": [
+              "não moro"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -1931,6 +1984,12 @@
               "Eu sou um professor"
             ],
             "requiredConcepts": [
+              [
+                "sou",
+                "trabalho como",
+                "trabalho de",
+                "profissão é"
+              ],
               [
                 "professora",
                 "professor"
@@ -1977,6 +2036,31 @@
               "São nove horas da manhã",
               "São nove horas da noite"
             ],
+            "requiredConcepts": [
+              [
+                "são nove",
+                "nove horas",
+                "nove em ponto",
+                "nove da",
+                "vinte e uma horas"
+              ]
+            ],
+            "refusedConcepts": [
+              "nove e meia",
+              "nove e um quarto",
+              "nove e cinco",
+              "nove e dez",
+              "nove e quinze",
+              "nove e vinte",
+              "nove e trinta",
+              "nove e quarenta",
+              "nove e quarenta e cinco",
+              "nove e cinquenta",
+              "para as nove",
+              "vinte e nove",
+              "trinta e nove",
+              "não são"
+            ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
             "allowContextualBias": false,
@@ -2014,6 +2098,15 @@
               "A camiseta custa sessenta reais",
               "A blusa custa sessenta reais",
               "Sessenta"
+            ],
+            "requiredConcepts": [
+              [
+                "sessenta reais"
+              ]
+            ],
+            "refusedConcepts": [
+              "e sessenta reais",
+              "não custa"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2087,26 +2180,28 @@
               "O cachorro marrom é muito pequeno",
               "O cachorrinho é marrom e muito pequeno",
               "Esse cachorro é marrom e muito pequeno",
-              "Este cachorro é marrom e muito pequeno"
+              "Este cachorro é marrom e muito pequeno",
+              "Ele é marrom e muito pequeno"
             ],
             "requiredConcepts": [
               [
-                "cachorro",
-                "cachorrinho",
-                "cão"
-              ],
-              [
                 "marrom",
-                "castanho"
+                "castanho",
+                "marronzinho"
               ],
               [
-                "pequeno",
+                "muito pequeno",
+                "bem pequeno",
                 "pequenininho",
-                "pequenino"
+                "pequenino",
+                "muito pequenininho",
+                "cachorrinho"
               ]
             ],
             "refusedConcepts": [
-              "não é"
+              "não é",
+              "gato",
+              "gatinho"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -2136,12 +2231,10 @@
               "É uma cidade bonita e grande",
               "Esta cidade é grande e bonita",
               "Essa cidade é grande e bonita",
-              "A cidade é grande e linda"
+              "A cidade é grande e linda",
+              "Ela é grande e bonita"
             ],
             "requiredConcepts": [
-              [
-                "cidade"
-              ],
               [
                 "grande",
                 "enorme"
@@ -2182,14 +2275,13 @@
               "A árvore é verde e alta",
               "Esta árvore é alta e verde",
               "Essa árvore é alta e verde",
-              "A árvore é muito alta e verde"
+              "A árvore é muito alta e verde",
+              "Ela é alta e verde"
             ],
             "requiredConcepts": [
               [
-                "árvore"
-              ],
-              [
                 "alta",
+                "altíssima",
                 "grande"
               ],
               [
@@ -2277,11 +2369,16 @@
                   "description": "tuổi của bạn",
                   "variants": [
                     "tenho 26 anos",
-                    "tenho 26",
-                    "26 anos de idade"
+                    "26 anos",
+                    "idade é 26",
+                    "tenho 26"
                   ],
                   "cueProvided": false,
-                  "repeatable": true
+                  "repeatable": true,
+                  "refused": [
+                    "26 filhos",
+                    "26 reais"
+                  ]
                 },
                 {
                   "id": "city",
@@ -2291,22 +2388,74 @@
                     "moro na cidade de recife",
                     "moro aqui em recife",
                     "moro perto de recife",
+                    "moro no recife",
+                    "moro na cidade do recife",
+                    "moro aqui no recife",
+                    "moro perto do recife",
                     "vivo em recife",
                     "vivo na cidade de recife",
                     "vivo aqui em recife",
                     "vivo perto de recife",
+                    "vivo no recife",
+                    "vivo na cidade do recife",
+                    "vivo aqui no recife",
+                    "vivo perto do recife",
                     "estou morando em recife",
                     "estou morando na cidade de recife",
                     "estou morando aqui em recife",
                     "estou morando perto de recife",
+                    "estou morando no recife",
+                    "estou morando na cidade do recife",
+                    "estou morando aqui no recife",
+                    "estou morando perto do recife",
                     "moro agora em recife",
                     "moro agora na cidade de recife",
                     "moro agora aqui em recife",
                     "moro agora perto de recife",
+                    "moro agora no recife",
+                    "moro agora na cidade do recife",
+                    "moro agora aqui no recife",
+                    "moro agora perto do recife",
                     "vivo agora em recife",
                     "vivo agora na cidade de recife",
                     "vivo agora aqui em recife",
                     "vivo agora perto de recife",
+                    "vivo agora no recife",
+                    "vivo agora na cidade do recife",
+                    "vivo agora aqui no recife",
+                    "vivo agora perto do recife",
+                    "agora estou em recife",
+                    "agora estou na cidade de recife",
+                    "agora estou aqui em recife",
+                    "agora estou perto de recife",
+                    "agora estou no recife",
+                    "agora estou na cidade do recife",
+                    "agora estou aqui no recife",
+                    "agora estou perto do recife",
+                    "estou agora em recife",
+                    "estou agora na cidade de recife",
+                    "estou agora aqui em recife",
+                    "estou agora perto de recife",
+                    "estou agora no recife",
+                    "estou agora na cidade do recife",
+                    "estou agora aqui no recife",
+                    "estou agora perto do recife",
+                    "moramos em recife",
+                    "moramos na cidade de recife",
+                    "moramos aqui em recife",
+                    "moramos perto de recife",
+                    "moramos no recife",
+                    "moramos na cidade do recife",
+                    "moramos aqui no recife",
+                    "moramos perto do recife",
+                    "vivemos em recife",
+                    "vivemos na cidade de recife",
+                    "vivemos aqui em recife",
+                    "vivemos perto de recife",
+                    "vivemos no recife",
+                    "vivemos na cidade do recife",
+                    "vivemos aqui no recife",
+                    "vivemos perto do recife",
                     "minha cidade é recife"
                   ],
                   "cueProvided": false,
@@ -2333,11 +2482,11 @@
             "id": "pt-cpx-s5-tuan",
             "writingTaskId": "pt.write.cp5_tuan",
             "writingMode": "guided",
-            "instruction": "Bạn là Tuan. Hãy viết về bạn: tên, nước và nghề của bạn.",
+            "instruction": "Bạn là Nam. Hãy viết về bạn: tên, nước và nghề của bạn.",
             "cueFacts": [
               {
                 "label": "Tên",
-                "value": "Tuan"
+                "value": "Nam"
               },
               {
                 "label": "Nước",
@@ -2354,15 +2503,15 @@
                   "id": "name",
                   "description": "tên của bạn",
                   "variants": [
-                    "me chamo tuan",
-                    "chamo me tuan",
-                    "nome é tuan",
-                    "eu sou tuan",
-                    "eu sou a tuan",
-                    "eu sou o tuan",
-                    "sou a tuan",
-                    "sou o tuan",
-                    "sou tuan"
+                    "me chamo nam",
+                    "chamo me nam",
+                    "nome é nam",
+                    "eu sou nam",
+                    "eu sou a nam",
+                    "eu sou o nam",
+                    "sou a nam",
+                    "sou o nam",
+                    "sou nam"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2372,10 +2521,43 @@
                   "description": "bạn đến từ đâu",
                   "variants": [
                     "sou do vietnã",
+                    "sou do vietnam",
+                    "sou do vietname",
+                    "sou de hanói",
+                    "sou de huế",
                     "venho do vietnã",
+                    "venho do vietnam",
+                    "venho do vietname",
+                    "venho de hanói",
+                    "venho de huế",
                     "vim do vietnã",
+                    "vim do vietnam",
+                    "vim do vietname",
+                    "vim de hanói",
+                    "vim de huế",
                     "eu sou do vietnã",
-                    "vietnamita"
+                    "eu sou do vietnam",
+                    "eu sou do vietname",
+                    "eu sou de hanói",
+                    "eu sou de huế",
+                    "cheguei do vietnã",
+                    "cheguei do vietnam",
+                    "cheguei do vietname",
+                    "cheguei de hanói",
+                    "cheguei de huế",
+                    "vietnamita",
+                    "nasci no vietnã",
+                    "nasci no vietnam",
+                    "nasci no vietname",
+                    "país é o vietnã",
+                    "país é o vietnam",
+                    "país é o vietname",
+                    "de hanói no vietnã",
+                    "de hanói no vietnam",
+                    "de hanói no vietname",
+                    "de huế no vietnã",
+                    "de huế no vietnam",
+                    "de huế no vietname"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2400,7 +2582,7 @@
               "maxTokens": 45
             },
             "modelAnswers": [
-              "Meu nome é Tuan. Sou do Vietnã. Eu sou engenheiro."
+              "Meu nome é Nam. Sou do Vietnã. Eu sou engenheiro."
             ]
           },
           "objectiveTargets": [
@@ -2556,9 +2738,12 @@
                   "id": "who",
                   "description": "chị của bạn",
                   "variants": [
-                    "minha irmã"
+                    "minha irmã",
+                    "uma irmã",
+                    "1 irmã"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "work",
@@ -2568,10 +2753,31 @@
                     "trabalha em um banco",
                     "trabalha no banco",
                     "trabalha em banco",
+                    "trabalha para um banco",
+                    "trabalha para o banco",
                     "está trabalhando num banco",
                     "está trabalhando em um banco",
                     "está trabalhando no banco",
-                    "está trabalhando em banco"
+                    "está trabalhando em banco",
+                    "está trabalhando para um banco",
+                    "está trabalhando para o banco",
+                    "ele trabalha num banco",
+                    "ela trabalha num banco",
+                    "funcionária num banco",
+                    "funcionária em um banco",
+                    "funcionária no banco",
+                    "funcionária de um banco",
+                    "funcionária do banco",
+                    "gerente num banco",
+                    "gerente em um banco",
+                    "gerente no banco",
+                    "gerente de um banco",
+                    "gerente do banco",
+                    "caixa num banco",
+                    "caixa em um banco",
+                    "caixa no banco",
+                    "caixa de um banco",
+                    "caixa do banco"
                   ],
                   "cueProvided": false
                 }
@@ -2608,7 +2814,15 @@
                     "não estou trabalhando",
                     "não trabalho hoje",
                     "não tenho trabalho",
-                    "não tenho que trabalhar"
+                    "não tenho que trabalhar",
+                    "não vou ao trabalho",
+                    "não vou para o trabalho",
+                    "não vou pro trabalho",
+                    "não estou no trabalho",
+                    "não tem trabalho",
+                    "estou de folga",
+                    "é minha folga",
+                    "é meu dia de folga"
                   ],
                   "cueProvided": false
                 },
@@ -2667,6 +2881,8 @@
                   "id": "greeting",
                   "description": "lời chào",
                   "variants": [
+                    "fala",
+                    "opa",
                     "oi",
                     "olá",
                     "bom dia",
@@ -2694,7 +2910,9 @@
                     "trem é",
                     "trem começa a viagem",
                     "comboio sai",
-                    "comboio parte"
+                    "comboio parte",
+                    "sai o trem",
+                    "parte o trem"
                   ],
                   "cueProvided": false
                 },
@@ -2703,9 +2921,25 @@
                   "description": "lúc chín giờ",
                   "variants": [
                     "às nove",
-                    "às 9h"
+                    "às 9h",
+                    "às vinte e uma"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "refused": [
+                    "nove e meia",
+                    "nove e um quarto",
+                    "nove e cinco",
+                    "nove e dez",
+                    "nove e quinze",
+                    "nove e vinte",
+                    "nove e trinta",
+                    "nove e quarenta",
+                    "nove e quarenta e cinco",
+                    "nove e cinquenta",
+                    "para as nove",
+                    "vinte e nove",
+                    "trinta e nove"
+                  ]
                 }
               ],
               "minTokens": 5,
@@ -2728,7 +2962,7 @@
             "id": "pt-cpx-s5-note_dinner",
             "writingTaskId": "pt.write.cp5_note_dinner",
             "writingMode": "guided",
-            "instruction": "Hãy nhắn cho Ana: chào, mời bạn ấy đến nhà hàng vào Chủ nhật, rồi chào kết.",
+            "instruction": "Hãy nhắn cho Ana: chào, mời bạn ấy đến nhà hàng vào Chủ nhật, rồi viết lời chào cuối tin nhắn.",
             "cueFacts": [
               {
                 "label": "Gửi",
@@ -2745,6 +2979,8 @@
                   "id": "greeting",
                   "description": "lời chào",
                   "variants": [
+                    "fala",
+                    "opa",
                     "oi",
                     "olá",
                     "bom dia",
@@ -2775,12 +3011,27 @@
                   "variants": [
                     "domingo"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 },
                 {
                   "id": "closing",
-                  "description": "lời chào kết hoặc cảm ơn",
+                  "description": "lời chào cuối tin nhắn hoặc lời cảm ơn",
                   "variants": [
+                    "até segunda",
+                    "até terça",
+                    "até quarta",
+                    "até quinta",
+                    "até sexta",
+                    "até segunda feira",
+                    "até terça feira",
+                    "até quarta feira",
+                    "até quinta feira",
+                    "até sexta feira",
+                    "a gente se vê",
+                    "nos vemos",
+                    "nos vemos lá",
+                    "te vejo lá",
                     "tchau",
                     "até logo",
                     "até sábado",
@@ -2823,7 +3074,12 @@
                 "convidar",
                 "convido",
                 "gostaria",
-                "vou"
+                "vou",
+                "venha",
+                "venham",
+                "que tal",
+                "está",
+                "topa"
               ]
             },
             "modelAnswers": [
@@ -2860,6 +3116,8 @@
                   "id": "greeting",
                   "description": "lời chào",
                   "variants": [
+                    "fala",
+                    "opa",
                     "oi",
                     "olá",
                     "bom dia",
@@ -2946,7 +3204,7 @@
               },
               {
                 "label": "Họ",
-                "value": "Tran"
+                "value": "Mai"
               },
               {
                 "label": "Tuổi",
@@ -2993,7 +3251,7 @@
                   "id": "surname",
                   "description": "họ của bạn",
                   "variants": [
-                    "tran"
+                    "mai"
                   ],
                   "cueProvided": true
                 },
@@ -3019,7 +3277,7 @@
               "maxTokens": 20
             },
             "modelAnswers": [
-              "Hoa | Tran | 22 | Santos"
+              "Hoa | Mai | 22 | Santos"
             ]
           },
           "objectiveTargets": [
@@ -3038,7 +3296,7 @@
             "cueFacts": [
               {
                 "label": "Tên",
-                "value": "Minh Le"
+                "value": "Minh Cao"
               },
               {
                 "label": "Nước",
@@ -3081,8 +3339,8 @@
                   "id": "name",
                   "description": "tên",
                   "variants": [
-                    "minh le",
-                    "le minh"
+                    "minh cao",
+                    "cao minh"
                   ],
                   "cueProvided": true
                 },
@@ -3101,10 +3359,10 @@
                   "id": "people",
                   "description": "số người",
                   "variants": [
-                    "2",
-                    "2 pessoas",
                     "duas",
-                    "duas pessoas"
+                    "2",
+                    "duas pessoas",
+                    "2 pessoas"
                   ],
                   "cueProvided": true
                 },
@@ -3123,7 +3381,7 @@
               "maxTokens": 20
             },
             "modelAnswers": [
-              "Minh Le | Vietnã | 2 | 11 98765 4321"
+              "Minh Cao | Vietnã | 2 | 11 98765 4321"
             ]
           },
           "objectiveTargets": [
@@ -3343,7 +3601,7 @@
             "type": "listeningComprehension",
             "id": "pt-cpx-cap-listen_price",
             "clipId": "pt.clip.cap_preco",
-            "question": "Một ký cà chua hôm nay giá bao nhiêu?",
+            "question": "Một cân cà chua hôm nay giá bao nhiêu?",
             "options": [
               {
                 "text": "6 real"
@@ -3508,6 +3766,32 @@
               "São dez horas da manhã",
               "São dez horas da noite"
             ],
+            "requiredConcepts": [
+              [
+                "são dez",
+                "dez horas",
+                "dez em ponto",
+                "dez da",
+                "vinte e duas horas",
+                "vinte e 2 horas"
+              ]
+            ],
+            "refusedConcepts": [
+              "dez e meia",
+              "dez e um quarto",
+              "dez e cinco",
+              "dez e dez",
+              "dez e quinze",
+              "dez e vinte",
+              "dez e trinta",
+              "dez e quarenta",
+              "dez e quarenta e cinco",
+              "dez e cinquenta",
+              "para as dez",
+              "vinte e dez",
+              "trinta e dez",
+              "não são"
+            ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
             "allowContextualBias": false,
@@ -3543,6 +3827,15 @@
               "Ele custa quarenta reais",
               "O livro é quarenta reais",
               "Quarenta"
+            ],
+            "requiredConcepts": [
+              [
+                "quarenta reais"
+              ]
+            ],
+            "refusedConcepts": [
+              "e quarenta reais",
+              "não custa"
             ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
@@ -3583,7 +3876,8 @@
             ],
             "requiredConcepts": [
               [
-                "duas irmãs"
+                "duas irmãs",
+                "2 irmãs"
               ]
             ],
             "refusedConcepts": [
@@ -3623,6 +3917,18 @@
               "Quinta",
               "É quinta"
             ],
+            "requiredConcepts": [
+              [
+                "quinta",
+                "quinta-feira"
+              ]
+            ],
+            "refusedConcepts": [
+              "não é",
+              "amanhã",
+              "ontem",
+              "quinta vez"
+            ],
             "evidenceLexemeRefs": [],
             "revealTargetAfterAttempts": null,
             "allowContextualBias": false,
@@ -3659,6 +3965,8 @@
                   "id": "greeting",
                   "description": "lời chào",
                   "variants": [
+                    "fala",
+                    "opa",
                     "oi",
                     "olá",
                     "bom dia",
@@ -3690,7 +3998,9 @@
                     "autocarro vai sair",
                     "autocarro vai partir",
                     "autocarro passa",
-                    "autocarro é"
+                    "autocarro é",
+                    "sai o ônibus",
+                    "parte o ônibus"
                   ],
                   "cueProvided": false
                 },
@@ -3699,9 +4009,25 @@
                   "description": "lúc bảy giờ",
                   "variants": [
                     "às sete",
-                    "às 7h"
+                    "às 7h",
+                    "às dezenove"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "refused": [
+                    "sete e meia",
+                    "sete e um quarto",
+                    "sete e cinco",
+                    "sete e dez",
+                    "sete e quinze",
+                    "sete e vinte",
+                    "sete e trinta",
+                    "sete e quarenta",
+                    "sete e quarenta e cinco",
+                    "sete e cinquenta",
+                    "para as sete",
+                    "vinte e sete",
+                    "trinta e sete"
+                  ]
                 }
               ],
               "minTokens": 5,
@@ -3737,6 +4063,8 @@
                   "id": "greeting",
                   "description": "lời chào",
                   "variants": [
+                    "fala",
+                    "opa",
                     "oi",
                     "olá",
                     "bom dia",
@@ -3792,6 +4120,11 @@
                     "o que falta",
                     "o que precisa comprar",
                     "o que eu compro",
+                    "o que eu posso comprar",
+                    "o que posso comprar",
+                    "o que eu levo",
+                    "o que levo",
+                    "o que compro",
                     "que você precisa",
                     "que você quer",
                     "que precisa",
@@ -3800,6 +4133,11 @@
                     "que falta",
                     "que precisa comprar",
                     "que eu compro",
+                    "que eu posso comprar",
+                    "que posso comprar",
+                    "que eu levo",
+                    "que levo",
+                    "que compro",
                     "do que você precisa",
                     "do que você quer",
                     "do que precisa",
@@ -3808,6 +4146,11 @@
                     "do que falta",
                     "do que precisa comprar",
                     "do que eu compro",
+                    "do que eu posso comprar",
+                    "do que posso comprar",
+                    "do que eu levo",
+                    "do que levo",
+                    "do que compro",
                     "de que você precisa",
                     "de que você quer",
                     "de que precisa",
@@ -3816,6 +4159,11 @@
                     "de que falta",
                     "de que precisa comprar",
                     "de que eu compro",
+                    "de que eu posso comprar",
+                    "de que posso comprar",
+                    "de que eu levo",
+                    "de que levo",
+                    "de que compro",
                     "você precisa de alguma coisa",
                     "você precisa alguma coisa",
                     "você precisa de algo",
@@ -3852,7 +4200,7 @@
               "maxTokens": 40
             },
             "modelAnswers": [
-              "Oi, Lia! Estou no supermercado. O que você quer?"
+              "Oi, Lia! Estou no supermercado. Você precisa de alguma coisa?"
             ]
           },
           "objectiveTargets": [
@@ -3868,7 +4216,7 @@
             "id": "pt-cpx-cap-write_bar",
             "writingTaskId": "pt.write.cap_note_cafe",
             "writingMode": "guided",
-            "instruction": "Hãy nhắn cho Davi: hẹn gặp ở quán bar vào thứ Sáu, rồi chào kết.",
+            "instruction": "Hãy nhắn cho Davi: hẹn gặp ở quán bar vào thứ Sáu, rồi viết lời chào cuối tin nhắn.",
             "cueFacts": [
               {
                 "label": "Gửi",
@@ -3890,7 +4238,9 @@
                     "em um bar",
                     "ao bar",
                     "para o bar",
-                    "pro bar"
+                    "pro bar",
+                    "o bar",
+                    "um bar"
                   ],
                   "cueProvided": false
                 },
@@ -3901,12 +4251,27 @@
                     "sexta",
                     "sexta feira"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 },
                 {
                   "id": "closing",
-                  "description": "lời chào kết hoặc cảm ơn",
+                  "description": "lời chào cuối tin nhắn hoặc lời cảm ơn",
                   "variants": [
+                    "até segunda",
+                    "até terça",
+                    "até quarta",
+                    "até quinta",
+                    "até sexta",
+                    "até segunda feira",
+                    "até terça feira",
+                    "até quarta feira",
+                    "até quinta feira",
+                    "até sexta feira",
+                    "a gente se vê",
+                    "nos vemos",
+                    "nos vemos lá",
+                    "te vejo lá",
                     "tchau",
                     "até logo",
                     "até sábado",
@@ -3949,7 +4314,12 @@
                 "vemos",
                 "encontro",
                 "espero",
-                "vou"
+                "vou",
+                "venha",
+                "que tal",
+                "tudo bem",
+                "vê",
+                "topa"
               ]
             },
             "modelAnswers": [
@@ -3982,6 +4352,8 @@
                   "id": "greeting",
                   "description": "lời chào",
                   "variants": [
+                    "fala",
+                    "opa",
                     "oi",
                     "olá",
                     "bom dia",
@@ -4022,7 +4394,6 @@
                     "não vou ir para o trabalho",
                     "não vou ir para o escritório",
                     "não vou ir ao escritório",
-                    "não vou poder trabalhar",
                     "não vou poder ir trabalhar",
                     "não vou poder ir ao trabalho",
                     "não vou poder hoje trabalhar",
@@ -4042,10 +4413,33 @@
                     "não consigo ir para o trabalho",
                     "não consigo ir para o escritório",
                     "não consigo ir ao escritório",
+                    "não posso ir à empresa",
+                    "não posso ir à loja",
+                    "não posso ir para a empresa",
+                    "não posso ir pro trabalho",
+                    "não vou à empresa",
+                    "não vou à loja",
+                    "não vou para a empresa",
+                    "não vou pro trabalho",
+                    "não vou poder ir à empresa",
+                    "não vou poder ir à loja",
+                    "não vou poder ir para a empresa",
+                    "não vou poder ir pro trabalho",
+                    "não consigo ir à empresa",
+                    "não consigo ir à loja",
+                    "não consigo ir para a empresa",
+                    "não consigo ir pro trabalho",
                     "não vou ao trabalho",
                     "não vou para o trabalho",
                     "não trabalho hoje",
-                    "hoje não trabalho"
+                    "hoje não trabalho",
+                    "hoje eu não trabalho",
+                    "não trabalho",
+                    "não vou poder trabalhar",
+                    "fico em casa",
+                    "vou ficar em casa",
+                    "preciso ficar em casa",
+                    "tenho que ficar em casa"
                   ],
                   "cueProvided": false
                 },

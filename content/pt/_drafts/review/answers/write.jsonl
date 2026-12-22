@@ -82,11 +82,11 @@
 {"id": "pt.write.cp5_lan", "say": "Me chamo Lan. Tenho 26 anos.", "expect": false}
 {"id": "pt.write.cp5_lan", "say": "Me chamo Lan. Tenho 62 anos e moro em Recife.", "expect": false}
 {"id": "pt.write.cp5_lan", "say": "Me chamo Lan. Tenho 26 anos e não moro em Recife.", "expect": false}
-{"id": "pt.write.cp5_tuan", "say": "Me chamo Tuan. Venho do Vietnã e sou engenheiro.", "expect": true}
-{"id": "pt.write.cp5_tuan", "say": "Eu sou o Tuan. Sou vietnamita. Trabalho como engenheiro.", "expect": true}
-{"id": "pt.write.cp5_tuan", "say": "Me chamo Tuan. Sou do Vietnã.", "expect": false}
-{"id": "pt.write.cp5_tuan", "say": "Me chamo Tuan. Sou do Vietnã e não sou engenheiro.", "expect": false}
-{"id": "pt.write.cp5_tuan", "say": "Me chamo Tuan. Sou do Vietnã e sou médico.", "expect": false}
+{"id": "pt.write.cp5_tuan", "say": "Me chamo Nam. Venho do Vietnã e sou engenheiro.", "expect": true}
+{"id": "pt.write.cp5_tuan", "say": "Eu sou o Nam. Sou vietnamita. Trabalho como engenheiro.", "expect": true}
+{"id": "pt.write.cp5_tuan", "say": "Me chamo Nam. Sou do Vietnã.", "expect": false}
+{"id": "pt.write.cp5_tuan", "say": "Me chamo Nam. Sou do Vietnã e não sou engenheiro.", "expect": false}
+{"id": "pt.write.cp5_tuan", "say": "Me chamo Nam. Sou do Vietnã e sou médico.", "expect": false}
 {"id": "pt.write.cp5_mai", "say": "Me chamo Mai. Falo português e vietnamita.", "expect": true}
 {"id": "pt.write.cp5_mai", "say": "Eu sou a Mai e falo vietnamita e um pouco de português.", "expect": true}
 {"id": "pt.write.cp5_mai", "say": "Me chamo Mai. Falo vietnamita.", "expect": false}
@@ -148,26 +148,26 @@
 {"id": "pt.write.cap_note_ill", "say": "Bom dia! Hoje posso trabalhar. Não tenho febre.", "expect": false}
 {"id": "pt.write.cap_note_ill", "say": "Bom dia! Hoje não posso trabalhar.", "expect": false}
 {"id": "pt.write.cap_note_ill", "say": "Bom dia! Não estou com febre. Hoje não posso trabalhar.", "expect": false}
-{"id": "pt.write.r_course", "fields": ["Minh", "Nguyen", "Curitiba", "41 99876 5432"], "expect": true}
-{"id": "pt.write.r_course", "fields": ["minh", "nguyễn", "curitiba", "41998765432"], "expect": true}
-{"id": "pt.write.r_course", "fields": ["Nguyen", "Minh", "Curitiba", "41 99876 5432"], "expect": false}
-{"id": "pt.write.r_course", "fields": ["Minh", "Nguyen", "Santos", "41 99876 5432"], "expect": false}
-{"id": "pt.write.r_course", "fields": ["Minh", "Nguyen", "Curitiba", ""], "expect": false}
-{"id": "pt.write.r_hotel", "fields": ["Lan Pham", "Vietnã", "12 de maio", "3"], "expect": true}
-{"id": "pt.write.r_hotel", "fields": ["Lan Pham", "Vietnam", "12-05", "3 noites"], "expect": true}
-{"id": "pt.write.r_hotel", "fields": ["Pham Lan", "Vietnã", "12-5", "3"], "expect": true}
-{"id": "pt.write.r_hotel", "fields": ["Lan Pham", "Brasil", "12 de maio", "3"], "expect": false}
-{"id": "pt.write.r_hotel", "fields": ["Lan Pham", "Vietnã", "3", "12 de maio"], "expect": false}
-{"id": "pt.write.r_clinic", "fields": ["Tran", "31", "Rua das Flores, 25", "dor de cabeça"], "expect": true}
-{"id": "pt.write.r_clinic", "fields": ["Trần", "31 anos", "Rua das Flores 25", "estou com dor de cabeça"], "expect": true}
-{"id": "pt.write.r_clinic", "fields": ["Tran", "13", "Rua das Flores, 25", "dor de cabeça"], "expect": false}
-{"id": "pt.write.r_clinic", "fields": ["Tran", "31", "Rua das Flores, 25", "dor de barriga"], "expect": false}
-{"id": "pt.write.cp5_form_library", "fields": ["Hoa", "Tran", "22", "Santos"], "expect": true}
-{"id": "pt.write.cp5_form_library", "fields": ["hoa", "Trần", "22 anos", "santos"], "expect": true}
-{"id": "pt.write.cp5_form_library", "fields": ["Tran", "Hoa", "22", "Santos"], "expect": false}
-{"id": "pt.write.cp5_form_library", "fields": ["Hoa", "Tran", "Santos", "22"], "expect": false}
-{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Le", "Vietnã", "2", "11 98765 4321"], "expect": true}
-{"id": "pt.write.cp5_form_hotel", "fields": ["Lê Minh", "Vietnam", "2 pessoas", "11987654321"], "expect": true}
-{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Le", "Vietnã", "duas pessoas", "(11) 98765-4321"], "expect": true}
-{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Le", "Vietnã", "3", "11 98765 4321"], "expect": false}
-{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Le", "2", "Vietnã", "11 98765 4321"], "expect": false}
+{"id": "pt.write.r_course", "fields": ["Minh", "Cao", "Curitiba", "41 99876 5432"], "expect": true}
+{"id": "pt.write.r_course", "fields": ["minh", "CAO", "curitiba", "41998765432"], "expect": true}
+{"id": "pt.write.r_course", "fields": ["Cao", "Minh", "Curitiba", "41 99876 5432"], "expect": false}
+{"id": "pt.write.r_course", "fields": ["Minh", "Cao", "Santos", "41 99876 5432"], "expect": false}
+{"id": "pt.write.r_course", "fields": ["Minh", "Cao", "Curitiba", ""], "expect": false}
+{"id": "pt.write.r_hotel", "fields": ["Lan Cao", "Vietnã", "12 de maio", "3"], "expect": true}
+{"id": "pt.write.r_hotel", "fields": ["Lan Cao", "Vietnam", "12-05", "3 noites"], "expect": true}
+{"id": "pt.write.r_hotel", "fields": ["Cao Lan", "Vietnã", "12-5", "3"], "expect": true}
+{"id": "pt.write.r_hotel", "fields": ["Lan Cao", "Brasil", "12 de maio", "3"], "expect": false}
+{"id": "pt.write.r_hotel", "fields": ["Lan Cao", "Vietnã", "3", "12 de maio"], "expect": false}
+{"id": "pt.write.r_clinic", "fields": ["Mai", "31", "Rua das Flores, 25", "dor de cabeça"], "expect": true}
+{"id": "pt.write.r_clinic", "fields": ["MAI", "31 anos", "Rua das Flores 25", "estou com dor de cabeça"], "expect": true}
+{"id": "pt.write.r_clinic", "fields": ["Mai", "13", "Rua das Flores, 25", "dor de cabeça"], "expect": false}
+{"id": "pt.write.r_clinic", "fields": ["Mai", "31", "Rua das Flores, 25", "dor de barriga"], "expect": false}
+{"id": "pt.write.cp5_form_library", "fields": ["Hoa", "Mai", "22", "Santos"], "expect": true}
+{"id": "pt.write.cp5_form_library", "fields": ["hoa", "MAI", "22 anos", "santos"], "expect": true}
+{"id": "pt.write.cp5_form_library", "fields": ["Mai", "Hoa", "22", "Santos"], "expect": false}
+{"id": "pt.write.cp5_form_library", "fields": ["Hoa", "Mai", "Santos", "22"], "expect": false}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Cao", "Vietnã", "2", "11 98765 4321"], "expect": true}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Cao Minh", "Vietnam", "2 pessoas", "11987654321"], "expect": true}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Cao", "Vietnã", "duas pessoas", "(11) 98765-4321"], "expect": true}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Cao", "Vietnã", "3", "11 98765 4321"], "expect": false}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Cao", "2", "Vietnã", "11 98765 4321"], "expect": false}

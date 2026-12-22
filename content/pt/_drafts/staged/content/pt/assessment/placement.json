@@ -28,20 +28,16 @@
                 "prompt": "bánh mì",
                 "options": [
                   {
-                    "text": "a água",
-                    "emoji": "💧"
+                    "text": "a água"
                   },
                   {
-                    "text": "a maçã",
-                    "emoji": "🍎"
+                    "text": "a maçã"
                   },
                   {
-                    "text": "o pão",
-                    "emoji": "🍞"
+                    "text": "o pão"
                   },
                   {
-                    "text": "o leite",
-                    "emoji": "🥛"
+                    "text": "o leite"
                   }
                 ],
                 "correct": 2
@@ -224,20 +220,16 @@
                 "prompt": "nhà ga",
                 "options": [
                   {
-                    "text": "a estação",
-                    "emoji": "🚉"
+                    "text": "a estação"
                   },
                   {
-                    "text": "o aeroporto",
-                    "emoji": "🛫"
+                    "text": "o aeroporto"
                   },
                   {
-                    "text": "o hotel",
-                    "emoji": "🏨"
+                    "text": "o hotel"
                   },
                   {
-                    "text": "a rua",
-                    "emoji": "🛣️"
+                    "text": "a rua"
                   }
                 ],
                 "correct": 0
@@ -534,7 +526,7 @@
                 "question": "Tiệm bánh mở cửa những ngày nào?",
                 "options": [
                   {
-                    "text": "Mỗi ngày"
+                    "text": "Tất cả các ngày trong tuần"
                   },
                   {
                     "text": "Thứ Hai đến thứ Bảy"
@@ -594,7 +586,7 @@
                 "type": "listeningComprehension",
                 "id": "pt-plx-listen-announcements-train",
                 "clipId": "pt.clip.pl_trem",
-                "question": "Tàu đi Campinas đến lúc mấy giờ?",
+                "question": "Xe buýt đi Campinas chạy lúc mấy giờ?",
                 "options": [
                   {
                     "text": "2 giờ"
@@ -677,6 +669,20 @@
                   "Olá",
                   "Oi"
                 ],
+                "requiredConcepts": [
+                  [
+                    "boa tarde",
+                    "oi",
+                    "olá",
+                    "opa"
+                  ]
+                ],
+                "refusedConcepts": [
+                  "bom dia",
+                  "boa noite",
+                  "tchau",
+                  "até"
+                ],
                 "evidenceLexemeRefs": [],
                 "revealTargetAfterAttempts": null,
                 "allowContextualBias": false,
@@ -706,6 +712,20 @@
                   "Tchau, gente",
                   "Boa noite",
                   "Tchau, pessoal"
+                ],
+                "requiredConcepts": [
+                  [
+                    "tchau",
+                    "até",
+                    "boa noite",
+                    "bom fim de semana",
+                    "bom final de semana",
+                    "bom descanso"
+                  ]
+                ],
+                "refusedConcepts": [
+                  "oi",
+                  "olá"
                 ],
                 "evidenceLexemeRefs": [],
                 "revealTargetAfterAttempts": null,
@@ -750,6 +770,14 @@
                   "Eu tenho três maçãs",
                   "Aqui tem três maçãs"
                 ],
+                "requiredConcepts": [
+                  [
+                    "três maçãs"
+                  ]
+                ],
+                "refusedConcepts": [
+                  "e três maçãs"
+                ],
                 "evidenceLexemeRefs": [],
                 "revealTargetAfterAttempts": null,
                 "allowContextualBias": false,
@@ -785,6 +813,31 @@
                   "São quatro da tarde",
                   "São quatro horas da tarde",
                   "São quatro da manhã"
+                ],
+                "requiredConcepts": [
+                  [
+                    "são quatro",
+                    "quatro horas",
+                    "quatro em ponto",
+                    "quatro da",
+                    "dezesseis horas"
+                  ]
+                ],
+                "refusedConcepts": [
+                  "quatro e meia",
+                  "quatro e um quarto",
+                  "quatro e cinco",
+                  "quatro e dez",
+                  "quatro e quinze",
+                  "quatro e vinte",
+                  "quatro e trinta",
+                  "quatro e quarenta",
+                  "quatro e quarenta e cinco",
+                  "quatro e cinquenta",
+                  "para as quatro",
+                  "vinte e quatro",
+                  "trinta e quatro",
+                  "não são"
                 ],
                 "evidenceLexemeRefs": [],
                 "revealTargetAfterAttempts": null,

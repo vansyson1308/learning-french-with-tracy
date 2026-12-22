@@ -13,7 +13,7 @@ f [Bem-vindo] ao Brasil! | Chào mừng anh đến Brazil! | Bem-vinda, Bom, Ol�
 f Eu [te] ligo amanhã. | Ngày mai tôi gọi cho bạn. | tu, você, seu
 SP k_bye | greetings.basic
 w O vizinho tem dois gatos. | Người hàng xóm có hai con mèo. | uma é
-y Meu colega é de Goiás. | Đồng nghiệp của tôi đến từ Goiás. | Minha colega é de Goiás.; O meu colega vem de Goiás.
+y Meu colega é de Goiás. | Đồng nghiệp của tôi là người Goiás. | (O/A/) (meu/minha) colega (de trabalho/) (é/vem) de Goiás
 """)
 lesson("uk-l1", "com-licenca perder esquecer lembrar levar trazer usar relogio entregar", """
 SP k_rep_licenca
@@ -23,7 +23,7 @@ s Bạn muốn xin phép vào phòng. | Com licença, posso entrar? | Obrigado, 
 f Não [esqueça] o passaporte. | Đừng quên hộ chiếu. | lembre, leve, traga
 f Você [traz] a sobremesa? | Bạn mang món tráng miệng đến chứ? | vende, perde, usa
 w Eu levo as crianças à escola. | Tôi đưa bọn trẻ đến trường. | trago na
-y Eu uso um relógio. | Tôi đeo một chiếc đồng hồ. | Eu uso relógio.; Eu tenho um relógio.
+y Eu uso um relógio. | Tôi đeo một chiếc đồng hồ. | (Eu/) (uso/estou usando/tô usando/estou com/tô com) (um/) relógio
 """)
 lesson("uk-l2", "perguntar responder significar explicar mostrar chamar nao-entendo nao-sei mais-devagar pode-repetir", """
 SP k_thanks | greetings.basic
@@ -36,14 +36,14 @@ f O que [significa] esta palavra? | Từ này nghĩa là gì? | pergunta, respon
 w Ela mostra o caminho. | Cô ấy chỉ đường. | pergunta uma
 """)
 lesson("uk-l3", "como-se-diz lingua ensinar conversar sentar entrar por-que o-que bem", """
-f Como se [diz] isso em português? | Cái này tiếng Bồ Đào Nha nói thế nào? | fala, pergunta, chama
+f Como se [diz] isso em português? | Cái này tiếng Bồ Đào Nha nói thế nào? | escuta, trabalha, lembra
 f [Por que] você estuda português? | Tại sao bạn học tiếng Bồ Đào Nha? | O que, Onde, Como
 f [O que] você faz? | Bạn làm nghề gì? | Por que, Onde, Quem
 w Ele fala três línguas. | Anh ấy nói ba thứ tiếng. | palavras fale
 w Nós conversamos no almoço. | Chúng tôi trò chuyện lúc ăn trưa. | sentamos na
-y Ele ensina português. | Anh ấy dạy tiếng Bồ Đào Nha.
+y Ele ensina português. | Anh ấy dạy tiếng Bồ Đào Nha. | Ele (ensina/está ensinando/tá ensinando) (o/) português; Ele (dá/está dando) (aula/aulas) de português; Ele é professor de português
 s Bạn mời khách vào nhà. | Entre, por favor. | Saia, por favor.; Espere, por favor.; Feche, por favor.
-y Você fala bem. | Bạn nói giỏi. | Você fala muito bem.
+y Você fala bem. | Bạn nói giỏi. | (Você/O senhor/A senhora) (fala/está falando) (muito/) bem
 """)
 # ---- unit l: about me
 lesson("ul-l0", "me-chamo meu-nome-e como-voce-se-chama de-onde-voce-e eu-sou voce-e vietna brasil portugal pais estrangeiro", """
@@ -55,7 +55,7 @@ s Bạn muốn biết một người từ đâu đến. | De onde você é? | Co
 f Eu [me] chamo Hoa. | Tôi tên là Hoa. | te, meu, se
 w O Vietnã fica na Ásia. | Việt Nam nằm ở châu Á. | está em
 c brazil-portugal
-y O Brasil é um país grande. | Brazil là một đất nước lớn. | O Brasil é um grande país.
+y O Brasil é um país grande. | Brazil là một đất nước lớn. | O Brasil é (um/) (grande país/país muito grande/país enorme)
 """)
 lesson("ul-l1", "tenho-vinte-anos vietnamita brasileiro portugues apartamento bairro predio casado solteiro sozinho", """
 SP l_rep_live
@@ -73,9 +73,9 @@ SP l_work
 SP l_rep_like
 f Meu pai [toca] violão. | Bố tôi chơi đàn ghi-ta. | joga, brinca, corre
 f As meninas [jogam] bola. | Các bé gái chơi bóng. | tocam, falam, bebem
-w Meu vizinho é advogado. | Hàng xóm của tôi là luật sư. | um está
+w Meu vizinho é advogado. | Hàng xóm của tôi là luật sư. | uma está
 y Ele é engenheiro. | Anh ấy là kỹ sư. | Ele é um engenheiro.
-y A médica fala devagar. | Cô bác sĩ nói chậm. | A médica fala lentamente.; A doutora fala devagar.
+y A médica fala devagar. | Cô bác sĩ nói chậm. | A (médica/doutora) (fala/está falando) (devagar/lentamente/com calma)
 """)
 lesson("ul-l3", "adorar preferir nadar correr dancar cantar visitar viajar saudade amar amor", """
 SP l_like
@@ -93,7 +93,7 @@ SP m_kilo
 f Quero uma [dúzia] de ovos. | Tôi muốn một tá trứng. | metade, meia, quilo
 f Quero [meio] quilo de carne. | Tôi muốn nửa ký thịt. | meia, metade, médio
 w Eu como só a metade. | Tôi chỉ ăn một nửa. | meio o
-y Qual é o número da casa? | Số nhà là bao nhiêu? | Qual o número da casa?
+y Qual é o número da casa? | Số nhà là bao nhiêu? | Qual (é/) o número da (sua/tua/) casa?; Que número é a (sua/) casa?; O número da (sua/) casa é qual?
 x @cenoura | Đây là bánh hành tây.; Cái bánh không có cà rốt.; Tôi muốn mua cà rốt.
 """)
 lesson("um-l1", "custar quanto-custa dinheiro preco barato pagar troco cartao conta desconto", """
@@ -103,7 +103,7 @@ s Bạn ăn xong và muốn trả tiền. | A conta, por favor. | O cardápio, p
 s Bạn muốn trả bằng thẻ. | Posso pagar com cartão? | Posso pagar com dinheiro?; Posso comprar um cartão?; Quanto custa o cartão?
 f Quanto [custa] este vestido? | Cái váy này giá bao nhiêu? | custam, custo, paga
 w Estou sem dinheiro hoje. | Hôm nay tôi không có tiền. | com tenho
-y O mercado é barato. | Chợ rẻ.
+y Este mercado é barato. | Đồ ở chợ này rẻ. | (Este/Esse/O) mercado (é/está) (muito/) barato; (Esta/Essa/A) feira (é/está) (muito/) barata; As coisas (deste/desse/neste/nesse) mercado são baratas; (Neste/Nesse) mercado as coisas são baratas
 """)
 lesson("um-l2", "chegar sair voltar ultimo proximo passado quase filme jogo", """
 SP m_rep_meia
@@ -112,7 +112,7 @@ SP m_bus
 f O trem [chega] às dez. | Tàu đến lúc mười giờ. | volta, sai, começa
 f O [último] ônibus sai às onze. | Chuyến xe buýt cuối chạy lúc mười một giờ. | próximo, última, primeiro
 w Ela volta às seis. | Cô ấy về lúc sáu giờ. | sai são
-y São quase nove horas. | Gần chín giờ rồi. | São quase nove.; Já são quase nove horas.; Já são quase nove.
+y São quase nove horas. | Gần chín giờ rồi. | (Já/Agora/) são quase (nove/9) (horas/); Quase nove (horas/)
 f Eu cheguei no mês [passado]. | Tôi đến vào tháng trước. | próximo, passada, último
 """)
 lesson("um-l3", "futebol bola esporte televisao sorte medo sono carnaval brincar", """
@@ -121,8 +121,8 @@ f Estou com [sono]. | Tôi buồn ngủ. | sorte, bola, jogo
 f Tenho [medo] de cachorro. | Tôi sợ chó. | sorte, sono, bola
 s Bạn của bạn sắp đi thi. | Boa sorte na prova! | Boa noite na prova!; Bom apetite!; Parabéns pela prova!
 w Ele joga futebol no domingo. | Anh ấy đá bóng vào Chủ nhật. | brinca na
-y O carnaval é em fevereiro. | Lễ hội carnaval vào tháng Hai. | O carnaval é no mês de fevereiro.; O carnaval é sempre em fevereiro.
-v @brincar | chạy mèo
+y O carnaval é em fevereiro. | Lễ hội carnaval vào tháng Hai. | (O/) carnaval (é/acontece/cai/fica) (sempre/) em fevereiro; (O/) carnaval é no mês de fevereiro; Em fevereiro (é o/tem) carnaval
+v @brincar | chạy mèo | Cậu bé chơi với chó
 """)
 # ---- unit n: describing
 lesson("un-l0", "alto baixo gordo magro jovem velho bonito feio lindo simpatico gentil inteligente", """
@@ -130,7 +130,7 @@ SP n_mother
 f Meu irmão é [alto]. | Anh trai tôi cao. | alta, altos, baixo
 f A casa é [velha]. | Ngôi nhà cũ. | velho, nova, velhas
 w Você é muito gentil. | Bạn rất tử tế. | está feio
-y Sua filha é inteligente. | Con gái bạn thông minh. | Tua filha é inteligente.; A tua filha é inteligente.
+y Sua filha é inteligente. | Con gái bạn thông minh. | (A/) (sua/tua) filha é (muito/) (inteligente/esperta)
 x @magro | Con chó béo.; Con mèo gầy.; Con chó già.
 """)
 lesson("un-l1", "grande pequeno novo cor branco preto vermelho azul verde amarelo cinza marrom", """
@@ -140,7 +140,7 @@ SP n_cat
 f Que [cor] você prefere? | Bạn thích màu nào hơn? | nova, casa, azul
 f Quero uma camisa [branca]. | Tôi muốn một cái áo sơ mi trắng. | branco, preta, brancas
 w O gato preto é meu. | Con mèo đen là của tôi. | minha está
-y A árvore é verde. | Cái cây màu xanh lá.
+y Esta árvore é verde. | Cái cây này màu xanh lá. | (Esta/Essa/A) árvore (é/está) (verde/toda verde)
 """)
 lesson("un-l2", "cozinha sala banheiro escada elevador jardim parede chao andar armario sofa cama geladeira", """
 SP n_house
@@ -150,7 +150,7 @@ s Bạn cần đi vệ sinh. | Onde fica o banheiro? | Onde fica a cozinha?; Ond
 f Ela mora no quinto [andar]. | Cô ấy sống ở tầng năm. | escada, chão, elevador
 f O mapa está na [parede]. | Bản đồ ở trên tường. | chão, sofá, armário
 w Nós sentamos no sofá. | Chúng tôi ngồi trên ghế sofa. | na sala
-y O elevador não funciona. | Thang máy không hoạt động. | O elevador não está funcionando.; O elevador está quebrado.
+y O elevador não funciona. | Thang máy không hoạt động. | O elevador não (funciona/está funcionando/tá funcionando); O elevador está (quebrado/parado/com defeito/com problema)
 """)
 lesson("un-l3", "limpo sujo cheio vazio claro escuro curto comprido melhor pior laranja rosa", """
 SP n_room

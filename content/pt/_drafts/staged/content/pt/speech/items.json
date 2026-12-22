@@ -61,6 +61,20 @@
         "Oi, tudo bem",
         "Olá, tudo bem"
       ],
+      "requiredConcepts": [
+        [
+          "bom dia",
+          "oi",
+          "olá",
+          "opa"
+        ]
+      ],
+      "refusedConcepts": [
+        "boa tarde",
+        "boa noite",
+        "tchau",
+        "até"
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
       ],
@@ -106,7 +120,22 @@
         "Até logo",
         "Tchau, professora",
         "Obrigado, até amanhã",
-        "Obrigada, até amanhã"
+        "Obrigada, até amanhã",
+        "Até mais"
+      ],
+      "requiredConcepts": [
+        [
+          "até amanhã",
+          "tchau",
+          "até logo",
+          "até mais",
+          "nos vemos amanhã",
+          "a gente se vê amanhã"
+        ]
+      ],
+      "refusedConcepts": [
+        "oi",
+        "olá"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -188,6 +217,14 @@
         "Com licença, posso passar",
         "Posso passar, por favor"
       ],
+      "requiredConcepts": [
+        [
+          "licença",
+          "posso passar",
+          "deixa eu passar",
+          "me deixa passar"
+        ]
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
       ],
@@ -235,6 +272,18 @@
         "Desculpe-me",
         "Sinto muito"
       ],
+      "requiredConcepts": [
+        [
+          "desculpe",
+          "desculpa",
+          "desculpas",
+          "perdão",
+          "sinto muito",
+          "sem querer",
+          "foi mal",
+          "perdoe"
+        ]
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
       ],
@@ -278,6 +327,19 @@
         "Obrigado, bom dia",
         "Obrigada, bom dia",
         "Valeu"
+      ],
+      "requiredConcepts": [
+        [
+          "obrigado",
+          "obrigada",
+          "valeu",
+          "agradeço",
+          "obrigadão"
+        ]
+      ],
+      "refusedConcepts": [
+        "não obrigado",
+        "não obrigada"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -364,9 +426,15 @@
       "requiredConcepts": [
         [
           "pode repetir",
-          "pode dizer de novo",
-          "pode falar de novo",
-          "repita"
+          "poderia repetir",
+          "podia repetir",
+          "repete",
+          "repita",
+          "de novo",
+          "novamente",
+          "outra vez",
+          "mais uma vez",
+          "mais devagar"
         ]
       ],
       "objectiveRefs": [
@@ -419,6 +487,16 @@
         "Não estou entendendo",
         "Desculpe, não estou entendendo",
         "Desculpe, não compreendo"
+      ],
+      "requiredConcepts": [
+        [
+          "não entendo",
+          "não entendi",
+          "não estou entendendo",
+          "não tô entendendo",
+          "não compreendo",
+          "não compreendi"
+        ]
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -580,14 +658,43 @@
         "Eu venho do Vietnã",
         "Venho do Vietnã",
         "Do Vietnã",
-        "Eu sou do Vietname"
+        "Eu sou do Vietname",
+        "Meu país é o Vietnã",
+        "Vietnã",
+        "Vietnam",
+        "Vietname"
       ],
       "requiredConcepts": [
         [
-          "sou do Vietnã",
-          "venho do Vietnã",
-          "sou vietnamita"
+          "Vietnã",
+          "Vietnam",
+          "Vietname",
+          "vietnamita"
+        ],
+        [
+          "sou",
+          "venho",
+          "vim",
+          "nasci",
+          "do Vietnã",
+          "do Vietnam",
+          "do Vietname",
+          "meu país é"
         ]
+      ],
+      "refusedConcepts": [
+        "moro no Vietnã",
+        "moro no Vietnam",
+        "moro no Vietname",
+        "vivo no Vietnã",
+        "vivo no Vietnam",
+        "vivo no Vietname",
+        "trabalho no Vietnã",
+        "trabalho no Vietnam",
+        "trabalho no Vietname",
+        "morava no Vietnã",
+        "morava no Vietnam",
+        "morava no Vietname"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.self_intro"
@@ -742,11 +849,18 @@
       ],
       "requiredConcepts": [
         [
-          "tenho"
+          "tenho",
+          "estou com",
+          "idade é",
+          "fiz"
         ],
         [
-          "vinte e cinco anos"
+          "vinte e cinco"
         ]
+      ],
+      "refusedConcepts": [
+        "filhos",
+        "vinte e cinco reais"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.self_intro"
@@ -1072,6 +1186,9 @@
           "oito reais"
         ]
       ],
+      "refusedConcepts": [
+        "e oito reais"
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
       ],
@@ -1125,10 +1242,17 @@
       ],
       "requiredConcepts": [
         [
-          "tenho"
-        ],
-        [
-          "dois filhos"
+          "dois filhos",
+          "duas filhas",
+          "2 filhas",
+          "duas crianças",
+          "2 crianças",
+          "um filho e uma filha",
+          "uma filha e um filho",
+          "1 filha e um filho",
+          "um menino e uma menina",
+          "uma menina e um menino",
+          "1 menina e um menino"
         ]
       ],
       "objectiveRefs": [
@@ -1163,7 +1287,7 @@
       "elicitationType": "situation_prompt",
       "prompt": {
         "instruction": {
-          "vi": "Ở quầy thịt, hãy nói bạn muốn mua nửa ký thịt.",
+          "vi": "Ở quầy thịt, hãy nói bạn muốn mua nửa cân thịt.",
           "en": "At the meat counter, ask for half a kilo of meat."
         }
       },
@@ -1180,7 +1304,10 @@
       ],
       "requiredConcepts": [
         [
-          "meio quilo de carne"
+          "meio quilo de carne",
+          "quinhentos gramas de carne",
+          "quinhentas gramas de carne",
+          "500 gramas de carne"
         ]
       ],
       "objectiveRefs": [
@@ -1279,6 +1406,31 @@
         "São oito horas da manhã",
         "São oito horas da noite"
       ],
+      "requiredConcepts": [
+        [
+          "são oito",
+          "oito horas",
+          "oito em ponto",
+          "oito da",
+          "vinte horas"
+        ]
+      ],
+      "refusedConcepts": [
+        "oito e meia",
+        "oito e um quarto",
+        "oito e cinco",
+        "oito e dez",
+        "oito e quinze",
+        "oito e vinte",
+        "oito e trinta",
+        "oito e quarenta",
+        "oito e quarenta e cinco",
+        "oito e cinquenta",
+        "para as oito",
+        "vinte e oito",
+        "trinta e oito",
+        "não são"
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
       ],
@@ -1330,6 +1482,7 @@
         "Ele sai às sete e meia",
         "O ônibus sai às sete e trinta",
         "Às sete e trinta",
+        "Sete e meia",
         "O autocarro sai às sete e meia",
         "Sai às sete e trinta"
       ],
@@ -1338,6 +1491,9 @@
           "às sete e meia",
           "às sete e trinta"
         ]
+      ],
+      "refusedConcepts": [
+        "chega"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -1397,6 +1553,17 @@
         "Segunda",
         "É segunda",
         "Hoje é uma segunda-feira"
+      ],
+      "requiredConcepts": [
+        [
+          "segunda",
+          "segunda-feira"
+        ]
+      ],
+      "refusedConcepts": [
+        "amanhã",
+        "ontem",
+        "segunda vez"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -1476,18 +1643,18 @@
         "Esta casa é grande e bonita",
         "Essa casa é grande e bonita",
         "A casa é grande e linda",
-        "Uma casa grande e bonita"
+        "Uma casa grande e bonita",
+        "Ela é grande e bonita"
       ],
       "requiredConcepts": [
         [
-          "casa"
-        ],
-        [
-          "grande"
+          "grande",
+          "enorme"
         ],
         [
           "bonita",
-          "linda"
+          "linda",
+          "bela"
         ]
       ],
       "objectiveRefs": [
@@ -1542,16 +1709,23 @@
       ],
       "requiredConcepts": [
         [
-          "gato",
-          "gatinho"
-        ],
-        [
-          "branco"
+          "branco",
+          "branca",
+          "branquinho"
         ],
         [
           "pequeno",
-          "gatinho"
+          "pequena",
+          "pequenininho",
+          "pequenininha",
+          "pequenino",
+          "gatinho",
+          "gatinha"
         ]
+      ],
+      "refusedConcepts": [
+        "cachorro",
+        "cão"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.describe"
@@ -1602,14 +1776,13 @@
         "Esse carro é vermelho",
         "O carro está vermelho",
         "É vermelho",
-        "Um carro vermelho"
+        "Um carro vermelho",
+        "Ele é vermelho"
       ],
       "requiredConcepts": [
         [
-          "carro"
-        ],
-        [
-          "vermelho"
+          "vermelho",
+          "vermelha"
         ]
       ],
       "objectiveRefs": [
@@ -1666,7 +1839,8 @@
       ],
       "requiredConcepts": [
         [
-          "minha mãe",
+          "mãe",
+          "mamãe",
           "ela é"
         ],
         [
@@ -1675,7 +1849,11 @@
         [
           "simpática",
           "legal",
-          "gentil"
+          "gentil",
+          "amável",
+          "boazinha",
+          "boa",
+          "querida"
         ]
       ],
       "objectiveRefs": [
@@ -1838,20 +2016,21 @@
       ],
       "requiredConcepts": [
         [
-          "quarto",
-          "ele"
-        ],
-        [
-          "limpo"
+          "limpo",
+          "limpinho"
         ],
         [
           "mas",
-          "só que"
+          "só que",
+          "porém",
+          "e"
         ],
         [
           "muito pequeno",
           "pequeno demais",
-          "bem pequeno"
+          "bem pequeno",
+          "bastante pequeno",
+          "pequenininho"
         ]
       ],
       "objectiveRefs": [
@@ -1904,7 +2083,23 @@
         "Boa noite, tudo bem",
         "Oi, tudo bem",
         "Boa noite, senhor",
-        "Boa noite, senhora"
+        "Boa noite, senhora",
+        "Olá",
+        "Oi"
+      ],
+      "requiredConcepts": [
+        [
+          "boa noite",
+          "oi",
+          "olá",
+          "opa"
+        ]
+      ],
+      "refusedConcepts": [
+        "bom dia",
+        "boa tarde",
+        "tchau",
+        "até"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -1943,9 +2138,22 @@
         "Muito obrigado",
         "Muito obrigada",
         "Obrigado, senhor",
-        "Obrigado, senhora",
+        "Obrigada, senhora",
         "Valeu",
         "Obrigado, você é muito gentil"
+      ],
+      "requiredConcepts": [
+        [
+          "obrigado",
+          "obrigada",
+          "valeu",
+          "agradeço",
+          "obrigadão"
+        ]
+      ],
+      "refusedConcepts": [
+        "não obrigado",
+        "não obrigada"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -1995,13 +2203,19 @@
         ],
         [
           "por favor",
+          "por gentileza",
           "gostaria",
           "queria",
-          "pode me"
+          "poderia",
+          "pode me",
+          "pode trazer",
+          "pode dar"
         ]
       ],
       "refusedConcepts": [
-        "não quero"
+        "não quero",
+        "água não",
+        "sem água"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -2059,6 +2273,19 @@
         "O meu nome é Lan",
         "Chamo-me Lan"
       ],
+      "requiredConcepts": [
+        [
+          "me chamo",
+          "nome é",
+          "eu sou",
+          "sou a",
+          "sou o",
+          "chamo-me"
+        ],
+        [
+          "Lan"
+        ]
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.self_intro"
       ],
@@ -2109,6 +2336,19 @@
         "Estou morando em Santos",
         "Agora moro em Santos",
         "Moro na cidade de Santos"
+      ],
+      "requiredConcepts": [
+        [
+          "moro",
+          "vivo",
+          "morando"
+        ],
+        [
+          "Santos"
+        ]
+      ],
+      "refusedConcepts": [
+        "não moro"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.self_intro"
@@ -2165,6 +2405,12 @@
         "Eu sou um professor"
       ],
       "requiredConcepts": [
+        [
+          "sou",
+          "trabalho como",
+          "trabalho de",
+          "profissão é"
+        ],
         [
           "professora",
           "professor"
@@ -2226,6 +2472,31 @@
         "São nove horas da manhã",
         "São nove horas da noite"
       ],
+      "requiredConcepts": [
+        [
+          "são nove",
+          "nove horas",
+          "nove em ponto",
+          "nove da",
+          "vinte e uma horas"
+        ]
+      ],
+      "refusedConcepts": [
+        "nove e meia",
+        "nove e um quarto",
+        "nove e cinco",
+        "nove e dez",
+        "nove e quinze",
+        "nove e vinte",
+        "nove e trinta",
+        "nove e quarenta",
+        "nove e quarenta e cinco",
+        "nove e cinquenta",
+        "para as nove",
+        "vinte e nove",
+        "trinta e nove",
+        "não são"
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
       ],
@@ -2277,6 +2548,15 @@
         "A camiseta custa sessenta reais",
         "A blusa custa sessenta reais",
         "Sessenta"
+      ],
+      "requiredConcepts": [
+        [
+          "sessenta reais"
+        ]
+      ],
+      "refusedConcepts": [
+        "e sessenta reais",
+        "não custa"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2376,26 +2656,28 @@
         "O cachorro marrom é muito pequeno",
         "O cachorrinho é marrom e muito pequeno",
         "Esse cachorro é marrom e muito pequeno",
-        "Este cachorro é marrom e muito pequeno"
+        "Este cachorro é marrom e muito pequeno",
+        "Ele é marrom e muito pequeno"
       ],
       "requiredConcepts": [
         [
-          "cachorro",
-          "cachorrinho",
-          "cão"
-        ],
-        [
           "marrom",
-          "castanho"
+          "castanho",
+          "marronzinho"
         ],
         [
-          "pequeno",
+          "muito pequeno",
+          "bem pequeno",
           "pequenininho",
-          "pequenino"
+          "pequenino",
+          "muito pequenininho",
+          "cachorrinho"
         ]
       ],
       "refusedConcepts": [
-        "não é"
+        "não é",
+        "gato",
+        "gatinho"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.describe"
@@ -2440,12 +2722,10 @@
         "É uma cidade bonita e grande",
         "Esta cidade é grande e bonita",
         "Essa cidade é grande e bonita",
-        "A cidade é grande e linda"
+        "A cidade é grande e linda",
+        "Ela é grande e bonita"
       ],
       "requiredConcepts": [
-        [
-          "cidade"
-        ],
         [
           "grande",
           "enorme"
@@ -2500,14 +2780,13 @@
         "A árvore é verde e alta",
         "Esta árvore é alta e verde",
         "Essa árvore é alta e verde",
-        "A árvore é muito alta e verde"
+        "A árvore é muito alta e verde",
+        "Ela é alta e verde"
       ],
       "requiredConcepts": [
         [
-          "árvore"
-        ],
-        [
           "alta",
+          "altíssima",
           "grande"
         ],
         [
@@ -2572,6 +2851,32 @@
         "São dez horas da manhã",
         "São dez horas da noite"
       ],
+      "requiredConcepts": [
+        [
+          "são dez",
+          "dez horas",
+          "dez em ponto",
+          "dez da",
+          "vinte e duas horas",
+          "vinte e 2 horas"
+        ]
+      ],
+      "refusedConcepts": [
+        "dez e meia",
+        "dez e um quarto",
+        "dez e cinco",
+        "dez e dez",
+        "dez e quinze",
+        "dez e vinte",
+        "dez e trinta",
+        "dez e quarenta",
+        "dez e quarenta e cinco",
+        "dez e cinquenta",
+        "para as dez",
+        "vinte e dez",
+        "trinta e dez",
+        "não são"
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
       ],
@@ -2621,6 +2926,15 @@
         "Ele custa quarenta reais",
         "O livro é quarenta reais",
         "Quarenta"
+      ],
+      "requiredConcepts": [
+        [
+          "quarenta reais"
+        ]
+      ],
+      "refusedConcepts": [
+        "e quarenta reais",
+        "não custa"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2677,7 +2991,8 @@
       ],
       "requiredConcepts": [
         [
-          "duas irmãs"
+          "duas irmãs",
+          "2 irmãs"
         ]
       ],
       "refusedConcepts": [
@@ -2732,6 +3047,18 @@
         "Quinta",
         "É quinta"
       ],
+      "requiredConcepts": [
+        [
+          "quinta",
+          "quinta-feira"
+        ]
+      ],
+      "refusedConcepts": [
+        "não é",
+        "amanhã",
+        "ontem",
+        "quinta vez"
+      ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
       ],
@@ -2771,6 +3098,20 @@
         "Oi, tudo bem",
         "Olá",
         "Oi"
+      ],
+      "requiredConcepts": [
+        [
+          "boa tarde",
+          "oi",
+          "olá",
+          "opa"
+        ]
+      ],
+      "refusedConcepts": [
+        "bom dia",
+        "boa noite",
+        "tchau",
+        "até"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -2812,6 +3153,20 @@
         "Tchau, gente",
         "Boa noite",
         "Tchau, pessoal"
+      ],
+      "requiredConcepts": [
+        [
+          "tchau",
+          "até",
+          "boa noite",
+          "bom fim de semana",
+          "bom final de semana",
+          "bom descanso"
+        ]
+      ],
+      "refusedConcepts": [
+        "oi",
+        "olá"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.formulaic"
@@ -2861,6 +3216,14 @@
         "Tem três",
         "Eu tenho três maçãs",
         "Aqui tem três maçãs"
+      ],
+      "requiredConcepts": [
+        [
+          "três maçãs"
+        ]
+      ],
+      "refusedConcepts": [
+        "e três maçãs"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"
@@ -2912,6 +3275,31 @@
         "São quatro da tarde",
         "São quatro horas da tarde",
         "São quatro da manhã"
+      ],
+      "requiredConcepts": [
+        [
+          "são quatro",
+          "quatro horas",
+          "quatro em ponto",
+          "quatro da",
+          "dezesseis horas"
+        ]
+      ],
+      "refusedConcepts": [
+        "quatro e meia",
+        "quatro e um quarto",
+        "quatro e cinco",
+        "quatro e dez",
+        "quatro e quinze",
+        "quatro e vinte",
+        "quatro e trinta",
+        "quatro e quarenta",
+        "quatro e quarenta e cinco",
+        "quatro e cinquenta",
+        "para as quatro",
+        "vinte e quatro",
+        "trinta e quatro",
+        "não são"
       ],
       "objectiveRefs": [
         "pt.obj.speaking.give_info"

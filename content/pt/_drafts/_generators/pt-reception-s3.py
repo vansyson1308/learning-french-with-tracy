@@ -32,7 +32,7 @@ CLIPS = [clip(f"uf_{k}", "word_phrase", [(v, t)], [FW]) for k, v, t in (
     ("amanha", "B", "amanhã de manhã"), ("hoje", "A", "Hoje eu não tenho tempo."), ("ontem", "B", "Ontem eu vi um filme."), ("momento", "A", "Um momento, por favor."), ("primeiro", "B", "o primeiro dia"), ("segundo", "A", "a segunda vez"), ("terceiro", "B", "o terceiro dia"))]
 CLIPS += [
     clip("uh_onibus", "announcement", [("A", "Atenção: o ônibus para Campinas sai às dez horas.")], [AN, INFO, NUM], 2),
-    clip("uh_atraso", "announcement", [("B", "O trem do Rio está atrasado. Ele chega em vinte minutos.")], [AN, INFO, NUM], 2),
+    clip("uh_atraso", "announcement", [("B", "O ônibus do Rio está atrasado. Ele chega em vinte minutos.")], [AN, INFO, NUM], 2),
     clip("uh_ponto", "factual", [("A", "O ônibus número trinta e dois passa no ponto às seis e meia.")], [INFO, NUM], 2),
     clip("uh_loja", "announcement", [("B", "A loja fecha em dez minutos. Por favor, pague no caixa.")], [AN, INFO], 2),
     clip("uh_oferta", "announcement", [("A", "Hoje o quilo da banana custa quatro reais e o quilo da laranja custa seis reais.")], [AN, INFO, NUM], 4),
@@ -45,7 +45,7 @@ CLIPS += [
     clip("ui_triste", "dialogue", [("B", "Por que você está triste?"), ("A", "Meu cachorro está doente.")], [DI], 2),
     clip("ui_cafe", "dialogue", [("B", "Boa tarde! Um café e um pão de queijo, por favor."), ("A", "Claro. São doze reais.")], [DI, NUM], 3),
     clip("ui_mesa", "dialogue", [("A", "Tem uma mesa para dois?"), ("B", "Claro que sim. Perto da janela, está bem?"), ("A", "Está bem, obrigado.")], [DI], 3),
-    clip("ui_praia", "dialogue", [("A", "Vamos à praia amanhã?"), ("B", "Amanhã não. Está chovendo muito."), ("A", "Então vamos ao cinema.")], [DI], 3),
+    clip("ui_praia", "dialogue", [("A", "Vamos à praia amanhã?"), ("B", "Amanhã não. Vai chover muito."), ("A", "Então vamos ao cinema.")], [DI], 3),
     clip("ui_frio", "dialogue", [("B", "Está frio em Curitiba?"), ("A", "Sim, muito frio. Leve um casaco.")], [DI], 2),
     clip("ui_horas", "dialogue", [("B", "Desculpe, que horas são?"), ("A", "São três e meia.")], [DI, NUM], 1),
     clip("ui_senhor", "dialogue", [("B", "Bom dia. O senhor tem uma reserva?"), ("A", "Tenho, sim. Meu nome é Paulo Lima.")], [DI], 2),

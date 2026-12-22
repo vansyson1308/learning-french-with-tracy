@@ -300,7 +300,7 @@ def _more(vi, t, ix):
             add(t[:i], [x], t[i + 1:])
         if w in DRINK and "uống" in v and nxt:
             add(t[:i], [DRINK[w]], t[i + 1:])
-        if w in DOING and nxt and nxt != "a" and not (i == 0 and DOING[w][0] == "está") and prev not in ("não", "o", "a", "um", "uma", "se", "me", "de") and not question and not HABIT & set(low) and not (w in ("falo", "fala", "falam") and nxt in LANGUAGES):
+        if w in DOING and nxt and nxt != "a" and not (w == "nada" and prev and prev not in ("ele", "ela", "eu", "você")) and not (i == 0 and DOING[w][0] == "está") and prev not in ("não", "o", "a", "um", "uma", "se", "me", "de") and not question and not HABIT & set(low) and not (w in ("falo", "fala", "falam") and nxt in LANGUAGES):
             add(t[:i], list(DOING[w]), t[i + 1:])
         # o hotel fica no centro ⇄ está, é; a chave está na bolsa ⇄ fica
         if not question and w in ("fica", "ficam") and nxt and (nxt in IN or nxt in ("perto", "longe", "ao", "à")):
@@ -344,7 +344,7 @@ def _more(vi, t, ix):
             add(t[1:])
     # a place at the end or first: tem um banco nesta rua ⇄ nesta rua tem um banco; o hotel fica no centro ⇄ no centro fica o hotel
     k = next((j for j in range(max(1, n - 3), n) if low[j] in IN and (low[j] != "em" or low[j:] == ["em", "casa"])), None)
-    if k is not None and not question and low[0] not in IN | {"porque", "e", "mas", "acho", "não"} and k > 1 and low[1:2] != ["de"]:
+    if k is not None and not question and low[0] not in IN | {"porque", "e", "mas", "acho", "não"} and k > 1 and low[k - 1] != "dor" and low[1:2] != ["de"]:
         verb = low[k - 1]
         if verb in ("fica", "ficam") and low[0] in DETERMINER:
             add(t[k:], [t[k - 1]], t[:k - 1])
@@ -458,7 +458,7 @@ def _step(vi, t, ix):
                     add(t[:i], [JOIN[("a", nxt)]], t[i + 2:])
                 elif nxt not in ix.inf_of_ger.values():
                     add(t[:i], ["a"], t[i + 1:])
-        if w in ("ao", "à", "aos", "às") and nxt not in ("meio-dia", "lado", "tarde", "noite", "vezes", "direita", "esquerda") and nxt not in HOUR and any(x in GOING for x in low[max(0, i - 2):i]):
+        if w in ("ao", "à", "aos", "às") and nxt not in ("meio-dia", "lado", "tarde", "noite", "vezes", "direita", "esquerda") and nxt not in HOUR and not (nxt or "").isdigit() and any(x in GOING for x in low[max(0, i - 2):i]):
             add(t[:i], ["para", SPLIT[w][1]], t[i + 1:])
         if w == "a" and nxt and nxt not in ("gente", "pé") and prev in GOING and t[i + 1][:1].isupper():
             add(t[:i], ["para"], t[i + 1:])
@@ -598,7 +598,7 @@ def _requests(vi, pt):
     if toks[0] not in NAMES:
         toks[0] = toks[0].lower()
     thing, out = " ".join(toks), []
-    need = any(m in v for m in ("làm ơn", "xin", "ạ"))
+    need = "làm ơn" in v
     frames = REQUEST + (ASK if "cho tôi" in v and not act else [])
     for f in frames:
         what = thing

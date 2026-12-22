@@ -61,10 +61,50 @@ def surface_ids(slugs):
     return [f"pt:w:{x}" for x in slugs]
 
 
+# ---- what a free answer has to hold, shared by the lessons and the checks
+VIETNAM = ["Vietnã", "Vietnam", "Vietname"]
+# "I am from Vietnam": the country in any spelling and a word that makes it one's origin; living there is another sentence.
+FROM = [VIETNAM + ["vietnamita"], ["sou", "venho", "vim", "nasci", "do Vietnã", "do Vietnam", "do Vietname", "meu país é"]]
+FROM_NO = [f"{v} no {c}" for v in ("moro", "vivo", "trabalho", "morava") for c in VIETNAM]
+THANKS = ["obrigado", "obrigada", "valeu", "agradeço", "obrigadão"]
+# Saying yes to an offer.
+ACCEPT = ["quero", "sim", "claro", "com certeza", "prazer", "aceito", "adoraria", "gostaria", "pode ser", "vamos", "posso", "está bem", "está bom", "tá bom", "tá bem", "tudo bem", "ótimo", "ótima", "legal", "boa ideia", "que bom", "beleza"]
+MINUTES = ["meia", "um quarto", "cinco", "dez", "quinze", "vinte", "trinta", "quarenta", "quarenta e cinco", "cinquenta"]
+
+
+def wrong_minutes(hour):
+    """'nove e meia', 'nove e quinze': the hour alone was asked for."""
+    return [f"{hour} e {m}" for m in MINUTES] + [f"para as {hour}", f"vinte e {hour}", f"trinta e {hour}"]
+
+
+def clock(hour, evening):
+    """The concepts and the refusals of 'it is nine o'clock': clock('nove', 'vinte e uma')."""
+    return {"concepts": [[f"são {hour}", f"{hour} horas", f"{hour} em ponto", f"{hour} da", f"{evening} horas"]], "refused": wrong_minutes(hour) + ["não são"]}
+
+
+def digits(xs):
+    """'1 irmã', '2 irmãs' beside uma and duas: the graders spell a lone digit in the masculine."""
+    out = []
+    for x in xs:
+        out.append(x)
+        if re.search(r"\bduas\b|^uma\b", x):
+            out.append(re.sub(r"^uma\b", "1", re.sub(r"\bduas\b", "2", x)))
+    return out
+
+
+def third(xs):
+    """The things said about somebody else, once also behind ele and ela: a task about a third person names one in its
+    expected texts, so that the graders do not leave out "Ela trabalha num hospital" (languages/other-person.ts)."""
+    return list(xs) + [f"{p} {xs[0]}" for p in ("ele", "ela")]
+
+
 def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(), emoji=None, concepts=None, refused=None, reserved=False, vi=None):
     """One speech item and its model clip. instruction: (vi, en) or None for a repetition; vi: the Vietnamese of the target,
     which lets pt_text.variants add the regular renderings (without the pronoun, tu, a gente …)."""
     rep = kind == "repetition"
+    if not rep and not concepts:
+        sys.exit(f"{slug}: a production item needs concepts, or only the listed sentences pass")
+    concepts = concepts and [digits(slot_) for slot_ in concepts]
     bare = re.sub(r"[.!]$", "", target)
     accepted = [bare] + list(variants)
     if not rep:
@@ -94,8 +134,8 @@ def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(),
 
 
 # ---- writing
-GREET = ["oi", "olá", "bom dia", "boa tarde", "boa noite", "caro", "cara", "querido", "querida", "prezado", "prezada", "e aí"]
-CLOSE = ["tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "atenciosamente", "cordialmente"]
+GREET = ["fala", "opa", "oi", "olá", "bom dia", "boa tarde", "boa noite", "caro", "cara", "querido", "querida", "prezado", "prezada", "e aí"]
+CLOSE = [f"até {d}" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + [f"até {d} feira" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + ["a gente se vê", "nos vemos", "nos vemos lá", "te vejo lá", "tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "atenciosamente", "cordialmente"]
 
 
 def forms(*parts):
@@ -107,7 +147,7 @@ def forms(*parts):
 
 
 def slot(sid, vi, en, variants, cue=False, repeatable=False, refused=None):
-    s = {"id": sid, "description": pair(vi, en), "variants": list(dict.fromkeys(v.strip() for v in variants)), "cueProvided": cue}
+    s = {"id": sid, "description": pair(vi, en), "variants": list({pt_text.fold(v): v for v in reversed(digits([v.strip() for v in variants]))}.values())[::-1], "cueProvided": cue}
     if repeatable:
         s["repeatable"] = True
     if refused:
@@ -116,7 +156,18 @@ def slot(sid, vi, en, variants, cue=False, repeatable=False, refused=None):
 
 
 GREETING = slot("greeting", "lời chào", "a greeting", GREET, repeatable=True)
-CLOSING = slot("closing", "lời chào kết hoặc cảm ơn", "a closing or thanks", CLOSE, repeatable=True)
+CLOSING = slot("closing", "lời chào cuối tin nhắn hoặc lời cảm ơn", "a closing or thanks", CLOSE, repeatable=True)
+
+
+NAME = lambda n: slot("name", "tên của bạn", "your name", forms("me chamo|chamo me|nome é|eu sou|eu sou a|eu sou o|sou a|sou o|sou", n), repeatable=True)
+AGE = lambda n: slot("age", "tuổi của bạn", "your age", [f"tenho {n} anos", f"{n} anos", f"idade é {n}", f"tenho {n}"], repeatable=True, refused=[f"{n} filhos", f"{n} reais"])
+COUNTRY = slot("from", "bạn đến từ đâu", "where you are from", forms("sou|venho|vim|eu sou|cheguei", "do vietnã|do vietnam|do vietname|de hanói|de huế") + ["vietnamita"] + forms("nasci no|país é o|de hanói no|de huế no", "vietnã|vietnam|vietname"), repeatable=True)
+
+
+def CITY(c, article=None):
+    """article: the city's own article ('o' Recife), used beside the bare name."""
+    joined = {"o": f"|no {c}|na cidade do {c}|aqui no {c}|perto do {c}"}.get(article, "")
+    return slot("city", "thành phố bạn sống", "the city you live in", forms("moro|vivo|estou morando|moro agora|vivo agora|agora estou|estou agora|moramos|vivemos", f"em {c}|na cidade de {c}|aqui em {c}|perto de {c}{joined}") + [f"minha cidade é {c}"], repeatable=True)
 
 
 def writing(slug, family, objs, instruction, slots, model, facts=(), size=(3, 30), verbs=None, fields=None, reserved=False):
@@ -147,16 +198,19 @@ def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reser
     for i, step in enumerate(steps):
         line, simple, prompt, intent, variants, concepts = step[:6]
         refused = step[6] if len(step) > 6 else None
+        if not concepts:
+            sys.exit(f"{slug}/l{i}: a step needs concepts, or only the listed sentences pass")
+        concepts = [digits(slot_) for slot_ in concepts]
         nxt = f"p{i + 1}" if i + 1 < len(steps) else "t_ok"
         first, again = say(str(i), line), say(f"{i}_s", simple)
         seen, accepted = set(), []
         for v in variants:
-            for x in [v] + pt_text.variants(prompt[0], v, IX, 40)[:8]:
+            for x in [v] + pt_text.variants(prompt[0], v, IX, 40)[:3]:
                 x = re.sub(r"[.!?]+$", "", x.strip())
                 if pt_text.fold(x) not in seen:
                     seen.add(pt_text.fold(x))
                     accepted.append(x)
-        expected = {"intent": intent, "acceptedVariants": accepted[:40], **({"requiredConcepts": concepts} if concepts else {}), **({"refusedConcepts": refused} if refused else {}), "next": nxt}
+        expected = {"intent": intent, "acceptedVariants": accepted[:30], **({"requiredConcepts": concepts} if concepts else {}), **({"refusedConcepts": refused} if refused else {}), "next": nxt}
         nodes[f"p{i}"] = {"kind": "partner", "id": f"p{i}", "text": line, "clipId": first, "rephraseText": simple, "rephraseClipId": again, "next": f"l{i}"}
         nodes[f"l{i}"] = {"kind": "learner", "id": f"l{i}", "prompt": pair(*prompt), "expected": [expected], "noMatchNext": f"r{i}", "scored": True}
         nodes[f"r{i}"] = {"kind": "partner", "id": f"r{i}", "text": simple, "clipId": again, "next": f"l{i}b"}

@@ -75,8 +75,8 @@ y Qual é a data da viagem? | Ngày đi là ngày nào? | Qual (é/) (a data/o d
 # ---- unit h: announcements and instructions
 lesson("uh-l0", "ponto-de-onibus atrasado rapido lento as-vezes", """
 LC uh_onibus | Xe buýt đi Campinas chạy lúc mấy giờ? | 10 giờ | 2 giờ; 6 giờ; 12 giờ
-LC uh_atraso | Tàu từ Rio thế nào? | đến trễ | đến sớm; bị hủy; vừa đi rồi
-LC uh_atraso | Bao lâu nữa tàu đến? | 20 phút | 5 phút; 12 phút; 30 phút
+LC uh_atraso | Xe buýt từ Rio thế nào? | đến muộn | đến sớm; bị hủy; vừa đi rồi
+LC uh_atraso | Bao lâu nữa xe buýt đến? | 20 phút | 5 phút; 12 phút; 30 phút
 LC uh_ponto | Xe buýt số mấy đi qua trạm? | số 32 | số 22; số 30; số 6
 LC uh_ponto | Xe đến trạm lúc mấy giờ? | 6 giờ 30 | 7 giờ 30; 6 giờ; 3 giờ 30
 f O metrô é [rápido]. | Tàu điện ngầm chạy nhanh. | rápida, lento, atrasado
@@ -125,7 +125,7 @@ w Minha mãe está preocupada. | Mẹ tôi đang lo lắng. | é preocupado
 f Minha filha está [doente]. | Con gái tôi bị ốm. | doentes, doenta, triste
 """)
 lesson("ui-l2", "esta-calor esta-frio esta-chovendo calor frio quente", """
-LC ui_praia | Tại sao ngày mai họ không đi biển? | vì trời mưa nhiều | vì trời lạnh; vì họ mệt; vì biển xa
+LC ui_praia | Tại sao ngày mai họ không đi biển? | vì trời sẽ mưa nhiều | vì trời lạnh; vì họ mệt; vì biển xa
 LC ui_praia | Họ quyết định đi đâu? | rạp chiếu phim | bãi biển; nhà hàng; công viên
 LC ui_frio | Thời tiết ở Curitiba thế nào? | rất lạnh | rất nóng; đang mưa; nhiều gió
 LC ui_frio | Người đi Curitiba nên mang gì? | áo khoác | ô; mũ; nước
@@ -170,7 +170,7 @@ lesson("uj-l3", "rio lago mar ilha montanha floresta arvore julho agosto setembr
 RC uj_ilha | Paulo và Júlia đi ra đảo bằng gì? | thuyền | máy bay; xe buýt; xe hơi
 RC uj_ilha | Trên đảo có gì? | một ngọn núi và một con sông nhỏ | một cái hồ và một con sông lớn; hai ngọn núi; một thành phố nhỏ
 RC uj_ilha | Buổi sáng họ làm gì trước? | bơi | đi bộ trong rừng; ngủ; chụp ảnh
-LC uj_ferias | Gia đình đi đảo vào tháng mấy? | tháng Bảy | tháng Sáu; tháng Một; tháng Mười Hai
+LC uj_ferias | Họ đi đảo vào tháng mấy? | tháng Bảy | tháng Sáu; tháng Một; tháng Mười Hai
 f O [mar] está calmo. | Biển lặng. | ilha, montanha, árvore
 y Tem neve na montanha. | Trên núi có tuyết. | (Tem/Há/Existe) neve (na montanha/nas montanhas); (Na montanha/Nas montanhas) (tem/há) neve; (A montanha tem/As montanhas têm) neve
 """)

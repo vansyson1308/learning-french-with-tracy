@@ -430,7 +430,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "O trem do Rio está atrasado. Ele chega em vinte minutos."
+          "text": "O ônibus do Rio está atrasado. Ele chega em vinte minutos."
         }
       ],
       "objectiveRefs": [
@@ -447,8 +447,8 @@
         "pt:w:estar",
         "pt:w:minuto",
         "pt:w:o",
+        "pt:w:onibus",
         "pt:w:rio",
-        "pt:w:trem",
         "pt:w:vinte"
       ],
       "sourceRef": "original-project",
@@ -909,7 +909,7 @@
         },
         {
           "speaker": "B",
-          "text": "Amanhã não. Está chovendo muito."
+          "text": "Amanhã não. Vai chover muito."
         },
         {
           "speaker": "A",
@@ -926,8 +926,7 @@
         "pt:w:chover",
         "pt:w:cinema",
         "pt:w:entao",
-        "pt:w:esta-chovendo",
-        "pt:w:estar",
+        "pt:w:ir",
         "pt:w:muito",
         "pt:w:nao",
         "pt:w:praia",
@@ -3330,7 +3329,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "Não, são cinco minutos a pé."
+          "text": "São só cinco minutos a pé."
         }
       ],
       "objectiveRefs": [
@@ -3341,9 +3340,9 @@
         "pt:w:a-pe",
         "pt:w:cinco",
         "pt:w:minuto",
-        "pt:w:nao",
         "pt:w:pe",
-        "pt:w:ser"
+        "pt:w:ser",
+        "pt:w:so"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -3361,14 +3360,14 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "Não, é perto."
+          "text": "É aqui perto."
         }
       ],
       "objectiveRefs": [
         "pt.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "pt:w:nao",
+        "pt:w:aqui",
         "pt:w:perto",
         "pt:w:ser"
       ],
@@ -3416,22 +3415,22 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "Desculpe, não entendi. Volte com um amigo, por favor."
+          "text": "Desculpe, não entendi. Pode falar com a minha colega?"
         }
       ],
       "objectiveRefs": [
         "pt.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "pt:w:amigo",
+        "pt:w:a",
+        "pt:w:colega",
         "pt:w:com",
         "pt:w:desculpe",
         "pt:w:entender",
+        "pt:w:falar",
+        "pt:w:minha",
         "pt:w:nao",
-        "pt:w:por",
-        "pt:w:por-favor",
-        "pt:w:um",
-        "pt:w:voltar"
+        "pt:w:poder"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -3620,16 +3619,15 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "Pode, sim. Melhoras!"
+          "text": "Claro! Melhoras!"
         }
       ],
       "objectiveRefs": [
         "pt.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "pt:w:melhorar",
-        "pt:w:poder",
-        "pt:w:sim"
+        "pt:w:claro",
+        "pt:w:melhorar"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -4021,17 +4019,17 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "Que pena! Você vem trabalhar hoje?"
+          "text": "Puxa! Você consegue vir trabalhar hoje?"
         }
       ],
       "objectiveRefs": [
         "pt.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
+        "pt:w:conseguir",
         "pt:w:hoje",
-        "pt:w:que",
+        "pt:w:puxar",
         "pt:w:trabalhar",
-        "pt:w:vir",
         "pt:w:voce"
       ],
       "sourceRef": "original-project",
@@ -4078,21 +4076,18 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "Está bem. Descanse e até logo!"
+          "text": "Está bem. Descanse. Melhoras!"
         }
       ],
       "objectiveRefs": [
         "pt.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "pt:w:ate",
-        "pt:w:ate-logo",
         "pt:w:bem",
         "pt:w:descansar",
-        "pt:w:e",
         "pt:w:esta-bem",
         "pt:w:estar",
-        "pt:w:logo"
+        "pt:w:melhorar"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -4657,7 +4652,7 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Atenção: o trem para Santos sai hoje às três horas."
+          "text": "Atenção: o ônibus para Santos sai hoje às três horas."
         }
       ],
       "objectiveRefs": [
@@ -4667,9 +4662,9 @@
         "pt:w:hoje",
         "pt:w:hora",
         "pt:w:o",
+        "pt:w:onibus",
         "pt:w:para",
         "pt:w:sair",
-        "pt:w:trem",
         "pt:w:tres"
       ],
       "sourceRef": "original-project",
@@ -4758,7 +4753,7 @@
         },
         {
           "speaker": "B",
-          "text": "Não, obrigado. Eu quero um chá."
+          "text": "Não, obrigada. Eu quero um chá."
         }
       ],
       "objectiveRefs": [
@@ -4769,7 +4764,7 @@
         "pt:w:cha",
         "pt:w:eu",
         "pt:w:nao",
-        "pt:w:obrigado",
+        "pt:w:obrigada",
         "pt:w:querer",
         "pt:w:um",
         "pt:w:voce"
@@ -4897,18 +4892,18 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "Oi! Eu sou o Rafael. E você?"
+          "text": "Oi! Eu sou a Rafaela. E você?"
         }
       ],
       "objectiveRefs": [
         "pt.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
+        "pt:w:a",
         "pt:w:e",
         "pt:w:e-voce",
         "pt:w:eu",
         "pt:w:eu-sou",
-        "pt:w:o",
         "pt:w:oi",
         "pt:w:ser",
         "pt:w:voce"
@@ -5075,7 +5070,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "Ótimo! Eu também quero um suco."
+          "text": "Ótimo! Eu também quero."
         }
       ],
       "objectiveRefs": [
@@ -5085,9 +5080,7 @@
         "pt:w:eu",
         "pt:w:otimo",
         "pt:w:querer",
-        "pt:w:suco",
-        "pt:w:tambem",
-        "pt:w:um"
+        "pt:w:tambem"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
@@ -5717,7 +5710,7 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Obrigada! Aqui está sua sacola."
+          "text": "Obrigado! Aqui está sua sacola."
         }
       ],
       "objectiveRefs": [
@@ -5726,7 +5719,7 @@
       "lexemeRefs": [
         "pt:w:aqui",
         "pt:w:estar",
-        "pt:w:obrigada",
+        "pt:w:obrigado",
         "pt:w:sacola",
         "pt:w:sua"
       ],
@@ -6110,7 +6103,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "O senhor quer também a volta?"
+          "text": "O senhor quer só a ida, ou a ida e a volta?"
         }
       ],
       "objectiveRefs": [
@@ -6118,10 +6111,12 @@
       ],
       "lexemeRefs": [
         "pt:w:a",
+        "pt:w:e",
         "pt:w:o",
+        "pt:w:ou",
         "pt:w:querer",
         "pt:w:senhor",
-        "pt:w:tambem",
+        "pt:w:so",
         "pt:w:voltar"
       ],
       "sourceRef": "original-project",
@@ -6194,7 +6189,7 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "O trem sai às dez e meia. Boa viagem!"
+          "text": "O ônibus sai às dez e meia. Boa viagem!"
         }
       ],
       "objectiveRefs": [
@@ -6206,8 +6201,8 @@
         "pt:w:e",
         "pt:w:e-meia",
         "pt:w:o",
+        "pt:w:onibus",
         "pt:w:sair",
-        "pt:w:trem",
         "pt:w:viagem"
       ],
       "sourceRef": "original-project",
@@ -7079,19 +7074,19 @@
       "segments": [
         {
           "speaker": "B",
-          "text": "O trem para Campinas chega às dez horas."
+          "text": "O ônibus para Campinas sai às dez horas."
         }
       ],
       "objectiveRefs": [
         "pt.obj.listening.announcements"
       ],
       "lexemeRefs": [
-        "pt:w:chegar",
         "pt:w:dez",
         "pt:w:hora",
         "pt:w:o",
+        "pt:w:onibus",
         "pt:w:para",
-        "pt:w:trem"
+        "pt:w:sair"
       ],
       "sourceRef": "original-project",
       "authoringSpec": {
