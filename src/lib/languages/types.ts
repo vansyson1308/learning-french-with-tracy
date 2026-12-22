@@ -91,8 +91,14 @@ export type NegationRules = {
  */
 export type SlotRunRules = {
   joinTokens?: boolean;
+  /** With joinTokens: an answer token for which this holds must be a word of the slot itself, never part of a join. */
+  whole?: (token: string) => boolean;
   insertions?: {
     words: readonly string[];
+    /** Regular expression sources of further units, for words that combine (ko 제 친구들하고, 여덟 시간), without spaces. */
+    patterns?: readonly string[];
+    /** The longest gap in answer tokens; absent = 4. */
+    maxTokens?: number;
     numerals?: readonly string[];
     measures?: readonly string[];
     titled?: { prefixes: readonly string[]; titles: readonly string[] };
@@ -104,13 +110,14 @@ export type SlotRunRules = {
  * data for the speech grader (whole-utterance variants only; concept slots are runs already). The transcript is
  * `leading` + variant + `trailing`, compared without token boundaries; every content word of the variant stays exact.
  *  - `leading`: fillers and `vocatives` (at most two pieces: 嗯，组长，…);
- *  - `trailing`: `vocatives` and the `particles` (at most two pieces). A particle may carry conditions on the variant —
+ *  - `trailing`: `vocatives`, `closing` words (ko 감사합니다) and the `particles` (at most two pieces). A particle may carry conditions on the variant —
  *    its last token among `ifLast`, or a token among `ifContains` (any one holding is enough; none = any variant) —
  *    and no particle follows a variant that already ends with one of `finals`.
  */
 export type UtteranceFrame = {
   leading?: readonly string[];
   vocatives?: readonly string[];
+  closing?: readonly string[];
   particles?: readonly { particle: string; ifLast?: readonly string[]; ifContains?: readonly string[] }[];
   finals?: readonly string[];
 };
@@ -122,12 +129,40 @@ export type LanguageRules = {
   negation?: NegationRules;
   /** Answer-key review pass 2: insertions and joined tokens inside a writing slot. Absent = exact contiguous runs. */
   slotRuns?: SlotRunRules;
+  /** D-10 recheck (ko-vi): the same for a spoken answer's concept forms (공장에서 매일 일해요). Absent = exact contiguous runs. */
+  conceptRuns?: SlotRunRules;
   /**
    * D-10 review pass 2 (ko-vi): a form field must BE one of its slot's variants, apart from spacing and what the
    * normalizer folds; the frames a course accepts (안산이에요) are listed as variants. Absent = the value is found
    * inside the field, for courses whose forms list a bare value and let the learner write around it (22 años).
    */
   formFieldWhole?: true;
+  /**
+   * D-10 review pass 2 (ko-vi): how a sentence says it is about somebody else (languages/other-person.ts): an optional
+   * possessive + a person + an optional attribute (이름) + a topic or subject particle, until a word that returns to the
+   * speaker (저는). `clauseEnd` is a regular expression source for the word that closes a subordinate clause. Absent =
+   * not checked.
+   */
+  otherPerson?: {
+    possessives: readonly string[];
+    people: readonly string[];
+    attributes: readonly string[];
+    topics: readonly string[];
+    subjects: readonly string[];
+    returns: readonly string[];
+    clauseEnd: string;
+    /** Regular expression source of the copula that may follow a person in an expected text (언니예요). */
+    copula: string;
+    /** Regular expression source of the people one works with (민수 씨, 반장님, 그 사람) … */
+    colleagues?: string;
+    /** … who are not somebody else where an expected text matches this: it speaks to the listener. */
+    addressing: string;
+  };
+  /**
+   * D-10 audit (ko-vi): the words that say yes and no. Where a plain yes is one of an item's accepted answers, an answer
+   * that opens with no contradicts it, whatever stands behind (아니요, 처음 왔어요). Absent = not checked.
+   */
+  yesNo?: { yes: readonly string[]; no: readonly string[] };
   /** Answer-key review pass 2: the optional frame of a whole spoken answer. Absent = the variant exactly. */
   utteranceFrame?: UtteranceFrame;
   /** Device TTS locale (BCP-47). */

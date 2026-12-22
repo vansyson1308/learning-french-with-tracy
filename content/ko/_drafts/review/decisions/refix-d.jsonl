@@ -1,0 +1,16 @@
+{"id": "ko.speak.n_tomorrow", "severity": "P0", "decision": "accept", "change": "친구들이 is refused only with a verb or another word behind it; 친구들이랑 passes", "reason": ""}
+{"id": "ko.write.a1cap_mail_absent", "severity": "P1", "decision": "accept", "change": "bare 다음 주 is no longer a refused day here; 다음 주 + 목요일에 passes, 금요일에 stays wrong", "reason": ""}
+{"id": "ko.write.a1cap_mail_absent", "severity": "P1", "decision": "accept", "change": "day_off(): 목요일에 쉬고 금요일에 / 금요일부터 + coming back to work", "reason": ""}
+{"id": "ko.scenario.call_sick/l1", "severity": "P1", "decision": "accept", "change": "TODAY_OFF and the scenario take 오늘 쉬고 + 모레 / a weekday / 다음 주에 + coming back", "reason": ""}
+{"id": "ko.scenario.call_sick/l1", "severity": "P1", "decision": "accept", "change": "아파서, 몸이 아파서, 감기에 걸려서, 병원에 가서, 집에서 may stand between the other day and the request, which stays refused", "reason": ""}
+{"id": "ko.scenario.cp6_way_bank/l0", "severity": "P1", "decision": "accept", "change": "elsewhere(): another thing at or near the asked place is refused in the three turns; bare 근처 left the second slot", "reason": ""}
+{"id": "ko.speak.l_work", "severity": "P1", "decision": "accept", "change": "CIRCUMSTANCES takes clock spans, 년 / 달 / 일 + 동안 / 째 / 전부터 and 마다; at most 8 tokens", "reason": ""}
+{"id": "ko.write.cp5_profile_tuan", "severity": "P1", "decision": "accept", "change": "works() takes what one makes in the factory, and 에서 일하는 + job", "reason": ""}
+{"id": "ko.write.cp5_profile_tuan", "severity": "P1", "decision": "accept", "change": "혼자 and N년 / 달 전에 may stand inside a slot run", "reason": ""}
+{"id": "ko.write.o_all", "severity": "P1", "decision": "accept", "change": "남자, 여자, 친한, 다른 friends and 반장님, 사장님, 팀장님, 선배, 후배, 외국인 in the company pattern", "reason": ""}
+{"id": "ko.scenario.cp6_interview/l1", "severity": "P1", "decision": "accept", "change": "조금 + 해요 / 할 수 있어요 / 할 수 있지만 counts; 조금 behind another language or another thing is refused", "reason": ""}
+{"id": "ko.speak.l_like", "severity": "P1", "decision": "accept", "change": "되게, 무척, 정말로, 진짜로, 상당히 added", "reason": ""}
+{"id": "ko.write.cp5_mail_shift", "severity": "P1", "decision": "accept", "change": "every day but 토요일 is refused in the request; day_off(토요일, 일요일) added", "reason": ""}
+{"id": "ko.scenario.cp6_weekend/l1", "severity": "P1", "decision": "accept", "change": "clothes, 장 counters, prices and two further things listed", "reason": ""}
+{"id": "ko.scenario.restaurant_order/l0", "severity": "P2", "decision": "accept", "change": "a child beside the two is refused; 앉을 자리 added", "reason": ""}
+{"id": "ko.speak.k_leave_first", "severity": "P2", "decision": "accept", "change": "the grid of 저 / 저는 / 이제 with six verbs, with and without 수고하세요", "reason": ""}

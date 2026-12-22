@@ -290,7 +290,8 @@ def load_lexicon(root):
 # Words a learner may bring from outside the course: known to the variant generator and to the check of accepted answers,
 # never to the check of a text the course itself shows (Index.problems).
 ANSWER_ONLY = [
-    ("이분", "pronoun"), ("그분", "pronoun"), ("저분", "pronoun"), ("전화기", "noun"), ("메뉴판", "noun"), ("기차역", "noun"), ("지하철역", "noun"),
+    ("약간", "adverb"), ("어젯밤", "noun"),
+    ("이분", "pronoun"), ("그분", "pronoun"), ("저분", "pronoun"), ("전화기", "noun"), ("메뉴판", "noun"), ("정거장", "noun"), ("이곳", "noun"), ("세우다", "verb"), ("기차역", "noun"), ("지하철역", "noun"),
     ("전철", "noun"), ("연세", "noun"), ("요새", "noun"), ("송금", "noun"), ("결제", "noun"), ("분실", "noun"), ("회사 직원", "noun"), ("직원", "noun"),
     ("치우다", "verb"), ("정리하다", "verb"), ("분실하다", "verb"), ("직진하다", "verb"), ("좌회전하다", "verb"), ("우회전하다", "verb"),
     ("송금하다", "verb"), ("결제하다", "verb"), ("주의하다", "verb"), ("이해하다", "verb"), ("부치다", "verb"), ("다녀오다", "verb"),
@@ -299,7 +300,8 @@ ANSWER_ONLY = [
     ("그렇지만", "conjunction"), ("그래도", "conjunction"), ("그럼", "interjection"), ("또", "adverb"), ("조금", "adverb"), ("정말", "adverb"), ("진짜", "adverb"), ("매우", "adverb"), ("참", "adverb"), ("무척", "adverb"), ("요즈음", "noun"), ("베트남인", "noun"), ("총", "adverb"), ("모두", "adverb"),
     # spoken answers (ko-speech-s4.py, ko-scenarios-s6.py)
     ("태어나다", "verb"), ("다니다", "verb"), ("아뇨", "interjection"), ("아니오", "interjection"), ("진심", "noun"), ("녹차", "noun"), ("티켓", "noun"), ("복통", "noun"), ("배탈", "noun"),
-    ("부탁하다", "verb"), ("부탁드리다", "verb"), ("축하하다", "verb"), ("축하드리다", "verb"), ("감사하다", "adjective"), ("감기약", "noun"), ("약속", "noun"),
+    ("부탁하다", "verb"), ("부탁드리다", "verb"), ("축하하다", "verb"), ("축하드리다", "verb"), ("감사하다", "adjective"), ("감기약", "noun"), ("약속", "noun"), ("성인", "noun"),
+    *((c, "noun") for c in "제주 대전 대구 광주 울산 서울역 부산역 대구역 수원역 안산역 대전역".split()),
     # typed answers of the second review pass
     ("연차", "noun"), ("이체", "noun"), ("이체하다", "verb"), ("계좌", "noun"), ("꺾다", "verb"), ("전철역", "noun"), ("접속", "noun"), ("접속하다", "verb"), ("연결", "noun"),
     ("연결하다", "verb"), ("연결되다", "verb"), ("도보", "noun"), ("지각하다", "verb"), ("출근하다", "verb"), ("요리", "noun"), ("계속", "adverb"), ("두통", "noun"), ("그러나", "conjunction"), ("데", "noun"),
@@ -308,7 +310,7 @@ ANSWER_ONLY = [
 
 # Endings the course does not teach yet and a learner may type: -겠습니다, -겠어요, -(으)ㄴ데(요) / -는데(요), -네요.
 ANSWER_FORMS = {"걸": "noun", "건": "noun", "이게": "noun", "이건": "noun", "보여": "aeo", "갔다": "connective", "되십니까": "formal", "되세요": "haeyo",
-                "주시겠어요": "haeyo", "주시겠습니까": "formal", "봬요": "haeyo", "뵈어요": "haeyo", "뵐게요": "haeyo", "뵙겠습니다": "formal", "남이라고": "connective", "남인데요": "haeyo", "살이십니까": "formal"}
+                "주시겠어요": "haeyo", "주시겠습니까": "formal", "봬요": "haeyo", "뵈어요": "haeyo", "뵐게요": "haeyo", "뵙겠습니다": "formal", "말아": "aeo", "남이라고": "connective", "남인데요": "haeyo", "살이십니까": "formal"}
 
 
 def _answer_forms(lemma, adjective):
@@ -321,7 +323,8 @@ def _answer_forms(lemma, adjective):
     return out
 
 
-ANSWER_FORMS.update({"누구십니까": "formal", "만납시다": "formal", "봅시다": "formal", "몇이에요": "haeyo", "몇이세요": "haeyo", "몇입니까": "formal", "몇이십니까": "formal", "있으세요": "haeyo", "있으십니까": "formal", "호아라고": "connective", "마이라고": "connective"})  # the names of two scenarios, with -(이)라고 하다
+ANSWER_FORMS.update({"누구십니까": "formal", "만납시다": "formal", "봅시다": "formal", "몇이에요": "haeyo", "몇이세요": "haeyo", "몇입니까": "formal", "몇이십니까": "formal", "있으세요": "haeyo", "있으십니까": "formal", "호아라고": "connective", "마이라고": "connective", "없는데요": "haeyo", "원인데요": "haeyo",
+                     **{n + e: "haeyo" for n in ("월요일", "금요일", "일요일", "십일", "이십일", "시") for e in ("이네요", "인데요")}, "시네요": "haeyo", "자전거네요": "haeyo", "어제부터인데요": "haeyo", "물론이죠": "haeyo", "못하지만": "connective", "가지고": "connective", "그건": "noun", "저건": "noun", "주시면": "connective"})  # the names of two scenarios, with -(이)라고 하다
 
 
 class Index:
@@ -710,7 +713,7 @@ def fold(s):
     for a, b in (("건|거는", "것은"), ("게|거가", "것이"), ("걸|거를", "것을")):
         s = re.sub(rf"(^| )([이그저])(?:{a})(?= |$)", rf"\1\2{b}", s)
     s = re.sub(r"(^| )([이그저])거(예요|도|입니다|입니까)", lambda m: m.group(1) + m.group(2) + "것" + ("이에요" if m.group(3) == "예요" else m.group(3)), s)
-    s = s.replace("재밌", "재미있").replace("한테", "에게")
+    s = s.replace("재밌", "재미있").replace("한테", "에게").replace("거 같", "것 같")
     s = re.sub(r"하여(?=[요ㅆ]|$)", "해", s).replace("하였", "했")
 
     def contract(m):
@@ -768,7 +771,7 @@ def _subject_forms(vi, ko, index):
     if len(re.findall(r"\b(?:Tôi|tôi)\b", v)) >= 2:
         parts = re.split(r"(?<=[.?!])\s+", ko)
         for i, part in enumerate(parts):
-            if i > 0 and not part.startswith(("저는", "제가", "하지만", "그래서", "그런데")):
+            if i > 0 and not part.startswith(("저는", "제가", "하지만", "그래서", "그런데")) and not re.match(r"제 \S+[은는] ", part):
                 out.append(" ".join(parts[:i] + ["저는 " + part] + parts[i + 1:]))
     # 저는 before or after a leading time word (저는 내일 쉬어요 ⇄ 내일 저는 쉬어요)
     for w in sorted(TIME_LEAD, key=len, reverse=True):
@@ -955,7 +958,7 @@ def _where_forms(ko, index):
 
 MOVABLE = {"자주", "같이", "아마", "매일", "항상", "보통", "가끔", "혼자", "빨리", "일찍"}
 MARKS = ("에서", "에게", "한테", "하고", "이랑", "으로", "까지", "부터", "께", "은", "는", "이", "가", "을", "를", "에", "랑", "와", "과", "로", "도")
-AMOUNT = re.compile(r"^(개|명|장|병|잔|권|마리|대|봉지|그릇)(을|를|이|가)?$")
+AMOUNT = re.compile(r"^(개|명|장|병|잔|권|마리|대|봉지|그릇)(을|를|이|가|하고|이랑|랑|과|와)?$")  # 친구 한 명하고 moves as one unit
 DAY_HALF = {"오전", "오후", "아침", "저녁", "밤"}
 
 
@@ -1276,6 +1279,18 @@ def _topic_subject_forms(ko, index):
     return [" ".join(toks[:i] + [base + b] + toks[i + 1:])]
 
 
+def _question_subject_forms(ko, index):
+    """나이가 몇 살이에요? ⇄ 나이는 몇 살이에요?: the subject a question asks about, right before the question word."""
+    toks = ko.split(" ")
+    if not ko.endswith("?") or re.search(r"[.?!]\s", ko):
+        return []
+    for i, t in enumerate(toks[:-1]):
+        m = re.match(r"^(.+?)(이|가|은|는)$", t)
+        if m and re.match(r"^(몇|어떻게|얼마|언제|뭐|무엇)", toks[i + 1]) and m.group(1) in index.nouns and m.group(1) not in TIME_NOUNS | SEASONS:
+            return [" ".join(toks[:i] + [f(m.group(1))] + toks[i + 1:]) for f in (subj, topic)]
+    return []
+
+
 def _counted_object_forms(ko, index):
     """사과 두 개 주세요 → 사과를 두 개 주세요 (the counted noun may take its object particle)."""
     toks = ko.split(" ")
@@ -1305,7 +1320,7 @@ def variants(vi, ko, index, limit=240, key=fold):
         for k in frontier:
             for x in (_subject_forms(vi, k, index) + _formal_forms(vi, k, index) + _particle_drop_forms(k, index) + _hada_forms(k, index) + _topic_subject_forms(k, index)
                       + _where_forms(k, index) + _order_forms(k, index) + _vocative_forms(k) + _negation_forms(k, index) + _topic_object_forms(k, index)
-                      + _swap_forms(k, index) + _intensity_forms(vi, k, index) + _asking_forms(k, index) + _ongoing_forms(vi, k, index) + _request_forms(vi, k, index) + _counted_object_forms(k, index) + number_spellings(k)):
+                      + _swap_forms(k, index) + _intensity_forms(vi, k, index) + _asking_forms(k, index) + _ongoing_forms(vi, k, index) + _request_forms(vi, k, index) + _counted_object_forms(k, index) + _question_subject_forms(k, index) + number_spellings(k)):
                 x = re.sub(r"\s+", " ", x).strip()
                 if x and key(x) not in seen:
                     seen.add(key(x))

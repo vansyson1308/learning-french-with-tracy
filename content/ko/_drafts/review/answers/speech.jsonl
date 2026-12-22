@@ -809,3 +809,356 @@
 {"id": "ko.speak.pl_big_car", "say": "기차가 커요", "expect": false}
 {"id": "ko.speak.pl_big_car", "say": "버스가 커요", "expect": false}
 {"id": "ko.speak.pl_big_car", "say": "작은 차예요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 갑니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "저 먼저 갑니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 퇴근합니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 들어갑니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "저 먼저 가요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 퇴근해요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 들어가요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "저는 먼저 퇴근할게요. 내일 봐요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "여러분, 저 먼저 갑니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 가도 될까요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "저 먼저 가도 돼요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 나갑니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "다들 수고하세요. 저 먼저 갈게요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "저 이제 먼저 가겠습니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 들어가 볼게요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "반장님, 먼저 퇴근해도 될까요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "저 먼저 퇴근하겠습니다. 수고하세요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "반장님, 저 먼저 들어가겠습니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 나가 볼게요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "먼저 갔어요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 가고 싶어요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 안 가요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "친구가 왔어요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "같이 가요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 하세요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 가지 마세요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 드십시오", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 퇴근했어요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "집에 갔어요", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 먹겠습니다", "expect": false}
+{"id": "ko.speak.k_leave_first", "say": "먼저 가셨어요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 길 좀 물어보겠습니다", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 역이 어디예요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 길 좀 알려 주세요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "길 좀 물어보겠습니다", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "말씀 좀 묻겠습니다", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "말씀 좀 물을게요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "길 좀 물어봐도 돼요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "잠깐만요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "잠시만요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 여기가 어디예요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "말씀 좀 물어보겠습니다", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "실례합니다. 말씀 좀 물을게요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "저기요, 잠깐만요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "길 좀 물어봐도 될까요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 시청이 어디예요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 은행에 어떻게 가요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "죄송해요, 화장실이 어디예요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "길 좀 가르쳐 주세요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "저, 말씀 좀 여쭤보겠습니다", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 지하철역이 어디예요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "실례합니다, 뭐 좀 물어봐도 돼요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 시장에 어떻게 가요", "expect": true}
+{"id": "ko.speak.k_excuse", "say": "길이 어디예요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "길을 몰라요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 늦었어요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "잠깐 쉬어요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "말씀하세요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다. 못 했어요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "길이 멀어요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "역이 어디예요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "물 좀 주세요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "죄송합니다, 괜찮아요", "expect": false}
+{"id": "ko.speak.k_excuse", "say": "길에서 만나요", "expect": false}
+{"id": "ko.speak.l_work", "say": "공장에서 근무하고 있습니다", "expect": true}
+{"id": "ko.speak.l_work", "say": "제 직장은 공장이에요", "expect": true}
+{"id": "ko.speak.l_work", "say": "제 직장은 공장입니다", "expect": true}
+{"id": "ko.speak.l_work", "say": "저는 공장에서 일을 하고 있습니다", "expect": true}
+{"id": "ko.speak.l_work", "say": "저는 공장에 다니고 있어요", "expect": true}
+{"id": "ko.speak.l_work", "say": "공장에 다니고 있습니다", "expect": true}
+{"id": "ko.speak.l_work", "say": "저 공장 다녀요", "expect": true}
+{"id": "ko.speak.l_work", "say": "저는 공장에서 일하는 사람이에요", "expect": true}
+{"id": "ko.speak.l_work", "say": "저는 지금 공장에서 일하고 있어요", "expect": true}
+{"id": "ko.speak.l_work", "say": "공장에서 일을 합니다", "expect": true}
+{"id": "ko.speak.l_work", "say": "저는 안산에 있는 공장에서 일해요", "expect": true}
+{"id": "ko.speak.l_work", "say": "네, 공장에 다녀요", "expect": true}
+{"id": "ko.speak.l_work", "say": "공장에서 근무합니다", "expect": true}
+{"id": "ko.speak.l_work", "say": "저는 공장에서 일하는데요", "expect": true}
+{"id": "ko.speak.l_work", "say": "공장에서 일할 거예요", "expect": false}
+{"id": "ko.speak.l_work", "say": "공장에 가고 있어요", "expect": false}
+{"id": "ko.speak.l_work", "say": "공장에서 일하지 않습니다", "expect": false}
+{"id": "ko.speak.l_work", "say": "제 직장은 식당이에요", "expect": false}
+{"id": "ko.speak.l_work", "say": "공장에 안 다녀요", "expect": false}
+{"id": "ko.speak.l_work", "say": "공장에서 일했어요", "expect": false}
+{"id": "ko.speak.l_work", "say": "공장에서 밥을 먹어요", "expect": false}
+{"id": "ko.speak.l_work", "say": "공장에서 일하고 싶어요", "expect": false}
+{"id": "ko.speak.l_work", "say": "저는 공장에 못 다녀요", "expect": false}
+{"id": "ko.speak.l_work", "say": "공장에서 일을 안 합니다", "expect": false}
+{"id": "ko.speak.l_work", "say": "시장에서 일해요", "expect": false}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 아르바이트해요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 아르바이트를 해요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 알바해요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 근무하고 있습니다", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "제 직장은 편의점이에요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "저는 편의점에서 알바하고 있어요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 아르바이트하고 있습니다", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 알바를 합니다", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "저는 편의점에 다니고 있습니다", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "저는 편의점에서 일을 하고 있어요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "네, 편의점에서 아르바이트하고 있어요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "저는 편의점 다녀요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 아르바이트 안 해요", "expect": false}
+{"id": "ko.speak.cp4_work_store", "say": "식당에서 알바해요", "expect": false}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 일하고 싶어요", "expect": false}
+{"id": "ko.speak.cp4_work_store", "say": "편의점이 있어요", "expect": false}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 커피를 마시고 있어요", "expect": false}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 알바 안 해요", "expect": false}
+{"id": "ko.speak.cp4_work_store", "say": "카페에서 아르바이트해요", "expect": false}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 물을 샀어요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표 두 장 필요해요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표 두 장 필요합니다", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표 두 장이 필요해요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "두 장요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표 두 장요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "두 장 필요해요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "두 장 주시겠어요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표를 두 장 주시겠어요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표 두 장을 살게요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표 두 장 살 거예요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "어른 두 장 주세요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "안녕하세요, 두 장 주세요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표를 두 장이요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "티켓을 두 장요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "티켓 두 장 부탁드려요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표 두 장을 사고 싶습니다", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "안녕하세요. 표 두 장 필요해요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "부산 가는 표 두 장 주세요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "서울 표 두 장 주세요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표 두 장 사려고 해요", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "티켓 두 장 필요합니다", "expect": true}
+{"id": "ko.speak.m_tickets", "say": "표 세 장 필요해요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표 열두 장이 필요해요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표 두 장 필요 없어요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "두 개 필요해요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표가 필요해요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "커피 두 잔 주세요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표를 세 장이요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "티켓을 한 장이요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "사진 두 장이요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표 두 장 안 필요해요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표 스물두 장 필요해요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표 한 장 필요해요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표 두 장 버렸어요", "expect": false}
+{"id": "ko.speak.m_tickets", "say": "표 두 번 주세요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 세 장 필요해요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 세 장이 필요합니다", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "세 장요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 세 장요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "세 장 필요해요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 3장 주시겠어요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "세 장 주시겠어요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "표를 세 장 살 거예요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "표를 세 장이요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "티켓을 세 장이요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "티켓 세 장 부탁드려요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 세 장을 사고 싶습니다", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 세 장 살 수 있어요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "네, 세 장이요", "expect": true}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 두 장 필요해요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "세 장 필요 없어요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 서른세 장이 필요해요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "세 명이에요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 세 장 안 살게요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "표를 두 장이요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "티켓을 네 장이요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "사진 세 장이요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 세 장 안 필요해요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "표 한 장 살게요", "expect": false}
+{"id": "ko.speak.cp4_tickets_three", "say": "세 개 주세요", "expect": false}
+{"id": "ko.speak.m_price", "say": "하나에 사천오백 원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "한 개에 사천오백 원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "도시락 하나에 사천오백 원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "도시락 한 개에 4500원입니다", "expect": true}
+{"id": "ko.speak.m_price", "say": "도시락 가격은 사천오백 원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "도시락 값은 4,500원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "하나에 4,500원입니다", "expect": true}
+{"id": "ko.speak.m_price", "say": "손님, 사천오백 원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "네, 도시락은 사천오백 원입니다", "expect": true}
+{"id": "ko.speak.m_price", "say": "이 도시락은 하나에 사천오백 원입니다", "expect": true}
+{"id": "ko.speak.m_price", "say": "네, 하나에 4500원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "도시락 하나에 4,500원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "사천오백 원인데요", "expect": true}
+{"id": "ko.speak.m_price", "say": "도시락은 하나에 사천오백 원이에요", "expect": true}
+{"id": "ko.speak.m_price", "say": "두 개에 사천오백 원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "하나에 오천 원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "하나에 만 사천오백 원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "물은 사천오백 원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "하나에 5,400원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "도시락 하나에 사천 원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "하나에 사백오십 원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "도시락 세 개에 사천오백 원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "도시락은 두 개에 사천오백 원이에요", "expect": false}
+{"id": "ko.speak.m_price", "say": "사천오백 달러예요", "expect": false}
+{"id": "ko.speak.cp4_price_tea", "say": "한 병에 천오백 원이에요", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "차 한 병에 천오백 원입니다", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "하나에 천오백 원이에요", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "이 차 천오백 원이에요", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "한 병에 1,500원입니다", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "차 값은 천오백 원이에요", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "녹차 한 병에 천오백 원이에요", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "이거 한 병에 1500원이에요", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "네, 한 병에 1500원입니다", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "이 차는 한 병에 천오백 원이에요", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "차 하나에 천오백 원이에요", "expect": true}
+{"id": "ko.speak.cp4_price_tea", "say": "두 병에 천오백 원이에요", "expect": false}
+{"id": "ko.speak.cp4_price_tea", "say": "한 병에 이천오백 원이에요", "expect": false}
+{"id": "ko.speak.cp4_price_tea", "say": "커피는 천오백 원이에요", "expect": false}
+{"id": "ko.speak.cp4_price_tea", "say": "한 병에 만오천 원이에요", "expect": false}
+{"id": "ko.speak.cp4_price_tea", "say": "한 병에 천 원이에요", "expect": false}
+{"id": "ko.speak.cp4_price_tea", "say": "차 세 병에 천오백 원이에요", "expect": false}
+{"id": "ko.speak.cp4_price_tea", "say": "이 차는 만오천 원입니다", "expect": false}
+{"id": "ko.speak.a1cap_price_coffee", "say": "한 잔에 이천 원이에요", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "커피 값은 이천 원이에요", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "커피 한 잔은 이천 원입니다", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "한 잔에 2,000원입니다", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "커피 가격은 이천 원이에요", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "하나에 이천 원이에요", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "이거 한 잔에 이천 원이에요", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "네, 한 잔에 이천 원입니다", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "이 커피는 한 잔에 이천 원이에요", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "커피 하나에 이천 원이에요", "expect": true}
+{"id": "ko.speak.a1cap_price_coffee", "say": "두 잔에 이천 원이에요", "expect": false}
+{"id": "ko.speak.a1cap_price_coffee", "say": "한 잔에 삼천 원이에요", "expect": false}
+{"id": "ko.speak.a1cap_price_coffee", "say": "커피 값은 이만 원이에요", "expect": false}
+{"id": "ko.speak.a1cap_price_coffee", "say": "빵은 이천 원이에요", "expect": false}
+{"id": "ko.speak.a1cap_price_coffee", "say": "한 잔에 이백 원이에요", "expect": false}
+{"id": "ko.speak.a1cap_price_coffee", "say": "커피 두 잔에 이천 원이에요", "expect": false}
+{"id": "ko.speak.a1cap_price_coffee", "say": "커피 값은 천 원이에요", "expect": false}
+{"id": "ko.speak.l_from", "say": "저는 베트남에서 온 남이에요", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남에서 온 남입니다", "expect": true}
+{"id": "ko.speak.l_from", "say": "저는 베트남 출신이에요", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남 출신입니다", "expect": true}
+{"id": "ko.speak.l_from", "say": "저는 베트남 응에안에서 왔어요", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남 하이퐁에서 왔습니다", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남이 고향이에요", "expect": true}
+{"id": "ko.speak.l_from", "say": "제 고향은 베트남이에요", "expect": true}
+{"id": "ko.speak.l_from", "say": "저는 베트남 껀터에서 왔어요", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남에서 온 근로자예요", "expect": true}
+{"id": "ko.speak.l_from", "say": "네, 저는 베트남 호찌민에서 왔습니다", "expect": true}
+{"id": "ko.speak.l_from", "say": "저는 베트남 달랏에서 왔어요", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남 사람인데요", "expect": true}
+{"id": "ko.speak.l_from", "say": "저는 베트남 사람인데요", "expect": true}
+{"id": "ko.speak.l_from", "say": "저는 하노이에서 온 베트남 사람이에요", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남에서 온 남이에요", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남 출신이에요", "expect": true}
+{"id": "ko.speak.l_from", "say": "베트남 출신이 아니에요", "expect": false}
+{"id": "ko.speak.l_from", "say": "베트남에 갈 거예요", "expect": false}
+{"id": "ko.speak.l_from", "say": "태국에서 왔어요", "expect": false}
+{"id": "ko.speak.l_from", "say": "베트남에서 살고 싶어요", "expect": false}
+{"id": "ko.speak.l_from", "say": "제 고향은 부산이에요", "expect": false}
+{"id": "ko.speak.l_from", "say": "베트남에서 안 왔습니다", "expect": false}
+{"id": "ko.speak.l_from", "say": "베트남에서 산 옷이에요", "expect": false}
+{"id": "ko.speak.l_from", "say": "저는 몽골에서 왔어요", "expect": false}
+{"id": "ko.speak.l_from", "say": "베트남에서 온 친구를 만났어요", "expect": false}
+{"id": "ko.speak.l_from", "say": "베트남 사람 아니에요", "expect": false}
+{"id": "ko.speak.cp4_vietnamese", "say": "저는 베트남 출신이에요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남에서 온 근로자예요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "네, 베트남에서 온 사람이에요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "저는 베트남 하띤에서 왔어요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남이 고향이에요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "제 고향은 베트남입니다", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "저는 베트남 나짱 사람이에요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "네, 저는 베트남 사람인데요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남 하노이에서 온 사람이에요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "저는 베트남에서 왔는데요", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남 출신입니다", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남에서 온 남입니다", "expect": true}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남 출신이 아니에요", "expect": false}
+{"id": "ko.speak.cp4_vietnamese", "say": "저는 태국 사람이에요", "expect": false}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남 친구가 있어요", "expect": false}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남에 살고 싶어요", "expect": false}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남에서 온 사람이 아니에요", "expect": false}
+{"id": "ko.speak.cp4_vietnamese", "say": "저는 베트남에 여행 갔어요", "expect": false}
+{"id": "ko.speak.cp4_vietnamese", "say": "베트남 사람을 만났어요", "expect": false}
+{"id": "ko.speak.l_age", "say": "저는 올해 스물다섯이에요", "expect": true}
+{"id": "ko.speak.l_age", "say": "만 스물다섯 살이에요", "expect": true}
+{"id": "ko.speak.l_age", "say": "스물다섯이요", "expect": true}
+{"id": "ko.speak.l_age", "say": "저는 25세예요", "expect": true}
+{"id": "ko.speak.l_age", "say": "저는 스물여섯 살이에요", "expect": false}
+{"id": "ko.speak.l_age", "say": "스물다섯 살이 아닙니다", "expect": false}
+{"id": "ko.speak.l_age", "say": "다섯 살이에요", "expect": false}
+{"id": "ko.speak.n_box", "say": "상자가 커요. 무거워요", "expect": true}
+{"id": "ko.speak.n_box", "say": "이 상자 정말 크네요", "expect": true}
+{"id": "ko.speak.n_box", "say": "네, 큰 상자예요", "expect": true}
+{"id": "ko.speak.n_box", "say": "상자가 무거워요", "expect": false}
+{"id": "ko.speak.n_box", "say": "이 상자는 작습니다", "expect": false}
+{"id": "ko.speak.n_box", "say": "큰 가방이에요", "expect": false}
+{"id": "ko.speak.n_car", "say": "이 차가 비싸요", "expect": true}
+{"id": "ko.speak.n_car", "say": "이 자동차는 정말 비싸요", "expect": true}
+{"id": "ko.speak.n_car", "say": "비싼 차네요", "expect": true}
+{"id": "ko.speak.n_car", "say": "차가 안 비싸요", "expect": false}
+{"id": "ko.speak.n_car", "say": "이 차는 싸요", "expect": false}
+{"id": "ko.speak.n_car", "say": "가방이 비싸요", "expect": false}
+{"id": "ko.speak.n_cat", "say": "이 고양이가 작아요", "expect": true}
+{"id": "ko.speak.n_cat", "say": "이것은 작은 고양이예요", "expect": true}
+{"id": "ko.speak.n_cat", "say": "고양이가 정말 작네요", "expect": true}
+{"id": "ko.speak.n_cat", "say": "이 고양이는 커요", "expect": false}
+{"id": "ko.speak.n_cat", "say": "고양이가 안 작습니다", "expect": false}
+{"id": "ko.speak.n_cat", "say": "작은 개예요", "expect": false}
+{"id": "ko.speak.cp4_desc_dog", "say": "이 개가 커요", "expect": true}
+{"id": "ko.speak.cp4_desc_dog", "say": "아주 큰 개네요", "expect": true}
+{"id": "ko.speak.cp4_desc_dog", "say": "강아지가 크네요", "expect": true}
+{"id": "ko.speak.cp4_desc_dog", "say": "이 개는 작아요", "expect": false}
+{"id": "ko.speak.cp4_desc_dog", "say": "큰 고양이예요", "expect": false}
+{"id": "ko.speak.cp4_desc_dog", "say": "개가 안 큽니다", "expect": false}
+{"id": "ko.speak.cp4_desc_room", "say": "이 방이 작아요", "expect": true}
+{"id": "ko.speak.cp4_desc_room", "say": "방이 조금 작아요", "expect": true}
+{"id": "ko.speak.cp4_desc_room", "say": "이 방은 좁아요", "expect": true}
+{"id": "ko.speak.cp4_desc_room", "say": "이 방은 커요", "expect": false}
+{"id": "ko.speak.cp4_desc_room", "say": "큰 방이에요", "expect": false}
+{"id": "ko.speak.cp4_desc_room", "say": "방이 안 좁아요", "expect": false}
+{"id": "ko.speak.cp4_desc_bike", "say": "이 자전거가 싸요", "expect": true}
+{"id": "ko.speak.cp4_desc_bike", "say": "이 자전거 싸요", "expect": true}
+{"id": "ko.speak.cp4_desc_bike", "say": "이 자전거는 아주 쌉니다", "expect": true}
+{"id": "ko.speak.cp4_desc_bike", "say": "이 자전거가 비쌉니다", "expect": false}
+{"id": "ko.speak.cp4_desc_bike", "say": "이 자전거는 안 싸요", "expect": false}
+{"id": "ko.speak.cp4_desc_bike", "say": "이 신발은 싸요", "expect": false}
+{"id": "ko.speak.cp4_desc_bag", "say": "이 가방이 비싸요", "expect": true}
+{"id": "ko.speak.cp4_desc_bag", "say": "이 가방 진짜 비싸요", "expect": true}
+{"id": "ko.speak.cp4_desc_bag", "say": "가방이 조금 비싸요", "expect": true}
+{"id": "ko.speak.cp4_desc_bag", "say": "이 가방은 쌉니다", "expect": false}
+{"id": "ko.speak.cp4_desc_bag", "say": "비싼 신발이에요", "expect": false}
+{"id": "ko.speak.cp4_desc_bag", "say": "가방이 안 비쌉니다", "expect": false}
+{"id": "ko.speak.pl_big_car", "say": "이 차가 커요", "expect": true}
+{"id": "ko.speak.pl_big_car", "say": "이 자동차는 아주 큽니다", "expect": true}
+{"id": "ko.speak.pl_big_car", "say": "정말 큰 차네요", "expect": true}
+{"id": "ko.speak.pl_big_car", "say": "이 차는 작아요", "expect": false}
+{"id": "ko.speak.pl_big_car", "say": "큰 개예요", "expect": false}
+{"id": "ko.speak.pl_big_car", "say": "차가 비싸요", "expect": false}
+{"id": "ko.speak.n_tomorrow", "say": "내일은 친구를 만날 거예요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구를 만나고 싶어요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구 만나러 갈 거예요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구를 만나겠습니다", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일은 친구들하고 만날 거예요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "저 내일 친구 만나요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구랑 만나려고 해요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구를 만날 수 없어요", "expect": false}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구에게 전화할 거예요", "expect": false}
+{"id": "ko.speak.n_tomorrow", "say": "다음 주에 친구를 만날 거예요", "expect": false}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구를 안 만나요", "expect": false}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구를 만나고 싶지 않아요", "expect": false}
+{"id": "ko.speak.n_tomorrow", "say": "친구를 어제 만났어요", "expect": false}
+{"id": "ko.speak.k_sorry", "say": "늦었습니다. 정말 죄송합니다", "expect": true}
+{"id": "ko.speak.k_sorry", "say": "반장님, 죄송해요. 버스가 늦었어요", "expect": true}
+{"id": "ko.speak.k_sorry", "say": "죄송합니다. 다음에는 일찍 오겠습니다", "expect": true}
+{"id": "ko.speak.k_sorry", "say": "늦었습니다", "expect": false}
+{"id": "ko.speak.k_sorry", "say": "괜찮습니다", "expect": false}
+{"id": "ko.speak.k_sorry", "say": "버스가 늦었어요", "expect": false}
+{"id": "ko.speak.cp4_job", "say": "저는 회사에서 일하고 있습니다", "expect": true}
+{"id": "ko.speak.cp4_job", "say": "회사 다니고 있어요", "expect": true}
+{"id": "ko.speak.cp4_job", "say": "저는 회사 직원인데요", "expect": true}
+{"id": "ko.speak.cp4_job", "say": "회사에 가기 싫어요", "expect": false}
+{"id": "ko.speak.cp4_job", "say": "회사원이 되고 싶어요", "expect": false}

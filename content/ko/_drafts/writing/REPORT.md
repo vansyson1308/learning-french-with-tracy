@@ -1,6 +1,6 @@
 # writing — ingest report (ko-vi)
 
-Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 37
+Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -47,43 +47,7 @@ Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 37
 
 ## Validator errors (fix these records and ingest again)
 
-- writing: ko-vi:uo-l1-e6: rubric does not mirror task ko.write.o_home
-- writing: ko-vi:uo-l2-e7: rubric does not mirror task ko.write.o_family
-- writing: ko-vi:uo-l3-e8: rubric does not mirror task ko.write.o_all
-- writing: ko-vi:uo-l3-e9: rubric does not mirror task ko.write.o_open
-- writing: ko-vi:up-l1-e8: instruction does not mirror task ko.write.p_link
-- writing: ko-vi:up-l1-e8: rubric does not mirror task ko.write.p_link
-- writing: ko-vi:up-l2-e7: rubric does not mirror task ko.write.p_who
-- writing: ko-vi:up-l3-e6: rubric does not mirror task ko.write.p_open
-- writing: ko-vi:uq-l0-e8: rubric does not mirror task ko.write.q_sick
-- writing: ko-vi:uq-l1-e7: instruction does not mirror task ko.write.q_late
-- writing: ko-vi:uq-l1-e7: rubric does not mirror task ko.write.q_late
-- writing: ko-vi:uq-l2-e6: rubric does not mirror task ko.write.q_reply
-- writing: ko-vi:uq-l3-e7: rubric does not mirror task ko.write.q_open
-- writing: ko-vi:ur-l0-e8: rubric does not mirror task ko.write.r_form_center
-- writing: ko-vi:ur-l2-e7: rubric does not mirror task ko.write.r_form_clinic
-- writing: ko-vi:ur-l3-e6: rubric does not mirror task ko.write.r_note
-- writing: ko-vi:ur-l3-e7: rubric does not mirror task ko.write.r_open
-- writing: ko-cpx-s5-profile_hoa: instruction does not mirror task ko.write.cp5_profile_hoa
-- writing: ko-cpx-s5-profile_hoa: rubric does not mirror task ko.write.cp5_profile_hoa
-- writing: ko-cpx-s5-profile_mai: rubric does not mirror task ko.write.cp5_profile_mai
-- writing: ko-cpx-s5-profile_tuan: rubric does not mirror task ko.write.cp5_profile_tuan
-- writing: ko-cpx-s5-profile_hung: rubric does not mirror task ko.write.cp5_profile_hung
-- writing: ko-cpx-s5-sister: rubric does not mirror task ko.write.cp5_sister
-- writing: ko-cpx-s5-room: rubric does not mirror task ko.write.cp5_room
-- writing: ko-cpx-s5-note_movie: rubric does not mirror task ko.write.cp5_note_movie
-- writing: ko-cpx-s5-note_sick: rubric does not mirror task ko.write.cp5_note_sick
-- writing: ko-cpx-s5-note_late: instruction does not mirror task ko.write.cp5_note_late
-- writing: ko-cpx-s5-note_late: rubric does not mirror task ko.write.cp5_note_late
-- writing: ko-cpx-s5-mail_shift: rubric does not mirror task ko.write.cp5_mail_shift
-- writing: ko-cpx-s5-form_center: rubric does not mirror task ko.write.cp5_form_center
-- writing: ko-cpx-s5-form_clinic: rubric does not mirror task ko.write.cp5_form_clinic
-- writing: ko-cpx-s5-form_work: rubric does not mirror task ko.write.cp5_form_work
-- writing: ko-cpx-s5-form_bank: rubric does not mirror task ko.write.cp5_form_bank
-- writing: ko-cpx-cap-write_station: rubric does not mirror task ko.write.a1cap_note_station
-- writing: ko-cpx-cap-write_bus: rubric does not mirror task ko.write.a1cap_note_bus
-- writing: ko-cpx-cap-write_home: rubric does not mirror task ko.write.a1cap_note_home
-- writing: ko-cpx-cap-write_absent: rubric does not mirror task ko.write.a1cap_mail_absent
+- none
 
 ## Written
 

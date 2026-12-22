@@ -303,7 +303,7 @@ S.append(story("a12a_farm_summer_heat", "A1-2", "여름 농장",
   ("N", "사장님은 시원한 음료수를 줬어요.", "Cô chủ cho mọi người đồ uống mát."),
   ("N", "오후 늦게 다시 일했어요.", "Chiều muộn họ lại làm tiếp."),
   ("B", "오늘도 덥지만 괜찮아요.", "Hôm nay vẫn nóng nhưng cháu ổn ạ."),
-  ("A", "좋아요. 건강이 제일 중요해요.", "Tốt lắm. Sức khỏe là quan trọng nhất.")],
+  ("A", "좋아요. 건강이 제일 중요해요.", "Tốt lắm. Sức khoẻ là quan trọng nhất.")],
  [Q("Hôm đầu tiên, Cường đã không làm gì?", ["Đội mũ và uống đủ nước", "Mang găng tay", "Mặc áo ấm"]),
   Q("Cô chủ bảo Cường ngồi nghỉ ở đâu?", ["Dưới gốc cây", "Trong ký túc xá", "Trong xe ô tô"]),
   Q("Vì sao cô chủ cho bắt đầu làm từ sáng sớm và nghỉ ban ngày?", ["Vì ban ngày mùa hè quá nóng, dễ bị mệt", "Vì ban ngày phải đi chợ bán rau", "Vì buổi sáng có nhiều khách đến"], "infer")]))

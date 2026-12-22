@@ -233,8 +233,8 @@ itself.
     added, many with a note because Unihan 17.0.0 lists only a Nôm reading for basic
     characters. They were checked against Unihan, not by a Vietnamese teacher of Korean.
   - **graded answers**: writing is judged by its ideas, so a small particle or copula slip can
-    pass (마이이에요), and six writing tasks about oneself still accept a sentence about a friend
-    (제 친구는 …). Rare renderings of a typed answer may still be refused; 2,900+ reviewed
+    pass (마이이에요), and in speech a right phrase followed by a denial of something else can pass
+    (비빔밥 두 개 안 먹어요). Rare renderings of a right answer may still be refused; 4,000+ reviewed
     answers, right and wrong, are graded by the real engines in the tests;
   - **word lookup, 새**: "new" shows the lexeme "con chim" (bird), and false-friend notes of
     Hán-Việt entries are not shown in the app yet (P5h).
@@ -445,6 +445,13 @@ itself.
 ## Review schedule made visible (P5a, 2026-12-22)
 - Estimated recall, "Word memory" and the seven-day forecast come from the scheduler's model of single words. They were not checked against what learners remember outside the app, and they say nothing about a language level.
 - A schedule fitted to the learner needs 400 reviews made a day or more after the one before. It is kept only when it predicts the latest reviews better than the default; for many learners it will not, and the app then says that it keeps the default.
+- A review with four choices can be right by guessing, and the scheduler has no term for that: estimates of recall run a little high, and a fit can only move the schedule within about twice the default gaps.
 - On the web tier the fit reads the whole review log from one JSON document; on a phone it reads it from SQLite.
 - There are no reminders. The evidence allows only a time the learner sets (E40), and that needs a notification library and an Android permission: the owner decides (`plan/OWNER-FINAL-CHECKLIST.md`).
 - The daily goal is counted in XP (about one point an answered item), not in minutes.
+
+## Language bridge (P5h, 2026-12-22)
+- The word links (Hán-Việt, and English for the European courses) were written and reviewed by AI only; an independent audit of 220 links found 2 with a serious error (0.9 %).
+- The app does not say that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`).
+- A "Giữ ấm" review runs in the other course. If the app is closed in the middle, it opens in that course.
+- No bridge for Portuguese until its course for Vietnamese speakers ships.

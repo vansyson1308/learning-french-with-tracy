@@ -6,9 +6,9 @@ the dormitory, shopping and transport.
 # R1: two short sentences -> the topic (Vietnamese).
 R1 = [
  ("오늘은 하늘이 흐려요. 오후에는 비가 많이 올 거예요.", "Thời tiết", ["Sở thích", "Gia đình", "Mua sắm"]),
- ("저는 사진을 좋아해요. 휴일에는 공원에서 사진을 찍어요.", "Sở thích", ["Thời tiết", "Sức khỏe", "Công việc"]),
- ("목이 아파요. 그리고 기침도 많이 나요.", "Sức khỏe", ["Thời tiết", "Quê hương", "Giá cả"]),
- ("제 친구는 하노이에서 왔어요. 지금은 서울에 살아요.", "Bạn bè", ["Sức khỏe", "Món ăn", "Giá cả"]),
+ ("저는 사진을 좋아해요. 휴일에는 공원에서 사진을 찍어요.", "Sở thích", ["Thời tiết", "Sức khoẻ", "Công việc"]),
+ ("목이 아파요. 그리고 기침도 많이 나요.", "Sức khoẻ", ["Thời tiết", "Quê hương", "Giá cả"]),
+ ("제 친구는 하노이에서 왔어요. 지금은 서울에 살아요.", "Bạn bè", ["Sức khoẻ", "Món ăn", "Giá cả"]),
 ]
 
 # R2: one gap "(   )" -> the right word or form; the wrong options are never a second right answer.
@@ -38,7 +38,7 @@ R3 = [
   "Min-su hẹn gặp Lan ở đâu?", "Trước nhà ga", ["Trên núi", "Trước bưu điện", "Ở nhà Min-su"]),
  ("message", "문자",
   ["흐엉 씨, 내일 오후 세 시에 치과에 오세요.", "신분증을 꼭 가져오세요.", "치과"],
-  "Hương cần mang theo gì?", "Giấy tờ tùy thân", ["Đơn thuốc", "Sổ tài khoản", "Tiền mặt"]),
+  "Hương cần mang theo gì?", "Giấy tờ tuỳ thân", ["Đơn thuốc", "Sổ tài khoản", "Tiền mặt"]),
  ("notice", "은행",
   ["평일 오전 아홉 시부터 오후 네 시까지", "송금 수수료: 5,000원", "환전은 삼 층에서 하세요."],
   "Muốn đổi tiền thì phải lên tầng mấy?", "Tầng 3", ["Tầng 1", "Tầng 2", "Tầng 4"]),

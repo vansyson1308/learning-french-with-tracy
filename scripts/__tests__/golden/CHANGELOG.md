@@ -1621,3 +1621,125 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/bridge/ja.json
 - compile: changed  src/content/bridge/ko.json
 - compile: changed  src/content/bridge/zh.json
+## 2026-12-22 — P4e ko-vi: speech items and scenarios after the second review pass
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/reception/ko-listening.json
+- compile: changed  src/content/speech/ko-speech-items.json
+
+## 2026-12-22 — ko-vi independent audit: fixes of its findings
+
+- compile: changed  content/reports/ko/lexicon-quality.json
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/exam/ko-exam-tracks.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/ko-en-index.json
+- compile: changed  src/content/lexicon/ko-en-web-fallback.json
+- compile: changed  src/content/lexicon/ko-index.json
+- compile: changed  src/content/lexicon/ko-web-fallback.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/stories/ko-stories.json
+- compile: changed  src/content/writing/ko-writing.json
+- compile: new      lexicon-db:ko-en:ko-en-lexicon-v3-02ef3066750d9ea1.db
+- compile: new      lexicon-db:ko:ko-lexicon-v3-a57be6c9dc92ce0d.db
+- compile: missing  lexicon-db:ko-en:ko-en-lexicon-v3-35f4fac7dbfb88d0.db
+- compile: missing  lexicon-db:ko:ko-lexicon-v3-bfee78548e9183f0.db
+
+## 2026-12-22 — ko: recheck of fixes, list B
+
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/stories/ko-stories.json
+
+## 2026-12-22 — ko-vi: the 38 findings of the recheck of fix list A (spoken concepts as runs, colleagues in the other-person filter, refusedConcepts)
+
+- compile: changed  content/hanviet/REVIEW.md
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/hanviet/ko.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — ko-vi: recheck of fix list A
+
+- compile: changed  src/content/interaction/ko-scenarios.json
+
+## 2026-12-22 — ko-vi second recheck (refix-c): 31 findings on spoken, scenario and writing answers; WritingSlot.refused
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — ko: second-to-last answer-key recheck (refix-d), 16 findings
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — ko: answer-key recheck refix-d, the two interview answers kept apart
+
+- no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — ko: answer-key recheck refix-d, the two interview answers kept apart
+
+- compile: changed  src/content/interaction/ko-scenarios.json
+
+## 2026-12-22 — bridge: merge of the final ko-vi course
+
+- compile: changed  content/hanviet/REVIEW.md
+- compile: changed  content/reports/de/lexicon-quality.json
+- compile: changed  content/reports/es/lexicon-quality.json
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/hanviet/ja.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/de-en-index.json
+- compile: changed  src/content/lexicon/de-en-web-fallback.json
+- compile: changed  src/content/lexicon/de-index.json
+- compile: changed  src/content/lexicon/de-web-fallback.json
+- compile: changed  src/content/lexicon/es-en-index.json
+- compile: changed  src/content/lexicon/es-en-web-fallback.json
+- compile: changed  src/content/lexicon/es-index.json
+- compile: changed  src/content/lexicon/es-web-fallback.json
+- compile: changed  src/content/writing/de-writing.json
+- compile: new      src/content/bridge/de.json
+- compile: new      src/content/bridge/es.json
+- compile: new      src/content/bridge/fr.json
+- compile: new      src/content/bridge/it.json
+- compile: new      src/content/bridge/ja.json
+- compile: new      src/content/bridge/ko.json
+- compile: new      src/content/bridge/zh.json
+- compile: new      lexicon-db:de-en:de-en-lexicon-v3-89e422f5d0e35462.db
+- compile: new      lexicon-db:de:de-lexicon-v3-e6005bd47764396d.db
+- compile: new      lexicon-db:es-en:es-en-lexicon-v3-022d50e94512d6fd.db
+- compile: new      lexicon-db:es:es-lexicon-v3-a971e19f3e6cb31c.db
+- compile: missing  lexicon-db:de-en:de-en-lexicon-v3-c8515df28bdf3c65.db
+- compile: missing  lexicon-db:de:de-lexicon-v3-1151654113acceb4.db
+- compile: missing  lexicon-db:es-en:es-en-lexicon-v3-331e4292c6bb6e25.db
+- compile: missing  lexicon-db:es:es-lexicon-v3-5fde8895e73ea664.db
+
+## 2026-12-22 — memory: merge of ko-vi and the bridge; default scheduling unchanged
+
+- no golden changed (manifest and snapshots identical)
