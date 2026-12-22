@@ -1,0 +1,79 @@
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구들이랑 만나요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구들이랑 만날 거예요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일 제 친구들이랑 만나요", "expect": true}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구들이 한국에 와요", "expect": false}
+{"id": "ko.speak.n_tomorrow", "say": "내일 친구가 선생님을 만나요", "expect": false}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하세요. 병원에 가요. 다음 주 목요일에 쉬어도 돼요?", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하세요. 병원에 가야 해요. 다음 주 목요일에 하루 쉬고 싶어요.", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하세요. 목요일에 병원에 가요. 금요일에 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하세요. 목요일에 병원에 가요. 목요일에 쉬고 금요일에 일할게요.", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하세요. 목요일에 병원에 가요. 목요일에 쉬고 금요일에 출근하겠습니다.", "expect": true}
+{"id": "ko.write.a1cap_mail_absent", "text": "안녕하세요. 목요일에 병원에 가요. 목요일에 일하고 금요일에 쉴게요.", "expect": false}
+{"id": "ko.scenario.call_sick/l1", "say": "감기에 걸렸어요. 오늘 쉬고 월요일에 출근할게요", "expect": "sick"}
+{"id": "ko.scenario.call_sick/l1", "say": "오늘 쉬고 모레 갈게요. 몸이 아파요", "expect": "sick"}
+{"id": "ko.write.cp5_note_sick", "text": "안녕하세요. 감기에 걸렸어요. 오늘 쉬고 월요일에 출근할게요.", "expect": true}
+{"id": "ko.write.q_sick", "text": "안녕하세요. 몸이 아파서 오늘 쉬고 토요일에 일할게요.", "expect": true}
+{"id": "ko.scenario.call_sick/l1", "say": "아파요. 오늘 일하고 내일 쉬고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "내일 몸이 아파서 쉬고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "몸이 아파요. 내일 집에서 쉬고 싶어요", "expect": "no match"}
+{"id": "ko.scenario.call_sick/l1", "say": "내일 몸이 아파서 못 가요", "expect": "no match"}
+{"id": "ko.write.cp5_note_sick", "text": "안녕하세요. 감기에 걸렸어요. 내일 집에서 쉬고 싶어요.", "expect": false}
+{"id": "ko.write.q_sick", "text": "안녕하세요. 몸이 아파요. 내일 집에서 쉬어도 돼요?", "expect": false}
+{"id": "ko.scenario.call_sick/l1", "say": "내일은 갈 수 있어요. 오늘은 아파서 못 가요", "expect": "cannot_come"}
+{"id": "ko.scenario.call_sick/l1", "say": "아파서 오늘하고 내일 쉬고 싶어요", "expect": "sick_today"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행 근처에 화장실 있어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "은행 근처 식당이 어디예요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역 근처에 은행 있어요", "expect": "no match"}
+{"id": "ko.scenario.ask_station/l0", "say": "역에 화장실이 어디 있어요", "expect": "no match"}
+{"id": "ko.scenario.subway_transfer/l0", "say": "시청 근처에 은행 있어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_way_bank/l0", "say": "이 근처에 은행 있어요", "expect": "ask_way"}
+{"id": "ko.scenario.ask_station/l0", "say": "근처에 지하철역 있어요", "expect": "ask_way"}
+{"id": "ko.speak.l_work", "say": "저는 공장에서 여덟 시부터 다섯 시까지 일해요", "expect": true}
+{"id": "ko.speak.l_work", "say": "공장에서 일 년째 일하고 있어요", "expect": true}
+{"id": "ko.speak.cp4_work_store", "say": "편의점에서 주말마다 일해요", "expect": true}
+{"id": "ko.scenario.a1cap_neighbor/l1", "say": "공장에서 여덟 시부터 일해요", "expect": "give_work"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "say": "배가 이틀 전부터 아파요", "expect": "symptom"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "say": "기침이 삼 일 전부터 나요", "expect": "symptom"}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남에서 왔어요. 공장에서 아침 아홉 시부터 저녁 여섯 시까지 일해요.", "expect": true}
+{"id": "ko.write.cp5_profile_hoa", "text": "저는 호아예요. 스물네 살이에요. 수원에 2년 동안 살고 있어요.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이에요. 베트남에서 왔어요. 편의점에서 저녁 여섯 시부터 일해요.", "expect": true}
+{"id": "ko.speak.l_work", "say": "공장에서 일 안 해요", "expect": false}
+{"id": "ko.scenario.a1cap_friend_plan/l1", "say": "세 시간 만나요", "expect": "no match"}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남에서 왔어요. 공장에서 옷을 만들어요.", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이에요. 베트남에서 왔어요. 편의점에서 일하는 직원이에요.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남에서 왔어요. 공장에서 옷을 사요.", "expect": false}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남에서 혼자 왔어요. 공장에서 일해요.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남에서 2년 전에 왔어요. 공장에서 일해요.", "expect": true}
+{"id": "ko.write.cp5_profile_tuan", "text": "저는 뚜언이에요. 베트남에서 안 왔어요. 공장에서 일해요.", "expect": false}
+{"id": "ko.write.o_all", "text": "저는 란이에요. 스물여덟 살이고, 지금 수원에서 남자 친구랑 살아요.", "expect": true}
+{"id": "ko.write.cp5_profile_mai", "text": "저는 마이예요. 스물두 살이에요. 안산에 친한 친구하고 살아요.", "expect": true}
+{"id": "ko.speak.l_work", "say": "공장에서 반장님하고 일해요", "expect": true}
+{"id": "ko.write.cp5_profile_hung", "text": "저는 훙이에요. 베트남에서 왔어요. 편의점에서 사장님하고 일해요.", "expect": true}
+{"id": "ko.write.o_all", "text": "저는 란이에요. 스물여덟 살이에요. 남편은 수원에 살아요.", "expect": false}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 할 수 있어요. 지금 배우고 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 해요. 열심히 공부하고 있어요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 할 수 있지만 어려워요", "expect": "little"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "영어를 조금 해요", "expect": "no match"}
+{"id": "ko.scenario.cp6_interview/l1", "say": "조금 아파요", "expect": "no match"}
+{"id": "ko.speak.l_like", "say": "저는 축구 되게 좋아해요", "expect": true}
+{"id": "ko.speak.n_box", "say": "이 상자는 되게 커요", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악을 되게 좋아해요.", "expect": true}
+{"id": "ko.write.cp5_like_music", "text": "저는 음악을 무척 좋아합니다.", "expect": true}
+{"id": "ko.speak.l_like", "say": "저는 축구를 별로 안 좋아해요", "expect": false}
+{"id": "ko.write.cp5_mail_shift", "text": "안녕하세요. 토요일에 일하고 일요일에 쉬어도 돼요?", "expect": false}
+{"id": "ko.write.cp5_mail_shift", "text": "안녕하세요. 다음 주 토요일에 하루 쉬어도 될까요?", "expect": true}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "티셔츠 두 장 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷을 만 원에 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷하고 모자하고 신발을 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "바지하고 셔츠를 샀어요", "expect": "what"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷 가게에서 신발을 샀어요", "expect": "no match"}
+{"id": "ko.scenario.cp6_weekend/l1", "say": "옷은 비싸서 신발을 샀어요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "두 명이고 아이도 한 명 있어요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "아이 한 명하고 어른 두 명이에요", "expect": "no match"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "두 명 앉을 자리 있어요", "expect": "two_people"}
+{"id": "ko.scenario.restaurant_order/l0", "say": "두 명이고 한 명은 조금 늦게 와요", "expect": "two_people"}
+{"id": "ko.speak.k_leave_first", "say": "저 이제 갈게요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "저는 이제 퇴근하겠습니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "저 가보겠습니다", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "이제 집에 갈게요. 수고하세요", "expect": true}
+{"id": "ko.speak.k_leave_first", "say": "회사에 갈게요. 수고하세요", "expect": false}

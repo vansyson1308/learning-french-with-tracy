@@ -123,6 +123,13 @@ CARD = "|".join([join("카드로", say("하다|계산하다|결제하다|내다|
 WHERE = "|".join(["어디예요|어디 있어요|어디에 있어요|어디입니까|어디 있습니까|어디에 있습니까|어디인가요|어디 있나요|어디에 있나요|어디죠|어디인지|어디에 있는지|어디쯤"])
 
 
+def elsewhere(place):
+    """Refused beside way(): another thing at or near the place (은행 근처에 화장실 있어요?). Another stop may be where one
+    sets out from (은행에 역에서 어떻게 가요), so it is refused only behind 근처."""
+    things = "화장실|식당|편의점|약국|병원|카페|마트|시장|호텔"
+    return "|".join([join(place, "근처|근처에|근처에 있는|에|에서|에 있는|안에|앞에|옆에", things), join(place, "근처|근처에|근처에 있는", "은행|역|지하철역|버스 정류장")])
+
+
 def way(place, *more):
     """Asking where a place is or how to get there. The place is where one goes: 역에서 화장실이 어디예요 asks for the toilet,
     시청에서 역에 어떻게 가요 goes the other way."""
@@ -131,8 +138,8 @@ def way(place, *more):
         c = ends_in_consonant(p)
         ro = p + ("으로" if c and not p.endswith("울") else "로")
         goal += [f"{p}에", f"{p}까지", ro]
-        to += [p + ("이" if c else "가"), p + ("은" if c else "는"), p + ("을" if c else "를"), f"{p}도", *(f"{p} {x}" for x in ("어디", "어떻게", "가는", "가려면", "가려고", "가고", "찾고", "근처", "위치"))]
+        to += [p + ("이" if c else "가"), p + ("은" if c else "는"), p + ("을" if c else "를"), f"{p}도", *(f"{p} {x}" for x in ("어디", "어떻게", "가는", "가려면", "가려고", "가고", "찾고", "위치"))]
     # without a particle: 이 근처에 은행 있어요?
-    here = join("근처에|근처|주변에|여기", place, "있어요|있습니까|있나요|있을까요|없어요|없나요")
-    return G("|".join([*to, *goal, here, join("근처에", place)]), "|".join([WHERE, here, join("어떻게", "|".join(goal), say("가다", "now? can? must? if")), "근처|어느 쪽|어떻게 가는지|어떻게 해요|어떻게 합니까|어떻게 해야 돼요|어떻게 해야 해요|어떻게 해야 합니까|길 좀|길을 알려 주세요|길을 가르쳐 주세요",
+    here = join("근처에|근처|주변에|여기", place, "있어요|있습니까|있나요|있을까요|없어요|없나요") + "|" + join(place, "이 근처에|이 주변에|여기 근처에", "있어요|있습니까|있나요|있을까요")
+    return G("|".join([*to, *goal, here, join("근처에", place)]), "|".join([WHERE, here, join("어떻게", "|".join(goal), say("가다", "now? can? must? if")), "어느 쪽|어떻게 가는지|어떻게 해요|어떻게 합니까|어떻게 해야 돼요|어떻게 해야 해요|어떻게 해야 합니까|길 좀|길을 알려 주세요|길을 가르쳐 주세요",
                               join("어떻게", say("가다", "now? can? must? if")), say("가다", "want try"), say("찾다", "now on"), *more]))

@@ -18,7 +18,7 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ko_lesson_refs import REFS  # noqa: E402
 from ko_layers import DRAFTS, INDEX, check, check_vi, clip, read_jsonl, report, write_jsonl  # noqa: E402
-from ko_spoken import _NAMES, CARD, FACTORY, GLAD, THANKS, VIETNAM, WORK, G, ask_be, ask_for, be, join, name, say, way, works_at, yes  # noqa: E402
+from ko_spoken import _NAMES, CARD, elsewhere, FACTORY, GLAD, THANKS, VIETNAM, WORK, G, ask_be, ask_for, be, join, name, say, way, works_at, yes  # noqa: E402
 from ko_text import _bare, variants as fair  # noqa: E402
 
 CONV, PRAC = "ko.obj.interaction.everyday_conversation", "ko.obj.interaction.practical_needs"
@@ -26,9 +26,9 @@ CONV, PRAC = "ko.obj.interaction.everyday_conversation", "ko.obj.interaction.pra
 
 FREE = join("시간", "있어요|있습니다|돼요|됩니다|많아요|괜찮아요") + "|있어요|있습니다|돼요|됩니다|괜찮아요|괜찮습니다|좋아요|좋습니다|한가해요|한가합니다|쉬어요|쉽니다|만나요"
 OTHER_SUNDAY = join("다음|다음 주", "일요일") + "|일요일 바빠요|일요일 바쁩니다|일요일에 바빠요|일요일에는 바빠요|일요일에 일해요|일요일에도 일해요|일요일에는 일해요|일요일에 일이 있어요|일요일에 약속이 있어요"
-CLOTHES = "옷|바지|치마|티셔츠"
+CLOTHES = "옷|바지|치마|티셔츠|셔츠|청바지|원피스|코트"
 BOUGHT = "샀어요|샀습니다|샀는데|샀는데요|샀고"
-OTHER_THINGS = "신발|가방|과일|양말|모자|바지|치마|티셔츠|화장품|책|음식|운동화|선물|빵|고기"
+OTHER_THINGS = "신발|가방|과일|양말|모자|바지|치마|티셔츠|셔츠|화장품|책|음식|운동화|선물|빵|고기"
 OFF = say("쉬다", "shall want can can? may? must will if")
 LEAVE = say("휴가~ 쓰다|휴가~ 내다|연차~ 쓰다|연차~ 내다", "shall want may? can? will must")
 NOT_COME = "못 가요|못 갑니다|못 가겠어요|못 가겠습니다|못 갈|못 나가요|못 나갑니다"
@@ -46,6 +46,8 @@ PIECES = [f"비빔밥 주세요. {n}" for n in ("두 개요", "두 개 주세요
 # id, family, objective, title, goal, steps [(partner, rephrase, learner prompt, intent, variants, concepts, more)], end, miss
 # more (optional): [(intent, variants, concepts[, refused runs of its own | None])], other right answers judged on their own. An answer with a negation in
 # it (안 바빠요) switches the grader's negation check off for its whole intent, so it never shares one with 괜찮아요.
+# A little of something that is not Korean.
+OTHER_LITTLE = "|".join(f"{x} {y}" for x in ("영어", "베트남어", "베트남말", "중국어", "일본어", "러시아어", "프랑스어", "태국어", "음식", "요리", "운동", "수영", "일") for y in ("조금", "좀"))
 TEACHING = [
  ("store_bag", "transaction", PRAC, "Ở cửa hàng tiện lợi", "Nói bạn cần một cái túi, rồi nói bạn trả bằng thẻ.",
   [("어서 오세요. 봉투 필요하세요?", "봉투 드릴까요?", "Hãy nói bạn cần một cái túi.", "need_bag",
@@ -56,7 +58,7 @@ TEACHING = [
   "네, 감사합니다. 안녕히 가세요.", AGAIN),
  ("restaurant_order", "transaction", PRAC, "Gọi món ở quán ăn", "Nói bạn đi hai người, rồi gọi hai bát cơm trộn.",
   [("어서 오세요. 몇 분이세요?", "모두 몇 분이세요?", "Hãy nói bạn đi hai người.", "two_people", ["두 명이에요", "두 명이요", "두 명", "둘이에요", "두 사람이에요"],
-    G(join("두 명|두 사람|두 분", "이에요|입니다|이요|요|인데요|인데|이고|이고요|왔어요|왔습니다|이서 왔어요|이서 왔습니다|자리|앉을 수 있어요|앉을 수 있습니까|앉을 수 있을까요|들어갈 수 있어요|있어요|돼요|됩니까|될까요|가능해요|가능합니까|앉고 싶어요")
+    G(join("두 명|두 사람|두 분", "이에요|입니다|이요|요|인데요|인데|이고|이고요|왔어요|왔습니다|이서 왔어요|이서 왔습니다|자리|앉을 자리 있어요|앉을 자리 있습니까|앉을 자리 있나요|앉을 수 있어요|앉을 수 있습니까|앉을 수 있을까요|들어갈 수 있어요|있어요|돼요|됩니까|될까요|가능해요|가능합니까|앉고 싶어요")
       + "|둘이 왔어요|둘이 왔습니다|둘이서 왔어요|둘이서 왔습니다|둘인데|둘이에요|둘이요|둘입니다|이 인이요|이 인이에요|이 인입니다")),
    ("이쪽으로 앉으세요. 뭐 드릴까요?", "뭐 드시겠어요?", "Hãy gọi hai bát cơm trộn.", "order", ["비빔밥 두 개 주세요", "비빔밥 두 그릇 주세요", "비빔밥 둘 주세요", "비빔밥 두 개요", "비빔밥 두 개", *PIECES],
     G("|".join([join("비빔밥|비빔밥을|비빔밥으로|비빔밥만", "|좀", "두 개|두 그릇|둘|이 인분"), join("두 개|두 그릇", "비빔밥", "주세요|주십시오|부탁합니다|부탁해요")])))],
@@ -88,7 +90,7 @@ TEACHING = [
  ("call_sick", "information_exchange", CONV, "Gọi điện xin nghỉ ốm", "Gọi cho tổ trưởng: nói bạn là Nam, bạn bị ốm và hôm nay xin nghỉ.",
   [("여보세요?", "네, 여보세요.", "Hãy chào và nói bạn là Nam.", "give_name", ["반장님, 안녕하세요. 남이에요", "남이에요", "여보세요, 남이에요", "안녕하세요. 저는 남이에요", "남입니다"], NAM),
    ("남 씨, 무슨 일이에요?", "왜요?", "Hãy nói bạn bị ốm và hôm nay xin nghỉ.", "sick", ["몸이 아파요. 오늘 쉬고 싶어요", "아파요. 오늘 쉬어도 돼요?", "감기에 걸렸어요. 오늘 쉬고 싶어요"],
-    G(OFF + "|쉬어야 할|쉬어야겠어요|" + join("오늘|오늘은|오늘만|오늘 하루", "쉬고 내일") + "|" + LEAVE),
+    G(OFF + "|쉬어야 할|쉬어야겠어요|" + join("오늘|오늘은|오늘만|오늘 하루", "|".join(f"쉬고 {d}" for d in ("내일", "모레", "다음 주에", "다음 주부터", *(f"{d}요일{e}" for d in "월화수목금토일" for e in ("에", "부터"))))) + "|" + LEAVE),
     [("cannot_come", ["오늘 못 가요", "몸이 아파서 오늘 못 가요", "아파요. 오늘 못 가요", "오늘 일을 못 해요", "못 가요", "못 갑니다"],
       G("|".join([join("오늘|오늘은|회사에|회사|공장에|공장|일하러|출근하러|아파서|아파요|걸려서|나서|죄송합니다|죄송해요|저는", NOT_COME + "|" + say("가다", "cannot") + "|갈 수가 없어요"),
                   join("일|일을|출근|출근을|근무", "못 해요|못 합니다|못 하겠어요|못 하겠습니다|못 할"), say("일~하다|일~ 하다|출근~하다", "cannot")]))),
@@ -115,11 +117,11 @@ RESERVED = [
  ("cp6_interview", "information_exchange", CONV, "Phỏng vấn xin việc", "Trả lời hai câu hỏi trong buổi phỏng vấn.",
   [("안녕하세요. 이름이 어떻게 되세요?", "이름을 말해 주세요.", "Hãy chào và nói tên bạn: Nam.", "give_name", ["안녕하세요. 남입니다", "남이에요", "저는 남입니다", "안녕하세요. 저는 남이에요"], NAM),
    ("한국어 하세요?", "한국어 해요?", "Hãy nói bạn nói được một chút.", "little", ["조금 해요", "네, 조금 해요", "한국어를 조금 해요", "조금 할 수 있어요", "조금 배웠어요", "조금 공부했어요", "조금만 해요", *[f"{a} {b}" for a in ("조금", "조금만", "약간") for b in ("해요", "합니다", "할 수 있어요", "할 수 있습니다", "할 줄 알아요", "할 줄 압니다", "말할 수 있어요", "말할 수 있습니다", "알아요", "배웠어요")], "약간요", "조금요", "조금", "조금이요", "조금만요"],
-    G("|".join([join("한국어|한국어를|한국어는|한국말|한국말을|네|예|저는|아직|아주|하지만", "조금|좀|조금씩|조금만|약간"), join("아니요|아뇨|아니오", "조금|조금만|약간"), be("조금")]),
-      "|".join([say("하다|말하다", "now can on"), "할 줄 알아요|할 줄 압니다", say("알다", "now"), say("배우다|공부하다", "past on now"), be("조금")])),
+    G("|".join([join("한국어|한국어를|한국어는|한국말|한국말을|네|예|저는|아직|아주|하지만", "조금|좀|조금씩|조금만|약간"), join("아니요|아뇨|아니오", "조금|조금만|약간"), be("조금"), join("조금|조금만", "해요|합니다|할 수 있어요|할 수 있습니다|할 수 있지만|할 줄 알아요|할 줄 압니다")]),
+      "|".join([say("하다|말하다", "now can on"), "할 줄 알아요|할 줄 압니다|할 수 있지만|하지만", say("알다", "now"), say("배우다|공부하다", "past on now"), be("조금")])),
     # 못 in it: judged on its own (an answer with a negation switches the check off for its whole intent)
     [("little_only", ["잘 못해요. 조금 해요", "아직 잘 못해요. 조금 해요", "잘 못하지만 조금 해요"], G(join("|한국어|한국어를|한국말|한국말을", "조금밖에", "못해요|못합니다|몰라요|모릅니다") + "|"
-         + join("잘 못해요|잘 못합니다|잘 못하지만|못해요|못하지만|못하는데|잘 못하는데", "조금|조금만|조금은", "해요|합니다|할 수 있어요|할 수 있습니다|할 줄 알아요|말해요|알아요|배웠어요")))])],
+         + join("잘 못해요|잘 못합니다|잘 못하지만|못해요|못하지만|못하는데|잘 못하는데", "조금|조금만|조금은", "해요|합니다|할 수 있어요|할 수 있습니다|할 줄 알아요|말해요|알아요|배웠어요")), OTHER_LITTLE)])],
   "알겠습니다. 다음 주에 전화할게요.", "감사합니다."),
  ("cp6_store_pay", "transaction", PRAC, "Trả tiền ở cửa hàng tiện lợi", "Hỏi trả bằng thẻ được không, rồi nói bạn cần hoá đơn.",
   [("모두 팔천이백 원이에요.", "팔천이백 원이에요.", "Hãy hỏi trả bằng thẻ được không.", "card", ["카드로 계산해도 돼요?", "카드 돼요?", "카드로 해도 돼요?", "카드로 할게요", "카드로 돼요?"],
@@ -150,7 +152,7 @@ RESERVED = [
  ("cp6_weekend", "conversation", CONV, "Kể về cuối tuần", "Kể với một đồng nghiệp cuối tuần bạn đã đi đâu và mua gì.",
   [("주말에 뭐 했어요?", "주말에 어디 갔어요?", "Hãy nói bạn đã đi chợ.", "where", ["시장에 갔어요", "주말에 시장에 갔어요", "시장에 갔어요. 재미있었어요", "시장이요", "시장요", "시장에요", "시장"], G("시장에|시장으로|" + join("시장", say("가다|다녀오다|갔다 오다", "past")), say("가다|다녀오다|갔다 오다", "past") + "|갔었어요|갔었습니다|갔는데|갔다가|갔고|갔고요"),
     [("went_and", ["시장에 가서 옷을 샀어요"], G("시장에 가서|시장 가서", say("사다|먹다|보다|놀다|만나다|하다", "past")))]),
-   ("시장에서 뭐 샀어요?", "뭐 샀어요?", "Hãy nói bạn đã mua quần áo.", "what", ["옷을 샀어요", "옷 샀어요", "옷을 조금 샀어요", "옷이요", "옷요", "옷", "옷이에요"], G("|".join([join(CLOTHES, "|한 벌|두 벌|세 벌|하나|한 개|두 개|몇 벌|시장에서|거기에서|거기서|싸게", BOUGHT), join("옷|바지|치마", "하고|", OTHER_THINGS, "샀어요|샀습니다"), join("옷이랑|옷과|바지랑|바지와", OTHER_THINGS, "샀어요|샀습니다"),
+   ("시장에서 뭐 샀어요?", "뭐 샀어요?", "Hãy nói bạn đã mua quần áo.", "what", ["옷을 샀어요", "옷 샀어요", "옷을 조금 샀어요", "옷이요", "옷요", "옷", "옷이에요"], G("|".join([join(CLOTHES, "|한 벌|두 벌|세 벌|한 장|두 장|세 장|만 원에|이만 원에|삼만 원에|오만 원에|하나|한 개|두 개|몇 벌|시장에서|거기에서|거기서|싸게", BOUGHT), join("옷|바지|치마", "하고|", OTHER_THINGS, "샀어요|샀습니다"), join("옷이랑|옷과|바지랑|바지와", OTHER_THINGS, "샀어요|샀습니다"), join("옷", "하고|이랑", "|".join(f"{a}{e}" for a in ("모자", "바지", "가방", "신발", "양말", "과일") for e in ("하고", "이랑" if a in ("가방", "신발", "양말", "과일") else "랑")), "신발|가방|모자|양말|과일|바지", "샀어요|샀습니다"),
                      join(CLOTHES, "예뻐서|싸서|좋아서|필요해서|예쁜데 싸서", BOUGHT), join("옷|바지|치마", "사고", "신발|가방|과일|양말|모자|바지|음식|책|빵", "샀어요|샀습니다"), join(CLOTHES, "구매했어요|구매했습니다")])))],
   "아, 그래요?", "네, 나중에 또 봐요."),
  ("cp6_pharmacy", "transaction", PRAC, "Ở nhà thuốc", "Nói bạn đau bụng, rồi hỏi thuốc bao nhiêu tiền.",
@@ -197,9 +199,11 @@ RESERVED = [
 # (scenario, learner turn) -> runs that take a concept match away: a right phrase about the wrong day or thing
 # (refusedConcepts). Whole answers are not touched.
 DAYS = [d + "요일" for d in "월화수목금토일"]
-NOT_TODAY = join("|".join(["내일", "내일은", "내일부터", "모레", "주말에", "다음 주에", "다음 주", *(d + e for d in DAYS for e in ("", "에", "은", "에는"))]), "|하루|하루만|회사에|회사|출근|일|일을", "쉬고|쉬어도|쉴|쉴게요|쉬어요|쉬겠습니다|쉬어야|쉬면|휴가|연차|못")
+NOT_TODAY = join("|".join(["내일", "내일부터", "모레", "주말에", "다음 주에", "다음 주", *(d + e for d in DAYS for e in ("", "에"))]), "|하루|하루만|회사에|회사|출근|일|아파서|몸이 아파서|감기에 걸려서|병원에 가서|병원에 가야 해서|집에서|집에서 하루", "쉬고|쉬어도|쉴|쉴게요|쉬어요|쉬겠습니다|쉬어야|쉬면|휴가|연차|못")
 REFUSED = {
- ("restaurant_order", 0): "두 명하고|두 명이랑|두 명과|두 명 아이|두 명 어른|두 명 어린이|아이 두 명|한 명 어른 두 명|세 명|네 명|다섯 명|열두 명|두 명 한 명",
+ ("restaurant_order", 0): "두 명하고|두 명이랑|두 명과|두 명 아이|두 명 어른|두 명 어린이|아이 두 명|한 명 어른 두 명|세 명|네 명|다섯 명|열두 명|두 명 한 명|두 명이고 아이|두 명인데 아이|아이 한 명|아이 하나|아이하고 어른|아이랑 어른",
+ ("ask_station", 0): elsewhere("역|기차역|지하철역|전철역"), ("subway_transfer", 0): elsewhere("시청|시청역"), ("cp6_way_bank", 0): elsewhere("은행"),
+ ("cp6_interview", 1): OTHER_LITTLE + "|" + join("못해요|못합니다|못하지만", "조금|조금만"),
  ("call_sick", 1): NOT_TODAY,
  # 네, 지난주에 한국에 왔어요. 오늘 처음이에요 is right
  ("a1cap_first_day", 0): join("작년|작년에|지난달|지난달에|지난주|지난주에|어제|그저께|그제|며칠 전에", "왔어요|왔습니다|처음|새로|시작했어요|시작했습니다|들어왔어요|일했어요|첫날|부터"),

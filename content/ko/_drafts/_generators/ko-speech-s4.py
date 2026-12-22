@@ -197,7 +197,7 @@ WHOLE = {
  "m_birthday": birthday("오월 십일"), "a1cap_birthday": birthday("구월 이십일"),
  "m_tickets": counted("두"),
  "cp4_tickets_three": counted("세"),
- "k_leave_first": [f"{a}{v}. 수고하세요" for a in ("", "저 ", "저 이제 ", "저 먼저 ", "이제 ") for v in ("갈게요", "가 볼게요", "가 보겠습니다", "퇴근할게요")] + ["먼저 가서 죄송합니다", "먼저 퇴근해서 죄송합니다", "저 이제 퇴근할게요", "이제 퇴근할게요", "이제 퇴근하겠습니다"],
+ "k_leave_first": [f"{a}{v}{z}" for a in ("", "저 ", "저는 ", "저 이제 ", "저는 이제 ", "저 먼저 ", "이제 ") for v in ("갈게요", "가 볼게요", "가 보겠습니다", "퇴근할게요", "퇴근하겠습니다", "집에 갈게요") for z in ("", ". 수고하세요")] + ["먼저 가서 죄송합니다", "먼저 퇴근해서 죄송합니다"],
  "cp4_desc_bike": [f"{d}{a}싼 자전거{e}" for d in ("", "이거 ", "이거는 ", "이건 ", "이것은 ", "이 자전거는 ", "이 자전거가 ") for a in ("", "아주 ", "정말 ") for e in ("예요", "입니다", "네요")] + ["싼 자전거가 있어요", "싼 자전거가 있습니다"],
 }
 
@@ -205,7 +205,7 @@ WHOLE = {
 # Runs that take a concept match away (refusedConcepts): a right phrase about the wrong day or person, another word that
 # ends in the thing's syllable (무지개, 두 개, 녹차), or the thing not there.
 CARS = ["녹차", "홍차", "기차", "주차", "차 마", "차를 마"]
-REFUSED = {"n_tomorrow": ["내일모레", "내일 모레", "모레", "어제 친구", "어제 만나", "친구가", "친구들이"],
+REFUSED = {"n_tomorrow": ["내일모레", "내일 모레", "모레", "어제 친구", "어제 만나", "친구가", *(f"친구들이 {v}" for v in ("만나요", "만날 거예요", "만나고 싶어요", "만났어요", "와요", "올 거예요", "한국", "한국에", "베트남", "베트남에서", "선생님", "선생님을", "저를"))],
            "cp4_desc_dog": ["무지개", "번개", "베개", "조개", "한 개", "두 개", "세 개", "네 개", "하나 개"], "n_car": CARS, "pl_big_car": CARS,
            "n_box": ["상자 없어요", "상자 없습니다", "박스 없어요", "상자 아니"]}
 
