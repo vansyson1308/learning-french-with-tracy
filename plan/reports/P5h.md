@@ -43,7 +43,6 @@ A reviewer with a fresh context: no P0, 3 P1, 9 P2, all fixed. The P1s: two Mand
 - A warm review runs in the other course, because sessions, audio and cards belong to the active course. If the app is closed in the middle, it opens in that course.
 - False friends whose English word our English course does not teach are kept in `content/bridge/_drafts/*.missing.jsonl` and not used.
 - **The spelling rules between English and the European courses (-tion ↔ -ción) are not delivered.** At A1 no ending of Spanish, Italian or French reaches 8 cases with 75 % right, and the only German one could not be asked. The code for them is removed.
-- The Portuguese links have had no second reader yet (below).
 
 ## Portuguese (added with P3d-pt)
 `content/bridge/pt.json`, made as the other European files were: the author read all 1,038 words of the pt-vi lexicon (`_drafts/pt.input.tsv`; Portugal's 11 regional forms are left out, because they are never a new word) against the 868 words of the English course. Each link was decided from the meaning and the sentence taught in the course, not from a similarity score. `bun scripts/bridge-import.ts pt` writes the file from `_drafts/pt.jsonl`.
