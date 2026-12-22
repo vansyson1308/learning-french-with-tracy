@@ -85,3 +85,37 @@ export function splitReview(review: ReviewRow[], resynthesized: readonly string[
 export function ownerListeningLines(lang: string, rows: (ReviewRow & { assetPath?: string })[]): string[] {
   return rows.map((r) => `- [ ] ${lang}: nghe xem có bị méo/rè không — \`${r.clipId}\` «${r.transcript}»${r.assetPath ? ` (\`${r.assetPath}\`)` : ""}`);
 }
+
+/** From this many words more or fewer than its text on, a sampled voice said something else than the script. */
+export const WORDS_OFF = 3;
+const MISSING_SHARE = 0.35;
+
+const latinWords = (text: string) => text.toLowerCase().split(/[^\p{L}]+/u).filter((w) => /\p{Script=Latin}/u.test(w)).length;
+
+/**
+ * What a sampled voice (Parler) added to its text or left out, by the recogniser's transcript; null when neither.
+ *
+ * Run 51084502476 kept a line of an exam that went on with made-up words, and run 41364808723 sentences that
+ * stop half way: length and speaking rate were inside the band. The other engines always say the same thing for
+ * a text, so making a clip again changes nothing; they are left to the review list. So are texts of one or two
+ * words, for which the recogniser itself makes sentences up. Digits count as no word: "42 euros" for
+ * "quarante-deux euros" is never more, and a transcript with digits is not asked whether words are missing.
+ */
+export function offScript(voiceIds: readonly string[], text: string, heard: string | undefined): string | null {
+  const said = latinWords(text);
+  if (heard === undefined || said < WORDS_OFF || !voiceIds.some((v) => v.startsWith("parler-"))) return null;
+  const more = latinWords(heard) - said;
+  if (more >= WORDS_OFF) return `${more} words beyond the text: "${heard}"`;
+  if (!/\d/.test(heard) && -more >= WORDS_OFF && -more >= said * MISSING_SHARE) return `${-more} words of the text missing: "${heard}"`;
+  return null;
+}
+
+/** The assets of an earlier run that a new run must make again: they failed the technical checks or are off their script. */
+export function assetsToMakeAgain(
+  tech: readonly { assetKey: string; technical: "pass" | "fail" }[],
+  plan: readonly { clipId: string; assetKey: string; text: string; segments: readonly { voiceId: string }[] }[],
+  asr: Record<string, { text: string } | undefined>
+): string[] {
+  const off = plan.filter((c) => offScript(c.segments.map((s) => s.voiceId), c.text, asr[c.clipId]?.text) !== null).map((c) => c.assetKey);
+  return [...new Set([...tech.filter((c) => c.technical !== "pass").map((c) => c.assetKey), ...off])];
+}
