@@ -352,6 +352,13 @@ describe("band-1 story audio (QC 2026-10-29b §2.3)", () => {
     expect(result.errors.filter((e) => e.includes("assets missing"))).toEqual([]);
   });
 
+  test("a course that bundles no story audio needs no voice in its manifest; a bundling course does (P4e, ko)", () => {
+    const base = { lang: "es", stories: ES.stories, lexicon: ES.lexicon, syllabus: ES.syllabus, nativeCodes: ["vi", "en"], receptionVoices: new Set<string>() };
+    const cast = (errors: string[]) => errors.filter((e) => e.includes("not a voice of the reception manifest"));
+    expect(cast(validateStories({ ...base, storyAudio: { kind: "none", reason: "r" } }).errors)).toEqual([]);
+    expect(cast(validateStories({ ...base, storyAudio: { kind: "all" } }).errors).length).toBeGreaterThan(0);
+  });
+
   test("the compiled artifact says per story `audio: \"bundled\" | \"device-voice\"`, bundled only when declared and every sentence asset exists", () => {
     const stories = { ...ES.stories, stories: ES.stories.stories.slice(0, 3) };
     const { analyses } = validate("es", ES, stories);

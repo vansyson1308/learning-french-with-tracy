@@ -89,3 +89,5 @@ for story_batch in "$G"/ko-stories-[0-9]*.py; do python -I "$story_batch" .; don
 python -I "$G/ko-check-stories.py" .
 python -I "$G/ko-stories-seed.py" .
 ingest stories
+# The reception voice manifest: no voice, no bundled story audio (ko has no clean recorded voice).
+python -I "$G/ko-reception-audio.py" .
