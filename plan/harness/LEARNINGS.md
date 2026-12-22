@@ -31,3 +31,4 @@ One line each, newest first, at most 120 lines. The `dream` skill merges duplica
 - 2026-11-05 · Review agents append findings per unit. A pass kept only in memory was lost once.
 - 2026-11-03 · Scale: the engine holds at 12,000 words and 300 units after nine fixes (`plan/10-LADDER-A1-C2.md` §8). Watch for O(n²) and `localeCompare` on Han, kana and Hangul.
 - 2026-10-28 · Bot commits get no checks by themselves: `bot-commit.sh` dispatches them; push a commit of your own after a bot commit on a feature branch.
+- 2026-12-22: Parler goes on with made-up words after some lines (3 of 72 new French clips), with a normal speaking rate for the whole clip. `qa` now fails a new clip with three or more words beyond its text; `reuse_run` makes those again. Read the recogniser's text of every new clip once by eye all the same.
