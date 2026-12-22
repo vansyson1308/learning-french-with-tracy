@@ -6,7 +6,7 @@ A human still has to check:
 
 - **Vietnamese text.** Every gloss and example translation was written by an AI agent and awaits the D-10 review. There are no `TODO:vi` markers.
 - **Portuguese examples.** Original A1 sentences, checked by pt-lex.py for length, for using the word and, for verbs, for a form in the derived conjugation table. A Brazilian reader should read every one.
-- **IPA.** It comes from Wiktionary through kaikki; some entries give a transcription of one Brazilian region (final r as (ʁ)).
+- **IPA.** It comes from Wiktionary through kaikki; raising an unstressed o or e (cozinhar, domingo) is optional in Brazil and kept as Wiktionary gives it. Final r is (ʁ) in infinitives and the nouns made from them, ʁ elsewhere. Nine values are normalised by hand (IPA in pt-lex.py).
 
 ## Counts
 

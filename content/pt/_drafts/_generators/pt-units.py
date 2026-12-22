@@ -35,7 +35,7 @@ def numbered(*objs):
 unit(1, "unit-1", "u0", "Căn bản 1", "Người, đồ ăn, đồ uống và hai động từ đầu tiên: ăn và uống.", """
 ## Những từ đầu tiên 🌱
 
-Khoá học này dạy tiếng Bồ Đào Nha của Brazil. Khi ở Bồ Đào Nha người ta nói khác, bạn sẽ thấy một ghi chú nhỏ.
+Khóa học này dạy tiếng Bồ Đào Nha của Brazil. Khi ở Bồ Đào Nha người ta nói khác, bạn sẽ thấy một ghi chú nhỏ.
 
 ### Mỗi danh từ đi với một mạo từ
 Từ nhỏ đứng trước danh từ là mạo từ. Nó cho biết giống của danh từ:
@@ -152,7 +152,7 @@ unit(1, "unit-5", "u4", "Đi lại", "Thành phố, xe buýt, sân bay, khách s
 - *A mala é grande.* — Chiếc va li to.
 
 ### Hai nước, hai tên gọi
-Ở Bồ Đào Nha, xe buýt và tàu hoả có tên khác. Bạn sẽ thấy tên đó trong ghi chú của từng từ. Khi bạn gõ tên dùng ở Bồ Đào Nha, ứng dụng vẫn chấp nhận.
+Ở Bồ Đào Nha, xe buýt và tàu hỏa có tên khác. Bạn sẽ thấy tên đó trong ghi chú của từng từ. Khi bạn gõ tên dùng ở Bồ Đào Nha, ứng dụng vẫn chấp nhận.
 """, [("a cidade", "🏙️"), ("a rua", "🛣️"), ("o ônibus", "🚌"), ("o metrô", "🚇"), ("o trem", "🚆"), ("a estação", "🚉"), ("o aeroporto", "🛫"), ("o avião", "✈️"), ("o hotel", "🏨"), ("a passagem", "🎫"), ("a mala", "🧳"), ("a viagem", "🌍")],
      numbered("vocab.places_travel", "reading.familiar_words"))
 
@@ -175,7 +175,7 @@ Vài từ hay gặp không theo quy tắc: *o dia* (ngày), *o problema* (vấn 
 - *o hotel → os hotéis*: *-el* thành *-éis*
 
 ### Giới từ dính vào mạo từ
-- *de + o = do*, *de + a = da*: *a chave da casa* — chìa khoá nhà
+- *de + o = do*, *de + a = da*: *a chave da casa* — chìa khóa nhà
 - *em + o = no*, *em + a = na*: *na mesa* — trên bàn
 - *a + o = ao*, *por + o = pelo*
 
@@ -186,9 +186,11 @@ Tiếng Việt giữ các từ này tách rời. Ở đây chúng viết liền.
 unit(2, "unit-b", "ub", "Những động từ dùng nhiều nhất", "ser, estar, ter; ba nhóm động từ; muốn, có thể, thích; và quá khứ.", """
 ## Những động từ dùng nhiều nhất ⚙️
 
-### Hai chữ "là": ser và estar
-- *ser*: bạn là ai, từ đâu đến — *Eu sou do Vietnã.*
-- *estar*: lúc này bạn thế nào, ở đâu — *Eu estou cansado.*
+### ser và estar
+- *ser*: bạn là ai, từ đâu đến. *Eu sou do Vietnã.* — Tôi là người Việt Nam.
+- *estar*: lúc này bạn thế nào, ở đâu. *Eu estou cansado.* — Tôi mệt.
+
+Câu "tôi mệt" không có động từ; ở đây phải có *estar*.
 
 ### Có: ter
 - *Eu tenho um irmão.* — Tôi có một anh trai.
@@ -228,6 +230,7 @@ Một số từ trông giống tiếng Anh nhưng nghĩa khác:
 - *a livraria* — hiệu sách. Thư viện là *a biblioteca*.
 - *o parente* — họ hàng. Bố mẹ là *os pais*.
 - *a pasta* — cặp hoặc tập tài liệu, không phải mì.
+- *legal* — hay, tuyệt. Chỉ trong văn bản luật nó mới là "hợp pháp".
 
 ### Mạo từ của từ mượn
 Từ mượn cũng có giống. Nhiều từ là giống đực: *o site*, *o bar*. Nhưng ta nói *a internet* và *a pizza*. Hãy học cả cụm.
@@ -268,7 +271,7 @@ unit(2, "unit-e", "ue", "Âm & Chữ viết", "Nguyên âm mũi, lh, nh, r và r
 ### Nguyên âm mũi
 Dấu *~* cho biết hơi đi ra cả mũi. Nó không phải thanh ngã của tiếng Việt.
 - *a mão* (bàn tay) khác *mau* (xấu)
-- *a lã* (len) khác *lá* (ở kia)
+- *a lã* (len) khác *lá* (ở đó, xa)
 
 Chữ *m* hoặc *n* cuối âm tiết cũng làm nguyên âm ra mũi: *sim*, *um*, *o mundo*. Bạn không khép môi để đọc rõ chữ *m*.
 
@@ -279,7 +282,7 @@ Chữ *m* hoặc *n* cuối âm tiết cũng làm nguyên âm ra mũi: *sim*, *u
 - *r* giữa hai nguyên âm rung nhẹ: *caro* (đắt)
 
 ### te, de và chữ l cuối từ
-Ở phần lớn Brazil, *te, ti* cuối từ đọc gần giống "chi": *a noite*. Chữ *l* cuối âm tiết đọc gần giống "u": *o Brasil*.
+Ở phần lớn Brazil, *ti* ở mọi vị trí và *te* cuối từ đọc gần giống "chi": *a tia*, *a noite*. *Di* và *de* cuối từ gần giống j trong "jeans": *o dia*, *a cidade*. Chữ *l* cuối âm tiết đọc gần giống "u": *o Brasil*.
 
 ### Các dấu
 - *´* và *^* chỉ âm tiết được nhấn: *o café*, *você*
@@ -323,7 +326,7 @@ unit(3, "unit-g", "ug", "Mensagens e placas", "Đọc tin nhắn, biển báo v�
 
 ### Giờ mở cửa
 *Horário: segunda a sexta, das 9h às 18h.*
-Nghĩa là: thứ hai đến thứ sáu, từ 9 giờ đến 18 giờ. Chữ *h* là viết tắt của *hora*.
+Nghĩa là: thứ Hai đến thứ Sáu, từ 9 giờ đến 18 giờ. Chữ *h* là viết tắt của *hora*.
 
 ### Tin nhắn của bạn bè
 *Oi, Lan! Estou na loja. Você quer pão?*
@@ -334,7 +337,7 @@ Người viết đang ở cửa hàng và hỏi Lan có muốn mua bánh mì kh�
 - Tìm tên người và tên nơi.
 - Bỏ qua từ lạ, trừ khi câu hỏi hỏi về nó.
 
-Tên các ngày làm việc có số ở trong: *segunda* (thứ hai) nghĩa gốc là "thứ nhì". Người Việt cũng gọi ngày theo số, nên bạn sẽ nhớ nhanh.
+Tên các ngày làm việc có số ở trong: *segunda* (thứ Hai) nghĩa gốc là "thứ nhì". Người Việt cũng gọi ngày theo số, nên bạn sẽ nhớ nhanh.
 """, [("aberto", "🔓"), ("fechado", "🔒"), ("a entrada", "➡️"), ("a saída", "🏃"), ("o horário", "🗓️"), ("a mensagem", "💬"), ("a loja", "🏬")],
      [("Tin nhắn ngắn", O("reading.short_messages", "reading.familiar_words")), ("Biển báo", O("reading.notices_info")), ("Giờ mở cửa", O("reading.notices_info", "numbers.0_100")), ("Ôn: tìm thông tin", O("reading.notices_info", "reading.short_messages"))])
 
@@ -343,7 +346,7 @@ unit(3, "unit-h", "uh", "Avisos e instruções", "Thông báo ở bến xe, tron
 
 ### Ở bến xe
 - *O ônibus para o Rio sai às dez horas.* — Xe đi Rio chạy lúc mười giờ.
-- *O ônibus está atrasado.* — Xe bị trễ.
+- *O ônibus está atrasado.* — Xe bị muộn.
 
 Hãy chờ nghe hai thứ: đi đâu và mấy giờ.
 
@@ -366,8 +369,8 @@ unit(3, "unit-i", "ui", "Pequenos diálogos", "Nghe hiểu những cuộc trò c
 ## Hai người nói chuyện 💬
 
 ### Hỏi thăm
-- — *Oi, tudo bem?* — Chào, khoẻ không?
-- — *Tudo bem! E você?* — Khoẻ! Còn bạn?
+- — *Oi, tudo bem?* — Chào, khỏe không?
+- — *Tudo bem! E você?* — Khỏe! Còn bạn?
 
 *Tudo bem* vừa là câu hỏi vừa là câu trả lời. Chỉ giọng điệu thay đổi.
 
@@ -403,10 +406,13 @@ Mỗi câu chuyện chỉ có vài câu. Bạn đọc để biết ai, ở đâu
 - *depois* — sau đó: *Eu tomo café e depois trabalho.*
 - *sempre* — luôn luôn, *todos os dias* — hằng ngày
 
+### tomar café
+Vào buổi sáng, *tomar café* thường là ăn sáng (*tomar café da manhã*). Còn *tomar um café* là uống một ly cà phê.
+
 ### Một ngày mẫu
 *De manhã, Ana toma café. Depois, ela vai de ônibus para o trabalho. À noite, ela lê um livro.*
 
-Buổi sáng Ana uống cà phê. Sau đó cô đi làm bằng xe buýt. Buổi tối cô đọc sách.
+Buổi sáng Ana ăn sáng. Sau đó cô đi làm bằng xe buýt. Buổi tối cô đọc sách.
 
 ### Mẹo đọc
 - Tên người ở câu đầu, sau đó thường chỉ còn *ele* (anh ấy) hoặc *ela* (cô ấy).
@@ -422,7 +428,7 @@ Bạn nói vào micro, ứng dụng cho biết nó nghe được những từ n�
 
 ### Gặp nhau
 - *Oi!* / *Olá!* — Chào!
-- *Bom dia, tudo bem?* — Chào buổi sáng, bạn khoẻ không?
+- *Bom dia, tudo bem?* — Chào buổi sáng, bạn khỏe không?
 - *Bem-vindo!* — Chào mừng! (nói với nữ: *Bem-vinda!*)
 
 ### Tạm biệt
@@ -462,6 +468,7 @@ Nam nói *Sou brasileiro*, nữ nói *Sou brasileira*. Từ chỉ quốc tịch 
 ### Tiếng nói và sở thích
 - *Falo um pouco de português.* — Tôi nói được một chút tiếng Bồ Đào Nha.
 - *Gosto de futebol.* — Tôi thích bóng đá.
+- *Tenho saudade da minha família.* — Tôi nhớ gia đình. Người ta cũng nói *saudades*, *estou com saudade*.
 
 Bạn có thể bỏ *eu*, vì đuôi *-o* đã cho biết người nói là "tôi".
 """, [("meu nome é", "🏷️"), ("o Vietnã", "🇻🇳"), ("o Brasil", "🇧🇷"), ("vietnamita", "🌏"), ("o português", "📘")],
@@ -644,6 +651,9 @@ unit(6, "unit-s", "us", "Primeiras conversas", "Làm quen, hỏi thăm và nhờ
 - *Mais devagar, por favor.* — Làm ơn nói chậm hơn.
 
 Nhờ nhắc lại không làm bạn mất điểm. Ai học tiếng mới cũng cần những câu này.
+
+### Hai cách đều đúng
+*Casar* hoặc *casar-se* đều là kết hôn: *Eles casam em junho*, *Eles se casam em junho*.
 
 ### Xưng hô
 Tiếng Việt phải chọn anh, chị, em, cô, chú. Ở đây *você* đủ dùng với hầu hết mọi người. Với người lớn tuổi, bạn nói *o senhor* hoặc *a senhora*.

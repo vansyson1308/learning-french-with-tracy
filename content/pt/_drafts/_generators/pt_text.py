@@ -199,6 +199,8 @@ PHRASE = [(a.split(), b.split()) for a, b in (x.split("=") for x in (
 PHRASE += [(b, a) for a, b in PHRASE]
 MARRY = {"caso", "casa", "casam", "casamos", "casei", "casou", "casaram", "casar"}
 # Verbs of an activity: the Vietnamese present without đang is either the simple present or estar + gerund.
+NAMES_F = {"Ana", "Julia", "Júlia", "Lan", "Mai", "Hoa", "Beatriz", "Rafaela", "Maria"}
+NAMES = NAMES_F | {"Bruno", "Pedro", "Paulo", "Minh", "Nam", "Tuan"}
 DOING = {}
 for _inf in ("comer beber ler escrever correr vender aprender trabalhar estudar cozinhar cantar tomar ensinar falar nadar viajar dançar jogar brincar conversar usar procurar esperar limpar lavar chorar visitar fazer").split():
     _st, _th = _inf[:-2], _inf[-2]
@@ -477,6 +479,11 @@ def _step(vi, t, ix):
         if w in ("ele", "ela") and low[i + 1:i + 3] == ["se", "chama"]:
             add(t[:i], ["o", "nome", "del" + w[2:], "é"], t[i + 3:])
             add(t[:i + 1], ["chama-se"], t[i + 3:])
+        # a person's name with or without its article: a mãe do Bruno, a mãe de Bruno
+        if w in ("de", "do", "da") and i > 0 and i + 1 < n and t[i + 1].strip(",.?!") in NAMES:
+            f = "da" if t[i + 1].strip(",.?!") in NAMES_F else "do"
+            if w in ("de", f):
+                add(t[:i], [f if w == "de" else "de"], t[i + 1:])
         # the speaker's gender, when the Vietnamese does not tell
         if not who:
             if w in ("obrigado", "obrigada"):

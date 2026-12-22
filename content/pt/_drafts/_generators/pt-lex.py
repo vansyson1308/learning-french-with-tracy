@@ -226,6 +226,12 @@ def assign_ids(rows):
     return ids
 
 
+# One notation for the course (review a1 l1-teach 4, 30, 32-35): Brazilian s before a consonant, final r /(ʁ)/ only in infinitives
+# and the nouns made from them, the glide of -aixa, -io as /ju/, no raised vowel in por and porque.
+IPA = {"estacionar": "is.ta.sjoˈna(ʁ)", "caixa": "ˈkaj.ʃɐ", "óleo": "ˈɔ.lju", "quanto": "ˈkwɐ̃.tu", "nervoso": "neʁˈvo.zu",
+       "por": "poʁ", "porque": "poʁˈke", "qualquer": "ˌkwawˈkɛʁ", "devagar": "de.vaˈɡaʁ"}
+
+
 def lexemes_of(rows, ids):
     out = []
     for r in rows:
@@ -242,7 +248,9 @@ def lexemes_of(rows, ids):
         if r["lemma"] in PROPER:
             lex["proper"] = True
         lex["glosses"] = {"en": r["en"], "vi": r["vi"]}
-        if ev and ev.get("ipa"):
+        if r["lemma"] in IPA:
+            lex["pronunciation"] = {"value": IPA[r["lemma"]], "notation": "ipa", "source": "original-lexicon-etl"}
+        elif ev and ev.get("ipa"):
             lex["pronunciation"] = {"value": ev["ipa"], "notation": "ipa", "source": "kaikki-en"}
         if ev and ev.get("frequency"):
             f = ev["frequency"]
@@ -298,7 +306,7 @@ def review(a1, a2, pt, lexemes, pack_words):
         "A human still has to check:", "",
         "- **Vietnamese text.** Every gloss and example translation was written by an AI agent and awaits the D-10 review. There are no `TODO:vi` markers.",
         "- **Portuguese examples.** Original A1 sentences, checked by pt-lex.py for length, for using the word and, for verbs, for a form in the derived conjugation table. A Brazilian reader should read every one.",
-        "- **IPA.** It comes from Wiktionary through kaikki; some entries give a transcription of one Brazilian region (final r as (ʁ)).", "",
+        "- **IPA.** It comes from Wiktionary through kaikki; raising an unstressed o or e (cozinhar, domingo) is optional in Brazil and kept as Wiktionary gives it. Final r is (ʁ) in infinitives and the nouns made from them, ʁ elsewhere. Nine values are normalised by hand (IPA in pt-lex.py).", "",
         "## Counts", "",
         f"- A1 by part of speech: {count(lambda r: POS[r['kind']], a1)}",
         f"- Topics (A1 + A2-1): {count(lambda r: r['topic'], a1 + a2)}",

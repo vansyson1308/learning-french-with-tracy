@@ -97,6 +97,17 @@ describe("Portugal's words count for a typed answer (content/pt/VARIETY.md)", ()
     expect(accepts("o ônibus", "a autocarro")).toBe(false);
   });
 
+  test("words that mean something else in Brazil count only for the Brazilian key", () => {
+    expect(accepts("quero uma passagem", "quero um bilhete")).toBe(true);
+    expect(accepts("quero uma passagem", "quero uma bilhete")).toBe(false);
+    expect(accepts("o cardápio por favor", "a ementa por favor")).toBe(true);
+    expect(accepts("o garçom", "o empregado de mesa")).toBe(true);
+    expect(accepts("o aluguel", "a renda")).toBe(true);
+    expect(accepts("o ingresso", "o bilhete")).toBe(false);
+    expect(accepts("o dinheiro", "a renda")).toBe(false);
+    expect(rules.alignWrittenToKey!("quero um bilhete", "uma passagem")).toBe("quero um bilhete");
+  });
+
   test("only against a key that has the Brazilian word", () => {
     expect(accepts("gelado", "sorvete")).toBe(false);
     expect(accepts("a água gelada", "a água sorvete")).toBe(false);

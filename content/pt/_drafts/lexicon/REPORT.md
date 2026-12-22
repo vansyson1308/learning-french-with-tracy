@@ -74,7 +74,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:esta-chovendo` | está chovendo | trời đang mưa | it is raining | Leve o guarda-chuva, está chovendo. | Mang ô đi, trời đang mưa đấy. |
 | NOT-IN-POOL | `pt:w:estou-com-dor-de-cabeca` | estou com dor de cabeça | tôi bị đau đầu | I have a headache | Estou com dor de cabeça hoje. | Hôm nay tôi bị đau đầu. |
 | NOT-IN-POOL | `pt:w:todos-os-dias` | todos os dias | mỗi ngày, hằng ngày | every day | Eu estudo todos os dias. | Ngày nào tôi cũng học. |
-| NOT-IN-POOL | `pt:w:de-manha` | de manhã | vào buổi sáng | in the morning | De manhã eu tomo café. | Buổi sáng tôi uống cà phê. |
+| NOT-IN-POOL | `pt:w:de-manha` | de manhã | vào buổi sáng | in the morning | De manhã eu tomo café em casa. | Buổi sáng tôi ăn sáng ở nhà. |
 | NOT-IN-POOL | `pt:w:a-tarde` | à tarde | vào buổi chiều | in the afternoon | A loja abre à tarde. | Cửa hàng mở cửa vào buổi chiều. |
 | NOT-IN-POOL | `pt:w:a-noite` | à noite | vào buổi tối | in the evening, at night | Ele trabalha à noite. | Anh ấy làm việc buổi tối. |
 | NOT-IN-POOL | `pt:w:e-meia` | e meia | rưỡi (giờ) | half past | São sete e meia. | Bảy giờ rưỡi rồi. |
@@ -135,10 +135,10 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:banana` | a banana | quả chuối | banana | Quero uma dúzia de bananas. | Tôi muốn một chục hai quả chuối. |
 | NOT-IN-POOL | `pt:w:limao` | o limão | quả chanh | lime, lemon | Quero água com limão. | Tôi muốn nước chanh. |
 | NOT-IN-POOL | `pt:w:manga` | a manga | quả xoài | mango | A manga do Vietnã é ótima. | Xoài Việt Nam rất ngon. |
-| NOT-IN-POOL | `pt:w:abacaxi` | o abacaxi | quả dứa | pineapple | O suco de abacaxi é gelado. | Nước dứa ướp lạnh. |
+| NOT-IN-POOL | `pt:w:abacaxi` | o abacaxi | quả dứa | pineapple | O suco de abacaxi está gelado. | Nước dứa lạnh lắm. |
 | NOT-IN-POOL | `pt:w:macarrao` | o macarrão | mì, mì ống | pasta | O macarrão está quase pronto. | Mì sắp xong rồi. |
 | NOT-IN-POOL | `pt:w:pao-de-queijo` | o pão de queijo | bánh mì phô mai nhỏ | cheese bread | Quero um pão de queijo quente. | Tôi muốn một cái bánh phô mai nóng. |
-| NOT-IN-POOL | `pt:w:garfo` | o garfo | cái nĩa | fork | Falta um garfo na mesa. | Trên bàn thiếu một cái nĩa. |
+| NOT-IN-POOL | `pt:w:garfo` | o garfo | cái dĩa (nĩa) | fork | Falta um garfo na mesa. | Trên bàn thiếu một cái dĩa. |
 | NOT-IN-POOL | `pt:w:colher` | a colher | cái thìa | spoon | Quero uma colher, por favor. | Cho tôi một cái thìa ạ. |
 | NOT-IN-POOL | `pt:w:cardapio` | o cardápio | thực đơn | menu | O cardápio, por favor. | Cho tôi xem thực đơn ạ. |
 | NOT-IN-POOL | `pt:w:sede` | a sede | cơn khát | thirst | As crianças estão com sede. | Bọn trẻ đang khát. |
@@ -154,7 +154,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:gripe` | a gripe | bệnh cúm | flu | Ele está em casa com gripe. | Anh ấy ở nhà vì bị cúm. |
 | NOT-IN-POOL | `pt:w:tosse` | a tosse | cơn ho | cough | Este xarope é para tosse. | Siro này trị ho. |
 | NOT-IN-POOL | `pt:w:medica` | a médica | bác sĩ (nữ) | doctor (female) | A médica fala devagar. | Bác sĩ nói chậm. |
-| NOT-IN-POOL | `pt:w:saude` | a saúde | sức khỏe | health | Fruta é boa para a saúde. | Trái cây tốt cho sức khỏe. |
+| NOT-IN-POOL | `pt:w:saude` | a saúde | sức khỏe | health | A fruta é boa para a saúde. | Trái cây tốt cho sức khỏe. |
 | NOT-IN-POOL | `pt:w:receita` | a receita | đơn thuốc, công thức nấu ăn | prescription, recipe | Preciso de receita para este remédio? | Thuốc này có cần đơn không ạ? |
 | NOT-IN-POOL | `pt:w:praca` | a praça | quảng trường | square | A praça tem árvores grandes. | Quảng trường có cây to. |
 | NOT-IN-POOL | `pt:w:avenida` | a avenida | đại lộ | avenue | O hospital fica na avenida. | Bệnh viện ở trên đại lộ. |
@@ -168,8 +168,8 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:ponto-de-onibus` | o ponto de ônibus | trạm xe buýt | bus stop | O ponto de ônibus fica na esquina. | Trạm xe buýt ở góc phố. |
 | NOT-IN-POOL | `pt:w:rodoviaria` | a rodoviária | bến xe khách | bus station | O táxi vai para a rodoviária. | Xe taxi đi đến bến xe. |
 | NOT-IN-POOL | `pt:w:turista` | o turista | khách du lịch | tourist | O turista tira muitas fotos. | Khách du lịch chụp nhiều ảnh. |
-| NOT-IN-POOL | `pt:w:atraso` | o atraso | sự chậm trễ | delay | O trem está com atraso de dez minutos. | Tàu trễ mười phút. |
-| NOT-IN-POOL | `pt:w:consulta` | a consulta | buổi khám, buổi hẹn | appointment | A consulta é na sexta-feira. | Buổi khám vào thứ Sáu. |
+| NOT-IN-POOL | `pt:w:atraso` | o atraso | sự chậm trễ | delay | O trem está com atraso de dez minutos. | Tàu chậm mười phút. |
+| NOT-IN-POOL | `pt:w:consulta` | a consulta | buổi khám, buổi tư vấn | appointment | A consulta é na sexta-feira. | Buổi khám vào thứ Sáu. |
 | NOT-IN-POOL | `pt:w:professora` | a professora | giáo viên (nữ) | teacher (female) | A professora escreve no quadro. | Cô giáo viết lên bảng. |
 | NOT-IN-POOL | `pt:w:enfermeira` | a enfermeira | y tá (nữ) | nurse (female) | A enfermeira trabalha à noite. | Cô y tá làm ca đêm. |
 | NOT-IN-POOL | `pt:w:vendedor` | o vendedor | người bán hàng | salesman | O vendedor fala muito. | Anh bán hàng nói nhiều. |
@@ -178,7 +178,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:lapis` | o lápis | bút chì | pencil | O lápis está na mochila. | Bút chì ở trong ba lô. |
 | NOT-IN-POOL | `pt:w:dicionario` | o dicionário | từ điển | dictionary | Eu uso o dicionário no celular. | Tôi dùng từ điển trên điện thoại. |
 | NOT-IN-POOL | `pt:w:letra` | a letra | chữ cái, chữ viết | letter (of the alphabet) | Meu nome tem cinco letras. | Tên tôi có năm chữ cái. |
-| NOT-IN-POOL | `pt:w:troco` | o troco | tiền thối lại | change | Aqui está o seu troco. | Đây là tiền thối của bạn. |
+| NOT-IN-POOL | `pt:w:troco` | o troco | tiền trả lại, tiền thừa | change | Aqui está o seu troco. | Đây là tiền thừa của bạn. |
 | NOT-IN-POOL | `pt:w:desconto` | o desconto | giảm giá | discount | Tem desconto para estudantes? | Có giảm giá cho sinh viên không? |
 | NOT-IN-POOL | `pt:w:recibo` | o recibo | biên nhận | receipt | Quero o recibo, por favor. | Cho tôi xin biên nhận ạ. |
 | NOT-IN-POOL | `pt:w:sacola` | a sacola | túi đựng đồ | shopping bag | Você quer uma sacola? | Bạn có cần túi không? |
@@ -228,7 +228,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:bateria` | a bateria | pin | battery | A bateria acabou. | Hết pin rồi. |
 | NOT-IN-POOL | `pt:w:sumo` | o sumo | nước ép (cách nói ở Bồ Đào Nha) | the juice | Quero um sumo de laranja. | Tôi muốn một ly nước cam. |
 | NOT-IN-POOL | `pt:w:autocarro` | o autocarro | xe buýt (cách nói ở Bồ Đào Nha) | bus (Portugal) | O autocarro chega às nove. | Xe buýt đến lúc chín giờ. |
-| NOT-IN-POOL | `pt:w:comboio` | o comboio | tàu hỏa (cách nói ở Bồ Đào Nha) | train (Portugal) | O comboio para o Porto está atrasado. | Tàu đi Porto bị trễ. |
+| NOT-IN-POOL | `pt:w:comboio` | o comboio | tàu hỏa (cách nói ở Bồ Đào Nha) | train (Portugal) | O comboio para o Porto está atrasado. | Tàu đi Porto bị chậm. |
 | NOT-IN-POOL | `pt:w:telemovel` | o telemóvel | điện thoại di động (cách nói ở Bồ Đào Nha) | cell phone (Portugal) | O meu telemóvel é novo. | Điện thoại của tôi còn mới. |
 | NOT-IN-POOL | `pt:w:pequeno-almoco` | o pequeno-almoço | bữa sáng (cách nói ở Bồ Đào Nha) | breakfast (Portugal) | O pequeno-almoço é às oito. | Bữa sáng lúc tám giờ. |
 | NOT-IN-POOL | `pt:w:casa-de-banho` | a casa de banho | nhà vệ sinh (cách nói ở Bồ Đào Nha) | bathroom (Portugal) | A casa de banho fica ali. | Nhà vệ sinh ở đằng kia. |
@@ -298,7 +298,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 
 | flag | id | Portuguese | Vietnamese | English | example | example in Vietnamese |
 |---|---|---|---|---|---|---|
-| NOT-IN-POOL | `pt:w:dele` | dele | của anh ấy | his | O carro dele é azul. | Xe của anh ấy màu xanh. |
+| NOT-IN-POOL | `pt:w:dele` | dele | của anh ấy | his | O carro dele é azul. | Xe của anh ấy màu xanh dương. |
 | NOT-IN-POOL | `pt:w:dela` | dela | của cô ấy | her | O marido dela é médico. | Chồng cô ấy là bác sĩ. |
 | NOT-IN-POOL | `pt:w:do` | do | của, từ (de + o) | of the, from the (masculine) | Eu sou do Vietnã. | Tôi đến từ Việt Nam. |
 | NOT-IN-POOL | `pt:w:da` | da | của, từ (de + a) | of the, from the (feminine) | A porta da casa é verde. | Cửa nhà màu xanh lá. |
@@ -306,7 +306,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:das` | das | của các (de + as) | of the (feminine plural) | O preço das frutas subiu. | Giá trái cây đã tăng. |
 | NOT-IN-POOL | `pt:w:no` | no | ở trong (em + o) | in the, on the (masculine) | O livro está no carro. | Quyển sách ở trong xe. |
 | NOT-IN-POOL | `pt:w:na` | na | ở trong (em + a) | in the, on the (feminine) | As crianças estão na escola. | Bọn trẻ đang ở trường. |
-| NOT-IN-POOL | `pt:w:nos-preposition` | nos | ở các (em + os) | in the (masculine plural) | Não tem lugar nos hotéis. | Các khách sạn đều hết chỗ. |
+| NOT-IN-POOL | `pt:w:nos-preposition` | nos | ở các (em + os) | in the (masculine plural) | Não tem vaga nos hotéis. | Các khách sạn đều hết chỗ. |
 | NOT-IN-POOL | `pt:w:nas` | nas | ở các (em + as) | in the (feminine plural) | Tem muita gente nas ruas. | Trên các đường phố có nhiều người. |
 | NOT-IN-POOL | `pt:w:ao` | ao | đến, tới (a + o) | to the (masculine) | Vamos ao mercado? | Mình đi chợ nhé? |
 | NOT-IN-POOL | `pt:w:a-preposition` | à | đến, tới (a + a) | to the (feminine) | Ela vai à praia no domingo. | Chủ nhật cô ấy đi biển. |
@@ -331,7 +331,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:amarelo` | amarelo | màu vàng | yellow | O táxi é amarelo. | Xe taxi màu vàng. |
 | NOT-IN-POOL | `pt:w:cinza` | cinza | màu xám | gray | Hoje o céu está cinza. | Hôm nay trời xám xịt. |
 | NOT-IN-POOL | `pt:w:marrom` | marrom | màu nâu | brown | O sofá é marrom. | Ghế sofa màu nâu. |
-| NOT-IN-POOL | `pt:w:rosa` | rosa | màu hồng | pink | O vestido rosa é lindo. | Cái váy hồng rất đẹp. |
+| NOT-IN-POOL | `pt:w:rosa` | rosa | màu hồng | pink | O vestido rosa é lindo. | Cái váy liền màu hồng rất đẹp. |
 | NOT-IN-POOL | `pt:w:laranja` | laranja | màu cam | orange (color) | A bolsa laranja é nova. | Cái túi màu cam còn mới. |
 | NOT-IN-POOL | `pt:w:melhor` | melhor | tốt hơn, tốt nhất | better, best | Este é o melhor restaurante. | Đây là nhà hàng ngon nhất. |
 | NOT-IN-POOL | `pt:w:pior` | pior | tệ hơn, tệ nhất | worse, worst | O trânsito está pior hoje. | Hôm nay giao thông tệ hơn. |
@@ -354,8 +354,8 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:tambem` | também | cũng | also | Eu também gosto de música. | Tôi cũng thích âm nhạc. |
 | NOT-IN-POOL | `pt:w:bastante` | bastante | khá, khá nhiều | quite, quite a lot | Ela estuda bastante. | Cô ấy học khá nhiều. |
 | NOT-IN-POOL | `pt:w:demais` | demais | quá, quá nhiều | too much | Você trabalha demais! | Bạn làm việc nhiều quá! |
-| NOT-IN-POOL | `pt:w:juntos` | juntos | cùng nhau | together | Vamos juntos à festa? | Mình cùng đi dự tiệc nhé? |
-| NOT-IN-POOL | `pt:w:assim` | assim | như thế | like this | Escreve assim, com dois erres. | Viết thế này, có hai chữ r. |
+| NOT-IN-POOL | `pt:w:juntos` | juntos | cùng nhau (toàn nữ: juntas) | together | Vamos juntos à festa? | Mình cùng đi dự tiệc nhé? |
+| NOT-IN-POOL | `pt:w:assim` | assim | như thế | like this | Escreva assim, com dois erres. | Hãy viết thế này, có hai chữ r. |
 | NOT-IN-POOL | `pt:w:ai` | aí | ở đó (gần người nghe) | there (near you) | O que você tem aí? | Bạn có gì ở đó thế? |
 | NOT-IN-POOL | `pt:w:la` | lá | ở đó (xa) | there | Lá no Vietnã faz calor. | Ở Việt Nam trời nóng. |
 | NOT-IN-POOL | `pt:w:fora` | fora | bên ngoài | outside | Hoje jantamos fora. | Hôm nay chúng tôi ăn tối ở ngoài. |

@@ -170,7 +170,7 @@ s Bạn muốn biết giá vé máy bay. | Quanto custa a passagem? | Onde fica 
 f O [avião] sai às nove. | Máy bay cất cánh lúc chín giờ. | passaporte, atraso, sinal
 f A [mala] está pesada. | Va li nặng. | rua, passagem, cidade
 w O aeroporto fica longe. | Sân bay ở xa. | voo na
-x @atraso | Tàu chạy lúc mười giờ.; Tàu đến sớm mười phút.; Chuyến bay trễ mười phút.
+x @atraso | Tàu chạy lúc mười giờ.; Tàu đến sớm mười phút.; Chuyến bay chậm mười phút.
 y Eu tenho um passaporte. | Tôi có một quyển hộ chiếu. | Eu tenho passaporte.
 v A viagem dura duas horas. | Chuyến đi mất hai tiếng | ngày máy | Chuyến đi hai tiếng
 """)
@@ -189,7 +189,7 @@ f Quero dois [bilhetes] de metrô. | Tôi muốn hai vé tàu điện ngầm. | 
 f O táxi vai para a [rodoviária]. | Xe taxi đi đến bến xe. | bicicleta, moto, estação
 w Ela vai de bicicleta à escola. | Cô ấy đi xe đạp đến trường. | moto ao
 y Eu vou de bicicleta. | Tôi đi bằng xe đạp. | (Eu/) (estou/tô) indo de (bicicleta/bike); (Eu/) ando de (bicicleta/bike)
-x @transito | Sáu giờ thì đường vắng.; Sáu giờ thì có nhiều xe buýt.; Bảy giờ thì kẹt xe nhiều.
+x @transito | Sáu giờ thì đường vắng.; Sáu giờ thì có nhiều xe buýt.; Bảy giờ thì đường tắc lắm.
 v @barco | máy bay | Thuyền ra đảo; Thuyền đi đảo
 w Vou ao aeroporto de táxi. | Tôi đi taxi ra sân bay. | na moto
 m onibus trem aviao metro mala

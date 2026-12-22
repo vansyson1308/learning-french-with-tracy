@@ -71,10 +71,10 @@ y Você trabalha demais! | Bạn làm việc quá nhiều! | Você está trabalh
 lesson("up-l3", "juntos ocupado pronto funcionar lhe mais-ou-menos dentro fora", """
 WR p_scene
 f O almoço está [pronto]. | Bữa trưa đã xong. | pronta, ocupado, juntos
-f O elevador [funciona] hoje. | Hôm nay thang máy chạy được. | funcionam, funciono, fica
+f O elevador não [funciona] hoje. | Hôm nay thang máy không chạy. | funcionam, funciono, fica
 w Vamos juntos à festa? | Chúng mình cùng đi dự tiệc nhé? | junto na | Vamos à festa juntos?
 s Bạn bận, không nói chuyện được. | Desculpe, estou ocupado. | Desculpe, estou pronto.; Desculpe, estou livre.; Desculpe, estou feliz.
-y A chave está dentro da bolsa. | Chìa khoá ở trong túi xách. | A chave está na bolsa.; A chave está na bolsa.; As chaves estão na bolsa.; As chaves estão dentro da bolsa.
+y A chave está dentro da bolsa. | Chìa khóa ở trong túi xách. | A chave está na bolsa.; A chave está na bolsa.; As chaves estão na bolsa.; As chaves estão dentro da bolsa.
 f Eu [lhe] dou o endereço. | Tôi cho ông ấy địa chỉ. | ele, seu, o
 """)
 # ---- unit q: messages

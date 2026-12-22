@@ -15,11 +15,11 @@ w Tem um banco nesta rua. | Trên phố này có một ngân hàng. | é uma
 y Vamos, o ônibus chegou! | Đi thôi, xe buýt đến rồi! | (Vamos/Vamos lá/Vamos embora/Vambora/Bora), o ônibus (já/) chegou!; (Vamos/Vamos lá/Vamos embora/Bora), (já/) chegou o ônibus!
 """)
 lesson("us-l1", "casar saude ficar compra roupa", """
-s Bạn hỏi thăm sức khoẻ một ông cụ hàng xóm. | Como vai o senhor? | Como se chama o senhor?; Quantos anos tem o senhor?; De onde é o senhor?
+s Bạn hỏi thăm sức khỏe một ông cụ hàng xóm. | Como vai o senhor? | Como se chama o senhor?; Quantos anos tem o senhor?; De onde é o senhor?
 LC us_vizinho | Người hàng xóm mới sắp làm gì vào tháng Năm? | kết hôn | chuyển nhà; đi du lịch; nghỉ việc
 f Eles [casam] em junho. | Họ kết hôn vào tháng Sáu. | casa, caso, moram
 f O hotel [fica] na praia. | Khách sạn nằm ở bãi biển. | ficam, vai, tem
-w Fruta é boa para a saúde. | Trái cây tốt cho sức khoẻ. | ruim compra
+w A fruta é boa para a saúde. | Trái cây tốt cho sức khỏe. | ruim compra
 y Preciso de roupa de frio. | Tôi cần quần áo ấm. | Preciso de (roupa/roupas) (de/para o/pro) frio; Preciso de (roupa quente/roupa de inverno/roupas de inverno); Preciso de (roupas quentes/uma roupa quente)
 """)
 lesson("us-l2", "bolsa mochila oculos", """
@@ -48,7 +48,7 @@ y Eu quero dois pães. | Tôi muốn hai cái bánh mì. | (Dois/2) (pães/pãez
 lesson("ut-l1", "feijoada limao abacaxi sal oleo faca garfo colher", """
 f Quero uma [feijoada], por favor. | Cho tôi một phần feijoada. | faca, garfo, colher
 f Um suco de [limão], por favor. | Cho một ly nước chanh ép. | sal, óleo, garfo
-s Trên bàn thiếu một cái nĩa. | Falta um garfo na mesa. | Falta um copo na mesa.; Falta uma faca na mesa.; Tem um garfo na mesa.
+s Trên bàn thiếu một cái dĩa. | Falta um garfo na mesa. | Falta um copo na mesa.; Falta uma faca na mesa.; Tem um garfo na mesa.
 w Falta sal na sopa. | Súp thiếu muối. | óleo no
 y A conta, por favor. | Tính tiền giúp tôi. | (Você/) (pode/poderia) (me/) (trazer/dar) a conta(, por favor/)?; (Me/) traz a conta(, por favor/); (Pode/Poderia) fechar a conta(, por favor/)?; Fecha a conta(, por favor/); (Eu/) (quero/queria/gostaria de) pagar (a conta/)(, por favor/); (Eu/) (quero/queria) a conta(, por favor/); (Eu/) gostaria da conta(, por favor/); A conta(, se faz favor/)
 IX restaurante

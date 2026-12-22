@@ -51,7 +51,7 @@ TASKS = [
             [GREETING, slot("sorry", "lời xin lỗi", "an apology", ["desculpe", "desculpa", "me desculpe", "me desculpa", "perdão", "sinto muito", "peço desculpas", "desculpas"], repeatable=True),
              slot("late", "đến muộn mười phút", "ten minutes late", ["dez minutos", "dez min"], cue=True)],
             "Oi, Bruno! Desculpe, vou chegar dez minutos atrasado.", [("Gửi", "To", "Bruno"), ("Muộn", "Late by", "10 phút")], (6, 45), ["chego", "chegar", "atrasado", "atrasada", "atrasar", "atraso", "vou", "tarde"]),
-    writing("r_course", "simple_form", FORM, ("Hãy điền tờ khai đăng ký khoá học với thông tin trên thẻ.", "Fill in the course registration form with the details on the card."),
+    writing("r_course", "simple_form", FORM, ("Hãy điền tờ khai đăng ký khóa học với thông tin trên thẻ.", "Fill in the course registration form with the details on the card."),
             [slot("name", "tên", "first name", ["minh"], cue=True), slot("surname", "họ của bạn", "family name", ["cao"], cue=True), slot("city", "thành phố", "city", ["curitiba"], cue=True), slot("phone", "số điện thoại", "phone number", ["41 99876 5432", "41998765432", "41 998765432", "41 99876 54 32"], cue=True)],
             "Minh | Cao | Curitiba | 41 99876 5432", [("Tên", "First name", "Minh"), ("Họ", "Family name", "Cao"), ("Thành phố", "City", "Curitiba"), ("Điện thoại", "Phone", "41 99876 5432")], (4, 20),
             fields=[("nome", "Nome", "name"), ("sobrenome", "Sobrenome", "surname"), ("cidade", "Cidade", "city"), ("telefone", "Telefone", "phone")]),

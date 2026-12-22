@@ -1780,10 +1780,10 @@
       "topic": "animals",
       "examples": [
         {
-          "target": "A galinha tem três ovos.",
+          "target": "A galinha põe ovos.",
           "translations": {
-            "en": "The hen has three eggs.",
-            "vi": "Con gà mái có ba quả trứng."
+            "en": "The hen lays eggs.",
+            "vi": "Con gà mái đẻ trứng."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -3765,7 +3765,7 @@
           "target": "O carro dele é azul.",
           "translations": {
             "en": "His car is blue.",
-            "vi": "Xe của anh ấy màu xanh."
+            "vi": "Xe của anh ấy màu xanh dương."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -4727,9 +4727,9 @@
       "topic": "places",
       "examples": [
         {
-          "target": "Não tem lugar nos hotéis.",
+          "target": "Não tem vaga nos hotéis.",
           "translations": {
-            "en": "There is no room in the hotels.",
+            "en": "There are no rooms free in the hotels.",
             "vi": "Các khách sạn đều hết chỗ."
           },
           "source": "original-lexicon-etl",
@@ -5090,9 +5090,9 @@
         "vi": "vì, qua, mỗi"
       },
       "pronunciation": {
-        "value": "puʁ",
+        "value": "poʁ",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -5244,7 +5244,7 @@
       "topic": "time",
       "examples": [
         {
-          "target": "A loja abre até as seis.",
+          "target": "A loja fica aberta até as seis.",
           "translations": {
             "en": "The shop is open until six.",
             "vi": "Cửa hàng mở đến sáu giờ."
@@ -5494,9 +5494,9 @@
         "vi": "vì, bởi vì"
       },
       "pronunciation": {
-        "value": "puʁˈke",
+        "value": "poʁˈke",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -5926,9 +5926,9 @@
         "vi": "bao nhiêu"
       },
       "pronunciation": {
-        "value": "ˈkʷɐ̃.tu",
+        "value": "ˈkwɐ̃.tu",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -8061,7 +8061,7 @@
       "topic": "family",
       "examples": [
         {
-          "target": "A mãe de Bruno é professora.",
+          "target": "A mãe do Bruno é professora.",
           "translations": {
             "en": "Bruno's mother is a teacher.",
             "vi": "Mẹ của Bruno là giáo viên."
@@ -8666,7 +8666,7 @@
       "topic": "family",
       "examples": [
         {
-          "target": "O marido de Ana cozinha bem.",
+          "target": "O marido da Ana cozinha bem.",
           "translations": {
             "en": "Ana's husband cooks well.",
             "vi": "Chồng của Ana nấu ăn ngon."
@@ -10224,7 +10224,7 @@
       "topic": "time",
       "examples": [
         {
-          "target": "Hoje é o aniversário da Julia.",
+          "target": "Hoje é o aniversário da Júlia.",
           "translations": {
             "en": "Today is Julia's birthday.",
             "vi": "Hôm nay là sinh nhật Julia."
@@ -10777,8 +10777,8 @@
         {
           "target": "Ele sempre toma café aqui.",
           "translations": {
-            "en": "He always has coffee here.",
-            "vi": "Anh ấy luôn uống cà phê ở đây."
+            "en": "He always has breakfast here.",
+            "vi": "Anh ấy luôn ăn sáng ở đây."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -12487,7 +12487,7 @@
           "target": "O céu está azul.",
           "translations": {
             "en": "The sky is blue.",
-            "vi": "Bầu trời màu xanh."
+            "vi": "Bầu trời màu xanh dương."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -12534,7 +12534,7 @@
           "target": "A saia é verde.",
           "translations": {
             "en": "The skirt is green.",
-            "vi": "Cái váy màu xanh lá."
+            "vi": "Cái chân váy màu xanh lá."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -12748,7 +12748,7 @@
           "target": "O vestido rosa é lindo.",
           "translations": {
             "en": "The pink dress is beautiful.",
-            "vi": "Cái váy hồng rất đẹp."
+            "vi": "Cái váy liền màu hồng rất đẹp."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -14509,9 +14509,9 @@
         "vi": "hồi hộp, căng thẳng"
       },
       "pronunciation": {
-        "value": "neʁ.ˈvo.zu",
+        "value": "neʁˈvo.zu",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -15690,7 +15690,7 @@
       "partOfSpeech": "adjective",
       "glosses": {
         "en": "late, delayed",
-        "vi": "bị trễ"
+        "vi": "bị muộn, chậm giờ"
       },
       "pronunciation": {
         "value": "a.tɾaˈza.du",
@@ -15709,7 +15709,7 @@
           "target": "O ônibus está atrasado.",
           "translations": {
             "en": "The bus is late.",
-            "vi": "Xe buýt bị trễ."
+            "vi": "Xe buýt bị muộn."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -16488,7 +16488,7 @@
       "partOfSpeech": "adverb",
       "glosses": {
         "en": "together",
-        "vi": "cùng nhau"
+        "vi": "cùng nhau (toàn nữ: juntas)"
       },
       "topic": "everyday",
       "examples": [
@@ -16521,10 +16521,10 @@
       "topic": "everyday",
       "examples": [
         {
-          "target": "Escreve assim, com dois erres.",
+          "target": "Escreva assim, com dois erres.",
           "translations": {
-            "en": "You write it like this, with two r's.",
-            "vi": "Viết thế này, có hai chữ r."
+            "en": "Write it like this, with two r's.",
+            "vi": "Hãy viết thế này, có hai chữ r."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -16547,9 +16547,9 @@
         "vi": "chậm, từ từ"
       },
       "pronunciation": {
-        "value": "de.vaˈɡa(ʁ)",
+        "value": "de.vaˈɡaʁ",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -17904,9 +17904,9 @@
         "vi": "dầu ăn"
       },
       "pronunciation": {
-        "value": "ˈɔ.ʎu",
+        "value": "ˈɔ.lju",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -17919,8 +17919,8 @@
         {
           "target": "Compre óleo no mercado.",
           "translations": {
-            "en": "Buy oil at the market.",
-            "vi": "Mua dầu ăn ở chợ nhé."
+            "en": "Buy oil at the supermarket.",
+            "vi": "Mua dầu ăn ở siêu thị nhé."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -18397,10 +18397,10 @@
       "topic": "food",
       "examples": [
         {
-          "target": "O suco de abacaxi é gelado.",
+          "target": "O suco de abacaxi está gelado.",
           "translations": {
             "en": "The pineapple juice is ice-cold.",
-            "vi": "Nước dứa ướp lạnh."
+            "vi": "Nước dứa lạnh lắm."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -18879,10 +18879,10 @@
       "topic": "food",
       "examples": [
         {
-          "target": "A xícara é de café.",
+          "target": "Quero uma xícara de café.",
           "translations": {
-            "en": "It is a coffee cup.",
-            "vi": "Đây là tách cà phê."
+            "en": "I want a cup of coffee.",
+            "vi": "Tôi muốn một tách cà phê."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -18959,7 +18959,7 @@
       "gender": "masculine",
       "glosses": {
         "en": "fork",
-        "vi": "cái nĩa"
+        "vi": "cái dĩa (nĩa)"
       },
       "topic": "food",
       "examples": [
@@ -18967,7 +18967,7 @@
           "target": "Falta um garfo na mesa.",
           "translations": {
             "en": "There is a fork missing on the table.",
-            "vi": "Trên bàn thiếu một cái nĩa."
+            "vi": "Trên bàn thiếu một cái dĩa."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -20503,10 +20503,10 @@
       "topic": "home",
       "examples": [
         {
-          "target": "O lixo sai na segunda-feira.",
+          "target": "Eu levo o lixo para fora.",
           "translations": {
-            "en": "The trash goes out on Monday.",
-            "vi": "Thứ Hai đổ rác."
+            "en": "I take the trash out.",
+            "vi": "Tôi mang rác ra ngoài."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -20794,7 +20794,7 @@
           "target": "O vestido azul é bonito.",
           "translations": {
             "en": "The blue dress is pretty.",
-            "vi": "Cái váy xanh đẹp."
+            "vi": "Cái váy liền màu xanh dương đẹp lắm."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -22452,7 +22452,7 @@
       "topic": "body",
       "examples": [
         {
-          "target": "Fruta é boa para a saúde.",
+          "target": "A fruta é boa para a saúde.",
           "translations": {
             "en": "Fruit is good for your health.",
             "vi": "Trái cây tốt cho sức khỏe."
@@ -23543,7 +23543,7 @@
       "gender": "masculine",
       "glosses": {
         "en": "market",
-        "vi": "chợ, siêu thị nhỏ"
+        "vi": "siêu thị nhỏ, chợ"
       },
       "pronunciation": {
         "value": "meʁˈka.du",
@@ -23995,7 +23995,7 @@
           "target": "O voo está atrasado.",
           "translations": {
             "en": "The flight is delayed.",
-            "vi": "Chuyến bay bị trễ."
+            "vi": "Chuyến bay bị chậm."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -24216,7 +24216,7 @@
       "gender": "masculine",
       "glosses": {
         "en": "ticket",
-        "vi": "vé (xem phim, metro)"
+        "vi": "vé (tàu điện ngầm, xe buýt)"
       },
       "pronunciation": {
         "value": "biˈʎe.t͡ʃi",
@@ -24485,7 +24485,7 @@
       "gender": "masculine",
       "glosses": {
         "en": "traffic",
-        "vi": "giao thông, kẹt xe"
+        "vi": "giao thông, tắc đường"
       },
       "pronunciation": {
         "value": "ˈtɾɐ̃.zi.tu",
@@ -24504,7 +24504,7 @@
           "target": "Tem muito trânsito às seis.",
           "translations": {
             "en": "There is a lot of traffic at six.",
-            "vi": "Sáu giờ thì kẹt xe nhiều."
+            "vi": "Sáu giờ thì đường tắc lắm."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -24589,7 +24589,7 @@
           "target": "O trem está com atraso de dez minutos.",
           "translations": {
             "en": "The train is ten minutes late.",
-            "vi": "Tàu trễ mười phút."
+            "vi": "Tàu chậm mười phút."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -24994,7 +24994,7 @@
       "gender": "feminine",
       "glosses": {
         "en": "appointment",
-        "vi": "buổi khám, buổi hẹn"
+        "vi": "buổi khám, buổi tư vấn"
       },
       "topic": "time",
       "examples": [
@@ -27415,7 +27415,7 @@
       "gender": "masculine",
       "glosses": {
         "en": "change",
-        "vi": "tiền thối lại"
+        "vi": "tiền trả lại, tiền thừa"
       },
       "topic": "shopping",
       "examples": [
@@ -27423,7 +27423,7 @@
           "target": "Aqui está o seu troco.",
           "translations": {
             "en": "Here is your change.",
-            "vi": "Đây là tiền thối của bạn."
+            "vi": "Đây là tiền thừa của bạn."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -27476,9 +27476,9 @@
         "vi": "quầy tính tiền"
       },
       "pronunciation": {
-        "value": "ˈka.ʃɐ",
+        "value": "ˈkaj.ʃɐ",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -30150,10 +30150,10 @@
       "topic": "everyday",
       "examples": [
         {
-          "target": "Ele diz bom dia a todos.",
+          "target": "Ele diz que está cansado.",
           "translations": {
-            "en": "He says good morning to everyone.",
-            "vi": "Anh ấy chào buổi sáng mọi người."
+            "en": "He says he is tired.",
+            "vi": "Anh ấy nói là anh ấy mệt."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -34239,7 +34239,7 @@
       "topic": "everyday",
       "examples": [
         {
-          "target": "O elevador funciona hoje.",
+          "target": "O elevador está funcionando hoje.",
           "translations": {
             "en": "The elevator is working today.",
             "vi": "Hôm nay thang máy chạy được."
@@ -34752,10 +34752,10 @@
       "topic": "time",
       "examples": [
         {
-          "target": "De manhã eu tomo café.",
+          "target": "De manhã eu tomo café em casa.",
           "translations": {
-            "en": "In the morning I have coffee.",
-            "vi": "Buổi sáng tôi uống cà phê."
+            "en": "In the morning I have breakfast at home.",
+            "vi": "Buổi sáng tôi ăn sáng ở nhà."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -35772,10 +35772,10 @@
       "topic": "clothing",
       "examples": [
         {
-          "target": "Ela veste uma saia preta.",
+          "target": "Eu visto o casaco antes de sair.",
           "translations": {
-            "en": "She is wearing a black skirt.",
-            "vi": "Cô ấy mặc chân váy đen."
+            "en": "I put on my coat before going out.",
+            "vi": "Tôi mặc áo khoác trước khi ra ngoài."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -38212,7 +38212,7 @@
           "target": "Que surpresa boa!",
           "translations": {
             "en": "What a nice surprise!",
-            "vi": "Bất ngờ quá!"
+            "vi": "Bất ngờ thú vị quá!"
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -41289,9 +41289,9 @@
         "vi": "đỗ xe"
       },
       "pronunciation": {
-        "value": "(i)ʃ.tɐ.sjuˈnaɾ",
+        "value": "is.ta.sjoˈna(ʁ)",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -41587,7 +41587,7 @@
           "target": "Avise se você vai atrasar.",
           "translations": {
             "en": "Let me know if you'll be late.",
-            "vi": "Nếu đến trễ thì báo nhé."
+            "vi": "Nếu đến muộn thì báo nhé."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -42726,9 +42726,9 @@
         "vi": "bất kỳ"
       },
       "pronunciation": {
-        "value": "ˌkwawˈkɛ(ʁ)",
+        "value": "ˌkwawˈkɛʁ",
         "notation": "ipa",
-        "source": "kaikki-en"
+        "source": "original-lexicon-etl"
       },
       "frequency": {
         "source": "frequencywords",
@@ -42892,7 +42892,7 @@
           "target": "O comboio para o Porto está atrasado.",
           "translations": {
             "en": "The train to Porto is late.",
-            "vi": "Tàu đi Porto bị trễ."
+            "vi": "Tàu đi Porto bị chậm."
           },
           "source": "original-lexicon-etl",
           "key": "add"

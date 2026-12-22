@@ -52,7 +52,7 @@ y Minha mãe mora em Huế. | Mẹ tôi sống ở Huế. | {minha}
 y Nosso cachorro come muito. | Con chó của chúng tôi ăn nhiều. {nosso,comer}
 x @nossa | Nhà chúng tôi yên tĩnh.; Phố của họ yên tĩnh.; Phố của chúng tôi ồn ào. {nossa}
 n nossa: minha sua numa
-f Não tem lugar [nos] hotéis. | Các khách sạn hết chỗ rồi. | nas, no, na {nos-preposition}
+f Não tem vaga [nos] hotéis. | Các khách sạn hết chỗ rồi. | nas, no, na {nos-preposition}
 """)
 # ---- unit b: verbs
 lesson("ub-l0", "ser estar ter haver ele ela eles elas nos voces quem", """
@@ -194,7 +194,7 @@ f [São] três horas. | Ba giờ rồi. | É, Está, Tem
 f [É] uma hora. | Một giờ rồi. | São, Está, Tem
 f A aula começa [às] sete. | Lớp học bắt đầu lúc bảy giờ. | as, à, no
 f Não trabalho [no] domingo. | Tôi không làm việc Chủ nhật. | na, em, às
-w A loja abre até as seis. | Cửa hàng mở đến sáu giờ. | desde em
+w A loja fica aberta até as seis. | Cửa hàng mở đến sáu giờ. | desde em
 w Tenho médico na quinta-feira. | Thứ Năm tôi có hẹn bác sĩ. | no quarta-feira
 y São duas horas. | Bây giờ là hai giờ. | São duas.; Agora são duas horas.; São duas horas agora.; São duas da tarde.
 x @segunda-feira | Lớp học bắt đầu vào thứ Ba.; Lớp học kết thúc vào thứ Hai.; Thứ Hai không có lớp học.

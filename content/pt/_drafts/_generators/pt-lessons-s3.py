@@ -43,7 +43,7 @@ lesson("ug-l0", "mensagem logo depois cedo tarde-adverb festa aniversario", """
 RC ug_festa | Bữa tiệc ở đâu? | ở nhà Carla | ở nhà Lan; ở quán bar; ở rạp chiếu phim
 RC ug_festa | Bữa tiệc bắt đầu lúc nào? | thứ Bảy, tám giờ tối | thứ Bảy, tám giờ sáng; Chủ nhật, tám giờ tối; thứ Sáu, bảy giờ tối
 RC ug_festa | Tại sao có bữa tiệc? | sinh nhật Carla | sinh nhật Lan; Carla có việc mới; ngày lễ
-RC ug_atraso | Vì sao Bruno đến muộn? | xe buýt bị trễ | anh ấy dậy muộn; anh ấy đi nhầm xe buýt; anh ấy chờ một người bạn
+RC ug_atraso | Vì sao Bruno đến muộn? | xe buýt bị muộn | anh ấy dậy muộn; anh ấy đi nhầm xe buýt; anh ấy chờ một người bạn
 RC ug_atraso | Mai nên chờ ở đâu? | ở lối vào rạp chiếu phim | ở trạm xe buýt; ở nhà Bruno; ở lối ra rạp chiếu phim
 f Hoje eu chego [tarde]. | Hôm nay tôi đến muộn. | logo, cedo, depois {tarde-adverb}
 n tarde-adverb: cedo logo depois
@@ -66,8 +66,8 @@ w O jogo termina às dez. | Trận đấu kết thúc lúc mười giờ. | come
 y A que horas a loja abre? | Cửa hàng mở cửa lúc mấy giờ? | (A que/Que) horas (a loja abre/abre a loja/vocês abrem)?; Quando (a loja abre/abre a loja)?; A loja abre (a que horas/que horas/quando)?; Qual (é/) (o horário/a hora) (da loja/de abertura da loja/de funcionamento da loja)? {loja}
 """)
 lesson("ug-l3", "data janeiro fevereiro marco abril maio junho", """
-RC ug_curso | Khoá học bắt đầu khi nào? | ngày 3 tháng Ba | ngày 30 tháng Sáu; ngày 3 tháng Năm; ngày 13 tháng Ba
-RC ug_curso | Khoá học có giờ vào những ngày nào? | thứ Ba và thứ Năm | thứ Hai và thứ Tư; thứ Ba và thứ Sáu; thứ Bảy
+RC ug_curso | Khóa học bắt đầu khi nào? | ngày 3 tháng Ba | ngày 30 tháng Sáu; ngày 3 tháng Năm; ngày 13 tháng Ba
+RC ug_curso | Khóa học có giờ vào những ngày nào? | thứ Ba và thứ Năm | thứ Hai và thứ Tư; thứ Ba và thứ Sáu; thứ Bảy
 RC ug_curso | Mỗi tháng học phí bao nhiêu? | 90 real | 19 real; 30 real; 900 real
 f Meu aniversário é [em] abril. | Sinh nhật tôi vào tháng Tư. | no, na, às
 y Qual é a data da viagem? | Ngày đi là ngày nào? | Qual (é/) (a data/o dia) da (viagem/partida)?; (Em que dia/Que dia/Quando) é a (viagem/partida)?; A (viagem/partida) é (quando/que dia/em que dia)?

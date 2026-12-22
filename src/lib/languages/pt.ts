@@ -107,10 +107,21 @@ const PORTUGAL_WORDS: readonly PortugalPair[] = [
   ["dezanove", "dezenove"],
   ["catorze", "quatorze"],
 ];
-/** "gelado" is Portugal's ice cream and everybody's "ice-cold": it counts only as a typed answer to a key with "sorvete". */
+/**
+ * Words with another meaning in Brazil too: "gelado" (ice-cold), "bilhete" (a metro ticket), "renda" (income), "rapariga" (offensive in much of
+ * Brazil). They count only as a typed answer to a key with the Brazilian word.
+ */
 const PORTUGAL_TYPED_ONLY: readonly PortugalPair[] = [
   ["gelado", "sorvete"],
   ["gelados", "sorvetes"],
+  ["bilhete", "passagem", ["m", "f"]],
+  ["bilhetes", "passagens", ["m", "f"]],
+  ["ementa", "cardapio", ["f", "m"]],
+  ["empregado de mesa", "garcom"],
+  ["empregado", "garcom"],
+  ["renda", "aluguel", ["f", "m"]],
+  ["rapariga", "moca"],
+  ["raparigas", "mocas"],
 ];
 
 const longestFirst = (pairs: readonly PortugalPair[]) => [...pairs].sort((a, b) => b[0].length - a[0].length);
@@ -197,7 +208,7 @@ export const pt: LanguageRules = latinRules(
     yesNo: { yes: ["sim"], no: ["não"] },
     otherPerson: OTHER_PERSON,
     grammarLabels: {
-      persons: { "pre:1s": "eu", "pre:2s": "tu", "pre:3s": "você, ele, ela", "pre:1p": "nós", "pre:2p": "vós", "pre:3p": "vocês, eles, elas" },
+      persons: { "pre:1s": "eu", "pre:2s": "tu", "pre:3s": "você, ele, ela", "pre:1p": "nós", "pre:3p": "vocês, eles, elas" },
       presentTense: "presente",
       articleGenders: { o: "masculine", os: "masculine", um: "masculine", a: "feminine", as: "feminine", uma: "feminine" },
     },

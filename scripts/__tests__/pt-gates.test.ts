@@ -117,14 +117,14 @@ describe("Portuguese build plugin", () => {
   });
 
   test("regular paradigms, with the spelling that keeps the sound", () => {
-    expect(table("falar", "ar-regular", "falar falo falas fala falamos falais falam falei falou falando")).toEqual([]);
-    expect(table("ficar", "ar-regular", "ficar fico ficas fica ficamos ficais ficam fiquei ficou ficando")).toEqual([]);
-    expect(table("pagar", "ar-regular", "pagar pago pagas paga pagamos pagais pagam paguei pagou pagando")).toEqual([]);
-    expect(table("começar", "ar-regular", "começar começo começas começa começamos começais começam comecei começou começando")).toEqual([]);
-    expect(table("comer", "er-regular", "comer como comes come comemos comeis comem comi comeu comendo")).toEqual([]);
-    expect(table("conhecer", "er-regular", "conhecer conheço conheces conhece conhecemos conheceis conhecem conheci conheceu conhecendo")).toEqual([]);
-    expect(table("abrir", "ir-regular", "abrir abro abres abre abrimos abris abrem abri abriu abrindo")).toEqual([]);
-    expect(table("comer", "er-regular", "comer como comes coma comemos comeis comem comi comeu comendo")).toHaveLength(1);
+    expect(table("falar", "ar-regular", "falar falo falas fala falamos falam falei falou falando")).toEqual([]);
+    expect(table("ficar", "ar-regular", "ficar fico ficas fica ficamos ficam fiquei ficou ficando")).toEqual([]);
+    expect(table("pagar", "ar-regular", "pagar pago pagas paga pagamos pagam paguei pagou pagando")).toEqual([]);
+    expect(table("começar", "ar-regular", "começar começo começas começa começamos começam comecei começou começando")).toEqual([]);
+    expect(table("comer", "er-regular", "comer como comes come comemos comem comi comeu comendo")).toEqual([]);
+    expect(table("conhecer", "er-regular", "conhecer conheço conheces conhece conhecemos conhecem conheci conheceu conhecendo")).toEqual([]);
+    expect(table("abrir", "ir-regular", "abrir abro abres abre abrimos abrem abri abriu abrindo")).toEqual([]);
+    expect(table("comer", "er-regular", "comer como comes coma comemos comem comi comeu comendo")).toHaveLength(1);
     expect(table("dormir", "irregular", "dormir durmo dormes dorme dormimos dormis dormem dormi dormiu dormindo")).toEqual([]);
   });
 

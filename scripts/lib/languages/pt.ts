@@ -23,8 +23,8 @@ export const PT_ARTICLES: ArticleRules = {
   wholeSurfaces: ["a gente", "a pé", "a que horas", "o que", "o de sempre"],
 };
 
-/** pre:2s (tu) and pre:2p (vós) are for recognition; the course speaks with você / vocês (content/pt/VARIETY.md). */
-export const PT_PARADIGM_CELLS = ["inf", "pre:1s", "pre:2s", "pre:3s", "pre:1p", "pre:2p", "pre:3p", "pas:1s", "pas:3s", "ger"] as const;
+/** pre:2s (tu) is for recognition; the course speaks with você / vocês (content/pt/VARIETY.md). No cell for vós: it lives only in old texts. */
+export const PT_PARADIGM_CELLS = ["inf", "pre:1s", "pre:2s", "pre:3s", "pre:1p", "pre:3p", "pas:1s", "pas:3s", "ger"] as const;
 
 const MORPHOLOGY_SOURCE = "content/pt/lexicon/derived/morphology.json";
 
@@ -35,9 +35,9 @@ function cellEvidencedBy(cellId: string, atom: string): boolean {
 }
 
 const REGULAR: Readonly<Record<string, readonly string[]>> = {
-  "ar-regular": ["o", "as", "a", "amos", "ais", "am", "ei", "ou", "ando"],
-  "er-regular": ["o", "es", "e", "emos", "eis", "em", "i", "eu", "endo"],
-  "ir-regular": ["o", "es", "e", "imos", "is", "em", "i", "iu", "indo"],
+  "ar-regular": ["o", "as", "a", "amos", "am", "ei", "ou", "ando"],
+  "er-regular": ["o", "es", "e", "emos", "em", "i", "eu", "endo"],
+  "ir-regular": ["o", "es", "e", "imos", "em", "i", "iu", "indo"],
 };
 
 /** The stem's last letter before an ending, spelled so that the sound stays: ficar → fiquei, conhecer → conheço. */
