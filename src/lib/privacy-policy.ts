@@ -15,6 +15,7 @@
  */
 
 import type { UiLanguage } from "./i18n/translate";
+import { TUTOR_BUILT } from "./tutor/flag";
 
 export const PRIVACY_POLICY_VERSION = "1.4";
 export const PRIVACY_POLICY_EFFECTIVE = "2026-12-22";
@@ -172,21 +173,87 @@ export const PRIVACY_POLICY_HEADING: Record<UiLanguage, string> = {
   vi: "Chính sách quyền riêng tư",
 };
 
-/** The policy sections in a UI language. */
-export function privacyPolicySections(lang: UiLanguage): readonly PolicySection[] {
-  return BY_LANGUAGE[lang];
+/**
+ * P5f: the policy of a build WITH the optional AI help (EXPO_PUBLIC_TUTOR=1; no build of this repository today). It is
+ * the text above with every sentence replaced that such a build would make untrue, and one section more. The app shows
+ * the policy of the build it is; a test holds that each sentence below is found and that the two languages match.
+ */
+export const PRIVACY_POLICY_VERSION_WITH_AI = "2.0";
+type AiEdits = { replace: readonly (readonly [from: string, to: string])[]; section: PolicySection };
+const WITH_AI: Record<UiLanguage, AiEdits> = {
+  en: {
+    replace: [
+      ["The app itself makes no network requests: your", "The app itself makes no network requests, except for AI help if you turn it on: your"],
+      [
+        "The one exception to \"nothing leaves the device\" is speaking practice: the app asks",
+        "There are two exceptions to \"nothing leaves the device\". One is AI help, which is off until you turn it on and has its own section below. The other is speaking practice: the app asks",
+      ],
+      ["(declared by the underlying framework; the app makes no requests of its own)", "(used only for AI help, and only after you turn it on)"],
+      [
+        "The app contains a switch for an optional AI tutor. It is disabled: the app contains no AI service credentials, makes no AI requests, and no AI is ever involved in checking or scoring your work.",
+        "The app contains no AI service credentials of its own, and no AI is ever involved in checking or scoring your work.",
+      ],
+      ["Deleting the app removes all of it.", "Deleting the app removes all of it, with one exception: an iPhone can keep the key you typed for AI help, so turn AI help off before you delete the app."],
+      [" — for example if an optional online feature is ever added —", ""],
+    ],
+    section: {
+      title: "AI help (off until you turn it on)",
+      paragraphs: [
+        "AI help can explain a mistake the app has found, or give advice on a text you wrote. You choose the provider (OpenAI or a service that works the same way, Google Gemini, or Anthropic) and use your own key and your own contract with it. The provider bills you, not us.",
+        "Nothing is sent when you turn it on. Each time you press \"Why?\" or \"Hints\", the app sends one message from your phone straight to the provider you chose: the current exercise, the rule or the points the app has already found, and the sentence or text you wrote for it. It does not send your progress, your level, other answers, recordings, recognized speech, your name or any identifier of ours. As with every internet connection, the provider sees your network address. Do not write personal details into an exercise you ask about.",
+        "What the provider does with the message is decided by its own terms, not by this policy. It can keep it for a time, and some free plans use it to improve their products. Providers also have a minimum age; Google's is 18.",
+        "The key is stored only in your phone's secure storage. It is not part of your progress, your backups or your exports. The app does not store the answers and does not keep a record of the requests. You can turn AI help off at any time in your profile: this stops a request that is under way and deletes the key from the phone. A message that has already been sent can only be deleted by the provider.",
+      ],
+    },
+  },
+  vi: {
+    replace: [
+      ["Bản thân ứng dụng không gửi yêu cầu mạng nào: tiến độ", "Bản thân ứng dụng không gửi yêu cầu mạng nào, trừ phần trợ giúp bằng AI nếu bạn bật nó: tiến độ"],
+      [
+        "Ngoại lệ duy nhất của “không có gì rời khỏi thiết bị” là luyện nói: ứng dụng nhờ",
+        "Có hai ngoại lệ của “không có gì rời khỏi thiết bị”. Một là trợ giúp bằng AI, luôn tắt cho đến khi bạn bật và có mục riêng ở dưới. Hai là luyện nói: ứng dụng nhờ",
+      ],
+      ["(do nền tảng bên dưới khai báo; ứng dụng không tự gửi yêu cầu nào)", "(chỉ dùng cho trợ giúp bằng AI, và chỉ sau khi bạn bật)"],
+      [
+        "Ứng dụng có một công tắc cho trợ lý AI tùy chọn. Công tắc này đang tắt: ứng dụng không chứa thông tin đăng nhập dịch vụ AI nào, không gửi yêu cầu AI nào, và không có AI nào tham gia kiểm tra hay chấm điểm bài làm của bạn.",
+        "Ứng dụng không chứa thông tin đăng nhập dịch vụ AI nào của riêng nó, và không có AI nào tham gia kiểm tra hay chấm điểm bài làm của bạn.",
+      ],
+      ["Xóa ứng dụng sẽ xóa tất cả.", "Xóa ứng dụng sẽ xóa tất cả, trừ một thứ: iPhone có thể giữ lại khóa bạn đã nhập cho trợ giúp bằng AI, nên hãy tắt trợ giúp này trước khi xóa ứng dụng."],
+      [" — ví dụ nếu có thêm một tính năng trực tuyến tùy chọn —", ","],
+    ],
+    section: {
+      title: "Trợ giúp bằng AI (tắt cho đến khi bạn bật)",
+      paragraphs: [
+        "Trợ giúp bằng AI có thể giải thích một lỗi mà ứng dụng đã tìm ra, hoặc góp ý cho đoạn bạn viết. Bạn chọn nhà cung cấp (OpenAI hoặc một dịch vụ hoạt động giống như vậy, Google Gemini, hoặc Anthropic) và dùng khóa của bạn, theo hợp đồng của bạn với họ. Nhà cung cấp tính tiền với bạn, không phải chúng tôi.",
+        "Khi bạn bật, chưa có gì được gửi. Mỗi lần bạn bấm “Tại sao?” hoặc “Gợi ý”, ứng dụng gửi một tin từ điện thoại của bạn thẳng đến nhà cung cấp bạn chọn: bài tập đang làm, quy tắc hoặc các điểm ứng dụng đã tìm ra, và câu hoặc đoạn bạn viết cho bài đó. Ứng dụng không gửi tiến độ, trình độ, các câu trả lời khác, bản ghi âm, lời nói đã nhận dạng, tên của bạn hay mã nhận dạng nào của chúng tôi. Như mọi kết nối internet, nhà cung cấp thấy địa chỉ mạng của bạn. Đừng viết thông tin cá nhân vào bài mà bạn sẽ hỏi AI.",
+        "Nhà cung cấp làm gì với tin đó là theo điều khoản của họ, không theo chính sách này. Họ có thể giữ lại một thời gian, và một số gói miễn phí dùng nội dung đó để cải thiện sản phẩm của họ. Nhà cung cấp cũng có quy định về tuổi; Google yêu cầu từ 18 tuổi.",
+        "Khóa chỉ được lưu trong bộ nhớ bảo mật của điện thoại. Khóa không nằm trong tiến độ, bản sao lưu hay tệp bạn xuất. Ứng dụng không lưu câu trả lời của AI và không giữ nhật ký các lần gửi. Bạn có thể tắt trợ giúp bằng AI bất cứ lúc nào trong hồ sơ: ứng dụng dừng yêu cầu đang chạy và xóa khóa khỏi điện thoại. Tin đã gửi đi thì chỉ nhà cung cấp mới xóa được.",
+      ],
+    },
+  },
+};
+
+/** The new section stands before "Backups", where the text about what can leave the phone ends. */
+const AI_SECTION_AT = 3;
+function withAi(sections: readonly PolicySection[], { replace, section }: AiEdits): PolicySection[] {
+  const edited = sections.map((s) => ({ title: s.title, paragraphs: s.paragraphs.map((p) => replace.reduce((text, [from, to]) => text.replace(from, to), p)) }));
+  return [...edited.slice(0, AI_SECTION_AT), section, ...edited.slice(AI_SECTION_AT)];
+}
+
+/** The policy sections in a UI language, for a build with or without the AI help (default: this build). */
+export function privacyPolicySections(lang: UiLanguage, ai: boolean = TUTOR_BUILT): readonly PolicySection[] {
+  return ai ? withAi(BY_LANGUAGE[lang], WITH_AI[lang]) : BY_LANGUAGE[lang];
 }
 
 /** Version line in a UI language. */
-export function privacyPolicyVersionLine(lang: UiLanguage): string {
-  return lang === "vi"
-    ? `Phiên bản ${PRIVACY_POLICY_VERSION} — hiệu lực từ ${PRIVACY_POLICY_EFFECTIVE}`
-    : `Version ${PRIVACY_POLICY_VERSION} — effective ${PRIVACY_POLICY_EFFECTIVE}`;
+export function privacyPolicyVersionLine(lang: UiLanguage, ai: boolean = TUTOR_BUILT): string {
+  const version = ai ? PRIVACY_POLICY_VERSION_WITH_AI : PRIVACY_POLICY_VERSION;
+  return lang === "vi" ? `Phiên bản ${version} — hiệu lực từ ${PRIVACY_POLICY_EFFECTIVE}` : `Version ${version} — effective ${PRIVACY_POLICY_EFFECTIVE}`;
 }
 
-function renderOne(lang: UiLanguage): string[] {
-  const lines: string[] = [`# ${PRIVACY_POLICY_HEADING[lang]}`, "", privacyPolicyVersionLine(lang), ""];
-  for (const section of BY_LANGUAGE[lang]) {
+function renderOne(lang: UiLanguage, ai: boolean): string[] {
+  const lines: string[] = [`# ${PRIVACY_POLICY_HEADING[lang]}`, "", privacyPolicyVersionLine(lang, ai), ""];
+  for (const section of privacyPolicySections(lang, ai)) {
     lines.push(`## ${section.title}`, "");
     for (const paragraph of section.paragraphs) lines.push(paragraph, "");
   }
@@ -194,6 +261,6 @@ function renderOne(lang: UiLanguage): string[] {
 }
 
 /** The policy as Markdown — English, then Vietnamese (release/PRIVACY_POLICY.md is exactly this). */
-export function renderPrivacyPolicyMarkdown(): string {
-  return [...renderOne("en"), "---", "", ...renderOne("vi")].join("\n");
+export function renderPrivacyPolicyMarkdown(ai: boolean = TUTOR_BUILT): string {
+  return [...renderOne("en", ai), "---", "", ...renderOne("vi", ai)].join("\n");
 }

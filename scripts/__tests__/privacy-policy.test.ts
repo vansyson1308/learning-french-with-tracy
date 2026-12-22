@@ -12,6 +12,7 @@ import { join } from "path";
 import {
   PRIVACY_POLICY_SECTIONS,
   PRIVACY_POLICY_SECTIONS_VI,
+  privacyPolicySections,
   renderPrivacyPolicyMarkdown,
 } from "../../src/lib/privacy-policy";
 
@@ -58,6 +59,29 @@ function sourceFiles(dir: string): string[] {
 describe("privacy policy source and Markdown", () => {
   test("release/PRIVACY_POLICY.md is exactly the rendered in-app source", () => {
     expect(readFileSync("release/PRIVACY_POLICY.md", "utf8")).toBe(renderPrivacyPolicyMarkdown());
+  });
+
+  test("P5f: this build has no AI help, and its policy is the one without it", () => {
+    expect(privacyPolicySections("en")).toBe(PRIVACY_POLICY_SECTIONS);
+    expect(policyText).toMatch(/makes no network requests: your/);
+    expect(policyTextVi).toMatch(/không gửi yêu cầu mạng nào: tiến độ/);
+  });
+
+  test("P5f: the policy of a build with AI help names it and keeps no sentence that is then untrue, in both languages", () => {
+    const text = (lang: "en" | "vi") => privacyPolicySections(lang, true).map((s) => [s.title, ...s.paragraphs].join("\n")).join("\n");
+    const [en, vi] = [text("en"), text("vi")];
+    expect(privacyPolicySections("vi", true).map((s) => s.paragraphs.length)).toEqual(privacyPolicySections("en", true).map((s) => s.paragraphs.length));
+    for (const gone of [/no network requests: your/, /The one exception/, /no requests of its own/, /makes no AI requests/, /It is disabled/, /removes all of it\. /, /ever added/]) expect({ gone, hit: gone.test(en) }).toEqual({ gone, hit: false });
+    for (const gone of [/mạng nào: tiến độ/, /Ngoại lệ duy nhất/, /không tự gửi yêu cầu nào/, /không gửi yêu cầu AI nào/, /Công tắc này đang tắt/, /sẽ xóa tất cả\. /, /nếu có thêm một tính năng/]) expect({ gone, hit: gone.test(vi) }).toEqual({ gone, hit: false });
+    // Every sentence that was replaced differs in exactly six paragraphs; the rest is the policy above, word for word.
+    const base = new Set(PRIVACY_POLICY_SECTIONS.flatMap((s) => s.paragraphs));
+    const baseVi = new Set(PRIVACY_POLICY_SECTIONS_VI.flatMap((s) => s.paragraphs));
+    expect(privacyPolicySections("en", true).flatMap((s) => s.paragraphs).filter((p) => !base.has(p)).length).toBe(6 + 4);
+    expect(privacyPolicySections("vi", true).flatMap((s) => s.paragraphs).filter((p) => !baseVi.has(p)).length).toBe(6 + 4);
+    // What leaves, to whom, who pays, how to stop.
+    for (const must of [/straight to the provider you chose/, /OpenAI.*Google Gemini.*Anthropic/, /bills you, not us/, /turn AI help off at any time/, /deletes the key/, /no AI is ever involved in checking or scoring/]) expect(en).toMatch(must);
+    for (const must of [/thẳng đến nhà cung cấp bạn chọn/, /tính tiền với bạn, không phải chúng tôi/, /tắt trợ giúp bằng AI bất cứ lúc nào/, /xóa khóa/, /không có AI nào tham gia kiểm tra hay chấm điểm/]) expect(vi).toMatch(must);
+    for (const pattern of FORBIDDEN_PROMISES) expect({ pattern, hit: pattern.test(en) || pattern.test(vi) }).toEqual({ pattern, hit: false });
   });
 
   test("states the OS speech-service boundary rather than an offline promise (§42)", () => {

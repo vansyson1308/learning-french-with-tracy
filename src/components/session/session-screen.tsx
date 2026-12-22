@@ -32,6 +32,7 @@ import { ExerciseRenderer } from "@/components/session/exercise-renderer";
 import { PostAnswerPanel } from "@/components/session/post-answer-panel";
 import { PredictCard } from "@/components/session/predict-card";
 import { RuleBanner, RuleBox } from "@/components/session/rule-help";
+import { ExplainHelp } from "@/components/tutor/gate";
 import { SessionSummary, type TodaySummaryStats } from "@/components/session/session-summary";
 import { TeachCard } from "@/components/session/teach-card";
 import { WordGlossRow } from "@/components/session/word-gloss";
@@ -355,7 +356,11 @@ export function SessionScreen({
               ) : null}
             </Animated.View>
           )}
-          {controller.brokenRule ? <RuleBox courseId={definition.courseId} rule={controller.brokenRule} again={!repairsUsedUp} /> : null}
+          {controller.brokenRule ? (
+            <RuleBox courseId={definition.courseId} rule={controller.brokenRule} again={!repairsUsedUp}>
+              <ExplainHelp key={step.stepId} courseId={definition.courseId} exercise={exercise} answer={state.answer} />
+            </RuleBox>
+          ) : null}
           {panelItemId !== null && !controller.brokenRule ? (
             <PostAnswerPanel
               courseId={definition.courseId}
