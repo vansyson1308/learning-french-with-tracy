@@ -42,7 +42,7 @@ The reviewer's 60-day simulation, run again after the fixes: the longest run of 
 
 ## Gates
 
-@@gates@@
+`gates.sh full` (typecheck, lint, i18n, golden, unit, integration, content, audio, identity) and `gates.sh web` (export, no-diagnostics, entry budget, browser smoke, guide walk) all pass locally on `25f94cdf`; the pull request lists the CI results. Not run: a device or a screen reader.
 
 Reading time (estimate, not measured with people): at most 1.3 in all stories of nine courses, with 100 words a minute, 8 s a question and 2 s a shown meaning (`story-recall.test.ts`). Against the length of the bundled audio alone, 53 of 128 stories pass 1.3 if every question is answered, and the worst reaches 1.53.
 
