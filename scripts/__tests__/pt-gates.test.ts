@@ -17,10 +17,11 @@ const lexicon = [
   noun("janeiro", "janeiro", "masculine"),
   noun("portugal", "Portugal", "masculine"),
   noun("estudante", "o estudante", "masculine"),
+  noun("avo", "a avó", "feminine"),
   noun("cafe-da-manha", "o café da manhã", "masculine"),
   { id: "pt:w:oi", surface: "oi", partOfSpeech: "interjection" },
 ];
-const plurals = { "pt:w:livro": "os livros", "pt:w:casa": "as casas", "pt:w:oculos": "—", "pt:w:costas": "—", "pt:w:janeiro": "—", "pt:w:portugal": "—" };
+const plurals = { "pt:w:livro": "os livros", "pt:w:casa": "as casas", "pt:w:avo": "as avós", "pt:w:oculos": "—", "pt:w:costas": "—", "pt:w:janeiro": "—", "pt:w:portugal": "—" };
 const ok = { lexicon, plurals };
 const ex = (id: string, extra: Record<string, unknown>) => ({ type: "typeAnswer", id, mode: "produceTarget", prompt: "x", answer: "y", ...extra });
 
@@ -54,8 +55,8 @@ describe("Portuguese course gates", () => {
   });
 
   test("an article agrees with a noun of the lexicon", () => {
-    for (const s of ["A livro é bom.", "Um casa.", "Tenho uma problema.", "Moro no casa."]) expect([s, said(s)]).toEqual([s, ["article-gender"]]);
-    for (const s of ["Vou a pé.", "A estudante estuda.", "O problema é grande.", "O café da manhã.", "Eu a vejo."]) expect([s, said(s)]).toEqual([s, []]);
+    for (const s of ["A livro é bom.", "Um casa.", "Tenho uma problema.", "Moro no casa.", "O avó."]) expect([s, said(s)]).toEqual([s, ["article-gender"]]);
+    for (const s of ["Vou a pé.", "A estudante estuda.", "O problema é grande.", "O café da manhã.", "Eu a vejo.", "Visito os avós."]) expect([s, said(s)]).toEqual([s, []]);
   });
 
   test("countries: o Brasil and o Vietnã keep their article, Portugal has none", () => {

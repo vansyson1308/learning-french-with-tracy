@@ -35,6 +35,8 @@ C = "pt-vi"
 LEXL, PLURALS, MORPH = pt_text.load(ROOT)
 IX = pt_text.Index(LEXL, PLURALS, MORPH)
 LEX = IX.lex
+# Words that answer the same question although their glosses differ (the repository's list, checked by the validator too).
+SYNONYMS = json.load(open(f"{ROOT}/content/synonym-groups.json", encoding="utf-8"))["groups"].get("pt", [])
 REGIONAL = {l["lookupForm"].lower() for l in LEXL if l.get("variety")}
 RECORDS, PROBLEMS, MET, TAUGHT = [], [], {}, {}
 
@@ -360,6 +362,9 @@ def _others(slug, teach):
     if len(same) > 5:
         same = same[k % 3:] + same[:k % 3]
     out, taken, looks = [], set(senses(slug)), {pt_text.fold(surf(slug))}
+    for group in SYNONYMS:
+        if surf(slug).lower() in group:
+            looks |= {pt_text.fold(x) for x in group}
     for s in same + rest:
         if s == slug or senses(s) & taken or pt_text.fold(surf(s)) in looks or s in out:
             continue

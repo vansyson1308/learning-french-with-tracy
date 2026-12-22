@@ -1,6 +1,6 @@
 # lessons — ingest report (pt-vi)
 
-Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 0
+Records: 108 · schema-valid: 108 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -44,6 +44,74 @@ Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 0
 - ✅ line 38 `pt-vi:ue-l1`
 - ✅ line 39 `pt-vi:ue-l2`
 - ✅ line 40 `pt-vi:ue-l3`
+- ✅ line 41 `pt-vi:uf-l0`
+- ✅ line 42 `pt-vi:uf-l1`
+- ✅ line 43 `pt-vi:uf-l2`
+- ✅ line 44 `pt-vi:uf-l3`
+- ✅ line 45 `pt-vi:ug-l0`
+- ✅ line 46 `pt-vi:ug-l1`
+- ✅ line 47 `pt-vi:ug-l2`
+- ✅ line 48 `pt-vi:ug-l3`
+- ✅ line 49 `pt-vi:uh-l0`
+- ✅ line 50 `pt-vi:uh-l1`
+- ✅ line 51 `pt-vi:uh-l2`
+- ✅ line 52 `pt-vi:uh-l3`
+- ✅ line 53 `pt-vi:ui-l0`
+- ✅ line 54 `pt-vi:ui-l1`
+- ✅ line 55 `pt-vi:ui-l2`
+- ✅ line 56 `pt-vi:ui-l3`
+- ✅ line 57 `pt-vi:uj-l0`
+- ✅ line 58 `pt-vi:uj-l1`
+- ✅ line 59 `pt-vi:uj-l2`
+- ✅ line 60 `pt-vi:uj-l3`
+- ✅ line 61 `pt-vi:uk-l0`
+- ✅ line 62 `pt-vi:uk-l1`
+- ✅ line 63 `pt-vi:uk-l2`
+- ✅ line 64 `pt-vi:uk-l3`
+- ✅ line 65 `pt-vi:ul-l0`
+- ✅ line 66 `pt-vi:ul-l1`
+- ✅ line 67 `pt-vi:ul-l2`
+- ✅ line 68 `pt-vi:ul-l3`
+- ✅ line 69 `pt-vi:um-l0`
+- ✅ line 70 `pt-vi:um-l1`
+- ✅ line 71 `pt-vi:um-l2`
+- ✅ line 72 `pt-vi:um-l3`
+- ✅ line 73 `pt-vi:un-l0`
+- ✅ line 74 `pt-vi:un-l1`
+- ✅ line 75 `pt-vi:un-l2`
+- ✅ line 76 `pt-vi:un-l3`
+- ✅ line 77 `pt-vi:uo-l0`
+- ✅ line 78 `pt-vi:uo-l1`
+- ✅ line 79 `pt-vi:uo-l2`
+- ✅ line 80 `pt-vi:uo-l3`
+- ✅ line 81 `pt-vi:up-l0`
+- ✅ line 82 `pt-vi:up-l1`
+- ✅ line 83 `pt-vi:up-l2`
+- ✅ line 84 `pt-vi:up-l3`
+- ✅ line 85 `pt-vi:uq-l0`
+- ✅ line 86 `pt-vi:uq-l1`
+- ✅ line 87 `pt-vi:uq-l2`
+- ✅ line 88 `pt-vi:uq-l3`
+- ✅ line 89 `pt-vi:ur-l0`
+- ✅ line 90 `pt-vi:ur-l1`
+- ✅ line 91 `pt-vi:ur-l2`
+- ✅ line 92 `pt-vi:ur-l3`
+- ✅ line 93 `pt-vi:us-l0`
+- ✅ line 94 `pt-vi:us-l1`
+- ✅ line 95 `pt-vi:us-l2`
+- ✅ line 96 `pt-vi:us-l3`
+- ✅ line 97 `pt-vi:ut-l0`
+- ✅ line 98 `pt-vi:ut-l1`
+- ✅ line 99 `pt-vi:ut-l2`
+- ✅ line 100 `pt-vi:ut-l3`
+- ✅ line 101 `pt-vi:uu-l0`
+- ✅ line 102 `pt-vi:uu-l1`
+- ✅ line 103 `pt-vi:uu-l2`
+- ✅ line 104 `pt-vi:uu-l3`
+- ✅ line 105 `pt-vi:uv-l0`
+- ✅ line 106 `pt-vi:uv-l1`
+- ✅ line 107 `pt-vi:uv-l2`
+- ✅ line 108 `pt-vi:uv-l3`
 
 ## Validator errors (fix these records and ingest again)
 
@@ -52,3 +120,4 @@ Records: 40 · schema-valid: 40 · failed: 0 · validator errors after merge: 0
 ## Written
 
 - content/pt/_drafts/pack.json
+- content/courses/pt-vi.json

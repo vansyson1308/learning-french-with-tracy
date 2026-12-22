@@ -46,6 +46,7 @@ RC ug_festa | Tại sao có bữa tiệc? | sinh nhật Carla | sinh nhật Lan;
 RC ug_atraso | Vì sao Bruno đến muộn? | xe buýt bị trễ | anh ấy dậy muộn; anh ấy đi nhầm xe buýt; anh ấy chờ một người bạn
 RC ug_atraso | Mai nên chờ ở đâu? | ở lối vào rạp chiếu phim | ở trạm xe buýt; ở nhà Bruno; ở lối ra rạp chiếu phim
 f Hoje eu chego [tarde]. | Hôm nay tôi đến muộn. | logo, cedo, depois {tarde-adverb}
+n tarde-adverb: cedo logo depois
 w Eu nado depois do trabalho. | Tôi bơi sau giờ làm. | antes no
 """)
 lesson("ug-l1", "aberto fechado entrada saida feriado", """

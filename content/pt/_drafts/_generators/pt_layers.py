@@ -132,3 +132,37 @@ def writing(slug, family, objs, instruction, slots, model, facts=(), size=(3, 30
         t["formFields"] = [{"id": a, "label": b, "slotId": c} for a, b, c in fields]
     t.update({"rubric": rubric, "modelAnswers": [model], "objectiveRefs": [f"pt.obj.{o}" for o in objs], "lexemeRefs": refs(model), "scoredEligibility": reserved, "reserved": reserved, "sourceRef": "original-project"})
     return t
+
+
+# ---- conversations
+def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reserved=False):
+    """A conversation: every step is the partner's line, a simpler wording of it, what the learner has to say (vi, en), the
+    accepted answers, and the things a freer answer has to hold. A wrong answer brings the simpler wording once, then the
+    conversation ends. Returns the scenario and its clips."""
+    base, clips, nodes = f"ix_{slug}", [], {}
+
+    def say(suffix, text):
+        clips.append(clip(f"{base}_{suffix}", "message", [(voice, text)], objs, reserved=reserved))
+        return f"pt.clip.{base}_{suffix}"
+
+    nodes["t_miss"] = {"kind": "terminal", "id": "t_miss", "outcome": "goal_not_met", "text": miss, "clipId": say("miss", miss)}
+    for i, step in enumerate(steps):
+        line, simple, prompt, intent, variants, concepts = step[:6]
+        refused = step[6] if len(step) > 6 else None
+        nxt = f"p{i + 1}" if i + 1 < len(steps) else "t_ok"
+        first, again = say(str(i), line), say(f"{i}_s", simple)
+        seen, accepted = set(), []
+        for v in variants:
+            for x in [v] + pt_text.variants(prompt[0], v, IX, 40)[:8]:
+                x = re.sub(r"[.!?]+$", "", x.strip())
+                if pt_text.fold(x) not in seen:
+                    seen.add(pt_text.fold(x))
+                    accepted.append(x)
+        expected = {"intent": intent, "acceptedVariants": accepted[:40], **({"requiredConcepts": concepts} if concepts else {}), **({"refusedConcepts": refused} if refused else {}), "next": nxt}
+        nodes[f"p{i}"] = {"kind": "partner", "id": f"p{i}", "text": line, "clipId": first, "rephraseText": simple, "rephraseClipId": again, "next": f"l{i}"}
+        nodes[f"l{i}"] = {"kind": "learner", "id": f"l{i}", "prompt": pair(*prompt), "expected": [expected], "noMatchNext": f"r{i}", "scored": True}
+        nodes[f"r{i}"] = {"kind": "partner", "id": f"r{i}", "text": simple, "clipId": again, "next": f"l{i}b"}
+        nodes[f"l{i}b"] = {"kind": "learner", "id": f"l{i}b", "prompt": pair(*prompt), "expected": [expected], "noMatchNext": "t_miss", "scored": False}
+    nodes["t_ok"] = {"kind": "terminal", "id": "t_ok", "outcome": "goal_met", "text": end, "clipId": say("end", end)}
+    return {"id": f"pt.scenario.{slug}", "title": pair(*title), "goal": pair(*goal), "taskFamily": family, "objectiveRefs": [f"pt.obj.{o}" for o in objs], "startNodeId": "p0", "nodes": nodes,
+            "support": {"allowRepeat": True, "allowRephrase": True}, "reserved": reserved, "sourceRef": "original-project"}, clips

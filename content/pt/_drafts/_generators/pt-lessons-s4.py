@@ -54,6 +54,7 @@ s Bạn muốn biết tên một người bạn mới. | Como você se chama? | 
 s Bạn muốn biết một người từ đâu đến. | De onde você é? | Como você se chama?; O que você faz?; Onde você trabalha?
 f Eu [me] chamo Hoa. | Tôi tên là Hoa. | te, meu, se
 w O Vietnã fica na Ásia. | Việt Nam nằm ở châu Á. | está em
+c brazil-portugal
 y O Brasil é um país grande. | Brazil là một đất nước lớn.
 """)
 lesson("ul-l1", "tenho-vinte-anos vietnamita brasileiro portugues apartamento bairro predio casado solteiro sozinho", """

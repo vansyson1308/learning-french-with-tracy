@@ -60,6 +60,8 @@ const DETERMINER: Readonly<Record<string, Gender>> = {
 };
 /** Nouns of two genders (person nouns, o caixa / a caixa) and nouns after the preposition a (a pé). */
 const NO_GENDER_EVIDENCE = new Set(["caixa", "guia", "chefe", "colega", "bebê", "sanduíche", "rosa", "laranja", "pé", "cavalo"]);
+/** "os avós" are the grandparents, "as avós" the grandmothers: the plural of a avó proves no gender. */
+const PLURAL_OF_BOTH = new Set(["avós"]);
 const COMMON_GENDER = /(?:ante|ente|ista)$/;
 
 /** Single-word nouns of the lexicon with the one gender they prove. */
@@ -104,7 +106,7 @@ function textProblems(text: string, genders: Map<string, Gender>): Problem[] {
       if (next !== undefined) {
         if (JOINED[word]?.test(next)) said("contraction", `${word} ${next}`);
         const shown = DETERMINER[word];
-        const own = genders.get(next) ?? (next.endsWith("s") ? genders.get(next.slice(0, -1)) : undefined);
+        const own = genders.get(next) ?? (next.endsWith("s") && !PLURAL_OF_BOTH.has(next) ? genders.get(next.slice(0, -1)) : undefined);
         if (shown !== undefined && own !== undefined && shown !== own) said("article-gender", `${word} ${next}`);
         if ((word === "em" || word === "de") && (next === "brasil" || next === "vietnã")) said("country-article", `${word} ${next}`);
         if (/^(?:o|no|do|ao|pelo)$/.test(word) && next === "portugal") said("country-article", `${word} ${next}`);

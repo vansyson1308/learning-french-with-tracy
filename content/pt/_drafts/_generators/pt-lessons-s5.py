@@ -37,6 +37,7 @@ f O Rio é [tão] bonito! | Rio đẹp quá! | bem, só, também
 w Tem muita gente na praia. | Trên bãi biển có nhiều người. | muito nas
 y O livro é interessante. | Quyển sách thú vị. | Este livro é interessante.
 y A prova é fácil. | Bài kiểm tra dễ.
+n tao: bastante dificil facil
 x @perigoso | Con đường này nguy hiểm vào buổi sáng.; Con đường này an toàn vào ban đêm.; Con đường này tối vào ban đêm.
 """)
 # ---- unit p: simple sentences

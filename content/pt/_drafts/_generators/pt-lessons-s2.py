@@ -51,6 +51,7 @@ w Eu trabalho numa loja. | Tôi làm việc ở một cửa hàng. | num trabalh
 y Minha mãe mora em Huế. | Mẹ tôi sống ở Huế. | {minha}
 y Nosso professor é simpático. | Thầy giáo của chúng tôi dễ mến. | {nosso}
 x @nossa | Nhà chúng tôi yên tĩnh.; Phố của họ yên tĩnh.; Phố của chúng tôi ồn ào. {nossa}
+n nossa: minha sua numa
 f Não tem lugar [nos] hotéis. | Các khách sạn hết chỗ rồi. | nas, no, na {nos-preposition}
 """)
 # ---- unit b: verbs
@@ -74,6 +75,7 @@ k morar pre:1p | Nós ___ em Hanói. | Chúng tôi sống ở Hà Nội.
 k trabalhar pre:1s | Eu ___ num restaurante. | Tôi làm việc ở một nhà hàng.
 k aprender pre:1s | Eu ___ português. | Tôi học tiếng Bồ Đào Nha.
 k abrir pre:3s | A loja ___ às nove. | Cửa hàng mở cửa lúc chín giờ.
+c persons
 f A gente [estuda] à tarde. | Bọn mình học vào buổi chiều. | estudamos, estudo, estudam
 w Meu filho lê bem. | Con trai tôi đọc tốt. | escreve minha
 y Eu escrevo uma mensagem. | Tôi viết một tin nhắn. | Eu estou escrevendo uma mensagem.
@@ -92,6 +94,7 @@ f O que você [faz] no sábado? | Bạn làm gì vào thứ Bảy? | faço, vai,
 w Você pode me ajudar? | Bạn giúp tôi được không? | posso ajuda
 y Eu quero aprender português. | Tôi muốn học tiếng Bồ Đào Nha.
 x @dever | Bạn có thể nghỉ ngơi.; Tôi nên nghỉ ngơi.; Bạn không cần nghỉ ngơi.
+c negation-questions
 w O que é isso? | Cái đó là cái gì? | quem são
 y Eu não quero nada. | Tôi không muốn gì hết. | Não quero nada, obrigado.
 f Ela [sabe] nadar. | Cô ấy biết bơi. | conhece, sabem, sei

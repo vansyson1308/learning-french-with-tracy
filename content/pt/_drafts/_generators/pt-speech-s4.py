@@ -55,7 +55,7 @@ ROWS = [
     speech("m_rep_meia", IG, GIVE, R, None, "São duas e meia."),
     speech("m_time", IG, GIVE, I, ("Có người hỏi giờ. Hãy nói giờ.", "Somebody asks the time. Say it."), "São oito horas.", ["São oito", "Oito horas", "São oito em ponto", "Agora são oito horas", "São oito horas agora", "São oito da manhã", "São oito da noite", "São oito horas da manhã", "São oito horas da noite"], [("Giờ", "Time", "8:00")], "🕗"),
     speech("m_bus", IG, GIVE, I, ("Bạn đi cùng hỏi xe buýt chạy lúc mấy giờ. Hãy trả lời.", "A friend asks when the bus leaves. Answer."), "O ônibus sai às sete e meia.", ["Às sete e meia", "Sai às sete e meia", "Ele sai às sete e meia", "O ônibus sai às sete e trinta", "Às sete e trinta", "O autocarro sai às sete e meia", "Sai às sete e trinta"],
-           [("Xe buýt", "Bus", "7:30")], concepts=[["às sete e meia", "às sete e trinta"]]),
+           [("Xe buýt", "Bus", "7 giờ rưỡi")], concepts=[["às sete e meia", "às sete e trinta"]]),
     speech("m_day", IG, GIVE, I, ("Hãy nói hôm nay là thứ mấy.", "Say what day it is today."), "Hoje é segunda-feira.", ["Segunda-feira", "É segunda-feira", "Hoje é segunda", "Segunda", "É segunda", "Hoje é uma segunda-feira"], [("Hôm nay", "Today", "thứ Hai")]),
     # unit n
     speech("n_rep_grande", DE, DESC, R, None, "A casa é grande."),

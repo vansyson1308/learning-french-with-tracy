@@ -102,6 +102,7 @@ x @sobremesa | Tôi muốn ăn trái cây trước.; Tráng miệng tôi muốn 
 w Ela come fruta no lanche. | Cô ấy ăn trái cây vào bữa phụ. | bebe na
 v @bolo | trứng cam
 f A [comida] do hotel é boa. | Đồ ăn của khách sạn ngon. | banana, manga, água
+n laranja-noun: banana manga fruta
 y Eu como uma banana. | Tôi ăn một quả chuối.
 """)
 lesson("u2-l3", "almoco jantar jantar-verb almocar cardapio prato pedir tomar cortar preparar cozinhar", """
@@ -121,6 +122,7 @@ f Meu [pai] gosta de futebol. | Bố tôi thích bóng đá. | mãe, esposa, fil
 w Minha família é grande. | Gia đình tôi đông người. | meu são
 y Meu filho tem seis anos. | Con trai tôi sáu tuổi.
 x @pais-m | Anh chị tôi sống ở Việt Nam.; Bố mẹ tôi sống ở Brazil.; Bố mẹ bạn sống ở Việt Nam.
+n pais-m: pai mae familia
 f [Minha] esposa é enfermeira. | Vợ tôi là y tá. | Meu, O, Você
 """)
 lesson("u3-l1", "irmao irma avo avo-m neto tio tia primo prima", """
