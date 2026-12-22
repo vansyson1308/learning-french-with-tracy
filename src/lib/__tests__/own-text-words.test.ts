@@ -11,7 +11,7 @@ import type { LexemeMeta } from "../learning/lexicon-index";
 import type { LanguageForms } from "../own-text/forms";
 import { dueOwnWords, newOwnWord, ownWordForms, ownWordId } from "../own-text/own-words";
 import { createTextReader, deviceSegmenter, NO_FORMS, type OwnWordForms, type TextReader } from "../own-text/tokens";
-import { countWords, knownShare, readWords, unknownWords } from "../own-text/words";
+import { countWords, knownShare, readWords, unknownWords, wordsToLearn } from "../own-text/words";
 
 const json = <T,>(path: string) => JSON.parse(readFileSync(path, "utf8")) as T;
 const lexemesOf = (lang: string) => json<{ entries: LexemeMeta[] }>(`src/content/lexicon/${lang}-index.json`).entries;
@@ -25,13 +25,13 @@ function reader(lang: string, ownWords: OwnWordForms[] = []): TextReader {
   return made;
 }
 
-/** "went>go", "l'>·" for a function word, "río>rio/reir" for two entries, "Berlin>?" for a word outside the lexicon. */
+/** "went>go", "avions~>avoir" for a word that may be another one, "l'>·" for a function word, "río>rio/reir" for two entries, "Berlin>?" for a word outside the lexicon. */
 const show = (lang: string, sentence: string) => {
   const tokens = reader(lang).tokenize(sentence);
   expect(tokens.map((t) => t.text).join("")).toBe(sentence);
   return tokens
     .filter((t) => t.kind !== "text")
-    .map((t) => `${t.text}>${t.kind === "function" ? "·" : t.kind === "outside" ? "?" : t.ids!.map((id) => id.split(":w:")[1]).join("/")}`)
+    .map((t) => `${t.text}${t.unsure ? "~" : ""}>${t.kind === "function" ? "·" : t.kind === "outside" ? "?" : t.ids!.map((id) => id.split(":w:")[1]).join("/")}`)
     .join(" ");
 };
 
@@ -48,7 +48,7 @@ describe("words of a sentence", () => {
     ["zh", "昨天我和朋友去了图书馆看书。", "昨天>zuotian 我>wo 和>he 朋友>pengyou 去>qu 了>le 图书馆>tushuguan 看>kan 书>shu"],
     ["ko", "어제 친구와 도서관에서 책을 읽었어요.", "어제>eoje 친구와>chin-gu 도서관에서>doseogwan 책을>chaek 읽었어요>ikda"],
     // "hermanas", "Reisen" and "meine" are verb forms too, but not only.
-    ["es", "Mis hermanas quieren levantarse con las jóvenes muchas veces.", "Mis>· hermanas>hermana/hermanar quieren>querer levantarse>levantar con>· las>· jóvenes>joven muchas>mucho veces>vez"],
+    ["es", "Mis hermanas quieren levantarse con las jóvenes muchas veces.", "Mis>· hermanas>hermana quieren>querer levantarse>levantar con>· las>· jóvenes>joven muchas>mucho veces>vez"],
     ["de", "Meine Mäuse mögen lange Reisen.", "Meine>meinen/mein Mäuse>maus mögen>mogen lange>lange Reisen>reise"],
     ["ko", "일곱 시에 삼 층에 가요.", "일곱>ilgop 시에>si 삼>sam 층에>cheung 가요>gada"],
     ["ko", "고양이는 추운 날씨를 싫어하니까 밖에 안 나가요.", "고양이는>goyang-i 추운>chupda 날씨를>nalssi 싫어하니까>sireohada 밖에>bak 안>an 나가요>nagada"],
@@ -56,7 +56,9 @@ describe("words of a sentence", () => {
   test.each(cases)("%s: %s", (lang, sentence, expected) => expect(show(lang, sentence)).toBe(expected));
 
   test("a form of two entries shows both and picks none", () => {
-    expect(show("es", "Fuimos al río.")).toBe("Fuimos>ser/ir al>· río>rio/reir");
+    expect(show("es", "Fuimos porque río.")).toBe("Fuimos>ser/ir porque>· río>rio/reir");
+    // After an article it is the noun.
+    expect(show("es", "Fuimos al río.")).toBe("Fuimos>ser/ir al>· río>rio");
   });
 
   test("Korean: a word of one syllable keeps its particle, beside or before a predicate that looks the same", () => {
@@ -70,6 +72,41 @@ describe("words of a sentence", () => {
     ];
     for (const [unit, expected] of cases) expect(show("ko", unit)).toBe(`${unit}>${expected}`);
     expect(show("ko", "공부를 하고 싶어요.")).toBe("공부를>gongbu 하고>hada 싶어요>·");
+  });
+
+  test("a verb form after an article is a noun we do not have, or at least not certain", () => {
+    const cases: [string, string, string][] = [
+      ["fr", "Je prends le bus et un bus.", "Je>· prends>prendre le>· bus>? et>· un>· bus>?"],
+      ["fr", "Il la mange, les avions, l'été.", "Il>· la>· mange~>manger les>· avions~>avoir l'>· été~>etre"],
+      ["fr", "Il l'a bu.", "Il>· l'>· a>avoir bu>boire"],
+      ["es", "El cambio, el paso y el poder.", "El>· cambio>? el>· paso>? y>· el>· poder>poder"],
+      ["es", "La comida; mi trabajo; me la compra.", "La>· comida~>comer mi>· trabajo>trabajo me>· la>· compra~>comprar"],
+      ["it", "Il ballo e un ballo.", "Il>il ballo>? e>e un>un ballo>?"],
+      ["en", "The saw; I saw.", "The>the saw~>see I>i saw>see"],
+      ["de", "Er kam zum Halt.", "Er>er kam>kommen zum>· Halt~>halten"],
+    ];
+    for (const [lang, sentence, expected] of cases) expect(show(lang, sentence)).toBe(expected);
+    const maybe = wordsToLearn(countWords([reader("es").tokenize("La comida")], false).words);
+    expect(maybe).toEqual([{ id: "es:w:comer", count: 1, maybe: "comida" }]);
+    const sure = wordsToLearn(countWords([reader("es").tokenize("La comida. He comido.")], false).words);
+    expect(sure.find((w) => w.id === "es:w:comer")).toEqual({ id: "es:w:comer", count: 2 });
+  });
+
+  test("Japanese in kana: こと, とき and もの are words, a short reading counts when it is all there is", () => {
+    expect(show("ja", "子どもは行ったことがある。")).toBe("子ども>kodomo は>ha-topic 行った>iku こと>? が>ga ある>aru");
+    expect(show("ja", "本を読むとき、友だちと。")).toBe("本>hon を>wo 読む>yomu とき>? 友だち>tomodachi と>to");
+    expect(show("ja", "だれもいません。")).toBe("だれ>dare も>mo いません>iru");
+    expect(show("ja", "妹もいます。")).toBe("妹>imouto も>mo います>iru");
+    expect(show("ja", "ありがとうございました。そんなこと")).toBe("ありがとうございました>arigatougozaimasu そんな>? こと>?");
+    expect(show("ja", "まどをしめて")).toBe("まど>mado を>wo しめて>shimeru");
+  });
+
+  test("a word of the learner's own never takes the place of a course word", () => {
+    const own = (lemma: string, form?: string) => ownWordForms(newOwnWord({ lang: "es", lemma, gloss: "x", form, now: 1 })!);
+    const read = (words: OwnWordForms[], s: string) => reader("es", words).tokenize(s).filter((t) => t.kind !== "text").map((t) => `${t.text}>${t.ids?.join("/") ?? t.kind}`).join(" ");
+    expect(read([own("casa", "casona")], "Mi casa, mis casas, una casona.")).toBe("Mi>function casa>es:w:casa mis>function casas>es:w:casa una>function casona>user:es:casa");
+    // "cambio" was added as a noun: after an article it is the learner's, as a verb it is ours.
+    expect(read([own("cambio")], "El cambio. Yo cambio.")).toBe("El>function cambio>user:es:cambio Yo>es:w:yo cambio>es:w:cambiar");
   });
 
   test("German: a capital inside a sentence tells the noun from the verb; at its start both stay", () => {

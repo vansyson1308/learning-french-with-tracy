@@ -36,6 +36,19 @@ describe("written forms", () => {
     expect(compileForms(lang)).toEqual(data);
   });
 
+  test.each(LANGUAGES)("%s: only verbs and adjectives have the forms of a predicate", (lang) => {
+    const pos = new Map((readJson(`src/content/lexicon/${lang}-index.json`) as { entries: { id: string; pos: string }[] }).entries.map((e) => [e.id, e.pos]));
+    const { forms, stems } = formsOf(lang);
+    const inflects = (id: string) => pos.get(id) === "verb" || pos.get(id) === "adjective";
+    // Another word has its plural, case and article forms or other spellings; a conjugation has many more.
+    expect(Object.entries(forms).filter(([id, list]) => !inflects(id) && list.split(" ").length > 6).map(([id]) => id)).toEqual([]);
+    expect(Object.keys(stems ?? {}).filter((id) => !inflects(id))).toEqual([]);
+    if (lang !== "ja") return;
+    expect(has("ja", "arigatougozaimasu", "ありがとうございました")).toBe(true);
+    const verbal = /(?:ます|ません|(?<!ござい|し)ました|たい|ない|なければ|ながら|ましょう)$/;
+    expect(Object.entries(forms).filter(([id, list]) => !inflects(id) && list.split(" ").some((f) => verbal.test(f))).map(([id]) => id)).toEqual([]);
+  });
+
   test("irregular forms and plurals that no rule gives", () => {
     for (const [lang, id, form] of [
       ["en", "go", "went"],

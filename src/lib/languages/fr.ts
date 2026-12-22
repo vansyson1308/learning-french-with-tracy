@@ -45,6 +45,10 @@ export const fr: LanguageRules = latinRules(
     ...ARTICLES,
     negation: NEGATION,
     numberToWords: (value) => frenchNumber(value).traditional,
+    beforeNoun: {
+      clear: ["un", "une", "des", "du", "au", "aux", "cet", "cette", "ces", "mon", "ton", "son", "ma", "ta", "sa", "mes", "tes", "ses", "notre", "votre", "nos", "vos", "leurs"],
+      unclear: ["le", "la", "l'", "les", "leur"],
+    },
     spellDigits: spellFrenchDigits,
     // The labels the post-answer grammar note always used for French.
     grammarLabels: {

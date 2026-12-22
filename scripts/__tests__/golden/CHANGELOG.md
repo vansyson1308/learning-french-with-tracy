@@ -1792,3 +1792,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — P5c review: Japanese words that are no verbs lose their made-up verb forms; 子ども and 友だち added
+
+- compile: changed  src/content/forms/ja.json

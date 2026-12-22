@@ -9,6 +9,8 @@ export type TextWord = {
   key: string;
   kind: "word" | "own" | "outside";
   ids: readonly string[];
+  /** It may be another word that we do not have (tokens.ts). */
+  unsure?: true;
   /** As first met, and where. */
   text: string;
   sentence: number;
@@ -68,15 +70,15 @@ export function countWords(sentences: TextToken[][], nounsCapitalised: boolean):
       const key = wordKeyOf(t)!;
       const seen = words.get(key);
       if (seen !== undefined) seen.count += 1;
-      else words.set(key, { key, kind: t.kind, ids: t.ids ?? [], text: t.text, sentence, count: 1 });
+      else words.set(key, { key, kind: t.kind, ids: t.ids ?? [], text: t.text, sentence, count: 1, ...(t.unsure ? { unsure: true as const } : {}) });
     }
   });
   const all = recognised + outside;
   return { sentences, words: [...words.values()], otherLanguage: all >= OTHER_LANGUAGE_MIN_WORDS && recognised / all < OTHER_LANGUAGE_SHARE };
 }
 
-/** The key a token is counted under; undefined for what is no vocabulary. */
-export const wordKeyOf = (t: TextToken): string | undefined => (t.kind === "outside" ? t.key : t.ids?.join(" "));
+/** The key a token is counted under; undefined for what is no vocabulary. An unsure word is counted apart. */
+export const wordKeyOf = (t: TextToken): string | undefined => (t.kind === "outside" ? t.key : t.unsure ? `?${t.ids!.join(" ")}` : t.ids?.join(" "));
 
 /** Words outside the lexicon with a capital inside a sentence and never without one. */
 function namesIn(sentences: readonly TextToken[][]): Set<string> {
@@ -135,7 +137,7 @@ export function wordsToLearn(unknown: readonly TextWord[]): WordToLearn[] {
     for (const id of w.ids) {
       const row = rows.get(id) ?? { id, count: 0, maybe: w.text };
       row.count += w.count;
-      if (w.ids.length === 1) delete row.maybe;
+      if (w.ids.length === 1 && !w.unsure) delete row.maybe;
       rows.set(id, row);
     }
   }
