@@ -112,3 +112,14 @@ What changed before the second extraction:
 - 50 of the first 176 sentences are refused: religious texts, news about named people and companies, politics and armed forces, generalisations, cut sentences, non-standard Korean. The extraction leaves refused sentences out, and more topics are filtered.
 - 사이다 and 세차다 joined the words that are commonly said otherwise than written.
 - Six women and six men are asked for instead of four and four, because reading takes sentences out afterwards.
+
+## Synthetic voices: what the runs gave (22/12/2026)
+
+| Language | Run | Result |
+|---|---|---|
+| en | 51080403642 | all four contrasts pass. 334 clips, 24 to 32 words each, six voices for training and two for the probe. Applied from the artifact, because the branch had moved. |
+| zh | 51080430430 | **no contrast passes, so Mandarin has no ear lab.** The recogniser heard the word asked in 5 and 8 of 48 clips (tones 2 and 3), 20 and 9 (tones 1 and 4), 9 and 9 (zh ch sh, z c s). Half is needed. |
+
+**Why Mandarin fails.** The words are single characters, and the voice says a single character badly: 插 was heard as 然后, 祖 as 读. The comparison is by pinyin with tone, so homophones are no reason. The gate stays, and the clips are not in the repository; the technical report is `content/reports/zh/audio-quality-ear.json`.
+
+**What could bring it back (v1.1).** Recordings of people: AISHELL-3 once its licence is settled (`P5g-source.md`). Or words of two syllables, said in a sentence, with the same gate.

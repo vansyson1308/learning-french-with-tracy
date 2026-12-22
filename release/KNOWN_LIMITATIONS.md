@@ -497,8 +497,8 @@ itself.
 
 ## Ear lab (P5g, 2026-12-22)
 
-- It appears for a language once its clips are in the app.
-- English, Mandarin and Japanese use synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
+- Mandarin has none: the synthetic voices said single characters so badly that a recogniser heard the right word in 10 to 42 % of the clips, and half is needed.
+- English and Japanese use synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
 - Japanese holds out one woman and no man: the voice model has one Japanese man, and he is needed in training. The result screen says so ("nữ: 1, nam: 0").
 - A contrast with synthetic voices is offered only when a speech recogniser hears at least half of its clips as the word asked, on each side, and at least three times as many as the other word. Clips it heard as neither word stay; `content/reports/ear-lab.json` counts them. No person has listened to the synthetic clips.
 - French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
