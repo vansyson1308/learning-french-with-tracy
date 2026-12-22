@@ -232,6 +232,12 @@ itself.
   - **Hán-Việt** readings are shown only for Sino-Korean words; 194 course words were
     added, many with a note because Unihan 17.0.0 lists only a Nôm reading for basic
     characters. They were checked against Unihan, not by a Vietnamese teacher of Korean.
+  - **graded answers**: writing is judged by its ideas, so a small particle or copula slip can
+    pass (마이이에요), and six writing tasks about oneself still accept a sentence about a friend
+    (제 친구는 …). Rare renderings of a typed answer may still be refused; 2,900+ reviewed
+    answers, right and wrong, are graded by the real engines in the tests;
+  - **word lookup, 새**: "new" shows the lexeme "con chim" (bird), and false-friend notes of
+    Hán-Việt entries are not shown in the app yet (P5h).
   Level results are estimates aligned to CEFR, not certificates, and TOPIK levels are not
   CEFR levels.
 - **`it-vi` (Italian for Vietnamese speakers, P3d(it)) ships unreviewed**, on the
