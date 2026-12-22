@@ -11,7 +11,7 @@ a livro casa chave dia problema flor
 f [A] janela está aberta. | Cửa sổ đang mở. | O, Os, As {a}
 f [O] problema é o preço. | Vấn đề là giá cả. | A, As, Os {o}
 w O quarto tem duas camas. | Căn phòng có hai cái giường. | a um
-y A casa tem um jardim. | Ngôi nhà có một khu vườn.
+y A casa tem um quarto. | Ngôi nhà có một phòng ngủ.
 x @porta | Cửa sổ đang đóng.; Cái cửa đang mở.; Cái bàn ở cạnh cửa.
 v @cadeira | bàn hai
 """)
@@ -22,7 +22,7 @@ f Os [hotéis] são caros. | Các khách sạn đắt tiền. | hotels, hotel, h
 f Os [aviões] saem às nove. | Các máy bay cất cánh lúc chín giờ. | aviãos, avião, aviães {os}
 f [Os] ovos estão na cozinha. | Trứng ở trong bếp. | O, As, A {os}
 f Eu tenho [uma] amiga em Recife. | Tôi có một người bạn gái ở Recife. | um, o, os {uma}
-y As flores são bonitas. | Những bông hoa đẹp. {as}
+y Os amigos bebem café. | Những người bạn uống cà phê. {os}
 w Esta flor é amarela. | Bông hoa này màu vàng. | Este amarelo
 f [Este] ônibus vai ao centro? | Xe buýt này có vào trung tâm không? | Esta, Uma, Os
 w Temos pouco tempo. | Chúng tôi có ít thời gian. | tem muito
@@ -49,7 +49,7 @@ f Tem muita gente [nas] ruas. | Có nhiều người trên các con phố. | nos
 w Eles moram num apartamento. | Họ sống trong một căn hộ. | numa mora {num}
 w Eu trabalho numa loja. | Tôi làm việc ở một cửa hàng. | num trabalha {numa}
 y Minha mãe mora em Huế. | Mẹ tôi sống ở Huế. | {minha}
-y Nosso professor é simpático. | Thầy giáo của chúng tôi dễ mến. | {nosso}
+y Nosso cachorro come muito. | Con chó của chúng tôi ăn nhiều. {nosso,comer}
 x @nossa | Nhà chúng tôi yên tĩnh.; Phố của họ yên tĩnh.; Phố của chúng tôi ồn ào. {nossa}
 n nossa: minha sua numa
 f Não tem lugar [nos] hotéis. | Các khách sạn hết chỗ rồi. | nas, no, na {nos-preposition}
@@ -78,7 +78,7 @@ k abrir pre:3s | A loja ___ às nove. | Cửa hàng mở cửa lúc chín giờ.
 c persons
 f A gente [estuda] à tarde. | Bọn mình học vào buổi chiều. | estudamos, estudo, estudam
 w Meu filho lê bem. | Con trai tôi đọc tốt. | escreve minha
-y Eu escrevo uma mensagem. | Tôi viết một tin nhắn. | Eu estou escrevendo uma mensagem.
+y Eu escrevo meu nome. | Tôi viết tên của tôi. | Eu estou escrevendo meu nome.
 x @viver | Ông tôi làm việc ở nông thôn.; Ông tôi sống ở thành phố.; Bà tôi sống ở nông thôn.
 f [Feche] a porta, por favor. | Đóng cửa giúp tôi với. | Abra, Leia, Escreva
 """)
@@ -117,7 +117,7 @@ lesson("uc-l0", "taxi internet computador musica cinema restaurante bar telefone
 f Vamos de [táxi]? | Mình đi taxi nhé? | bar, cinema, telefone
 f O [telefone] do hotel não funciona. | Điện thoại của khách sạn bị hỏng. | táxi, bar, cinema
 w Eu escuto música no ônibus. | Tôi nghe nhạc trên xe buýt. | na internet
-y A internet do hotel é rápida. | Mạng internet của khách sạn nhanh. | A internet do hotel é boa.
+y O hotel tem internet. | Khách sạn có internet. | O hotel tem wi-fi.
 f Quanto custa [esse] chapéu? | Cái mũ đó bao nhiêu tiền? | essa, isso, esses {esse}
 x @bar | Hôm nay quán bar đóng cửa.; Hôm nay nhà hàng có nhạc.; Quán bar không có nhạc.
 v @restaurante | sáng đóng
@@ -129,7 +129,7 @@ f [Puxe] a porta, por favor. | Kéo cửa giúp tôi với. | Empurre, Abra, Fec
 s Trên cửa có chữ "Empurre". Bạn làm gì? | Eu empurro a porta. | Eu puxo a porta.; Eu fecho a porta.; Eu espero na porta.
 f Comprei este livro na [livraria]. | Tôi đã mua quyển sách này ở hiệu sách. | biblioteca, carta, porta
 w Meus parentes moram em Hanói. | Họ hàng của tôi sống ở Hà Nội. | pais mora
-y O carro dele é azul. | Xe hơi của anh ấy màu xanh dương. | {dele}
+y O irmão dele mora em Hanói. | Anh trai của anh ấy sống ở Hà Nội. {dele}
 x O marido dela é médico. | Chồng cô ấy là bác sĩ. | Vợ anh ấy là bác sĩ.; Anh trai cô ấy là bác sĩ.; Chồng cô ấy là giáo viên.
 """)
 lesson("uc-l2", "foto ideia informacao historia noticia outro outra", """
@@ -196,7 +196,7 @@ f A aula começa [às] sete. | Lớp học bắt đầu lúc bảy giờ. | as, 
 f Não trabalho [no] domingo. | Tôi không làm việc Chủ nhật. | na, em, às
 w A loja abre até as seis. | Cửa hàng mở đến sáu giờ. | desde em
 w Tenho médico na quinta-feira. | Thứ Năm tôi có hẹn bác sĩ. | no quarta-feira
-y São nove e meia. | Chín rưỡi. | São nove horas e meia.; São nove e trinta.; Nove e meia.
+y São duas horas. | Bây giờ là hai giờ. | São duas.; Agora são duas horas.; São duas horas agora.; São duas da tarde.
 x @segunda-feira | Lớp học bắt đầu vào thứ Ba.; Lớp học kết thúc vào thứ Hai.; Thứ Hai không có lớp học.
 f Moro aqui [desde] janeiro. | Tôi sống ở đây từ tháng Một. | até, em, sem
 """)
@@ -228,7 +228,7 @@ h o vinho | o vidro; vinte; a vizinha
 f O hotel é muito [caro]. | Khách sạn rất đắt. | carro, cara, carta
 f [Aquela] senhora é minha vizinha. | Bà kia là hàng xóm của tôi. | Aquele, Esse, Este
 w Você tem alguma pergunta? | Bạn có câu hỏi nào không? | algum nenhuma
-y Aquele prédio é o hospital. | Tòa nhà kia là bệnh viện. | Aquele edifício é o hospital.
+y Aquele homem é meu tio. | Người đàn ông kia là chú của tôi.
 x @algum | Bạn có thời gian vào thứ Bảy không?; Kế hoạch của bạn là gì?; Bạn có kế hoạch nào cho Chủ nhật không?
 f Não tenho [nenhum] problema. | Tôi không có vấn đề nào. | algum, nenhuma, todo
 """)
@@ -251,7 +251,7 @@ f Minha [avó] tem setenta anos. | Bà tôi bảy mươi tuổi. | avô, avós, 
 f Meu [avô] acorda cedo. | Ông tôi dậy sớm. | avó, avós, ave
 h o avô | a avó; o ovo; a vó
 m carro caro aquele algum nenhum
-y Meu avô tem um coração forte. | Ông tôi có một trái tim khỏe.
+y Você mora no meu coração. | Bạn sống trong trái tim tôi.
 w O café é para você e para mim. | Cà phê là cho bạn và cho tôi. | esta meu
 x O pai e a mãe estão no Japão. | Bố và mẹ đang ở Nhật Bản. | Bố là người Nhật Bản.; Bố hay mẹ đang ở Nhật Bản?; Bố và mẹ đến từ Nhật Bản.
 m mundo mau sobre contra sem

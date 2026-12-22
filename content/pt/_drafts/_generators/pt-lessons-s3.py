@@ -104,7 +104,7 @@ LC uh_prova | Bài kiểm tra bắt đầu lúc mấy giờ? | 9 giờ sáng | 9
 LC uh_exercicio | Bạn phải làm gì? | nghe câu hỏi rồi nhắc lại câu | đọc câu hỏi rồi viết câu; nghe câu hỏi rồi trả lời; viết câu hỏi vào vở
 D uh_exercicio
 f O aluno faz uma [pergunta]. | Học sinh đặt một câu hỏi. | resposta, prova, frase
-y O texto é curto e fácil. | Bài đọc ngắn và dễ.
+y Eu leio o texto em casa. | Tôi đọc bài đọc ở nhà. | Eu leio este texto em casa.; Leio o texto na minha casa.
 v @dicionario | vở giấy
 """)
 # ---- unit i: short dialogues
@@ -172,6 +172,6 @@ RC uj_ilha | Trên đảo có gì? | một ngọn núi và một con sông nhỏ
 RC uj_ilha | Buổi sáng họ làm gì trước? | bơi | đi bộ trong rừng; ngủ; chụp ảnh
 LC uj_ferias | Gia đình đi đảo vào tháng mấy? | tháng Bảy | tháng Sáu; tháng Một; tháng Mười Hai
 f O [mar] está calmo. | Biển lặng. | ilha, montanha, árvore
-y A montanha é muito alta. | Ngọn núi rất cao.
+y Tem neve na montanha. | Trên núi có tuyết. | Na montanha tem neve.; Na montanha há neve.
 """)
 finish("s3")

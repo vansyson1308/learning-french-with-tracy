@@ -23,7 +23,7 @@ s Bạn muốn xin phép vào phòng. | Com licença, posso entrar? | Obrigado, 
 f Não [esqueça] o passaporte. | Đừng quên hộ chiếu. | lembre, leve, traga
 f Você [traz] a sobremesa? | Bạn mang món tráng miệng đến chứ? | leva, perde, usa
 w Eu levo as crianças à escola. | Tôi đưa bọn trẻ đến trường. | trago na
-y O relógio está errado. | Đồng hồ chạy sai.
+y Eu uso um relógio. | Tôi đeo một chiếc đồng hồ. | Eu uso relógio.; Eu tenho um relógio.
 """)
 lesson("uk-l2", "perguntar responder significar explicar mostrar chamar nao-entendo nao-sei mais-devagar pode-repetir", """
 SP k_thanks | greetings.basic
@@ -65,7 +65,7 @@ f Eu [tenho] vinte anos. | Tôi hai mươi tuổi. | sou, estou, faço
 f A comida [vietnamita] é ótima. | Món ăn Việt Nam rất tuyệt. | brasileira, portuguesa, vietnamitas
 f Ele [mora] sozinho. | Anh ấy sống một mình. | moro, moram, moramos
 w O prédio tem dez andares. | Toà nhà có mười tầng. | está doze
-y Meu bairro tem uma feira. | Khu phố của tôi có một phiên chợ. | No meu bairro tem uma feira.; No meu bairro há uma feira.
+y Meu bairro tem uma escola. | Khu phố của tôi có một trường học. | No meu bairro tem uma escola.; No meu bairro há uma escola.
 """)
 lesson("ul-l2", "trabalho empresa medico medica advogado engenheiro enfermeira cozinheiro jogar tocar violao", """
 SP l_speak
@@ -121,7 +121,7 @@ f Estou com [sono]. | Tôi buồn ngủ. | sorte, bola, jogo
 f Tenho [medo] de cachorro. | Tôi sợ chó. | sorte, sono, bola
 s Bạn của bạn sắp đi thi. | Boa sorte na prova! | Boa noite na prova!; Bom apetite!; Parabéns pela prova!
 w Ele joga futebol no domingo. | Anh ấy đá bóng vào Chủ nhật. | brinca na
-y O carnaval do Rio é famoso. | Lễ hội carnaval ở Rio nổi tiếng. | O carnaval do Rio de Janeiro é famoso.
+y O carnaval é em fevereiro. | Lễ hội carnaval vào tháng Hai. | O carnaval é no mês de fevereiro.; O carnaval é sempre em fevereiro.
 v @brincar | chạy mèo
 """)
 # ---- unit n: describing
@@ -140,7 +140,7 @@ SP n_cat
 f Que [cor] você prefere? | Bạn thích màu nào hơn? | nova, casa, azul
 f Quero uma camisa [branca]. | Tôi muốn một cái áo sơ mi trắng. | branco, preta, brancas
 w O gato preto é meu. | Con mèo đen là của tôi. | minha está
-y A saia é verde. | Chân váy màu xanh lá.
+y A árvore é verde. | Cái cây màu xanh lá.
 """)
 lesson("un-l2", "cozinha sala banheiro escada elevador jardim parede chao andar armario sofa cama geladeira", """
 SP n_house

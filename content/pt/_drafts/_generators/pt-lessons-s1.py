@@ -55,7 +55,7 @@ s Người ta cảm ơn bạn. Bạn đáp lại. | De nada. | Por favor.; Descu
 f Uma água, por [favor]. | Cho tôi một chai nước ạ. | nada, noite, sim
 w Não, obrigado. | Không, cảm ơn. (nam nói) | sim obrigada
 w Sim, por favor. | Vâng, làm ơn. | não nada
-y Um café, por favor. | Cho tôi một ly cà phê ạ. | Eu quero um café, por favor.; Me dá um café, por favor.; Me vê um café, por favor.
+y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor.; Uma água, por favor.; Eu quero água, por favor.
 f Eu [não] falo inglês. | Tôi không nói tiếng Anh. | sim, de, oi
 """)
 lesson("u1-l2", "desculpe nao-faz-mal sinto-muito com-certeza pois-nao", """
@@ -71,14 +71,14 @@ s Chiều thứ Sáu, bạn chào đồng nghiệp ra về. | Tchau e bom fim de
 s Bạn của bạn có việc mới. | Parabéns! | Desculpe!; Sinto muito!; De nada!
 w Muito obrigada, senhora. | Cảm ơn bà nhiều ạ. (nữ nói) | sim obrigado
 f Obrigado pela [ajuda]. | Cảm ơn bạn đã giúp. | noite, maçã, senhora
-y Tchau, até logo! | Tạm biệt, hẹn gặp lại! | Tchau, até mais!; Tchau, até a próxima!
+y Tchau, bom fim de semana! | Tạm biệt, cuối tuần vui vẻ! | Tchau e bom fim de semana!; Tchau, tenha um bom fim de semana!
 m oi tchau sim nao de-nada
 v @de-nada | cảm ơn
 """)
 # ---- unit 3: food and drink
 lesson("u2-l0", "cafe cha suco cerveja vinho bebida refrigerante copo garrafa sede acucar cafe-da-manha manteiga", """
 f Eu bebo [café] sem açúcar. | Tôi uống cà phê không đường. | pão, garrafa, manteiga
-y Quero um copo de água. | Tôi muốn một cốc nước. | Eu quero um copo d'água.; Quero um copo d'água.; Um copo de água, por favor.
+y Um copo de água, por favor. | Cho tôi một cốc nước. | Um copo d'água, por favor.; Quero um copo de água.; Eu quero um copo de água, por favor.; Eu quero um copo d'água, por favor.; Me dá um copo de água, por favor.
 f As crianças estão com [sede]. | Bọn trẻ đang khát. | suco, copo, vinho
 x @cafe-da-manha | Bữa sáng có bảy món.; Cà phê lúc bảy giờ.; Bữa tối lúc bảy giờ.
 w @refrigerante | sim come
@@ -90,14 +90,14 @@ c articles
 f Eu como arroz e [feijão]. | Tôi ăn cơm với đậu. | café, vinho, copo
 w Eu não como carne. | Tôi không ăn thịt. | bebo sim
 w A salada tem tomate e cebola. | Món salad có cà chua và hành tây. | uma sopa
-y Eu quero dois ovos. | Tôi muốn hai quả trứng.
+y Eu como um ovo. | Tôi ăn một quả trứng. {comer}
 f Gosto de [batata] frita. | Tôi thích khoai tây chiên. | sopa, sal, queijo
 """)
 lesson("u2-l2", "fruta banana laranja-noun manga bolo chocolate sorvete sobremesa pizza pao-de-queijo fome comida", """
 f Um suco de [laranja], por favor. | Cho tôi một ly nước cam ạ. | arroz, bolo, pizza {laranja-noun}
 f Estou com [fome]. | Tôi đói. | sede, sal, café
 w Um sanduíche de queijo, por favor. | Cho tôi một bánh mì kẹp phô mai ạ. | carne uma
-y Eu quero sorvete de manga. | Tôi muốn ăn kem xoài. | Quero um sorvete de manga.
+y Um sorvete de manga, por favor. | Cho tôi một cây kem xoài. | Eu quero um sorvete de manga, por favor.; Sorvete de manga, por favor.
 x @sobremesa | Tôi muốn ăn trái cây trước.; Tráng miệng tôi muốn kem.; Tôi không ăn tráng miệng.
 w Ela come fruta no lanche. | Cô ấy ăn trái cây vào bữa phụ. | bebe na
 v @bolo | trứng cam
@@ -120,7 +120,7 @@ lesson("u3-l0", "pai mae filho filha pais-m familia marido esposa", """
 f Minha [mãe] é professora. | Mẹ tôi là giáo viên. | pai, filho, marido
 f Meu [pai] gosta de futebol. | Bố tôi thích bóng đá. | mãe, esposa, filha
 w Minha família é grande. | Gia đình tôi đông người. | meu são
-y Meu filho tem seis anos. | Con trai tôi sáu tuổi.
+y Meu filho come pão. | Con trai tôi ăn bánh mì. {comer}
 x @pais-m | Anh chị tôi sống ở Việt Nam.; Bố mẹ tôi sống ở Brazil.; Bố mẹ bạn sống ở Việt Nam.
 n pais-m: pai mae familia
 f [Minha] esposa é enfermeira. | Vợ tôi là y tá. | Meu, O, Você
@@ -150,7 +150,7 @@ f Ele janta com a [namorada]. | Anh ấy ăn tối với bạn gái. | namorado,
 f O [namorado] dela é gentil. | Bạn trai cô ấy tử tế. | namorada, galinha, irmã
 y Eu tenho um cachorro e um gato. | Tôi có một con chó và một con mèo.
 m pai mae avo-m avo neto
-y Minha irmã tem dois filhos. | Chị gái tôi có hai con. | Minha irmã tem duas crianças.
+y Minha irmã tem um filho. | Chị gái tôi có một con trai.
 x A filha da minha tia é minha prima. | Con gái của dì tôi là chị họ tôi. | Con gái của dì tôi là chị gái tôi.; Con trai của dì tôi là anh họ tôi.; Mẹ của dì tôi là bà tôi.
 s Bạn giới thiệu chồng mình. | Este é meu marido. | Esta é minha esposa.; Este é meu filho.; Esta é minha mãe.
 m cachorro gato vaca porco pato
@@ -171,7 +171,7 @@ f O [avião] sai às nove. | Máy bay cất cánh lúc chín giờ. | passaporte
 f A [mala] está pesada. | Va li nặng. | rua, passagem, cidade
 w O aeroporto fica longe. | Sân bay ở xa. | voo na
 x @atraso | Tàu chạy lúc mười giờ.; Tàu đến sớm mười phút.; Chuyến bay trễ mười phút.
-y O voo está atrasado. | Chuyến bay bị trễ. | O voo atrasou.; O voo está com atraso.
+y Eu tenho um passaporte. | Tôi có một quyển hộ chiếu. | Eu tenho passaporte.
 v A viagem dura duas horas. | Chuyến đi mất hai tiếng | ngày máy
 """)
 lesson("u4-l2", "hotel reserva recepcao guia turista mapa", """
@@ -179,7 +179,7 @@ c contractions
 f A chave está [na] recepção. | Chìa khóa ở quầy lễ tân. | no, em, do
 f O hotel fica [no] centro. | Khách sạn ở trung tâm. | na, da, em
 w Tenho uma reserva para hoje. | Tôi có đặt phòng cho hôm nay. | um reservas
-y Onde fica o hotel? | Khách sạn ở đâu?
+y Tenho uma reserva no hotel. | Tôi có đặt chỗ ở khách sạn. | Tenho reserva no hotel.; Eu fiz uma reserva no hotel.
 x @mapa | Bản đồ thành phố đắt lắm.; Tôi mua bản đồ thành phố.; Hướng dẫn viên miễn phí.
 f O [guia] fala inglês. | Hướng dẫn viên nói tiếng Anh. | mapa, hotel, reserva
 f O [turista] tira muitas fotos. | Khách du lịch chụp nhiều ảnh. | mapa, hotel, sinal
@@ -188,7 +188,7 @@ lesson("u4-l3", "estacao rodoviaria bilhete bicicleta moto barco transito", """
 f Quero dois [bilhetes] de metrô. | Tôi muốn hai vé tàu điện ngầm. | barcos, trânsitos, mapas
 f O táxi vai para a [rodoviária]. | Xe taxi đi đến bến xe. | bicicleta, moto, estação
 w Ela vai de bicicleta à escola. | Cô ấy đi xe đạp đến trường. | moto ao
-y A estação fica perto. | Nhà ga ở gần đây. | A estação é perto.; A estação está perto.; A estação fica aqui perto.; A estação fica perto daqui.
+y Eu vou de bicicleta. | Tôi đi bằng xe đạp.
 x @transito | Sáu giờ thì đường vắng.; Sáu giờ thì có nhiều xe buýt.; Bảy giờ thì kẹt xe nhiều.
 v @barco | máy bay
 w Vou ao aeroporto de táxi. | Tôi đi taxi ra sân bay. | na moto

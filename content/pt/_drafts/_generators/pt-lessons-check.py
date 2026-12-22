@@ -3,6 +3,7 @@ they do not. It reads content/pt/_drafts/lessons/OUTPUT.jsonl and the layers, no
 
   taught   one lesson has the lexeme in its teach list, and that lesson shows its form with its Vietnamese meaning (a match
            pair, a choose-the-meaning item) before the end of the lesson;
+  typed    an answer the learner types holds only words an exercise before it showed, or the lesson itself teaches;
   met      the exercises of the course that hold the lexeme in the prompt, the key, a match, or the text or clip they are
            about. Wrong options and spare tiles do not count. At least two.
 usage: python3 -I pt-lessons-check.py <repo root>"""
@@ -54,11 +55,15 @@ def shown_and_text(e):
     return pairs, " . ".join(text)
 
 
-where = {}
+where, before = {}, set()
 for r in lessons:
+    before |= {s for s, l in taught.items() if r["lessonId"].endswith(l)}
     for e in r["exercises"]:
         pairs, text = shown_and_text(e)
         ids = IX.ids(text)
+        if e["type"] in ("typeAnswer", "dictation"):
+            problems += [f"{e['id']}: types {s!r}, first taught in {taught[s]} and not shown before" for s in sorted(ids & set(taught) - before)]
+        before |= ids
         for form, meaning in pairs:
             for s in SURFACE.get(form.lower(), []):
                 if any(g.strip() == meaning.strip() or meaning.strip() in g for g in IX.lex[s]["glosses"]["vi"].split(";")):
