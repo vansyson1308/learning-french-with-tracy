@@ -1,5 +1,18 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P5e ngữ pháp từ lỗi của bạn (22/12/2026): xong, chung một PR với P5d và P5f.** Trả lời sai thì app gọi tên quy tắc, bắt làm lại đúng, rồi hẹn ôn quy tắc đó. Tám ngôn ngữ, mỗi ngôn ngữ 9 hoặc 10 quy tắc.
+> - Không chắc thì app im lặng. Bản đầu gán nhầm lỗi cho 1.889 trong 26.896 câu đúng; giờ không còn câu nào trong bộ đó.
+> - Đã qua hai lượt duyệt ngôn ngữ, một lượt phản biện máy và một lượt đọc lại chỗ sửa, đều bằng AI. Chưa có người bản ngữ đọc.
+> - Điểm số không đổi, và app không lưu câu người học viết.
+> - Báo cáo: `plan/reports/P5e.md`.
+
+> **P5d nói theo mẫu (22/12/2026): xong bản rút gọn, chung một PR với P5e và P5f.** Người học nghe câu mẫu, nói theo, rồi nghe lại câu mẫu và giọng mình. App không chấm điểm.
+> - Đã đo thử việc chấm từng âm trên 1.126 câu của 209 người: chỉ âm S và F đủ tin cậy, phần lớn âm chỉ đúng 10–67 %. Vì vậy app không chấm phát âm.
+> - Mỗi ngày tối đa tám câu, từ các chương đã học hoặc được xếp qua và các truyện đã đọc hết. Hai ngày liền không trùng bộ câu.
+> - Phần này không dùng nhận dạng giọng nói. Bản ghi chỉ nằm tạm trên máy và bị xóa ngay sau khi dùng. Không XP, không đổi lịch ôn, không lưu gì.
+> - Người phản biện tìm ra hai lỗi: trên trình duyệt, micrô vẫn bật sau khi đóng màn hình lúc đang ghi; người được xếp vào chương 6 tiếng Pháp không bao giờ mở được phần này. Đã sửa cả hai.
+> - Chưa thử trên điện thoại thật; flow Maestro chưa chạy. Báo cáo: `plan/reports/P5d.md`.
+
 > **P5f trợ giúp bằng AI (22/12/2026): viết xong trên `phase-5/tutor`, nhưng không nằm trong app phát hành.**
 > - AI chạy ngay trên máy bị loại: Qwen3-1.7B giải thích đúng 6 trong 48 lỗi, sai 37. App đã tự giải thích các lỗi này, miễn phí.
 > - Phần còn lại dùng khoá riêng của người học (OpenAI hoặc Anthropic; Gemini đã bỏ vì chỉ cho người từ 18 tuổi): nút "Tại sao?" khi sai quy tắc, nút "Gợi ý" cho bài viết. Không bao giờ chấm điểm.
