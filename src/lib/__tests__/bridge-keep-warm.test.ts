@@ -9,7 +9,8 @@ import { learnerStore } from "../persistence/learner";
 import { syllabusWords } from "../learning/daily-words";
 import type { FsrsCardState } from "../learning/scheduler";
 
-const NOW = Date.UTC(2026, 11, 22, 8);
+// Noon where the test runs: "a minute ago" must be the same day in every time zone.
+const NOW = new Date(2026, 11, 22, 12).getTime();
 const DAY = 86_400_000;
 const card = (due: number): FsrsCardState => ({ due, stability: 3, difficulty: 5, scheduled_days: 3, learning_steps: 0, reps: 3, lapses: 0, state: "review", last_review: due - 3 * DAY });
 const cards = (ids: string[], due = NOW - DAY) => Object.fromEntries(ids.map((id, i) => [`${id}|recognize`, card(due - i * DAY)]));

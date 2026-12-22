@@ -17,6 +17,25 @@ export type RepairMove = "again" | "simpler";
 /** Two sentences with a polite word around each are the longest thing that is still only a request. */
 const MAX_PIECES = 6;
 
+type Piece = { text: string; move: RepairMove | null };
+
+const whole = (text: string, rules: LanguageRules) => {
+  const normalized = normalizeSpoken(text, rules);
+  return wholeReading(normalized, rules) ?? normalized.replace(/ /g, "");
+};
+
+/** The phrases as they are compared; they never change while the app runs. */
+const pieceCache = new WeakMap<LanguageRules, Piece[]>();
+function piecesOf(rules: LanguageRules, repair: NonNullable<LanguageRules["repair"]>): Piece[] {
+  const known = pieceCache.get(rules);
+  if (known) return known;
+  const pieces = ([["simpler", repair.simpler], ["again", repair.again], [null, repair.polite]] as const).flatMap(([move, phrases]) =>
+    phrases.map((p) => ({ text: whole(p, rules), move }))
+  );
+  pieceCache.set(rules, pieces);
+  return pieces;
+}
+
 export function spokenRepair(
   scenario: Pick<InteractionScenario, "support">,
   node: LearnerNode,
@@ -25,17 +44,9 @@ export function spokenRepair(
 ): RepairMove | null {
   const { repair } = rules;
   if (!repair || !(scenario.support.allowRepeat || scenario.support.allowRephrase)) return null;
-  const whole = (text: string) => {
-    const normalized = normalizeSpoken(text, rules);
-    return wholeReading(normalized, rules) ?? normalized.replace(/ /g, "");
-  };
-  const said = whole(heard);
+  const said = whole(heard, rules);
   if (said.length === 0) return null;
-  const pieces: { text: string; move: RepairMove | null }[] = [
-    ...repair.simpler.map((p) => ({ text: whole(p), move: "simpler" as const })),
-    ...repair.again.map((p) => ({ text: whole(p), move: "again" as const })),
-    ...repair.polite.map((p) => ({ text: whole(p), move: null })),
-  ];
+  const pieces = piecesOf(rules, repair);
   const read = (rest: string, move: RepairMove | null, left: number): RepairMove | null => {
     if (rest.length === 0) return move;
     if (left === 0) return null;
