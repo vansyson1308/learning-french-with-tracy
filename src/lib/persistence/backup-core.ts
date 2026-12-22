@@ -16,6 +16,7 @@
 import { hasCapability } from "../course-profile";
 import { msg, type Message } from "../i18n/message";
 import { normalizeMemoryFits } from "../learning/memory-fit";
+import { isGrammarProgress } from "../grammar/progress";
 import { normalizeEncounters } from "../stories/encounters";
 import { normalizeOwnData } from "../own-text/stored";
 import { isPrimerPassedRecord } from "../learning/primer-progress";
@@ -356,6 +357,9 @@ export function runInvariants(state: PersistedProgress, now: Date, learner?: Lea
   }
   if (state.trials !== undefined && !areTrials(state.trials)) {
     problems.push("invalid trials");
+  }
+  if (state.grammar !== undefined && !isGrammarProgress(state.grammar)) {
+    problems.push("invalid grammar notes");
   }
 
   if (!Array.isArray(learnerData.reviewLog)) {

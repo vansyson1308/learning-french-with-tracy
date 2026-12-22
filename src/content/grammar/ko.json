@@ -132,7 +132,18 @@
           "accept": [
             "저는 밥을 먹어요."
           ],
-          "native": "Tôi ăn cơm."
+          "native": "Tôi ăn cơm.",
+          "tiles": {
+            "tokens": [
+              "밥을",
+              "먹어요",
+              "밥를"
+            ],
+            "answer": [
+              "밥을",
+              "먹어요"
+            ]
+          }
         },
         {
           "wrong": "커피을 마셔요.",
@@ -140,12 +151,36 @@
           "accept": [
             "저는 커피를 마셔요."
           ],
-          "native": "Tôi uống cà phê."
+          "native": "Tôi uống cà phê.",
+          "tiles": {
+            "tokens": [
+              "커피를",
+              "마셔요",
+              "커피을"
+            ],
+            "answer": [
+              "커피를",
+              "마셔요"
+            ]
+          }
         },
         {
           "wrong": "제 이름는 란이에요.",
           "right": "제 이름은 란이에요.",
-          "native": "Tên tôi là Lan."
+          "native": "Tên tôi là Lan.",
+          "tiles": {
+            "tokens": [
+              "제",
+              "이름은",
+              "란이에요",
+              "이름는"
+            ],
+            "answer": [
+              "제",
+              "이름은",
+              "란이에요"
+            ]
+          }
         },
         {
           "wrong": "친구이 있어요.",
@@ -153,7 +188,18 @@
           "accept": [
             "저는 친구가 있어요."
           ],
-          "native": "Tôi có bạn."
+          "native": "Tôi có bạn.",
+          "tiles": {
+            "tokens": [
+              "친구가",
+              "있어요",
+              "친구이"
+            ],
+            "answer": [
+              "친구가",
+              "있어요"
+            ]
+          }
         }
       ],
       "detect": [
@@ -180,7 +226,23 @@
             "학생이에요.",
             "저는 학생입니다."
           ],
-          "native": "Tôi là học sinh."
+          "native": "Tôi là học sinh.",
+          "tiles": {
+            "tokens": [
+              "저는",
+              "학생이에요",
+              "학생예요"
+            ],
+            "answer": [
+              "저는",
+              "학생이에요"
+            ],
+            "alternatives": [
+              [
+                "학생이에요"
+              ]
+            ]
+          }
         },
         {
           "wrong": "어머니는 의사이에요.",
@@ -188,7 +250,18 @@
           "accept": [
             "우리 어머니는 의사예요."
           ],
-          "native": "Mẹ tôi là bác sĩ."
+          "native": "Mẹ tôi là bác sĩ.",
+          "tiles": {
+            "tokens": [
+              "어머니는",
+              "의사예요",
+              "의사이에요"
+            ],
+            "answer": [
+              "어머니는",
+              "의사예요"
+            ]
+          }
         },
         {
           "wrong": "저는 회사원예요.",
@@ -196,7 +269,23 @@
           "accept": [
             "회사원이에요."
           ],
-          "native": "Tôi là nhân viên công ty."
+          "native": "Tôi là nhân viên công ty.",
+          "tiles": {
+            "tokens": [
+              "저는",
+              "회사원이에요",
+              "회사원예요"
+            ],
+            "answer": [
+              "저는",
+              "회사원이에요"
+            ],
+            "alternatives": [
+              [
+                "회사원이에요"
+              ]
+            ]
+          }
         }
       ],
       "detect": [
@@ -227,7 +316,18 @@
           "accept": [
             "저는 시간이 있어요."
           ],
-          "native": "Tôi có thời gian."
+          "native": "Tôi có thời gian.",
+          "tiles": {
+            "tokens": [
+              "시간이",
+              "있어요",
+              "시간을"
+            ],
+            "answer": [
+              "시간이",
+              "있어요"
+            ]
+          }
         },
         {
           "wrong": "돈을 없어요.",
@@ -235,7 +335,18 @@
           "accept": [
             "저는 돈이 없어요."
           ],
-          "native": "Tôi không có tiền."
+          "native": "Tôi không có tiền.",
+          "tiles": {
+            "tokens": [
+              "돈이",
+              "없어요",
+              "돈을"
+            ],
+            "answer": [
+              "돈이",
+              "없어요"
+            ]
+          }
         },
         {
           "wrong": "머리를 아파요.",
@@ -243,7 +354,18 @@
           "accept": [
             "저는 머리가 아파요."
           ],
-          "native": "Tôi đau đầu."
+          "native": "Tôi đau đầu.",
+          "tiles": {
+            "tokens": [
+              "머리가",
+              "아파요",
+              "머리를"
+            ],
+            "answer": [
+              "머리가",
+              "아파요"
+            ]
+          }
         }
       ],
       "detect": [
@@ -276,7 +398,18 @@
           "accept": [
             "저는 빵을 먹어요."
           ],
-          "native": "Tôi ăn bánh mì."
+          "native": "Tôi ăn bánh mì.",
+          "tiles": {
+            "tokens": [
+              "빵을",
+              "먹어요",
+              "빵이"
+            ],
+            "answer": [
+              "빵을",
+              "먹어요"
+            ]
+          }
         },
         {
           "wrong": "친구가 만나요.",
@@ -284,7 +417,18 @@
           "accept": [
             "저는 친구를 만나요."
           ],
-          "native": "Tôi gặp bạn."
+          "native": "Tôi gặp bạn.",
+          "tiles": {
+            "tokens": [
+              "친구를",
+              "만나요",
+              "친구가"
+            ],
+            "answer": [
+              "친구를",
+              "만나요"
+            ]
+          }
         },
         {
           "wrong": "책이 읽어요.",
@@ -292,7 +436,18 @@
           "accept": [
             "저는 책을 읽어요."
           ],
-          "native": "Tôi đọc sách."
+          "native": "Tôi đọc sách.",
+          "tiles": {
+            "tokens": [
+              "책을",
+              "읽어요",
+              "책이"
+            ],
+            "answer": [
+              "책을",
+              "읽어요"
+            ]
+          }
         }
       ],
       "detect": [
@@ -325,7 +480,18 @@
           "accept": [
             "저는 공장에서 일해요."
           ],
-          "native": "Tôi làm việc ở nhà máy."
+          "native": "Tôi làm việc ở nhà máy.",
+          "tiles": {
+            "tokens": [
+              "공장에서",
+              "일해요",
+              "공장에"
+            ],
+            "answer": [
+              "공장에서",
+              "일해요"
+            ]
+          }
         },
         {
           "wrong": "도서관에 공부해요.",
@@ -333,7 +499,18 @@
           "accept": [
             "저는 도서관에서 공부해요."
           ],
-          "native": "Tôi học ở thư viện."
+          "native": "Tôi học ở thư viện.",
+          "tiles": {
+            "tokens": [
+              "도서관에서",
+              "공부해요",
+              "도서관에"
+            ],
+            "answer": [
+              "도서관에서",
+              "공부해요"
+            ]
+          }
         },
         {
           "wrong": "방에서 침대가 있어요.",
@@ -341,7 +518,27 @@
           "accept": [
             "침대가 방에 있어요."
           ],
-          "native": "Trong phòng có cái giường."
+          "native": "Trong phòng có cái giường.",
+          "tiles": {
+            "tokens": [
+              "방에",
+              "침대가",
+              "있어요",
+              "방에서"
+            ],
+            "answer": [
+              "방에",
+              "침대가",
+              "있어요"
+            ],
+            "alternatives": [
+              [
+                "침대가",
+                "방에",
+                "있어요"
+              ]
+            ]
+          }
         }
       ],
       "detect": [
@@ -374,7 +571,25 @@
           "accept": [
             "밥을 먹어요."
           ],
-          "native": "Tôi ăn cơm."
+          "native": "Tôi ăn cơm.",
+          "tiles": {
+            "tokens": [
+              "저는",
+              "밥을",
+              "먹어요"
+            ],
+            "answer": [
+              "저는",
+              "밥을",
+              "먹어요"
+            ],
+            "alternatives": [
+              [
+                "밥을",
+                "먹어요"
+              ]
+            ]
+          }
         },
         {
           "wrong": "저는 마셔요 물을.",
@@ -382,7 +597,25 @@
           "accept": [
             "물을 마셔요."
           ],
-          "native": "Tôi uống nước."
+          "native": "Tôi uống nước.",
+          "tiles": {
+            "tokens": [
+              "저는",
+              "물을",
+              "마셔요"
+            ],
+            "answer": [
+              "저는",
+              "물을",
+              "마셔요"
+            ],
+            "alternatives": [
+              [
+                "물을",
+                "마셔요"
+              ]
+            ]
+          }
         },
         {
           "wrong": "저는 가요 회사에.",
@@ -390,7 +623,25 @@
           "accept": [
             "회사에 가요."
           ],
-          "native": "Tôi đi đến công ty."
+          "native": "Tôi đi đến công ty.",
+          "tiles": {
+            "tokens": [
+              "저는",
+              "회사에",
+              "가요"
+            ],
+            "answer": [
+              "저는",
+              "회사에",
+              "가요"
+            ],
+            "alternatives": [
+              [
+                "회사에",
+                "가요"
+              ]
+            ]
+          }
         }
       ],
       "detect": [
@@ -412,7 +663,26 @@
           "accept": [
             "한국어를 공부해요."
           ],
-          "native": "Tôi học tiếng Hàn."
+          "native": "Tôi học tiếng Hàn.",
+          "tiles": {
+            "tokens": [
+              "저는",
+              "한국어를",
+              "공부해요",
+              "공부하요"
+            ],
+            "answer": [
+              "저는",
+              "한국어를",
+              "공부해요"
+            ],
+            "alternatives": [
+              [
+                "한국어를",
+                "공부해요"
+              ]
+            ]
+          }
         },
         {
           "wrong": "오늘은 춥어요.",
@@ -420,7 +690,18 @@
           "accept": [
             "오늘은 날씨가 추워요."
           ],
-          "native": "Hôm nay lạnh."
+          "native": "Hôm nay lạnh.",
+          "tiles": {
+            "tokens": [
+              "오늘은",
+              "추워요",
+              "춥어요"
+            ],
+            "answer": [
+              "오늘은",
+              "추워요"
+            ]
+          }
         },
         {
           "wrong": "음악을 듣어요.",
@@ -428,12 +709,34 @@
           "accept": [
             "저는 음악을 들어요."
           ],
-          "native": "Tôi nghe nhạc."
+          "native": "Tôi nghe nhạc.",
+          "tiles": {
+            "tokens": [
+              "음악을",
+              "들어요",
+              "듣어요"
+            ],
+            "answer": [
+              "음악을",
+              "들어요"
+            ]
+          }
         },
         {
           "wrong": "방이 작어요.",
           "right": "방이 작아요.",
-          "native": "Căn phòng nhỏ."
+          "native": "Căn phòng nhỏ.",
+          "tiles": {
+            "tokens": [
+              "방이",
+              "작아요",
+              "작어요"
+            ],
+            "answer": [
+              "방이",
+              "작아요"
+            ]
+          }
         }
       ],
       "detect": [
@@ -462,17 +765,60 @@
           "accept": [
             "지금은 세 시예요."
           ],
-          "native": "Bây giờ là ba giờ."
+          "native": "Bây giờ là ba giờ.",
+          "tiles": {
+            "tokens": [
+              "지금",
+              "세",
+              "시예요",
+              "삼"
+            ],
+            "answer": [
+              "지금",
+              "세",
+              "시예요"
+            ]
+          }
         },
         {
           "wrong": "사과 둘 개 주세요.",
           "right": "사과 두 개 주세요.",
-          "native": "Cho tôi hai quả táo."
+          "native": "Cho tôi hai quả táo.",
+          "tiles": {
+            "tokens": [
+              "사과",
+              "두",
+              "개",
+              "주세요",
+              "둘"
+            ],
+            "answer": [
+              "사과",
+              "두",
+              "개",
+              "주세요"
+            ]
+          }
         },
         {
           "wrong": "세 시 열 분이에요.",
           "right": "세 시 십 분이에요.",
-          "native": "Ba giờ mười phút."
+          "native": "Ba giờ mười phút.",
+          "tiles": {
+            "tokens": [
+              "세",
+              "시",
+              "십",
+              "분이에요",
+              "열"
+            ],
+            "answer": [
+              "세",
+              "시",
+              "십",
+              "분이에요"
+            ]
+          }
         }
       ],
       "detect": [
@@ -508,7 +854,21 @@
             "오늘은 일하지 않아요.",
             "오늘 일 안 해요."
           ],
-          "native": "Hôm nay tôi không làm việc."
+          "native": "Hôm nay tôi không làm việc.",
+          "tiles": {
+            "tokens": [
+              "오늘은",
+              "일",
+              "안",
+              "해요"
+            ],
+            "answer": [
+              "오늘은",
+              "일",
+              "안",
+              "해요"
+            ]
+          }
         },
         {
           "wrong": "저는 안 공부해요.",
@@ -517,7 +877,28 @@
             "저는 공부하지 않아요.",
             "공부 안 해요."
           ],
-          "native": "Tôi không học."
+          "native": "Tôi không học.",
+          "tiles": {
+            "tokens": [
+              "저는",
+              "공부",
+              "안",
+              "해요"
+            ],
+            "answer": [
+              "저는",
+              "공부",
+              "안",
+              "해요"
+            ],
+            "alternatives": [
+              [
+                "공부",
+                "안",
+                "해요"
+              ]
+            ]
+          }
         },
         {
           "wrong": "주말에 안 청소해요.",
@@ -526,7 +907,21 @@
             "주말에 청소하지 않아요.",
             "주말에는 청소 안 해요."
           ],
-          "native": "Cuối tuần tôi không dọn dẹp."
+          "native": "Cuối tuần tôi không dọn dẹp.",
+          "tiles": {
+            "tokens": [
+              "주말에",
+              "청소",
+              "안",
+              "해요"
+            ],
+            "answer": [
+              "주말에",
+              "청소",
+              "안",
+              "해요"
+            ]
+          }
         }
       ],
       "detect": [
@@ -554,17 +949,59 @@
           "wrong": "어제 친구를 만나요.",
           "right": "어제 친구를 만났어요.",
           "accept": [
-            "저는 어제 친구를 만났어요."
+            "저는 어제 친구를 만났어요.",
+            "친구를 어제 만났어요."
           ],
-          "native": "Hôm qua tôi gặp bạn."
+          "native": "Hôm qua tôi gặp bạn.",
+          "tiles": {
+            "tokens": [
+              "어제",
+              "친구를",
+              "만났어요",
+              "만나요"
+            ],
+            "answer": [
+              "어제",
+              "친구를",
+              "만났어요"
+            ],
+            "alternatives": [
+              [
+                "친구를",
+                "어제",
+                "만났어요"
+              ]
+            ]
+          }
         },
         {
           "wrong": "어제 병원에 가요.",
           "right": "어제 병원에 갔어요.",
           "accept": [
-            "저는 어제 병원에 갔어요."
+            "저는 어제 병원에 갔어요.",
+            "병원에 어제 갔어요."
           ],
-          "native": "Hôm qua tôi đi bệnh viện."
+          "native": "Hôm qua tôi đi bệnh viện.",
+          "tiles": {
+            "tokens": [
+              "어제",
+              "병원에",
+              "갔어요",
+              "가요"
+            ],
+            "answer": [
+              "어제",
+              "병원에",
+              "갔어요"
+            ],
+            "alternatives": [
+              [
+                "병원에",
+                "어제",
+                "갔어요"
+              ]
+            ]
+          }
         },
         {
           "wrong": "어제 일해요.",
@@ -572,7 +1009,18 @@
           "accept": [
             "저는 어제 일했어요."
           ],
-          "native": "Hôm qua tôi làm việc."
+          "native": "Hôm qua tôi làm việc.",
+          "tiles": {
+            "tokens": [
+              "어제",
+              "일했어요",
+              "일해요"
+            ],
+            "answer": [
+              "어제",
+              "일했어요"
+            ]
+          }
         }
       ],
       "detect": [

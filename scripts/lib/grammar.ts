@@ -33,6 +33,8 @@ const Example = z.strictObject({
   right: z.string().min(1),
   /** Other right sentences for the same native sentence. */
   accept: z.array(z.string().min(1)).min(1).optional(),
+  /** `char` languages: the right sentence cut into tiles (Korean: its own spaces when absent). The learner builds it. */
+  tiles: z.array(z.string().min(1)).min(2).optional(),
   native: native(120),
 });
 const Rule = z.strictObject({
@@ -129,6 +131,54 @@ export function falseTags(set: RuleSet, sentences: readonly string[], rules: Lan
   return out;
 }
 
+export type Tiles = { tokens: string[]; answer: string[]; alternatives?: string[][] };
+
+/**
+ * An example of a `char` language as tiles: those of the right sentence, one with the mistake in it where the mistake is
+ * inside a word or a particle, and every other accepted sentence the same tiles build. Null = no tiles, or tiles that are
+ * not the sentence.
+ */
+export function tilesOf(set: RuleSet, example: TaxonomyFile["rules"][number]["examples"][number], rules: LanguageRules): Tiles | null {
+  const spell = (text: string) => grammarUnits(text, "char", rules).join("");
+  const answer = example.tiles ?? example.right.split(" ").map((t) => t.replace(/[\p{P}]/gu, ""));
+  const right = spell(example.right);
+  if (answer.length < 2 || answer.map(spell).join("") !== right) return null;
+  const extra: string[] = [];
+  const tag = detectRules(set, example.wrong, [example.right], rules)[0];
+  if (tag && tag.wrong !== "" && [...tag.wrong].sort().join("") !== [...tag.right].sort().join("")) {
+    const wrong = spell(example.wrong);
+    let at = 0;
+    while (at < right.length && wrong[at] === right[at] && right.slice(at, at + tag.right.length) !== tag.right) at++;
+    while (at <= right.length && `${right.slice(0, at)}${tag.wrong}${right.slice(at + tag.right.length)}` !== wrong) at++;
+    let start = 0;
+    const inside = answer.find((t) => {
+      const from = start;
+      start += spell(t).length;
+      return tag.right !== "" && from <= at && at + tag.right.length <= start;
+    });
+    if (inside === undefined) extra.push(tag.wrong);
+    else {
+      const from = at - answer.slice(0, answer.indexOf(inside)).map(spell).join("").length;
+      extra.push(`${inside.slice(0, from)}${tag.wrong}${inside.slice(from + tag.right.length)}`);
+    }
+  }
+  const tokens = [...answer, ...extra.filter((t) => !answer.includes(t))];
+  const builds = (text: string): string[] | null => {
+    const go = (rest: string, used: number[]): number[] | null => {
+      if (rest === "") return used;
+      for (const [i, t] of tokens.entries()) {
+        if (used.includes(i) || !rest.startsWith(spell(t))) continue;
+        const found = go(rest.slice(spell(t).length), [...used, i]);
+        if (found) return found;
+      }
+      return null;
+    };
+    return go(spell(text), [])?.map((i) => tokens[i]!) ?? null;
+  };
+  const alternatives = (example.accept ?? []).map(builds).filter((t): t is string[] => t !== null);
+  return { tokens, answer, ...(alternatives.length > 0 ? { alternatives } : {}) };
+}
+
 /** Every rule of one file (pure apart from the right answers it is given). */
 export function taxonomyErrors(file: TaxonomyFile, concepts: ReadonlySet<string>, right: RightAnswers, rules: LanguageRules): string[] {
   const where = `grammar (${file.language})`;
@@ -152,6 +202,8 @@ export function taxonomyErrors(file: TaxonomyFile, concepts: ReadonlySet<string>
       const keys = [e.right, ...(e.accept ?? [])];
       const tags = detectRules(set, e.wrong, keys, rules).map((t) => t.ruleId);
       if (tags.length !== 1 || tags[0] !== rule.id) errors.push(`${where}: ${rule.id}: "${e.wrong}" breaks ${tags.join(", ") || "no rule"}`);
+      if (file.unit === "char" && tilesOf(set, e, rules) === null) errors.push(`${where}: ${rule.id}: "${e.right}" has no tiles that spell it`);
+      if (file.unit === "word" && e.tiles) errors.push(`${where}: ${rule.id}: tiles are for languages without typed answers`);
       alone.forEach((one, i) => detectRules(one, e.wrong, keys, rules).length > 0 && reached.add(i));
       const strange = keys.flatMap((k) => grammarUnits(k, file.unit, rules)).filter((u) => !vocabulary.has(u));
       if (strange.length > 0) errors.push(`${where}: ${rule.id}: "${e.right}" uses ${[...new Set(strange)].join(", ")}, which the course never does`);
@@ -187,6 +239,8 @@ export function validateGrammar(targets: GrammarCourses): string[] {
 /** One course's rules with the learner's language resolved. The Vietnamese comparison is for Vietnamese courses only. */
 export function compileGrammarFile(file: TaxonomyFile, prefix: string, nativeCode: string): CompiledFile {
   const text = (t: { vi: string; en: string }) => (nativeCode === "vi" ? t.vi : t.en);
+  const set = compileRuleSet(file);
+  const tiles = (e: TaxonomyFile["rules"][number]["examples"][number]) => (file.unit === "char" ? { tiles: tilesOf(set, e, languageRules(file.language)) } : {});
   return {
     relPath: `${GRAMMAR_ARTIFACT_ROOT}/${prefix}.json`,
     contents: `${canonicalJson({
@@ -201,7 +255,7 @@ export function compileGrammarFile(file: TaxonomyFile, prefix: string, nativeCod
         title: text(r.title),
         explain: text(r.explain),
         ...(nativeCode === "vi" && r.contrast ? { contrast: { native: r.contrast.vi, target: r.contrast.target, note: r.contrast.note.vi } } : {}),
-        examples: r.examples.map((e) => ({ wrong: e.wrong, right: e.right, ...(e.accept ? { accept: e.accept } : {}), native: text(e.native) })),
+        examples: r.examples.map((e) => ({ wrong: e.wrong, right: e.right, ...(e.accept ? { accept: e.accept } : {}), native: text(e.native), ...tiles(e) })),
         detect: r.detect,
       })),
     })}\n`,

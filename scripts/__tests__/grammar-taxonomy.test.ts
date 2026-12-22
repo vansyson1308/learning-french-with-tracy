@@ -11,7 +11,7 @@ import { compileRuleSet, detectRules, type RuleTag } from "../../src/lib/grammar
 import { checkAnswer, type Answer } from "../../src/lib/grading";
 import { languageRules } from "../../src/lib/languages";
 import type { Exercise } from "../../src/lib/types";
-import { falseTags, loadTaxonomy, renderTaxonomy, rightAnswers, taxonomyErrors, validateGrammar, type TaxonomyFile } from "../lib/grammar";
+import { falseTags, loadTaxonomy, renderTaxonomy, rightAnswers, taxonomyErrors, tilesOf, validateGrammar, type TaxonomyFile } from "../lib/grammar";
 import { readJson } from "../lib/pipeline";
 
 /** Language → its courses, and floors just under what was measured on 2026-12-22 (right sentences; tagged wrong answers), so lost coverage shows. */
@@ -82,7 +82,9 @@ for (const [lang, { courseIds, right: least, tagged }] of Object.entries(COURSES
 
 describe("the check itself", () => {
   const base = () => structuredClone(loadTaxonomy("en")) as TaxonomyFile;
-  const right = rightAnswers("en", ["en-vi"]);
+  // A few sentences are enough to see the check refuse; the whole course is checked above.
+  const sentences = ["I have a cat.", "I have the cat.", "She is a nurse."];
+  const right = { groups: sentences.map((x) => [x]), sentences, items: [] };
   const rules = languageRules("en");
   const errorsOf = (file: TaxonomyFile) => taxonomyErrors(file, conceptsOf("en"), right, rules);
 
@@ -130,4 +132,30 @@ test("reviewed Korean answers: what a reviewer accepted has no tag beside the co
   }
   expect(accepted).toBeGreaterThan(100);
   expect(tagged).toEqual([]);
+});
+
+describe("examples as tiles", () => {
+  for (const lang of ["ja", "ko", "zh"]) {
+    test(`${lang}: the tiles build the right sentence, the grader accepts it, and what they build wrong is the shown mistake`, () => {
+      const file = loadTaxonomy(lang);
+      const rules = languageRules(lang);
+      const set = compileRuleSet(file);
+      for (const example of file.rules.flatMap((r) => r.examples)) {
+        const made = tilesOf(set, example, rules)!;
+        const exercise: Exercise = { type: "wordBank", id: "x", direction: "nativeToTarget", prompt: example.native.vi, ...made };
+        const pick = (tokens: string[]) => tokens.map((t) => made.tokens.indexOf(t));
+        for (const sequence of [made.answer, ...(made.alternatives ?? [])]) expect(checkAnswer(exercise, pick(sequence), `${lang}-vi`)).toBe(true);
+        expect(new Set(made.tokens).size).toBe(made.tokens.length);
+        expect(made.tokens.length - made.answer.length).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+
+  test("a sentence without a cut, or with one that spells something else, has none", () => {
+    const file = loadTaxonomy("ja");
+    const set = compileRuleSet(file);
+    const example = file.rules[0]!.examples[0]!;
+    expect(tilesOf(set, { ...example, tiles: undefined }, languageRules("ja"))).toBeNull();
+    expect(tilesOf(set, { ...example, tiles: ["パン", "食べます"] }, languageRules("ja"))).toBeNull();
+  });
 });

@@ -22,6 +22,9 @@ export type CardKey = {
 
 const SEPARATOR = "|";
 
+/** P5e: a grammar rule (`en:rule:article-a-an`), scheduled like a word but never counted as one. Also reads a card key. */
+export const isRuleItemId = (id: string): boolean => /^[a-z]{2,3}:rule:[a-z0-9-]+(?:\||$)/.test(id);
+
 /** Throws on itemIds that would make the serialized form ambiguous. */
 export function serializeCardKey(key: CardKey): string {
   if (key.itemId.includes(SEPARATOR)) {

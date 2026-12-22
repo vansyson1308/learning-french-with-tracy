@@ -170,7 +170,20 @@
           "accept": [
             "我没钱。"
           ],
-          "native": "Tôi không có tiền."
+          "native": "Tôi không có tiền.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "没有",
+              "钱",
+              "不有"
+            ],
+            "answer": [
+              "我",
+              "没有",
+              "钱"
+            ]
+          }
         },
         {
           "wrong": "我昨天不去。",
@@ -179,12 +192,50 @@
             "昨天我没去。",
             "我昨天没有去。"
           ],
-          "native": "Hôm qua tôi không đi."
+          "native": "Hôm qua tôi không đi.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "昨天",
+              "没",
+              "去",
+              "不"
+            ],
+            "answer": [
+              "我",
+              "昨天",
+              "没",
+              "去"
+            ],
+            "alternatives": [
+              [
+                "昨天",
+                "我",
+                "没",
+                "去"
+              ]
+            ]
+          }
         },
         {
           "wrong": "我没是学生。",
           "right": "我不是学生。",
-          "native": "Tôi không phải là học sinh."
+          "native": "Tôi không phải là học sinh.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "不",
+              "是",
+              "学生",
+              "没"
+            ],
+            "answer": [
+              "我",
+              "不",
+              "是",
+              "学生"
+            ]
+          }
         }
       ],
       "detect": [
@@ -218,26 +269,56 @@
         {
           "wrong": "他是高。",
           "right": "他很高。",
-          "accept": [
-            "他高。"
-          ],
-          "native": "Anh ấy cao."
+          "native": "Anh ấy cao.",
+          "tiles": {
+            "tokens": [
+              "他",
+              "很",
+              "高",
+              "是"
+            ],
+            "answer": [
+              "他",
+              "很",
+              "高"
+            ]
+          }
         },
         {
           "wrong": "今天是冷。",
           "right": "今天很冷。",
-          "accept": [
-            "今天冷。"
-          ],
-          "native": "Hôm nay lạnh."
+          "native": "Hôm nay lạnh.",
+          "tiles": {
+            "tokens": [
+              "今天",
+              "很",
+              "冷",
+              "是"
+            ],
+            "answer": [
+              "今天",
+              "很",
+              "冷"
+            ]
+          }
         },
         {
           "wrong": "我是忙。",
           "right": "我很忙。",
-          "accept": [
-            "我忙。"
-          ],
-          "native": "Tôi bận."
+          "native": "Tôi bận.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "很",
+              "忙",
+              "是"
+            ],
+            "answer": [
+              "我",
+              "很",
+              "忙"
+            ]
+          }
         }
       ],
       "detect": [
@@ -266,17 +347,67 @@
         {
           "wrong": "我有三书。",
           "right": "我有三本书。",
-          "native": "Tôi có ba quyển sách."
+          "native": "Tôi có ba quyển sách.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "有",
+              "三",
+              "本",
+              "书"
+            ],
+            "answer": [
+              "我",
+              "有",
+              "三",
+              "本",
+              "书"
+            ]
+          }
         },
         {
           "wrong": "我买一个衣服。",
           "right": "我买一件衣服。",
-          "native": "Tôi mua một bộ quần áo."
+          "native": "Tôi mua một bộ quần áo.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "买",
+              "一",
+              "件",
+              "衣服",
+              "个"
+            ],
+            "answer": [
+              "我",
+              "买",
+              "一",
+              "件",
+              "衣服"
+            ]
+          }
         },
         {
           "wrong": "我要两本票。",
           "right": "我要两张票。",
-          "native": "Tôi cần hai vé."
+          "native": "Tôi cần hai vé.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "要",
+              "两",
+              "张",
+              "票",
+              "本"
+            ],
+            "answer": [
+              "我",
+              "要",
+              "两",
+              "张",
+              "票"
+            ]
+          }
         }
       ],
       "detect": [
@@ -311,12 +442,46 @@
         {
           "wrong": "我有二个孩子。",
           "right": "我有两个孩子。",
-          "native": "Tôi có hai con."
+          "native": "Tôi có hai con.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "有",
+              "两",
+              "个",
+              "孩子",
+              "二"
+            ],
+            "answer": [
+              "我",
+              "有",
+              "两",
+              "个",
+              "孩子"
+            ]
+          }
         },
         {
           "wrong": "我要二张票。",
           "right": "我要两张票。",
-          "native": "Tôi cần hai vé."
+          "native": "Tôi cần hai vé.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "要",
+              "两",
+              "张",
+              "票",
+              "二"
+            ],
+            "answer": [
+              "我",
+              "要",
+              "两",
+              "张",
+              "票"
+            ]
+          }
         },
         {
           "wrong": "现在二点。",
@@ -324,7 +489,20 @@
           "accept": [
             "现在是两点。"
           ],
-          "native": "Bây giờ là hai giờ."
+          "native": "Bây giờ là hai giờ.",
+          "tiles": {
+            "tokens": [
+              "现在",
+              "两",
+              "点",
+              "二"
+            ],
+            "answer": [
+              "现在",
+              "两",
+              "点"
+            ]
+          }
         }
       ],
       "detect": [
@@ -353,7 +531,23 @@
         {
           "wrong": "这是手机我的。",
           "right": "这是我的手机。",
-          "native": "Đây là điện thoại của tôi."
+          "native": "Đây là điện thoại của tôi.",
+          "tiles": {
+            "tokens": [
+              "这",
+              "是",
+              "我",
+              "的",
+              "手机"
+            ],
+            "answer": [
+              "这",
+              "是",
+              "我",
+              "的",
+              "手机"
+            ]
+          }
         },
         {
           "wrong": "他是朋友我。",
@@ -361,12 +555,40 @@
           "accept": [
             "他是我的朋友。"
           ],
-          "native": "Anh ấy là bạn tôi."
+          "native": "Anh ấy là bạn tôi.",
+          "tiles": {
+            "tokens": [
+              "他",
+              "是",
+              "我",
+              "朋友"
+            ],
+            "answer": [
+              "他",
+              "是",
+              "我",
+              "朋友"
+            ]
+          }
         },
         {
           "wrong": "我是人越南。",
           "right": "我是越南人。",
-          "native": "Tôi là người Việt Nam."
+          "native": "Tôi là người Việt Nam.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "是",
+              "越南",
+              "人"
+            ],
+            "answer": [
+              "我",
+              "是",
+              "越南",
+              "人"
+            ]
+          }
         }
       ],
       "detect": [
@@ -398,7 +620,21 @@
         {
           "wrong": "我工作在工厂。",
           "right": "我在工厂工作。",
-          "native": "Tôi làm việc ở nhà máy."
+          "native": "Tôi làm việc ở nhà máy.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "在",
+              "工厂",
+              "工作"
+            ],
+            "answer": [
+              "我",
+              "在",
+              "工厂",
+              "工作"
+            ]
+          }
         },
         {
           "wrong": "我去超市明天。",
@@ -406,12 +642,48 @@
           "accept": [
             "明天我去超市。"
           ],
-          "native": "Ngày mai tôi đi siêu thị."
+          "native": "Ngày mai tôi đi siêu thị.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "明天",
+              "去",
+              "超市"
+            ],
+            "answer": [
+              "我",
+              "明天",
+              "去",
+              "超市"
+            ],
+            "alternatives": [
+              [
+                "明天",
+                "我",
+                "去",
+                "超市"
+              ]
+            ]
+          }
         },
         {
           "wrong": "我休息在家。",
           "right": "我在家休息。",
-          "native": "Tôi nghỉ ở nhà."
+          "native": "Tôi nghỉ ở nhà.",
+          "tiles": {
+            "tokens": [
+              "我",
+              "在",
+              "家",
+              "休息"
+            ],
+            "answer": [
+              "我",
+              "在",
+              "家",
+              "休息"
+            ]
+          }
         }
       ],
       "detect": [
@@ -435,7 +707,20 @@
         {
           "wrong": "这是什么吗？",
           "right": "这是什么？",
-          "native": "Đây là cái gì?"
+          "native": "Đây là cái gì?",
+          "tiles": {
+            "tokens": [
+              "这",
+              "是",
+              "什么",
+              "吗"
+            ],
+            "answer": [
+              "这",
+              "是",
+              "什么"
+            ]
+          }
         },
         {
           "wrong": "洗手间在哪儿吗？",
@@ -443,7 +728,20 @@
           "accept": [
             "洗手间在哪里？"
           ],
-          "native": "Nhà vệ sinh ở đâu?"
+          "native": "Nhà vệ sinh ở đâu?",
+          "tiles": {
+            "tokens": [
+              "洗手间",
+              "在",
+              "哪儿",
+              "吗"
+            ],
+            "answer": [
+              "洗手间",
+              "在",
+              "哪儿"
+            ]
+          }
         },
         {
           "wrong": "现在几点吗？",
@@ -451,7 +749,20 @@
           "accept": [
             "现在几点了？"
           ],
-          "native": "Bây giờ là mấy giờ?"
+          "native": "Bây giờ là mấy giờ?",
+          "tiles": {
+            "tokens": [
+              "现在",
+              "几",
+              "点",
+              "吗"
+            ],
+            "answer": [
+              "现在",
+              "几",
+              "点"
+            ]
+          }
         }
       ],
       "detect": [
@@ -476,7 +787,22 @@
         {
           "wrong": "手机有桌子上。",
           "right": "手机在桌子上。",
-          "native": "Điện thoại ở trên bàn."
+          "native": "Điện thoại ở trên bàn.",
+          "tiles": {
+            "tokens": [
+              "手机",
+              "在",
+              "桌子",
+              "上",
+              "有"
+            ],
+            "answer": [
+              "手机",
+              "在",
+              "桌子",
+              "上"
+            ]
+          }
         },
         {
           "wrong": "洗手间有哪儿？",
@@ -484,12 +810,40 @@
           "accept": [
             "洗手间在哪里？"
           ],
-          "native": "Nhà vệ sinh ở đâu?"
+          "native": "Nhà vệ sinh ở đâu?",
+          "tiles": {
+            "tokens": [
+              "洗手间",
+              "在",
+              "哪儿",
+              "有"
+            ],
+            "answer": [
+              "洗手间",
+              "在",
+              "哪儿"
+            ]
+          }
         },
         {
           "wrong": "宿舍里在洗手间。",
           "right": "宿舍里有洗手间。",
-          "native": "Trong ký túc xá có nhà vệ sinh."
+          "native": "Trong ký túc xá có nhà vệ sinh.",
+          "tiles": {
+            "tokens": [
+              "宿舍",
+              "里",
+              "有",
+              "洗手间",
+              "在"
+            ],
+            "answer": [
+              "宿舍",
+              "里",
+              "有",
+              "洗手间"
+            ]
+          }
         }
       ],
       "detect": [
@@ -520,7 +874,22 @@
           "accept": [
             "今天比昨天更冷。"
           ],
-          "native": "Hôm nay lạnh hơn hôm qua."
+          "native": "Hôm nay lạnh hơn hôm qua.",
+          "tiles": {
+            "tokens": [
+              "今天",
+              "比",
+              "昨天",
+              "冷",
+              "很"
+            ],
+            "answer": [
+              "今天",
+              "比",
+              "昨天",
+              "冷"
+            ]
+          }
         },
         {
           "wrong": "这个大比那个。",
@@ -528,7 +897,21 @@
           "accept": [
             "这个比那个更大。"
           ],
-          "native": "Cái này to hơn cái kia."
+          "native": "Cái này to hơn cái kia.",
+          "tiles": {
+            "tokens": [
+              "这个",
+              "比",
+              "那个",
+              "大"
+            ],
+            "answer": [
+              "这个",
+              "比",
+              "那个",
+              "大"
+            ]
+          }
         },
         {
           "wrong": "他高比我。",
@@ -536,7 +919,21 @@
           "accept": [
             "他比我更高。"
           ],
-          "native": "Anh ấy cao hơn tôi."
+          "native": "Anh ấy cao hơn tôi.",
+          "tiles": {
+            "tokens": [
+              "他",
+              "比",
+              "我",
+              "高"
+            ],
+            "answer": [
+              "他",
+              "比",
+              "我",
+              "高"
+            ]
+          }
         }
       ],
       "detect": [
