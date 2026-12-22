@@ -511,6 +511,10 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
     ttsLocale: "ko-KR",
     recognitionLocale: "ko-KR",
     negation: NEGATION,
+    agreement: {
+      words: ["네", "예", "좋아요", "좋습니다", "그래요"],
+      refusals: ["못 가요", "못 갑니다", "안 가요", "안 갑니다", "안 먹어요", "못 먹어요", "안 돼요", "안 됩니다", "못 해요", "싫어요", "싫습니다", "시간이 없어요", "시간 없어요", "시간이 없습니다"],
+    },
     articleCue: () => undefined,
     splitArticle: (surface) => ({ bare: surface }),
     numberToWords: koreanSinoNumber,

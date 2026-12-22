@@ -171,9 +171,13 @@ function conceptsSatisfied(
     const holds = negationAwareMatcher(rules, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules));
     if (refused.some((form) => holds(tokens(authored(rules)(form))))) return false;
   }
+  // "Yes, but I can't come" (LanguageRules.agreement): there the yes says nothing.
+  const { words = [], refusals = [] } = negationRequired ? {} : (rules.agreement ?? {});
+  const hollow = refusals.some((r) => matchTokens(tokens(authored(rules)(r)))) ? new Set(words.map((w) => authored(rules)(w))) : null;
   return slots.every((slot) =>
     slot.some((form) => {
       const normalized = authored(rules)(form);
+      if (hollow?.has(normalized)) return false;
       if (matchTokens(tokens(normalized))) return true;
       const reading = matchReading === null ? null : readingOf(normalized, rules);
       return reading !== null && matchReading!(tokens(reading));

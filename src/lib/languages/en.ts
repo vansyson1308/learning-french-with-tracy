@@ -408,6 +408,10 @@ export const en: LanguageRules = latinRules(
   { code: "en", ttsLocale: "en-US", recognitionLocale: "en-US" },
   {
     negation: NEGATION,
+    agreement: {
+      words: ["yes", "okay", "ok", "sure", "fine", "all right", "alright", "of course", "great", "i would love to"],
+      refusals: ["i can't", "i cannot", "i can not", "i won't", "i will not", "i don't want", "i do not want", "i am not coming", "i am not going", "i don't have time", "i do not have time", "i am busy", "not possible"],
+    },
     repair: REPAIR_PHRASES.en,
     numberToWords: englishNumber,
     spellDigits: spellEnglishDigits,

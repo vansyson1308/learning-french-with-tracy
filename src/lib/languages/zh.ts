@@ -297,6 +297,10 @@ export function createChineseRules(lexicon?: CourseLexicon): LanguageRules {
     ttsLocale: "zh-CN",
     recognitionLocale: "zh-CN",
     negation: NEGATION,
+    agreement: {
+      words: ["好", "好的", "好啊", "可以", "行", "对", "是", "是的", "没问题"],
+      refusals: ["我不去", "我不吃", "我不要", "我不想", "我不能", "我不行", "不可以", "去不了", "来不了", "吃不了", "我没时间", "我没有时间", "没时间", "没有时间", "没空"],
+    },
     slotRuns: slotRuns(titles),
     utteranceFrame: utteranceFrame(titles),
     articleCue: () => undefined,

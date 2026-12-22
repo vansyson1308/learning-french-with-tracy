@@ -80,6 +80,10 @@ export const de: LanguageRules = latinRules(
   {
     ...articleTable(["der", "die", "das"]),
     negation: NEGATION,
+    agreement: {
+      words: ["ja", "gern", "gerne", "natürlich", "klar", "okay", "ok", "gut", "super"],
+      refusals: ["ich kann nicht", "kann ich nicht", "kann ich leider nicht", "ich kann leider nicht", "ich komme nicht", "ich komme leider nicht", "komme ich nicht", "ich will nicht", "ich möchte nicht", "das geht nicht", "geht leider nicht", "keine zeit", "keine lust"],
+    },
     repair: REPAIR_PHRASES.de,
     numberToWords: germanNumber,
     nounsCapitalised: true,

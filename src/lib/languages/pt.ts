@@ -16,5 +16,5 @@ const NEGATION: NegationRules = {
 
 export const pt: LanguageRules = latinRules(
   { code: "pt", ttsLocale: "pt-BR", recognitionLocale: "pt-BR" },
-  { ...articleTable(["o", "a", "os", "as"]), negation: NEGATION, beforeNoun: { clear: ["um", "uma", "uns", "umas", "ao", "à", "aos", "às", "do", "da", "dos", "das", "no", "na", "nos", "nas", "pelo", "pela"], unclear: ["o", "a", "os", "as"] } }
+  { ...articleTable(["o", "a", "os", "as"]), agreement: { words: ["sim", "claro", "tá", "ok", "tudo bem", "está bem", "tá bom", "com certeza", "combinado"], refusals: ["não posso", "não quero", "não vou", "não vou poder", "não tenho tempo", "não dá", "não é possível", "impossível"] }, negation: NEGATION, beforeNoun: { clear: ["um", "uma", "uns", "umas", "ao", "à", "aos", "às", "do", "da", "dos", "das", "no", "na", "nos", "nas", "pelo", "pela"], unclear: ["o", "a", "os", "as"] } }
 );

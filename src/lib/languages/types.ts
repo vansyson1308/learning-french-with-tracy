@@ -176,6 +176,11 @@ export type LanguageRules = {
    * that opens with no contradicts it, whatever stands behind (아니요, 처음 왔어요). Absent = not checked.
    */
   yesNo?: { yes: readonly string[]; no: readonly string[] };
+  /**
+   * "Yes, but I can't come": in an answer that holds one of `refusals`, a word of `words` alone fills no concept slot.
+   * Other words still do ("Yes. I can't pay cash, can I pay by card?"), and whole variants are not touched. Absent = not checked.
+   */
+  agreement?: { words: readonly string[]; refusals: readonly string[] };
   repair?: RepairPhrases;
   /** Answer-key review pass 2: the optional frame of a whole spoken answer. Absent = the variant exactly. */
   utteranceFrame?: UtteranceFrame;

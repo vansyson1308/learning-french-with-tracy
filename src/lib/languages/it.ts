@@ -78,6 +78,10 @@ export const it: LanguageRules = latinRules(
   {
     ...articleTable(["il", "lo", "la", "l'", "i", "gli", "le"]),
     negation: NEGATION,
+    agreement: {
+      words: ["sì", "si", "certo", "va bene", "volentieri", "perfetto", "ok", "d'accordo"],
+      refusals: ["non posso", "non voglio", "non vengo", "non ho tempo", "non è possibile", "impossibile"],
+    },
     repair: REPAIR_PHRASES.it,
     numberToWords: italianNumber,
     beforeNoun: {
