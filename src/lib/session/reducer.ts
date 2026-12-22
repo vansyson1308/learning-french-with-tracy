@@ -8,8 +8,8 @@
  * controller, keyed off state transitions.
  */
 
-import { checkAnswer, productionWritingEvaluation, readingOnlyAnswer, type Answer } from "../grading";
-import { messagePoints } from "../writing/message-points";
+import { checkAnswer, isInteractionAnswer, isWrittenAnswer, productionWritingEvaluation, readingOnlyAnswer, type Answer } from "../grading";
+import { formShare, messagePoints } from "../writing/message-points";
 import type { Exercise } from "../types";
 
 import type { ExerciseStep, SessionKind, SessionStep } from "./types";
@@ -153,14 +153,21 @@ function advance(state: SessionMachineState, requeueCurrent: boolean, next?: Ses
   };
 }
 
+/** P5k: the share of an exam conversation's scored turns answered at the first try; null when the run gives no evidence. */
+function turnCredit(answer: Answer): number | null {
+  if (!isInteractionAnswer(answer) || answer.technicallyIncomplete || answer.scoredTurns === 0) return null;
+  return answer.matchedFirstTry / answer.scoredTurns;
+}
+
 /**
- * Rubric credit of an exam message answer (share of its points), or null when it is no evidence.
+ * Rubric credit of an exam message (or a form marked per field, P5k) as a share of its points, or null when it is no evidence.
  * Scored per slot on the production view (P4b): a slot realized only through the reading notation earns nothing.
  */
 function writingCredit(step: ExerciseStep, answer: Answer, courseId: string | undefined): number | null {
   if (!step.writingPoints || !courseId || (step.exercise.type !== "guidedWriting" && step.exercise.type !== "simpleForm")) return null;
   const evaluation = productionWritingEvaluation(step.exercise, answer, courseId);
-  const points = evaluation ? messagePoints(evaluation, step.writingPoints) : null;
+  if (evaluation && "fieldSlotIds" in step.writingPoints) return formShare(evaluation, step.writingPoints);
+  const points = evaluation && "pointSlotIds" in step.writingPoints ? messagePoints(evaluation, step.writingPoints, isWrittenAnswer(answer) && answer.kind === "text" ? answer.text : undefined) : null;
   return points === null ? null : points.points / points.maxPoints;
 }
 
@@ -202,7 +209,7 @@ export function sessionReducer(
         attempt === 0 && !readingOnly
           ? { ...state.firstResults, [step.stepId]: correct }
           : state.firstResults;
-      const credit = attempt === 0 && !readingOnly && step.writingPoints ? writingCredit(step, state.answer, state.courseId) : null;
+      const credit = attempt > 0 || readingOnly ? null : step.writingPoints ? writingCredit(step, state.answer, state.courseId) : step.pointsPerTurn ? turnCredit(state.answer) : null;
       return {
         ...state,
         ...(credit !== null ? { firstCredits: { ...(state.firstCredits ?? {}), [step.stepId]: credit } } : {}),

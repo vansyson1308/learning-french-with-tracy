@@ -1,5 +1,13 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P5k luyện thi DELF A1 (22/12/2026): xong.** Tiếng Pháp là khoá cuối cùng chưa có phần luyện thi.
+> - Hai đề, mỗi đề 46 câu: 21 nghe, 20 đọc, 2 viết, 3 nói. Định dạng đọc trực tiếp từ trang của France Éducation international ngày 22/12/2026.
+> - 229 từ nằm ngoài 126 từ của khoá; nghĩa hiện ra sau khi trả lời.
+> - AI đã duyệt bốn lượt: 172 phát hiện, sửa 167. Đo mù 491 câu: từ chối 1/271 câu đúng, nhận 3/220 câu sai. Bốn bài quá gần đề mẫu chính thức đã được thay. Phần Nói nay tính điểm theo từng lượt trả lời.
+> - Giọng máy đã đọc xong 75 đoạn mới. Em đọc lại từng đoạn theo máy nhận dạng và bắt được bốn đoạn đọc sai hoặc thiếu câu; cả bốn đã làm lại đúng.
+> - Chưa có người bản ngữ đọc, chưa ai nghe các đoạn này.
+> - Báo cáo: `plan/reports/P5k.md`.
+
 > **P5g phòng luyện tai (22/12/2026): xong cho tiếng Anh và tiếng Hàn.** Người học nghe những cặp âm người Việt hay lẫn, làm bài kiểm tra trước và sau, rồi thấy tai mình khá lên hay chưa.
 > - **Tiếng Hàn dùng giọng người thật:** 189 đoạn ghi âm của 12 người. Em đọc cả 287 câu và bỏ 116 câu về chính trị, tôn giáo, vụ án, hoặc sai ngữ pháp.
 > - **Tiếng Anh dùng giọng máy**, màn hình ghi rõ. **Tiếng Trung và tiếng Nhật chưa mở** vì giọng máy đọc từ đơn không đủ rõ.

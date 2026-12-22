@@ -223,6 +223,9 @@ export function validateWriting(input: {
       if (new Set(normalized).size !== normalized.length) {
         err(`${task.id}/${slot.id}: duplicate variants after normalization`);
       }
+      for (const form of (slot.sentences ?? []).flatMap((p) => [...p.all.flat(), ...(p.none ?? [])])) {
+        if (norm(form).length === 0) err(`${task.id}/${slot.id}: the sentence form "${form}" normalizes to nothing`);
+      }
     }
     if (task.rubric.minTokens >= task.rubric.maxTokens) {
       err(`${task.id}: minTokens must be < maxTokens`);

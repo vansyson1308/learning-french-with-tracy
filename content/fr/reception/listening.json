@@ -4483,6 +4483,2108 @@
         "maxPlays": 2,
         "rate": 1
       }
+    },
+    {
+      "id": "fr.clip.delf_a_h1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bonjour, c'est Claire, votre voisine. Jeudi, j'attends un colis, mais je suis au travail toute la journée. Vous pouvez prendre le colis pour moi, s'il vous plaît ? Le livreur passe entre dix heures et midi. Le soir, je viens chez vous avec un gâteau. Merci beaucoup !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:etre",
+        "fr:w:attendre",
+        "fr:w:journee",
+        "fr:w:prendre",
+        "fr:w:heure",
+        "fr:w:soir",
+        "fr:w:merci"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_a_h2",
+      "kind": "announcement",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Mesdames et messieurs, votre magasin ferme dans quinze minutes. Merci de passer aux caisses avec vos achats. Demain, dimanche, nous sommes ouverts de neuf heures à treize heures. Et demain seulement, toutes les chaussures sont à moitié prix ! Merci et bonne soirée."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.announcements"
+      ],
+      "lexemeRefs": [
+        "fr:w:magasin",
+        "fr:w:fermer",
+        "fr:w:minute",
+        "fr:w:merci",
+        "fr:w:demain",
+        "fr:w:dimanche",
+        "fr:w:etre",
+        "fr:w:ouvert",
+        "fr:w:heure",
+        "fr:w:prix"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_a_h3",
+      "kind": "instruction",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bonjour, c'est Sophie, pour l'appartement de vacances. Demain, vous prenez la clé à la boulangerie, en bas de l'immeuble. Votre porte est bleue. Le code du wi-fi est sur la table de la cuisine. Et attention : ne fumez pas dans l'appartement, s'il vous plaît. Bonnes vacances !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:etre",
+        "fr:w:demain",
+        "fr:w:prendre",
+        "fr:w:porte",
+        "fr:w:table",
+        "fr:w:attention"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_a_h4_01",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bonjour, un billet pour Nantes, s'il vous plaît."
+        },
+        {
+          "speaker": "B",
+          "text": "Pour aujourd'hui ?"
+        },
+        {
+          "speaker": "A",
+          "text": "Non, pour jeudi matin."
+        },
+        {
+          "speaker": "B",
+          "text": "Très bien. Ça fait quarante-deux euros."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:billet",
+        "fr:w:non",
+        "fr:w:matin",
+        "fr:w:faire"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_a_h4_02",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bonjour, monsieur. Qu'est-ce que vous avez ?"
+        },
+        {
+          "speaker": "B",
+          "text": "J'ai mal à la tête depuis hier."
+        },
+        {
+          "speaker": "A",
+          "text": "Prenez ce médicament, deux fois par jour."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:monsieur",
+        "fr:w:etre",
+        "fr:w:avoir",
+        "fr:w:prendre",
+        "fr:w:jour"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_a_h4_03",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Bonjour, je voudrais envoyer ce paquet au Vietnam."
+        },
+        {
+          "speaker": "A",
+          "text": "Vous avez écrit l'adresse ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Oui, elle est sur le paquet."
+        },
+        {
+          "speaker": "A",
+          "text": "Alors, il arrive dans dix jours."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:vouloir",
+        "fr:w:avoir",
+        "fr:w:oui",
+        "fr:w:etre",
+        "fr:w:jour"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_a_h4_04",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Bonjour, deux croissants et un grand pain, s'il vous plaît."
+        },
+        {
+          "speaker": "A",
+          "text": "Voilà. Et avec ça ?"
+        },
+        {
+          "speaker": "B",
+          "text": "C'est tout, merci."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:pain",
+        "fr:w:etre",
+        "fr:w:merci"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_a_h5",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Salut, c'est Thomas ! Je suis au travail. Tu peux aller au marché, s'il te plaît ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Pour ce soir, il faut du riz, des tomates et un poulet. Achète aussi du fromage pour demain. Et prends un grand sac ! Merci, à ce soir."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.familiar_words"
+      ],
+      "lexemeRefs": [
+        "fr:w:salut",
+        "fr:w:etre",
+        "fr:w:aller",
+        "fr:w:soir",
+        "fr:w:riz",
+        "fr:w:poulet",
+        "fr:w:acheter",
+        "fr:w:fromage",
+        "fr:w:demain",
+        "fr:w:prendre",
+        "fr:w:merci"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_b_h1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Bonjour, madame Tran. Ici le garage Martin. Votre voiture est prête. Vous pouvez venir aujourd'hui avant dix-huit heures ou lundi matin. Ça fait cent quatre-vingts euros. Vous pouvez payer par carte ou en espèces. Merci, et bonne journée !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:madame",
+        "fr:w:etre",
+        "fr:w:heure",
+        "fr:w:matin",
+        "fr:w:faire",
+        "fr:w:payer",
+        "fr:w:carte",
+        "fr:w:merci",
+        "fr:w:journee"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_b_h2",
+      "kind": "announcement",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Votre attention, s'il vous plaît. Le train de quatorze heures dix, à destination de Lille, partira aujourd'hui voie six. Attention : voie six, et pas voie deux. Les voyageurs avec un vélo montent dans la première voiture. Merci, et bon voyage !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.announcements"
+      ],
+      "lexemeRefs": [
+        "fr:w:attention",
+        "fr:w:train",
+        "fr:w:heure",
+        "fr:w:voie",
+        "fr:w:merci",
+        "fr:w:voyage"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_b_h3",
+      "kind": "instruction",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Salut Linh, c'est Marc, du restaurant. Demain, tu commences à dix heures. Mets un pantalon noir et une chemise blanche. D'abord, tu prépares les tables avec Julie. Et mange avant de venir : la pause est à quinze heures. À demain !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_info"
+      ],
+      "lexemeRefs": [
+        "fr:w:salut",
+        "fr:w:etre",
+        "fr:w:restaurant",
+        "fr:w:demain",
+        "fr:w:heure",
+        "fr:w:table",
+        "fr:w:manger"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 3,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_b_h4_01",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Elles sont belles, vos oranges ! C'est combien ?"
+        },
+        {
+          "speaker": "B",
+          "text": "Trois euros le kilo."
+        },
+        {
+          "speaker": "A",
+          "text": "Alors, un kilo, s'il vous plaît."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_b_h4_02",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Bonjour ! Où allez-vous ?"
+        },
+        {
+          "speaker": "A",
+          "text": "À l'aéroport, s'il vous plaît. Mon avion part à midi."
+        },
+        {
+          "speaker": "B",
+          "text": "Pas de problème, on arrive dans vingt minutes."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:aller",
+        "fr:w:aeroport",
+        "fr:w:minute"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_b_h4_03",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bonjour, monsieur. Où avez-vous mal ?"
+        },
+        {
+          "speaker": "B",
+          "text": "J'ai mal à la gorge."
+        },
+        {
+          "speaker": "A",
+          "text": "D'accord. Ouvrez la bouche, s'il vous plaît."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:monsieur",
+        "fr:w:avoir",
+        "fr:w:ouvrir"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_b_h4_04",
+      "kind": "dialogue",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Deux places pour le film de dix-neuf heures, s'il vous plaît."
+        },
+        {
+          "speaker": "B",
+          "text": "Vous êtes étudiantes ?"
+        },
+        {
+          "speaker": "A",
+          "text": "Oui, voilà nos cartes."
+        },
+        {
+          "speaker": "B",
+          "text": "Alors, ça fait quatorze euros."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.short_dialogues"
+      ],
+      "lexemeRefs": [
+        "fr:w:place",
+        "fr:w:heure",
+        "fr:w:etre",
+        "fr:w:oui",
+        "fr:w:carte",
+        "fr:w:faire"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.delf_b_h5",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bonjour, monsieur Pham. Ici l'hôtel du Port. Vous avez oublié des affaires dans votre chambre : un parapluie, un livre et des lunettes. Il y a aussi un téléphone sur la table. Vous pouvez passer à l'hôtel avant dix-neuf heures. Bonne journée !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.listening.familiar_words"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:monsieur",
+        "fr:w:hotel",
+        "fr:w:avoir",
+        "fr:w:table",
+        "fr:w:heure",
+        "fr:w:journee"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      },
+      "use": "exam"
+    },
+    {
+      "id": "fr.clip.ix_delf_miss_exam",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Ce n'est pas grave. On s'arrête là. Merci !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:merci"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bonjour ! Asseyez-vous. Comment vous appelez-vous ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Quel est votre nom, s'il vous plaît ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Et quelle est votre nationalité ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Vous venez de quel pays ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Qu'est-ce que vous faites dans la vie ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:faire",
+        "fr:w:vie"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Vous travaillez ? Vous faites des études ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:travailler",
+        "fr:w:faire"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_3",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Et le week-end, qu'est-ce que vous aimez faire ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:aimer",
+        "fr:w:faire"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_3_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Que faites-vous le samedi et le dimanche ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:faire",
+        "fr:w:samedi",
+        "fr:w:dimanche"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_entretien_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Très bien, merci. On passe à la deuxième partie."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:merci"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Bonjour ! On commence. Vous avez quel âge ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:avoir"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Quel âge avez-vous ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:avoir"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Vous habitez où ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:habiter"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Dans quelle ville habitez-vous ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:ville",
+        "fr:w:habiter"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Parlez-moi de votre famille."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:parler"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Vous avez des enfants, des frères ou des sœurs ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:avoir"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_3",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Quelles langues parlez-vous ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:parler"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_3_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Vous parlez vietnamien ? Anglais ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:parler"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_entretien_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Très bien, merci. On passe à la deuxième partie."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:merci"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Maintenant, vous me posez des questions. Première carte : enfants."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question",
+        "fr:w:carte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Posez-moi une question avec le mot enfants."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "J'ai deux enfants : Léo et Emma. Deuxième carte : sport."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:avoir",
+        "fr:w:carte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Et une question avec le mot sport ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Je fais du vélo le dimanche. Troisième carte : maison."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:faire",
+        "fr:w:dimanche",
+        "fr:w:carte",
+        "fr:w:maison"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Et une question avec le mot maison ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question",
+        "fr:w:maison"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_3",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "J'habite dans une petite maison avec un jardin. Dernière carte : petit déjeuner."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:habiter",
+        "fr:w:maison",
+        "fr:w:carte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_3_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Et une question avec les mots petit déjeuner ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_echange_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Le matin, je prends un café et du pain. Merci pour vos questions !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:matin",
+        "fr:w:prendre",
+        "fr:w:cafe",
+        "fr:w:pain",
+        "fr:w:merci",
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Maintenant, vous me posez des questions. Première carte : musique."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question",
+        "fr:w:carte",
+        "fr:w:musique"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Posez-moi une question avec le mot musique."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question",
+        "fr:w:musique"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "J'écoute de la musique tous les soirs. Deuxième carte : animal."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:musique",
+        "fr:w:soir",
+        "fr:w:carte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Et une question avec le mot animal ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "J'ai un vieux chat, il s'appelle Félix. Troisième carte : cuisine."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:avoir",
+        "fr:w:chat",
+        "fr:w:carte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Et une question avec le mot cuisine ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_3",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "J'aime la cuisine vietnamienne et je prépare souvent une soupe. Dernière carte : vacances."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:aimer",
+        "fr:w:carte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_3_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Et une question avec le mot vacances ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_echange_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "En août, je vais à la mer. Merci pour vos questions !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "lexemeRefs": [
+        "fr:w:aller",
+        "fr:w:merci",
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_miss",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Désolé, je ne comprends pas. Bonne journée !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:journee"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Bonjour ! Je vous écoute."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Qu'est-ce que vous voulez acheter ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:vouloir",
+        "fr:w:acheter"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Nous avons des fleurs rouges et des fleurs jaunes. Vous préférez quelle couleur ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:avoir"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Quelle couleur ? Rouge ou jaune ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Voilà un beau bouquet. Vous voulez autre chose ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:vouloir"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Vous voulez autre chose ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:vouloir"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_3",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Ça fait dix-huit euros. Vous payez comment ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:faire",
+        "fr:w:payer"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_3_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Dix-huit euros. Par carte ou en espèces ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:carte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_a_fleurs_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Merci ! Bonne journée, au revoir !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:merci",
+        "fr:w:journee"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_miss",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Désolé, je ne comprends pas. Bonne journée !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:journee"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_0",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Bonjour ! Je peux vous aider ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_0_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Qu'est-ce que vous voulez louer ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:vouloir"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_1",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Très bien. C'est pour une heure ou pour la journée ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:heure",
+        "fr:w:journee"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_1_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Vous voulez les vélos une heure ou toute la journée ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:vouloir",
+        "fr:w:heure",
+        "fr:w:journee"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_2",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "D'accord. Vous venez quel jour ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:jour"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_2_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Les vélos sont pour quel jour ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:etre",
+        "fr:w:jour"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_3",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Le samedi, nous ouvrons à neuf heures. Ça vous va ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:samedi",
+        "fr:w:heure",
+        "fr:w:aller"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_3_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "D'accord pour neuf heures ? Vous avez une question ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:heure",
+        "fr:w:avoir",
+        "fr:w:question"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_4",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Ça fait trente euros pour les deux vélos. Vous payez comment ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:faire",
+        "fr:w:payer"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_4_s",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Trente euros. Par carte ou en espèces ?"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:carte"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
+    },
+    {
+      "id": "fr.clip.ix_delf_b_velos_end",
+      "kind": "message",
+      "segments": [
+        {
+          "speaker": "B",
+          "text": "Merci ! À samedi, et bonne promenade !"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "lexemeRefs": [
+        "fr:w:merci",
+        "fr:w:samedi"
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 1,
+        "inferenceDemand": "locate"
+      },
+      "scoredPlaybackPolicy": {
+        "maxPlays": 2,
+        "rate": 1
+      }
     }
   ]
 }

@@ -42,7 +42,7 @@ describe("prompt bundles", () => {
     }
     const ids = allowedIds("fr", "vi", "fr-vi");
     expect(ids.objectives.length).toBe(34);
-    expect(ids.clips.length).toBe(177);
+    expect(ids.clips.length).toBe(252); // 177 of the course + 75 of the DELF A1 track (P5k)
     expect(ids.lessons.length).toBe(108);
   });
 });

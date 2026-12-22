@@ -19,6 +19,7 @@ import {
   selectMockForm,
   type CompiledExamTrack,
 } from "../exam/engine";
+import { emptySessionState, sessionReducer } from "../session/reducer";
 import { buildWeakAreaSessionDefinition } from "../session/sources";
 import { useCourseContent } from "../content";
 
@@ -28,12 +29,13 @@ const results = (ids: readonly string[], correct: (id: string, i: number) => boo
 const sectionOf = (id: string) => TRACK.items.find((i) => i.id === id)!.sectionId;
 
 describe("exam track availability (P3d)", () => {
-  test("es-vi has the DELE A1 track; French and es-en have none", () => {
+  test("es-vi has the DELE A1 track, both French courses the DELF A1 track (P5k); es-en has none", () => {
     expect(examTracksFor("es-vi").map((t) => t.id)).toEqual(["es.exam.dele_a1"]);
     expect(hasCapability("es-vi", "exam")).toBe(true);
-    expect(hasCapability("fr-en", "exam")).toBe(false);
+    expect(hasCapability("fr-en", "exam")).toBe(true);
     expect(hasCapability("es-en", "exam")).toBe(false);
-    expect(examTracksFor("fr-en")).toEqual([]);
+    for (const courseId of ["fr-vi", "fr-en"]) expect(examTracksFor(courseId).map((t) => t.id)).toEqual(["fr.exam.delf_a1"]);
+    expect(examTracksFor("es-en")).toEqual([]);
     expect(courseProfile("es-en").role).toBe("standalone");
     expect(courseProfile("es-vi").role).toBeUndefined();
   });
@@ -58,6 +60,13 @@ describe("word glossary of a track above its course's level (QC 2026-11-01 §2.5
       const step = session.steps.find((s) => s.stepId === first.id);
       expect(step?.type === "exercise" ? step.glossary : undefined).toEqual(glossary);
     }
+  });
+
+  test("P5k: a track that glosses after the answer marks its steps; the others do not", () => {
+    const flags = (track: CompiledExamTrack) =>
+      buildExamSectionSession({ courseId: "es-vi", track, sectionId: first.sectionId, formId: null, mode: "mock", attemptSeed: 0 }).steps.map((s) => (s.type === "exercise" ? s.glossaryAfterAnswer : undefined)).filter((f) => f !== undefined);
+    expect(flags({ ...withGloss, glossaryAfterAnswer: true })).toEqual([true]);
+    expect(flags(withGloss)).toEqual([]);
   });
 
   test("an item without one has none, so other tracks are untouched", () => {
@@ -197,6 +206,50 @@ describe("scoring and estimated readiness", () => {
     expect(scoreExam(track, rows).sections.find((s) => s.id === "writing")!.points).toBe(21.7);
     // Without a credit the item stays all-or-nothing, as before (DELE results unchanged).
     expect(itemResultsFor(ids, Object.fromEntries(ids.map((id) => [id, true]))).every((r) => !("credit" in r))).toBe(true);
+  });
+
+  test("P5k: a form with pointsPerField earns one share per right field; without the flag it stays all-or-nothing", () => {
+    const step = (perField: boolean) => {
+      const track = JSON.parse(JSON.stringify(TRACK)) as CompiledExamTrack;
+      const writing = track.sections.find((s) => s.id === "writing")!;
+      Object.assign(writing.tasks.find((t) => t.id === "t1")!, { points: 10, ...(perField ? { pointsPerField: true } : {}) });
+      writing.tasks.find((t) => t.id === "t2")!.points = 15;
+      return buildExamSectionSession({ courseId: "es-vi", track, sectionId: "writing", formId: "a", mode: "mock", attemptSeed: 0 }).steps[0];
+    };
+    const form = step(true);
+    if (form.type !== "exercise" || form.exercise.type !== "simpleForm") throw new Error("the first writing item is a form");
+    const { fields, modelAnswers } = form.exercise;
+    expect(form.writingPoints).toEqual({ fieldSlotIds: fields.map((f) => f.slotId), maxPoints: 10 });
+    const values = modelAnswers[0].split(" | ");
+    const credit = (s: typeof form, right: number) => {
+      const started = sessionReducer(emptySessionState(), { type: "start", sessionId: "s", courseId: "es-vi", steps: [s] });
+      const answered = sessionReducer(started, { type: "answer", value: { written: true, kind: "form", values: Object.fromEntries(fields.map((f, i) => [f.id, i < right ? values[i] : "zzz"])) } });
+      const checked = sessionReducer(answered, { type: "check" });
+      return [checked.firstCredits?.[s.stepId], checked.firstResults[s.stepId]];
+    };
+    expect(credit(form, fields.length)).toEqual([1, true]);
+    expect(credit(form, fields.length - 1)).toEqual([(fields.length - 1) / fields.length, false]);
+    expect(credit(form, 0)).toEqual([0, false]);
+    const whole = step(false);
+    if (whole.type !== "exercise") throw new Error("exercise");
+    expect(whole.writingPoints).toBeUndefined();
+    expect(credit(whole as typeof form, fields.length - 1)).toEqual([undefined, false]);
+  });
+
+  test("P5k: a conversation with pointsPerTurn earns a share per turn answered at the first try; without the flag it stays all-or-nothing", () => {
+    const [track] = examTracksFor("fr-vi");
+    const run = (t: CompiledExamTrack, matchedFirstTry: number, technicallyIncomplete = false) => {
+      const step = buildExamSectionSession({ courseId: "fr-vi", track: t, sectionId: "speaking", formId: "a", mode: "mock", attemptSeed: 0 }).steps[0]!;
+      const started = sessionReducer(emptySessionState(), { type: "start", sessionId: "s", courseId: "fr-vi", steps: [step] });
+      const answered = sessionReducer(started, { type: "answer", value: { interaction: true, goalMet: true, passedFirstTry: matchedFirstTry === 4, scoredTurns: 4, matchedFirstTry, supportUsed: 0, repairMoves: 0, technicallyIncomplete } });
+      const checked = sessionReducer(answered, { type: "check" });
+      return [checked.firstCredits?.[step.stepId], checked.firstResults[step.stepId]];
+    };
+    expect([4, 3, 0].map((n) => run(track!, n))).toEqual([[1, true], [0.75, false], [0, false]]);
+    expect(run(track!, 3, true)[0]).toBeUndefined();
+    const whole = JSON.parse(JSON.stringify(track)) as CompiledExamTrack;
+    for (const task of whole.sections.find((s) => s.id === "speaking")!.tasks) delete task.pointsPerTurn;
+    expect(run(whole, 3)).toEqual([undefined, false]);
   });
 
   test("a points-weighted short_text part carries its rubric spec on the session step; DELE's do not", () => {

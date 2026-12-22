@@ -327,6 +327,39 @@ itself.
   their points are coarse. Results are an estimated readiness, never a
   prediction of passing. Section practice draws on both mock forms, so a later
   mock may repeat questions already seen (the app says this).
+- **DELF A1 practice (`fr-vi`, `fr-en`) differs from the real exam (P5k).** The track follows the pages, the
+  candidate's manual (July 2026) and the sample papers of France Éducation
+  international, all read on 2026-12-22 (`content/fr/exam/FORMAT-SOURCES.md`).
+  It keeps the four parts, their times, 25 points each, and the rule of 50 of
+  100 in total with 5 in every part.
+  1. **Only one of the two paper formats in use is there**, the one where every
+     listening and reading answer is ticked. Which one a session uses is not
+     published.
+  2. **The questions are in Vietnamese or English**; in the exam they are in French.
+  3. **229 words of the track are beyond the 126 the course teaches.** Their
+     meaning appears after the answer. Finishing the course is not enough for
+     the format.
+  4. **The message is not marked on the five official criteria.** The app
+     looks for the points of the task, greeting, closing, length and known French words. It
+     cannot tell whether the French is correct: a text with wrong grammar keeps its points.
+     Without one point of the task, the other four earn almost nothing. A natural
+     sentence may still be refused as a point: 0 of 50 were in a blind test by another agent, 7.5 %
+     in the harder set before it. The form is compared letter by
+     letter (accents and capitals aside, a few common slips accepted), where the
+     exam forgives spelling that can be understood. As in the exam, a message of
+     fewer than 20 words earns 0. A plain list of the right words still gets its
+     points.
+  5. **Speaking is lenient and coarse.** The app looks for a few words. It refuses
+     the answers to another question that the review tried ("Je suis fatigué" as a
+     name), but not every one, and a rare name, town or job said alone may be
+     refused. It does not mark pronunciation, grammar or politeness. Each part is
+     shared out over its turns, and only a turn answered at the first try counts;
+     there are four word cards instead of six, and the role play gives no choice of subject.
+
+  The texts were written by the coding agent and checked by two AI reviews
+  (`content/fr/REVIEW-AI.md`). No native speaker has read them.
+  Every item is original. The app is not affiliated with France Éducation
+  international. Results are an estimated readiness, never a prediction of passing.
 - **Goethe A1 practice (`de-vi`) differs from the real exam in two places.** The track follows the Goethe-Institut
   Durchführungsbestimmungen (Stand 1 September 2025) and the Start Deutsch 1
   Modellsatz, both read on 2026-10-28 (`content/de/exam/FORMAT-SOURCES.md`).

@@ -23,6 +23,7 @@
  *   plan          --mode canary|generate [--layer] [--courses a,b] [--out FILE] [--dry-run]
  *   synth-script  --plan FILE --dl DIR --wav DIR --out DIR [--existing DIR]
  *   sfx-script    --out DIR
+ *   reuse-prune   --from DIR   (a downloaded run: drops the clips to make again)
  *   tech-qa       --plan FILE --outdir DIR --report FILE   (fail fast, before ASR; always strict)
  *   asr-cache     split --plan FILE --outdir DIR --cache DIR --recognizer ID --todo FILE --hits FILE
  *   asr-cache     merge --plan FILE --outdir DIR --cache DIR --recognizer ID --hits FILE --fresh FILE --out FILE
@@ -54,7 +55,7 @@ import { assetFileName, codecFor, codecProblems, isAudioFile, type AudioCodec } 
 import { bundledStoryIds, storyAudioPolicy, storyClipId, storyCodec, storyPipelineVersion, storySentenceSegments } from "./lib/stories";
 import { packClipRecipe, phonemeFrontendProblems, phonemeFrontendSpec, receptionClipRecipe, resynthesisFor, resynthesisProblems, storyClipRecipe, type Resynthesis, type SynthesisOverride } from "./lib/audio-recipe";
 import { asrModelId, mergeAsrResults, splitPlanByCache, type AsrResult } from "./lib/asr-cache";
-import { blessedBySha, committedBlessedSha256, ownerListeningLines, splitReview, techQaDoc, type ReviewRow } from "./lib/audio-qa";
+import { assetsToMakeAgain, blessedBySha, committedBlessedSha256, ownerListeningLines, splitReview, techQaDoc, wordsBeyond, WORDS_BEYOND, type ReviewRow } from "./lib/audio-qa";
 import { buildSynthScript, engineFor, enginesNeeded, loadEngines, type EngineId, type EnginesDoc, type PinnedFile, type Voice } from "./lib/tts";
 import { courseReadingsReader, frontendInputsSha256 } from "./lib/tts/frontends";
 import { staleFrontendMessage } from "./lib/tts/ja-frontend-inputs";
@@ -645,7 +646,13 @@ function qa(planPath: string, outdir: string, reportPath: string, asrPath?: stri
       continue;
     }
     // Coordinator 2026-10-29: a newly rendered clip also passes the old peak gate; a blessed one the sample rule only.
-    const t = technicalQa(p, clip.text, clip.language, doc.charsPerSecBand, { newlyRendered: !isBlessed(p) });
+    const newlyRendered = !isBlessed(p);
+    const t = technicalQa(p, clip.text, clip.language, doc.charsPerSecBand, { newlyRendered });
+    const beyond = newlyRendered ? wordsBeyond(clip.text, asr[clip.clipId]?.text ?? "") : 0;
+    if (beyond >= WORDS_BEYOND) {
+      t.technical = "fail";
+      t.technicalIssues = [...t.technicalIssues, `${beyond} words beyond the text: "${asr[clip.clipId]!.text}"`];
+    }
     if (t.technical === "fail") failures++;
     rows.push({ ...base, ...t, ...(asr[clip.clipId] ? { asr: asr[clip.clipId] } : {}) });
   }
@@ -701,6 +708,16 @@ function techQa(planPath: string, outdir: string, reportPath: string) {
   console.log(`tech-qa (${LANG}): ${uniqueAssets} unique assets checked in ${((Date.now() - started) / 1000).toFixed(0)} s, ${failures.length} technical failure(s) → ${reportPath}`);
   for (const r of failures) console.log(`  FAIL ${r.clipId} "${r.transcript}" (${r.durationSec}s, speech ${r.speechSec}s, max ${r.maxVolumeDb}dB): ${r.technicalIssues.join("; ")}`);
   if (failures.length > 0) fail(`technical QA failed on ${failures.length} clip(s) — fix them before the ASR audit`);
+}
+
+/** `reuse-prune --from DIR`: takes the bad clips out of a downloaded run, so that they are synthesised again. */
+function reusePrune(dir: string) {
+  const read = <T,>(name: string, none: T): T => (existsSync(path.join(dir, name)) ? (JSON.parse(readFileSync(path.join(dir, name), "utf8")) as T) : none);
+  const tech = read<{ clips: Parameters<typeof assetsToMakeAgain>[0] }>("audio-tech-qa.json", { clips: [] });
+  const plan = read<PlanDoc | null>("audio-plan.json", null) ?? fail(`${dir}/audio-plan.json is missing`);
+  const again = assetsToMakeAgain(tech.clips, plan.clips, read("audio-asr.json", {}));
+  for (const key of again) for (const codec of ["mp3", "opus"]) rmSync(path.join(dir, "audio-mp3", `${key}.${codec}`), { force: true });
+  console.log(`reuse-prune: ${again.length} of ${new Set(plan.clips.map((c) => c.assetKey)).size} assets are made again: ${plan.clips.filter((c) => again.includes(c.assetKey)).map((c) => c.clipId).join(", ") || "none"}`);
 }
 
 /**
@@ -1092,6 +1109,7 @@ else if (cmd === "plan") plan((arg("mode") ?? fail("--mode required")) as "canar
 else if (cmd === "synth-script") synthScript(arg("plan") ?? fail("--plan required"), arg("dl") ?? fail("--dl required"), arg("wav") ?? fail("--wav required"), arg("out") ?? fail("--out required"), arg("existing"));
 else if (cmd === "sfx-script") process.stdout.write(sfxScript(arg("out") ?? fail("--out required")));
 else if (cmd === "qa") qa(arg("plan") ?? fail("--plan required"), arg("outdir") ?? fail("--outdir required"), arg("report") ?? fail("--report required"), arg("asr"));
+else if (cmd === "reuse-prune") reusePrune(arg("from") ?? fail("--from required"));
 else if (cmd === "tech-qa") techQa(arg("plan") ?? fail("--plan required"), arg("outdir") ?? fail("--outdir required"), arg("report") ?? fail("--report required"));
 else if (cmd === "asr-cache") asrCache(process.argv[3] ?? "");
 else if (cmd === "owner-checklist") ownerChecklist(arg("report") ?? fail("--report required"));

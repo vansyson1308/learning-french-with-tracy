@@ -159,6 +159,20 @@ export const PACK_AUDIO_POLICIES = ["bundled", "device-tts", "test-only"] as con
  * SOURCE shape (native-text slot descriptions) and the PACK shape (plain
  * strings, one native language) from the same definition.
  */
+/**
+ * P5k: one sentence of the answer that holds a run of EVERY group, in any
+ * order, and none of the `none` runs (a verb of moving in + a kind of home).
+ * `negated`: the pattern itself says "not" (I cannot come), so its groups are
+ * matched inside the negation; otherwise a denied group does not count.
+ */
+export const WritingSentencePatternSchema = z.strictObject({
+  all: z.array(z.array(z.string().min(1)).min(1)).min(1),
+  none: z.array(z.string().min(1)).min(1).optional(),
+  negated: z.literal(true).optional(),
+  /** Looked for at the end of the text only: "Salut, Mai" closes a letter there, and opens it at the top. */
+  last: z.literal(true).optional(),
+});
+
 function writingSlotSchema<D extends z.ZodTypeAny>(description: D) {
   return z.strictObject({
     id: z.string().regex(/^[a-z0-9]+(?:_[a-z0-9]+)*$/),
@@ -177,6 +191,8 @@ function writingSlotSchema<D extends z.ZodTypeAny>(description: D) {
     repeatable: z.boolean().optional(),
     /** Runs that say the slot of something else (ko 내일 쉬어도 돼요 where today is asked for); src/lib/writing/rubric.ts. */
     refused: z.array(z.string().min(1)).min(1).optional(),
+    /** P5k: whole sentences that realize the slot by meaning groups, beside the fixed `variants`. */
+    sentences: z.array(WritingSentencePatternSchema).min(1).optional(),
   });
 }
 
@@ -193,6 +209,13 @@ function writingRubricSchema<D extends z.ZodTypeAny>(description: D) {
      * allowlist (the engine never invents grammar judgment, §18).
      */
     requireSentenceVerbs: z.array(z.string().min(1)).min(1).optional(),
+    /**
+     * P5k: everyday words of the target language that also count as known in
+     * this task (the recognised-vocabulary share), for a task whose natural
+     * answer is wider than the course lexicon (a 40-word DELF A1 message in a
+     * course of 126 words). Checked like the lexicon's tokens; never a slot.
+     */
+    alsoKnown: z.array(z.string().min(1)).min(1).optional(),
   });
 }
 
@@ -2369,6 +2392,27 @@ export const examTaskSchema = z.strictObject({
    */
   points: z.number().positive().optional(),
   /**
+   * P5k: a form task marked one share of its points per right answer (DELF A1
+   * exercise 1: 10 fields, 10 points). Needs `points`; without it a form is
+   * right or wrong as a whole (DELE, Goethe).
+   */
+  pointsPerField: z.literal(true).optional(),
+  /**
+   * P5k: a conversation that earns a share for every scored turn answered at
+   * the first try; without it one refused turn costs the whole conversation.
+   */
+  pointsPerTurn: z.literal(true).optional(),
+  /**
+   * P5k: a message of fewer words than this earns nothing (DELF A1: 19 words
+   * or fewer get 0). Words are counted as the exam counts them, between spaces.
+   */
+  noPointsBelowWords: z.number().int().min(2).optional(),
+  /**
+   * P5k: a message with none of the task's points is off the subject: its
+   * greeting, closing and length earn nothing (DELF A1 "hors-sujet complet").
+   */
+  offSubjectRule: z.literal(true).optional(),
+  /**
    * Listening parts with their own play count (QC 2026-10-29 §1.4: Goethe
    * Hören Teil 2 is heard once); otherwise the section's playsPerRecording.
    */
@@ -2474,6 +2518,8 @@ export const examTrackSchema = (lang: string) =>
      * own design and the description says so. Absent on tracks modelled on a full sample.
      */
     formatFidelity: z.enum(["full", "partial"]).optional(),
+    /** P5k: item glossaries appear only once the item is answered (DELF: no dictionary); absent = from the start. */
+    glossaryAfterAnswer: z.literal(true).optional(),
     title: nativeText(),
     description: nativeText(),
     formatSource: z.strictObject({

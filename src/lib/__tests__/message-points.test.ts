@@ -66,4 +66,22 @@ describe("Schreiben Teil 2 rubric points", () => {
     expect(score("")).toBeNull();
     expect(score("Chào Paul, thứ Bảy mình tổ chức sinh nhật, bạn đến nhé")).toBeNull();
   });
+
+  test("P5k: alsoKnown words count as known for the task that lists them, and fill no slot", () => {
+    const text = "Lieber Paul, Party! Kommst du? Hoffentlich regnet es übermorgen nirgendwo. Viele Grüße";
+    const run = (r: WritingRubric) => evaluateGuidedWriting({ rules: languageRules("de"), targetLanguage: "German", text, rubric: r, promptText: "Schreiben Sie an Paul", knownVocabulary: KNOWN });
+    const plain = run(rubric);
+    const wider = run({ ...rubric, alsoKnown: ["hoffentlich", "regnet", "übermorgen", "nirgendwo"] });
+    expect(wider.knownShare).toBeGreaterThan(plain.knownShare);
+    expect(wider.matchedSlotIds).toEqual(plain.matchedSlotIds);
+  });
+
+  test("P5k: with the off-subject rule a text with none of the points earns nothing for its form; without it nothing changes", () => {
+    const text = "Lieber Paul, heute ist es kalt. Viele Grüße, deine Anna";
+    const evaluation = evaluateGuidedWriting({ rules: languageRules("de"), targetLanguage: "German", text, rubric, promptText: "Schreiben Sie an Paul", knownVocabulary: KNOWN });
+    const spec = messagePointsSpecFor(rubric, 10)!;
+    const earned = (s: typeof spec) => messagePoints(evaluation, s)!.criteria.filter((c) => ["greeting", "closing"].includes(c.id)).map((c) => c.earned);
+    expect(earned(spec)).toEqual([1, 1]);
+    expect(earned({ ...spec, offSubjectRule: true })).toEqual([0, 0]);
+  });
 });

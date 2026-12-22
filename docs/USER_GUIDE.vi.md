@@ -21,6 +21,25 @@ Màn hình đầu tiên hỏi bạn muốn học khóa nào. Tiếng Pháp là k
 
 Tiếng Pháp, tiếng Tây Ban Nha (`es-vi`), tiếng Đức (`de-vi`), tiếng Ý (`it-vi`) và tiếng Anh (`en-vi`), bốn khóa sau giải thích bằng tiếng Việt, là các khóa có đầy đủ tính năng: phiên Hôm nay, nghe, nói, viết, hội thoại, bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Cả hai bản tiếng Pháp đều có đủ. Trí nhớ tiếng Pháp của bạn dùng chung cho hai bản: một từ bạn ôn ở bản này cũng chính là thẻ ghi nhớ ở bản kia, kết quả bài kiểm tra điểm bắt đầu và bài kiểm tra cũng được giữ chung — chỉ số bài đã hoàn thành và XP được tính riêng theo từng bản. Phần giải thích tiếng Việt của bản `fr-vi` đang chờ người bản ngữ duyệt (xem `release/KNOWN_LIMITATIONS.md`); phần tiếng Pháp, âm thanh và cách chấm giống hệt bản tiếng Anh. Các khóa khác có lộ trình học, luyện lại lỗi sai và ôn từ.
 
+### Luyện thi DELF A1 (`fr-vi` và `fr-en`)
+
+Thẻ **Luyện thi DELF A1** ở tab Luyện tập theo định dạng công khai của kỳ thi DELF A1 tout public (France Éducation international):
+- Nghe (Compréhension de l'oral): khoảng 20 phút, 5 bài; mỗi bài nghe được phát hai lần;
+- Đọc (Compréhension des écrits): 30 phút, 4 bài;
+- Viết (Production écrite): 30 phút, gồm một phiếu mười ô và một tin nhắn ít nhất 40 từ;
+- Nói (Production orale): khoảng 7 phút sau 10 phút chuẩn bị, 3 phần.
+
+Thẻ này dùng giống thẻ DELE: **Luyện từng phần** hoặc **Thi thử có giờ** với hai đề song song. Mỗi phần 25 điểm. Định dạng thi cần ít nhất 50 trên 100 điểm và ít nhất 5 điểm ở mỗi phần. Kết quả hiện **mức sẵn sàng ước tính**.
+
+Những điều nên biết:
+- Kỳ thi có hai dạng đề đang dùng song song. Ứng dụng làm theo dạng mà mọi câu nghe và đọc đều là câu chọn đáp án.
+- Câu hỏi hiện bằng tiếng Việt; trong kỳ thi thật, câu hỏi bằng tiếng Pháp.
+- Khoá chỉ dạy 126 từ, nên đề có nhiều từ ngoài khoá. Nghĩa của chúng hiện ra sau khi bạn trả lời.
+- Phiếu được chấm từng ô, mỗi ô 1 điểm. Với tin nhắn, ứng dụng chỉ tìm xem có đủ ý, lời chào, lời kết và độ dài không; nó không biết câu viết đúng hay sai. Tin nhắn dưới 20 từ được 0 điểm, như trong kỳ thi thật. Tin nhắn lạc đề gần như không có điểm.
+- Ở phần Nói, ứng dụng đóng vai giám khảo và tìm những từ cần có trong câu trả lời. Điểm mỗi phần chia đều cho các lượt: lượt nào bạn trả lời được ngay lần đầu thì có điểm; nếu ứng dụng không hiểu bạn hai lần, giám khảo hỏi tiếp câu sau. Ứng dụng không chấm phát âm hay ngữ pháp. Phần 2 có bốn thẻ từ, kỳ thi thật có sáu.
+
+Đây không phải điểm thi thật, không do France Éducation international cấp và không dự đoán kết quả. Mọi câu hỏi đều do khóa học tự soạn.
+
 ### Tiếng Tây Ban Nha cho người Việt (`es-vi`) và luyện thi DELE A1
 
 Khóa `es-vi` dạy tiếng Tây Ban Nha chuẩn Tây Ban Nha đến trình độ A1 — các từ Mỹ Latinh thông dụng (boleto, jugo, carro…) luôn được chấp nhận và hiện thành ghi chú — với cùng cấu trúc sáu phần như tiếng Pháp; mọi lời giải thích, câu hỏi và phản hồi đều bằng tiếng Việt. Khóa cũ `es-en` (giải thích bằng tiếng Anh) vẫn còn trong **Khoá khác** ở màn hình chọn khóa để tiến độ cũ không mất, nhưng không còn hiện khi bắt đầu lần đầu. Trong lúc phần tiếng Việt của khóa còn đang được duyệt, tab Học hiện nhãn **Bản beta — nội dung đang được duyệt**; nhãn tự tắt khi bản duyệt được ký.

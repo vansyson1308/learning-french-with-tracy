@@ -21,7 +21,7 @@ Chọn 1–2 khoá chủ dự án giao cho bạn (hoặc khoá bạn thích). M�
 | 5 | Luyện viết một câu, đọc phần nhận xét |
 | 6 | Bài kiểm tra cuối phần (checkpoint) |
 | 7 | Hồ sơ → Xuất tiến độ (giữ tệp lại) |
-| 8 | Thi thử (DELE / Goethe / CILS / JLPT N5 / bậc 2 tiếng Anh — tuỳ khoá): một phần có giờ |
+| 8 | Thi thử (DELF / DELE / Goethe / CILS / JLPT N5 / bậc 2 tiếng Anh — tuỳ khoá): một phần có giờ |
 | 9 | Đổi giao diện sang English rồi về tiếng Việt; chữ có bị cắt không? |
 | 10 | Bật chế độ máy bay và học một bài |
 | 11 | Chữ cỡ lớn (Cài đặt Android → Cỡ chữ) và học một bài |
