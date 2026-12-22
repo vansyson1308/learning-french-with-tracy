@@ -106,6 +106,14 @@ describe("Portuguese build plugin", () => {
     expect(plugin.normalizeForAsr.metric).toBe("wer");
   });
 
+  test("a surface that only looks like article + word stays whole", () => {
+    expect(plugin.splitSurfaceArticle("a gente")).toEqual({ article: null, rest: "a gente" });
+    expect(plugin.splitSurfaceArticle("a pé")).toEqual({ article: null, rest: "a pé" });
+    expect(plugin.splitSurfaceArticle("a casa")).toEqual({ article: "a", rest: "casa" });
+    expect(plugin.genderEvidenceInText("Vou a pé.", "pé")).toEqual([]);
+    expect(plugin.genderEvidenceInText("O pé dói.", "pé")).toEqual(["masculine"]);
+  });
+
   test("regular paradigms, with the spelling that keeps the sound", () => {
     expect(table("falar", "ar-regular", "falar falo falas fala falamos falais falam falei falou falando")).toEqual([]);
     expect(table("ficar", "ar-regular", "ficar fico ficas fica ficamos ficais ficam fiquei ficou ficando")).toEqual([]);

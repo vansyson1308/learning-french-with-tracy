@@ -23,6 +23,9 @@ import { makeThemedStyles, radius } from "@/lib/theme";
 import type { Word } from "@/lib/types";
 import { useReadingAid } from "@/lib/use-reading-aid";
 
+/** The note's wording for a regional form's region (content/<lang>/VARIETY.md). */
+const varietyKey = (region: string) => (region === "latam" ? "variety.latam" : region === "portugal" ? "variety.portugal" : "variety.other");
+
 export function TeachCard({
   word,
   courseId,
@@ -74,7 +77,7 @@ export function TeachCard({
         </View>
         {meta?.regionalVariants?.map((v) => (
           <Text key={`${v.region}:${v.surface}`} style={styles.variant} testID="teach-regional-variant">
-            {t(`variety.${v.region === "latam" ? "latam" : "other"}`, { surface: v.surface })}
+            {t(varietyKey(v.region), { surface: v.surface })}
           </Text>
         ))}
         {example ? (

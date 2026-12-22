@@ -81,6 +81,11 @@ export type ArticleRules = {
    * surface never loses a leading word to the splitter ("a few" stays whole).
    */
   genderless?: true;
+  /**
+   * P3d-pt: surfaces that open with an article's letters but not with an article (pt "a gente", the preposition of
+   * "a pé", "o que"): the splitter keeps them whole.
+   */
+  wholeSurfaces?: readonly string[];
 };
 
 /** A paradigm-evidence row: a form with its analysis atoms (e.g. "ind:pre:1"). */

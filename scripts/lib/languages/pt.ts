@@ -18,6 +18,9 @@ import type { ArticleRules, BuildLanguagePlugin, MorphVerb, ParadigmSpec } from 
 export const PT_ARTICLES: ArticleRules = {
   gender: { o: "masculine", a: "feminine", os: "masculine", as: "feminine", um: "masculine", uma: "feminine", uns: "masculine", umas: "feminine" },
   neutral: [],
+  // "a pé", "a cavalo": the preposition a looks like the article, and shows no gender.
+  neutralBefore: { articles: ["a"], noun: /^(?:pé|cavalo)$/i },
+  wholeSurfaces: ["a gente", "a pé", "a que horas", "o que", "o de sempre"],
 };
 
 /** pre:2s (tu) and pre:2p (vós) are for recognition; the course speaks with você / vocês (content/pt/VARIETY.md). */
