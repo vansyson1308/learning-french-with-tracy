@@ -1,30 +1,32 @@
 # P3d(pt) — variety decision and working notes
 
-## Status (2026-12-22, after session 5)
+## Status (2026-12-22, after session 6: promoted, audio missing)
 
-Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or compiled, and there is no audio. Rebuild with `bash content/pt/_drafts/_generators/pt-pipeline.sh` (two runs are byte-identical).
+`pt-vi` is promoted and compiled on `phase-4/pt-vi`. There is no audio yet, so `content:validate`, `content:check` and one test of `pipeline.test.ts` (it counts missing audio) stay red until `audio.yml` has run; every other gate passes. To change content: edit the generators, run `bash content/pt/_drafts/_generators/pt-pipeline.sh` (it writes `content/pt/_drafts/staged/`), then promote and compile again as below.
 
 | Layer | State | Source |
 |---|---|---|
-| Lexicon | 1,031 lexemes: A1 864, A2-1 156, Portugal's forms 11; 518 nouns with article, gender and plural. The 308 without pool evidence are listed one by one | `core-*.txt`, `pt-lex.py`; `_drafts/lexicon/REPORT.md` |
+| Lexicon | 1,049 lexemes: A1 864, A2-1 174, Portugal's forms 11; 518 nouns with article, gender and plural. The 308 without pool evidence are listed one by one | `core-*.txt`, `pt-lex.py`; `_drafts/lexicon/REPORT.md` |
 | Objectives | 35 (14 required for the estimate), claim policy, attainment, RESEARCH.md | `pt-objectives.py`, `pt-policy.py` |
 | Units | 6 sections, 27 units, 108 lessons, guidebooks in Vietnamese; syllabus of 864 A1 lexemes by unit | `pt-units.py` |
 | Concept cards | 20 cards, each shown by a lesson; 36 paradigm tables | `pt-concepts.py` |
-| Lessons | 108 lessons, 1,307 exercises. All 864 A1 lexemes are taught, with their meaning shown, and met at least twice | `pt_lesson_lib.py`, `pt_text.py`, `pt-lessons-s1…s6.py`; proof and gate: `pt-lessons-check.py` |
+| Lessons | 108 lessons, 1,308 exercises. All 864 A1 lexemes are taught, with their meaning shown, and met at least twice | `pt_lesson_lib.py`, `pt_text.py`, `pt-lessons-s1…s6.py`; proof and gate: `pt-lessons-check.py` |
 | Reception and production | 29 readings, 288 clips, 56 speech items, 37 writing tasks, 22 conversations (exam included) | `pt-reception-s3.py`, `pt-speech-s4.py`, `pt-writing-s5.py`, `pt-scenarios-s6.py`, `pt-assessment.py`, `pt-exam-a1.py` |
 | Checkpoints and placement | 6 checkpoints and the capstone, two forms each; 25 placement items in 4 stages | `pt-assessment.py` |
-| Stories | 41 original stories, 615 sentences: 6 micro, 6 A1-1, 15 A1-2, 14 A2-1; at least 95 % known words in each | `stories-*.txt`, `pt-stories.py` |
+| Stories | 41 original stories, 619 sentences: 6 micro, 6 A1-1, 15 A1-2, 14 A2-1; at least 95 % known words in each | `stories-*.txt`, `pt-stories.py` |
 | Exam track | `pt.exam.a1_brasil`, "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)": the structure of ACESSO, two forms of 25 items that share nothing, `formatFidelity: "partial"` | `pt-exam-a1.py`, `_drafts/exam/FORMAT-SOURCES.md` |
-| Answers | 6,301 right and wrong answers of every graded type, run through the app's graders | `_drafts/review/answers/*.jsonl`, `scripts/__tests__/pt-answers.test.ts` |
-
-`course-draft validate --target pt` lists only what promotion and the audio run clear: clips without audio and generated files that do not exist yet.
+| Answers | 6,997 right and wrong answers of every graded type, run through the app's graders | `_drafts/review/answers/*.jsonl`, `scripts/__tests__/pt-answers.test.ts` |
 
 **Session 5: the independent audit and what followed.** The audit (`review/findings/audit.jsonl`, 27 findings) found 1.7 % P0+P1 in the graded items, 0.7 % in the language, and 13.3 % among 30 earlier fixes. All 27 are fixed, and their classes swept: writing slots that refused a second wording, *tô/tá*, *beber/tomar*, times in figures, generated word orders and progressives, the tagger on *São* and *como*.
 - `pt-nonsense.py`, a step of the pipeline, reads every accepted sentence of the course (6,796) and stops at one that looks like nonsense and is not in `review/flagged-read.txt` (255, all read by the author).
 - LanguageTool 6.6 ran on all 10,396 strings. It found one generated nonsense (*estou de férias de férias*, removed); every other match is a named allowance (116).
 - `review/fixes-all.jsonl` holds all 294 fixes of P0/P1 findings of every round (id, before, after; `bun content/pt/_drafts/review/fixes-all.ts` rebuilds it).
 
-**Next step: a fresh reader reads `review/fixes-all.jsonl` whole.** Then `content/pt/REVIEW-AI.md`, which does not exist yet. The stories and the exam track were written after the audit: nobody but their author and the checkers has read them.
+**Session 6: three reviews and the promotion.** Stories (67 findings), the A1 practice (40) and the reader of the 294 fixes (37: 1.8 % P1 by record, 3.1 % by entry). All decided; `content/pt/REVIEW-AI.md` has the numbers.
+- The exam track is now `pt.exam.a1_brasil`, "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)". The Practice card says what it is through the new optional field `cardNote`. Its graders work by groups of meaning (`pattern()` in `pt_layers.py`), a share of the points per field and per turn.
+- `pt-twins.py` lists items with one target sentence and different answer lists.
+- Progress v16 keys `pt-en` by the pt registry (`migrations-v16-pt.test.ts`). `UNREGISTERED` in `src/lib/__tests__/helpers/` is the made-up course for the tests of the plain engine.
+- Open: `content/bridge/pt.json` (words that look like English ones; the other courses have theirs), and a second reader for the last corrections.
 
 ## Audio: voices, layers, dispatch
 
@@ -37,7 +39,7 @@ bun scripts/author.ts promote --target pt --native vi --allow-missing-audio   # 
 LFT_AUDIO_PENDING=pt bun run content:compile                                  # rc 0
 bun scripts/golden.ts --update --reason "pt-vi promoted"
 # commit and push the branch, then:
-bun scripts/audio.ts plan --lang pt --layer all --courses pt-vi --mode generate --dry-run   # 2,871 clips, 2,002 files
+bun scripts/audio.ts plan --lang pt --layer all --courses pt-vi --mode generate --dry-run   # 2,875 clips, 2,006 files
 gh workflow run audio.yml --ref phase-4/pt-vi -f mode=generate -f lang=pt -f layer=all -f courses=pt-vi
 ```
 
@@ -58,12 +60,7 @@ What the second answers pass settled:
 
 *Regression cases.* `review/answers/a2-answers.jsonl` holds the reviewer's tried answers that are not in another file (2,614, 632 of them wrong), with the 13 wrong answers that were accepted. Left out are about 280 "right" ones that stay refused: another word or meaning (*mochila, blusa, tênis* for *bolsa, camiseta, sapato*), an article on a mass noun (*bebo o leite*), a missing or added detail (*muito* where the prompt says *lắm*, *de manhã* where it does not), forms a teacher would correct (*é quase nove horas*), and rows whose label looks wrong (*não tenho três irmãos*). The past tense for a prompt now marked *sẽ* or *thường* is kept as a wrong answer.
 
-**Before and at promotion:**
-1. The CI job `languagetool` needs one step: `bun scripts/languagetool.ts --course pt-vi --server http://localhost:8081`. It cannot be added before, because the script reads `content/courses/pt-vi.json`. It costs about 13 minutes on two threads; the job has 30 for all courses, so raise its timeout or give pt its own job.
-2. Audio, as above, and its audit.
-3. The migration below, goldens, `plan/STATUS.md`, the user guide.
-   In the rehearsal the promoted tree gave 3,932 passes and 19 failures in 11 test files. Two are the compile golden, one asks for the migration, one is the list of courses hidden from onboarding (now also `pt-en`). The other 15 mostly use `pt-en` as "a course without a registry or without authored pedagogy", and after `pt-vi` no such course is left. They need a made-up course: `inherited-fsrs-throwaway` (4), `pedagogy` (2), `pipeline` (2), `word-progress` (2), `course-profile` (2), `article-select-rules`, `ids-registry`, `evidence-routing`. `0e8eab89` did the same work for ko.
-4. The owner's acceptance `ai-review:pt-vi` in `plan/OWNER-FINAL-CHECKLIST.md`. The entry in `release/KNOWN_LIMITATIONS.md` is written.
+**After the audio run:** its audit; `content:compile` without `LFT_AUDIO_PENDING`; `bun scripts/golden.ts --update`; the owner's acceptance `ai-review:pt-vi` in `plan/OWNER-FINAL-CHECKLIST.md`.
 
 Known and left open:
 - A lesson may use a word in a sentence before the lesson that teaches it (252 lexemes, mostly function words). Only what the learner has to type is checked against what was shown before.

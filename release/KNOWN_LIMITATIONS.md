@@ -255,18 +255,18 @@ itself.
   audio uses Kokoro voices its author grades C, and six clips await the owner's
   listening (`OWNER-FINAL-CHECKLIST.md` C1).
 - **`pt-vi` (Portuguese for Vietnamese speakers, P3d(pt)) ships unreviewed**, on the
-  same terms as `it-vi`: `allowUnreviewed: true` and `betaUntilReviewed`. It is still
-  staged on 2026-12-22; this entry takes effect when it is promoted. No native speaker
-  has read it. The AI-simulated review (D-10) had three passes; an independent audit found
-  0.7 % P0+P1 in the language and 1.7 % in the graded items, but 13 % among earlier fixes,
-  which were then done again. The owner's acceptance `ai-review:pt-vi` is pending. What is limited:
+  same terms as `it-vi`: `allowUnreviewed: true` and `betaUntilReviewed`. No native speaker
+  has read it. In the AI-simulated review (D-10, `content/pt/REVIEW-AI.md`) an independent
+  audit found 0.7 % P0+P1 in the language and 1.7 % in the graded items, but 13 % among
+  earlier fixes. All 294 were done again and read again: 1.8 % by record, 3.1 % by entry.
+  The last corrections, and those of the stories and the A1 practice, had no second reader. The owner's acceptance `ai-review:pt-vi` is pending. What is limited:
   - **Brazilian Portuguese is the model** in text and audio. Portugal's forms are shown in
     notes and accepted where the engine knows them, not taught;
   - **the A1 practice is not ACESSO**: ACESSO is held in European Portuguese, and its board
     publishes no sample paper, so the kinds and numbers of questions are the course's own
     (`content/pt/exam/FORMAT-SOURCES.md`). Speaking has the app as examiner, not two candidates;
   - **graded answers**: writing is judged by its ideas, so a small slip can pass, and a rare
-    right wording may still be refused; about 6,300 reviewed answers, right and wrong, run
+    right wording may still be refused; about 7,000 reviewed answers, right and wrong, run
     through the real graders in the tests;
   - **audio** uses two Kokoro voices, and no person has listened to it. The first 18 stories
     after the micro-stories have bundled audio; the others use the device voice.

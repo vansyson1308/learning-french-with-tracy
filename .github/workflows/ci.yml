@@ -112,7 +112,7 @@ jobs:
   languagetool:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60 # pt-vi alone takes about 13 minutes
     env:
       LT_VERSION: "6.6"
       LT_SHA256: 53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631
@@ -148,6 +148,8 @@ jobs:
         run: bun scripts/languagetool.ts --course de-vi --server http://localhost:8081 --json "$RUNNER_TEMP/lt-de-vi.json"
       - name: LanguageTool gate (it-vi)
         run: bun scripts/languagetool.ts --course it-vi --server http://localhost:8081 --json "$RUNNER_TEMP/lt-it-vi.json"
+      - name: LanguageTool gate (pt-vi)
+        run: bun scripts/languagetool.ts --course pt-vi --server http://localhost:8081 --json "$RUNNER_TEMP/lt-pt-vi.json"
       # French: the graded stories only (content/fr/stories/stories.json, shared by fr-en and
       # fr-vi). The rest of the French course is frozen byte-identical (CLAUDE.md §4), so
       # its findings could only be allowed, never fixed; the stories are the French text
@@ -170,6 +172,13 @@ jobs:
         with:
           name: languagetool-it-vi
           path: ${{ runner.temp }}/lt-it-vi.json
+          if-no-files-found: ignore
+      - name: Upload the LanguageTool findings (pt-vi)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: languagetool-pt-vi
+          path: ${{ runner.temp }}/lt-pt-vi.json
           if-no-files-found: ignore
 
   export-size:
