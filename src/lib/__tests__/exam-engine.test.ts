@@ -236,6 +236,22 @@ describe("scoring and estimated readiness", () => {
     expect(credit(whole as typeof form, fields.length - 1)).toEqual([undefined, false]);
   });
 
+  test("P5k: a conversation with pointsPerTurn earns a share per turn answered at the first try; without the flag it stays all-or-nothing", () => {
+    const [track] = examTracksFor("fr-vi");
+    const run = (t: CompiledExamTrack, matchedFirstTry: number, technicallyIncomplete = false) => {
+      const step = buildExamSectionSession({ courseId: "fr-vi", track: t, sectionId: "speaking", formId: "a", mode: "mock", attemptSeed: 0 }).steps[0]!;
+      const started = sessionReducer(emptySessionState(), { type: "start", sessionId: "s", courseId: "fr-vi", steps: [step] });
+      const answered = sessionReducer(started, { type: "answer", value: { interaction: true, goalMet: true, passedFirstTry: matchedFirstTry === 4, scoredTurns: 4, matchedFirstTry, supportUsed: 0, repairMoves: 0, technicallyIncomplete } });
+      const checked = sessionReducer(answered, { type: "check" });
+      return [checked.firstCredits?.[step.stepId], checked.firstResults[step.stepId]];
+    };
+    expect([4, 3, 0].map((n) => run(track!, n))).toEqual([[1, true], [0.75, false], [0, false]]);
+    expect(run(track!, 3, true)[0]).toBeUndefined();
+    const whole = JSON.parse(JSON.stringify(track)) as CompiledExamTrack;
+    for (const task of whole.sections.find((s) => s.id === "speaking")!.tasks) delete task.pointsPerTurn;
+    expect(run(whole, 3)).toEqual([undefined, false]);
+  });
+
   test("a points-weighted short_text part carries its rubric spec on the session step; DELE's do not", () => {
     const track = JSON.parse(JSON.stringify(TRACK)) as CompiledExamTrack;
     const writing = track.sections.find((s) => s.id === "writing")!;

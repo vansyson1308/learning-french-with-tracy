@@ -33,6 +33,10 @@ export type CompiledExamTask = {
   points?: number;
   /** P5k: a form whose points are given per right field, not for the whole form. */
   pointsPerField?: true;
+  /** P5k: a conversation earns a share for every scored turn answered at the first try. */
+  pointsPerTurn?: true;
+  /** P5k: a message of fewer words than this earns nothing. */
+  noPointsBelowWords?: number;
   /** Listening: this part's own play count (Goethe Hören Teil 2: once); otherwise the section's. */
   playsPerRecording?: number;
   /** The format's time for this part, when it times parts separately. */
@@ -143,7 +147,8 @@ function writingSpecFor(section: CompiledExamSection | undefined, item: Compiled
     return { fieldSlotIds: item.exercise.fields.map((f) => f.slotId), maxPoints: task.points };
   }
   if (task.format !== "short_text") return null;
-  return item.exercise.type === "guidedWriting" ? messagePointsSpecFor(item.exercise.rubric, task.points) : null;
+  const spec = item.exercise.type === "guidedWriting" ? messagePointsSpecFor(item.exercise.rubric, task.points) : null;
+  return spec && task.noPointsBelowWords !== undefined ? { ...spec, noPointsBelowWords: task.noPointsBelowWords } : spec;
 }
 
 /** How often each recording of a part plays: the part's own count, else the section's (QC 2026-10-29 §1.4). */
@@ -167,6 +172,7 @@ export function buildExamSectionSession(args: {
     stepId: item.id,
     // QC 2026-10-29 §1.5: a points-weighted message part is scored by its rubric.
     ...(writingSpecFor(section, item) ? { writingPoints: writingSpecFor(section, item)! } : {}),
+    ...(section?.tasks.find((t) => t.id === item.taskId)?.pointsPerTurn === true ? { pointsPerTurn: true as const } : {}),
     // The exam player enforces the part's play count in mock and practice alike.
     ...(section?.skill === "listening" && playsForTask(section, item.taskId) !== undefined ? { maxPlays: playsForTask(section, item.taskId) } : {}),
     ...(item.glossary ? { glossary: item.glossary, ...(args.track.glossaryAfterAnswer ? { glossaryAfterAnswer: true as const } : {}) } : {}),
