@@ -45,7 +45,7 @@ L4 = [
      "Bệnh nhân bị đau bụng từ hôm qua.",
      ["Bệnh nhân bị đau đầu từ hôm qua.", "Bệnh nhân vẫn ăn cơm bình thường.", "Bác sĩ bảo uống thuốc trước bữa ăn."]),
     ([("B", "통장을 만들고 싶어요."), ("A", "신분증 있으세요?"), ("B", "네, 여기 외국인 등록증이요."), ("A", "그러면 이 신청서를 써 주세요.")],
-     "Khách có mang theo giấy tờ tùy thân.",
+     "Khách có mang theo giấy tờ tuỳ thân.",
      ["Khách muốn đổi tiền.", "Khách không có thẻ cư trú.", "Nhân viên tự viết đơn đăng ký giúp khách."]),
     ([("A", "이 소포를 베트남에 보내고 싶어요. 얼마나 걸려요?"), ("B", "비행기로 보내면 일주일 걸려요."), ("A", "그러면 비행기로 보낼게요.")],
      "Khách chọn gửi bưu kiện bằng máy bay.",

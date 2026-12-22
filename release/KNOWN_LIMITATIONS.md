@@ -233,8 +233,8 @@ itself.
     added, many with a note because Unihan 17.0.0 lists only a Nôm reading for basic
     characters. They were checked against Unihan, not by a Vietnamese teacher of Korean.
   - **graded answers**: writing is judged by its ideas, so a small particle or copula slip can
-    pass (마이이에요), and six writing tasks about oneself still accept a sentence about a friend
-    (제 친구는 …). Rare renderings of a typed answer may still be refused; 2,900+ reviewed
+    pass (마이이에요), and in speech a right phrase followed by a denial of something else can pass
+    (비빔밥 두 개 안 먹어요). Rare renderings of a right answer may still be refused; 4,000+ reviewed
     answers, right and wrong, are graded by the real engines in the tests;
   - **word lookup, 새**: "new" shows the lexeme "con chim" (bird), and false-friend notes of
     Hán-Việt entries are not shown in the app yet (P5h).

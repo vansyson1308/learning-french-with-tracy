@@ -1,0 +1,38 @@
+{"id": "ko.write.cp5_profile_hoa", "severity": "P0", "decision": "accept", "change": "withoutOtherPeople: the filter is off only where an expected text speaks of the person; companions and letters inside a word no longer count", "reason": ""}
+{"id": "ko.speak.l_like", "severity": "P0", "decision": "accept", "change": "OTHER_PERSON.colleagues (N 씨, titles, 그 사람), off where an expected text addresses the listener", "reason": ""}
+{"id": "ko.speak.l_work", "severity": "P0", "decision": "accept", "change": "conceptRuns: particles, degree, time and manner words and 저는 may stand inside a spoken concept; no counters, never 안 / 못; numbers stay whole tokens", "reason": ""}
+{"id": "ko.speak.l_like", "severity": "P0", "decision": "accept", "change": "looks(): the thing and its predicate are one run, or 큰 상자", "reason": ""}
+{"id": "ko.speak.cp4_desc_bike", "severity": "P0", "decision": "accept", "change": "자전거 (가격, 값) + 싸요 as one run; 싼 자전거 only in whole answers", "reason": ""}
+{"id": "ko.speak.m_price", "severity": "P0", "decision": "accept", "change": "one price grid for the three items", "reason": ""}
+{"id": "ko.speak.m_birthday", "severity": "P0", "decision": "accept", "change": "birthdays without a particle and with 인데요", "reason": ""}
+{"id": "ko.speak.m_day", "severity": "P1", "decision": "accept", "change": "utterance frame: greeting, 와 / 우와 / 앗 / 오, 손님; the endings 이네요 / 네요 on days and hours", "reason": ""}
+{"id": "ko.scenario.call_sick/l1", "severity": "P0", "decision": "accept", "change": "say(): the noun is set before the conjugated verb, a noun glued to another verb than 하다 stops the generator; ㄹ stems lose ㄹ before 는데요 / 나요", "reason": ""}
+{"id": "ko.write.cp5_note_sick", "severity": "P0", "decision": "accept", "change": "휴가 / 연차 + 내다 and 써야 / 내야 in every ending; 결근하겠습니다", "reason": ""}
+{"id": "ko.scenario.cp6_store_pay/l0", "severity": "P0", "decision": "accept", "change": "CARD: 쓰다, 사용하다, 돈을 내다, 계산 / 결제 돼요", "reason": ""}
+{"id": "ko.scenario.bank_account/l1", "severity": "P0", "decision": "accept", "change": "identity papers named, handed over or carried; 있어요. 여기요", "reason": ""}
+{"id": "ko.scenario.subway_transfer/l0", "severity": "P0", "decision": "accept", "change": "way(): the place is the goal, 어떻게 before or after it", "reason": ""}
+{"id": "ko.scenario.a1cap_first_day/l1", "severity": "P0", "decision": "accept", "change": "저 / 전 / 저는 없어요, 미안해요", "reason": ""}
+{"id": "ko.scenario.a1cap_first_day/l0", "severity": "P1", "decision": "accept", "change": "처음 / 새로 only with what follows; 어제, 작년 refused", "reason": ""}
+{"id": "ko.write.p_link", "severity": "P0", "decision": "accept", "change": "the connector is bound to breakfast before it or work after it; 먹은 후 / 뒤 / 다음", "reason": ""}
+{"id": "ko.write.cp5_profile_mai", "severity": "P0", "decision": "accept", "change": "twelve companions with 하고 / 랑 / 와, 같이 / 함께", "reason": ""}
+{"id": "ko.write.cp5_note_late", "severity": "P0", "decision": "accept", "change": "것 같은데(요); 저 / 전 늦어요", "reason": ""}
+{"id": "ko.write.cp5_note_movie", "severity": "P1", "decision": "accept", "change": "-ㄹ 수 있어요 / 있을까요 / 있습니까", "reason": ""}
+{"id": "ko.write.a1cap_note_bus", "severity": "P1", "decision": "accept", "change": "도착할 / 올 것 같아요", "reason": ""}
+{"id": "ko.write.cp5_like_music", "severity": "P1", "decision": "accept", "change": "제일, 가장 (and 엄청, 꽤, 참, 굉장히) as insertions", "reason": ""}
+{"id": "ko.scenario.pharmacy/l0", "severity": "P0", "decision": "accept", "change": "걸렸으니까, 걸렸거든요, 심해요, 있어요", "reason": ""}
+{"id": "ko.scenario.clinic_doctor/l1", "severity": "P0", "decision": "accept", "change": "어젯밤부터, 어제부터인데요, 어제 점심부터; 두통 / 열 / 기침이 있어요", "reason": ""}
+{"id": "ko.scenario.cp6_call_office/l0", "severity": "P1", "decision": "accept", "change": "얘기 folded to 이야기", "reason": ""}
+{"id": "ko.scenario.cp6_interview/l1", "severity": "P1", "decision": "accept", "change": "second intent little_only; 하지만 조금 해요", "reason": ""}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "severity": "P1", "decision": "accept", "change": "second intent not_stopping", "reason": ""}
+{"id": "ko.speak.k_leave_first", "severity": "P1", "decision": "accept", "change": "먼저 집에 갈게요, 이만 가 보겠습니다, 저 갈게요. 수고하세요", "reason": ""}
+{"id": "ko.speak.m_tickets", "severity": "P1", "decision": "accept", "change": "tickets with the city, 까지, 행", "reason": ""}
+{"id": "ko.speak.n_weekend", "severity": "P1", "decision": "accept", "change": "부산에 / 으로 / 갔어요, no bare 부산", "reason": ""}
+{"id": "ko.speak.n_tomorrow", "severity": "uncertain", "decision": "adapt", "change": "refusedConcepts keep 내일모레, 모레, 어제 out; 만나고 싶어요 stays accepted: telling a wish for tomorrow answers the task, as an earlier pass decided", "reason": ""}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "severity": "P1", "decision": "adapt", "change": "the field is called refusedConcepts; the other days are refused only where the speaker is free on them (토요일은 바빠요. 일요일은 괜찮아요 passes); 그럼요, 물론이죠 accepted", "reason": ""}
+{"id": "ko.scenario.restaurant_order/l0", "severity": "P1", "decision": "accept", "change": "두 명 only with a copula or 왔어요", "reason": ""}
+{"id": "ko.scenario.cp6_weekend/l1", "severity": "P1", "decision": "accept", "change": "시장에 / 으로 / 갔어요; 옷 안 refused", "reason": ""}
+{"id": "ko.speak.cp4_job", "severity": "P2", "decision": "accept", "change": "회사에 다니는 사람, 공장 / 편의점 직원이에요", "reason": ""}
+{"id": "ko.scenario.store_bag/l0", "severity": "P2", "decision": "accept", "change": "봉투 하나 살게요 / 사고 싶어요", "reason": ""}
+{"id": "ko.write.q_sick", "severity": "P2", "decision": "accept", "change": "몸살이 났어요, 감기가 들었어요", "reason": ""}
+{"id": "ko.scenario.pharmacy/l1", "severity": "P1", "decision": "accept", "change": "ask_be(): a question's copula is 입니까", "reason": ""}
+{"id": "ko.speak.k_excuse", "severity": "P2", "decision": "accept", "change": "죄송합니다만, 실례합니다만", "reason": ""}

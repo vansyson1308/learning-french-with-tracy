@@ -42,6 +42,7 @@ export type ExpectedIntent = {
   acceptedVariants: string[];
   /** Alternative: concept slots that must all appear in ONE transcript. */
   requiredConcepts?: string[][];
+  refusedConcepts?: string[];
   next: string;
 };
 
@@ -144,6 +145,7 @@ export function matchIntent(
       {
         acceptedVariants: expected.acceptedVariants,
         requiredConcepts: expected.requiredConcepts,
+        refusedConcepts: expected.refusedConcepts,
       },
       rules
     );

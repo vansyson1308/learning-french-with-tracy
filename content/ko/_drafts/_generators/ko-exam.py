@@ -238,7 +238,7 @@ track = {
   ],
   # False (review D-10): the regulation was read, the test guide on topik.go.kr was not. False also shows the note.
   "checkedAgainstOfficialGuide": False,
-  "note": T("Số câu, thời gian của hai phần và ngưỡng điểm cấp 1–2 được đối chiếu với Quy chế vận hành TOPIK số 204 của NIIED ngày 5/11/2026. "
+  "note": T("Số câu, thời gian của hai phần và ngưỡng điểm cấp 1–2 được đối chiếu với Quy chế vận hành TOPIK số 204 của NIIED (ban hành ngày 12/9/2024; khoá học đọc ngày 5/11/2026). "
             "Khoá học chưa đọc được trang hướng dẫn topik.go.kr. Một đề đã công bố (kỳ thi thứ 60, năm 2018) chỉ được mở xem cách trình bày: "
             "câu hỏi và lựa chọn đều bằng tiếng Hàn, mỗi câu có bốn lựa chọn và được 2–4 điểm, và có những dạng câu mà bài luyện này không có, như chọn tranh, tìm ý chính và sắp xếp câu. "
             "Dạng câu hỏi, 100 điểm chia đều trong mỗi phần và hai lần nghe là do khoá học chọn."),

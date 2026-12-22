@@ -297,6 +297,8 @@ def SP(slug, more=()):
         e["cueFacts"] = [{"label": f["label"]["vi"], "value": f["value"]} for f in pr["cueFacts"]]
     if it.get("requiredConcepts"):
         e["requiredConcepts"] = it["requiredConcepts"]
+    if it.get("refusedConcepts"):
+        e["refusedConcepts"] = it["refusedConcepts"]
     return e
 
 

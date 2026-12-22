@@ -44,7 +44,7 @@ export async function reviewGrader(courseId: string): Promise<ReviewGrader> {
   }
   function grade(id: string, a: string): string {
     const r = resolve(id);
-    if (r.kind === "speech") return String(gradeSpokenAttempt({ finalTranscript: a, alternatives: [] }, { acceptedVariants: r.item.acceptedVariants, requiredConcepts: r.item.requiredConcepts }, rules).correct);
+    if (r.kind === "speech") return String(gradeSpokenAttempt({ finalTranscript: a, alternatives: [] }, { acceptedVariants: r.item.acceptedVariants, requiredConcepts: r.item.requiredConcepts, refusedConcepts: r.item.refusedConcepts }, rules).correct);
     if (r.kind === "node") return matchIntent(r.node, { finalTranscript: a, alternatives: [] }, rules)?.intent ?? "no match";
     if (r.kind === "writing") {
       const t = r.item; const form = !!t.formFields;

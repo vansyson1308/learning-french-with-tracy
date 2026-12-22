@@ -10,8 +10,9 @@ import { describe, expect, test } from "bun:test";
 
 import { matchIntent, type ExpectedIntent, type LearnerNode } from "../interaction/machine";
 import { languageRules, languageRulesForCourse, type CourseLexicon, type LanguageRules } from "../languages";
+import { expressesNegation } from "../languages/negation";
 import { zh } from "../languages/zh";
-import { gradeSpokenAttempt } from "../speech/grader";
+import { gradeSpokenAttempt, normalizeSpoken } from "../speech/grader";
 import { evaluateGuidedWriting, evaluateSimpleForm, normalizeWritten } from "../writing/rubric";
 import { ZH_LEXICON } from "./zh-course-lexicon";
 
@@ -370,6 +371,19 @@ describe("negation — zh-vi scenarios from the D-10 findings", () => {
     expect(intentOf(coughFixed, "我不发烧")).toBe("no_fever");
     expect(intentOf(coughFixed, "我没有发烧")).toBe("no_fever");
     expect(intentOf(coughFixed, "医生，我没发烧")).toBe("no_fever");
+  });
+});
+
+describe("ko: a name that holds 안 does not make the expected answer a negation (D-10 audit)", () => {
+  // The course tokenizer knows neither 응에안 nor 안산 and splits them, so 안 becomes a token of its own.
+  const rules = languageRules("ko").withLexicon!({ entries: [...KO_LEXICON.entries, ...["베트남", "사람", "에서", "살아요"].map((surface) => ({ surface }))] });
+  const normalize = (t: string) => normalizeSpoken(t, rules);
+  test.each(["베트남 응에안에서 왔어요", "안산에 살아요", "침대 안에 있어요"])("%s", (form) => expect(expressesNegation(rules, form, normalize)).toBe(false));
+  test.each(["학교에 안 가요", "학교에 가지 않아요", "학생이 아니에요"])("%s", (form) => expect(expressesNegation(rules, form, normalize)).toBe(true));
+  test("a town in the menu leaves the check on", () => {
+    const spec = { acceptedVariants: ["베트남에서 왔어요"], requiredConcepts: [["베트남 사람", "베트남 응에안에서 왔어요"]] };
+    expect(gradeSpokenAttempt({ finalTranscript: "베트남 사람이 아니에요", alternatives: [] }, spec, rules).correct).toBe(false);
+    expect(gradeSpokenAttempt({ finalTranscript: "저는 베트남 응에안에서 왔어요", alternatives: [] }, spec, rules).correct).toBe(true);
   });
 });
 
