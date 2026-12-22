@@ -123,9 +123,9 @@ describe("(c) the frame of a whole spoken answer (zh plugin data)", () => {
   });
 });
 
-describe("every other plugin declares no slot runs and no frame: outcomes unchanged", () => {
+describe("every plugin but zh and ko (P4e review) declares no slot runs and no frame: outcomes unchanged", () => {
   test("no data", () => {
-    for (const code of ["fr", "en", "es", "de", "it", "pt", "vi", "ja", "ko"]) {
+    for (const code of ["fr", "en", "es", "de", "it", "pt", "vi", "ja"]) {
       const rules = languageRules(code);
       expect(rules.slotRuns).toBeUndefined();
       expect(rules.utteranceFrame).toBeUndefined();

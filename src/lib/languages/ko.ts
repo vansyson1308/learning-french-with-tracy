@@ -6,13 +6,20 @@
  *    moving on before a vowel as a keyboard does: ㄷㅏㄹㄱㅇㅣ → 닭이) in
  *    the lenient and spoken forms. Strict keeps what was typed.
  *  - spacing: the lenient ALTERNATE form drops every space, so
- *    "학생 입니다" = "학생입니다" for typed answers; with course words
- *    (withLexicon) the tokenizer is spacing-insensitive too (maximal match
- *    over the text without spaces). Without course data: Intl.Segmenter,
- *    else whitespace (eojeol).
- *  - numbers: a standalone digit is sino-Korean (1 → 일); a digit before a
- *    native counter is the native attributive form (1개 → 한 개, 3시 →
- *    세 시, 20살 → 스무 살). 하나 and 일 stay different words.
+ *    "학생 입니다" = "학생입니다" for typed answers; whole spoken answers
+ *    compare without spaces too (utteranceReading). With course words
+ *    (withLexicon) a written space or sentence mark is a word boundary that
+ *    a course word crosses only when it was clearly written apart (안녕
+ *    하세요) — never 아프고 기침 → 고기, 볼까요? 일곱 → 요일 (P4e review).
+ *    Without course data: Intl.Segmenter, else whitespace (eojeol).
+ *  - numbers: a standalone digit is sino-Korean (1 → 일), up to
+ *    99,999,999 (4500 → 사천오백); a digit before a native counter is the
+ *    native attributive form (1개 → 한 개, 3시 → 세 시, 20살 → 스무 살).
+ *    하나 and 일 stay different words. With course words a number is ONE
+ *    token (이십오 분 does not contain 십오 분; 21일 is not 20일).
+ *  - clock times (7:30), numeric dates (9/20) and mobile numbers written
+ *    with any separator fold to one form (P4e review).
+ *  - 예요 / 에요 are one sound, so spoken forms fold them together.
  *  - search fold: keystroke jamo (학생 → ㅎㅏㄱㅅㅐㅇ, clusters and
  *    compound vowels split), so any jamo prefix of a word matches it.
  */
@@ -21,14 +28,12 @@ import {
   buildDictionary,
   CJK_PUNCTUATION,
   collapseSpaces,
+  type CjkDictionary,
   lexiconMaps,
   maximalMatch,
-  positionalNumber,
-  spellDigitRuns,
-  spellDigitToken,
   tokenizeCjk,
 } from "./cjk";
-import type { CourseLexicon, LanguageRules, NegationRules } from "./types";
+import type { CourseLexicon, LanguageRules, NegationRules, SlotRunRules, UtteranceFrame } from "./types";
 
 // --- jamo -------------------------------------------------------------------
 
@@ -130,9 +135,27 @@ const NATIVE_UNITS = ["", "하나", "둘", "셋", "넷", "다섯", "여섯", "�
 const NATIVE_ATTRIBUTIVE_UNITS = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"];
 const NATIVE_TENS = ["", "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔"];
 
-/** Sino-Korean cardinal 0–100 (영, 일, 십, 십일, 이십, 백). */
+/** The largest number the sino speller writes out (eight digits: every price and salary of the course). */
+export const KOREAN_SINO_MAX = 99_999_999;
+
+/** A group of up to four digits: 4500 → 사천오백; 1 before 천 / 백 / 십 is not said (천오백). */
+function sinoGroup(value: number): string {
+  let out = "";
+  let rest = value;
+  for (const [unit, name] of [[1000, "천"], [100, "백"], [10, "십"]] as const) {
+    const digit = Math.floor(rest / unit);
+    if (digit > 0) out += (digit === 1 ? "" : SINO_DIGITS[digit]) + name;
+    rest %= unit;
+  }
+  return out + SINO_DIGITS[rest];
+}
+
+/** Sino-Korean cardinal 0–99,999,999 (영, 일, 십, 이십, 백, 사천오백, 만 오천 written together, 이백만). */
 export function koreanSinoNumber(value: number): string {
-  return positionalNumber(value, SINO_DIGITS, "십", "백", "영");
+  if (!Number.isInteger(value) || value < 0 || value > KOREAN_SINO_MAX) throw new RangeError(`number ${value} is outside 0–${KOREAN_SINO_MAX}`);
+  if (value === 0) return "영";
+  const tenThousands = Math.floor(value / 10_000);
+  return (tenThousands === 0 ? "" : (tenThousands === 1 ? "" : sinoGroup(tenThousands)) + "만") + sinoGroup(value % 10_000);
 }
 
 /** Native Korean cardinal 1–99 (하나, 열, 스물하나); `attributive` = the form before a counter (한, 스무, 스물한). */
@@ -143,8 +166,40 @@ export function koreanNativeNumber(value: number, attributive = false): string {
   return NATIVE_TENS[Math.floor(value / 10)]! + units[value % 10]!;
 }
 
+/** A plain number: no leading zero (010 is a dialling code, 07 a form's month) and within the speller's range. */
+const PLAIN_NUMBER = /^(?:0|[1-9]\d{0,7})$/;
+
+/** A standalone digit token in words (1 → 일, 4500 → 사천오백); a phone number or any other token unchanged. */
 export function spellKoreanDigits(token: string): string {
-  return spellDigitToken(token, koreanSinoNumber);
+  return PLAIN_NUMBER.test(token) ? koreanSinoNumber(Number(token)) : token;
+}
+
+/**
+ * Every digit run spelt in place, BEFORE segmentation: 4500원 → 사천오백 원, 4천500원 → 사천오백 원, 200만 원 → 이백만 원.
+ * A space closes the number before anything but a bigger unit, so 20일 (이십 일) and 21일 (이십일 일) stay apart.
+ */
+export function spellKoreanDigitRuns(text: string): string {
+  return text.replace(/(^|[^0-9a-z])(\d+)(?![0-9a-z])( ?)/g, (m, pre: string, digits: string, space: string, at: number) => {
+    if (!PLAIN_NUMBER.test(digits)) return m;
+    const next = text[at + m.length] ?? "";
+    return pre + koreanSinoNumber(Number(digits)) + (/[천백만]/.test(next) && space === "" ? "" : " ");
+  }).trim();
+}
+
+/**
+ * Digits as written in messages and forms, folded to one spelling: a mobile number with hyphens, dots or spaces
+ * (010-1234-5678), a clock time (7:30 → 7시 30분, 7:00 → 7시) and a numeric date (9/20, 9.20, 09-20, 2001-09-20 →
+ * 9월 20일). Both sides of a comparison fold alike.
+ */
+export function foldKoreanDigits(text: string): string {
+  return text
+    .replace(/(^|\D)(01[016789])[-–—‑. ]*(\d{3,4})[-–—‑. ]*(\d{4})(?!\d)/g, "$1$2$3$4")
+    .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
+    .replace(/(^|\D)([01]?\d|2[0-4]):([0-5]\d)(?!\d)/g, (_m, pre: string, h: string, min: string) => `${pre}${Number(h)}시${min === "00" ? "" : ` ${Number(min)}분`}`)
+    .replace(
+      /(^|[^\d.\/-])(?:((?:19|20)\d\d)(?:[.\/-] ?|년 ?))?(0?[1-9]|1[0-2])(?:[.\/-] ?)(0?[1-9]|[12]\d|3[01])(?:\.(?!\d))?(?![\d.\/-])/g,
+      (_m, pre: string, year: string | undefined, month: string, day: string) => `${pre}${year === undefined ? "" : `${year}년 `}${Number(month)}월 ${Number(day)}일`
+    );
 }
 
 /** Counters that take native numbers (개월 is sino and excluded; 번 is both and left alone). */
@@ -171,9 +226,20 @@ function widthFold(text: string): string {
     .toLowerCase();
 }
 
-/** Lenient / spoken form: width, case, jamo composed, punctuation; spaces collapsed (the alternate drops them). */
+/** Lenient form: width, case, jamo composed, punctuation; spaces collapsed (the alternate drops them). */
 export function normalizeLenientKorean(text: string): string {
   return collapseSpaces(composeJamo(widthFold(text)).replace(CJK_PUNCTUATION, ""));
+}
+
+/**
+ * Spoken form: the lenient one, with digits folded (foldKoreanDigits), a sentence mark read as a space (볼까요?일곱),
+ * 에요 written 예요 (one sound: 8시에요 = 여덟 시예요, 월요일이예요 = 월요일이에요) and a half hour in minutes (세 시 반 =
+ * 3시 30분).
+ */
+export function foldSpokenKorean(text: string): string {
+  return normalizeLenientKorean(foldKoreanDigits(widthFold(text)).replace(/[.,!?;:…]/g, " "))
+    .replace(/에요/g, "예요")
+    .replace(/시 ?반(?=$| |[은이에예입])/g, "시 삼십 분");
 }
 
 /** Strict form: width, case, NFC, punctuation; uncomposed jamo and spacing count. */
@@ -199,6 +265,114 @@ const NEGATION: NegationRules = {
   after: { negators: ["지 않", "지 못하", "지 못해", "지 못했", "지 못합", "아니에요", "아닙니다", "아니야"], gap: 1 },
 };
 
+// --- tokens -----------------------------------------------------------------
+
+const SINO_WORD = /^(?=.*[십백천만])(?:(?:[일이삼사오육칠팔구]?천)?(?:[일이삼사오육칠팔구]?백)?(?:[일이삼사오육칠팔구]?십)?[일이삼사오육칠팔구]?만)?(?:[일이삼사오육칠팔구]?천)?(?:[일이삼사오육칠팔구]?백)?(?:[일이삼사오육칠팔구]?십)?[일이삼사오육칠팔구]?/;
+const SINO_COUNTER = /^(?:원|년|월|일|분|번|층|호|주|개월|세|도|초|인분|퍼센트|킬로|동|과|쪽|학년)/;
+const NATIVE_WORD = /^(?:열|스물|스무|서른|마흔|쉰|예순|일흔|여든|아흔)(?:하나|둘|셋|넷|한|두|세|네|다섯|여섯|일곱|여덟|아홉)?/;
+const NATIVE_COUNTER_WORD = /^(?:시|시간|살|개|명|사람|분|마리|잔|병|장|권|대|번|벌|켤레|송이|그릇|군데|달)/;
+
+/** The number a chunk (text between spaces) opens with, when the rest is nothing, a counter or the copula; "" when none. */
+function leadingNumber(chunk: string, afterMonth: boolean, next: string): string {
+  const sino = SINO_WORD.exec(chunk)?.[0] ?? "";
+  if (sino.length >= 2) {
+    // The day of a month: 이십일 after 구월 is 20일; 이십일일 and 이십일 일 (21일 spelt out) are 21일.
+    const rest = chunk.slice(sino.length);
+    const dayFollows = rest === "" ? /^일(?=$|에|이예|입니|은|부터|까지|날)/.test(next) : rest.startsWith("일");
+    if (afterMonth && sino.endsWith("일") && !dayFollows) return sino.slice(0, -1);
+    if (rest === "" || SINO_COUNTER.test(rest) || /^(?:예요|이예요|입니)/.test(rest)) return sino;
+    // 이십일에 (on the 20th): the final 일 is the counter.
+    if (sino.endsWith("일") && sino.length >= 2) return sino.length >= 3 ? sino.slice(0, -1) : "";
+  }
+  const native = NATIVE_WORD.exec(chunk)?.[0] ?? "";
+  if (native.length >= 2 && (native.length === chunk.length || NATIVE_COUNTER_WORD.test(chunk.slice(native.length)))) return native;
+  return "";
+}
+
+/**
+ * Tokens of a spoken fold with a course's words. A chunk (text between spaces) is segmented by maximal match; a number
+ * is one token; a course word written apart is one token when it starts at a chunk's start and either ends at a chunk's
+ * end or takes two or more syllables of the last chunk it reaches (안녕 하세요, 전화 번호를 — but not 저 기침 → 저기).
+ */
+function koreanTokens(folded: string, dict: CjkDictionary): string[] {
+  const chunks = collapseSpaces(folded).split(" ").filter((c) => c.length > 0);
+  const out: string[] = [];
+  let i = 0;
+  while (i < chunks.length) {
+    // a word written apart
+    let joined = chunks[i]!;
+    let best = 0;
+    let bestLength = 0;
+    for (let j = i + 1; j < chunks.length && joined.length < dict.maxLength; j++) {
+      const before = joined.length;
+      joined += chunks[j]!;
+      for (let len = Math.min(dict.maxLength, joined.length); len > before; len--) {
+        if ((len === joined.length || len - before >= 2) && dict.words.has(joined.slice(0, len))) {
+          best = j;
+          bestLength = len;
+          break;
+        }
+      }
+    }
+    if (best > 0) {
+      const whole = chunks.slice(i, best + 1).join("");
+      out.push(whole.slice(0, bestLength));
+      const rest = whole.slice(bestLength);
+      if (rest.length > 0) out.push(...maximalMatch(rest, dict, true));
+      i = best + 1;
+      continue;
+    }
+    // a number, with the smaller groups written apart (사천 오백 원, 만 오천 원)
+    let chunk = chunks[i]!;
+    while (/^[일이삼사오육칠팔구십백천만]*[백천만]$/.test(chunk) && i + 1 < chunks.length && /^[일이삼사오육칠팔구]?[십백천]/.test(chunks[i + 1]!)) {
+      const together = chunk + chunks[i + 1]!;
+      if ((SINO_WORD.exec(together)?.[0] ?? "").length <= chunk.length) break;
+      chunk = together;
+      i += 1;
+    }
+    const number = leadingNumber(chunk, out[out.length - 1] === "월", chunks[i + 1] ?? "");
+    if (number.length > 0) {
+      out.push(number);
+      chunk = chunk.slice(number.length);
+    }
+    if (chunk.length > 0) out.push(...maximalMatch(chunk, dict, true));
+    i += 1;
+  }
+  return out;
+}
+
+const NUMBER_TOKEN = /^(?:[일이삼사오육칠팔구십백천만영]+|0\d+)$/;
+
+// --- answers ----------------------------------------------------------------
+
+/**
+ * P4e review: what a learner may put between two words of a writing slot without changing what it says — a particle
+ * (침대가 있어요 for 침대 있어요), a degree or frequency adverb (음악을 아주 좋아해요, 버스가 아직 안 와요), a counted
+ * amount (침대가 한 개 있어요). Token boundaries do not count. Never 안 / 못, never a content word.
+ */
+const SLOT_RUNS: SlotRunRules = {
+  joinTokens: true,
+  insertions: {
+    words: [
+      "은", "는", "이", "가", "을", "를", "도", "좀", "아주", "정말", "진짜", "너무", "매우", "조금", "많이", "잘", "아직", "벌써", "이미", "빨리", "천천히",
+      "자주", "가끔", "항상", "보통", "같이", "함께", "꼭", "다시", "계속", "조금만",
+    ],
+    numerals: ["한", "두", "세", "네"],
+    measures: ["개", "명", "마리", "장", "병", "잔", "권", "대", "시간", "그릇", "번", "분"],
+  },
+};
+
+const TITLES = ["반장님", "사장님", "선생님", "팀장님", "부장님", "과장님", "기사님", "사모님", "아저씨", "아주머니", "아줌마", "이모님", "여러분"];
+
+/**
+ * A whole spoken answer may open with 네 / 예 or a filler and be addressed to somebody, before or after (네, 여덟 시예요 ·
+ * 저기요, 표 두 장 주세요 · 감사합니다, 반장님). No particle is optional: a sentence-final one changes the speech level.
+ */
+const UTTERANCE_FRAME: UtteranceFrame = {
+  leading: ["네", "예", "아", "어", "음", "저기", "저기요", "그럼", "여기요"],
+  vocatives: TITLES,
+};
+
 export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
   const dict = lexicon && lexicon.entries.length > 0 ? buildDictionary(lexiconMaps(lexicon, undefined).words, normalizeLenientKorean) : null;
   const fallback = tokenizeCjk("ko-KR", false);
@@ -214,12 +388,17 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
     normalizeLenient: normalizeLenientKorean,
     normalizeLenientAlternate: (text) => normalizeLenientKorean(text).replace(/ /g, ""),
     normalizeStrict: normalizeStrictKorean,
-    foldSpoken: normalizeLenientKorean,
+    foldSpoken: foldSpokenKorean,
     tokenize: (folded) => {
       // Native counters first (1개 → 한 개), then every other digit run is sino-Korean, before segmentation.
-      const text = spellDigitRuns(koreanNativeCounters(folded), koreanSinoNumber);
-      return dict ? maximalMatch(text, dict, true) : fallback(text);
+      const text = spellKoreanDigitRuns(koreanNativeCounters(folded));
+      return dict ? koreanTokens(text, dict) : fallback(text);
     },
+    // Whole answers compare without spaces or token boundaries (띄어쓰기 is not heard): 이 분은 = 이분은.
+    utteranceReading: (normalized) => normalized.replace(/ /g, ""),
+    knownReading: (token) => NUMBER_TOKEN.test(token),
+    slotRuns: SLOT_RUNS,
+    utteranceFrame: UTTERANCE_FRAME,
     fold: (text) => collapseSpaces(koreanKeystrokes(widthFold(text))),
     charsPerSecBand: KO_READING_SPEED,
     withLexicon: (next) => createKoreanRules(next),

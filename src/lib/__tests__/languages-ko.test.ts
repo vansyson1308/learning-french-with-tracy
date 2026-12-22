@@ -9,6 +9,8 @@ import { describe, expect, test } from "bun:test";
 import type { CourseLexicon } from "../languages";
 import { composeJamo, createKoreanRules, ko, koreanKeystrokes, koreanNativeCounters, koreanNativeNumber, koreanSinoNumber } from "../languages/ko";
 import { gradeSpokenAttempt, normalizeSpoken } from "../speech/grader";
+import { evaluateGuidedWriting } from "../writing/rubric";
+import koLexemes from "../../../content/ko/lexicon/lexemes.json";
 
 const LEX: CourseLexicon = {
   entries: ["학생", "입니다", "저", "는", "사과", "한", "개", "주세요", "한국어", "공부", "해요", "감사합니다"].map((surface) => ({ surface })),
@@ -146,5 +148,122 @@ describe("ko speech grader", () => {
     expect(ko.ttsLocale).toBe("ko-KR");
     expect(ko.charsPerSecBand?.unit).toBe("syllable");
     expect(ko.charsPerSecBand?.estimate).toBe(true);
+  });
+});
+
+/** The course's own words, as src/lib/languages/index.ts binds them. */
+const course = ko.withLexicon!({ entries: (koLexemes as { lexemes: { surface: string }[] }).lexemes.map((l) => ({ surface: l.surface })) });
+const toks = (s: string) => normalizeSpoken(s, course).split(" ");
+const says = (heard: string, variants: string[], concepts?: string[][]) => grade(heard, variants, concepts, course);
+
+describe("P4e review: numbers beyond 100, and a number is one token", () => {
+  test.each([
+    [1500, "천오백"],
+    [4500, "사천오백"],
+    [10000, "만"],
+    [15000, "만오천"],
+    [110000, "십일만"],
+    [2000000, "이백만"],
+    [12345678, "천이백삼십사만오천육백칠십팔"],
+  ])("sino %d → %s", (n, word) => expect(koreanSinoNumber(n)).toBe(word));
+  test("outside the range throws", () => expect(() => koreanSinoNumber(100_000_000)).toThrow());
+
+  test.each(["4500원이에요", "4,500원이에요", "4천500원이에요", "사천오백원이에요", "사천 오백 원이에요", "4500원이에요."])("%s = 사천오백 원이에요", (heard) =>
+    expect(says(heard, ["사천오백 원이에요."])).toBe(true)
+  );
+  test("another price fails", () => {
+    expect(says("5500원이에요", ["사천오백 원이에요."])).toBe(false);
+    expect(says("2500원이에요", ["천오백 원이에요."], [["천오백 원"]])).toBe(false);
+    expect(says("2,500원이에요", [], [["오백 원"]])).toBe(false);
+  });
+  test("200만 원 = 이백만 원, 만 오천 원 = 15,000원", () => {
+    expect(says("200만 원이에요", ["이백만 원이에요."])).toBe(true);
+    expect(says("15,000원이에요", ["만 오천 원이에요."])).toBe(true);
+  });
+  test("25분 does not contain 15분, 21일 is not 20일, 열두 시 is not 두 시", () => {
+    expect(says("25분 걸려요", [], [["십오 분"]])).toBe(false);
+    expect(says("십오분 걸려요", [], [["15분"]])).toBe(true);
+    expect(says("9월 21일이에요", [], [["9월 20일"]])).toBe(false);
+    expect(says("구월 이십일이에요", [], [["9월 20일"]])).toBe(true);
+    expect(says("구월 이십일에 가요", [], [["9월 20일"]])).toBe(true);
+    expect(says("9월 이십일일이에요", [], [["9월 21일"]])).toBe(true);
+    expect(says("12시에 가요", [], [["두 시"]])).toBe(false);
+    expect(says("2시에 가요", [], [["두 시"]])).toBe(true);
+  });
+  test("words that begin like a number stay words", () => {
+    expect(toks("천천히 말해 주세요")).toEqual(toks("천천히말해주세요"));
+    expect(toks("일이 많아요")).toEqual(["일", "이", "많", "아", "요"]);
+    expect(toks("만나서 반갑습니다")).toEqual(["만나서반갑습니다"]);
+    expect(toks("열이 나요")[0]).toBe("열");
+  });
+});
+
+describe("P4e review: digits as people write them", () => {
+  test.each(["010-1234-5678", "01012345678", "010 1234 5678", "010.1234.5678", "010–1234–5678"])("mobile number %s", (typed) =>
+    expect(toks(typed)).toEqual(["01012345678"])
+  );
+  test("a number without its 0 is another number", () => expect(toks("10-1234-5678")).not.toEqual(["01012345678"]));
+  test.each(["9/20", "9.20", "9. 20.", "09-20", "9월20일", "9월 20일", "구월 이십일"])("date %s", (typed) => expect(toks(typed).join("")).toBe("구월이십일"));
+  test("a date with its year", () => expect(toks("2001-09-20")).toEqual(toks("2001년 9월 20일")));
+  test("clock times: 7:00 = 7시, 7:30 = 일곱 시 반 = 일곱 시 삼십 분", () => {
+    expect(toks("7:00")).toEqual(["일곱", "시"]);
+    expect(toks("7:30")).toEqual(toks("일곱 시 삼십 분"));
+    expect(toks("일곱 시 반이에요")).toEqual(toks("7시 30분이에요"));
+    expect(toks("세 시 반장님")).toContain("반장님");
+  });
+});
+
+describe("P4e review: written spaces and sentence marks are word boundaries", () => {
+  test("a word is never cut across them", () => {
+    expect(toks("열이 나고 아프고 기침을 해요")).toContain("기침");
+    expect(toks("저 기침이 나요")).toContain("기침");
+    expect(toks("영화 볼까요? 일곱 시에 만나요")).toContain("일곱");
+    expect(toks("회사에 가요. 일해요")).not.toContain("요일");
+    expect(toks("볼까요?일곱 시")).toContain("일곱");
+  });
+  test("a course word written apart is still that word", () => {
+    expect(toks("안녕 하세요")).toEqual(["안녕하세요"]);
+    expect(toks("전화 번호를 주세요")[0]).toBe("전화번호");
+    expect(says("감사 합니다", ["감사합니다"])).toBe(true);
+  });
+  test("a whole spoken answer ignores spacing", () => {
+    expect(says("이 분은 누구예요", ["이분은 누구예요?"])).toBe(true);
+    expect(says("저는베트남사람이에요", ["저는 베트남 사람이에요."])).toBe(true);
+  });
+});
+
+describe("P4e review: one sound, two spellings; the frame of an answer", () => {
+  test.each([["8시에요", "여덟 시예요."], ["월요일이예요", "월요일이에요."], ["마이에요", "마이예요."], ["내일 만날 거에요", "내일 만날 거예요."]])("%s = %s", (heard, key) =>
+    expect(says(heard, [key])).toBe(true)
+  );
+  test("a filler, 네 or a title around the answer", () => {
+    expect(says("네, 여덟 시예요", ["여덟 시예요."])).toBe(true);
+    expect(says("저기요, 표 두 장 주세요", ["표 두 장 주세요."])).toBe(true);
+    expect(says("감사합니다, 반장님", ["감사합니다."])).toBe(true);
+  });
+  test("아니요 or another word in front is another answer", () => {
+    expect(says("아니요, 여덟 시예요", ["여덟 시예요."])).toBe(false);
+    expect(says("내일 여덟 시예요", ["여덟 시예요."])).toBe(false);
+  });
+});
+
+describe("P4e review: a writing slot takes particles, adverbs and amounts", () => {
+  const write = (text: string, variants: string[]) =>
+    evaluateGuidedWriting({
+      rules: course,
+      targetLanguage: "Korean",
+      text,
+      rubric: { requiredSlots: [{ id: "s", description: "s", variants, cueProvided: false }], minTokens: 1, maxTokens: 60 },
+      promptText: "",
+      knownVocabulary: new Set(toks("저는 음악을 아주 좋아해요 버스가 아직 안 와요 침대가 한 개 있어요 방이 작아요 책상")),
+    }).verdict;
+  test("the same content passes", () => {
+    expect(write("저는 음악을 아주 좋아해요.", ["음악을 좋아해요"])).toBe("meets_rubric");
+    expect(write("침대가 한 개 있어요.", ["침대 있어요"])).toBe("meets_rubric");
+    expect(write("버스가 아직 안 와요.", ["버스가 안 와요"])).toBe("meets_rubric");
+  });
+  test("the opposite, or something else between, does not", () => {
+    expect(write("음악을 안 좋아해요.", ["음악을 좋아해요"])).toBe("does_not_meet_rubric");
+    expect(write("침대가 책상 있어요.", ["침대 있어요"])).toBe("does_not_meet_rubric");
   });
 });
