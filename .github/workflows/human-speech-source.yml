@@ -1,0 +1,201 @@
+# Developer-dispatched source of human voices for the listening lab (P5g session A).
+#
+# NOT part of the CI gate and can never run automatically: exactly one
+# trigger, workflow_dispatch. It commits nothing (contents: read): the clips
+# and content/reports/ear-source.json are an artifact, read by a person
+# before anything enters the repository.
+#
+# Modes (scripts/ear-source.ts, choices in scripts/lib/ear/):
+#   probe     download the corpus in full, print size, Last-Modified, the
+#             published checksum, the computed md5 and sha256, the text of the
+#             source page and of the corpus's own licence / read-me files.
+#             The pin it prints goes into scripts/lib/ear/corpora.json by hand.
+#   extract   refuses to start without a pin; verifies size + sha256; finds
+#             contrast words in the transcripts; extracts only the recordings
+#             they need; word times (Whisper); cut, level, encode (the
+#             pipeline's Opus recipe); technical QA; ASR check; stop rule
+#             (whole short utterances when cut words fail); report.
+#
+# Privacy: speaker names and corpus speaker ids stay on the runner. Only
+# $OUT is uploaded, and nothing with a name or an id is written there.
+name: Human speech source
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "ko, zh and en can be extracted; fr, de, es, it, pt (MLS) can only be probed yet"
+        required: true
+        type: choice
+        options: [ko, zh, en, fr, de, es, it, pt]
+      mode:
+        description: "probe (read licence, hash) or extract (needs a pin)"
+        required: true
+        type: choice
+        options: [probe, extract]
+      corpus:
+        description: "corpus id in scripts/lib/ear/corpora.json (default: the language's first)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: human-speech-source-${{ inputs.language }}
+  cancel-in-progress: false
+
+jobs:
+  source:
+    # Defense in depth: refuse anything but a manual dispatch.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      # Inputs reach the shell only through the environment (never expanded into the script text).
+      LANG_INPUT: ${{ inputs.language }}
+      MODE_INPUT: ${{ inputs.mode }}
+      CORPUS_INPUT: ${{ inputs.corpus }}
+      OUT: /tmp/ear-out
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.3.11 # same pin as ci.yml
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11" # as audio.yml
+      - name: Install (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Which corpus, and is it pinned? (refuses before any download)
+        run: |
+          set -euo pipefail
+          bun scripts/ear-source.ts resolve --lang "$LANG_INPUT" --mode "$MODE_INPUT" --corpus "$CORPUS_INPUT" | tee -a "$GITHUB_ENV"
+
+      # The archives have 0.3 to 31 GB. /mnt is used when it is there and has more room.
+      - name: Choose the disk
+        run: |
+          set -euo pipefail
+          df -h / /mnt 2>/dev/null || true
+          free_kb() { df --output=avail -k "$1" 2>/dev/null | tail -1 | tr -d ' '; }
+          BASE=/tmp
+          if mountpoint -q /mnt && [ "$(free_kb /mnt)" -gt "$(free_kb /tmp)" ]; then BASE=/mnt; fi
+          sudo mkdir -p "$BASE/ear" && sudo chown "$(id -u):$(id -g)" "$BASE/ear"
+          mkdir -p "$BASE/ear/dl" "$BASE/ear/work" "$OUT"
+          { echo "DL=$BASE/ear/dl"; echo "WORK=$BASE/ear/work"; } >> "$GITHUB_ENV"
+          # The archive, and 9 GB for the recordings taken from it and the recognisers.
+          bun scripts/ear-source.ts room --corpus "$CORPUS" --free-kb "$(free_kb "$BASE")"
+
+      - name: Source page and published checksums
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          bash scripts/ci/fetch.sh "$PAGE" "$DL/page.html"
+          if [ -n "$CHECKSUMS" ]; then bash scripts/ci/fetch.sh "$CHECKSUMS" "$DL/md5sum.txt"; fi
+
+      # A download step is bounded at 30 minutes and 19 GB can need more: fetch.sh keeps its
+      # .part file and resumes, so three bounded steps follow each other. A finished file is
+      # skipped; the hash decides whether the bytes are right, whichever mirror sent them.
+      - name: Download, first part
+        timeout-minutes: 30
+        run: bash scripts/ci/ear-download.sh "$CORPUS" "$DL" 1620
+      - name: Download, second part (resumes)
+        timeout-minutes: 30
+        run: bash scripts/ci/ear-download.sh "$CORPUS" "$DL" 1620
+      - name: Download, third part (resumes; the last)
+        timeout-minutes: 30
+        run: bash scripts/ci/ear-download.sh "$CORPUS" "$DL" 1620 last
+
+      - name: Probe (hashes, licence texts, archive shape)
+        if: inputs.mode == 'probe'
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          bun scripts/ear-source.ts probe --corpus "$CORPUS" --dir "$DL" --out "$OUT"
+      - name: Upload the probe
+        if: always() && inputs.mode == 'probe'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: human-speech-probe-${{ inputs.language }}
+          path: ${{ env.OUT }}
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Verify the pin (fail closed)
+        if: inputs.mode == 'extract'
+        timeout-minutes: 20
+        run: bun scripts/ear-source.ts verify --corpus "$CORPUS" --dir "$DL"
+
+      - name: Read the transcripts, choose the words
+        if: inputs.mode == 'extract'
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          bun scripts/ear-source.ts index --corpus "$CORPUS" --dir "$DL" --work "$WORK"
+          if [ "$LANG_INPUT" = ko ]; then bun scripts/ear-source.ts coverage --work "$WORK"; fi
+          bun scripts/ear-source.ts select --lang "$LANG_INPUT" --work "$WORK"
+
+      - name: Extract only the recordings that are needed
+        if: inputs.mode == 'extract'
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          for list in "$WORK"/members-*.txt; do
+            name="$(basename "$list" .txt)"; name="${name#members-}"
+            mkdir -p "$WORK/src/$name"
+            tar -xzf "$DL/$name" -C "$WORK/src/$name" -T "$list"
+          done
+          bun scripts/ear-source.ts times-plan --lang "$LANG_INPUT" --work "$WORK"
+
+      - name: Install ffmpeg and the recognisers (pinned as in the audio audit)
+        if: inputs.mode == 'extract'
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pin() { bun -e "console.log(require('./content/audio/engines.json').asr['$1'].pinnedVersion)"; }
+          pip install "faster-whisper==$(pin whisper)" requests
+          case "$LANG_INPUT" in
+            ko|zh) pip install "funasr==$(pin sensevoice)" torch torchaudio huggingface_hub ;;
+          esac
+
+      - name: Word times (Whisper)
+        if: inputs.mode == 'extract'
+        timeout-minutes: 120
+        run: python3 scripts/ear-word-times.py --plan "$WORK/times-plan.json" --out "$WORK/times.json" --model small
+
+      - name: Cut words, technical QA, ASR check
+        if: inputs.mode == 'extract'
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          bun scripts/ear-source.ts cut --lang "$LANG_INPUT" --work "$WORK" --stage words
+          python3 scripts/audio-asr-audit.py --plan "$WORK/asr-plan-words.json" --outdir "$WORK/clips-words" --out "$WORK/asr-words.json" --engine auto --model medium > /tmp/ear-asr-words.log
+          bun scripts/ear-source.ts judge --lang "$LANG_INPUT" --work "$WORK" --stage words | tee -a "$GITHUB_ENV"
+
+      # The stop rule: more than half of the cut words failed QA.
+      - name: Whole short utterances instead
+        if: inputs.mode == 'extract' && env.NEXT == 'utterances'
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          bun scripts/ear-source.ts cut --lang "$LANG_INPUT" --work "$WORK" --stage utterances
+          python3 scripts/audio-asr-audit.py --plan "$WORK/asr-plan-utterances.json" --outdir "$WORK/clips-utterances" --out "$WORK/asr-utterances.json" --engine auto --model medium > /tmp/ear-asr-utterances.log
+          bun scripts/ear-source.ts judge --lang "$LANG_INPUT" --work "$WORK" --stage utterances
+
+      - name: Report
+        if: inputs.mode == 'extract'
+        run: bun scripts/ear-source.ts report --lang "$LANG_INPUT" --corpus "$CORPUS" --work "$WORK" --out "$OUT"
+      - name: Upload the clips and the report
+        if: always() && inputs.mode == 'extract'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: human-speech-${{ inputs.language }}
+          path: ${{ env.OUT }}
+          retention-days: 90
+          if-no-files-found: warn

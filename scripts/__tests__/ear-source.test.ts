@@ -1,0 +1,399 @@
+/**
+ * P5g session A: the choices of the human-speech source (scripts/lib/ear), on small transcripts written for the test.
+ * No corpus text and no real speaker is used here.
+ */
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "fs";
+import { join } from "path";
+
+import { ALLOWED_LICENSES } from "../../content/schema";
+import { balance, gateProblems, goDecision, holdOut, stopRule, tally, withFoils, type Paired } from "../lib/ear/choose";
+import { archiveUrls, CORPORA, isLicenceFile, licenceLines, memberShapes, pageText, publishedMd5, readCorpus, resolveRun, type Corpus } from "../lib/ear/corpora";
+import { koreanCoverage, summariseCoverage } from "../lib/ear/coverage";
+import { alignUnits, cutWindow, frameLevels, levelsOf, spanHeard, spanTimes, unitsOf } from "../lib/ear/cut";
+import { englishCandidates, englishHeard } from "../lib/ear/english";
+import { codaSaid, contextBefore, jamoOf, koreanCandidates, koreanHeardSide } from "../lib/ear/korean";
+import { collectReadings, mandarinCandidates, mandarinHeard, parseNumbered, wordsIn, type Syllable } from "../lib/ear/mandarin";
+import { CONTRASTS, type Candidate, type Sex, type Utterance } from "../lib/ear/types";
+
+const say = (text: string, over: Partial<Utterance> = {}): Utterance => ({ id: "u1", speaker: "v001", sex: "f", text, ...over });
+const pick = (cs: Candidate[], contrast: string) => cs.filter((c) => c.contrast === contrast).map((c) => `${c.word}:${c.category}${c.needsPause ? "?" : ""}`);
+
+describe("Korean: is the word said as it is written?", () => {
+  test("jamo", () => {
+    expect(jamoOf("값")).toEqual({ onset: "ㄱ", nucleus: "ㅏ", coda: "ㅄ" });
+    expect(jamoOf("꿈")!.onset).toBe("ㄲ");
+    expect(jamoOf("A")).toBeNull();
+  });
+
+  test("what the word before ends in", () => {
+    expect(contextBefore(null)).toBe("start");
+    expect(contextBefore("나무")).toBe("vowel");
+    expect(contextBefore("산")).toBe("nasal");
+    expect(contextBefore("할")).toBe("liquid");
+    expect(contextBefore("옷")).toBe("obstruent"); // ㅅ is heard [ㄷ]
+    expect(contextBefore("않")).toBe("nasal"); // ㄶ is heard [ㄴ]
+    expect(contextBefore("tv")).toBe("obstruent"); // unknown: the strictest
+  });
+
+  test("a stop needs silence before it on every side of the contrast; at the sentence start it has it", () => {
+    // 달 after a vowel is voiced; 딸 and 탈 do not change, but follow the same rule (no cue but the sound).
+    expect(pick(koreanCandidates(say("달이 딸이 탈이")), "ko.laryngeal")).toEqual(["달이:plain", "딸이:tense?", "탈이:aspirated?"]);
+  });
+
+  test("ㅅ / ㅆ: as written after a vowel or a nasal, tense after an obstruent or the ending -(으)ㄹ", () => {
+    expect(pick(koreanCandidates(say("나무 살이 쌀이")), "ko.s-ss")).toEqual(["살이:s", "쌀이:ss"]);
+    expect(pick(koreanCandidates(say("산 살이")), "ko.s-ss")).toEqual(["산:s", "살이:s"]);
+    expect(pick(koreanCandidates(say("옷 살이")), "ko.s-ss")).toEqual(["살이:s?"]);
+    expect(pick(koreanCandidates(say("할 사람")), "ko.s-ss")).toEqual(["사람:s?"]);
+  });
+
+  test("ㅓ / ㅗ: a vowel-initial word takes the coda before it, except ㅇ", () => {
+    expect(pick(koreanCandidates(say("나무 어디 오리")), "ko.eo-o")).toEqual(["어디:eo", "오리:o"]);
+    expect(pick(koreanCandidates(say("산 오리")), "ko.eo-o")).toEqual(["오리:o?"]);
+    expect(pick(koreanCandidates(say("강 오리")), "ko.eo-o")).toEqual(["오리:o"]);
+  });
+
+  test("words commonly said otherwise than written are never used (버스 [뻐스], 서비스 [써비스], 없다 [읍따])", () => {
+    for (const word of ["버스가", "서비스를", "없는"]) expect(koreanCandidates(say(word)), word).toEqual([]);
+  });
+
+  test("only the first syllable, only words of one to four syllables, only hangul", () => {
+    expect(koreanCandidates(say("이까지")).filter((c) => c.contrast === "ko.laryngeal")).toEqual([]);
+    expect(koreanCandidates(say("대한민국은"))).toEqual([]);
+    expect(koreanCandidates(say("3동"))).toEqual([]);
+  });
+
+  test("the frame uses the coda that is heard", () => {
+    expect(codaSaid("ㅅ", "ㅇ")).toBe(""); // 옷이: ㅅ links on
+    expect(codaSaid("ㄱ", "ㅁ")).toBe("ㅇ"); // 국물 [궁물]
+    expect(codaSaid("ㅎ", "ㄱ")).toBe(""); // 좋고 [조코]
+    expect(codaSaid("ㅇ", "ㅇ")).toBe("ㅇ");
+  });
+
+  test("the recogniser's word must be on the same side, in the first syllable", () => {
+    expect(koreanHeardSide("ko.laryngeal", "딸이", "딸이")).toBe(true);
+    expect(koreanHeardSide("ko.laryngeal", "딸이", "달이")).toBe(false);
+    expect(koreanHeardSide("ko.laryngeal", "딸이", "")).toBe(false);
+    expect(koreanHeardSide("ko.eo-o", "거리", "고리")).toBe(false);
+  });
+});
+
+const zhWords = new Map<string, Syllable[]>(
+  Object.entries({ 可以: "ke3 yi3", 市场: "shi4 chang3", 中国: "zhong1 guo2", 国家: "guo2 jia1", 一个: "yi1 ge4", 买卖: "mai3 mai4", 埋怨: "mai2 yuan4", 妈妈: "ma1 ma5", 四季: "si4 ji4", 事迹: "shi4 ji4" }).map(([w, p]) => [w, p.split(" ").map((x) => parseNumbered(x)!)])
+);
+const zh = (line: string, over: Partial<Utterance> = {}): Utterance => {
+  const units = line.split(" ").map((x) => ({ text: x.replace(/[a-z0-9]+$/, ""), pinyin: x.replace(/^\p{Script=Han}+/u, "") }));
+  return say(units.map((x) => x.text).join(""), { units, accent: "north", ...over });
+};
+
+describe("Mandarin: the tone that is said", () => {
+  test("numbered pinyin; erhua and neutral tones", () => {
+    expect(parseNumbered("zhong1")).toEqual({ base: "zhong", tone: 1 });
+    expect(parseNumbered("de5")!.tone).toBe(0);
+    expect(parseNumbered("er2")).toEqual({ base: "er", tone: 2 });
+    expect(parseNumbered("dianr3")).toBeNull();
+  });
+
+  test("a third tone said as a second (可以 ke2 yi3) is a target for neither tone", () => {
+    const found = mandarinCandidates(zh("可ke2 以yi3 买mai3 卖mai4"), zhWords).filter((c) => c.contrast === "zh.tone-2-3");
+    expect(found.map((c) => `${c.word}@${c.at}:${c.category}`)).toEqual(["买卖@0:tone3"]); // 以 stands before 买, a third tone
+  });
+
+  test("a third tone at the end of a word is dropped before a third tone, kept before another tone", () => {
+    const targets = (line: string) => mandarinCandidates(zh(line), zhWords).filter((c) => c.contrast === "zh.tone-2-3" && c.word === "市场").length;
+    expect(targets("市shi4 场chang3 买mai3")).toBe(0);
+    expect(targets("市shi4 场chang3 大da4")).toBe(1);
+  });
+
+  test("一 and 不 are never the target; a neutral tone neither", () => {
+    expect(mandarinCandidates(zh("一yi2 个ge4"), zhWords).map((c) => `${c.contrast}@${c.at}`)).toEqual(["zh.tone-1-4@1"]);
+    expect(mandarinCandidates(zh("妈ma1 妈ma5"), zhWords).map((c) => c.at)).toEqual([0]);
+  });
+
+  test("words that overlap at their edges are dropped (中国家: neither 中国 nor 国家)", () => {
+    expect(wordsIn([..."发展中国家"].map((text) => ({ text })), zhWords)).toEqual([]);
+    expect(wordsIn([..."在中国"].map((text) => ({ text })), zhWords)).toEqual([{ from: 1, to: 3, word: "中国" }]);
+  });
+
+  test("zh ch sh / z c s: at the word's start and only from a speaker labelled north", () => {
+    const of = (accent: string) => mandarinCandidates(zh("四si4 季ji4", { accent }), zhWords).filter((c) => c.contrast === "zh.retroflex-dental");
+    expect(of("north").map((c) => [c.category, c.frame])).toEqual([["dental", "S·i4"]]);
+    expect(of("south")).toEqual([]);
+  });
+
+  test("near-minimal and minimal pairs come from the transcripts themselves", () => {
+    const lines = ["四si4 季ji4", "事shi4 迹ji4", "买mai3 卖mai4", "埋mai2 怨yuan4"];
+    const foils = withFoils(lines.flatMap((l, i) => mandarinCandidates(zh(l, { id: `u${i}` }), zhWords)));
+    expect(foils.find((c) => c.word === "四季" && c.contrast === "zh.retroflex-dental")!.foil).toMatchObject({ word: "事迹", level: "minimal" });
+    expect(foils.find((c) => c.word === "买卖" && c.contrast === "zh.tone-2-3")!.foil).toMatchObject({ word: "埋怨", level: "near" });
+  });
+
+  test("the recogniser check goes by sound: a homophone passes, another tone in the target syllable does not", () => {
+    const readings = collectReadings([[{ text: "试", pinyin: "shi4" }, { text: "记", pinyin: "ji4" }, { text: "时", pinyin: "shi2" }, { text: "了", pinyin: "le5" }]], zhWords);
+    const target = { said: "shi4 ji4", at: 0 };
+    expect(mandarinHeard(target, "试记", readings)).toBe(true);
+    expect(mandarinHeard(target, "时记", readings)).toBe(false);
+    expect(mandarinHeard(target, "试", readings)).toBe(false);
+    expect(mandarinHeard(target, "试记了", readings)).toBe(false);
+  });
+});
+
+describe("English: a small lookup, no guess from the spelling", () => {
+  test("pairs, and a final t or d only where nothing changes it", () => {
+    expect(englishCandidates(say("THE SHEEP SLEPT")).map((c) => [c.word, c.category])).toEqual([["sheep", "ee"]]);
+    expect(englishCandidates(say("a bad idea")).map((c) => c.contrast)).toEqual(["en.ae-e"]); // flapped: not for the final contrast
+    expect(englishCandidates(say("a bad dream")).map((c) => c.contrast)).toEqual(["en.ae-e", "en.final-voicing"]);
+  });
+  test("heard", () => {
+    expect(englishHeard("ship", "Ship.")).toBe(true);
+    expect(englishHeard("ship", "Sheep.")).toBe(false);
+    expect(englishHeard("write", "Right.")).toBe(true);
+  });
+});
+
+/** `n` speakers of each sex who say `words` words on each side. */
+function voices(n: number, words: number, sides: readonly string[] = ["s", "ss"]): Paired[] {
+  const out: Paired[] = [];
+  for (const sex of ["f", "m"] as Sex[]) {
+    for (let s = 0; s < n; s++) {
+      for (const category of sides) {
+        for (let w = 0; w < words; w++) {
+          const word = `${category}${w}`;
+          out.push({ id: `${sex}${s}${word}`, contrast: "ko.s-ss", category, utterance: `${sex}${s}${w}`, speaker: `${sex}${s}`, sex, word, from: 0, to: 1, at: 0, frame: "x", whole: word, needsPause: false, foil: { word: "y", category: "other", level: "near" } });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+describe("speakers, held-out part, gate", () => {
+  const opts = { women: 4, men: 4, perCell: 4, perWord: 4, level: true };
+
+  test("as many women as men, both sides from every speaker, many words, and the same choice every time", () => {
+    const pool = voices(9, 20);
+    const chosen = balance(pool, opts);
+    const t = tally("ko.s-ss", chosen);
+    expect([t.speakers, t.women, t.men, t.clips]).toEqual([8, 4, 4, 64]);
+    expect(t.items).toBeGreaterThanOrEqual(24);
+    for (const s of new Set(chosen.map((c) => c.speaker))) expect(new Set(chosen.filter((c) => c.speaker === s).map((c) => c.category)).size).toBe(2);
+    expect(balance([...pool].reverse(), opts).map((c) => c.id).sort()).toEqual(chosen.map((c) => c.id).sort());
+    expect(gateProblems(t, chosen)).toEqual([]);
+  });
+
+  test("a speaker who says one side only is not used, and a rich side is cut to the poor one", () => {
+    const women = voices(1, 8, ["s"]).filter((c) => c.sex === "f");
+    const pool = [...women, ...voices(1, 1, ["ss"]).filter((c) => c.sex === "f"), ...voices(1, 8, ["s"]).filter((c) => c.sex === "m")];
+    const chosen = balance(pool, opts);
+    expect(chosen.some((c) => c.sex === "m")).toBe(false);
+    expect([chosen.filter((c) => c.category === "s").length, chosen.filter((c) => c.category === "ss").length]).toEqual([2, 1]);
+  });
+
+  test("held out: one woman, one man, a fifth of the words of each side; training keeps the rest", () => {
+    const chosen = balance(voices(5, 20), opts);
+    const held = holdOut(chosen);
+    expect(held.speakers.map((s) => s[0]).sort()).toEqual(["f", "m"]);
+    for (const k of ["s", "ss"]) {
+      const words = new Set(chosen.filter((c) => c.category === k).map((c) => c.word));
+      expect(held.words.filter((w) => words.has(w)).length).toBe(Math.ceil(words.size * 0.2));
+    }
+    expect(holdOut(chosen)).toEqual(held);
+    expect(holdOut(voices(1, 1))).toEqual({ speakers: [], words: [] }); // nothing to spare
+  });
+
+  test("the gate names what is missing", () => {
+    const few = voices(2, 3);
+    expect(gateProblems(tally("ko.s-ss", few), few)).toEqual(["6 items, 24 needed", "4 speakers, 6 needed"]);
+  });
+
+  test("candidates without a partner on another side are dropped", () => {
+    expect(withFoils(koreanCandidates(say("살이")))).toEqual([]);
+    const both = withFoils([...koreanCandidates(say("살이")), ...koreanCandidates(say("쌀이", { id: "u2" }))]);
+    expect(both.map((c) => [c.word, c.foil.word, c.foil.level])).toEqual([["살이", "쌀이", "minimal"], ["쌀이", "살이", "minimal"]]);
+  });
+});
+
+describe("the stop rule", () => {
+  const r = (passed: number, attempted: number) => ({ passed, attempted });
+  test("words while at least half pass; then whole utterances; then synthetic voices", () => {
+    expect(stopRule(r(50, 100), null).use).toBe("words");
+    expect(stopRule(r(49, 100), null).use).toBe("undecided");
+    expect(stopRule(r(49, 100), r(60, 100)).use).toBe("utterances");
+    expect(stopRule(r(49, 100), r(49, 100)).use).toBe("synthetic");
+    expect(stopRule(r(10, 100), r(0, 0)).use).toBe("synthetic");
+    expect(stopRule(r(0, 0), null).use).toBe("undecided"); // nothing measured is no result
+  });
+  test("go: three contrasts in ko, two in zh, no number for the others", () => {
+    expect([goDecision("ko", 3), goDecision("ko", 2), goDecision("zh", 2), goDecision("en", 4)]).toEqual([true, false, true, null]);
+  });
+});
+
+describe("times and cuts", () => {
+  const words = [{ text: "나무", start: 0.1, end: 0.5 }, { text: "살이", start: 0.6, end: 1.0 }, { text: "있다.", start: 1.1, end: 1.5 }];
+  const text = unitsOf("나무 살이 있다", "characters");
+
+  test("the span of a word; a word that is joined to its neighbour or not heard has none", () => {
+    expect(spanTimes(text, words, 2, 4, "characters")).toEqual({ start: 0.6, end: 1.0, previousEnd: 0.5, nextStart: 1.1 });
+    expect(spanTimes(text, [{ text: "나무살이", start: 0, end: 1 }, words[2]!], 2, 4, "characters")).toEqual({ problem: "the recogniser joined the word to its neighbour" });
+    expect(spanTimes(text, [words[0]!, { ...words[1]!, text: "쌀이" }, words[2]!], 2, 4, "characters")).toEqual({ problem: "the recogniser did not hear the word in the sentence" });
+  });
+
+  test("alignment survives an extra word", () => {
+    expect(alignUnits([..."abcd"], [..."abxcd"])).toEqual([0, 1, 3, 4]);
+    expect(spanHeard([..."abcd"], [..."abxcd"], 2, 4)).toBe(true);
+    expect(spanHeard([..."abcd"], [..."abxcd"], 1, 3)).toBe(false);
+  });
+
+  // 10 ms frames: silence, a word, silence, a word that touches the next one at a dip.
+  const db = [...Array(30).fill(-80), ...Array(40).fill(-20), ...Array(30).fill(-80), ...Array(30).fill(-22), ...Array(3).fill(-45), ...Array(30).fill(-20), ...Array(20).fill(-80)];
+
+  test("an edge in a pause keeps a margin; an edge between two words goes to the dip", () => {
+    const first = cutWindow({ start: 0.33, end: 0.72 }, levelsOf(db));
+    if ("problem" in first) throw new Error(first.problem);
+    expect(first.start).toBeCloseTo(0.23, 1);
+    expect(first.end).toBeCloseTo(0.77, 1);
+    expect(first.pauseBeforeSec).toBeGreaterThanOrEqual(0.2);
+    const second = cutWindow({ start: 1.0, end: 1.28 }, levelsOf(db));
+    if ("problem" in second) throw new Error(second.problem);
+    expect(second.end).toBeCloseTo(1.31, 1);
+    expect(second.pauseAfterSec).toBeLessThan(0.2);
+  });
+
+  test("an edge inside a sound is refused", () => {
+    expect(cutWindow({ start: 1.45, end: 1.7 }, levelsOf(db))).toEqual({ problem: "the start cuts through a sound" });
+  });
+
+  test("frame levels", () => {
+    const l = frameLevels(Float32Array.from({ length: 1600 }, (_, i) => (i < 800 ? 0 : 0.5)), 16000);
+    expect(l.length).toBe(10);
+    expect(l[0]!).toBeLessThan(-90);
+    expect(l[9]!).toBeCloseTo(-6.02, 1);
+  });
+});
+
+describe("corpora: licences, pins, privacy", () => {
+  test("every candidate carries an allowlisted licence and quotes its source page", () => {
+    for (const c of CORPORA) {
+      expect(ALLOWED_LICENSES, c.id).toContain(c.licence);
+      expect(c.pageQuote, c.id).toMatch(/^License: /);
+      expect(c.page, c.id).toMatch(/^https:\/\/www\.openslr\.org\/\d+\/$/);
+      for (const a of c.archives) expect(archiveUrls(a).every((u) => u.startsWith("https://")), a.name).toBe(true);
+    }
+    expect(CORPORA.some((c) => c.lang === "ja" || /common ?voice/i.test(c.name))).toBe(false);
+  });
+
+  test("a committed pin is a full hash and says where it was computed", () => {
+    for (const a of CORPORA.flatMap((c) => c.archives)) {
+      if (a.pin === null) continue;
+      expect(a.pin.sha256, a.name).toMatch(/^[0-9a-f]{64}$/);
+      expect(a.pin.bytes, a.name).toBeGreaterThan(1_000_000);
+      expect(a.pin.from.length, a.name).toBeGreaterThan(10);
+    }
+  });
+
+  const corpus = (over: Partial<Corpus>): Corpus => ({ ...CORPORA[0]!, archives: [{ name: "a.tgz", url: "https://x/a.tgz", pin: null }], ...over });
+  const pin = { bytes: 5, sha256: "a".repeat(64), lastModified: "", from: "probe run 1" };
+
+  test("extract refuses without a pin, with a broken pin, and for a corpus without a reader; probe does not", () => {
+    const run = (mode: string, c: Corpus) => resolveRun({ lang: "ko", mode, corpus: "" }, [c]);
+    const archive = (p: typeof pin | null) => ({ archives: [{ name: "a", url: "https://x", pin: p }] });
+    expect(run("probe", corpus({}))).toHaveProperty("corpus");
+    expect(JSON.stringify(run("extract", corpus({})))).toContain("has no pin");
+    expect(JSON.stringify(run("extract", corpus(archive({ ...pin, sha256: "TODO" }))))).toContain("64 hex");
+    expect(JSON.stringify(run("extract", corpus({ reader: null, ...archive(pin) })))).toContain("only be probed");
+    expect(run("extract", corpus(archive(pin)))).toHaveProperty("corpus");
+    expect(resolveRun({ lang: "ja", mode: "probe", corpus: "" })).toHaveProperty("problems");
+    expect(resolveRun({ lang: "ko", mode: "probe", corpus: "aishell-3" })).toHaveProperty("problems");
+  });
+
+  test("Zeroth: the name in AUDIO_INFO and the speaker id never reach a sentence", () => {
+    const out = readCorpus("zeroth", [
+      { archive: "z", member: "AUDIO_INFO", text: "SPEAKERID|NAME|SEX|SCRIPTID|DATASET\n901|InventedName|f|003|train_data_01\n902|OtherName|m|003|train_data_01\n" },
+      { archive: "z", member: "train_data_01/003/901/901_003.trans.txt", text: "901_003_0001 나무가 있다\n" },
+      { archive: "z", member: "train_data_01/003/902/902_003.trans.txt", text: "902_003_0001 나무가 있다\n903_003_0001 모르는 사람\n" },
+    ]);
+    expect(out.map((u) => u.text)).toEqual(["나무가 있다", "나무가 있다"]); // 903 is in no speaker list: dropped
+    expect(out.map((u) => u.speaker).sort()).toEqual(["v001", "v002"]);
+    expect(out.map((u) => u.sex).sort()).toEqual(["f", "m"]);
+    expect(out[0]!.member).toMatch(/^train_data_01\/003\/90[12]\/90[12]_003_0001\.flac$/);
+    expect(JSON.stringify(out.map((u) => ({ ...u, member: "" })))).not.toMatch(/Name|90[12]/);
+  });
+
+  test("AISHELL-3: hanzi with the pinyin as said, accent kept, minors left out", () => {
+    const out = readCorpus("aishell3", [
+      { archive: "a", member: "spk-info.txt", text: "# voice-file name; age group; gender; accent\nSSB9001\tB\tfemale\tnorth\nSSB9002\tA\tmale\tnorth\n" },
+      { archive: "a", member: "train/content.txt", text: "SSB90010001.wav\t可 ke2 以 yi3\nSSB90020001.wav\t可 ke2 以 yi3\n" },
+    ]);
+    expect(out.length).toBe(1);
+    expect(out[0]).toMatchObject({ sex: "f", accent: "north", text: "可以", units: [{ text: "可", pinyin: "ke2" }, { text: "以", pinyin: "yi3" }], member: "train/wav/SSB9001/SSB90010001.wav" });
+  });
+
+  test("LibriSpeech: sex from SPEAKERS.TXT, the reader's name dropped", () => {
+    const out = readCorpus("librispeech", [
+      { archive: "l", member: "LibriSpeech/SPEAKERS.TXT", text: ";ID |SEX| SUBSET |MINUTES| NAME\n9001 | F | dev-clean | 8.1 | Invented Reader\n" },
+      { archive: "l", member: "LibriSpeech/dev-clean/9001/11/9001-11.trans.txt", text: "9001-11-0000 A SHEEP\n" },
+    ]);
+    expect(out).toEqual([{ id: "u000001", speaker: "v001", sex: "f", text: "A SHEEP", archive: "l", member: "LibriSpeech/dev-clean/9001/11/9001-11-0000.flac" }]);
+  });
+
+  test("the probe shows licence files and shapes, never a speaker list or an id", () => {
+    expect(["a/README", "ReadMe.txt", "LICENSE.TXT", "COPYING"].every(isLicenceFile)).toBe(true);
+    expect(["AUDIO_INFO", "LibriSpeech/SPEAKERS.TXT", "spk-info.txt"].some(isLicenceFile)).toBe(false);
+    expect(memberShapes(["x/901/901_1.flac", "x/902/902_7.flac", "README"])).toEqual([{ shape: "x/#/#_#.flac", count: 2 }, { shape: "README", count: 1 }]);
+    expect(licenceLines(pageText("<p>License: CC BY 4.0</p>\n<script>var license</script>\n<p>Other</p>"))).toEqual(["License: CC BY 4.0"]);
+    expect(publishedMd5(`${"a".repeat(32)}  dev.tar.gz\n${"b".repeat(32)}  test.tar.gz\n`, "test.tar.gz")).toBe("b".repeat(32));
+  });
+});
+
+describe("Korean coverage", () => {
+  const measure = koreanCoverage({ surfaces: ["나무", "사람", "있다"], verbLemmas: ["있다"], forms: ["있어요"] });
+  test("strict counts words made only of course forms and particles; upper also accepts any ending", () => {
+    expect(measure("나무가 있어요")).toMatchObject({ byToken: 1, strict: 1, upper: 1 });
+    expect(measure("나무가 있겠다")).toMatchObject({ strict: 0.5, upper: 1 });
+    expect(measure("정부가 발표했다")).toMatchObject({ strict: 0, upper: 0 });
+  });
+  test("summary", () => {
+    const s = summariseCoverage([measure("나무가 있어요"), measure("정부가 발표했다")]);
+    expect([s.sentences, s.atLeast.strict["0.95"], s.best.upper]).toEqual([2, 1, 1]);
+  });
+});
+
+describe("the workflow", () => {
+  type Step = { name?: string; run?: string; uses?: string; if?: string; with?: Record<string, string> };
+  const wf = Bun.YAML.parse(readFileSync(join(import.meta.dir, "../../.github/workflows/human-speech-source.yml"), "utf8")) as {
+    on: { workflow_dispatch: { inputs: Record<string, { options?: string[] }> } };
+    permissions: Record<string, string>;
+    jobs: Record<string, { steps: Step[] }>;
+  };
+  const steps = Object.values(wf.jobs).flatMap((j) => j.steps);
+
+  test("dispatch only, cannot write to the repository, offers exactly the languages there is a corpus for", () => {
+    expect(Object.keys(wf.on)).toEqual(["workflow_dispatch"]);
+    expect(wf.permissions).toEqual({ contents: "read" });
+    expect(wf.on.workflow_dispatch.inputs.language!.options!.slice().sort()).toEqual([...new Set(CORPORA.map((c) => c.lang))].sort());
+  });
+
+  test("the pin is checked before the first download, and the file before anything is extracted", () => {
+    const at = (needle: string) => steps.findIndex((s) => (s.run ?? "").includes(needle));
+    expect(at("ear-source.ts resolve")).toBeGreaterThan(0);
+    expect(at("ear-source.ts resolve")).toBeLessThan(at("scripts/ci/ear-download.sh"));
+    expect(at("scripts/ci/ear-download.sh")).toBeLessThan(at("ear-source.ts verify"));
+    expect(at("ear-source.ts verify")).toBeLessThan(at("ear-source.ts index"));
+  });
+
+  test("the downloader fetches through fetch.sh only", () => {
+    const sh = readFileSync(join(import.meta.dir, "../ci/ear-download.sh"), "utf8");
+    expect(sh).toContain('bash "$here/fetch.sh"');
+    expect(sh).not.toMatch(/\b(curl|wget)\b/);
+  });
+
+  test("the recordings, the index and the speaker lists are never uploaded", () => {
+    const uploads = steps.filter((s) => (s.uses ?? "").startsWith("actions/upload-artifact")).map((s) => s.with!.path!);
+    expect(uploads).toEqual(["${{ env.OUT }}", "${{ env.OUT }}"]);
+  });
+});
+
+test("every contrast belongs to a language with a corpus reader", () => {
+  for (const c of CONTRASTS) expect(CORPORA.some((k) => k.lang === c.lang && k.reader !== null), c.id).toBe(true);
+});

@@ -1,0 +1,133 @@
+/**
+ * Mandarin contrast words (P5g session A), from hanzi with the pinyin the corpus wrote for each syllable. AISHELL-3
+ * writes tones as SAID (可以 ke2 yi3, 一个 yi2 ge4), so a syllable whose said tone differs from the dictionary tone has
+ * gone through sandhi: the learner would hear one tone and read another. Such a syllable is never a target.
+ *
+ * Kept out besides:
+ *  - a third tone directly before a third tone, whatever the label says (said as a second tone);
+ *  - 一 不 (their own sandhi) and 七 八 (optional before a fourth tone) as the target;
+ *  - a second tone in the middle of three syllables after a first or second tone (rises less, near a first tone);
+ *  - neutral tones, erhua syllables and polyphones the corpus read in another way than the course;
+ *  - for zh ch sh / z c s, speakers the corpus does not label "north": many southern speakers merge the two series, and
+ *    a recogniser with a language model cannot tell.
+ * A third tone before another tone is said low without the rise; `context` of that is part of being a third tone, so it
+ * stays, and the report counts how many targets are of each kind.
+ */
+
+import type { Candidate, ContrastId, Utterance } from "./types";
+
+export type Syllable = { base: string; tone: number };
+
+/** "zhong1" → zhong, 1; 5 and 0 are the neutral tone (0). Null for erhua ("dianr3") and anything that is not pinyin. */
+export function parseNumbered(p: string): Syllable | null {
+  const m = /^([a-zü:]+)([0-5])$/u.exec(p.trim().toLowerCase().replace(/u:/g, "v").replace(/ü/g, "v"));
+  if (!m) return null;
+  const base = m[1]!;
+  if (base.length > 1 && base.endsWith("r") && base !== "er") return null;
+  const tone = Number(m[2]);
+  return { base, tone: tone === 5 ? 0 : tone };
+}
+
+/** The course's words: surface → citation syllables. Only words of 2–4 hanzi with a full reading. */
+export type MandarinWords = ReadonlyMap<string, readonly Syllable[]>;
+
+const NO_TARGET = new Set([..."一不七八"]);
+const SERIES: readonly (readonly [string, string, string])[] = [["zh", "Z", "retroflex"], ["ch", "C", "retroflex"], ["sh", "S", "retroflex"], ["z", "Z", "dental"], ["c", "C", "dental"], ["s", "S", "dental"]];
+
+/** Splits a syllable that starts with one of zh ch sh z c s: its series and its final. */
+export function sibilant(base: string): { place: string; category: string; final: string } | null {
+  for (const [initial, place, category] of SERIES) if (base.startsWith(initial)) return { place, category, final: base.slice(initial.length) };
+  return null;
+}
+
+/**
+ * The course words of a sentence, each at a place where no other course word overlaps its edges (发展中国家: neither
+ * 中国 nor 国家). A longer word hides the shorter ones inside it.
+ */
+export function wordsIn(units: readonly { text: string }[], words: MandarinWords): { from: number; to: number; word: string }[] {
+  const found: { from: number; to: number; word: string }[] = [];
+  for (let i = 0; i < units.length; i++) {
+    let surface = "";
+    for (let j = i; j < units.length && j - i < 4; j++) {
+      if ([...units[j]!.text].length !== 1) break; // an erhua unit
+      surface += units[j]!.text;
+      if (words.has(surface)) found.push({ from: i, to: j + 1, word: surface });
+    }
+  }
+  return found.filter((a) => !found.some((b) => b !== a && b.from < a.to && a.from < b.to));
+}
+
+export function mandarinCandidates(u: Utterance, words: MandarinWords): Candidate[] {
+  const units = u.units ?? [];
+  const said = units.map((x) => parseNumbered(x.pinyin));
+  const out: Candidate[] = [];
+  for (const w of wordsIn(units, words)) {
+    const citation = words.get(w.word)!;
+    const heard = said.slice(w.from, w.to);
+    if (w.to - w.from !== 2 || citation.length !== 2 || heard.some((s) => s === null)) continue;
+    const syl = heard as Syllable[];
+    if (syl.some((s, k) => s.base !== citation[k]!.base)) continue;
+    const pinyin = syl.map((s) => `${s.base}${s.tone}`).join(" ");
+    const add = (contrast: ContrastId, category: string, at: number, frame: string, whole: string) =>
+      out.push({
+        id: `${contrast}|${u.id}|${w.from + at}`, contrast, category, utterance: u.id, speaker: u.speaker, sex: u.sex, word: w.word, said: pinyin,
+        from: w.from, to: w.to, at, frame, whole, needsPause: false,
+      });
+    for (let at = 0; at < 2; at++) {
+      const s = syl[at]!;
+      const abs = w.from + at;
+      if (NO_TARGET.has(units[abs]!.text) || s.tone === 0 || s.tone !== citation[at]!.tone) continue;
+      const next = said[abs + 1] ?? null;
+      const before = said[abs - 1] ?? null;
+      const other = syl[1 - at]!;
+      const frame = `${s.base}·${at}`;
+      const whole = `${frame}+${other.base}${other.tone}`;
+      if (s.tone === 2 || s.tone === 3) {
+        // The label may miss sandhi across words: a third tone before a syllable that is a third tone, as said or rising from one.
+        const nextIsThird = next !== null && (next.tone === 3 || (at === 0 && citation[1]!.tone === 3));
+        const flattened = s.tone === 2 && next !== null && before !== null && (before.tone === 1 || before.tone === 2);
+        if (!(s.tone === 3 && nextIsThird) && !flattened) add("zh.tone-2-3", `tone${s.tone}`, at, frame, whole);
+      } else add("zh.tone-1-4", `tone${s.tone}`, at, frame, whole);
+      if (at === 0 && u.accent === "north") {
+        const sib = sibilant(s.base);
+        if (sib) add("zh.retroflex-dental", sib.category, at, `${sib.place}·${sib.final}${s.tone}`, `${sib.place}·${sib.final}${s.tone}+${other.base}${other.tone}`);
+      }
+    }
+  }
+  return out;
+}
+
+/** hanzi → every reading a corpus or a lexicon gives it ("hao3"): the small pronunciation lookup of the ASR check. */
+export type HanziReadings = ReadonlyMap<string, ReadonlySet<string>>;
+
+export function collectReadings(sentences: Iterable<readonly { text: string; pinyin: string }[]>, words: MandarinWords): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  const add = (ch: string, s: Syllable) => {
+    const set = out.get(ch) ?? new Set<string>();
+    set.add(`${s.base}${s.tone}`);
+    out.set(ch, set);
+  };
+  for (const units of sentences) {
+    for (const x of units) {
+      const s = parseNumbered(x.pinyin);
+      if (s !== null && [...x.text].length === 1) add(x.text, s);
+    }
+  }
+  for (const [surface, syl] of words) [...surface].forEach((ch, k) => syl[k] && add(ch, syl[k]!));
+  return out;
+}
+
+/**
+ * Does the recogniser's hanzi say the target word? Homophones count (it cannot know the sentence): every syllable must
+ * have a reading with the target's base, and the syllable that carries the contrast must have the target's exact reading.
+ */
+export function mandarinHeard(target: { said: string; at: number }, heard: string, readings: HanziReadings): boolean {
+  const want = target.said.split(" ");
+  const got = [...heard].filter((c) => /\p{Script=Han}/u.test(c));
+  if (got.length !== want.length || [...heard].some((c) => /[\p{L}\p{N}]/u.test(c) && !/\p{Script=Han}/u.test(c))) return false;
+  return want.every((w, i) => {
+    const r = readings.get(got[i]!);
+    if (r === undefined) return false;
+    return i === target.at ? r.has(w) : [...r].some((x) => x.slice(0, -1) === w.slice(0, -1));
+  });
+}
