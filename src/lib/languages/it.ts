@@ -73,9 +73,9 @@ const NEGATION: NegationRules = {
 };
 
 const REPAIR: RepairPhrases = {
-  again: ["Ancora una volta", "Un'altra volta", "Ripeta", "Ripeti", "Può ripetere", "Puoi ripetere", "Lo può ripetere", "Lo puoi ripetere", "Come ha detto"],
-  simpler: ["Piano", "Più piano", "Lentamente", "Più lentamente", "Parli piano", "Parli più piano", "Parla più piano", "Può parlare più piano", "Puoi parlare più piano", "Può parlare più lentamente", "Puoi parlare più lentamente", "Non capisco", "Non ho capito"],
-  polite: ["per favore", "scusi", "scusa", "mi scusi", "mi dispiace"],
+  again: ["Ancora una volta", "Ripeta", "Ripeti", "Può ripetere", "Puoi ripetere", "Lo può ripetere", "Lo puoi ripetere", "Come ha detto", "Può ripeterlo", "Me lo può ripetere", "Potrebbe ripetere", "Come", "Cosa ha detto"],
+  simpler: ["Piano", "Più piano", "Lentamente", "Più lentamente", "Parli piano", "Parli più piano", "Parla più piano", "Può parlare più piano", "Puoi parlare più piano", "Può parlare più lentamente", "Puoi parlare più lentamente", "Non capisco", "Non ho capito", "Non capisco bene", "Non La capisco", "Non ti capisco", "Non ho capito bene", "Non ho capito niente", "Parla piano", "Può parlare piano", "Parli lentamente", "Un po' più piano"],
+  polite: ["per favore", "scusi", "scusa", "mi scusi", "mi dispiace", "per piacere", "per cortesia", "scusami"],
 };
 
 export const it: LanguageRules = latinRules(

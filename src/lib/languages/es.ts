@@ -96,8 +96,8 @@ const NEGATION: NegationRules = {
 };
 
 const REPAIR: RepairPhrases = {
-  again: ["Otra vez", "Una vez más", "Repita", "Repite", "Repítalo", "¿Puede repetir?", "¿Puedes repetir?", "¿Puede repetirlo?", "¿Puedes repetirlo?", "¿Lo puede repetir?", "¿Lo puedes repetir?", "¿Cómo dice?"],
-  simpler: ["Despacio", "Más despacio", "Más lento", "Hable más despacio", "Habla más despacio", "¿Puede hablar más despacio?", "¿Puedes hablar más despacio?", "No entiendo", "No lo entiendo", "No comprendo", "No entendí", "No he entendido"],
+  again: ["Otra vez", "Una vez más", "Repita", "Repite", "Repítalo", "¿Puede repetir?", "¿Puedes repetir?", "¿Puede repetirlo?", "¿Puedes repetirlo?", "¿Lo puede repetir?", "¿Lo puedes repetir?", "¿Cómo dice?", "¿Cómo?", "¿Me lo puede repetir?", "¿Me lo puedes repetir?", "¿Me lo repite?", "¿Podría repetir?", "¿Podría repetirlo?", "¿Cómo dices?", "¿Qué ha dicho?", "¿Puede decirlo otra vez?"],
+  simpler: ["Despacio", "Más despacio", "Más lento", "Hable más despacio", "Habla más despacio", "¿Puede hablar más despacio?", "¿Puedes hablar más despacio?", "No entiendo", "No lo entiendo", "No comprendo", "No entendí", "No he entendido", "No le entiendo", "No te entiendo", "No lo he entendido", "No entiendo nada", "No entiendo bien", "Un poco más despacio", "¿Puede hablar más lento?", "Habla más lento"],
   polite: ["por favor", "perdón", "perdone", "perdona", "disculpe", "disculpa", "lo siento"],
 };
 

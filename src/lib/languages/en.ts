@@ -395,9 +395,9 @@ const NEGATION: NegationRules = {
 };
 
 const REPAIR: RepairPhrases = {
-  again: ["Again", "Once more", "One more time", "Repeat", "Repeat that", "Say that again", "Say it again", "Can you say that again", "Could you say that again", "Can you repeat", "Can you repeat that", "Could you repeat that", "Can you please repeat that", "Could you please repeat that"],
-  simpler: ["Slowly", "More slowly", "Slower", "Speak slowly", "Speak more slowly", "Can you speak slowly", "Can you speak more slowly", "Could you speak more slowly", "Can you speak slower", "I don't understand", "I do not understand", "I didn't understand", "I did not understand"],
-  polite: ["please", "sorry", "I'm sorry", "I am sorry", "excuse me"],
+  again: ["Again", "Once more", "One more time", "Repeat", "Repeat that", "Say that again", "Say it again", "Can you say that again", "Could you say that again", "Can you repeat", "Can you repeat that", "Could you repeat that", "Can you please repeat that", "Could you please repeat that", "Can you repeat it", "Could you repeat", "Can you say it again", "Could you say it again", "Can you please say that again", "I didn't hear you", "I didn't catch that", "I can't hear you", "Pardon"],
+  simpler: ["Slowly", "More slowly", "Slower", "Speak slowly", "Speak more slowly", "Can you speak slowly", "Can you speak more slowly", "Could you speak more slowly", "Can you speak slower", "I don't understand", "I do not understand", "I didn't understand", "I did not understand", "What does that mean", "I don't understand you", "Could you speak slowly", "Could you please speak more slowly"],
+  polite: ["please", "sorry", "I'm sorry", "I am sorry", "excuse me", "pardon me"],
 };
 
 export const en: LanguageRules = latinRules(

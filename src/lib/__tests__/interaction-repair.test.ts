@@ -104,6 +104,19 @@ test("a request with something else in it is an answer like any other, and the r
   expect(spokenRepair({ support: { allowRepeat: false, allowRephrase: false } }, node, "Can you say that again?", rules)).toBeNull();
 });
 
+test("as recognizers write it, and what only looks like a request", () => {
+  const first = (lang: string) => {
+    const s = scenariosOf(lang)[0]!;
+    return (said: string) => spokenRepair(s, learnerNodes(s)[0]!, said, languageRulesForCourse(`${lang}-vi`));
+  };
+  expect(first("ja")("すいません、分かりません。")).toBe("simpler");
+  expect(first("ko")("죄송해요 잘 못 들었어요")).toBe("again");
+  // Another time; I am not sure; does it hurt your ears?
+  expect(first("it")("Mi dispiace, un'altra volta")).toBeNull();
+  expect(first("ko")("잘 모르겠어요")).toBeNull();
+  expect(first("ja")("聞こえません")).toBeNull();
+});
+
 test("the false passes found in review are requests now", async () => {
   const cases = [
     ["en", "I don't understand"], ["ja", "もう一度お願いします"], ["de", "Noch einmal bitte"], ["it", "Non capisco"],
