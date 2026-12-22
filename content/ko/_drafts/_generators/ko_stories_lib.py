@@ -312,6 +312,25 @@ def banmal_ending(word):
     return "other"
 # Honorific / suppletive forms of the course (ko_text SUPPLETIVE) and the auxiliaries' own lexemes.
 SUPPLETIVE = {"드세요": "먹다", "드셨어요": "먹다", "드십시오": "먹다", "계세요": "있다", "계셨어요": "있다", "계십니다": "있다", "주무세요": "자다"}
+
+# --- Review pass 1 (stories 1-23): words the lexicon has no entry for, declared here one by one. ---
+# Grammar words: the demonstrative of a person in sight (이분 and 그분 are lexemes, 저분 is not) and the loanword 카페
+# (Koreans do not meet in a "커피 가게"). Neither has a word sheet; the Vietnamese line carries the meaning.
+FUNCTION += ["저분", "카페"]
+INDEX.nouns |= {"저분", "카페"}
+NAMES |= {"사당역", "꾸엉아"}  # the real transfer station of lines 2 and 4; a sister calling her brother
+INDEX.nouns |= NAMES
+# Solid forms of a lexicon word that the conjugator does not build: {form: (surface of the word it shows, kind)}.
+SOLID = {"잘했어요": ("하다", "haeyo"), "잘됐네요": ("되다", "haeyo"), "계셔": ("있다", "aeo"),
+         "괜찮아졌어요": ("괜찮다", "haeyo"), "좋아졌어요": ("좋다", "haeyo"), "조용해졌어요": ("조용하다", "haeyo"),
+         "사람일까요": ("사람", "haeyo"), "형이네요": ("형", "haeyo"), "조금씩": ("조금", "adverb")}
+for _f, (_s, _k) in SOLID.items():
+    INDEX.forms.setdefault(_f, (_s, _k))
+    FORMS.setdefault(_f, [BY_SURFACE[_s][0]])
+# Nouns built on a lexicon noun (they take particles): the plural of people, the ceremony, the title without 님.
+for _f, _s in {"친구들": "친구", "결혼식": "결혼", "반장": "반장님"}.items():
+    INDEX.nouns.add(_f)
+    BY_SURFACE.setdefault(_f, [BY_SURFACE[_s][0]])
 COPULAS = sorted(COPULA, key=len, reverse=True)
 PARTS = sorted((p for p in PARTICLES if p != "요"), key=len, reverse=True)
 
@@ -504,6 +523,10 @@ def story(sid, band, title, blurb, new, sentences, questions):
                 want = ("name", None) if f == "name" else ("function", None) if f == "function" else ("lexeme", _slug_id(f))
             else:
                 want = intended(w)
+                # 씨 after a name is taught in the first micro-story and by the family-address card; its syllabus place
+                # is the second half of A1, so an A1-1 story that does not declare it treats it as grammar.
+                if want == ("lexeme", "ko:w:ssi") and "씨" not in new and band_rank(band) < band_rank(STORY_BANDS["ko:w:ssi"]):
+                    want = ("function", None)
             if want is None:
                 problems.append(f"#{n}: {w!r} is no lexeme surface, form, or noun with its particles (or two lexemes claim it: write {w}=slug)")
             else:
