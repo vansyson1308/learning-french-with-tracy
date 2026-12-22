@@ -94,8 +94,8 @@
 {"id": "pt.scenario.cap_telefone/l1", "say": "Tô livre amanhã", "expect": "free"}
 {"id": "pt.scenario.cap_telefone/l1", "say": "Amanhã não estou disponível", "expect": "no match"}
 {"id": "pt.scenario.cap_telefone/l1", "say": "Tô ocupada amanhã, tenho que trabalhar", "expect": "no match"}
-{"id": "pt-vi:u2-l1-e9", "key": "Eu como um ovo.", "say": "Estou comendo um ovo neste momento", "expect": true}
-{"id": "pt-vi:u2-l1-e9", "key": "Eu como um ovo.", "say": "Agora tô comendo um ovo", "expect": true}
+{"id": "pt-vi:u2-l1-e9", "key": "Eu como um ovo.", "say": "Estou comendo um ovo neste momento", "expect": false}
+{"id": "pt-vi:u2-l1-e9", "key": "Eu como um ovo.", "say": "Agora tô comendo um ovo", "expect": false}
 {"id": "pt-vi:u2-l1-e9", "key": "Eu como um ovo.", "say": "Neste momento neste momento eu estou comendo um ovo", "expect": false}
 {"id": "pt-vi:u2-l1-e9", "key": "Eu como um ovo.", "say": "Neste momento estou comendo um ovo no momento", "expect": false}
 {"id": "pt-vi:ub-l0-e11", "key": "Eu estou em casa.", "say": "Tô na minha casa agora", "expect": true}
