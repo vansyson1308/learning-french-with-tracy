@@ -1868,3 +1868,41 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — merge of main (P5h language bridge) into the ear lab branch: both sides' outputs, no French change of its own
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/en-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      content/reports/ear-lab.json
+- compile: new      content/reports/en/audio-recon-ear.json
+- compile: new      content/reports/ja/audio-recon-ear.json
+- compile: new      content/reports/self-trial-simulation.json
+- compile: new      content/reports/zh/audio-recon-ear.json
+- compile: new      src/content/forms/de.json
+- compile: new      src/content/forms/en.json
+- compile: new      src/content/forms/es.json
+- compile: new      src/content/forms/fr.json
+- compile: new      src/content/forms/it.json
+- compile: new      src/content/forms/ja.json
+- compile: new      src/content/forms/ko.json
+- compile: new      src/content/forms/loaders.ts
+- compile: new      src/content/forms/zh.json
+- compile: new      src/content/grammar/de.json
+- compile: new      src/content/grammar/en.json
+- compile: new      src/content/grammar/es.json
+- compile: new      src/content/grammar/fr-vi.json
+- compile: new      src/content/grammar/fr.json
+- compile: new      src/content/grammar/it.json
+- compile: new      src/content/grammar/ja.json
+- compile: new      src/content/grammar/ko.json
+- compile: new      src/content/grammar/zh.json

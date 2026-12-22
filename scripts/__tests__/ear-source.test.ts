@@ -5,8 +5,7 @@
 import { describe, expect, test } from "bun:test";
 import { createHash } from "crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
-import { createServer } from "http";
-import type { AddressInfo } from "net";
+import { createServer, type AddressInfo } from "net";
 import { tmpdir } from "os";
 import { join } from "path";
 
@@ -510,20 +509,29 @@ describe("the workflow", () => {
   });
 });
 
-/** A server that closes every connection after `step` bytes, as a mirror did during the development of this pipeline. */
+/**
+ * A server that closes every connection after `step` bytes, as a mirror did during the development of this pipeline.
+ * Plain sockets: node:http in Bun 1.3 frames the body in chunks although a content-length is set, and those bytes would
+ * land in the file.
+ */
 function dropping(data: Buffer, step: number) {
   const starts: number[] = [];
-  const server = createServer((req, res) => {
-    const from = Number(/bytes=(\d+)-/.exec(req.headers.range ?? "")?.[1] ?? 0);
-    if (req.method !== "HEAD") starts.push(from);
-    if (from >= data.length) return void res.writeHead(416).end();
-    res.writeHead(req.headers.range ? 206 : 200, { "content-length": data.length - from, ...(req.headers.range ? { "content-range": `bytes ${from}-${data.length - 1}/${data.length}` } : {}) });
-    if (req.method === "HEAD") return void res.end();
-    const to = Math.min(data.length, from + step);
-    res.write(data.subarray(from, to), () => (to < data.length ? setTimeout(() => res.destroy(), 50) : res.end()));
+  const server = createServer((socket) => {
+    socket.on("error", () => {});
+    socket.once("data", (request) => {
+      const head = request.toString("latin1");
+      const range = /^range: bytes=(\d+)-/im.exec(head);
+      const from = Number(range?.[1] ?? 0);
+      if (!head.startsWith("HEAD")) starts.push(from);
+      if (from >= data.length) return void socket.end("HTTP/1.1 416 Range Not Satisfiable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+      const status = range ? `206 Partial Content\r\nContent-Range: bytes ${from}-${data.length - 1}/${data.length}` : "200 OK";
+      socket.write(`HTTP/1.1 ${status}\r\nContent-Length: ${data.length - from}\r\nConnection: close\r\n\r\n`);
+      if (head.startsWith("HEAD")) return void socket.end();
+      socket.end(data.subarray(from, from + step));
+    });
   });
   return new Promise<{ url: string; starts: number[]; close: () => void }>((ok) =>
-    server.listen(0, "127.0.0.1", () => ok({ url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/f`, starts, close: () => { server.closeAllConnections(); server.close(); } }))
+    server.listen(0, "127.0.0.1", () => ok({ url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/f`, starts, close: () => server.close() }))
   );
 }
 
