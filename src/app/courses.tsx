@@ -1,4 +1,5 @@
-import React from "react";
+import { useLocalSearchParams } from "expo-router";
+import React, { useRef } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -16,6 +17,9 @@ export default function CoursesScreen() {
   const styles = useStyles();
   const { t, lang, languageName } = useT();
   const { activeCourseId, setActiveCourse, courses } = useProgress();
+  // courses?show=<courseId>: that card is scrolled to the top of the list. The link never switches the course by itself.
+  const { show } = useLocalSearchParams<{ show?: string }>();
+  const scroll = useRef<ScrollView>(null);
   const all = orderedCoursesFor(lang);
   // P3d/P4a: courses hidden from onboarding (standalone, retired basic packs) are listed last, under their own heading.
   const list = all.filter((c) => courseProfile(c.id).hiddenFromOnboarding !== true);
@@ -29,7 +33,7 @@ export default function CoursesScreen() {
         <View style={{ width: 44 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.body}>
+      <ScrollView ref={scroll} contentContainerStyle={styles.body}>
         <Text style={styles.subtitle}>{t("courses.subtitle")}</Text>
         {[...list, ...others].map((course, index) => {
           const prog = courses[course.id];
@@ -48,6 +52,15 @@ export default function CoursesScreen() {
             ) : null}
             <Pressable
               testID={`courses-course-${course.id}`}
+              onLayout={
+                course.id === show
+                  ? (event) => {
+                      const { y } = event.nativeEvent.layout;
+                      // After the commit that lays the list out, when the scroll view knows its content height.
+                      requestAnimationFrame(() => scroll.current?.scrollTo({ y: Math.max(0, y - 12), animated: false }));
+                    }
+                  : undefined
+              }
               onPress={() => {
                 // P3g: load the course bundle before switching, so no screen renders without it.
                 void loadCourse(course.id).then(() => {

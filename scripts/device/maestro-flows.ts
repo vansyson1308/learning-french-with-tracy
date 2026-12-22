@@ -152,12 +152,16 @@ function answerSteps(steps: readonly SessionStep[], courseId: string, unsupporte
   return lines;
 }
 
-/** Lessons run in the active course: switch through the Courses screen first. */
+/**
+ * Lessons run in the active course: switch through the Courses screen first. The link puts the card at the top of the
+ * list (courses?show=<id>): scrolling to a card far down the growing list was the API 34 flake of 2026-10-31 and
+ * 2026-11-05 (plan/reports/flakes.md). The tap on the card is still the learner's own way to switch.
+ */
 function switchCourse(courseId: string): string[] {
   return [
     `- stopApp`,
-    ...openLink("courses"),
-    ...scrollTo(`courses-course-${courseId}`),
+    ...openLink(`courses?show=${encodeURIComponent(courseId)}`),
+    ...waitId(`courses-course-${courseId}`),
     ...tapId(`courses-course-${courseId}`),
     ...waitId("learn-section-.*"),
   ];
