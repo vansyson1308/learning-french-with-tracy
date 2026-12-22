@@ -5,23 +5,23 @@ What the v1.0 candidate must meet (`plan/prompts/00-MASTER-PROMPT-v2.md`) and wh
 <!-- measured:start -->
 | Course | Lessons | A1 words | A1 claim gate | Exam track (format sources) | Stories | Audio | Review |
 |---|---|---|---|---|---|---|---|
-| fr-vi | 108 | 126 | passed | none | 16 | 3.5 MB | AI review recorded, waits for the owner |
-| es-vi | 109 | 627 | passed | es.exam.dele_a1 (recorded) | 52 | 9.5 MB | AI review done or running; beta label until the owner accepts |
-| de-vi | 108 | 690 | passed | de.exam.goethe_a1 (recorded) | 57 | 9.6 MB | AI review done or running; beta label until the owner accepts |
-| it-vi | 108 | 735 | passed | it.exam.cils_a1 (recorded) | 46 | 10.3 MB | AI review done or running; beta label until the owner accepts |
-| pt-vi | not in the app |  |  |  |  |  |  |
-| ja-vi | 108 | 726 | passed | ja.exam.jlpt_n5 (recorded) | 45 | 8.9 MB | AI review done or running; beta label until the owner accepts |
-| zh-vi | 108 | 725 | passed | zh.exam.hsk_1, zh.exam.hsk_2 (recorded) | 42 | 9.5 MB | AI review done or running; beta label until the owner accepts |
-| ko-vi | 108 | 783 | passed | ko.exam.topik_i (recorded) | 45 | device voice | AI review done or running; beta label until the owner accepts |
-| en-vi | 108 | 750 | passed | en.exam.bac2_qd1481 (recorded) | 46 | 9.1 MB | AI review done or running; beta label until the owner accepts |
+| fr-vi | 108 | 126 | passed | fr.exam.delf_a1 (recorded) | 16 | 4.8 MB | AI review recorded, waits for the owner |
+| es-vi | 109 | 627 | passed | es.exam.dele_a1 (recorded) | 52 | 9.5 MB | AI review recorded; beta label until the owner accepts |
+| de-vi | 108 | 690 | passed | de.exam.goethe_a1 (recorded) | 57 | 9.6 MB | AI review recorded; beta label until the owner accepts |
+| it-vi | 108 | 735 | passed | it.exam.cils_a1 (recorded) | 46 | 10.3 MB | AI review recorded; beta label until the owner accepts |
+| pt-vi | 108 | 864 | not passed | pt.exam.a1_brasil (recorded) | 41 | 0.5 MB | AI review recorded; beta label until the owner accepts |
+| ja-vi | 108 | 726 | passed | ja.exam.jlpt_n5 (recorded) | 45 | 8.9 MB | AI review recorded; beta label until the owner accepts |
+| zh-vi | 108 | 725 | passed | zh.exam.hsk_1, zh.exam.hsk_2 (recorded) | 42 | 9.5 MB | AI review recorded; beta label until the owner accepts |
+| ko-vi | 108 | 783 | passed | ko.exam.topik_i (recorded) | 45 | 1.8 MB | AI review recorded; beta label until the owner accepts |
+| en-vi | 108 | 750 | passed | en.exam.bac2_qd1481 (recorded) | 46 | 9.5 MB | AI review recorded; beta label until the owner accepts |
 
 | Condition | Measured | |
 |---|---|---|
-| Nine courses from Vietnamese | missing: pt-vi | **open** |
+| Nine courses from Vietnamese | 9 of 9 | ok |
 | A1 may be claimed (claim gate) | missing: pt-vi | **open** |
-| Exam track | missing: pt-vi, fr-vi | **open** |
-| Stories | missing: pt-vi | **open** |
-| Audio at most 12.0 MB a language, 88.0 MB in all | 60.8 MB | ok |
+| Exam track | 9 of 9 | ok |
+| Stories | 9 of 9 | ok |
+| Audio at most 12.0 MB a language, 88.0 MB in all | 64.3 MB | ok |
 | No open P0 or P1 in KNOWN_LIMITATIONS.md | Open P0: none. Open P1: none. | ok |
 <!-- measured:end -->
 

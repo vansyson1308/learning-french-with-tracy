@@ -36,3 +36,6 @@ One line each, newest first, at most 120 lines. The `dream` skill merges duplica
 - 2026-12-22: gates.sh has no LanguageTool step, so a new accepted answer can turn only CI red. After a change to es, de, it, pt or fr text: unzip the pinned LanguageTool in the scratchpad, start its server on 8081 and run `bun scripts/languagetool.ts --course <id> --server http://localhost:8081`.
 - 2026-12-22: read the bot review threads before `merge`: five of seven P2 findings on PRs #69–#74 were real and had gone unanswered.
 - 2026-12-22: probe every graded turn with "yes" plus a refusal, a bare yes and a bare no, in every language. 26 checkpoint turns took "はい、食べません" for an acceptance, and no reviewer of a single language had tried it.
+- 2026-12-22: probe a grammar detector with commas: "Posso, trabalho em casa" is right, and half of the wrong tags in Portuguese were such sentences. `detect.ts` is silent on them now, in every language.
+- 2026-12-22: an author's own neighbour sentences are not a review. 4,844 of them found nothing where a fresh reader's 351 found 98 wrong tags. Let another agent write the sentences.
+- 2026-12-22: when a course joins, search the features that were built without it (`grep -n "no course"`, language lists in tests): the own-text reader and the ear lab still said Portuguese was missing.
