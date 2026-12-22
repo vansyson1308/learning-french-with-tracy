@@ -50,4 +50,10 @@ Ngày 2026-12-22 · nhánh `phase-5/shadowing` (trên `phase-5/self-trial`) · p
 
 ## Gates
 
-@@gates@@
+Run on this branch on 2026-12-22, one after the other:
+
+- `scripts/cloud/gates.sh quick`: types, lint, i18n, goldens green.
+- `bun run test`: 4,054 passed, 10 skipped. `bunx jest`: 197 passed in 28 suites, 11 of them for this screen.
+- `content:check` up to date; `audio:check` passed.
+- Web export in Chromium with a fake microphone (es-vi, ja-vi): model, recording, model and own recording in turn, next sentence. This is a browser with a test tone, not a phone.
+- Not run: `gates.sh web`, the Maestro flow, a CI run, any phone.
