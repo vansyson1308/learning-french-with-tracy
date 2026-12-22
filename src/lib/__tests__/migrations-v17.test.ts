@@ -23,7 +23,7 @@ const ear: EarState = {
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v16 → v17: the ear lab", () => {
-  test("PERSIST_VERSION is 17", () => expect(PERSIST_VERSION).toBe(17));
+  test("PERSIST_VERSION is 18", () => expect(PERSIST_VERSION).toBe(18));
 
   test("an existing learner starts with none; nothing else changes", () => {
     const { ear: none, ...rest } = migrateProgress(v16(), 16, NOW);

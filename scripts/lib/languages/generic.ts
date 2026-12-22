@@ -45,6 +45,7 @@ export function articleSplitter(
   if (rules === null || rules.genderless) return (surface) => ({ article: null, rest: surface });
   const sorted = [...Object.keys(rules.gender), ...rules.neutral].sort((a, b) => b.length - a.length);
   return (surface) => {
+    if (rules.wholeSurfaces?.includes(surface)) return { article: null, rest: surface };
     for (const article of sorted) {
       const prefix = article.endsWith("'") ? article : `${article} `;
       if (surface.startsWith(prefix)) return { article, rest: surface.slice(prefix.length) };

@@ -95,7 +95,7 @@ export function answerTraining(contrast: EarContrast, state: TrainingState, tria
 /**
  * After a wrong answer the learner hears both sounds and then the clip again (E9). The other sound is the other word by
  * the same voice. Recordings of people have no such twin: another clip of that category stands in, by the same voice if
- * there is one, and a different one after each question (`turn`), so that it is the sound that repeats and not one
+ * there is one. The question number (`turn`) moves the choice on, so that it is mostly the sound that repeats and not one
  * sentence. Held-out clips are never used.
  */
 export function otherSound(contrast: EarContrast, clip: EarClip, turn: number): EarClip | undefined {

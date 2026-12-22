@@ -21,6 +21,25 @@ The first screen asks which course you want. French is the course this app is bu
 
 French, Spanish for Vietnamese speakers (`es-vi`), German for Vietnamese speakers (`de-vi`), Italian for Vietnamese speakers (`it-vi`) and English for Vietnamese speakers (`en-vi`) are the courses with the full feature set: Today sessions, listening, speaking, writing, conversations, checkpoints, the starting-point check and the A1 capstone. Both French editions have it. Your French memory is shared between them: a word you review in one edition is the same memory card in the other, and the starting-point check and checkpoint results carry over — only lesson completion and XP are counted per edition. The other courses offer the learning path, practice of mistakes and word review.
 
+### DELF A1 practice (`fr-vi` and `fr-en`)
+
+The **DELF A1 practice** card on the Practice tab follows the public format of the DELF A1 tout public (France Éducation international):
+- Listening (Compréhension de l'oral): about 20 minutes, 5 exercises; every recording plays twice;
+- Reading (Compréhension des écrits): 30 minutes, 4 exercises;
+- Writing (Production écrite): 30 minutes, a form with ten fields and a message of at least 40 words;
+- Speaking (Production orale): about 7 minutes after 10 minutes of preparation, 3 parts.
+
+It works like the DELE card: **Practise one part**, or a **timed mock** with two parallel forms. Each part carries 25 points. The format asks for at least 50 of 100 points and at least 5 in every part. Results show an **estimated readiness**.
+
+Good to know:
+- Two paper formats are in use. The app follows the one where every listening and reading answer is ticked.
+- The questions are in your language; in the real exam they are in French.
+- The course teaches 126 words, so the papers use many words beyond it. Their meaning appears after you answer.
+- The form is marked field by field, 1 point each. For the message, the app only looks for the points of the task, the greeting, the closing and the length; it cannot tell whether your French is correct. A message of fewer than 20 words earns 0, as in the real exam. A message off the subject earns almost nothing.
+- In Speaking, the app plays the examiner and looks for the words an answer needs. Each part is shared out over its turns: a turn you answer at the first try earns its share, and if the app does not understand you twice, the examiner goes on. It does not mark pronunciation or grammar. Part 2 has four word cards; the real exam has six.
+
+The practice is not issued by France Éducation international and does not predict a result; every question is original to the course.
+
 ### Spanish for Vietnamese speakers (`es-vi`) and DELE A1 practice
 
 `es-vi` teaches the Spanish of Spain to A1 — the main Latin-American words (boleto, jugo, carro…) are always accepted and shown as notes — with the same six-section structure as French; every explanation, question and piece of feedback is in Vietnamese. The older `es-en` course stays under **Other courses** in the course picker so earlier progress is kept, but it is no longer offered at first launch. While the course's Vietnamese is still being reviewed, the Learn tab shows the label **Bản beta — nội dung đang được duyệt** (beta — content under review); it disappears once the review is signed.
@@ -120,7 +139,9 @@ In French, `es-vi`, `de-vi`, `it-vi` and `en-vi`, Today also brings **new words 
 
 Below the session, **Story for today** suggests a short graded story (see *Read & listen* in section 20). It only suggests a story with at most 10 words that are new to you. Until one exists, the card says how many more words to learn first. If you looked up a word in a story although you know it well, Today asks it first from the next day on, at most three such words. Looking a word up is not counted as a mistake.
 
-**A guess before a new word.** In the courses for Vietnamese speakers, some new words look like a word you already have: through Hán-Việt in Korean, Japanese and Chinese, or through English in German, Spanish, Italian and French. Before such a word is taught, Today may show it in a sentence and ask you to guess the meaning. The card then says whether the likeness holds, is only near, or is a trap. A guess gives no points and is not remembered; the word is taught next as usual. **I don't know yet** is always a fine answer.
+**Which Portuguese?** The Portuguese course for Vietnamese speakers teaches Brazilian Portuguese, in text and in sound. Words from Portugal are shown in notes and accepted when you type them. The A1 practice in that course borrows the structure of ACESSO, but ACESSO itself is held in European Portuguese: if you plan to take it, practise with audio from Portugal as well.
+
+**A guess before a new word.** In the courses for Vietnamese speakers, some new words look like a word you already have: through Hán-Việt in Korean, Japanese and Chinese, or through English in German, Spanish, Italian, French and Portuguese. Before such a word is taught, Today may show it in a sentence and ask you to guess the meaning. The card then says whether the likeness holds, is only near, or is a trap. A guess gives no points and is not remembered; the word is taught next as usual. **I don't know yet** is always a fine answer.
 
 **A second language.** When you start another course, words you remember in the first can help. If six or more words of the new course share both origin and meaning with words you remember, Today shows **words you nearly know**: look through them and try up to six. A word you get right first time counts as known and comes back for review; the others are taught as new words. If words of the other language are due, Today also offers **Keep … warm**, a review of at most five of them; it leaves out words that mean the same as today's new words. Turn it off under Profile → **Keep the other language warm**. If you close the app in the middle of that review, it opens in the other course; switch back from the course picker.
 

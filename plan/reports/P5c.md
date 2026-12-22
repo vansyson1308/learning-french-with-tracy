@@ -43,6 +43,10 @@ A fresh reviewer found links and figures that said more than we know. Changed, e
 
 Still open: Japanese nouns of two kana inside a longer stretch of kana (ねこが), nouns missing from our lexicon that stand without an article (Spanish *compra*), Mac Roman, ISO-2022-JP, TCVN3 and VNI files.
 
+## Portuguese (added with pt-vi)
+
+The reader works in pt-vi. `pt-morph.ts` adds what the endings miss: *fáceis*, *vendedora*, *comprá-lo*, *tá*. In the course's own stories it finds over 98 % of the linked words, like the other languages.
+
 ## Gates
 
 On `fb2f8156`, in the cloud session, 2026-12-22:

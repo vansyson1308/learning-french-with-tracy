@@ -254,6 +254,23 @@ itself.
   bundled audio; the micro-stories and the other 22 use the device voice. Italian
   audio uses Kokoro voices its author grades C, and six clips await the owner's
   listening (`OWNER-FINAL-CHECKLIST.md` C1).
+- **`pt-vi` (Portuguese for Vietnamese speakers, P3d(pt)) ships unreviewed**, on the
+  same terms as `it-vi`: `allowUnreviewed: true` and `betaUntilReviewed`. No native speaker
+  has read it. In the AI-simulated review (D-10, `content/pt/REVIEW-AI.md`) an independent
+  audit found 0.7 % P0+P1 in the language and 1.7 % in the graded items, but 13 % among
+  earlier fixes. All 294 were done again and read again: 1.8 % by record, 3.1 % by entry.
+  The last corrections, and those of the stories and the A1 practice, had no second reader. The owner's acceptance `ai-review:pt-vi` is pending. What is limited:
+  - **Brazilian Portuguese is the model** in text and audio. Portugal's forms are shown in
+    notes and accepted where the engine knows them, not taught;
+  - **the A1 practice is not ACESSO**: ACESSO is held in European Portuguese, and its board
+    publishes no sample paper, so the kinds and numbers of questions are the course's own
+    (`content/pt/exam/FORMAT-SOURCES.md`). Speaking has the app as examiner, not two candidates;
+  - **graded answers**: writing is judged by its ideas, so a small slip can pass, and a rare
+    right wording may still be refused; about 7,000 reviewed answers, right and wrong, run
+    through the real graders in the tests;
+  - **audio** uses two Kokoro voices, and no person has listened to it. The first 18 stories
+    after the micro-stories have bundled audio; the others use the device voice.
+  Results are estimates aligned to CEFR, not certificates.
 - **`de-vi` (German for Vietnamese speakers, P3d(de)) ships unreviewed**, on the
   same terms as `es-vi`: `allowUnreviewed: true` and `betaUntilReviewed` in
   `content/courses/de-vi.profile.json`. The owner signs
@@ -327,6 +344,39 @@ itself.
   their points are coarse. Results are an estimated readiness, never a
   prediction of passing. Section practice draws on both mock forms, so a later
   mock may repeat questions already seen (the app says this).
+- **DELF A1 practice (`fr-vi`, `fr-en`) differs from the real exam (P5k).** The track follows the pages, the
+  candidate's manual (July 2026) and the sample papers of France Éducation
+  international, all read on 2026-12-22 (`content/fr/exam/FORMAT-SOURCES.md`).
+  It keeps the four parts, their times, 25 points each, and the rule of 50 of
+  100 in total with 5 in every part.
+  1. **Only one of the two paper formats in use is there**, the one where every
+     listening and reading answer is ticked. Which one a session uses is not
+     published.
+  2. **The questions are in Vietnamese or English**; in the exam they are in French.
+  3. **229 words of the track are beyond the 126 the course teaches.** Their
+     meaning appears after the answer. Finishing the course is not enough for
+     the format.
+  4. **The message is not marked on the five official criteria.** The app
+     looks for the points of the task, greeting, closing, length and known French words. It
+     cannot tell whether the French is correct: a text with wrong grammar keeps its points.
+     Without one point of the task, the other four earn almost nothing. A natural
+     sentence may still be refused as a point: 0 of 50 were in a blind test by another agent, 7.5 %
+     in the harder set before it. The form is compared letter by
+     letter (accents and capitals aside, a few common slips accepted), where the
+     exam forgives spelling that can be understood. As in the exam, a message of
+     fewer than 20 words earns 0. A plain list of the right words still gets its
+     points.
+  5. **Speaking is lenient and coarse.** The app looks for a few words. It refuses
+     the answers to another question that the review tried ("Je suis fatigué" as a
+     name), but not every one, and a rare name, town or job said alone may be
+     refused. It does not mark pronunciation, grammar or politeness. Each part is
+     shared out over its turns, and only a turn answered at the first try counts;
+     there are four word cards instead of six, and the role play gives no choice of subject.
+
+  The texts were written by the coding agent and checked by two AI reviews
+  (`content/fr/REVIEW-AI.md`). No native speaker has read them.
+  Every item is original. The app is not affiliated with France Éducation
+  international. Results are an estimated readiness, never a prediction of passing.
 - **Goethe A1 practice (`de-vi`) differs from the real exam in two places.** The track follows the Goethe-Institut
   Durchführungsbestimmungen (Stand 1 September 2025) and the Start Deutsch 1
   Modellsatz, both read on 2026-10-28 (`content/de/exam/FORMAT-SOURCES.md`).
@@ -464,7 +514,7 @@ itself.
 - The word links (Hán-Việt, and English for the European courses) were written and reviewed by AI only; an independent audit of 220 links found 2 with a serious error (0.9 %).
 - The app does not say that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`).
 - A "Giữ ấm" review runs in the other course. If the app is closed in the middle, it opens in that course.
-- No bridge for Portuguese until its course for Vietnamese speakers ships.
+- The 260 Portuguese links were written later, by AI; a second AI reading corrected 13 of them. No person has checked them.
 
 ## Your own texts (P5c, 2026-12-22)
 - Nothing was tried on a phone or an emulator: the system picker, the device voice, the speed on a slow phone and the reader with large text are open (`plan/OWNER-FINAL-CHECKLIST.md`).
@@ -472,7 +522,7 @@ itself.
 - The word lists are small, 777 to 1,288 words, and 126 for French. Most words of an ordinary French text are therefore "not in the app's dictionary", and the share of known words is low.
 - Verb forms come from the kaikki data; plurals and feminines come from authored lists and spelling rules, and Korean forms from rules, which read 97.8 % of the forms kaikki lists. In the course's own stories the reader finds 98 to 100 % of the words that are linked there. Those stories were written with the course's words, so a text from outside does worse. German compounds and superlatives, German nouns in -in, and most pronouns joined to a Spanish or Italian imperative or gerund count as words outside the dictionary.
 - In Japanese and Chinese, words we do not have are cut by the device's own segmenter where it has one, and otherwise character by character. The tapped piece can be shorter or longer than the real word; the learner can correct it before saving.
-- Offered in the courses with a review schedule (all `-vi` courses and `fr-en`), not in the basic packs and not in Portuguese.
+- Offered in the courses with a review schedule (all `-vi` courses and `fr-en`), not in the basic packs.
 - Words are found by their spelling, so a link can be wrong, and the reader says so. One rule of grammar helps: after an article a word is a noun (*un vino*, not a form of *venir*), and a form that is only a verb in our lexicon is taken for a word we do not have (*un bus*) or marked as unsure where a verb is still possible (*la comida*). Elsewhere a noun missing from our lexicon can still be shown as the verb form it looks like (Spanish *compra*). A form of two words shows both, and "Pick the first …" leaves such words out unless another form settles it.
 - Korean words of one syllable before a particle are matched beside the predicate they look like (입은: mouth, or worn). 오는, 사는 and 한 are read as the predicate or the determiner only.
 - Japanese written in kana alone is cut less well than text with kanji: nouns of two kana inside a longer stretch (ねこが) can be missed.
@@ -505,7 +555,7 @@ itself.
 - Japanese has none: both contrasts are about length, and the synthetic voices draw out a word said alone. The recogniser heard 11 of 48 short-vowel words and 9 of 48 words with a double consonant as the word asked.
 - English uses synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
 - A contrast with synthetic voices is offered only when a speech recogniser hears at least half of its clips as the word asked, on each side, and at least three times as many as the other word. Clips it heard as neither word stay; `content/reports/ear-lab.json` counts them. No person has listened to the synthetic clips.
-- French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
+- French, German, Spanish, Italian and Portuguese have no ear lab: the allowlisted voices are fewer than two women and two men.
 - A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The word "better" can still be wrong for about 1 in 20 learners who did not improve, per contrast; with four contrasts, for about 1 in 5 on at least one. The check a month later gives no verdict.
 - The check before training comes after the explanation, so what the explanation alone changed is not in "before and after". The checks are the same each time; the app never plays their clips in training, but a learner can remember them.
 - Korean uses 189 recordings of 12 real speakers (Zeroth-Korean, news and talk read aloud). Recognisers and an AI reader of the text checked them; no person has listened. 6 to 13 of the 18 to 24 probe questions have a voice never trained with.
@@ -526,7 +576,7 @@ itself.
 - After a tapped mistake in Japanese, Chinese and Korean the learner builds another sentence of the same rule, not the one that went wrong.
 - Rule reviews use the default schedule, also when the learner's word reviews are fitted. No evidence says that word schedules suit grammar rules.
 - The app does not say that mixed practice makes learning faster.
-- Portuguese has no rules yet.
+- The Portuguese rules came later, with the Vietnamese-Portuguese course. One other AI agent audited them on 2026-12-22 with 351 right sentences: 98 were called wrong, 15 rare ones still are ("Quem o fabrica?", "Você fazer isso?"). No native speaker has read them.
 
 ## AI help with the learner's own key (P5f, 2026-12-22)
 

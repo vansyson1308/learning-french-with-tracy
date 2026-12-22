@@ -77,6 +77,11 @@ export type NegationRules = {
   after?: { negators: readonly string[]; gap: number };
   idioms?: readonly string[];
   clauseBreaks?: readonly string[];
+  /**
+   * P3d pt: words that open a clause wherever they stand except right after one of `notAfter`: a second verb in a
+   * transcript, which has no comma ("não é sexta é quinta" denies only the first). Absent = none.
+   */
+  clauseStarts?: { words: readonly string[]; notAfter: readonly string[] };
 };
 
 /**

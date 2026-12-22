@@ -35,8 +35,8 @@ const withOwn = (): LearnerData => ({ ...learnerDataFromBlob(v13() as never), ow
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v13 → v14", () => {
-  test("PERSIST_VERSION is 17; the blob is unchanged and the step is idempotent", () => {
-    expect(PERSIST_VERSION).toBe(17);
+  test("PERSIST_VERSION is 18; the blob is unchanged and the step is idempotent", () => {
+    expect(PERSIST_VERSION).toBe(18);
     const once = migrateProgress(v13(), 13, NOW, 14);
     expect(once).toEqual(v13() as never);
     expect(migrateProgress(clone(once), 13, NOW, 14)).toEqual(once);

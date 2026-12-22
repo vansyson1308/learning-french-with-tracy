@@ -11,7 +11,7 @@
  * derived at read time from `itemResults` + the compiled track.
  */
 
-import { messagePointsSpecFor, type MessagePointsSpec } from "../writing/message-points";
+import { messagePointsSpecFor, type WritingPointsSpec } from "../writing/message-points";
 import { administrationSeed, shuffleScoredOptions } from "../assessment/option-order";
 import type { ListeningSkips } from "../assessment/listening-skips";
 import type { AssessmentItemResult, CheckpointAttempt } from "../assessment/types";
@@ -31,6 +31,14 @@ export type CompiledExamTask = {
   speakingMinutes?: { min: number; max: number };
   /** The format's raw points for this task; when set, the section's maxPoints is shared by task points. */
   points?: number;
+  /** P5k: a form whose points are given per right field, not for the whole form. */
+  pointsPerField?: true;
+  /** P5k: a conversation earns a share for every scored turn answered at the first try. */
+  pointsPerTurn?: true;
+  /** P5k: a message of fewer words than this earns nothing. */
+  noPointsBelowWords?: number;
+  /** P5k: a message with none of the task's points earns nothing for its form either. */
+  offSubjectRule?: true;
   /** Listening: this part's own play count (Goethe Hören Teil 2: once); otherwise the section's. */
   playsPerRecording?: number;
   /** The format's time for this part, when it times parts separately. */
@@ -84,7 +92,11 @@ export type CompiledExamTrack = {
   name: string;
   level: string;
   formatFidelity?: "full" | "partial";
+  /** P5k: glossaries appear only once the item is answered. */
+  glossaryAfterAnswer?: true;
   title: string;
+  /** Shown on the Practice card in place of the usual line. */
+  cardNote?: string;
   description: string;
   formatSource: { publisher: string; references: { url: string; title: string; retrieved?: string }[]; checkedAgainstOfficialGuide: boolean; checkedBy?: string; checkedAt?: string; note: string };
   sections: CompiledExamSection[];
@@ -131,11 +143,21 @@ export function sectionItems(track: CompiledExamTrack, sectionId: string, formId
  * record too, but feedback is full so the learner sees what was right.
  * Completion "exam": the route records the attempt itself.
  */
-/** The rubric spec of a points-weighted short_text part (Goethe Schreiben Teil 2), else null. */
-function writingSpecFor(section: CompiledExamSection | undefined, item: CompiledExamItem): MessagePointsSpec | null {
+/** The rubric spec of a points-weighted short_text part (Goethe Schreiben Teil 2) or of a form marked per field (DELF A1), else null. */
+function writingSpecFor(section: CompiledExamSection | undefined, item: CompiledExamItem): WritingPointsSpec | null {
   const task = section?.tasks.find((t) => t.id === item.taskId);
-  if (!section || section.skill !== "writing" || !task || task.format !== "short_text" || task.points === undefined) return null;
-  return item.exercise.type === "guidedWriting" ? messagePointsSpecFor(item.exercise.rubric, task.points) : null;
+  if (!section || section.skill !== "writing" || !task || task.points === undefined) return null;
+  if (task.format === "form" && task.pointsPerField === true && item.exercise.type === "simpleForm") {
+    return { fieldSlotIds: item.exercise.fields.map((f) => f.slotId), maxPoints: task.points };
+  }
+  if (task.format !== "short_text") return null;
+  const spec = item.exercise.type === "guidedWriting" ? messagePointsSpecFor(item.exercise.rubric, task.points) : null;
+  if (spec === null) return null;
+  return {
+    ...spec,
+    ...(task.noPointsBelowWords !== undefined ? { noPointsBelowWords: task.noPointsBelowWords } : {}),
+    ...(task.offSubjectRule === true ? { offSubjectRule: true as const } : {}),
+  };
 }
 
 /** How often each recording of a part plays: the part's own count, else the section's (QC 2026-10-29 §1.4). */
@@ -159,9 +181,10 @@ export function buildExamSectionSession(args: {
     stepId: item.id,
     // QC 2026-10-29 §1.5: a points-weighted message part is scored by its rubric.
     ...(writingSpecFor(section, item) ? { writingPoints: writingSpecFor(section, item)! } : {}),
+    ...(section?.tasks.find((t) => t.id === item.taskId)?.pointsPerTurn === true ? { pointsPerTurn: true as const } : {}),
     // The exam player enforces the part's play count in mock and practice alike.
     ...(section?.skill === "listening" && playsForTask(section, item.taskId) !== undefined ? { maxPlays: playsForTask(section, item.taskId) } : {}),
-    ...(item.glossary ? { glossary: item.glossary } : {}),
+    ...(item.glossary ? { glossary: item.glossary, ...(args.track.glossaryAfterAnswer ? { glossaryAfterAnswer: true as const } : {}) } : {}),
     // A lettered shared pool keeps its order (the letters ARE the answer
     // sheet), so do richtig / falsch and a / b; every other scored option
     // set is reshuffled per sitting.
@@ -277,9 +300,13 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
  */
 function sectionShare(section: CompiledExamSection, rows: readonly AssessmentItemResult[], taskOf: ReadonlyMap<string, string>): number {
   const weighted = section.tasks.length > 0 && section.tasks.every((t) => t.points !== undefined);
-  if (!weighted) return rows.filter((r) => r.correct === true).length / rows.length;
   // A rubric-scored message part (Goethe Teil 2) earns its credit; every other item is all-or-nothing.
   const value = (r: AssessmentItemResult) => r.credit ?? (r.correct === true ? 1 : 0);
+  if (!weighted) {
+    // P5k: here a credit counts only for a conversation scored by turns; without that flag nothing changes (DELE).
+    const byTurns = new Set(section.tasks.filter((t) => t.pointsPerTurn === true).map((t) => t.id));
+    return rows.reduce((n, r) => n + (byTurns.has(taskOf.get(r.itemId) ?? "") ? value(r) : r.correct === true ? 1 : 0), 0) / rows.length;
+  }
   let earned = 0;
   let total = 0;
   for (const t of section.tasks) {

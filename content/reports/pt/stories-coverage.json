@@ -1,0 +1,532 @@
+{
+  "generator": "scripts/lib/stories.ts",
+  "rule": "every token resolves; ≥ 95 % of tokens known at the story's band; 150–400 tokens; 3–5 declared new lexemes",
+  "stories": [
+    {
+      "id": "pt.story.cafe_com_leite",
+      "band": "A1-0",
+      "tokens": 60,
+      "coverage": 0.95,
+      "distinctLexemes": 27,
+      "newLexemes": [
+        "pt:w:bar",
+        "pt:w:xicara",
+        "pt:w:biscoito"
+      ]
+    },
+    {
+      "id": "pt.story.o_pao_do_menino",
+      "band": "A1-0",
+      "tokens": 70,
+      "coverage": 0.9571,
+      "distinctLexemes": 32,
+      "newLexemes": [
+        "pt:w:mae",
+        "pt:w:fome",
+        "pt:w:mesa"
+      ]
+    },
+    {
+      "id": "pt.story.nove_paes",
+      "band": "A1-0",
+      "tokens": 60,
+      "coverage": 0.95,
+      "distinctLexemes": 30,
+      "newLexemes": [
+        "pt:w:amigo",
+        "pt:w:garrafa",
+        "pt:w:mesa"
+      ]
+    },
+    {
+      "id": "pt.story.quem_bebe_o_leite",
+      "band": "A1-0",
+      "tokens": 61,
+      "coverage": 0.9508,
+      "distinctLexemes": 36,
+      "newLexemes": [
+        "pt:w:gato",
+        "pt:w:cozinha",
+        "pt:w:nariz"
+      ]
+    },
+    {
+      "id": "pt.story.dez_macas",
+      "band": "A1-0",
+      "tokens": 62,
+      "coverage": 0.9516,
+      "distinctLexemes": 34,
+      "newLexemes": [
+        "pt:w:avo",
+        "pt:w:bolo",
+        "pt:w:dar"
+      ]
+    },
+    {
+      "id": "pt.story.sem_carne",
+      "band": "A1-0",
+      "tokens": 60,
+      "coverage": 0.95,
+      "distinctLexemes": 32,
+      "newLexemes": [
+        "pt:w:restaurante",
+        "pt:w:salada",
+        "pt:w:peixe"
+      ]
+    },
+    {
+      "id": "pt.story.a_mala_do_senhor",
+      "band": "A1-1",
+      "tokens": 150,
+      "coverage": 0.9667,
+      "distinctLexemes": 80,
+      "newLexemes": [
+        "pt:w:preto",
+        "pt:w:igual",
+        "pt:w:pegar",
+        "pt:w:lindo"
+      ]
+    },
+    {
+      "id": "pt.story.o_aniversario_da_avo",
+      "band": "A1-1",
+      "tokens": 154,
+      "coverage": 0.9545,
+      "distinctLexemes": 79,
+      "newLexemes": [
+        "pt:w:vo",
+        "pt:w:hoje",
+        "pt:w:surpresa",
+        "pt:w:cozinha",
+        "pt:w:sala"
+      ]
+    },
+    {
+      "id": "pt.story.o_telefone_do_pai",
+      "band": "A1-1",
+      "tokens": 160,
+      "coverage": 0.95,
+      "distinctLexemes": 72,
+      "newLexemes": [
+        "pt:w:onde",
+        "pt:w:geladeira",
+        "pt:w:cozinha",
+        "pt:w:cama",
+        "pt:w:ligar"
+      ]
+    },
+    {
+      "id": "pt.story.o_trem_das_nove",
+      "band": "A1-1",
+      "tokens": 158,
+      "coverage": 0.9684,
+      "distinctLexemes": 74,
+      "newLexemes": [
+        "pt:w:onde",
+        "pt:w:nunca",
+        "pt:w:sair",
+        "pt:w:portugues"
+      ]
+    },
+    {
+      "id": "pt.story.sal_ou_acucar",
+      "band": "A1-1",
+      "tokens": 160,
+      "coverage": 0.9688,
+      "distinctLexemes": 78,
+      "newLexemes": [
+        "pt:w:cozinha",
+        "pt:w:chegar",
+        "pt:w:igual",
+        "pt:w:onde",
+        "pt:w:ligar"
+      ]
+    },
+    {
+      "id": "pt.story.a_carta_errada",
+      "band": "A1-1",
+      "tokens": 162,
+      "coverage": 0.9691,
+      "distinctLexemes": 77,
+      "newLexemes": [
+        "pt:w:apartamento",
+        "pt:w:vizinho",
+        "pt:w:longe",
+        "pt:w:cantar"
+      ]
+    },
+    {
+      "id": "pt.story.dois_guarda_chuvas",
+      "band": "A1-2",
+      "tokens": 180,
+      "coverage": 0.9667,
+      "distinctLexemes": 92,
+      "newLexemes": [
+        "pt:w:deixar",
+        "pt:w:trocar",
+        "pt:w:de-repente",
+        "pt:w:rir",
+        "pt:w:molhado"
+      ]
+    },
+    {
+      "id": "pt.story.o_apartamento_barato",
+      "band": "A1-2",
+      "tokens": 174,
+      "coverage": 0.9598,
+      "distinctLexemes": 95,
+      "newLexemes": [
+        "pt:w:varanda",
+        "pt:w:alugar",
+        "pt:w:durante",
+        "pt:w:dono"
+      ]
+    },
+    {
+      "id": "pt.story.as_duas_camisas",
+      "band": "A1-2",
+      "tokens": 161,
+      "coverage": 0.9752,
+      "distinctLexemes": 85,
+      "newLexemes": [
+        "pt:w:apertado",
+        "pt:w:largo",
+        "pt:w:troca",
+        "pt:w:surpresa"
+      ]
+    },
+    {
+      "id": "pt.story.doente_no_futebol",
+      "band": "A1-2",
+      "tokens": 189,
+      "coverage": 0.9683,
+      "distinctLexemes": 93,
+      "newLexemes": [
+        "pt:w:ingresso",
+        "pt:w:resfriado",
+        "pt:w:vergonha",
+        "pt:w:time",
+        "pt:w:melhoras"
+      ]
+    },
+    {
+      "id": "pt.story.o_ultimo_ponto",
+      "band": "A1-2",
+      "tokens": 175,
+      "coverage": 0.9829,
+      "distinctLexemes": 90,
+      "newLexemes": [
+        "pt:w:passeio",
+        "pt:w:areia",
+        "pt:w:finalmente"
+      ]
+    },
+    {
+      "id": "pt.story.o_vizinho_do_violao",
+      "band": "A1-2",
+      "tokens": 183,
+      "coverage": 0.9563,
+      "distinctLexemes": 98,
+      "newLexemes": [
+        "pt:w:cantor",
+        "pt:w:emprestar",
+        "pt:w:voz",
+        "pt:w:bravo"
+      ]
+    },
+    {
+      "id": "pt.story.o_primeiro_dia",
+      "band": "A1-2",
+      "tokens": 192,
+      "coverage": 0.9688,
+      "distinctLexemes": 93,
+      "newLexemes": [
+        "pt:w:emprego",
+        "pt:w:turno",
+        "pt:w:panela",
+        "pt:w:rir"
+      ]
+    },
+    {
+      "id": "pt.story.sem_dinheiro",
+      "band": "A1-2",
+      "tokens": 172,
+      "coverage": 0.9651,
+      "distinctLexemes": 92,
+      "newLexemes": [
+        "pt:w:carteira",
+        "pt:w:aplicativo",
+        "pt:w:bateria",
+        "pt:w:tela"
+      ]
+    },
+    {
+      "id": "pt.story.a_receita_da_tia",
+      "band": "A1-2",
+      "tokens": 177,
+      "coverage": 0.9718,
+      "distinctLexemes": 94,
+      "newLexemes": [
+        "pt:w:polvilho",
+        "pt:w:segredo",
+        "pt:w:sobrinha",
+        "pt:w:rir"
+      ]
+    },
+    {
+      "id": "pt.story.o_museu_fechado",
+      "band": "A1-2",
+      "tokens": 179,
+      "coverage": 0.9777,
+      "distinctLexemes": 88,
+      "newLexemes": [
+        "pt:w:antigo",
+        "pt:w:quadra",
+        "pt:w:aviso",
+        "pt:w:rir"
+      ]
+    },
+    {
+      "id": "pt.story.saudade_de_casa",
+      "band": "A1-2",
+      "tokens": 186,
+      "coverage": 0.9677,
+      "distinctLexemes": 101,
+      "newLexemes": [
+        "pt:w:panela",
+        "pt:w:convidado",
+        "pt:w:chorar",
+        "pt:w:cheiro",
+        "pt:w:alegria"
+      ]
+    },
+    {
+      "id": "pt.story.a_bola_e_o_cachorro",
+      "band": "A1-2",
+      "tokens": 165,
+      "coverage": 0.9515,
+      "distinctLexemes": 87,
+      "newLexemes": [
+        "pt:w:areia",
+        "pt:w:time",
+        "pt:w:ganhar"
+      ]
+    },
+    {
+      "id": "pt.story.a_mochila_da_escola",
+      "band": "A1-2",
+      "tokens": 174,
+      "coverage": 0.9655,
+      "distinctLexemes": 97,
+      "newLexemes": [
+        "pt:w:espelho",
+        "pt:w:anel",
+        "pt:w:trocar",
+        "pt:w:surpresa"
+      ]
+    },
+    {
+      "id": "pt.story.o_medo_do_dentista",
+      "band": "A1-2",
+      "tokens": 159,
+      "coverage": 0.9623,
+      "distinctLexemes": 88,
+      "newLexemes": [
+        "pt:w:dentista",
+        "pt:w:resfriado",
+        "pt:w:resolver",
+        "pt:w:corajoso"
+      ]
+    },
+    {
+      "id": "pt.story.a_foto_antiga",
+      "band": "A1-2",
+      "tokens": 179,
+      "coverage": 0.9553,
+      "distinctLexemes": 99,
+      "newLexemes": [
+        "pt:w:vo",
+        "pt:w:sonho",
+        "pt:w:lembranca",
+        "pt:w:voar",
+        "pt:w:antigo"
+      ]
+    },
+    {
+      "id": "pt.story.a_carteira_no_onibus",
+      "band": "A2-1",
+      "tokens": 204,
+      "coverage": 0.9706,
+      "distinctLexemes": 102,
+      "newLexemes": [
+        "pt:w:carteira",
+        "pt:w:devolver",
+        "pt:w:dono",
+        "pt:w:delegacia"
+      ]
+    },
+    {
+      "id": "pt.story.a_noite_da_tempestade",
+      "band": "A2-1",
+      "tokens": 174,
+      "coverage": 0.977,
+      "distinctLexemes": 94,
+      "newLexemes": [
+        "pt:w:tempestade",
+        "pt:w:cobertor",
+        "pt:w:de-repente"
+      ]
+    },
+    {
+      "id": "pt.story.o_ladrao_de_sandalias",
+      "band": "A2-1",
+      "tokens": 178,
+      "coverage": 0.9775,
+      "distinctLexemes": 97,
+      "newLexemes": [
+        "pt:w:ladrao",
+        "pt:w:roubar",
+        "pt:w:quintal"
+      ]
+    },
+    {
+      "id": "pt.story.a_maquina_de_lavar",
+      "band": "A2-1",
+      "tokens": 162,
+      "coverage": 0.9506,
+      "distinctLexemes": 90,
+      "newLexemes": [
+        "pt:w:encanador",
+        "pt:w:vazamento",
+        "pt:w:consertar",
+        "pt:w:alianca"
+      ]
+    },
+    {
+      "id": "pt.story.o_portao_sete",
+      "band": "A2-1",
+      "tokens": 188,
+      "coverage": 0.9574,
+      "distinctLexemes": 98,
+      "newLexemes": [
+        "pt:w:embarque",
+        "pt:w:bagagem",
+        "pt:w:portao"
+      ]
+    },
+    {
+      "id": "pt.story.o_casamento_no_campo",
+      "band": "A2-1",
+      "tokens": 175,
+      "coverage": 0.96,
+      "distinctLexemes": 97,
+      "newLexemes": [
+        "pt:w:casamento",
+        "pt:w:convidado",
+        "pt:w:sogra",
+        "pt:w:convite"
+      ]
+    },
+    {
+      "id": "pt.story.a_primeira_aula",
+      "band": "A2-1",
+      "tokens": 180,
+      "coverage": 0.9667,
+      "distinctLexemes": 92,
+      "newLexemes": [
+        "pt:w:dirigir",
+        "pt:w:estacionar",
+        "pt:w:cinto",
+        "pt:w:acidente"
+      ]
+    },
+    {
+      "id": "pt.story.a_entrevista",
+      "band": "A2-1",
+      "tokens": 177,
+      "coverage": 0.9548,
+      "distinctLexemes": 93,
+      "newLexemes": [
+        "pt:w:entrevista",
+        "pt:w:vaga",
+        "pt:w:experiencia",
+        "pt:w:salario"
+      ]
+    },
+    {
+      "id": "pt.story.a_academia",
+      "band": "A2-1",
+      "tokens": 168,
+      "coverage": 0.9643,
+      "distinctLexemes": 96,
+      "newLexemes": [
+        "pt:w:academia",
+        "pt:w:economizar",
+        "pt:w:ombro"
+      ]
+    },
+    {
+      "id": "pt.story.o_camarao",
+      "band": "A2-1",
+      "tokens": 163,
+      "coverage": 0.9632,
+      "distinctLexemes": 98,
+      "newLexemes": [
+        "pt:w:camarao",
+        "pt:w:alergia",
+        "pt:w:folga",
+        "pt:w:comprimido"
+      ]
+    },
+    {
+      "id": "pt.story.a_fila_errada",
+      "band": "A2-1",
+      "tokens": 155,
+      "coverage": 0.9613,
+      "distinctLexemes": 87,
+      "newLexemes": [
+        "pt:w:ingresso",
+        "pt:w:promocao",
+        "pt:w:travesseiro"
+      ]
+    },
+    {
+      "id": "pt.story.dez_reais",
+      "band": "A2-1",
+      "tokens": 169,
+      "coverage": 0.9586,
+      "distinctLexemes": 94,
+      "newLexemes": [
+        "pt:w:divida",
+        "pt:w:emprestar",
+        "pt:w:rico",
+        "pt:w:pobre"
+      ]
+    },
+    {
+      "id": "pt.story.a_borboleta_azul",
+      "band": "A2-1",
+      "tokens": 161,
+      "coverage": 0.9503,
+      "distinctLexemes": 91,
+      "newLexemes": [
+        "pt:w:borboleta",
+        "pt:w:campo",
+        "pt:w:voar"
+      ]
+    },
+    {
+      "id": "pt.story.o_jogo_na_quadra",
+      "band": "A2-1",
+      "tokens": 160,
+      "coverage": 0.95,
+      "distinctLexemes": 93,
+      "newLexemes": [
+        "pt:w:quadra",
+        "pt:w:time",
+        "pt:w:ganhar",
+        "pt:w:machucar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "generator": "scripts/lib/assessment-reports.ts",
+  "placementVersion": 1,
+  "maxItems": 28,
+  "totalItems": 25,
+  "allComfortableLessonId": "pt-vi:un-l0",
+  "stages": [
+    {
+      "id": "pt.pstage.foundations",
+      "clusters": [
+        {
+          "id": "pt.pcluster.everyday",
+          "objectiveId": "pt.obj.vocab.everyday_basics",
+          "anchorLessonId": "pt-vi:u0-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "pt.pcluster.greetings",
+          "objectiveId": "pt.obj.greetings.basic",
+          "anchorLessonId": "pt-vi:u1-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "pt.pcluster.reading",
+          "objectiveId": "pt.obj.reading.familiar_words",
+          "anchorLessonId": "pt-vi:u2-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "pt.pcluster.places",
+          "objectiveId": "pt.obj.vocab.places_travel",
+          "anchorLessonId": "pt-vi:u4-l0",
+          "itemCount": 1
+        }
+      ]
+    },
+    {
+      "id": "pt.pstage.building_blocks",
+      "clusters": [
+        {
+          "id": "pt.pcluster.articles",
+          "objectiveId": "pt.obj.articles.gender",
+          "anchorLessonId": "pt-vi:ua-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "pt.pcluster.ser_estar_ter",
+          "objectiveId": "pt.obj.verbs.ser_estar_ter_present",
+          "anchorLessonId": "pt-vi:ub-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "pt.pcluster.regular",
+          "objectiveId": "pt.obj.verbs.regular_present",
+          "anchorLessonId": "pt-vi:ub-l1",
+          "itemCount": 1
+        },
+        {
+          "id": "pt.pcluster.numbers",
+          "objectiveId": "pt.obj.numbers.0_100",
+          "anchorLessonId": "pt-vi:ud-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "pt.pcluster.spelling",
+          "objectiveId": "pt.obj.spelling.accents_cedilla",
+          "anchorLessonId": "pt-vi:ue-l1",
+          "itemCount": 1
+        }
+      ]
+    },
+    {
+      "id": "pt.pstage.reception",
+      "clusters": [
+        {
+          "id": "pt.pcluster.listen_words",
+          "objectiveId": "pt.obj.listening.familiar_words",
+          "anchorLessonId": "pt-vi:uf-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "pt.pcluster.read_messages",
+          "objectiveId": "pt.obj.reading.short_messages",
+          "anchorLessonId": "pt-vi:ug-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "pt.pcluster.read_notices",
+          "objectiveId": "pt.obj.reading.notices_info",
+          "anchorLessonId": "pt-vi:ug-l1",
+          "itemCount": 2
+        },
+        {
+          "id": "pt.pcluster.listen_announcements",
+          "objectiveId": "pt.obj.listening.announcements",
+          "anchorLessonId": "pt-vi:uh-l0",
+          "itemCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pt.pstage.production",
+      "clusters": [
+        {
+          "id": "pt.pcluster.speak_formulaic",
+          "objectiveId": "pt.obj.speaking.formulaic",
+          "anchorLessonId": "pt-vi:uk-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "pt.pcluster.speak_info",
+          "objectiveId": "pt.obj.speaking.give_info",
+          "anchorLessonId": "pt-vi:um-l0",
+          "itemCount": 2
+        }
+      ]
+    }
+  ],
+  "objectivesNotProbed": [
+    "pt.obj.articles.contractions",
+    "pt.obj.articles.plurals",
+    "pt.obj.interaction.everyday_conversation",
+    "pt.obj.interaction.practical_needs",
+    "pt.obj.listening.short_dialogues",
+    "pt.obj.listening.short_info",
+    "pt.obj.pronunciation.nasal_sounds",
+    "pt.obj.reading.short_texts",
+    "pt.obj.speaking.describe",
+    "pt.obj.speaking.self_intro",
+    "pt.obj.strategy.cognates_false_friends",
+    "pt.obj.syntax.negation_questions",
+    "pt.obj.verbs.modals_gostar",
+    "pt.obj.verbs.preterite_recognition",
+    "pt.obj.vocab.time_calendar",
+    "pt.obj.writing.familiar_words",
+    "pt.obj.writing.form_filling",
+    "pt.obj.writing.personal_info",
+    "pt.obj.writing.phrases_sentences",
+    "pt.obj.writing.short_message"
+  ]
+}

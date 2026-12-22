@@ -308,7 +308,7 @@ export function SessionScreen({
                   definition.kind === "checkpoint" || definition.kind === "placement",
               }}
             />
-            {step.glossary ? <WordGlossRow key={step.stepId} title={t("exam.glossTitle")} glossary={step.glossary} /> : null}
+            {step.glossary && (answered || !step.glossaryAfterAnswer) ? <WordGlossRow key={step.stepId} title={t("exam.glossTitle")} glossary={step.glossary} /> : null}
             </View>
           )}
         </ScrollView>

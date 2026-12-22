@@ -36,6 +36,21 @@ describe("the same characters in two courses", () => {
   test("the authored files pass every rule", () => expect(validateBridge()).toEqual([]));
 });
 
+describe("Portuguese", () => {
+  const entries = parseBridge("pt").entries;
+  const matchOf = new Map(entries.map((e) => [e.id, e.status === "link" ? e.match : "none"]));
+
+  test("the well-known false friends the course teaches are marked false", () => {
+    for (const id of ["puxar", "parente", "livraria", "time", "lanche", "chefe", "no", "carta"]) expect([id, matchOf.get(`pt:w:${id}`)]).toEqual([id, "false"]);
+  });
+
+  test("Portugal's forms, which are never a new word, have no link", () => {
+    const regional = bridgeLexemes("pt").filter((l) => "variety" in l).map((l) => l.id);
+    expect(regional.length).toBeGreaterThan(0);
+    expect(regional.filter((id) => matchOf.has(id))).toEqual([]);
+  });
+});
+
 type Rule = { id: string; part: string; from: string; to: string; hits: number; total: number; examples: Case[]; heldOut: Case[]; exceptions: Case[] };
 type Case = { id: string; from: string; to: string; char?: string; shown?: string; wrong?: string[] };
 const compiled = new Map(compileBridgeFiles().map((f) => {
@@ -88,7 +103,7 @@ describe("the sound rules say what the course gives", () => {
 
 describe("words of two courses that are the same word", () => {
   test("through English only with the same part of speech: die Idee is not idear", () => {
-    for (const lang of ["de", "es", "fr", "it"]) {
+    for (const lang of ["de", "es", "fr", "it", "pt"]) {
       const { near, links } = compiled.get(lang)!;
       expect(Object.keys(near).length).toBeGreaterThan(0);
       for (const id of Object.keys(near)) expect(`${id} ${links[id]?.match} ${links[id]?.pos}`).toBe(`${id} same same`);

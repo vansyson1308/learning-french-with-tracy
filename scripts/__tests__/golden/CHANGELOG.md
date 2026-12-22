@@ -1762,6 +1762,21 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/bridge/ja.json
 - compile: changed  src/content/bridge/zh.json
 
+## 2026-12-22 — P5k: DELF A1 track for fr-en and fr-vi, additions only (75 clips, 8 readings, 6 conversations, exam track; audio pending)
+
+- compile: changed  content/reports/context-coverage.json
+- compile: changed  content/reports/reception-audio-census.json
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-clip-assets.ts
+- compile: changed  src/content/reception/fr-listening.json
+- compile: changed  src/content/reception/fr-reading.json
+- compile: changed  src/content/reception/fr-vi-reading.json
+- compile: new      src/content/exam/fr-exam-tracks.json
+- compile: new      src/content/exam/fr-vi-exam-tracks.json
 ## 2026-12-22 — memory: merge of the bridge after its review
 
 - no golden changed (manifest and snapshots identical)
@@ -1770,6 +1785,31 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 
 - no golden changed (manifest and snapshots identical)
 
+## 2026-12-22 — P5k: DELF A1 texts after the two reviews (four tasks replaced, wider answers, points by turns); fr-en gains records only
+
+- compile: changed  content/reports/context-coverage.json
+- compile: changed  content/reports/reception-audio-census.json
+- compile: changed  src/content/exam/fr-exam-tracks.json
+- compile: changed  src/content/exam/fr-vi-exam-tracks.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-clip-assets.ts
+- compile: changed  src/content/reception/fr-listening.json
+- compile: changed  src/content/reception/fr-reading.json
+- compile: changed  src/content/reception/fr-vi-reading.json
+
+## 2026-12-22 — P5k: each way to answer in the DELF A1 conversations has a sample of its own
+
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+
+## 2026-12-22 — P5k: DELF A1 after the second reading (four recordings, answers, message points)
+
+- compile: changed  src/content/exam/fr-exam-tracks.json
+- compile: changed  src/content/exam/fr-vi-exam-tracks.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-listening.json
 ## 2026-12-22 — P5c: new files src/content/forms/* (written forms of the lexicon words for reading own texts); every earlier output, French included, is byte-identical
 
 - compile: new      src/content/forms/de.json
@@ -1952,6 +1992,93 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 
 - compile: changed  src/content/packs/ko-vi.json
 
+## 2026-12-22 — pt-vi promoted; pt-en keyed by the pt registry; progress v16
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/grade-targets.json
+- compile: changed  src/content/artifacts/index.ts
+- compile: changed  src/content/artifacts/pt-en.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/catalog.json
+- compile: changed  src/content/course-bundles.ts
+- compile: changed  src/content/course-loaders.ts
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/flags.ts
+- compile: changed  src/content/forms/loaders.ts
+- compile: changed  src/content/ids/index.ts
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/packs/index.ts
+- compile: changed  src/content/packs/pt-en.json
+- compile: new      content/reports/pt/cefr-alignment.json
+- compile: new      content/reports/pt/cefr-claim-gate.json
+- compile: new      content/reports/pt/checkpoint-coverage.json
+- compile: new      content/reports/pt/context-coverage.json
+- compile: new      content/reports/pt/course-objective-coverage.json
+- compile: new      content/reports/pt/lexicon-quality.json
+- compile: new      content/reports/pt/lexicon-source-audit.json
+- compile: new      content/reports/pt/placement-coverage.json
+- compile: new      content/reports/pt/reception-audio-census.json
+- compile: new      content/reports/pt/stories-coverage.json
+- compile: new      src/content/artifacts/pt-vi.ts
+- compile: new      src/content/assessment/pt-attainment.json
+- compile: new      src/content/assessment/pt-checkpoints.json
+- compile: new      src/content/assessment/pt-claim.json
+- compile: new      src/content/assessment/pt-objectives.json
+- compile: new      src/content/assessment/pt-placement.json
+- compile: new      src/content/concepts/pt-concepts.json
+- compile: new      src/content/courses/pt-vi.ts
+- compile: new      src/content/exam/pt-exam-tracks.json
+- compile: new      src/content/forms/pt.json
+- compile: new      src/content/ids/pt.json
+- compile: new      src/content/interaction/pt-scenarios.json
+- compile: new      src/content/lexicon/pt-daily.json
+- compile: new      src/content/lexicon/pt-en-index.json
+- compile: new      src/content/lexicon/pt-en-web-fallback.json
+- compile: new      src/content/lexicon/pt-index.json
+- compile: new      src/content/lexicon/pt-web-fallback.json
+- compile: new      src/content/packs/pt-vi.json
+- compile: new      src/content/reception/pt-clip-assets.ts
+- compile: new      src/content/reception/pt-listening.json
+- compile: new      src/content/reception/pt-reading.json
+- compile: new      src/content/speech/pt-speech-items.json
+- compile: new      src/content/stories/pt-stories.json
+- compile: new      src/content/stories/pt-story-assets.ts
+- compile: new      src/content/writing/pt-writing.json
+- compile: new      lexicon-db:pt-en:pt-en-lexicon-v3-e6f39b04955621f6.db
+- compile: new      lexicon-db:pt:pt-lexicon-v3-7c86b8023581fc75.db
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — pt-vi: no pronoun after the verb behind sempre in accepted answers
+
+- compile: changed  src/content/packs/pt-vi.json
+## 2026-12-22 — P5k: DELF A1 after the blind measurement (four answer classes)
+
+- compile: changed  src/content/exam/fr-exam-tracks.json
+- compile: changed  src/content/exam/fr-vi-exam-tracks.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+
+## 2026-12-22 — audio.yml fr generate (reception) run 51098028470
+
+- compile: changed  content/reports/audio-census.json
+- compile: changed  content/reports/audio-quality.json
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/reception-audio-census.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-clip-assets.ts
+- compile: changed  src/content/reception/fr-listening.json
+
+## 2026-12-22 — audio.yml fr generate (reception) run 51102486114
+
+- compile: changed  content/reports/audio-quality.json
+- compile: changed  content/reports/audio-size.json
+- compile: changed  src/content/reception/fr-clip-assets.ts
+- compile: changed  src/content/reception/fr-listening.json
 ## 2026-12-22 — merge of phase-5/self-trial into phase-5/ear-lab: the ear lab (P5g) and the German story links and Korean answer fix of the other branch, both blessed there
 ## 2026-12-22 — merge of phase-5/self-trial into phase-5/grammar-mistakes: the grammar rules (P5e) and the German story links and Korean answer fix of the other branch, both blessed there
 
@@ -2050,6 +2177,11 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 
 - compile: changed  src/content/grammar/es.json
 
+## 2026-12-22 — P5k: DELF A1 with the merge of P5e, P5d and P5f
+
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/course-profiles.json
 ## 2026-12-22 — merge of the practice pack into the ear lab
 
 - no golden changed (manifest and snapshots identical)
@@ -2096,3 +2228,22 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  content/reports/ear-lab.json
 - compile: changed  src/content/ear/ko-ear-assets.ts
 - compile: changed  src/content/ear/ko-ear.json
+
+## 2026-12-22 — P5k: DELF A1 on top of the ear lab
+
+- compile: changed  content/reports/audio-size.json
+- compile: changed  src/content/course-profiles.json
+
+## 2026-12-22 — P5k: audio sizes with the ear lab
+
+- compile: changed  content/reports/audio-size.json
+
+## 2026-12-22 — P5k: audit of the DELF A1 track, graders and glosses
+
+- compile: changed  src/content/exam/fr-exam-tracks.json
+- compile: changed  src/content/exam/fr-vi-exam-tracks.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-listening.json
+- compile: changed  src/content/reception/fr-reading.json
+- compile: changed  src/content/reception/fr-vi-reading.json

@@ -1,0 +1,1108 @@
+{
+  "generator": "scripts/lib/assessment-reports.ts",
+  "objectives": [
+    {
+      "id": "pt.obj.greetings.basic",
+      "title": "Lời chào & phép lịch sự",
+      "category": "lexical",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Conversation (spoken interaction)",
+          "relation": "supports"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Sociolinguistic appropriateness",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:u1-l0",
+        "pt-vi:u1-l1",
+        "pt-vi:u1-l2",
+        "pt-vi:u1-l3",
+        "pt-vi:ui-l0",
+        "pt-vi:uk-l2"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:politeness"
+      ],
+      "exercisesPracticing": 64,
+      "exercisesTargeting": 3,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.vocab.everyday_basics",
+      "title": "Từ dùng hằng ngày",
+      "category": "lexical",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:u0-l0",
+        "pt-vi:u0-l1",
+        "pt-vi:u0-l2",
+        "pt-vi:u0-l3",
+        "pt-vi:u2-l0",
+        "pt-vi:u2-l1",
+        "pt-vi:u2-l2",
+        "pt-vi:u2-l3",
+        "pt-vi:u3-l0",
+        "pt-vi:u3-l1",
+        "pt-vi:u3-l2",
+        "pt-vi:u3-l3",
+        "pt-vi:uc-l0",
+        "pt-vi:uc-l3",
+        "pt-vi:uf-l0",
+        "pt-vi:un-l1"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 192,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.vocab.places_travel",
+      "title": "Nơi chốn & đi lại",
+      "category": "lexical",
+      "essential": false,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:u4-l0",
+        "pt-vi:u4-l1",
+        "pt-vi:u4-l2",
+        "pt-vi:u4-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:brazil-portugal"
+      ],
+      "exercisesPracticing": 47,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.vocab.time_calendar",
+      "title": "Thời gian & lịch",
+      "category": "lexical",
+      "essential": false,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ud-l2",
+        "pt-vi:ud-l3",
+        "pt-vi:um-l2",
+        "pt-vi:uq-l1"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:time-money"
+      ],
+      "exercisesPracticing": 53,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.numbers.0_100",
+      "title": "Số 0-100",
+      "category": "lexical",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Vocabulary range",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ud-l0",
+        "pt-vi:ud-l1",
+        "pt-vi:ud-l2",
+        "pt-vi:ud-l3",
+        "pt-vi:ug-l2",
+        "pt-vi:uh-l3",
+        "pt-vi:uj-l2",
+        "pt-vi:um-l0"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:numbers",
+        "pt:concept:time-money"
+      ],
+      "exercisesPracticing": 110,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.reading.familiar_words",
+      "title": "Đọc từ đã quen",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Reading comprehension (overall)",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Reading comprehension (overall)",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:u0-l0",
+        "pt-vi:u0-l1",
+        "pt-vi:u0-l2",
+        "pt-vi:u0-l3",
+        "pt-vi:u1-l0",
+        "pt-vi:u1-l1",
+        "pt-vi:u1-l2",
+        "pt-vi:u1-l3",
+        "pt-vi:u2-l0",
+        "pt-vi:u2-l1",
+        "pt-vi:u2-l2",
+        "pt-vi:u2-l3",
+        "pt-vi:u3-l0",
+        "pt-vi:u3-l1",
+        "pt-vi:u3-l2",
+        "pt-vi:u3-l3",
+        "pt-vi:u4-l0",
+        "pt-vi:u4-l1",
+        "pt-vi:u4-l2",
+        "pt-vi:u4-l3",
+        "pt-vi:uf-l1",
+        "pt-vi:uf-l3",
+        "pt-vi:ug-l0",
+        "pt-vi:uj-l1"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 271,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.writing.familiar_words",
+      "title": "Viết từ đã quen",
+      "category": "written_production",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Orthographic control",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ud-l1"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:stress-accents"
+      ],
+      "exercisesPracticing": 17,
+      "exercisesTargeting": 0,
+      "checkpointItems": 9,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.articles.gender",
+      "title": "Giống & mạo từ o, a, um, uma",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ua-l0",
+        "pt-vi:ua-l1",
+        "pt-vi:ua-l3",
+        "pt-vi:uc-l2"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:gender-endings",
+        "pt:concept:articles",
+        "pt:concept:adjective-agreement"
+      ],
+      "exercisesPracticing": 62,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.articles.plurals",
+      "title": "Số nhiều: -s, -es, -ões, -ais",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.articles.gender"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ua-l1",
+        "pt-vi:ua-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:plurals"
+      ],
+      "exercisesPracticing": 31,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.articles.contractions",
+      "title": "Giới từ ghép với mạo từ",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.articles.gender"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ua-l2",
+        "pt-vi:ua-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:contractions"
+      ],
+      "exercisesPracticing": 32,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.verbs.ser_estar_ter_present",
+      "title": "Ser, estar & ter ở thì hiện tại",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ub-l0"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:ser-estar-ter"
+      ],
+      "exercisesPracticing": 15,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.verbs.regular_present",
+      "title": "Động từ có quy tắc ở thì hiện tại",
+      "category": "grammar",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.verbs.ser_estar_ter_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ub-l1"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:present-regular",
+        "pt:concept:persons",
+        "pt:concept:key-irregulars"
+      ],
+      "exercisesPracticing": 15,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.syntax.negation_questions",
+      "title": "Não & câu hỏi",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.verbs.regular_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ub-l1",
+        "pt-vi:up-l1"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:negation-questions"
+      ],
+      "exercisesPracticing": 29,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.verbs.modals_gostar",
+      "title": "Querer, poder, gostar de & ir + động từ nguyên thể",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.syntax.negation_questions"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ub-l2",
+        "pt-vi:up-l2"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:key-irregulars",
+        "pt:concept:gostar-de"
+      ],
+      "exercisesPracticing": 32,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.verbs.preterite_recognition",
+      "title": "Những dạng quá khứ đầu tiên: pretérito perfeito",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.verbs.ser_estar_ter_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A2",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ub-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:preterite"
+      ],
+      "exercisesPracticing": 18,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.spelling.accents_cedilla",
+      "title": "Các dấu, dấu ngã & ç",
+      "category": "grammar",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.articles.gender"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Orthographic control",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ue-l1",
+        "pt-vi:ue-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:stress-accents"
+      ],
+      "exercisesPracticing": 26,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.pronunciation.nasal_sounds",
+      "title": "Nguyên âm mũi & các âm của Brazil",
+      "category": "phonology",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.spelling.accents_cedilla"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Phonological control (sound articulation)",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ue-l0",
+        "pt-vi:ue-l1",
+        "pt-vi:ue-l2",
+        "pt-vi:ue-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:nasal-vowels",
+        "pt:concept:brazilian-sounds"
+      ],
+      "exercisesPracticing": 54,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.strategy.cognates_false_friends",
+      "title": "Từ quốc tế & “bạn giả”",
+      "category": "strategy",
+      "essential": false,
+      "prerequisites": [],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Identifying cues and inferring",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uc-l0",
+        "pt-vi:uc-l1",
+        "pt-vi:uc-l2",
+        "pt-vi:uc-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:brazil-portugal",
+        "pt:concept:false-friends"
+      ],
+      "exercisesPracticing": 51,
+      "exercisesTargeting": 0,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.listening.familiar_words",
+      "title": "Nghe từ & cụm từ quen thuộc",
+      "category": "spoken_reception",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.vocab.everyday_basics"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Listening comprehension (overall)",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Listening comprehension (overall)",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uf-l0",
+        "pt-vi:uf-l1",
+        "pt-vi:uf-l2",
+        "pt-vi:uf-l3",
+        "pt-vi:uh-l2"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:brazilian-sounds"
+      ],
+      "exercisesPracticing": 53,
+      "exercisesTargeting": 10,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.listening.short_info",
+      "title": "Nghe bắt thông tin cụ thể",
+      "category": "spoken_reception",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.listening.familiar_words",
+        "pt.obj.numbers.0_100"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Listening to audio media & recordings",
+          "relation": "direct"
+        },
+        {
+          "level": "PRE_A1",
+          "scaleName": "Listening comprehension (overall)",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uh-l0",
+        "pt-vi:uh-l3",
+        "pt-vi:ui-l1",
+        "pt-vi:ui-l3",
+        "pt-vi:uj-l0",
+        "pt-vi:uu-l2"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 62,
+      "exercisesTargeting": 1,
+      "checkpointItems": 7,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.listening.announcements",
+      "title": "Hiểu thông báo & chỉ dẫn ngắn",
+      "category": "spoken_reception",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.listening.familiar_words"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Listening to announcements & instructions",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uh-l0",
+        "pt-vi:uh-l1",
+        "pt-vi:uh-l2"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 36,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.listening.short_dialogues",
+      "title": "Hiểu một đoạn hội thoại ngắn",
+      "category": "spoken_reception",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.listening.familiar_words",
+        "pt.obj.greetings.basic"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Understanding conversation between others",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ui-l0",
+        "pt-vi:ui-l1",
+        "pt-vi:ui-l2",
+        "pt-vi:ui-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 38,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.reading.short_messages",
+      "title": "Đọc tin nhắn ngắn",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.reading.familiar_words"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Reading correspondence (short messages)",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ug-l0",
+        "pt-vi:ug-l3",
+        "pt-vi:ui-l2"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 32,
+      "exercisesTargeting": 0,
+      "checkpointItems": 7,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.reading.notices_info",
+      "title": "Tìm thông tin trên biển báo & thông báo",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.reading.familiar_words"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Reading for orientation (signs & notices)",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ug-l1",
+        "pt-vi:ug-l2",
+        "pt-vi:ug-l3",
+        "pt-vi:uj-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 44,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.reading.short_texts",
+      "title": "Hiểu văn bản ngắn, đơn giản",
+      "category": "written_reception",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.reading.familiar_words",
+        "pt.obj.verbs.ser_estar_ter_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Reading comprehension (overall)",
+          "relation": "direct"
+        },
+        {
+          "level": "A2",
+          "scaleName": "Reading comprehension (overall)",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uj-l0",
+        "pt-vi:uj-l1",
+        "pt-vi:uj-l2",
+        "pt-vi:uj-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 48,
+      "exercisesTargeting": 0,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.speaking.formulaic",
+      "title": "Nói các câu quen thuộc",
+      "category": "spoken_production",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.greetings.basic"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "PRE_A1",
+          "scaleName": "Overall oral production",
+          "relation": "supports"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall oral production",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Sociolinguistic appropriateness",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uk-l0",
+        "pt-vi:uk-l1",
+        "pt-vi:uk-l2",
+        "pt-vi:uk-l3",
+        "pt-vi:ul-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:politeness"
+      ],
+      "exercisesPracticing": 66,
+      "exercisesTargeting": 10,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.speaking.self_intro",
+      "title": "Tự giới thiệu bằng lời nói",
+      "category": "spoken_production",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.verbs.ser_estar_ter_present",
+        "pt.obj.verbs.regular_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Sustained monologue: describing experience",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall oral production",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ul-l0",
+        "pt-vi:ul-l1",
+        "pt-vi:ul-l2",
+        "pt-vi:ul-l3",
+        "pt-vi:un-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:persons"
+      ],
+      "exercisesPracticing": 71,
+      "exercisesTargeting": 10,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.speaking.give_info",
+      "title": "Nói thông tin đơn giản",
+      "category": "spoken_production",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.numbers.0_100"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Sustained monologue: giving information",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall oral production",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:um-l0",
+        "pt-vi:um-l1",
+        "pt-vi:um-l2",
+        "pt-vi:um-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:time-money"
+      ],
+      "exercisesPracticing": 49,
+      "exercisesTargeting": 8,
+      "checkpointItems": 7,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.speaking.describe",
+      "title": "Nói mô tả người & vật",
+      "category": "spoken_production",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.vocab.everyday_basics"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall oral production",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Sustained monologue: describing experience",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:un-l0",
+        "pt-vi:un-l1",
+        "pt-vi:un-l2",
+        "pt-vi:un-l3"
+      ],
+      "conceptsTeaching": [
+        "pt:concept:adjective-agreement"
+      ],
+      "exercisesPracticing": 61,
+      "exercisesTargeting": 8,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.writing.personal_info",
+      "title": "Viết về bản thân",
+      "category": "written_production",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.writing.familiar_words",
+        "pt.obj.verbs.ser_estar_ter_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall written production",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall written interaction",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Orthographic control",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uo-l0",
+        "pt-vi:uo-l1",
+        "pt-vi:uo-l2",
+        "pt-vi:uo-l3",
+        "pt-vi:ur-l0"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 59,
+      "exercisesTargeting": 5,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.writing.phrases_sentences",
+      "title": "Viết câu đơn giản",
+      "category": "written_production",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.writing.personal_info",
+        "pt.obj.verbs.regular_present"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall written production",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Grammatical accuracy",
+          "relation": "supports"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uo-l2",
+        "pt-vi:up-l0",
+        "pt-vi:up-l1",
+        "pt-vi:up-l2",
+        "pt-vi:up-l3",
+        "pt-vi:ur-l2"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 74,
+      "exercisesTargeting": 6,
+      "checkpointItems": 3,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.writing.short_message",
+      "title": "Viết tin nhắn ngắn",
+      "category": "written_production",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.writing.personal_info",
+        "pt.obj.vocab.time_calendar"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Correspondence",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Overall written interaction",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:uq-l0",
+        "pt-vi:uq-l1",
+        "pt-vi:uq-l2",
+        "pt-vi:uq-l3",
+        "pt-vi:ur-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 53,
+      "exercisesTargeting": 4,
+      "checkpointItems": 7,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.writing.form_filling",
+      "title": "Điền tờ khai đơn giản",
+      "category": "written_production",
+      "essential": false,
+      "prerequisites": [
+        "pt.obj.writing.familiar_words",
+        "pt.obj.numbers.0_100"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Notes, messages and forms",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ur-l0",
+        "pt-vi:ur-l1",
+        "pt-vi:ur-l2",
+        "pt-vi:ur-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 44,
+      "exercisesTargeting": 4,
+      "checkpointItems": 2,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.interaction.everyday_conversation",
+      "title": "Trò chuyện hằng ngày",
+      "category": "interaction",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.speaking.formulaic",
+        "pt.obj.speaking.self_intro",
+        "pt.obj.listening.short_dialogues"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Overall oral interaction",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Conversation",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:us-l0",
+        "pt-vi:us-l1",
+        "pt-vi:us-l2",
+        "pt-vi:us-l3",
+        "pt-vi:uv-l0",
+        "pt-vi:uv-l1",
+        "pt-vi:uv-l3"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 58,
+      "exercisesTargeting": 4,
+      "checkpointItems": 7,
+      "placementItems": 0
+    },
+    {
+      "id": "pt.obj.interaction.practical_needs",
+      "title": "Giải quyết việc hằng ngày",
+      "category": "interaction",
+      "essential": true,
+      "prerequisites": [
+        "pt.obj.speaking.give_info",
+        "pt.obj.listening.short_info",
+        "pt.obj.numbers.0_100"
+      ],
+      "cefrAlignments": [
+        {
+          "level": "A1",
+          "scaleName": "Obtaining goods and services",
+          "relation": "direct"
+        },
+        {
+          "level": "A1",
+          "scaleName": "Information exchange",
+          "relation": "direct"
+        }
+      ],
+      "lessonsTeaching": [
+        "pt-vi:ut-l0",
+        "pt-vi:ut-l1",
+        "pt-vi:ut-l2",
+        "pt-vi:ut-l3",
+        "pt-vi:uu-l0",
+        "pt-vi:uu-l1",
+        "pt-vi:uu-l2",
+        "pt-vi:uu-l3",
+        "pt-vi:uv-l2"
+      ],
+      "conceptsTeaching": [],
+      "exercisesPracticing": 106,
+      "exercisesTargeting": 4,
+      "checkpointItems": 3,
+      "placementItems": 0
+    }
+  ]
+}

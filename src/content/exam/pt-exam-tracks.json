@@ -1,0 +1,3887 @@
+{
+  "version": 1,
+  "language": "pt",
+  "tracks": [
+    {
+      "id": "pt.exam.a1_brasil",
+      "trackVersion": 1,
+      "name": "đề A1, cấu trúc phỏng theo ACESSO",
+      "level": "A1",
+      "formatFidelity": "partial",
+      "title": "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)",
+      "cardNote": "Cấu trúc phỏng theo ACESSO. Kỳ thi ACESSO dùng tiếng Bồ Đào Nha châu Âu, còn đề luyện và khóa học này dùng tiếng Brazil.",
+      "description": "Đề luyện này dùng tiếng Bồ Đào Nha của Brazil như cả khóa học và chỉ mượn cấu trúc của ACESSO, kỳ thi A1 của CAPLE (Đại học Lisboa) vốn dùng tiếng Bồ Đào Nha châu Âu.\n\nNếu bạn định thi ACESSO, chỉ học khóa này là chưa đủ. Giọng đọc, nhiều từ thông dụng và một số cấu trúc ở Bồ Đào Nha khác với ở đây, mà riêng phần Nghe đã chiếm 35 %. Hãy tập nghe thêm giọng Bồ Đào Nha: nguyên âm cuối gần như biến mất, chữ s cuối từ nghe như s trong \"sông\" uốn lưỡi.\n\nTừ ở Bồ Đào Nha (ở Brazil): apelido (sobrenome); morada (endereço); código postal (CEP); rés-do-chão (térreo); telemóvel (celular); autocarro (ônibus); comboio (trem); paragem (ponto de ônibus); bilhete (passagem); pequeno-almoço (café da manhã); casa de banho (banheiro); ementa (cardápio); empregado (garçom); sumo (suco); frigorífico (geladeira); talho (açougue); desporto (esporte); perceber (entender). Cẩn thận: apelido ở Bồ Đào Nha là họ, còn ở Brazil là biệt danh. Người Bồ Đào Nha cũng hay nói tu falas (você fala), estou a comer (estou comendo), chamo-me (me chamo) và há (tem).\n\nTheo CAPLE, bài thi có bốn phần: Đọc (20 phút, 20 %), Viết (20 phút, 15 %), Nghe (25 phút, 35 %) và Nói (8 đến 10 phút, 30 %); từ 55 % là đạt. CAPLE không công bố đề mẫu của ACESSO, vì vậy số câu, dạng câu hỏi, số lần nghe (ở đây hai lần) và cách chia điểm trong từng phần do khóa học tự thiết kế, dựa theo đề mẫu A2 (CIPLE) của cùng trung tâm. Câu hỏi ở đây viết bằng tiếng Việt và phần Nghe ngắn, nên đề thi thật rất có thể khó hơn. Phần Nói thật thường có hai thí sinh; ở đây ứng dụng đóng vai giám khảo. Mọi câu hỏi do khóa học tự soạn, không phải đề thi thật.\n\nTheo CAPLE, để xin quốc tịch Bồ Đào Nha cần ít nhất CIPLE (A2), không phải ACESSO.",
+      "formatSource": {
+        "publisher": "CAPLE, Centro de Avaliação e Certificação de Português Língua Estrangeira (Universidade de Lisboa)",
+        "references": [
+          {
+            "url": "https://caple.letras.ulisboa.pt/exame/1/acesso",
+            "title": "CAPLE: ACESSO, Certificado de Acesso ao Português (parts, minutes, weights, scale)",
+            "retrieved": "2026-12-22"
+          },
+          {
+            "url": "https://caple.letras.ulisboa.pt/pagina/3/normas-para-a-realizacao-dos-exames",
+            "title": "CAPLE: Normas para a realização dos exames",
+            "retrieved": "2026-12-22"
+          },
+          {
+            "url": "https://caple.letras.ulisboa.pt/pagina/2/faq",
+            "title": "CAPLE: Perguntas Frequentes (how a result is given; Portuguese nationality asks for CIPLE, A2)",
+            "retrieved": "2026-12-22"
+          },
+          {
+            "url": "https://caple.letras.ulisboa.pt/files/exemplos/CIPLE_CL_PIE.pdf",
+            "title": "CAPLE: CIPLE (A2) sample paper, reading and writing: kinds of question only",
+            "retrieved": "2026-12-22"
+          },
+          {
+            "url": "https://caple.letras.ulisboa.pt/files/exemplos/CIPLE_CO.pdf",
+            "title": "CAPLE: CIPLE (A2) sample paper, listening: kinds of question and number of plays only",
+            "retrieved": "2026-12-22"
+          }
+        ],
+        "checkedAgainstOfficialGuide": true,
+        "checkedBy": "coding agent (owner-delegated)",
+        "checkedAt": "2026-12-22",
+        "note": "Các phần, thời gian, tỷ lệ điểm và thang điểm theo trang ACESSO của CAPLE, đọc trực tiếp ngày 22/12/2026. Trang này không công bố số câu, dạng câu hỏi, đề mẫu hay điểm tối thiểu cho từng phần. Vắng một phần thi thì bài thi bị hủy (Normas, mục 15)."
+      },
+      "sections": [
+        {
+          "id": "reading",
+          "skill": "reading",
+          "title": "Compreensão da Leitura: Đọc",
+          "minutes": 20,
+          "maxPoints": 20,
+          "tasks": [
+            {
+              "id": "p1",
+              "title": "Phần 1: Năm thông báo và tin nhắn",
+              "instruction": "Đọc mỗi văn bản ngắn và chọn câu trả lời đúng.",
+              "format": "mcq3",
+              "itemsPerForm": 5
+            },
+            {
+              "id": "p2",
+              "title": "Phần 2: Một lá thư",
+              "instruction": "Đọc lá thư và trả lời năm câu hỏi.",
+              "format": "mcq3",
+              "itemsPerForm": 5
+            }
+          ]
+        },
+        {
+          "id": "writing",
+          "skill": "writing",
+          "title": "Produção e Interação Escritas: Viết",
+          "minutes": 20,
+          "maxPoints": 15,
+          "tasks": [
+            {
+              "id": "p1",
+              "title": "Phần 1: Điền phiếu",
+              "instruction": "Điền phiếu với thông tin trên thẻ.",
+              "format": "form",
+              "itemsPerForm": 1,
+              "points": 5,
+              "pointsPerField": true
+            },
+            {
+              "id": "p2",
+              "title": "Phần 2: Tin nhắn",
+              "instruction": "Viết một tin nhắn ngắn, có lời chào và lời kết. Ứng dụng chỉ tìm các ý của bài, lời chào, lời kết và độ dài; nó không biết câu viết đúng hay sai.",
+              "format": "short_text",
+              "itemsPerForm": 1,
+              "points": 10,
+              "noPointsBelowWords": 8,
+              "offSubjectRule": true
+            }
+          ]
+        },
+        {
+          "id": "listening",
+          "skill": "listening",
+          "title": "Compreensão do Oral: Nghe",
+          "minutes": 25,
+          "maxPoints": 35,
+          "playsPerRecording": 2,
+          "tasks": [
+            {
+              "id": "p1",
+              "title": "Phần 1: Sáu đoạn ngắn",
+              "instruction": "Nghe mỗi đoạn hai lần và chọn câu trả lời đúng.",
+              "format": "mcq3",
+              "itemsPerForm": 6
+            },
+            {
+              "id": "p2",
+              "title": "Phần 2: Câu nào, ở đâu?",
+              "instruction": "Nghe năm câu và chọn nơi người ta nói câu đó. Hai nơi không được dùng.",
+              "format": "matchToPool",
+              "itemsPerForm": 5,
+              "poolSize": 7
+            }
+          ]
+        },
+        {
+          "id": "speaking",
+          "skill": "speaking",
+          "title": "Produção e Interação Orais: Nói",
+          "minutes": 10,
+          "maxPoints": 30,
+          "simulatedIndividually": true,
+          "tasks": [
+            {
+              "id": "p1",
+              "title": "Phần 1: Về bản thân",
+              "instruction": "Trả lời câu hỏi của giám khảo về bản thân.",
+              "format": "conversation",
+              "itemsPerForm": 1,
+              "speakingMinutes": {
+                "min": 2,
+                "max": 4
+              },
+              "points": 15,
+              "pointsPerTurn": true
+            },
+            {
+              "id": "p2",
+              "title": "Phần 2: Một tình huống",
+              "instruction": "Nói chuyện với giám khảo trong một tình huống hằng ngày.",
+              "format": "conversation",
+              "itemsPerForm": 1,
+              "speakingMinutes": {
+                "min": 2,
+                "max": 5
+              },
+              "points": 15,
+              "pointsPerTurn": true
+            }
+          ]
+        }
+      ],
+      "passRule": {
+        "groups": [],
+        "total": {
+          "title": "Tổng điểm của bốn phần",
+          "min": 55,
+          "max": 100
+        },
+        "everySectionTaken": true
+      },
+      "readiness": {
+        "bands": [
+          {
+            "id": "ready_estimate",
+            "minGroupShare": 0.7,
+            "label": "Kết quả thi thử (ước tính): tốt",
+            "message": "Ở lần thi thử này, tổng điểm cao hơn mức 55 % một khoảng an toàn. Đây là ước tính từ bài luyện của khóa học, không phải điểm thi thật. Đề này dùng giọng Brazil. Trước khi đăng ký ACESSO, hãy luyện nghe giọng Bồ Đào Nha."
+          },
+          {
+            "id": "getting_close",
+            "minGroupShare": 0.55,
+            "label": "Kết quả thi thử (ước tính): vừa đạt",
+            "message": "Tổng điểm trên mức 55 %, nhưng chưa có khoảng an toàn. Hãy luyện thêm các phần yếu bên dưới. Đề này dùng giọng Brazil. Trước khi đăng ký ACESSO, hãy luyện nghe giọng Bồ Đào Nha."
+          },
+          {
+            "id": "not_yet",
+            "minGroupShare": 0,
+            "label": "Kết quả thi thử (ước tính): cần luyện thêm",
+            "message": "Tổng điểm còn dưới mức 55 %. Hãy luyện các phần yếu bên dưới rồi thử đề còn lại."
+          }
+        ],
+        "incomplete": "Chưa đủ dữ liệu để ước tính: cần làm đủ bốn phần, và phần Nói cần micro cùng nhận dạng giọng nói trên thiết bị. Các phần khác vẫn được tính điểm.",
+        "disclaimer": "Kết quả ước tính này dựa trên bài thi thử của khóa học: không phải kỳ thi ACESSO, không do CAPLE cấp và không dự đoán kết quả thi thật. Bài luyện dùng tiếng Bồ Đào Nha của Brazil, kỳ thi dùng tiếng Bồ Đào Nha châu Âu. Phần Viết và Nói được chấm bằng tiêu chí tự động đơn giản, nên điểm của hai phần này chỉ là gần đúng."
+      },
+      "items": [
+        {
+          "id": "pt.exi.a1_brasil.a_a1_01",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a1_01",
+            "clipId": "pt.clip.simulado_a_a1_01",
+            "question": "Người đàn ông mua gì?",
+            "options": [
+              {
+                "text": "Hai cốc cà phê và một bánh mì phô mai"
+              },
+              {
+                "text": "Một cốc cà phê và hai bánh mì phô mai"
+              },
+              {
+                "text": "Một cốc cà phê và một cái bánh ngọt"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_dialogues"
+          ],
+          "lexemeRefs": [
+            "pt:w:aqui",
+            "pt:w:bom",
+            "pt:w:bom-dia",
+            "pt:w:cafe",
+            "pt:w:comer",
+            "pt:w:de",
+            "pt:w:dia",
+            "pt:w:dois",
+            "pt:w:e",
+            "pt:w:levar",
+            "pt:w:nao",
+            "pt:w:pao",
+            "pt:w:pao-de-queijo",
+            "pt:w:para",
+            "pt:w:por",
+            "pt:w:por-favor",
+            "pt:w:queijo",
+            "pt:w:um"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a1_02",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a1_02",
+            "clipId": "pt.clip.simulado_a_a1_02",
+            "question": "Nhà vệ sinh ở đâu?",
+            "options": [
+              {
+                "text": "Tầng một, cạnh cầu thang"
+              },
+              {
+                "text": "Tầng năm, cạnh thang máy"
+              },
+              {
+                "text": "Tầng hai, cạnh thang máy"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_dialogues"
+          ],
+          "lexemeRefs": [
+            "pt:w:andar",
+            "pt:w:ao",
+            "pt:w:ao-lado",
+            "pt:w:banheiro",
+            "pt:w:do",
+            "pt:w:elevador",
+            "pt:w:ficar",
+            "pt:w:lado",
+            "pt:w:no",
+            "pt:w:o",
+            "pt:w:onde",
+            "pt:w:por",
+            "pt:w:por-favor",
+            "pt:w:segundo"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a1_03",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a1_03",
+            "clipId": "pt.clip.simulado_a_a1_03",
+            "question": "Hôm nay thư viện đóng cửa lúc mấy giờ?",
+            "options": [
+              {
+                "text": "4 giờ chiều"
+              },
+              {
+                "text": "9 giờ tối"
+              },
+              {
+                "text": "2 giờ chiều"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.announcements"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:abrir",
+            "pt:w:amanha",
+            "pt:w:biblioteca",
+            "pt:w:da",
+            "pt:w:fechar",
+            "pt:w:hoje",
+            "pt:w:manha",
+            "pt:w:nove",
+            "pt:w:quatro"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a1_04",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a1_04",
+            "clipId": "pt.clip.simulado_a_a1_04",
+            "question": "Người phụ nữ đến bằng cách nào?",
+            "options": [
+              {
+                "text": "Đi xe buýt"
+              },
+              {
+                "text": "Đi bộ"
+              },
+              {
+                "text": "Đi ô tô"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_dialogues"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:a-pe",
+            "pt:w:carro",
+            "pt:w:de",
+            "pt:w:e",
+            "pt:w:morar",
+            "pt:w:onibus",
+            "pt:w:ou",
+            "pt:w:pe",
+            "pt:w:perto",
+            "pt:w:vir",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a1_05",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a1_05",
+            "clipId": "pt.clip.simulado_a_a1_05",
+            "question": "Vì sao Rui không đi ăn tối được?",
+            "options": [
+              {
+                "text": "Anh bị ốm"
+              },
+              {
+                "text": "Anh phải đi làm"
+              },
+              {
+                "text": "Con trai anh bị ốm"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:aqui",
+            "pt:w:com",
+            "pt:w:doente",
+            "pt:w:estar",
+            "pt:w:filho",
+            "pt:w:hoje",
+            "pt:w:jantar-verb",
+            "pt:w:meu",
+            "pt:w:na",
+            "pt:w:nao",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:poder",
+            "pt:w:porque",
+            "pt:w:ser",
+            "pt:w:sexta-feira",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a1_06",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a1_06",
+            "clipId": "pt.clip.simulado_a_a1_06",
+            "question": "Hôm nay cái áo giá bao nhiêu?",
+            "options": [
+              {
+                "text": "50 real"
+              },
+              {
+                "text": "60 real"
+              },
+              {
+                "text": "70 real"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_dialogues"
+          ],
+          "lexemeRefs": [
+            "pt:w:camisa",
+            "pt:w:cinquenta",
+            "pt:w:com",
+            "pt:w:custar",
+            "pt:w:desconto",
+            "pt:w:esta",
+            "pt:w:hoje",
+            "pt:w:mas",
+            "pt:w:quanto",
+            "pt:w:quanto-custa",
+            "pt:w:real",
+            "pt:w:sessenta"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a2_01",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a2_01",
+            "clipId": "pt.clip.simulado_a_a2_01",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Nhà hàng"
+              },
+              {
+                "text": "Bệnh viện"
+              },
+              {
+                "text": "Khách sạn"
+              },
+              {
+                "text": "Trường học"
+              },
+              {
+                "text": "Sân bay"
+              },
+              {
+                "text": "Hiệu quần áo"
+              },
+              {
+                "text": "Rạp chiếu phim"
+              }
+            ],
+            "correct": 3
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:abrir",
+            "pt:w:e",
+            "pt:w:exercicio",
+            "pt:w:fazer",
+            "pt:w:livro",
+            "pt:w:na",
+            "pt:w:o",
+            "pt:w:pagina",
+            "pt:w:vinte"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a2_02",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a2_02",
+            "clipId": "pt.clip.simulado_a_a2_02",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Nhà hàng"
+              },
+              {
+                "text": "Bệnh viện"
+              },
+              {
+                "text": "Khách sạn"
+              },
+              {
+                "text": "Trường học"
+              },
+              {
+                "text": "Sân bay"
+              },
+              {
+                "text": "Hiệu quần áo"
+              },
+              {
+                "text": "Rạp chiếu phim"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:aqui",
+            "pt:w:chave",
+            "pt:w:cinco",
+            "pt:w:e",
+            "pt:w:estar",
+            "pt:w:o",
+            "pt:w:quarto",
+            "pt:w:ser"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a2_03",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a2_03",
+            "clipId": "pt.clip.simulado_a_a2_03",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Nhà hàng"
+              },
+              {
+                "text": "Bệnh viện"
+              },
+              {
+                "text": "Khách sạn"
+              },
+              {
+                "text": "Trường học"
+              },
+              {
+                "text": "Sân bay"
+              },
+              {
+                "text": "Hiệu quần áo"
+              },
+              {
+                "text": "Rạp chiếu phim"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:cardapio",
+            "pt:w:ja",
+            "pt:w:o",
+            "pt:w:querer",
+            "pt:w:ver",
+            "pt:w:voces"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a2_04",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a2_04",
+            "clipId": "pt.clip.simulado_a_a2_04",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Nhà hàng"
+              },
+              {
+                "text": "Bệnh viện"
+              },
+              {
+                "text": "Khách sạn"
+              },
+              {
+                "text": "Trường học"
+              },
+              {
+                "text": "Sân bay"
+              },
+              {
+                "text": "Hiệu quần áo"
+              },
+              {
+                "text": "Rạp chiếu phim"
+              }
+            ],
+            "correct": 5
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:casaco",
+            "pt:w:estar",
+            "pt:w:este",
+            "pt:w:pequeno",
+            "pt:w:ter",
+            "pt:w:um"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_a2_05",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-a_a2_05",
+            "clipId": "pt.clip.simulado_a_a2_05",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Nhà hàng"
+              },
+              {
+                "text": "Bệnh viện"
+              },
+              {
+                "text": "Khách sạn"
+              },
+              {
+                "text": "Trường học"
+              },
+              {
+                "text": "Sân bay"
+              },
+              {
+                "text": "Hiệu quần áo"
+              },
+              {
+                "text": "Rạp chiếu phim"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:chegar",
+            "pt:w:com",
+            "pt:w:dez",
+            "pt:w:em",
+            "pt:w:estar",
+            "pt:w:febre",
+            "pt:w:medico",
+            "pt:w:minuto",
+            "pt:w:o",
+            "pt:w:senhor"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a1_01",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a1_01",
+            "clipId": "pt.clip.simulado_b_a1_01",
+            "question": "Họ sẽ mua gì?",
+            "options": [
+              {
+                "text": "Cá và gạo"
+              },
+              {
+                "text": "Cá và cà chua"
+              },
+              {
+                "text": "Gạo và cà chua"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_dialogues"
+          ],
+          "lexemeRefs": [
+            "pt:w:arroz",
+            "pt:w:comprar",
+            "pt:w:e",
+            "pt:w:ja",
+            "pt:w:jantar",
+            "pt:w:nos",
+            "pt:w:o",
+            "pt:w:o-que",
+            "pt:w:para",
+            "pt:w:peixe",
+            "pt:w:que",
+            "pt:w:ter",
+            "pt:w:tomate",
+            "pt:w:vamos"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a1_02",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a1_02",
+            "clipId": "pt.clip.simulado_b_a1_02",
+            "question": "Phải rẽ ở đâu?",
+            "options": [
+              {
+                "text": "Rẽ phải, sau ngân hàng"
+              },
+              {
+                "text": "Rẽ trái, trước ngân hàng"
+              },
+              {
+                "text": "Rẽ trái, sau ngân hàng"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_dialogues"
+          ],
+          "lexemeRefs": [
+            "pt:w:a-esquerda",
+            "pt:w:a-preposition",
+            "pt:w:banco",
+            "pt:w:com",
+            "pt:w:com-licenca",
+            "pt:w:correio",
+            "pt:w:depois",
+            "pt:w:do",
+            "pt:w:e",
+            "pt:w:em",
+            "pt:w:em-frente",
+            "pt:w:ficar",
+            "pt:w:o",
+            "pt:w:onde",
+            "pt:w:seguir",
+            "pt:w:siga-em-frente",
+            "pt:w:virar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a1_03",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a1_03",
+            "clipId": "pt.clip.simulado_b_a1_03",
+            "question": "Tàu đi Campinas chạy lúc mấy giờ?",
+            "options": [
+              {
+                "text": "10:20"
+              },
+              {
+                "text": "10:00"
+              },
+              {
+                "text": "10:40"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.announcements"
+          ],
+          "lexemeRefs": [
+            "pt:w:dez",
+            "pt:w:e",
+            "pt:w:hora",
+            "pt:w:nao",
+            "pt:w:o",
+            "pt:w:para",
+            "pt:w:sair",
+            "pt:w:trem",
+            "pt:w:vinte"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a1_04",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a1_04",
+            "clipId": "pt.clip.simulado_b_a1_04",
+            "question": "Anh (em) trai của người đàn ông trông thế nào?",
+            "options": [
+              {
+                "text": "Cao, tóc đen"
+              },
+              {
+                "text": "Thấp, tóc đen"
+              },
+              {
+                "text": "Thấp, tóc trắng"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_dialogues"
+          ],
+          "lexemeRefs": [
+            "pt:w:alto",
+            "pt:w:baixo",
+            "pt:w:cabelo",
+            "pt:w:como",
+            "pt:w:e",
+            "pt:w:ele",
+            "pt:w:irmao",
+            "pt:w:nao",
+            "pt:w:o",
+            "pt:w:preto",
+            "pt:w:ser",
+            "pt:w:seu",
+            "pt:w:ter"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a1_05",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a1_05",
+            "clipId": "pt.clip.simulado_b_a1_05",
+            "question": "Buổi học đàn ghi-ta vào ngày nào?",
+            "options": [
+              {
+                "text": "Thứ Ba"
+              },
+              {
+                "text": "Thứ Sáu"
+              },
+              {
+                "text": "Thứ Tư"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:ate",
+            "pt:w:aula",
+            "pt:w:de",
+            "pt:w:la",
+            "pt:w:na",
+            "pt:w:nao",
+            "pt:w:oi",
+            "pt:w:quarta-feira",
+            "pt:w:seis",
+            "pt:w:ser",
+            "pt:w:violao"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a1_06",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p1",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a1_06",
+            "clipId": "pt.clip.simulado_b_a1_06",
+            "question": "Chiều thứ Bảy người phụ nữ làm gì?",
+            "options": [
+              {
+                "text": "Đi biển với các con"
+              },
+              {
+                "text": "Đi làm"
+              },
+              {
+                "text": "Ở nhà"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_dialogues"
+          ],
+          "lexemeRefs": [
+            "pt:w:a-preposition",
+            "pt:w:a-tarde",
+            "pt:w:com",
+            "pt:w:de",
+            "pt:w:de-manha",
+            "pt:w:eu",
+            "pt:w:filho",
+            "pt:w:ir",
+            "pt:w:manha",
+            "pt:w:meu",
+            "pt:w:no",
+            "pt:w:praia",
+            "pt:w:sabado",
+            "pt:w:so",
+            "pt:w:trabalhar",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a2_01",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a2_01",
+            "clipId": "pt.clip.simulado_b_a2_01",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Ngân hàng"
+              },
+              {
+                "text": "Siêu thị"
+              },
+              {
+                "text": "Trong taxi"
+              },
+              {
+                "text": "Hiệu thuốc"
+              },
+              {
+                "text": "Bảo tàng"
+              },
+              {
+                "text": "Quán cà phê"
+              },
+              {
+                "text": "Bể bơi"
+              }
+            ],
+            "correct": 3
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:almoco",
+            "pt:w:depois",
+            "pt:w:do",
+            "pt:w:e",
+            "pt:w:este",
+            "pt:w:jantar",
+            "pt:w:remedio",
+            "pt:w:tomar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a2_02",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a2_02",
+            "clipId": "pt.clip.simulado_b_a2_02",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Ngân hàng"
+              },
+              {
+                "text": "Siêu thị"
+              },
+              {
+                "text": "Trong taxi"
+              },
+              {
+                "text": "Hiệu thuốc"
+              },
+              {
+                "text": "Bảo tàng"
+              },
+              {
+                "text": "Quán cà phê"
+              },
+              {
+                "text": "Bể bơi"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:aeroporto",
+            "pt:w:meu",
+            "pt:w:o",
+            "pt:w:oito",
+            "pt:w:para",
+            "pt:w:por",
+            "pt:w:por-favor",
+            "pt:w:ser",
+            "pt:w:voo"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a2_03",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a2_03",
+            "clipId": "pt.clip.simulado_b_a2_03",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Ngân hàng"
+              },
+              {
+                "text": "Siêu thị"
+              },
+              {
+                "text": "Trong taxi"
+              },
+              {
+                "text": "Hiệu thuốc"
+              },
+              {
+                "text": "Bảo tàng"
+              },
+              {
+                "text": "Quán cà phê"
+              },
+              {
+                "text": "Bể bơi"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:ao",
+            "pt:w:ao-lado",
+            "pt:w:as",
+            "pt:w:batata",
+            "pt:w:carne",
+            "pt:w:cebola",
+            "pt:w:da",
+            "pt:w:e",
+            "pt:w:entrada",
+            "pt:w:ficar",
+            "pt:w:lado",
+            "pt:w:perto"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a2_04",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a2_04",
+            "clipId": "pt.clip.simulado_b_a2_04",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Ngân hàng"
+              },
+              {
+                "text": "Siêu thị"
+              },
+              {
+                "text": "Trong taxi"
+              },
+              {
+                "text": "Hiệu thuốc"
+              },
+              {
+                "text": "Bảo tàng"
+              },
+              {
+                "text": "Quán cà phê"
+              },
+              {
+                "text": "Bể bơi"
+              }
+            ],
+            "correct": 5
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:cha",
+            "pt:w:com",
+            "pt:w:de",
+            "pt:w:e",
+            "pt:w:limao",
+            "pt:w:por",
+            "pt:w:por-favor",
+            "pt:w:suco",
+            "pt:w:um"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_a2_05",
+          "itemVersion": 1,
+          "sectionId": "listening",
+          "taskId": "p2",
+          "exercise": {
+            "type": "listeningComprehension",
+            "id": "pt-exx-a1_brasil-b_a2_05",
+            "clipId": "pt.clip.simulado_b_a2_05",
+            "question": "Người ta nói câu này ở đâu?",
+            "options": [
+              {
+                "text": "Ngân hàng"
+              },
+              {
+                "text": "Siêu thị"
+              },
+              {
+                "text": "Trong taxi"
+              },
+              {
+                "text": "Hiệu thuốc"
+              },
+              {
+                "text": "Bảo tàng"
+              },
+              {
+                "text": "Quán cà phê"
+              },
+              {
+                "text": "Bể bơi"
+              }
+            ],
+            "correct": 4
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.short_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:antigo",
+            "pt:w:foto",
+            "pt:w:muito",
+            "pt:w:nao",
+            "pt:w:poder",
+            "pt:w:por",
+            "pt:w:por-favor",
+            "pt:w:quadro",
+            "pt:w:sala",
+            "pt:w:tirar",
+            "pt:w:ver",
+            "pt:w:voces"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l1_01",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l1_01",
+            "readingId": "pt.read.simulado_a_l1_01",
+            "question": "Caio nhờ Bia làm gì?",
+            "options": [
+              {
+                "text": "Đi xe buýt một mình"
+              },
+              {
+                "text": "Đợi anh ở nhà ga"
+              },
+              {
+                "text": "Gọi taxi cho anh"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_messages"
+          ],
+          "lexemeRefs": [
+            "pt:w:atrasado",
+            "pt:w:esperar",
+            "pt:w:estacao",
+            "pt:w:estar",
+            "pt:w:mim",
+            "pt:w:na",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:onibus",
+            "pt:w:por",
+            "pt:w:por-favor"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l1_02",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l1_02",
+            "readingId": "pt.read.simulado_a_l1_02",
+            "question": "Chủ nhật tiệm bánh thế nào?",
+            "options": [
+              {
+                "text": "Đóng cửa cả ngày"
+              },
+              {
+                "text": "Mở đến 20 giờ"
+              },
+              {
+                "text": "Chỉ mở buổi sáng"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.notices_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:de",
+            "pt:w:de-manha",
+            "pt:w:manha",
+            "pt:w:sabado",
+            "pt:w:segunda-feira",
+            "pt:w:so"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l1_03",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l1_03",
+            "readingId": "pt.read.simulado_a_l1_03",
+            "question": "Câu nào đúng về căn phòng?",
+            "options": [
+              {
+                "text": "Ở gần trường đại học"
+              },
+              {
+                "text": "Được nuôi mèo"
+              },
+              {
+                "text": "Không có internet"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.notices_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:aceitar",
+            "pt:w:animal",
+            "pt:w:banheiro",
+            "pt:w:com",
+            "pt:w:da",
+            "pt:w:e",
+            "pt:w:grande",
+            "pt:w:internet",
+            "pt:w:mes",
+            "pt:w:nao",
+            "pt:w:perto",
+            "pt:w:por",
+            "pt:w:preco",
+            "pt:w:quarto",
+            "pt:w:real",
+            "pt:w:universidade"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l1_04",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l1_04",
+            "readingId": "pt.read.simulado_a_l1_04",
+            "question": "Hôm nay phải làm gì?",
+            "options": [
+              {
+                "text": "Chờ thang máy"
+              },
+              {
+                "text": "Đi cầu thang"
+              },
+              {
+                "text": "Gọi điện cho lễ tân"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.notices_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:ao",
+            "pt:w:ao-lado",
+            "pt:w:da",
+            "pt:w:elevador",
+            "pt:w:escada",
+            "pt:w:estar",
+            "pt:w:funcionar",
+            "pt:w:hoje",
+            "pt:w:lado",
+            "pt:w:nao",
+            "pt:w:o",
+            "pt:w:recepcao",
+            "pt:w:usar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l1_05",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l1_05",
+            "readingId": "pt.read.simulado_a_l1_05",
+            "question": "Hôm nay mua ba áo phông thì trả bao nhiêu?",
+            "options": [
+              {
+                "text": "90 real"
+              },
+              {
+                "text": "30 real"
+              },
+              {
+                "text": "60 real"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.notices_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:camiseta",
+            "pt:w:comprar",
+            "pt:w:duas",
+            "pt:w:e",
+            "pt:w:hoje",
+            "pt:w:pagar",
+            "pt:w:real",
+            "pt:w:so",
+            "pt:w:tres",
+            "pt:w:uma"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l2_01",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l2_01",
+            "readingId": "pt.read.simulado_a_l2",
+            "question": "Rita ở Salvador bao lâu rồi?",
+            "options": [
+              {
+                "text": "Một tuần"
+              },
+              {
+                "text": "Một ngày"
+              },
+              {
+                "text": "Một tháng"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:a-tarde",
+            "pt:w:almocar",
+            "pt:w:arroz",
+            "pt:w:bom",
+            "pt:w:caro",
+            "pt:w:chover",
+            "pt:w:cidade",
+            "pt:w:com",
+            "pt:w:comer",
+            "pt:w:da",
+            "pt:w:de",
+            "pt:w:de-manha",
+            "pt:w:e",
+            "pt:w:em",
+            "pt:w:entao",
+            "pt:w:escrever",
+            "pt:w:esta-chovendo",
+            "pt:w:estar",
+            "pt:w:eu",
+            "pt:w:ficar",
+            "pt:w:haver",
+            "pt:w:hoje",
+            "pt:w:hotel",
+            "pt:w:manha",
+            "pt:w:mar",
+            "pt:w:marido",
+            "pt:w:mas",
+            "pt:w:meu",
+            "pt:w:muito",
+            "pt:w:na",
+            "pt:w:nadar",
+            "pt:w:nao",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nos",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:ontem",
+            "pt:w:para",
+            "pt:w:peixe",
+            "pt:w:pequeno",
+            "pt:w:perto",
+            "pt:w:praia",
+            "pt:w:quarto",
+            "pt:w:restaurante",
+            "pt:w:sabado",
+            "pt:w:semana",
+            "pt:w:ser",
+            "pt:w:sexta-feira",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:vamos",
+            "pt:w:visitar",
+            "pt:w:voce",
+            "pt:w:voltar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l2_02",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l2_02",
+            "readingId": "pt.read.simulado_a_l2",
+            "question": "Khách sạn thế nào?",
+            "options": [
+              {
+                "text": "Lớn và gần biển"
+              },
+              {
+                "text": "Nhỏ và gần biển"
+              },
+              {
+                "text": "Nhỏ và xa biển"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:a-tarde",
+            "pt:w:almocar",
+            "pt:w:arroz",
+            "pt:w:bom",
+            "pt:w:caro",
+            "pt:w:chover",
+            "pt:w:cidade",
+            "pt:w:com",
+            "pt:w:comer",
+            "pt:w:da",
+            "pt:w:de",
+            "pt:w:de-manha",
+            "pt:w:e",
+            "pt:w:em",
+            "pt:w:entao",
+            "pt:w:escrever",
+            "pt:w:esta-chovendo",
+            "pt:w:estar",
+            "pt:w:eu",
+            "pt:w:ficar",
+            "pt:w:haver",
+            "pt:w:hoje",
+            "pt:w:hotel",
+            "pt:w:manha",
+            "pt:w:mar",
+            "pt:w:marido",
+            "pt:w:mas",
+            "pt:w:meu",
+            "pt:w:muito",
+            "pt:w:na",
+            "pt:w:nadar",
+            "pt:w:nao",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nos",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:ontem",
+            "pt:w:para",
+            "pt:w:peixe",
+            "pt:w:pequeno",
+            "pt:w:perto",
+            "pt:w:praia",
+            "pt:w:quarto",
+            "pt:w:restaurante",
+            "pt:w:sabado",
+            "pt:w:semana",
+            "pt:w:ser",
+            "pt:w:sexta-feira",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:vamos",
+            "pt:w:visitar",
+            "pt:w:voce",
+            "pt:w:voltar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l2_03",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l2_03",
+            "readingId": "pt.read.simulado_a_l2",
+            "question": "Buổi sáng Rita làm gì?",
+            "options": [
+              {
+                "text": "Thăm thành phố"
+              },
+              {
+                "text": "Viết thư"
+              },
+              {
+                "text": "Bơi ở biển"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:a-tarde",
+            "pt:w:almocar",
+            "pt:w:arroz",
+            "pt:w:bom",
+            "pt:w:caro",
+            "pt:w:chover",
+            "pt:w:cidade",
+            "pt:w:com",
+            "pt:w:comer",
+            "pt:w:da",
+            "pt:w:de",
+            "pt:w:de-manha",
+            "pt:w:e",
+            "pt:w:em",
+            "pt:w:entao",
+            "pt:w:escrever",
+            "pt:w:esta-chovendo",
+            "pt:w:estar",
+            "pt:w:eu",
+            "pt:w:ficar",
+            "pt:w:haver",
+            "pt:w:hoje",
+            "pt:w:hotel",
+            "pt:w:manha",
+            "pt:w:mar",
+            "pt:w:marido",
+            "pt:w:mas",
+            "pt:w:meu",
+            "pt:w:muito",
+            "pt:w:na",
+            "pt:w:nadar",
+            "pt:w:nao",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nos",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:ontem",
+            "pt:w:para",
+            "pt:w:peixe",
+            "pt:w:pequeno",
+            "pt:w:perto",
+            "pt:w:praia",
+            "pt:w:quarto",
+            "pt:w:restaurante",
+            "pt:w:sabado",
+            "pt:w:semana",
+            "pt:w:ser",
+            "pt:w:sexta-feira",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:vamos",
+            "pt:w:visitar",
+            "pt:w:voce",
+            "pt:w:voltar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l2_04",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l2_04",
+            "readingId": "pt.read.simulado_a_l2",
+            "question": "Hôm nay vì sao cô ở trong phòng?",
+            "options": [
+              {
+                "text": "Vì trời mưa"
+              },
+              {
+                "text": "Vì cô bị ốm"
+              },
+              {
+                "text": "Vì cô phải làm việc"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:a-tarde",
+            "pt:w:almocar",
+            "pt:w:arroz",
+            "pt:w:bom",
+            "pt:w:caro",
+            "pt:w:chover",
+            "pt:w:cidade",
+            "pt:w:com",
+            "pt:w:comer",
+            "pt:w:da",
+            "pt:w:de",
+            "pt:w:de-manha",
+            "pt:w:e",
+            "pt:w:em",
+            "pt:w:entao",
+            "pt:w:escrever",
+            "pt:w:esta-chovendo",
+            "pt:w:estar",
+            "pt:w:eu",
+            "pt:w:ficar",
+            "pt:w:haver",
+            "pt:w:hoje",
+            "pt:w:hotel",
+            "pt:w:manha",
+            "pt:w:mar",
+            "pt:w:marido",
+            "pt:w:mas",
+            "pt:w:meu",
+            "pt:w:muito",
+            "pt:w:na",
+            "pt:w:nadar",
+            "pt:w:nao",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nos",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:ontem",
+            "pt:w:para",
+            "pt:w:peixe",
+            "pt:w:pequeno",
+            "pt:w:perto",
+            "pt:w:praia",
+            "pt:w:quarto",
+            "pt:w:restaurante",
+            "pt:w:sabado",
+            "pt:w:semana",
+            "pt:w:ser",
+            "pt:w:sexta-feira",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:vamos",
+            "pt:w:visitar",
+            "pt:w:voce",
+            "pt:w:voltar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_l2_05",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-a_l2_05",
+            "readingId": "pt.read.simulado_a_l2",
+            "question": "Rita muốn gặp Ana khi nào?",
+            "options": [
+              {
+                "text": "Tối thứ Sáu"
+              },
+              {
+                "text": "Trưa thứ Bảy"
+              },
+              {
+                "text": "Trưa Chủ nhật"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:a-tarde",
+            "pt:w:almocar",
+            "pt:w:arroz",
+            "pt:w:bom",
+            "pt:w:caro",
+            "pt:w:chover",
+            "pt:w:cidade",
+            "pt:w:com",
+            "pt:w:comer",
+            "pt:w:da",
+            "pt:w:de",
+            "pt:w:de-manha",
+            "pt:w:e",
+            "pt:w:em",
+            "pt:w:entao",
+            "pt:w:escrever",
+            "pt:w:esta-chovendo",
+            "pt:w:estar",
+            "pt:w:eu",
+            "pt:w:ficar",
+            "pt:w:haver",
+            "pt:w:hoje",
+            "pt:w:hotel",
+            "pt:w:manha",
+            "pt:w:mar",
+            "pt:w:marido",
+            "pt:w:mas",
+            "pt:w:meu",
+            "pt:w:muito",
+            "pt:w:na",
+            "pt:w:nadar",
+            "pt:w:nao",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nos",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:ontem",
+            "pt:w:para",
+            "pt:w:peixe",
+            "pt:w:pequeno",
+            "pt:w:perto",
+            "pt:w:praia",
+            "pt:w:quarto",
+            "pt:w:restaurante",
+            "pt:w:sabado",
+            "pt:w:semana",
+            "pt:w:ser",
+            "pt:w:sexta-feira",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:vamos",
+            "pt:w:visitar",
+            "pt:w:voce",
+            "pt:w:voltar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l1_01",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l1_01",
+            "readingId": "pt.read.simulado_b_l1_01",
+            "question": "Beto định làm gì?",
+            "options": [
+              {
+                "text": "Ăn cơm ở nhà"
+              },
+              {
+                "text": "Nấu cơm cho mẹ"
+              },
+              {
+                "text": "Học bài ở nhà Lia"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_messages"
+          ],
+          "lexemeRefs": [
+            "pt:w:arroz",
+            "pt:w:casa",
+            "pt:w:comer",
+            "pt:w:da",
+            "pt:w:e",
+            "pt:w:estar",
+            "pt:w:estudar",
+            "pt:w:frango",
+            "pt:w:geladeira",
+            "pt:w:ir",
+            "pt:w:ja",
+            "pt:w:mae",
+            "pt:w:na",
+            "pt:w:nove",
+            "pt:w:o",
+            "pt:w:voltar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l1_02",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l1_02",
+            "readingId": "pt.read.simulado_b_l1_02",
+            "question": "Ngày nào bảo tàng đóng cửa?",
+            "options": [
+              {
+                "text": "Thứ Hai"
+              },
+              {
+                "text": "Thứ Ba"
+              },
+              {
+                "text": "Chủ nhật"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.notices_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:aberto",
+            "pt:w:crianca",
+            "pt:w:das",
+            "pt:w:de",
+            "pt:w:domingo",
+            "pt:w:nao",
+            "pt:w:pagar",
+            "pt:w:terca-feira"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l1_03",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l1_03",
+            "readingId": "pt.read.simulado_b_l1_03",
+            "question": "Phải gọi cho Jorge khi nào?",
+            "options": [
+              {
+                "text": "Buổi sáng"
+              },
+              {
+                "text": "Buổi tối"
+              },
+              {
+                "text": "Buổi trưa"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.notices_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:azul",
+            "pt:w:bicicleta",
+            "pt:w:com",
+            "pt:w:das",
+            "pt:w:depois",
+            "pt:w:falar",
+            "pt:w:ligar",
+            "pt:w:noite",
+            "pt:w:novo",
+            "pt:w:quase",
+            "pt:w:real"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l1_04",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l1_04",
+            "readingId": "pt.read.simulado_b_l1_04",
+            "question": "Hôm nay học ở phòng nào?",
+            "options": [
+              {
+                "text": "Phòng 8"
+              },
+              {
+                "text": "Phòng 15"
+              },
+              {
+                "text": "Phòng 12"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.notices_info"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:aula",
+            "pt:w:chegar",
+            "pt:w:de",
+            "pt:w:hoje",
+            "pt:w:na",
+            "pt:w:nao",
+            "pt:w:professora",
+            "pt:w:sala",
+            "pt:w:ser"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l1_05",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p1",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l1_05",
+            "readingId": "pt.read.simulado_b_l1_05",
+            "question": "Phải mang theo những gì?",
+            "options": [
+              {
+                "text": "Nước và áo phông trắng"
+              },
+              {
+                "text": "Nước và một quả bóng"
+              },
+              {
+                "text": "Quả bóng và áo phông trắng"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_messages"
+          ],
+          "lexemeRefs": [
+            "pt:w:agua",
+            "pt:w:branco",
+            "pt:w:camiseta",
+            "pt:w:de",
+            "pt:w:e",
+            "pt:w:escola",
+            "pt:w:jogo",
+            "pt:w:na",
+            "pt:w:nao",
+            "pt:w:no",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:parque",
+            "pt:w:sabado",
+            "pt:w:ser",
+            "pt:w:trazer",
+            "pt:w:uma"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l2_01",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l2_01",
+            "readingId": "pt.read.simulado_b_l2",
+            "question": "Căn hộ của Marcos có gì?",
+            "options": [
+              {
+                "text": "Hai phòng ngủ"
+              },
+              {
+                "text": "Một phòng ngủ và một phòng khách nhỏ"
+              },
+              {
+                "text": "Một phòng khách lớn"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:agora",
+            "pt:w:andar",
+            "pt:w:apartamento",
+            "pt:w:aqui",
+            "pt:w:ate",
+            "pt:w:ate-logo",
+            "pt:w:azul",
+            "pt:w:banco",
+            "pt:w:barato",
+            "pt:w:bicicleta",
+            "pt:w:casaco",
+            "pt:w:centro",
+            "pt:w:cinco",
+            "pt:w:cozinha",
+            "pt:w:curso",
+            "pt:w:das",
+            "pt:w:de",
+            "pt:w:dele",
+            "pt:w:e",
+            "pt:w:elevador",
+            "pt:w:em",
+            "pt:w:eu",
+            "pt:w:fazer",
+            "pt:w:ferias",
+            "pt:w:ficar",
+            "pt:w:frio",
+            "pt:w:gostar",
+            "pt:w:ingles",
+            "pt:w:ir",
+            "pt:w:julho",
+            "pt:w:logo",
+            "pt:w:mas",
+            "pt:w:me",
+            "pt:w:meu",
+            "pt:w:morar",
+            "pt:w:muito",
+            "pt:w:nao",
+            "pt:w:nas",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nove",
+            "pt:w:novo",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:pequeno",
+            "pt:w:poder",
+            "pt:w:porque",
+            "pt:w:precisar",
+            "pt:w:predio",
+            "pt:w:quarto",
+            "pt:w:rapido",
+            "pt:w:sala",
+            "pt:w:ser",
+            "pt:w:ter",
+            "pt:w:trabalhar",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:visitar",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l2_02",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l2_02",
+            "readingId": "pt.read.simulado_b_l2",
+            "question": "Marcos không thích điều gì ở tòa nhà?",
+            "options": [
+              {
+                "text": "Ở xa trung tâm"
+              },
+              {
+                "text": "Rất ồn"
+              },
+              {
+                "text": "Không có thang máy"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:agora",
+            "pt:w:andar",
+            "pt:w:apartamento",
+            "pt:w:aqui",
+            "pt:w:ate",
+            "pt:w:ate-logo",
+            "pt:w:azul",
+            "pt:w:banco",
+            "pt:w:barato",
+            "pt:w:bicicleta",
+            "pt:w:casaco",
+            "pt:w:centro",
+            "pt:w:cinco",
+            "pt:w:cozinha",
+            "pt:w:curso",
+            "pt:w:das",
+            "pt:w:de",
+            "pt:w:dele",
+            "pt:w:e",
+            "pt:w:elevador",
+            "pt:w:em",
+            "pt:w:eu",
+            "pt:w:fazer",
+            "pt:w:ferias",
+            "pt:w:ficar",
+            "pt:w:frio",
+            "pt:w:gostar",
+            "pt:w:ingles",
+            "pt:w:ir",
+            "pt:w:julho",
+            "pt:w:logo",
+            "pt:w:mas",
+            "pt:w:me",
+            "pt:w:meu",
+            "pt:w:morar",
+            "pt:w:muito",
+            "pt:w:nao",
+            "pt:w:nas",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nove",
+            "pt:w:novo",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:pequeno",
+            "pt:w:poder",
+            "pt:w:porque",
+            "pt:w:precisar",
+            "pt:w:predio",
+            "pt:w:quarto",
+            "pt:w:rapido",
+            "pt:w:sala",
+            "pt:w:ser",
+            "pt:w:ter",
+            "pt:w:trabalhar",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:visitar",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l2_03",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l2_03",
+            "readingId": "pt.read.simulado_b_l2",
+            "question": "Marcos đi làm bằng gì?",
+            "options": [
+              {
+                "text": "Xe đạp"
+              },
+              {
+                "text": "Xe buýt"
+              },
+              {
+                "text": "Ô tô"
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:agora",
+            "pt:w:andar",
+            "pt:w:apartamento",
+            "pt:w:aqui",
+            "pt:w:ate",
+            "pt:w:ate-logo",
+            "pt:w:azul",
+            "pt:w:banco",
+            "pt:w:barato",
+            "pt:w:bicicleta",
+            "pt:w:casaco",
+            "pt:w:centro",
+            "pt:w:cinco",
+            "pt:w:cozinha",
+            "pt:w:curso",
+            "pt:w:das",
+            "pt:w:de",
+            "pt:w:dele",
+            "pt:w:e",
+            "pt:w:elevador",
+            "pt:w:em",
+            "pt:w:eu",
+            "pt:w:fazer",
+            "pt:w:ferias",
+            "pt:w:ficar",
+            "pt:w:frio",
+            "pt:w:gostar",
+            "pt:w:ingles",
+            "pt:w:ir",
+            "pt:w:julho",
+            "pt:w:logo",
+            "pt:w:mas",
+            "pt:w:me",
+            "pt:w:meu",
+            "pt:w:morar",
+            "pt:w:muito",
+            "pt:w:nao",
+            "pt:w:nas",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nove",
+            "pt:w:novo",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:pequeno",
+            "pt:w:poder",
+            "pt:w:porque",
+            "pt:w:precisar",
+            "pt:w:predio",
+            "pt:w:quarto",
+            "pt:w:rapido",
+            "pt:w:sala",
+            "pt:w:ser",
+            "pt:w:ter",
+            "pt:w:trabalhar",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:visitar",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l2_04",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l2_04",
+            "readingId": "pt.read.simulado_b_l2",
+            "question": "Buổi tối Marcos làm gì?",
+            "options": [
+              {
+                "text": "Làm ở ngân hàng"
+              },
+              {
+                "text": "Học tiếng Anh"
+              },
+              {
+                "text": "Đi mua sắm"
+              }
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:agora",
+            "pt:w:andar",
+            "pt:w:apartamento",
+            "pt:w:aqui",
+            "pt:w:ate",
+            "pt:w:ate-logo",
+            "pt:w:azul",
+            "pt:w:banco",
+            "pt:w:barato",
+            "pt:w:bicicleta",
+            "pt:w:casaco",
+            "pt:w:centro",
+            "pt:w:cinco",
+            "pt:w:cozinha",
+            "pt:w:curso",
+            "pt:w:das",
+            "pt:w:de",
+            "pt:w:dele",
+            "pt:w:e",
+            "pt:w:elevador",
+            "pt:w:em",
+            "pt:w:eu",
+            "pt:w:fazer",
+            "pt:w:ferias",
+            "pt:w:ficar",
+            "pt:w:frio",
+            "pt:w:gostar",
+            "pt:w:ingles",
+            "pt:w:ir",
+            "pt:w:julho",
+            "pt:w:logo",
+            "pt:w:mas",
+            "pt:w:me",
+            "pt:w:meu",
+            "pt:w:morar",
+            "pt:w:muito",
+            "pt:w:nao",
+            "pt:w:nas",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nove",
+            "pt:w:novo",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:pequeno",
+            "pt:w:poder",
+            "pt:w:porque",
+            "pt:w:precisar",
+            "pt:w:predio",
+            "pt:w:quarto",
+            "pt:w:rapido",
+            "pt:w:sala",
+            "pt:w:ser",
+            "pt:w:ter",
+            "pt:w:trabalhar",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:visitar",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_l2_05",
+          "itemVersion": 1,
+          "sectionId": "reading",
+          "taskId": "p2",
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "pt-exx-a1_brasil-b_l2_05",
+            "readingId": "pt.read.simulado_b_l2",
+            "question": "Marcos rủ Felipe đến khi nào?",
+            "options": [
+              {
+                "text": "Tháng Sáu"
+              },
+              {
+                "text": "Cuối tuần này"
+              },
+              {
+                "text": "Tháng Bảy"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "pt.obj.reading.short_texts"
+          ],
+          "lexemeRefs": [
+            "pt:w:a-noite",
+            "pt:w:a-preposition",
+            "pt:w:agora",
+            "pt:w:andar",
+            "pt:w:apartamento",
+            "pt:w:aqui",
+            "pt:w:ate",
+            "pt:w:ate-logo",
+            "pt:w:azul",
+            "pt:w:banco",
+            "pt:w:barato",
+            "pt:w:bicicleta",
+            "pt:w:casaco",
+            "pt:w:centro",
+            "pt:w:cinco",
+            "pt:w:cozinha",
+            "pt:w:curso",
+            "pt:w:das",
+            "pt:w:de",
+            "pt:w:dele",
+            "pt:w:e",
+            "pt:w:elevador",
+            "pt:w:em",
+            "pt:w:eu",
+            "pt:w:fazer",
+            "pt:w:ferias",
+            "pt:w:ficar",
+            "pt:w:frio",
+            "pt:w:gostar",
+            "pt:w:ingles",
+            "pt:w:ir",
+            "pt:w:julho",
+            "pt:w:logo",
+            "pt:w:mas",
+            "pt:w:me",
+            "pt:w:meu",
+            "pt:w:morar",
+            "pt:w:muito",
+            "pt:w:nao",
+            "pt:w:nas",
+            "pt:w:no",
+            "pt:w:noite",
+            "pt:w:nove",
+            "pt:w:novo",
+            "pt:w:num",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:pequeno",
+            "pt:w:poder",
+            "pt:w:porque",
+            "pt:w:precisar",
+            "pt:w:predio",
+            "pt:w:quarto",
+            "pt:w:rapido",
+            "pt:w:sala",
+            "pt:w:ser",
+            "pt:w:ter",
+            "pt:w:trabalhar",
+            "pt:w:um",
+            "pt:w:uma",
+            "pt:w:visitar",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_s1_01",
+          "itemVersion": 1,
+          "sectionId": "writing",
+          "taskId": "p1",
+          "exercise": {
+            "type": "simpleForm",
+            "id": "pt-exx-a1_brasil-a_s1_01",
+            "writingTaskId": "pt.write.simulado_a_ficha",
+            "instruction": "Bạn đăng ký vào một câu lạc bộ thể thao. Hãy điền phiếu với thông tin trên thẻ.",
+            "cueFacts": [
+              {
+                "label": "Tên",
+                "value": "Hoa"
+              },
+              {
+                "label": "Họ",
+                "value": "Tran"
+              },
+              {
+                "label": "Thành phố",
+                "value": "Recife"
+              },
+              {
+                "label": "Tuổi",
+                "value": "26"
+              }
+            ],
+            "fields": [
+              {
+                "id": "nome",
+                "label": "Nome",
+                "slotId": "name"
+              },
+              {
+                "id": "sobrenome",
+                "label": "Sobrenome",
+                "slotId": "surname"
+              },
+              {
+                "id": "cidade",
+                "label": "Cidade",
+                "slotId": "city"
+              },
+              {
+                "id": "idade",
+                "label": "Idade",
+                "slotId": "age"
+              }
+            ],
+            "rubric": {
+              "requiredSlots": [
+                {
+                  "id": "name",
+                  "description": "tên",
+                  "variants": [
+                    "hoa"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                },
+                {
+                  "id": "surname",
+                  "description": "họ của bạn",
+                  "variants": [
+                    "tran"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                },
+                {
+                  "id": "city",
+                  "description": "thành phố",
+                  "variants": [
+                    "recife",
+                    "recife pe",
+                    "recife/pe",
+                    "recife pernambuco",
+                    "recife brasil",
+                    "o recife",
+                    "em recife"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                },
+                {
+                  "id": "age",
+                  "description": "tuổi",
+                  "variants": [
+                    "26",
+                    "26 anos",
+                    "tenho 26 anos"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                }
+              ],
+              "minTokens": 4,
+              "maxTokens": 20
+            },
+            "modelAnswers": [
+              "Hoa | Tran | Recife | 26"
+            ]
+          },
+          "objectiveTargets": [
+            "pt.obj.writing.form_filling"
+          ],
+          "lexemeRefs": []
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_s2_01",
+          "itemVersion": 1,
+          "sectionId": "writing",
+          "taskId": "p2",
+          "exercise": {
+            "type": "guidedWriting",
+            "id": "pt-exx-a1_brasil-a_s2_01",
+            "writingTaskId": "pt.write.simulado_a_mensagem",
+            "writingMode": "guided",
+            "instruction": "Hãy nhắn cho João (15 đến 30 từ): chào, mời bạn ấy ăn trưa ở nhà bạn vào Chủ nhật, nói mấy giờ, rồi viết lời chào cuối tin nhắn.",
+            "cueFacts": [
+              {
+                "label": "Gửi",
+                "value": "João"
+              },
+              {
+                "label": "Ngày",
+                "value": "Chủ nhật"
+              }
+            ],
+            "rubric": {
+              "requiredSlots": [
+                {
+                  "id": "greeting",
+                  "description": "lời chào",
+                  "variants": [
+                    "fala",
+                    "opa",
+                    "oi",
+                    "oii",
+                    "oiii",
+                    "oie",
+                    "alô",
+                    "salve",
+                    "olá",
+                    "bom dia",
+                    "boa tarde",
+                    "boa noite",
+                    "caro",
+                    "cara",
+                    "querido",
+                    "querida",
+                    "prezado",
+                    "prezada",
+                    "e aí",
+                    "tudo bem",
+                    "tudo bom",
+                    "como vai",
+                    "como você está",
+                    "como está",
+                    "como estás",
+                    "joão",
+                    "lia"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                },
+                {
+                  "id": "lunch",
+                  "description": "lời mời ăn trưa",
+                  "variants": [
+                    "almoçar comigo",
+                    "almoçar com a gente",
+                    "almoçar conosco",
+                    "almoçar com minha família",
+                    "almoçar com a minha família",
+                    "almoço comigo",
+                    "almoço com a gente",
+                    "almoço conosco",
+                    "almoço com minha família",
+                    "almoço com a minha família",
+                    "vem almoçar",
+                    "venha almoçar",
+                    "quer almoçar",
+                    "vamos almoçar",
+                    "convido você para almoçar",
+                    "convidar você para almoçar",
+                    "te convido para almoçar",
+                    "almoçar com você",
+                    "almoçar com vocês",
+                    "o almoço é",
+                    "o almoço vai ser",
+                    "o almoço começa",
+                    "almoço às",
+                    "almoço ao meio dia",
+                    "almoço a partir"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true,
+                  "refused": [
+                    "na sua casa",
+                    "na tua casa",
+                    "sua casa",
+                    "tua casa",
+                    "não posso",
+                    "não vou",
+                    "almocei",
+                    "foi",
+                    "no restaurante",
+                    "no shopping",
+                    "num restaurante",
+                    "em um restaurante",
+                    "no trabalho",
+                    "jantar"
+                  ],
+                  "sentences": [
+                    {
+                      "all": [
+                        [
+                          "almoça",
+                          "almoçam",
+                          "almoçando",
+                          "pizza",
+                          "peixe",
+                          "frango",
+                          "prato",
+                          "sopa",
+                          "almocinho",
+                          "almoçar",
+                          "almoço",
+                          "almoce",
+                          "almoçamos",
+                          "churrasco",
+                          "feijoada",
+                          "comer",
+                          "come",
+                          "comemos",
+                          "comida",
+                          "pho",
+                          "phở",
+                          "macarrão"
+                        ],
+                        [
+                          "você também",
+                          "esperamos você",
+                          "esperando você",
+                          "te esperamos",
+                          "te esperar",
+                          "convite",
+                          "você está convidado",
+                          "vocês",
+                          "pode almoçar",
+                          "podem almoçar",
+                          "gostaria",
+                          "queria",
+                          "aceita",
+                          "toda",
+                          "dia de",
+                          "te convido",
+                          "tem almoço",
+                          "tem churrasco",
+                          "tem feijoada",
+                          "chega",
+                          "chegue",
+                          "traz",
+                          "traga",
+                          "você quer",
+                          "quer",
+                          "queria convidar",
+                          "convidar",
+                          "convido",
+                          "convidado",
+                          "vem",
+                          "venha",
+                          "vir",
+                          "vamos",
+                          "que tal",
+                          "aparece",
+                          "espero você",
+                          "te espero",
+                          "te chamar",
+                          "em casa",
+                          "minha casa",
+                          "com a gente",
+                          "comigo",
+                          "conosco",
+                          "você pode",
+                          "pode vir",
+                          "topa",
+                          "bora"
+                        ]
+                      ],
+                      "none": [
+                        "na sua casa",
+                        "na tua casa",
+                        "sua casa",
+                        "tua casa",
+                        "não posso",
+                        "não vou",
+                        "almocei",
+                        "foi",
+                        "no restaurante",
+                        "no shopping",
+                        "num restaurante",
+                        "em um restaurante",
+                        "no trabalho",
+                        "jantar"
+                      ]
+                    },
+                    {
+                      "all": [
+                        [
+                          "vou cozinhar",
+                          "vou fazer",
+                          "vamos fazer",
+                          "eu faço",
+                          "nós fazemos",
+                          "a gente faz",
+                          "vou preparar",
+                          "vamos preparar",
+                          "vou dar",
+                          "vamos ter",
+                          "vai ter",
+                          "tem um",
+                          "tem",
+                          "faço um"
+                        ],
+                        [
+                          "almoça",
+                          "almoçam",
+                          "almoçando",
+                          "pizza",
+                          "peixe",
+                          "frango",
+                          "prato",
+                          "sopa",
+                          "almocinho",
+                          "almoçar",
+                          "almoço",
+                          "almoce",
+                          "almoçamos",
+                          "churrasco",
+                          "feijoada",
+                          "comer",
+                          "come",
+                          "comemos",
+                          "comida",
+                          "pho",
+                          "phở",
+                          "macarrão"
+                        ]
+                      ],
+                      "none": [
+                        "na sua casa",
+                        "na tua casa",
+                        "sua casa",
+                        "tua casa",
+                        "não posso",
+                        "não vou",
+                        "almocei",
+                        "foi",
+                        "no restaurante",
+                        "no shopping",
+                        "num restaurante",
+                        "em um restaurante",
+                        "no trabalho",
+                        "jantar"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "home",
+                  "description": "ở nhà bạn",
+                  "variants": [
+                    "minha casa",
+                    "nossa casa",
+                    "minha casa nova",
+                    "meu apartamento",
+                    "nosso apartamento",
+                    "aqui em casa",
+                    "lá em casa",
+                    "em casa",
+                    "minha rua",
+                    "eu moro na rua",
+                    "meu endereço"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true
+                },
+                {
+                  "id": "day",
+                  "description": "Chủ nhật",
+                  "variants": [
+                    "domingo",
+                    "domingão"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                },
+                {
+                  "id": "time",
+                  "description": "mấy giờ",
+                  "variants": [
+                    "meio dia e meia",
+                    "doze em ponto",
+                    "a partir das 11",
+                    "a partir das 12",
+                    "umas doze",
+                    "pelas doze",
+                    "meio dia",
+                    "à uma",
+                    "à 1",
+                    "uma da tarde",
+                    "1 da tarde",
+                    "uma e meia",
+                    "1 e meia",
+                    "uma hora",
+                    "duas da tarde",
+                    "2 da tarde",
+                    "às onze",
+                    "às doze",
+                    "às treze",
+                    "às quatorze",
+                    "às duas",
+                    "onze horas",
+                    "onze e meia",
+                    "doze horas",
+                    "doze e meia",
+                    "treze horas",
+                    "treze e meia",
+                    "quatorze horas",
+                    "quatorze e meia",
+                    "duas horas",
+                    "duas e meia",
+                    "2 e meia",
+                    "11 30",
+                    "11 00",
+                    "11h e 30",
+                    "12 30",
+                    "12 00",
+                    "12h e 30",
+                    "13 30",
+                    "13 00",
+                    "13h e 30",
+                    "14 30",
+                    "14 00",
+                    "14h e 30",
+                    "às 2",
+                    "às 1"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true
+                },
+                {
+                  "id": "closing",
+                  "description": "lời chào cuối tin nhắn hoặc lời cảm ơn",
+                  "variants": [
+                    "até segunda",
+                    "até terça",
+                    "até quarta",
+                    "até quinta",
+                    "até sexta",
+                    "até segunda feira",
+                    "até terça feira",
+                    "até quarta feira",
+                    "até quinta feira",
+                    "até sexta feira",
+                    "a gente se vê",
+                    "nos vemos",
+                    "nos vemos lá",
+                    "te vejo lá",
+                    "te vejo",
+                    "vejo você",
+                    "a gente se encontra",
+                    "tchau",
+                    "até logo",
+                    "até sábado",
+                    "até domingo",
+                    "até amanhã",
+                    "até mais",
+                    "até lá",
+                    "até já",
+                    "até breve",
+                    "até",
+                    "um abraço",
+                    "abraços",
+                    "abraço",
+                    "abração",
+                    "saudades",
+                    "saudade",
+                    "fico à sua espera",
+                    "fico à tua espera",
+                    "beijão",
+                    "beijinho",
+                    "beijinhos",
+                    "bjs",
+                    "bj",
+                    "abs",
+                    "saudações",
+                    "cumprimentos",
+                    "com carinho",
+                    "te espero",
+                    "espero você",
+                    "espero por você",
+                    "nos falamos",
+                    "a gente se fala",
+                    "até a próxima",
+                    "fica bem",
+                    "fique bem",
+                    "se cuida",
+                    "um beijo",
+                    "beijos",
+                    "beijo",
+                    "obrigado",
+                    "obrigada",
+                    "valeu",
+                    "falou",
+                    "a gente conversa",
+                    "me escreve",
+                    "me escreva",
+                    "me responde",
+                    "me responda",
+                    "me avisa",
+                    "me avise",
+                    "me liga",
+                    "me ligue",
+                    "atenciosamente",
+                    "cordialmente"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true
+                }
+              ],
+              "minTokens": 10,
+              "maxTokens": 50
+            },
+            "modelAnswers": [
+              "Oi, João! Você quer almoçar na minha casa no domingo? O almoço é ao meio-dia. Até lá!"
+            ]
+          },
+          "objectiveTargets": [
+            "pt.obj.writing.short_message"
+          ],
+          "lexemeRefs": [
+            "pt:w:almocar",
+            "pt:w:almoco",
+            "pt:w:ao",
+            "pt:w:ate",
+            "pt:w:casa",
+            "pt:w:domingo",
+            "pt:w:la",
+            "pt:w:meio-dia",
+            "pt:w:minha",
+            "pt:w:na",
+            "pt:w:no",
+            "pt:w:o",
+            "pt:w:oi",
+            "pt:w:querer",
+            "pt:w:ser",
+            "pt:w:voce"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_s1_01",
+          "itemVersion": 1,
+          "sectionId": "writing",
+          "taskId": "p1",
+          "exercise": {
+            "type": "simpleForm",
+            "id": "pt-exx-a1_brasil-b_s1_01",
+            "writingTaskId": "pt.write.simulado_b_ficha",
+            "instruction": "Bạn đăng ký một khóa học nấu ăn. Hãy điền phiếu với thông tin trên thẻ.",
+            "cueFacts": [
+              {
+                "label": "Tên",
+                "value": "Duc Le"
+              },
+              {
+                "label": "Nước",
+                "value": "Việt Nam"
+              },
+              {
+                "label": "Nghề",
+                "value": "đầu bếp"
+              },
+              {
+                "label": "Điện thoại",
+                "value": "81 98765 4321"
+              }
+            ],
+            "fields": [
+              {
+                "id": "nome",
+                "label": "Nome completo",
+                "slotId": "name"
+              },
+              {
+                "id": "pais",
+                "label": "País",
+                "slotId": "country"
+              },
+              {
+                "id": "profissao",
+                "label": "Profissão",
+                "slotId": "job"
+              },
+              {
+                "id": "telefone",
+                "label": "Telefone",
+                "slotId": "phone"
+              }
+            ],
+            "rubric": {
+              "requiredSlots": [
+                {
+                  "id": "name",
+                  "description": "tên và họ",
+                  "variants": [
+                    "duc le",
+                    "le duc"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                },
+                {
+                  "id": "country",
+                  "description": "nước",
+                  "variants": [
+                    "vietnã",
+                    "vietnam",
+                    "vietname",
+                    "viet nam",
+                    "o vietnã",
+                    "do vietnã",
+                    "república socialista do vietnã"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                },
+                {
+                  "id": "job",
+                  "description": "nghề nghiệp",
+                  "variants": [
+                    "cozinheiro",
+                    "cozinheira",
+                    "sou cozinheiro",
+                    "chef",
+                    "chefe",
+                    "chefe de cozinha",
+                    "chef de cozinha",
+                    "sou chefe de cozinha",
+                    "cozinheiro chefe",
+                    "cozinheiro de restaurante",
+                    "trabalho como cozinheiro",
+                    "cozinheiro profissional"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true
+                },
+                {
+                  "id": "phone",
+                  "description": "số điện thoại",
+                  "variants": [
+                    "81 98765 4321",
+                    "81987654321",
+                    "81 987654321",
+                    "81 9 8765 4321",
+                    "55 81 98765 4321",
+                    "55 81987654321"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                }
+              ],
+              "minTokens": 4,
+              "maxTokens": 20
+            },
+            "modelAnswers": [
+              "Duc Le | Vietnã | cozinheiro | 81 98765 4321"
+            ]
+          },
+          "objectiveTargets": [
+            "pt.obj.writing.form_filling"
+          ],
+          "lexemeRefs": [
+            "pt:w:cozinheiro",
+            "pt:w:vietna"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_s2_01",
+          "itemVersion": 1,
+          "sectionId": "writing",
+          "taskId": "p2",
+          "exercise": {
+            "type": "guidedWriting",
+            "id": "pt-exx-a1_brasil-b_s2_01",
+            "writingTaskId": "pt.write.simulado_b_mensagem",
+            "writingMode": "guided",
+            "instruction": "Bạn đang đi nghỉ ở biển. Hãy nhắn cho Lia (15 đến 30 từ): chào, nói bạn đang ở đâu, thời tiết thế nào, rồi viết lời chào cuối tin nhắn.",
+            "cueFacts": [
+              {
+                "label": "Gửi",
+                "value": "Lia"
+              }
+            ],
+            "rubric": {
+              "requiredSlots": [
+                {
+                  "id": "greeting",
+                  "description": "lời chào",
+                  "variants": [
+                    "fala",
+                    "opa",
+                    "oi",
+                    "oii",
+                    "oiii",
+                    "oie",
+                    "alô",
+                    "salve",
+                    "olá",
+                    "bom dia",
+                    "boa tarde",
+                    "boa noite",
+                    "caro",
+                    "cara",
+                    "querido",
+                    "querida",
+                    "prezado",
+                    "prezada",
+                    "e aí",
+                    "tudo bem",
+                    "tudo bom",
+                    "como vai",
+                    "como você está",
+                    "como está",
+                    "como estás",
+                    "joão",
+                    "lia"
+                  ],
+                  "cueProvided": true,
+                  "repeatable": true
+                },
+                {
+                  "id": "where",
+                  "description": "bạn đang ở đâu",
+                  "variants": [
+                    "estamos em",
+                    "estamos no",
+                    "estamos na",
+                    "estamos numa",
+                    "estamos num",
+                    "estamos nas",
+                    "estamos aqui em",
+                    "estamos aqui no",
+                    "estamos aqui na",
+                    "estamos na praia",
+                    "estou em",
+                    "estou no",
+                    "estou na",
+                    "estou numa",
+                    "estou num",
+                    "estou nas",
+                    "estou aqui em",
+                    "estou aqui no",
+                    "estou aqui na",
+                    "estou na praia",
+                    "a gente está em",
+                    "a gente está no",
+                    "a gente está na",
+                    "a gente está numa",
+                    "a gente está num",
+                    "a gente está nas",
+                    "a gente está aqui em",
+                    "a gente está aqui no",
+                    "a gente está aqui na",
+                    "a gente está na praia",
+                    "viajei a",
+                    "viajei para",
+                    "viajamos a",
+                    "viajamos para",
+                    "vim a",
+                    "vim para",
+                    "viemos a",
+                    "viemos para",
+                    "cheguei em",
+                    "cheguei ao",
+                    "cheguei a",
+                    "cheguei ontem a",
+                    "cheguei ontem em",
+                    "cheguei hoje a",
+                    "cheguei hoje em",
+                    "chegamos em",
+                    "chegamos ao",
+                    "chegamos a",
+                    "chegamos ontem a",
+                    "chegamos ontem em",
+                    "chegamos hoje a",
+                    "chegamos hoje em"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true,
+                  "refused": [
+                    "estou no trabalho",
+                    "estou no escritório",
+                    "estou em casa",
+                    "estou no metrô",
+                    "estou no ônibus",
+                    "estou na minha casa",
+                    "estou na escola",
+                    "estou na aula",
+                    "estamos no trabalho",
+                    "estamos no escritório",
+                    "estamos em casa",
+                    "estamos no metrô",
+                    "estamos no ônibus",
+                    "estamos na minha casa",
+                    "estamos na escola",
+                    "estamos na aula",
+                    "tô no trabalho",
+                    "tô no escritório",
+                    "tô em casa",
+                    "tô no metrô",
+                    "tô no ônibus",
+                    "tô na minha casa",
+                    "tô na escola",
+                    "tô na aula"
+                  ],
+                  "sentences": [
+                    {
+                      "all": [
+                        [
+                          "aqui",
+                          "praia"
+                        ],
+                        [
+                          "em",
+                          "no",
+                          "na",
+                          "de",
+                          "do",
+                          "da"
+                        ],
+                        [
+                          "é",
+                          "está",
+                          "faz",
+                          "tem",
+                          "estou",
+                          "estamos",
+                          "aqui em",
+                          "aqui no",
+                          "aqui na"
+                        ]
+                      ],
+                      "none": [
+                        "você está",
+                        "vocês estão",
+                        "suas férias",
+                        "sua",
+                        "quero",
+                        "queria",
+                        "vou",
+                        "vamos",
+                        "gosto",
+                        "não estou",
+                        "no trabalho",
+                        "no escritório",
+                        "em casa",
+                        "na minha casa",
+                        "trabalhando",
+                        "estudando",
+                        "na escola",
+                        "bem no"
+                      ]
+                    },
+                    {
+                      "all": [
+                        [
+                          "passei",
+                          "passamos",
+                          "ficamos",
+                          "fico",
+                          "fiquei"
+                        ],
+                        [
+                          "em",
+                          "no",
+                          "na"
+                        ],
+                        [
+                          "dia",
+                          "dias",
+                          "semana",
+                          "férias",
+                          "praia",
+                          "hotel",
+                          "até"
+                        ]
+                      ],
+                      "none": [
+                        "você está",
+                        "vocês estão",
+                        "suas férias",
+                        "sua",
+                        "quero",
+                        "queria",
+                        "vou",
+                        "vamos",
+                        "gosto",
+                        "não estou",
+                        "no trabalho",
+                        "no escritório",
+                        "em casa",
+                        "na minha casa",
+                        "trabalhando",
+                        "estudando",
+                        "na escola",
+                        "bem no"
+                      ]
+                    },
+                    {
+                      "all": [
+                        [
+                          "estou",
+                          "estamos",
+                          "tô",
+                          "a gente está",
+                          "vim",
+                          "viemos",
+                          "cheguei",
+                          "chegamos",
+                          "passo",
+                          "passamos",
+                          "passando",
+                          "passar",
+                          "viajei",
+                          "viajamos"
+                        ],
+                        [
+                          "em",
+                          "de",
+                          "do",
+                          "da",
+                          "no",
+                          "na",
+                          "num",
+                          "numa",
+                          "nas",
+                          "nos",
+                          "para",
+                          "aqui em",
+                          "a",
+                          "à",
+                          "ao"
+                        ]
+                      ],
+                      "none": [
+                        "você está",
+                        "vocês estão",
+                        "suas férias",
+                        "sua",
+                        "quero",
+                        "queria",
+                        "vou",
+                        "vamos",
+                        "gosto",
+                        "não estou",
+                        "no trabalho",
+                        "no escritório",
+                        "em casa",
+                        "na minha casa",
+                        "trabalhando",
+                        "estudando",
+                        "na escola",
+                        "bem no"
+                      ]
+                    },
+                    {
+                      "all": [
+                        [
+                          "férias"
+                        ],
+                        [
+                          "em",
+                          "no",
+                          "na",
+                          "aqui"
+                        ]
+                      ],
+                      "none": [
+                        "você está",
+                        "vocês estão",
+                        "suas férias",
+                        "sua",
+                        "quero",
+                        "queria",
+                        "vou",
+                        "vamos",
+                        "gosto",
+                        "não estou",
+                        "no trabalho",
+                        "no escritório",
+                        "em casa",
+                        "na minha casa",
+                        "trabalhando",
+                        "estudando",
+                        "na escola",
+                        "bem no",
+                        "são em",
+                        "nas férias",
+                        "de férias em janeiro",
+                        "de férias em julho"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "weather",
+                  "description": "thời tiết",
+                  "variants": [
+                    "ensolarado",
+                    "chovendo",
+                    "nublado",
+                    "chuvoso",
+                    "ventando",
+                    "tempo está",
+                    "tempo hoje",
+                    "tempo aqui",
+                    "tempo não está",
+                    "tempo é",
+                    "tempo bom",
+                    "bom tempo",
+                    "tempo ótimo",
+                    "tempo lindo",
+                    "céu está",
+                    "céu azul",
+                    "dia lindo",
+                    "dia bonito",
+                    "dia está",
+                    "dia de sol",
+                    "clima",
+                    "temperatura",
+                    "sem nuvens",
+                    "sem chuva",
+                    "não chove",
+                    "não faz frio",
+                    "não faz calor",
+                    "não tem nuvens",
+                    "não há nuvens"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true,
+                  "sentences": [
+                    {
+                      "all": [
+                        [
+                          "calor",
+                          "quente",
+                          "quentes",
+                          "frios",
+                          "fria",
+                          "quentinho",
+                          "quentinha",
+                          "sol",
+                          "frio",
+                          "chuva",
+                          "chove",
+                          "vento",
+                          "nuvens",
+                          "fresco",
+                          "graus",
+                          "neve"
+                        ],
+                        [
+                          "está",
+                          "estão",
+                          "tá",
+                          "faz",
+                          "fez",
+                          "fazia",
+                          "estava",
+                          "teve",
+                          "choveu",
+                          "fazendo",
+                          "tem",
+                          "há",
+                          "é",
+                          "são",
+                          "chove",
+                          "chovendo",
+                          "muito",
+                          "muita",
+                          "bastante",
+                          "tempo",
+                          "pouco",
+                          "que",
+                          "com"
+                        ]
+                      ],
+                      "none": [
+                        "gosto",
+                        "gosta",
+                        "adoro",
+                        "amo",
+                        "quero",
+                        "prefiro",
+                        "vai fazer",
+                        "vai estar",
+                        "vai ter",
+                        "você está",
+                        "aí",
+                        "não gosto"
+                      ]
+                    },
+                    {
+                      "all": [
+                        [
+                          "chove",
+                          "choveu"
+                        ]
+                      ],
+                      "none": [
+                        "gosto",
+                        "gosta",
+                        "adoro",
+                        "amo",
+                        "quero",
+                        "prefiro",
+                        "vai fazer",
+                        "vai estar",
+                        "vai ter",
+                        "você está",
+                        "aí",
+                        "não gosto"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "closing",
+                  "description": "lời chào cuối tin nhắn hoặc lời cảm ơn",
+                  "variants": [
+                    "até segunda",
+                    "até terça",
+                    "até quarta",
+                    "até quinta",
+                    "até sexta",
+                    "até segunda feira",
+                    "até terça feira",
+                    "até quarta feira",
+                    "até quinta feira",
+                    "até sexta feira",
+                    "a gente se vê",
+                    "nos vemos",
+                    "nos vemos lá",
+                    "te vejo lá",
+                    "te vejo",
+                    "vejo você",
+                    "a gente se encontra",
+                    "tchau",
+                    "até logo",
+                    "até sábado",
+                    "até domingo",
+                    "até amanhã",
+                    "até mais",
+                    "até lá",
+                    "até já",
+                    "até breve",
+                    "até",
+                    "um abraço",
+                    "abraços",
+                    "abraço",
+                    "abração",
+                    "saudades",
+                    "saudade",
+                    "fico à sua espera",
+                    "fico à tua espera",
+                    "beijão",
+                    "beijinho",
+                    "beijinhos",
+                    "bjs",
+                    "bj",
+                    "abs",
+                    "saudações",
+                    "cumprimentos",
+                    "com carinho",
+                    "te espero",
+                    "espero você",
+                    "espero por você",
+                    "nos falamos",
+                    "a gente se fala",
+                    "até a próxima",
+                    "fica bem",
+                    "fique bem",
+                    "se cuida",
+                    "um beijo",
+                    "beijos",
+                    "beijo",
+                    "obrigado",
+                    "obrigada",
+                    "valeu",
+                    "falou",
+                    "a gente conversa",
+                    "me escreve",
+                    "me escreva",
+                    "me responde",
+                    "me responda",
+                    "me avisa",
+                    "me avise",
+                    "me liga",
+                    "me ligue",
+                    "atenciosamente",
+                    "cordialmente"
+                  ],
+                  "cueProvided": false,
+                  "repeatable": true
+                }
+              ],
+              "minTokens": 10,
+              "maxTokens": 50
+            },
+            "modelAnswers": [
+              "Oi, Lia! Estou de férias em Natal. A praia é linda e faz muito calor. Volto na segunda. Um abraço!"
+            ]
+          },
+          "objectiveTargets": [
+            "pt.obj.writing.short_message"
+          ],
+          "lexemeRefs": [
+            "pt:w:a",
+            "pt:w:calor",
+            "pt:w:de",
+            "pt:w:e",
+            "pt:w:em",
+            "pt:w:estar",
+            "pt:w:fazer",
+            "pt:w:ferias",
+            "pt:w:lindo",
+            "pt:w:muito",
+            "pt:w:na",
+            "pt:w:natal",
+            "pt:w:oi",
+            "pt:w:praia",
+            "pt:w:segundo",
+            "pt:w:ser",
+            "pt:w:um",
+            "pt:w:voltar"
+          ]
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_o1_01",
+          "itemVersion": 1,
+          "sectionId": "speaking",
+          "taskId": "p1",
+          "exercise": {
+            "type": "interactionScenario",
+            "id": "pt-exx-a1_brasil-a_o1_01",
+            "scenarioId": "pt.scenario.simulado_a_p1"
+          },
+          "objectiveTargets": [
+            "pt.obj.interaction.everyday_conversation"
+          ],
+          "lexemeRefs": []
+        },
+        {
+          "id": "pt.exi.a1_brasil.a_o2_01",
+          "itemVersion": 1,
+          "sectionId": "speaking",
+          "taskId": "p2",
+          "exercise": {
+            "type": "interactionScenario",
+            "id": "pt-exx-a1_brasil-a_o2_01",
+            "scenarioId": "pt.scenario.simulado_a_p2"
+          },
+          "objectiveTargets": [
+            "pt.obj.interaction.practical_needs"
+          ],
+          "lexemeRefs": []
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_o1_01",
+          "itemVersion": 1,
+          "sectionId": "speaking",
+          "taskId": "p1",
+          "exercise": {
+            "type": "interactionScenario",
+            "id": "pt-exx-a1_brasil-b_o1_01",
+            "scenarioId": "pt.scenario.simulado_b_p1"
+          },
+          "objectiveTargets": [
+            "pt.obj.interaction.everyday_conversation"
+          ],
+          "lexemeRefs": []
+        },
+        {
+          "id": "pt.exi.a1_brasil.b_o2_01",
+          "itemVersion": 1,
+          "sectionId": "speaking",
+          "taskId": "p2",
+          "exercise": {
+            "type": "interactionScenario",
+            "id": "pt-exx-a1_brasil-b_o2_01",
+            "scenarioId": "pt.scenario.simulado_b_p2"
+          },
+          "objectiveTargets": [
+            "pt.obj.interaction.everyday_conversation"
+          ],
+          "lexemeRefs": []
+        }
+      ],
+      "forms": [
+        {
+          "formId": "a",
+          "itemIds": [
+            "pt.exi.a1_brasil.a_a1_01",
+            "pt.exi.a1_brasil.a_a1_02",
+            "pt.exi.a1_brasil.a_a1_03",
+            "pt.exi.a1_brasil.a_a1_04",
+            "pt.exi.a1_brasil.a_a1_05",
+            "pt.exi.a1_brasil.a_a1_06",
+            "pt.exi.a1_brasil.a_a2_01",
+            "pt.exi.a1_brasil.a_a2_02",
+            "pt.exi.a1_brasil.a_a2_03",
+            "pt.exi.a1_brasil.a_a2_04",
+            "pt.exi.a1_brasil.a_a2_05",
+            "pt.exi.a1_brasil.a_l1_01",
+            "pt.exi.a1_brasil.a_l1_02",
+            "pt.exi.a1_brasil.a_l1_03",
+            "pt.exi.a1_brasil.a_l1_04",
+            "pt.exi.a1_brasil.a_l1_05",
+            "pt.exi.a1_brasil.a_l2_01",
+            "pt.exi.a1_brasil.a_l2_02",
+            "pt.exi.a1_brasil.a_l2_03",
+            "pt.exi.a1_brasil.a_l2_04",
+            "pt.exi.a1_brasil.a_l2_05",
+            "pt.exi.a1_brasil.a_s1_01",
+            "pt.exi.a1_brasil.a_s2_01",
+            "pt.exi.a1_brasil.a_o1_01",
+            "pt.exi.a1_brasil.a_o2_01"
+          ]
+        },
+        {
+          "formId": "b",
+          "itemIds": [
+            "pt.exi.a1_brasil.b_a1_01",
+            "pt.exi.a1_brasil.b_a1_02",
+            "pt.exi.a1_brasil.b_a1_03",
+            "pt.exi.a1_brasil.b_a1_04",
+            "pt.exi.a1_brasil.b_a1_05",
+            "pt.exi.a1_brasil.b_a1_06",
+            "pt.exi.a1_brasil.b_a2_01",
+            "pt.exi.a1_brasil.b_a2_02",
+            "pt.exi.a1_brasil.b_a2_03",
+            "pt.exi.a1_brasil.b_a2_04",
+            "pt.exi.a1_brasil.b_a2_05",
+            "pt.exi.a1_brasil.b_l1_01",
+            "pt.exi.a1_brasil.b_l1_02",
+            "pt.exi.a1_brasil.b_l1_03",
+            "pt.exi.a1_brasil.b_l1_04",
+            "pt.exi.a1_brasil.b_l1_05",
+            "pt.exi.a1_brasil.b_l2_01",
+            "pt.exi.a1_brasil.b_l2_02",
+            "pt.exi.a1_brasil.b_l2_03",
+            "pt.exi.a1_brasil.b_l2_04",
+            "pt.exi.a1_brasil.b_l2_05",
+            "pt.exi.a1_brasil.b_s1_01",
+            "pt.exi.a1_brasil.b_s2_01",
+            "pt.exi.a1_brasil.b_o1_01",
+            "pt.exi.a1_brasil.b_o2_01"
+          ]
+        }
+      ]
+    }
+  ]
+}

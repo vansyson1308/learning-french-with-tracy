@@ -211,6 +211,23 @@ describe("German inflection endings (P3d de)", () => {
   });
 });
 
+describe("words with a hyphen (P3d pt)", () => {
+  const lexeme = (id: string, form: string) => ({ id, lemma: form, surface: form, lookupForm: form, partOfSpeech: "expression", glosses: { vi: form } });
+  const lexicon = { lexemes: [lexeme("pt:w:segunda-feira", "segunda-feira"), lexeme("pt:w:segundo", "segunda")] } as unknown as Parameters<typeof buildLexemeIndex>[1];
+  const verbs = { verbs: [] } as unknown as Parameters<typeof buildLexemeIndex>[2];
+  const found = (lang: string, text: string) => {
+    const story = { id: `${lang}.story.x`, band: "A1-1", newLexemes: [], sentences: [{ speaker: "N", text, translation: {} }] } as unknown as StorySource;
+    return analyzeStory(lang, story, { index: buildLexemeIndex(lang, lexicon, verbs), functionWords: new Set(["na"]), bands: new Map() }).lexemes;
+  };
+
+  test("segunda-feira is one lexeme where the language asks for it; elsewhere nothing changes", () => {
+    expect(found("pt", "Na segunda-feira")).toEqual(["pt:w:segunda-feira"]);
+    expect(found("pt", "Na segunda, feira")).toEqual(["pt:w:segundo"]);
+    expect(buildPlugin("fr").storyHyphens).toBeUndefined();
+    expect(found("fr", "Na segunda-feira")).toEqual(["pt:w:segundo"]);
+  });
+});
+
 describe("validator", () => {
   test("the committed stories pass: 46 + 6 micro Spanish, 10 + 6 micro French, every token resolved, ≥ 95 % known", () => {
     for (const [lang, t, n] of [["es", ES, 52], ["fr", FR, 16]] as const) {

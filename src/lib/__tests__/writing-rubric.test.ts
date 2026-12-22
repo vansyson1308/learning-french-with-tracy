@@ -302,3 +302,36 @@ describe("a form field as a whole value (LanguageRules.formFieldWhole)", () => {
     expect(verdict("es", slots(["leer", "nadar"], ["22"]), "leer, nadar y cocinar", "22 años")).toBe("meets_rubric");
   });
 });
+
+describe("P5k: a slot realized by meaning groups in one sentence", () => {
+  const slot = (sentences: NonNullable<WritingRubric["requiredSlots"][number]["sentences"]>): WritingRubric => ({
+    requiredSlots: [{ id: "s", description: "a point", variants: ["je déménage"], cueProvided: false, sentences }],
+    minTokens: 2,
+    maxTokens: 60,
+  });
+  const has = (text: string, r: WritingRubric) =>
+    evaluateGuidedWriting({ rules: languageRules("fr"), targetLanguage: "French", text, rubric: r, promptText: "Écrivez à Camille", knownVocabulary: KNOWN }).matchedSlotIds.includes("s");
+  const home = slot([{ all: [["acheté", "trouvé"], ["maison", "appartement"]], none: ["je cherche"] }]);
+
+  test("every group in one sentence, in any order; the fixed variants still count", () => {
+    expect(has("Une maison ! Oui, j'ai trouvé une maison à Paris.", home)).toBe(true);
+    expect(has("La maison ? Nous avons acheté.", home)).toBe(false);
+    expect(has("J'ai trouvé un chat.", home)).toBe(false);
+    expect(has("Bonjour, je déménage.", home)).toBe(true);
+  });
+
+  test("a `none` run and a denied group refuse the sentence", () => {
+    expect(has("J'ai trouvé un chat et je cherche une maison.", home)).toBe(false);
+    expect(has("Je n'ai pas acheté la maison.", home)).toBe(false);
+  });
+
+  test("`negated` wants the denial itself; `last` looks at the end of the text only", () => {
+    const absent = slot([{ all: [["pas"], ["venir"]], negated: true }]);
+    expect(has("Je ne peux pas venir.", absent)).toBe(true);
+    expect(has("Je peux venir.", absent)).toBe(false);
+    const bye = slot([{ all: [["salut"]], last: true }]);
+    expect(has("Bonjour Paul. J'habite à Paris. J'ai un chat. Salut ! Marie", bye)).toBe(true);
+    expect(has("Salut Paul. J'habite à Paris. J'ai un chat. Merci ! Marie", bye)).toBe(false);
+    expect(has("Salut Paul ! Merci", bye)).toBe(false);
+  });
+});

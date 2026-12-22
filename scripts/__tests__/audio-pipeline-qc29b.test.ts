@@ -10,7 +10,7 @@ import os from "os";
 import path from "path";
 
 import { asrCacheKey, asrModelId, mergeAsrResults, splitPlanByCache, type AsrPlan } from "../lib/asr-cache";
-import { ownerListeningLines, splitReview, techQaDoc } from "../lib/audio-qa";
+import { assetsToMakeAgain, ownerListeningLines, splitReview, techQaDoc, wordsBeyond } from "../lib/audio-qa";
 import { packClipRecipe, resynthesisProblems } from "../lib/audio-recipe";
 import { packAssetKey, parseDecodedSec, parseEdgeSilence, QA_THRESHOLDS, technicalIssues, type ClipMeasurement, type TechnicalQa } from "../lib/piper-audio";
 import { buildSynthScript, loadEngines, type Voice } from "../lib/tts";
@@ -239,5 +239,29 @@ describe("re-synthesis of flagged clips with Piper (§3.4)", () => {
     expect(resynthesisCandidates.map((r) => r.clipId)).toEqual(["de.clip.neu"]);
     const lines = ownerListeningLines("de", [{ ...ownerListening[0], assetPath: "assets/audio/de/abc.mp3" }]);
     expect(lines[0]).toBe("- [ ] de: nghe xem có bị méo/rè không — `de-en:Die Milch ist kalt.` «Die Milch ist kalt.» (`assets/audio/de/abc.mp3`)");
+  });
+});
+
+describe("a voice that goes on with words of its own (run 51084502476)", () => {
+  const bad = [
+    ["Bonjour, deux croissants et un grand pain, s'il vous plaît. Voilà. Et avec ça ? C'est tout, merci.", "Bonjour, deux croissants et un grand pain, s'il-vous-plaît, 5 euros au chêne. Curry, vigne, foin, fin, vertu zeim. Voilà qui avec ça. C'est tout, merci."],
+    ["Dix-huit euros. Par carte ou en espèces ?", "fin 18 euros par carte ou en espèce fin fin de l'est"],
+  ] as const;
+  const good = [
+    ["Bonjour, un billet pour Nantes, s'il vous plaît. Ça fait quarante-deux euros.", "Bonjour, un billet pour Nantes s'il vous plait. Ça fait 42 euros."],
+    ["Vous parlez vietnamien ? Anglais ?", "Vous parlez Vietnamiens-Anglais."],
+    ["白", "拜 你好 吗 我"],
+  ] as const;
+
+  test("is told from numbers written as digits and from words misheard", () => {
+    for (const [text, heard] of bad) expect(wordsBeyond(text, heard)).toBeGreaterThanOrEqual(3);
+    for (const [text, heard] of good) expect(wordsBeyond(text, heard)).toBeLessThan(3);
+  });
+
+  test("its clip is made again when a run is reused, like one that failed the technical checks", () => {
+    const plan = [...bad, ...good].map(([text], i) => ({ clipId: `c${i}`, assetKey: `k${i}`, text }));
+    const asr = Object.fromEntries([...bad, ...good].map(([, text], i) => [`c${i}`, { text }]));
+    const tech = plan.map((c) => ({ assetKey: c.assetKey, technical: c.assetKey === "k2" ? ("fail" as const) : ("pass" as const) }));
+    expect(assetsToMakeAgain(tech, plan, asr).sort()).toEqual(["k0", "k1", "k2"]);
   });
 });

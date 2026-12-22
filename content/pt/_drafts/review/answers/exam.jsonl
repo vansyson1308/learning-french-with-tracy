@@ -1,0 +1,85 @@
+{"id":"pt.write.simulado_a_ficha","say":"[\"Hoa\", \"Trần\", \"Recife\", \"26 anos\"]","expect":true}
+{"id":"pt.write.simulado_a_ficha","say":"[\"hoa\", \"tran\", \"recife\", \"26\"]","expect":true}
+{"id":"pt.write.simulado_a_ficha","say":"[\"Hoa\", \"Tran\", \"Recife\", \"62\"]","expect":false}
+{"id":"pt.write.simulado_a_ficha","say":"[\"Hoa\", \"Tran\", \"Santos\", \"26\"]","expect":false}
+{"id":"pt.write.simulado_a_ficha","say":"[\"Hoa\", \"Recife\", \"Tran\", \"\"]","expect":false}
+{"id":"pt.write.simulado_b_ficha","say":"[\"Duc Le\", \"Vietnam\", \"cozinheiro\", \"81987654321\"]","expect":true}
+{"id":"pt.write.simulado_b_ficha","say":"[\"Le Duc\", \"Vietnã\", \"cozinheira\", \"81 98765-4321\"]","expect":true}
+{"id":"pt.write.simulado_b_ficha","say":"[\"Duc Le\", \"Brasil\", \"cozinheiro\", \"81 98765 4321\"]","expect":false}
+{"id":"pt.write.simulado_b_ficha","say":"[\"Duc Le\", \"Vietnã\", \"médico\", \"81 98765 4321\"]","expect":false}
+{"id":"pt.write.simulado_a_mensagem","say":"Olá João, tudo bem? Quer almoçar comigo no domingo em minha casa às 12h? Um abraço, Lan","expect":true}
+{"id":"pt.write.simulado_a_mensagem","say":"Oi João! No domingo vou fazer um almoço na minha casa. Venha ao meio-dia e meia! Beijos","expect":true}
+{"id":"pt.write.simulado_a_mensagem","say":"Oi, João! Vamos almoçar na minha casa domingo, às 13h30? Tchau!","expect":true}
+{"id":"pt.write.simulado_a_mensagem","say":"Bom dia João, você pode vir almoçar aqui em casa no domingo às 13:00? Até domingo!","expect":true}
+{"id":"pt.write.simulado_a_mensagem","say":"Oi, João! Você quer jantar na minha casa no sábado? O jantar é às sete. Até lá!","expect":false}
+{"id":"pt.write.simulado_a_mensagem","say":"Oi, João! Você quer almoçar na minha casa no domingo? Eu vou fazer peixe. Até lá!","expect":false}
+{"id":"pt.write.simulado_a_mensagem","say":"Oi, João! Você quer almoçar na minha casa no sábado? O almoço é ao meio-dia. Até lá!","expect":false}
+{"id":"pt.write.simulado_b_mensagem","say":"Oi Lia, tudo bem? Estou na praia em Salvador. Aqui está muito quente e o mar é lindo. Beijos!","expect":true}
+{"id":"pt.write.simulado_b_mensagem","say":"Olá, Lia! Eu estou em Ha Long. O tempo está bom e tem muito sol. Até logo!","expect":true}
+{"id":"pt.write.simulado_b_mensagem","say":"Oi Lia! A gente está no Rio, na praia. Hoje está chovendo, mas é legal. Tchau!","expect":true}
+{"id":"pt.write.simulado_b_mensagem","say":"Oi, Lia! Eu gosto muito de peixe e de arroz. Você quer vir na minha casa? Um abraço!","expect":false}
+{"id":"pt.write.simulado_b_mensagem","say":"Oi, Lia! Estou de férias em Natal. A praia é linda e eu nado muito. Um abraço!","expect":false}
+{"id":"pt.scenario.simulado_a_p1/l0","say":"Meu nome é Lan","expect":"name"}
+{"id":"pt.scenario.simulado_a_p1/l0","say":"Oi, bom dia, eu me chamo Lan","expect":"name"}
+{"id":"pt.scenario.simulado_a_p1/l0","say":"Sou a Lan","expect":"name"}
+{"id":"pt.scenario.simulado_a_p1/l0","say":"Meu nome é Maria","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p1/l1","say":"Eu sou do Vietnã","expect":"from"}
+{"id":"pt.scenario.simulado_a_p1/l1","say":"Venho do Vietnã, de Hanói","expect":"from"}
+{"id":"pt.scenario.simulado_a_p1/l1","say":"Eu sou do Brasil","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p1/l1","say":"Não sou do Vietnã","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p1/l2","say":"Eu trabalho em um restaurante","expect":"job"}
+{"id":"pt.scenario.simulado_a_p1/l2","say":"Tô trabalhando num restaurante","expect":"job"}
+{"id":"pt.scenario.simulado_a_p1/l2","say":"Trabalho no restaurante do meu tio","expect":"job"}
+{"id":"pt.scenario.simulado_a_p1/l2","say":"Eu estudo na universidade","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p1/l2","say":"Não trabalho num restaurante","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p2/l0","say":"Quero um quilo de tomate","expect":"tomatoes"}
+{"id":"pt.scenario.simulado_a_p2/l0","say":"Eu queria 1 kg de tomate, por favor","expect":"tomatoes"}
+{"id":"pt.scenario.simulado_a_p2/l0","say":"Me vê um quilo de tomates","expect":"tomatoes"}
+{"id":"pt.scenario.simulado_a_p2/l0","say":"Quero um quilo de batata","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p2/l0","say":"Quero dois quilos de tomate","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p2/l1","say":"Não, obrigada. Quanto é?","expect":"price"}
+{"id":"pt.scenario.simulado_a_p2/l1","say":"Só isso, quanto custa?","expect":"price"}
+{"id":"pt.scenario.simulado_a_p2/l1","say":"Não. Quanto fica?","expect":"price"}
+{"id":"pt.scenario.simulado_a_p2/l1","say":"Mais nada, qual é o preço?","expect":"price"}
+{"id":"pt.scenario.simulado_a_p2/l1","say":"Quero mais um quilo","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p2/l1","say":"Sim, por favor","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p2/l2","say":"Posso pagar com cartão?","expect":"card"}
+{"id":"pt.scenario.simulado_a_p2/l2","say":"Aceita cartão de crédito?","expect":"card"}
+{"id":"pt.scenario.simulado_a_p2/l2","say":"Posso pagar no cartão?","expect":"card"}
+{"id":"pt.scenario.simulado_a_p2/l2","say":"Obrigado, tchau","expect":"no match"}
+{"id":"pt.scenario.simulado_a_p2/l2","say":"Não tenho cartão","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p1/l0","say":"Me chamo Nam","expect":"name"}
+{"id":"pt.scenario.simulado_b_p1/l0","say":"Boa tarde, meu nome é Nam","expect":"name"}
+{"id":"pt.scenario.simulado_b_p1/l0","say":"Meu nome é Pedro","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p1/l1","say":"Moro em Santos","expect":"city"}
+{"id":"pt.scenario.simulado_b_p1/l1","say":"Tô morando em Santos","expect":"city"}
+{"id":"pt.scenario.simulado_b_p1/l1","say":"Moro no Recife","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p1/l1","say":"Não moro em Santos","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Sim, tenho uma irmã mais velha","expect":"sister"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Tenho sim, uma irmã","expect":"sister"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Só tenho uma irmã","expect":"sister"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Tenho um irmão","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Não tenho irmãs","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Tenho duas irmãs","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Quero sim","expect":"yes"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Claro, vamos","expect":"yes"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Sim, adoro cinema","expect":"yes"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Eu gostaria muito","expect":"yes"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Não posso no sábado","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Desculpe, não quero","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l1","say":"Às sete da noite","expect":"time"}
+{"id":"pt.scenario.simulado_b_p2/l1","say":"Pode ser às 19h","expect":"time"}
+{"id":"pt.scenario.simulado_b_p2/l1","say":"Que tal às sete?","expect":"time"}
+{"id":"pt.scenario.simulado_b_p2/l1","say":"Às 7 da noite","expect":"time"}
+{"id":"pt.scenario.simulado_b_p2/l1","say":"Sete horas","expect":"time"}
+{"id":"pt.scenario.simulado_b_p2/l1","say":"Às oito da noite","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l1","say":"Às sete da manhã","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l1","say":"Às sete e meia","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l2","say":"Em frente ao cinema","expect":"place"}
+{"id":"pt.scenario.simulado_b_p2/l2","say":"Na frente do cinema","expect":"place"}
+{"id":"pt.scenario.simulado_b_p2/l2","say":"Vamos nos encontrar na entrada do cinema","expect":"place"}
+{"id":"pt.scenario.simulado_b_p2/l2","say":"A gente se encontra na porta do cinema","expect":"place"}
+{"id":"pt.scenario.simulado_b_p2/l2","say":"Em frente do cinema","expect":"place"}
+{"id":"pt.scenario.simulado_b_p2/l2","say":"Em casa","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l2","say":"Na estação","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l2","say":"Atrás do cinema","expect":"no match"}

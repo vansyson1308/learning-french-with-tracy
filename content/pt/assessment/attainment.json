@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "language": "pt",
+  "level": "A1",
+  "principle": "A learner's CEFR-aligned A1 estimate counts a communicative domain as demonstrated only when EVERY objective listed for that domain below carries a real 'demonstrated' checkpoint verdict under the latest-attempt policy. The list is the authored denominator: it names every essential objective that is aligned directly to an A1 descriptor scale in the domain. Non-essential direct objectives are listed under excludedObjectiveIds with the pedagogical reason; nothing is omitted silently. The A1 Capstone samples one representative objective per domain and therefore can contribute evidence but can never complete a domain on its own.",
+  "domains": [
+    {
+      "domain": "spoken_reception",
+      "requiredObjectiveIds": [
+        "pt.obj.listening.short_info",
+        "pt.obj.listening.announcements",
+        "pt.obj.listening.short_dialogues"
+      ],
+      "excludedObjectiveIds": [],
+      "rationale": "Facts in a recording, announcements and short dialogues: the three A1 listening activities the Section 3 checkpoint is to score, in Brazilian voices. Word recognition is direct at Pre-A1 only and is not listed."
+    },
+    {
+      "domain": "written_reception",
+      "requiredObjectiveIds": [
+        "pt.obj.reading.short_messages",
+        "pt.obj.reading.notices_info",
+        "pt.obj.reading.short_texts"
+      ],
+      "excludedObjectiveIds": [],
+      "rationale": "Messages, notices and very short texts: the three A1 reading activities the Section 3 checkpoint is to score."
+    },
+    {
+      "domain": "spoken_production",
+      "requiredObjectiveIds": [
+        "pt.obj.speaking.formulaic",
+        "pt.obj.speaking.self_intro",
+        "pt.obj.speaking.give_info"
+      ],
+      "excludedObjectiveIds": [
+        {
+          "objectiveId": "pt.obj.speaking.describe",
+          "reason": "Separate short phrases only: the checker credits recognised words, not a connected description. It is practised and reported on its own, and the estimate does not depend on it."
+        }
+      ],
+      "rationale": "Set phrases, a self-introduction and simple facts, all checked from recognised words in the Section 4 checkpoint."
+    },
+    {
+      "domain": "written_production",
+      "requiredObjectiveIds": [
+        "pt.obj.writing.personal_info",
+        "pt.obj.writing.phrases_sentences",
+        "pt.obj.writing.short_message"
+      ],
+      "excludedObjectiveIds": [
+        {
+          "objectiveId": "pt.obj.writing.form_filling",
+          "reason": "Discrete labelled fields prove less than guided sentences do. It is practised and reported on its own, and the estimate does not depend on it."
+        }
+      ],
+      "rationale": "Personal facts, sentences and a short message: the three guided writing activities the Section 5 checkpoint is to score."
+    },
+    {
+      "domain": "interaction",
+      "requiredObjectiveIds": [
+        "pt.obj.interaction.everyday_conversation",
+        "pt.obj.interaction.practical_needs"
+      ],
+      "excludedObjectiveIds": [],
+      "rationale": "An A1 estimate needs both: talking with someone, and getting something done."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{"id": "fr.scenario.delf_a_entretien/l2", "say": "Dans une usine", "expect": true}
+{"id": "fr.scenario.delf_a_entretien/l2", "say": "Dans un restaurant", "expect": true}
+{"id": "fr.scenario.delf_a_entretien/l2", "say": "Dans une banque", "expect": true}
+{"id": "fr.scenario.delf_a_entretien/l2", "say": "Au supermarché", "expect": true}
+{"id": "fr.scenario.delf_a_entretien/l2", "say": "Oui, dans un hôtel", "expect": true}
+{"id": "fr.scenario.delf_a_entretien/l1", "say": "Je suis de Hanoï", "expect": true}
+{"id": "fr.scenario.delf_a_entretien/l1", "say": "Je suis du Vietnam", "expect": true}
+{"id": "fr.scenario.delf_a_entretien/l1", "say": "Je suis de bonne humeur", "expect": false}
+{"id": "fr.scenario.delf_a_entretien/l1", "say": "Je suis de retour", "expect": false}
+{"id": "fr.scenario.delf_a_entretien/l1", "say": "Je suis de la famille Nguyen", "expect": false}
+{"id": "fr.scenario.delf_a_entretien/l1", "say": "Je viens de la gare", "expect": false}
+{"id": "fr.scenario.delf_a_entretien/l1", "say": "Je viens du travail", "expect": false}
+{"id": "fr.scenario.delf_a_entretien/l3", "say": "Rien de spécial", "expect": true}
+{"id": "fr.scenario.delf_a_entretien/l3", "say": "Je ne fais rien", "expect": true}
+{"id": "fr.scenario.delf_b_echange/l2", "say": "Quelle est votre spécialité ?", "expect": true}
+{"id": "fr.scenario.delf_b_echange/l2", "say": "C'est quoi, votre spécialité ?", "expect": true}
+{"id": "fr.scenario.delf_b_echange/l2", "say": "Vous utilisez beaucoup d'épices ?", "expect": true}
+{"id": "fr.scenario.delf_a_echange/l3", "say": "C'est du café ou du thé le matin ?", "expect": true}
+{"id": "fr.scenario.delf_a_echange/l3", "say": "Vous mangez des œufs ?", "expect": true}
+{"id": "fr.scenario.delf_a_fleurs/l3", "say": "CB", "expect": true}
+{"id": "fr.scenario.delf_a_fleurs/l3", "say": "Par CB", "expect": true}
+{"id": "fr.scenario.delf_a_fleurs/l3", "say": "CB, s'il vous plaît", "expect": true}
+{"id": "fr.scenario.delf_a_fleurs/l3", "say": "Je prends la carte", "expect": true}
+{"id": "fr.scenario.delf_a_fleurs/l3", "say": "Vous prenez les espèces ?", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Samedi, si possible", "expect": true}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Samedi, c'est bien", "expect": true}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Samedi, je ne peux pas", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Samedi, non", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Samedi, c'est impossible", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Pas samedi", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Je ne viens pas samedi", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Samedi je ne suis pas là", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l2", "say": "Samedi je suis occupé", "expect": false}
+{"id": "fr.scenario.delf_a_fleurs/l1", "say": "Le jaune, non", "expect": false}
+{"id": "fr.scenario.delf_a_fleurs/l1", "say": "Les jaunes sont moches", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l1", "say": "Toute la journée, non", "expect": false}
+{"id": "fr.scenario.delf_b_velos/l1", "say": "La journée, c'est trop long", "expect": false}
+{"id": "fr.write.delf_a_message", "slot": "closing", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. On se voit bientôt ! Hai", "expect": true}
+{"id": "fr.write.delf_a_message", "slot": "closing", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. J'espère te voir bientôt ! Hai", "expect": true}
+{"id": "fr.write.delf_a_message", "slot": "closing", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Prends soin de toi. Hai", "expect": true}
+{"id": "fr.write.delf_a_message", "slot": "closing", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Porte-toi bien, Hai", "expect": true}
+{"id": "fr.write.delf_a_message", "slot": "closing", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Avec toute mon amitié, Hai", "expect": true}
+{"id": "fr.write.delf_a_message", "slot": "closing", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Je t'attends ! Hai", "expect": true}
+{"id": "fr.write.delf_a_message", "slot": "closing", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Biz, Hai", "expect": true}
+{"id": "fr.write.delf_a_message", "slot": "closing", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Tchao, Hai", "expect": true}
+{"id": "fr.write.delf_a_message", "slot": "home", "text": "Salut Camille, comment vas-tu ? Ma sœur a un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Bises, Hai", "expect": false}
+{"id": "fr.write.delf_a_message", "slot": "home", "text": "Salut Camille, comment vas-tu ? Mon frère a une nouvelle maison. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Bises, Hai", "expect": false}
+{"id": "fr.write.delf_a_message", "slot": "home", "text": "Salut Camille, comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est grand et clair, avec deux chambres et un balcon. Il y a une belle cuisine et un salon. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. Bises, Hai", "expect": true}
+{"id": "fr.write.delf_b_fiche", "slot": "age", "text": "35ans", "expect": true}
+{"id": "fr.write.delf_a_fiche", "slot": "profession", "text": "infirmère", "expect": true}
+{"id": "fr.write.delf_a_fiche", "slot": "profession", "text": "enfermière", "expect": true}
+{"id": "fr.write.delf_a_fiche", "slot": "nationalite", "text": "vietnammienne", "expect": true}

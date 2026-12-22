@@ -1,0 +1,176 @@
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"Meu chefe costuma chegar às nove.","expect":true}
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"O meu chefe costuma chegar às nove","expect":true}
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"Minha chefe geralmente chega às nove","expect":true}
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"Meu chefe normalmente chega às nove","expect":true}
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"Meu chefe sempre chega às nove","expect":true}
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"O chefe costuma chegar às nove","expect":true}
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"às nove chega a chefe sempre","expect":false}
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"Meu chefe costuma chegar às dez","expect":false}
+{"id":"pt-vi:uq-l2-e9","key":"O chefe chega às nove.","say":"Meu chefe nunca chega às nove","expect":false}
+{"id":"pt-vi:uj-l0-e10","key":"Eu acordo cedo.","say":"Costumo me levantar cedo.","expect":true}
+{"id":"pt-vi:uj-l0-e10","key":"Eu acordo cedo.","say":"Geralmente me levanto cedo.","expect":true}
+{"id":"pt-vi:uj-l0-e10","key":"Eu acordo cedo.","say":"Eu normalmente me levanto cedo","expect":true}
+{"id":"pt-vi:uj-l0-e10","key":"Eu acordo cedo.","say":"Eu sempre me levanto cedo","expect":true}
+{"id":"pt-vi:uj-l0-e10","key":"Eu acordo cedo.","say":"Eu costumo levantar cedo","expect":true}
+{"id":"pt-vi:uj-l0-e10","key":"Eu acordo cedo.","say":"Costumo me levantar tarde","expect":false}
+{"id":"pt-vi:uj-l0-e10","key":"Eu acordo cedo.","say":"Eu nunca me levanto cedo","expect":false}
+{"id":"pt.speak.n_cat","say":"Ele é branco e pequeno.","expect":true}
+{"id":"pt.speak.n_cat","say":"Ela é branca e pequena","expect":true}
+{"id":"pt.speak.n_cat","say":"Eu tenho um gato. Ele é branco e pequeno","expect":true}
+{"id":"pt.speak.n_cat","say":"Ele é preto e pequeno","expect":false}
+{"id":"pt.scenario.trabalho_doente/l2","say":"Não, estou doente.","expect":"absent"}
+{"id":"pt.scenario.trabalho_doente/l2","say":"Não, estou com febre","expect":"absent"}
+{"id":"pt.scenario.trabalho_doente/l2","say":"Sim, vou trabalhar","expect":"no match"}
+{"id":"pt.scenario.sabado/l0","say":"Tenho.","expect":"free"}
+{"id":"pt.scenario.sabado/l0","say":"Tenho sim","expect":"free"}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! A ducha do quarto 12 não funciona. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro do quarto 12 está quebrado. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! A ducha está quebrada. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro está quebrada. Obrigado.","expect":false}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! A ducha está quebrado. Obrigado.","expect":false}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! A ducha está boa. Obrigado.","expect":false}
+{"id":"pt.speak.k_repeat","say":"Dá pra repetir?","expect":true}
+{"id":"pt.speak.k_repeat","say":"Consegue repetir?","expect":true}
+{"id":"pt.speak.k_repeat","say":"Quer repetir, por favor?","expect":true}
+{"id":"pt.speak.k_repeat","say":"Dá para repetir, por favor?","expect":true}
+{"id":"pt.speak.k_repeat","say":"Não vou repetir","expect":false}
+{"id":"pt-vi:uk-l0-e12","key":"Meu colega é de Goiás.","say":"Minha colega de trabalho é goiana","expect":true}
+{"id":"pt-vi:uk-l0-e12","key":"Meu colega é de Goiás.","say":"Minha colega é goiano.","expect":false}
+{"id":"pt-vi:uk-l0-e12","key":"Meu colega é de Goiás.","say":"Meu colega é goiana","expect":false}
+{"id":"pt.speak.m_time","say":"São 20:00","expect":true}
+{"id":"pt.speak.m_time","say":"Oito","expect":true}
+{"id":"pt.speak.m_time","say":"São 21:00","expect":false}
+{"id":"pt.speak.m_time","say":"Nove","expect":false}
+{"id":"pt.speak.cap_time","say":"Dez","expect":true}
+{"id":"pt.speak.cap_time","say":"São 10:00","expect":true}
+{"id":"pt.speak.cap_time","say":"São dez para as nove","expect":false}
+{"id":"pt.speak.cap_time","say":"dez para as onze","expect":false}
+{"id":"pt.speak.cp4_live","say":"Em Santos","expect":true}
+{"id":"pt.speak.cp4_live","say":"Curitiba","expect":false}
+{"id":"pt.speak.l_live","say":"Santos","expect":false}
+{"id":"pt.speak.cp4_name","say":"Minh","expect":false}
+{"id":"pt.speak.m_children","say":"Tenho dois filhos","expect":true}
+{"id":"pt.speak.m_children","say":"vinte e dois filhos","expect":false}
+{"id":"pt.speak.m_children","say":"Tenho vinte e dois filhos","expect":false}
+{"id":"pt.scenario.cp_festa/l1","say":"Faço faculdade.","expect":"job"}
+{"id":"pt.scenario.cp_festa/l1","say":"Faço bolos.","expect":"no match"}
+{"id":"pt.scenario.restaurante/l2","say":"Quero a conta.","expect":"bill"}
+{"id":"pt.scenario.restaurante/l2","say":"Não quero a conta.","expect":"no match"}
+{"id":"pt.scenario.cp_sabado/l1","say":"No domingo não posso, mas no sábado posso.","expect":"yes"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Hoje não posso, mas amanhã estou livre","expect":"free"}
+{"id":"pt.scenario.aula/l2","say":"Por causa do trabalho.","expect":"why"}
+{"id":"pt.scenario.aula/l2","say":"Porque eu trabalho em Curitiba","expect":"why"}
+{"id":"pt.scenario.aula/l2","say":"Porque sim","expect":"no match"}
+{"id":"pt.scenario.cp_hotel/l2","say":"Qual é a hora do café da manhã?","expect":"breakfast"}
+{"id":"pt.scenario.cp_hotel/l2","say":"Qual é o horário do café da manhã?","expect":"breakfast"}
+{"id":"pt-vi:uc-l1-e10","key":"O irmão dele mora em Hanói.","say":"O irmão dele está morando em Hanói.","expect":true}
+{"id":"pt-vi:uc-l1-e10","key":"O irmão dele mora em Hanói.","say":"Em Hanói está morando o irmão dele","expect":false}
+{"id":"pt-vi:um-l1-e11","key":"Este mercado é barato.","say":"Os produtos são baratos neste mercado.","expect":true}
+{"id":"pt-vi:um-l1-e11","key":"Este mercado é barato.","say":"As coisas são baratas neste mercado","expect":true}
+{"id":"pt-vi:um-l1-e11","key":"Este mercado é barato.","say":"Neste mercado as coisas são baratas","expect":true}
+{"id":"pt-vi:um-l1-e11","key":"Este mercado é barato.","say":"Os produtos são caros neste mercado","expect":false}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Uma água, por gentileza.","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Poderia me trazer uma água?","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Um café, por gentileza","expect":false}
+{"id":"pt-vi:u1-l2-e8","key":"Desculpe, senhora.","say":"senhora sinto bastante","expect":false}
+{"id":"pt-vi:up-l2-e12","key":"O jantar está ótimo!","say":"Que jantar gostoso!","expect":true}
+{"id":"pt-vi:up-l2-e12","key":"O jantar está ótimo!","say":"Que jantar delicioso","expect":true}
+{"id":"pt-vi:up-l2-e12","key":"O jantar está ótimo!","say":"Que almoço gostoso!","expect":false}
+{"id":"pt-vi:ug-l1-e8","key":"Onde fica a saída?","say":"Onde que fica a saída?","expect":true}
+{"id":"pt-vi:ug-l1-e8","key":"Onde fica a saída?","say":"Onde é que fica a saída?","expect":true}
+{"id":"pt-vi:ug-l1-e8","key":"Onde fica a saída?","say":"Onde que fica a entrada?","expect":false}
+{"id":"pt-vi:uv-l2-e14","key":"Abra a boca, por favor.","say":"O senhor pode abrir a boca, por favor?","expect":true}
+{"id":"pt-vi:uv-l2-e14","key":"Abra a boca, por favor.","say":"A senhora pode abrir a boca?","expect":true}
+{"id":"pt-vi:uv-l2-e14","key":"Abra a boca, por favor.","say":"O senhor pode abrir a porta?","expect":false}
+{"id":"pt-vi:ut-l2-e12","key":"Quero uma camiseta branca.","say":"Quero comprar uma camiseta branca.","expect":true}
+{"id":"pt-vi:ut-l2-e12","key":"Quero uma camiseta branca.","say":"Me vê uma camiseta branca.","expect":true}
+{"id":"pt-vi:ut-l2-e12","key":"Quero uma camiseta branca.","say":"Me vê uma camiseta preta.","expect":false}
+{"id":"pt-vi:u3-l3-e6","key":"Eu tenho um cachorro e um gato.","say":"Tenho uma cadela e um gato.","expect":true}
+{"id":"pt-vi:ua-l3-e12","key":"Nosso cachorro come muito.","say":"Nossa cadela come muito","expect":true}
+{"id":"pt-vi:ua-l3-e12","key":"Nosso cachorro come muito.","say":"A nossa cachorra come muito","expect":true}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"As minhas chaves estão na bolsa.","expect":true}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"Minha chave está na minha bolsa","expect":true}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"Minhas chaves estão na minha bolsa","expect":true}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"As minhas chaves estão na mesa","expect":false}
+{"id":"pt-vi:ui-l2-e9","key":"Está frio hoje.","say":"O clima está frio hoje.","expect":true}
+{"id":"pt-vi:ui-l2-e9","key":"Está frio hoje.","say":"O tempo hoje está frio","expect":true}
+{"id":"pt-vi:ui-l2-e9","key":"Está frio hoje.","say":"Hoje o clima está frio","expect":true}
+{"id":"pt-vi:ui-l2-e9","key":"Está frio hoje.","say":"O clima está quente hoje","expect":false}
+{"id":"pt-vi:um-l2-e11","key":"São quase nove horas.","say":"Já vai dar nove.","expect":true}
+{"id":"pt-vi:um-l2-e11","key":"São quase nove horas.","say":"Já vai dar dez.","expect":false}
+{"id":"pt-vi:up-l0-e11","key":"Eu quero pão e queijo.","say":"Me dá pão e queijo.","expect":true}
+{"id":"pt-vi:up-l0-e11","key":"Eu quero pão e queijo.","say":"Quero um pão com queijo","expect":true}
+{"id":"pt-vi:up-l0-e11","key":"Eu quero pão e queijo.","say":"Quero pão e leite","expect":false}
+{"id":"pt.write.r_hotel","fields":["Lan Cao","Viet Nam","12 de maio","3"],"expect":true}
+{"id":"pt.write.o_home","say":"Eu sou do Viet Nam. Moro em Campinas.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Sou Nam, engenheiro do Vietnã.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Sou Nam, do Vietnã.","expect":false}
+{"id":"pt.write.q_meet","say":"Oi, Carla! Sexta não posso. Podemos tomar um café no domingo?","expect":true}
+{"id":"pt.write.q_meet","say":"Oi Carla, na sexta vou estar ocupada. Pode ser no domingo, no cinema?","expect":true}
+{"id":"pt.write.cp5_sister","say":"Minha irmã é gerente de banco.","expect":true}
+{"id":"pt.write.cp5_sister","say":"Minha irmã e meu irmão. Ele trabalha num banco.","expect":false}
+{"id":"pt.write.cap_note_cafe","say":"E aí, Davi, bora no bar sexta? Abraço!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, vamos ao bar na sexta? Abração!","expect":true}
+{"id":"pt.write.cp5_music","say":"Eu curto música.","expect":true}
+{"id":"pt.write.cp5_music","say":"Sou apaixonada por música.","expect":true}
+{"id":"pt.write.cp5_music","say":"Eu não curto música.","expect":false}
+{"id":"pt.speak.cp4_time","say":"São 21:00","expect":true}
+{"id":"pt.speak.cp4_time","say":"São vinte e uma horas","expect":true}
+{"id":"pt.speak.cp4_time","say":"São dez para as nove","expect":false}
+{"id":"pt.scenario.sabado/l0","say":"Tenho.","expect":"free"}
+{"id":"pt.scenario.sabado/l0","say":"Estou.","expect":"free"}
+{"id":"pt.scenario.sabado/l0","say":"Tenho tempo, sim.","expect":"free"}
+{"id":"pt.scenario.sabado/l0","say":"Estou sim","expect":"free"}
+{"id":"pt.scenario.sabado/l0","say":"Não tenho.","expect":"no match"}
+{"id":"pt.scenario.sabado/l0","say":"Não estou.","expect":"no match"}
+{"id":"pt.scenario.vizinha/l0","say":"Moro sim, no segundo andar.","expect":"floor"}
+{"id":"pt.scenario.vizinha/l0","say":"Moro no terceiro andar.","expect":"no match"}
+{"id":"pt.scenario.vizinha/l2","say":"Quero, obrigado.","expect":"accept"}
+{"id":"pt.scenario.vizinha/l2","say":"Quero não, obrigado.","expect":"no match"}
+{"id":"pt.scenario.farmacia_remedio/l1","say":"Não estou.","expect":"no_fever"}
+{"id":"pt.scenario.farmacia_remedio/l1","say":"Não tenho.","expect":"no_fever"}
+{"id":"pt.scenario.farmacia_remedio/l1","say":"Não, não estou.","expect":"no_fever"}
+{"id":"pt.scenario.farmacia_remedio/l1","say":"Estou.","expect":"no match"}
+{"id":"pt.scenario.farmacia_remedio/l1","say":"Tenho.","expect":"no match"}
+{"id":"pt.scenario.farmacia_remedio/l1","say":"Estou sim.","expect":"no match"}
+{"id":"pt.scenario.trabalho_doente/l2","say":"Não consigo.","expect":"absent"}
+{"id":"pt.scenario.trabalho_doente/l2","say":"Não posso.","expect":"absent"}
+{"id":"pt.scenario.trabalho_doente/l2","say":"Não, não consigo.","expect":"absent"}
+{"id":"pt.scenario.trabalho_doente/l2","say":"Consigo.","expect":"no match"}
+{"id":"pt.scenario.trabalho_doente/l2","say":"Posso sim.","expect":"no match"}
+{"id":"pt.scenario.cp_hotel/l0","say":"Tenho.","expect":"booking"}
+{"id":"pt.scenario.cp_hotel/l0","say":"Reservei.","expect":"booking"}
+{"id":"pt.scenario.cp_hotel/l0","say":"Tenho sim.","expect":"booking"}
+{"id":"pt.scenario.cp_hotel/l0","say":"Não tenho.","expect":"no match"}
+{"id":"pt.scenario.cp_sabado/l0","say":"Não quero, desculpe, tenho que trabalhar.","expect":"no"}
+{"id":"pt.scenario.cp_sabado/l0","say":"Quero.","expect":"no match"}
+{"id":"pt.scenario.cp_sabado/l0","say":"Vamos.","expect":"no match"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Posso.","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Dá sim.","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Não posso.","expect":"no match"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Desculpe, não posso, vamos outro dia.","expect":"no match"}
+{"id":"pt.scenario.cp_sabado/l1","say":"No sábado também não posso.","expect":"no match"}
+{"id":"pt.scenario.cp_colega/l1","say":"Não, não moro.","expect":"far"}
+{"id":"pt.scenario.cp_colega/l1","say":"Moro.","expect":"no match"}
+{"id":"pt.scenario.cp_colega/l1","say":"É.","expect":"no match"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Tenho.","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Estou.","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Não tenho.","expect":"no match"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã não posso.","expect":"no match"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Não posso.","expect":"no match"}
+{"id":"pt.scenario.cap_parque/l1","say":"Quero.","expect":"yes"}
+{"id":"pt.scenario.cap_parque/l1","say":"Vamos.","expect":"yes"}
+{"id":"pt.scenario.cap_parque/l1","say":"Não quero.","expect":"no match"}
+{"id":"pt.scenario.cap_aula/l1","say":"Falo um pouco.","expect":"english"}
+{"id":"pt.scenario.cap_aula/l1","say":"Sei um pouco.","expect":"english"}
+{"id":"pt.scenario.cap_aula/l1","say":"Falo, um pouco.","expect":"english"}
+{"id":"pt.scenario.cap_aula/l1","say":"Não falo.","expect":"no match"}
+{"id":"pt.scenario.cap_aula/l1","say":"Falo muito bem.","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Tenho, uma irmã.","expect":"sister"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Tenho uma irmã.","expect":"sister"}
+{"id":"pt.scenario.simulado_b_p1/l2","say":"Não tenho.","expect":"no match"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Quero!","expect":"yes"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Vamos!","expect":"yes"}
+{"id":"pt.scenario.simulado_b_p2/l0","say":"Não quero.","expect":"no match"}
+{"id":"pt.scenario.feira/l2","say":"Não preciso, tenho mochila.","expect":"bag"}
+{"id":"pt.scenario.feira/l2","say":"Preciso.","expect":"no match"}

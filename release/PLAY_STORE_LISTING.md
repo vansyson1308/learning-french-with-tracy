@@ -6,8 +6,8 @@ policy in `STORE_METADATA_FINAL.md` (no "certified", no "100 % offline", no
 "native speaker recordings", no user counts, no competitor names) and the
 course facts at `main` 733552b: six main courses with an A1 claim gate that
 says *claimable* (`content/reports/<lang>/cefr-claim-gate.json`), all
-explained in Vietnamese; French also explained in English. zh-vi and ko-vi
-came later (P4d, P4e) and are **not** in this text; the v1.0 listing adds them (P6a). The small legacy packs still visible in
+explained in Vietnamese; French also explained in English. zh-vi, ko-vi
+and pt-vi came later (P4d, P4e, P3d(pt)) and are **not** in this text; the v1.0 listing adds them (P6a). The small legacy packs still visible in
 the app (Korean, Portuguese, Chinese — 5 units, explained in English) are not
 advertised and are not used in screenshots.
 
@@ -64,7 +64,7 @@ MỖI KHOÁ CÓ
 • Nghe có nút nghe chậm, đọc truyện ngắn chạm-để-tra-nghĩa, luyện nói chấm bằng bộ nhận dạng giọng nói của máy, luyện viết có nhận xét chỉ rõ chỗ thiếu, hội thoại ngắn.
 • Từ điển cho mọi từ trong khoá; kiểm tra đầu vào nếu bạn đã học trước.
 • Bài kiểm tra cuối mỗi phần và màn hình Mục tiêu cho thấy bạn đã làm được gì.
-• Luyện theo cấu trúc đề công khai: DELE A1 (Tây Ban Nha), Goethe-Zertifikat A1 (Đức), CILS A1 (Ý), JLPT N5 (Nhật), bậc 2 theo khung 6 bậc Việt Nam (Anh). Không phải đề thật.
+• Luyện theo cấu trúc đề công khai: DELF A1 (Pháp), DELE A1 (Tây Ban Nha), Goethe-Zertifikat A1 (Đức), CILS A1 (Ý), JLPT N5 (Nhật), bậc 2 theo khung 6 bậc Việt Nam (Anh). Không phải đề thật.
 • Tiếng Nhật: hiragana, katakana, kanji có cách đọc, âm Hán-Việt khi có.
 
 TRUNG THỰC VỀ TRÌNH ĐỘ
@@ -101,7 +101,7 @@ IN EVERY COURSE
 • Listening with a slow replay, short stories with tap-to-look-up words, speaking checked by your device's speech recognition, guided writing with feedback that names what is missing, short conversations.
 • A dictionary for every word in the course; a starting-point check if you have studied before.
 • Checkpoints at the end of each section and a Goals screen that shows what you have demonstrated.
-• Exam-format practice built from public exam structures: DELE A1 (Spanish), Goethe-Zertifikat A1 (German), CILS A1 (Italian), JLPT N5 (Japanese), Vietnam's level 2 framework (English). Not real exam papers.
+• Exam-format practice built from public exam structures: DELF A1 (French), DELE A1 (Spanish), Goethe-Zertifikat A1 (German), CILS A1 (Italian), JLPT N5 (Japanese), Vietnam's level 2 framework (English). Not real exam papers.
 • Japanese: hiragana, katakana, kanji with readings, and Sino-Vietnamese readings where they exist.
 
 HONEST ABOUT LEVELS

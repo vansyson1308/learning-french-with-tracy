@@ -1,0 +1,40 @@
+{"id": "pt.write.acesso_a_mensagem", "finding": 1, "decision": "fixed", "how": "closings of the finding added to the shared list, with saudades, até a volta, me avisa and the like; first cause: the list knew too few closings"}
+{"id": "pt.write.acesso_b_mensagem#closing", "finding": 2, "decision": "fixed", "how": "as line 1"}
+{"id": "pt.write.acesso_b_mensagem#weather", "finding": 3, "decision": "fixed", "how": "weather by meaning groups inside one sentence (a weather word and a verb or measure), plus clima, temperatura, céu, nuvens, chuva, graus, past forms"}
+{"id": "pt.write.acesso_b_mensagem#where", "finding": 4, "decision": "fixed", "how": "where by meaning groups: estou/cheguei/vim/viajei/passo/férias/praia/aqui + em/no/na/a; refuses quero, vou, suas férias, somebody else"}
+{"id": "pt.scenario.acesso_a_p2/l2", "finding": 5, "decision": "fixed", "how": "maquininha, máquina de cartão and multibanco count, with a verb of asking"}
+{"id": "pt.scenario.acesso_a_p2/l1", "finding": 6, "decision": "fixed", "how": "total and valor count"}
+{"id": "pt.scenario.acesso_b_p1/l2", "finding": 7, "decision": "fixed", "how": "sim, uma / tenho uma are listed whole; Tenho sim, ela é mais velha by a second reading"}
+{"id": "pt.scenario.acesso_b_p2/l0", "finding": 8, "decision": "fixed", "how": "topo, tô dentro, fechado, ótima ideia, adoro"}
+{"id": "pt.scenario.acesso_a_p1/l1#refused", "finding": 9, "decision": "fixed", "how": "other name frames (me chamam de, pode me chamar de, Lan prazer) and a second reading with the name anywhere and nothing about others"}
+{"id": "pt.write.acesso_b_ficha#country", "finding": 10, "decision": "fixed", "how": "Viet Nam in two words, and República Socialista do Vietnã"}
+{"id": "pt.write.acesso_b_ficha#job", "finding": 11, "decision": "fixed", "how": "chefe, chefe de cozinha, chef de cozinha"}
+{"id": "pt.scenario.acesso_b_p1/l1", "finding": 12, "decision": "fixed", "how": "Santos needs moro, vivo, minha casa or stands alone; trabalho em, perto de, quero morar and the like are refused"}
+{"id": "pt.scenario.acesso_a_p1/l2", "finding": 13, "decision": "fixed", "how": "restaurante needs work or a job in it, or stands alone; quero trabalhar and a relative's job are refused"}
+{"id": "pt.scenario.acesso_b_p2/l2", "finding": 14, "decision": "fixed", "how": "two groups: the cinema (or lá, ali) and in front, door or entrance; other places refused"}
+{"id": "pt.scenario.acesso_a_p1/l1", "finding": 15, "decision": "fixed", "how": "origin needs sou, venho, nasci, país; falo vietnamita, casada com and professora de refused"}
+{"id": "pt.scenario.acesso_a_p2/l0", "finding": 16, "decision": "fixed", "how": "quilo e meio and questions of price refused"}
+{"id": "pt.scenario.acesso_a_p2/l1", "finding": 17, "decision": "fixed", "how": "a yes or one more thing before the price is refused"}
+{"id": "pt.scenario.acesso_a_p2/l2#wrong", "finding": 18, "decision": "fixed", "how": "a verb of paying or accepting is needed; perdi, não tenho, de visita, dinheiro refused"}
+{"id": "pt.scenario.acesso_b_p1/l2#wrong", "finding": 19, "decision": "fixed", "how": "quero uma irmã, a friend's sister, mais nova refused"}
+{"id": "pt.scenario.acesso_*_p1/l0", "finding": 20, "decision": "fixed", "how": "você se chama, você é and relatives refused"}
+{"id": "pt.scenario.acesso_b_p2/l0-l1", "finding": 21, "decision": "fixed", "how": "quero ficar/dormir, sete pessoas, dezenove e trinta refused"}
+{"id": "pt.write.acesso_b_mensagem#wrong", "finding": 22, "decision": "fixed", "how": "as line 4: bare praia, ilha, hotel, moro em no longer count"}
+{"id": "pt.write.acesso_a_mensagem#wrong", "finding": 23, "decision": "fixed", "how": "na sua casa refused, and the place is now a point of its own (at your home)"}
+{"id": "pt.write.acesso_*_mensagem#salad", "finding": 24, "decision": "partly", "how": "the points now need whole wordings (a verb with the meal, the place with a preposition), so the word lists of the review earn nothing for the points, and offSubjectRule and noPointsBelowWords are on; a list that contains such wordings can still pass: the engine reads no grammar, and the task says so"}
+{"id": "pt.write.acesso_a_ficha", "finding": 25, "decision": "rejected", "how": "a form field may hold a short wording around its value (Sou Hoa, tenho 26 anos); the whole-field rule (formFieldWhole) would refuse those right answers and is an engine switch for the language"}
+{"id": "pt.exi.acesso_a1.a_a1_02", "finding": 26, "decision": "fixed", "how": "the option is now Tầng năm; the concept card already says how the floors are counted"}
+{"id": "track:readiness", "finding": 27, "decision": "fixed", "how": "the bands speak of the result of the mock (still 'ước tính'), and each names the Brazilian voices"}
+{"id": "track:name and Practice card", "finding": 28, "decision": "fixed", "how": "title Luyện đề A1 (tiếng Bồ Đào Nha Brazil), name 'đề A1, cấu trúc phỏng theo ACESSO', and a new optional line on the Practice card (cardNote) that says it; ids renamed to pt.exam.a1_brasil and simulado_*"}
+{"id": "track:description", "finding": 29, "decision": "fixed", "how": "first sentence of the description; then what follows from it: the course alone is not enough, listening is 35 %, the words and forms that differ"}
+{"id": "track:purpose", "finding": 30, "decision": "fixed", "how": "one line in the description, with the FAQ as source"}
+{"id": "content/pt/exam/FORMAT-SOURCES.md", "finding": 31, "decision": "fixed", "how": "the file says that the variety is inferred, from what, and that no rule on Brazilian forms was found; Inep cited for Celpe-Bras"}
+{"id": "content/pt/VARIETY.md", "finding": 32, "decision": "fixed", "how": "rows apelido, morada, código postal, rés-do-chão, perceber and a section on ACESSO; the learner's list is in the track's description"}
+{"id": "KNOWN risk for ACESSO", "finding": 33, "decision": "fixed", "how": "the description gives the cost that is known (listening 35 %) and no number for the rest; it does not say that a Brazilian form is safe or wrong"}
+{"id": "pt.exi.acesso_a1.a_o1_01", "finding": 34, "decision": "rejected", "how": "the track is now named as Brazilian, so a Brazilian setting and prices in reais are right"}
+{"id": "pt.scenario.acesso_b_p2#r1", "finding": 35, "decision": "fixed", "how": "Qual é o melhor horário para você?"}
+{"id": "pt.scenario.acesso_a_p2#p0", "finding": 36, "decision": "fixed", "how": "Bom dia! O que vai querer hoje?"}
+{"id": "track:listening", "finding": 37, "decision": "fixed", "how": "the description says that the recordings are short and that the real paper is very likely harder; FORMAT-SOURCES.md says why"}
+{"id": "pt.exi.acesso_a1.b_a1_04", "finding": 38, "decision": "fixed", "how": "Anh (em) trai"}
+{"id": "pt.exi.acesso_a1.a_a1_01", "finding": 39, "decision": "fixed", "how": "Một cốc cà phê và hai bánh mì phô mai"}
+{"id": "pt.read.acesso_a_l1_01, pt.read.acesso_a_l1_02", "finding": 40, "decision": "fixed", "how": "pt_text.Index: Caio is a name, and segunda to sexta after de, na, até are days, in every layer"}

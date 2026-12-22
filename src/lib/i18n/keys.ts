@@ -887,6 +887,7 @@ export type MessageKey =
   | "tutor.why"
   | "variety.latam"
   | "variety.other"
+  | "variety.portugal"
   | "vocab.count"
   | "vocab.dataLicenses"
   | "vocab.detailTitle"
@@ -943,4 +944,4 @@ export type MessageKey =
   | "weekdayFull.5"
   | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 941;
+export const MESSAGE_KEY_COUNT = 942;

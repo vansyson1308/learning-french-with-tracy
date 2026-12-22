@@ -85,3 +85,27 @@ export function splitReview(review: ReviewRow[], resynthesized: readonly string[
 export function ownerListeningLines(lang: string, rows: (ReviewRow & { assetPath?: string })[]): string[] {
   return rows.map((r) => `- [ ] ${lang}: nghe xem có bị méo/rè không — \`${r.clipId}\` «${r.transcript}»${r.assetPath ? ` (\`${r.assetPath}\`)` : ""}`);
 }
+
+/** From this many words more than its text on, a new clip says something that is not in the script. */
+export const WORDS_BEYOND = 3;
+
+const latinWords = (text: string) => text.toLowerCase().split(/[^\p{L}]+/u).filter((w) => /\p{Script=Latin}/u.test(w)).length;
+
+/**
+ * How many words the recogniser heard beyond the text. Run 51084502476 kept a line of an exam that went
+ * on with made-up words: its length was inside the speaking-rate band. Numbers are left out on both sides
+ * only as digits, so "42 euros" for "quarante-deux euros" counts as fewer, never as more. Latin script only.
+ */
+export function wordsBeyond(text: string, heard: string): number {
+  return Math.max(0, latinWords(heard) - latinWords(text));
+}
+
+/** The assets of an earlier run that a new run must make again: failed the technical checks, or say more than their text. */
+export function assetsToMakeAgain(
+  tech: readonly { assetKey: string; technical: "pass" | "fail" }[],
+  plan: readonly { clipId: string; assetKey: string; text: string }[],
+  asr: Record<string, { text: string } | undefined>
+): string[] {
+  const beyond = plan.filter((c) => wordsBeyond(c.text, asr[c.clipId]?.text ?? "") >= WORDS_BEYOND).map((c) => c.assetKey);
+  return [...new Set([...tech.filter((c) => c.technical !== "pass").map((c) => c.assetKey), ...beyond])];
+}

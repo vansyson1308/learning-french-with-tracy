@@ -44,6 +44,8 @@ describe("words of a sentence", () => {
     ["es", "Buenos días, los niños están jugando.", "Buenos días>buenos-dias los>· niños>nino están>estar jugando>jugar"],
     ["de", "Die Häuser sind groß und wir essen Äpfel.", "Die>· Häuser>haus sind>sein groß>gro und>und wir>wir essen>essen Äpfel>apfel"],
     ["it", "Ieri siamo andati all'aeroporto con le amiche.", "Ieri>ieri siamo>essere andati>andare all'>· aeroporto>aeroporto con>con le>le amiche>amica"],
+    ["pt", "Ontem os meninos foram à praia com as amigas.", "Ontem>ontem os>os meninos>menino foram>ser/ir à>a-preposition praia>praia com>com as>as amigas>amiga"],
+    ["pt", "Os exames são fáceis; a vendedora tá na padaria e vai vendê-los.", "Os>os exames>exame são>ser fáceis>facil a>a vendedora>vendedor tá>estar na>na padaria>padaria e>e vai>ir vendê>vender los>·"],
     ["ja", "昨日、友達と図書館で本を読みました。", "昨日>kinou 友達>tomodachi と>to 図書館>toshokan で>de 本>hon を>wo 読みました>yomu"],
     ["zh", "昨天我和朋友去了图书馆看书。", "昨天>zuotian 我>wo 和>he 朋友>pengyou 去>qu 了>le 图书馆>tushuguan 看>kan 书>shu"],
     ["ko", "어제 친구와 도서관에서 책을 읽었어요.", "어제>eoje 친구와>chin-gu 도서관에서>doseogwan 책을>chaek 읽었어요>ikda"],
@@ -130,7 +132,7 @@ describe("words of a sentence", () => {
     }
   });
 
-  test("a language without a lexicon here (pt) reads through its plugin: every word is outside, none is lost", () => {
+  test("without a lexicon a text reads through the language plugin alone (pt): every word is outside, none is lost", () => {
     const pt = createTextReader({ script: "latin", rules: languageRules("pt"), lexemes: [], forms: NO_FORMS });
     const s = "O João não foi à praia; levou-a ao cinema.";
     const tokens = pt.tokenize(s);

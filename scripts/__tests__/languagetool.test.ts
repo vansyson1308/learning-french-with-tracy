@@ -44,7 +44,7 @@ describe("LanguageTool gate", () => {
   });
 
   test("the committed allow files give every entry a reason", () => {
-    for (const [lang, language] of [["es", "es"], ["de", "de-DE"], ["fr", "fr"]] as const) {
+    for (const [lang, language] of [["es", "es"], ["de", "de-DE"], ["fr", "fr"], ["pt", "pt-BR"]] as const) {
       const a = readJson(`content/${lang}/languagetool-allow.json`) as LanguageToolAllow;
       expect(a.language).toBe(language);
       for (const e of [...a.allow, ...a.disabledRules]) expect(e.reason.length).toBeGreaterThanOrEqual(10);

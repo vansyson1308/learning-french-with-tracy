@@ -43,10 +43,11 @@ describe("courseProfile", () => {
     expect(p.ttsLocale).toBe("fr-FR");
     expect(p.artifacts.lexiconDb).toMatch(/^assets\/lexicon\/fr-lexicon-v\d+-[0-9a-f]{16}\.db$/);
     expect(Object.keys(p.artifacts).sort()).toEqual([
-      "attainment", "checkpoints", "claim", "clipAssets", "concepts", "dailyWords", "grammar", "ids", "lexiconDb", "lexiconFallback",
+      "attainment", "checkpoints", "claim", "clipAssets", "concepts", "dailyWords", "examTracks", "grammar", "ids", "lexiconDb", "lexiconFallback",
       "lexiconIndex", "listening", "objectives", "placement", "reading", "scenarios", "speech", "stories", "storyAssets", "writing",
     ]);
-    // P5e: grammar: rules with their mistake detectors.
+    // P5e: grammar: rules with their mistake detectors. P5k: the DELF A1 track.
+    expect(p.capabilities.exam).toBe(true);
     // P5b: graded stories, a capability emitted only for courses that have them.
     expect(p.capabilities.stories).toBe(true);
   });
@@ -137,9 +138,20 @@ describe("courseProfile", () => {
     expect(courseProfile("ko-vi").capabilities.fsrs).toBe(true);
   });
 
+  test("pt-en (standalone since pt-vi) ships the Portuguese lexicon read-only: lexicon on, scheduler unchanged", () => {
+    const p = courseProfile("pt-en");
+    expect(p.role).toBe("standalone");
+    expect(p.idPrefix).toBe("pt:w:");
+    expect(p.capabilities.lexicon).toBe(true);
+    expect(p.capabilities.fsrs).toBe(false);
+    expect(p.capabilities.dailySession).toBe(false);
+    expect(courseProfile("pt-vi").role).toBeUndefined();
+    expect(courseProfile("pt-vi").capabilities.fsrs).toBe(true);
+  });
+
   test("every inherited course has no rich capability and no artifacts", () => {
     for (const course of catalog.courses) {
-      if (["fr-en", "fr-vi", "es-en", "es-vi", "de-en", "de-vi", "it-en", "it-vi", "en-vi", "ja-en", "ja-vi", "zh-en", "zh-vi", "ko-en", "ko-vi"].includes(course.id)) continue;
+      if (["fr-en", "fr-vi", "es-en", "es-vi", "de-en", "de-vi", "it-en", "it-vi", "en-vi", "ja-en", "ja-vi", "zh-en", "zh-vi", "ko-en", "ko-vi", "pt-en", "pt-vi"].includes(course.id)) continue;
       const p = courseProfile(course.id);
       for (const flag of ALL_FLAGS) expect(p.capabilities[flag]).toBe(false);
       expect(p.artifacts).toEqual({});
@@ -163,16 +175,16 @@ describe("courseProfile", () => {
   });
 
   test("the test seam lifts a capability for one course and can be cleared", () => {
-    expect(hasCapability("pt-en", "fsrs")).toBe(false);
-    __setCourseCapabilityOverrideForTests("pt-en", { fsrs: true });
+    expect(hasCapability("zz-zz", "fsrs")).toBe(false);
+    __setCourseCapabilityOverrideForTests("zz-zz", { fsrs: true });
     try {
-      expect(hasCapability("pt-en", "fsrs")).toBe(true);
-      expect(hasCapability("pt-en", "lexicon")).toBe(false);
+      expect(hasCapability("zz-zz", "fsrs")).toBe(true);
+      expect(hasCapability("zz-zz", "lexicon")).toBe(false);
       expect(hasCapability("ja-en", "fsrs")).toBe(false);
     } finally {
-      __setCourseCapabilityOverrideForTests("pt-en", null);
+      __setCourseCapabilityOverrideForTests("zz-zz", null);
     }
-    expect(hasCapability("pt-en", "fsrs")).toBe(false);
+    expect(hasCapability("zz-zz", "fsrs")).toBe(false);
   });
 
   test("courseProfile returns a fresh view (callers cannot mutate the table)", () => {

@@ -20,7 +20,7 @@ import type { Exercise } from "../types";
 
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 11, 22, 8);
-const COURSES = ["de-vi", "en-vi", "es-vi", "fr-en", "fr-vi", "it-vi", "ja-vi", "ko-vi", "zh-vi"];
+const COURSES = ["de-vi", "en-vi", "es-vi", "fr-en", "fr-vi", "it-vi", "ja-vi", "ko-vi", "pt-vi", "zh-vi"];
 for (const id of COURSES) await loadCourse(id);
 const { pack } = await loadCourse("en-vi");
 
@@ -80,7 +80,7 @@ describe("the rule a wrong answer broke", () => {
     }
     expect(shown).toBeGreaterThan(100);
     expect(near).toBeGreaterThan(50);
-  }, 60_000);
+  }, 240_000); // a minute with Portuguese, whose items have hundreds of keys
 
   test("in a text of the learner's own, a hundred sentences are one task, and the mark does not come from them", () => {
     const task = { type: "guidedWriting", id: "w1", modelAnswers: ["She works in a factory."] } as unknown as Exercise;

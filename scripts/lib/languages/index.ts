@@ -15,6 +15,7 @@ import { genericPlugin } from "./generic";
 import { it } from "./it";
 import { ja } from "./ja";
 import { ko } from "./ko";
+import { pt } from "./pt";
 import type { BuildLanguage, BuildLanguagePlugin } from "./types";
 import { xx } from "./xx";
 import { zh } from "./zh";
@@ -46,7 +47,7 @@ export function buildLanguage(code: string): BuildLanguage {
 }
 
 // P4b stage 5: ja / ko declare verb paradigms, zh its grammar concepts (otherwise the generic CJK plugin).
-const PLUGINS: Record<string, BuildLanguagePlugin> = { fr, en, es, de, it, ja, ko, zh, xx };
+const PLUGINS: Record<string, BuildLanguagePlugin> = { fr, en, es, de, it, pt, ja, ko, zh, xx };
 const GENERIC = new Map<string, BuildLanguagePlugin>();
 
 /** The lexeme fields a dictionary plugin binds (the rich lexicon's shape, as the compiled index carries them). */

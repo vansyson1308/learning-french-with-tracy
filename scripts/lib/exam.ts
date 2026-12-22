@@ -102,7 +102,7 @@ function containsWords(text: string, phrase: string): boolean {
   return run.length > 0 && ` ${words(text)} `.includes(` ${run} `);
 }
 
-/** A scored item's gloss must not hand over the keyed answer: neither its surface nor its translation may be in the correct option. */
+/** A gloss shown before the answer must not hand over the keyed answer: neither its surface nor its translation may be in the correct option. */
 function glossLeaks(glossary: readonly { surface: string; gloss: Record<string, string> }[], correct: string): string[] {
   return glossary.flatMap((g) => [
     ...(containsWords(correct, g.surface) ? [`glossary surface "${g.surface}" is in the correct option ("${correct}")`] : []),
@@ -140,6 +140,10 @@ export function validateExamTrackData(input: { track: ExamTrack; lang: string; p
       const pool = EXAM_POOL_FORMATS.includes(t.format);
       if (pool && (t.poolSize === undefined || t.poolSize <= t.itemsPerForm)) err(`${s.id}/${t.id}: ${t.format} needs a poolSize larger than itemsPerForm`);
       if (!pool && t.poolSize !== undefined) err(`${s.id}/${t.id}: poolSize only applies to pool formats`);
+      if (t.pointsPerField && (t.format !== "form" || t.points === undefined)) err(`${s.id}/${t.id}: pointsPerField needs a form task with points`);
+      if (t.pointsPerTurn && t.format !== "conversation") err(`${s.id}/${t.id}: pointsPerTurn needs a conversation task`);
+      if (t.noPointsBelowWords !== undefined && (t.format !== "short_text" || t.points === undefined)) err(`${s.id}/${t.id}: noPointsBelowWords needs a short_text task with points`);
+      if (t.offSubjectRule && (t.format !== "short_text" || t.points === undefined)) err(`${s.id}/${t.id}: offSubjectRule needs a short_text task with points`);
       if (t.answerWords && s.skill !== "writing") err(`${s.id}/${t.id}: answerWords only applies to writing tasks`);
       if (t.playsPerRecording !== undefined && s.skill !== "listening") err(`${s.id}/${t.id}: playsPerRecording only applies to listening parts`);
       if (t.speakingMinutes && s.skill !== "speaking") err(`${s.id}/${t.id}: speakingMinutes only applies to speaking tasks`);
@@ -225,7 +229,7 @@ export function validateExamTrackData(input: { track: ExamTrack; lang: string; p
     if (!TYPES_BY_SKILL[skill].includes(e.type)) err(`${item.id}: ${e.type} cannot assess ${skill}`);
     if (!TYPES_BY_FORMAT[task.format].includes(e.type)) err(`${item.id}: ${e.type} is not a ${task.format} item`);
     const options = Array.isArray(e.options) ? e.options : null;
-    if ((skill === "reading" || skill === "listening") && options && typeof e.correct === "number") {
+    if (!track.glossaryAfterAnswer && (skill === "reading" || skill === "listening") && options && typeof e.correct === "number") {
       for (const message of glossLeaks(item.glossary ?? [], options[e.correct]?.text ?? "")) err(`${item.id}: ${message}`);
     }
     for (const lid of item.lexemeRefs ?? []) {
@@ -336,7 +340,9 @@ export function compileExamTracksArtifact(tracks: ExamTrack[], lang: string, nat
     name: track.name,
     level: track.level,
     ...(track.formatFidelity !== undefined ? { formatFidelity: track.formatFidelity } : {}),
+    ...(track.glossaryAfterAnswer !== undefined ? { glossaryAfterAnswer: track.glossaryAfterAnswer } : {}),
     title: text(track.title, `${track.id}.title`),
+    ...(track.cardNote !== undefined ? { cardNote: text(track.cardNote, `${track.id}.cardNote`) } : {}),
     description: text(track.description, `${track.id}.description`),
     formatSource: {
       publisher: track.formatSource.publisher,
@@ -364,6 +370,10 @@ export function compileExamTracksArtifact(tracks: ExamTrack[], lang: string, nat
         ...(t.poolSize !== undefined ? { poolSize: t.poolSize } : {}),
         ...(t.speakingMinutes !== undefined ? { speakingMinutes: t.speakingMinutes } : {}),
         ...(t.points !== undefined ? { points: t.points } : {}),
+        ...(t.pointsPerField !== undefined ? { pointsPerField: t.pointsPerField } : {}),
+        ...(t.pointsPerTurn !== undefined ? { pointsPerTurn: t.pointsPerTurn } : {}),
+        ...(t.noPointsBelowWords !== undefined ? { noPointsBelowWords: t.noPointsBelowWords } : {}),
+        ...(t.offSubjectRule !== undefined ? { offSubjectRule: t.offSubjectRule } : {}),
         ...(t.playsPerRecording !== undefined ? { playsPerRecording: t.playsPerRecording } : {}),
         ...(t.minutes !== undefined ? { minutes: t.minutes } : {}),
       })),

@@ -21,6 +21,25 @@ Màn hình đầu tiên hỏi bạn muốn học khóa nào. Tiếng Pháp là k
 
 Tiếng Pháp, tiếng Tây Ban Nha (`es-vi`), tiếng Đức (`de-vi`), tiếng Ý (`it-vi`) và tiếng Anh (`en-vi`), bốn khóa sau giải thích bằng tiếng Việt, là các khóa có đầy đủ tính năng: phiên Hôm nay, nghe, nói, viết, hội thoại, bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Cả hai bản tiếng Pháp đều có đủ. Trí nhớ tiếng Pháp của bạn dùng chung cho hai bản: một từ bạn ôn ở bản này cũng chính là thẻ ghi nhớ ở bản kia, kết quả bài kiểm tra điểm bắt đầu và bài kiểm tra cũng được giữ chung — chỉ số bài đã hoàn thành và XP được tính riêng theo từng bản. Phần giải thích tiếng Việt của bản `fr-vi` đang chờ người bản ngữ duyệt (xem `release/KNOWN_LIMITATIONS.md`); phần tiếng Pháp, âm thanh và cách chấm giống hệt bản tiếng Anh. Các khóa khác có lộ trình học, luyện lại lỗi sai và ôn từ.
 
+### Luyện thi DELF A1 (`fr-vi` và `fr-en`)
+
+Thẻ **Luyện thi DELF A1** ở tab Luyện tập theo định dạng công khai của kỳ thi DELF A1 tout public (France Éducation international):
+- Nghe (Compréhension de l'oral): khoảng 20 phút, 5 bài; mỗi bài nghe được phát hai lần;
+- Đọc (Compréhension des écrits): 30 phút, 4 bài;
+- Viết (Production écrite): 30 phút, gồm một phiếu mười ô và một tin nhắn ít nhất 40 từ;
+- Nói (Production orale): khoảng 7 phút sau 10 phút chuẩn bị, 3 phần.
+
+Thẻ này dùng giống thẻ DELE: **Luyện từng phần** hoặc **Thi thử có giờ** với hai đề song song. Mỗi phần 25 điểm. Định dạng thi cần ít nhất 50 trên 100 điểm và ít nhất 5 điểm ở mỗi phần. Kết quả hiện **mức sẵn sàng ước tính**.
+
+Những điều nên biết:
+- Kỳ thi có hai dạng đề đang dùng song song. Ứng dụng làm theo dạng mà mọi câu nghe và đọc đều là câu chọn đáp án.
+- Câu hỏi hiện bằng tiếng Việt; trong kỳ thi thật, câu hỏi bằng tiếng Pháp.
+- Khoá chỉ dạy 126 từ, nên đề có nhiều từ ngoài khoá. Nghĩa của chúng hiện ra sau khi bạn trả lời.
+- Phiếu được chấm từng ô, mỗi ô 1 điểm. Với tin nhắn, ứng dụng chỉ tìm xem có đủ ý, lời chào, lời kết và độ dài không; nó không biết câu viết đúng hay sai. Tin nhắn dưới 20 từ được 0 điểm, như trong kỳ thi thật. Tin nhắn lạc đề gần như không có điểm.
+- Ở phần Nói, ứng dụng đóng vai giám khảo và tìm những từ cần có trong câu trả lời. Điểm mỗi phần chia đều cho các lượt: lượt nào bạn trả lời được ngay lần đầu thì có điểm; nếu ứng dụng không hiểu bạn hai lần, giám khảo hỏi tiếp câu sau. Ứng dụng không chấm phát âm hay ngữ pháp. Phần 2 có bốn thẻ từ, kỳ thi thật có sáu.
+
+Đây không phải điểm thi thật, không do France Éducation international cấp và không dự đoán kết quả. Mọi câu hỏi đều do khóa học tự soạn.
+
 ### Tiếng Tây Ban Nha cho người Việt (`es-vi`) và luyện thi DELE A1
 
 Khóa `es-vi` dạy tiếng Tây Ban Nha chuẩn Tây Ban Nha đến trình độ A1 — các từ Mỹ Latinh thông dụng (boleto, jugo, carro…) luôn được chấp nhận và hiện thành ghi chú — với cùng cấu trúc sáu phần như tiếng Pháp; mọi lời giải thích, câu hỏi và phản hồi đều bằng tiếng Việt. Khóa cũ `es-en` (giải thích bằng tiếng Anh) vẫn còn trong **Khoá khác** ở màn hình chọn khóa để tiến độ cũ không mất, nhưng không còn hiện khi bắt đầu lần đầu. Trong lúc phần tiếng Việt của khóa còn đang được duyệt, tab Học hiện nhãn **Bản beta — nội dung đang được duyệt**; nhãn tự tắt khi bản duyệt được ký.
@@ -118,9 +137,9 @@ Tab **Hôm nay** xây một phiên từ những gì trí nhớ của bạn cần
 
 Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn thêm **từ mới mỗi ngày** từ danh sách từ của khóa — chỉ lấy từ những chương bạn đã học tới, theo thứ tự khóa dạy. Chọn số từ ở Hồ sơ → Đang học → **Từ mới mỗi ngày** (0–15, mặc định 5; chọn 0 để tắt).
 
-**Đoán trước khi học từ mới.** Trong các khoá cho người Việt, có từ mới giống một từ bạn đã biết: qua Hán-Việt ở tiếng Hàn, tiếng Nhật và tiếng Trung, hoặc qua tiếng Anh ở tiếng Đức, Tây Ban Nha, Ý và Pháp. Trước khi dạy từ đó, tab Hôm nay có thể cho bạn xem từ trong một câu và hỏi bạn đoán nghĩa. Sau đó thẻ cho biết hai từ cùng nghĩa, chỉ gần nghĩa, hay là bẫy. Lần đoán này không tính điểm và không được ghi nhớ; từ vẫn được dạy như thường. Chọn **Chưa biết** cũng không sao.
+**Đoán trước khi học từ mới.** Trong các khoá cho người Việt, có từ mới giống một từ bạn đã biết: qua Hán-Việt ở tiếng Hàn, tiếng Nhật và tiếng Trung, hoặc qua tiếng Anh ở tiếng Đức, Tây Ban Nha, Ý, Pháp và Bồ Đào Nha. Trước khi dạy từ đó, tab Hôm nay có thể cho bạn xem từ trong một câu và hỏi bạn đoán nghĩa. Sau đó thẻ cho biết hai từ cùng nghĩa, chỉ gần nghĩa, hay là bẫy. Lần đoán này không tính điểm và không được ghi nhớ; từ vẫn được dạy như thường. Chọn **Chưa biết** cũng không sao.
 
-**Khi học thêm ngôn ngữ thứ hai.** Từ bạn đã nhớ ở khoá cũ có thể giúp khoá mới. Nếu khoá mới có từ sáu từ trở lên cùng gốc và cùng nghĩa với từ bạn đã nhớ, tab Hôm nay hiện **từ bạn gần như đã biết**: bạn xem danh sách rồi thử tối đa sáu từ. Từ nào trả lời đúng ngay được tính là đã biết và sẽ được ôn; các từ còn lại sẽ được dạy như từ mới. Nếu ngôn ngữ kia có từ đến hạn, tab Hôm nay còn gợi ý **Giữ ấm**: ôn tối đa năm từ, bỏ qua từ nào trùng nghĩa với từ mới hôm nay. Tắt ở Hồ sơ → **Giữ ấm ngôn ngữ kia**. Nếu bạn đóng app giữa lúc ôn, lần sau app mở ở khoá kia; hãy đổi lại ở phần chọn khoá.
+**Khi học thêm ngôn ngữ thứ hai.** Từ bạn đã nhớ ở khoá cũ có thể giúp khoá mới. Nếu khoá mới có từ sáu từ trở lên trông giống và cùng nghĩa với từ bạn đã nhớ, tab Hôm nay hiện **từ bạn gần như đã biết**: bạn xem danh sách rồi thử tối đa sáu từ. Từ nào trả lời đúng ngay được tính là đã biết và sẽ được ôn; các từ còn lại sẽ được dạy như từ mới. Nếu ngôn ngữ kia có từ đến hạn, tab Hôm nay còn gợi ý **Giữ ấm**: ôn tối đa năm từ, bỏ qua từ nào trùng nghĩa với từ mới hôm nay. Tắt ở Hồ sơ → **Giữ ấm ngôn ngữ kia**. Nếu bạn đóng app giữa lúc ôn, lần sau app mở ở khoá kia; hãy đổi lại ở phần chọn khoá.
 
 **Từ đã tra trong truyện.** Nếu trong truyện bạn tra một từ vốn đã nhớ lâu, từ ngày hôm sau phiên Hôm nay hỏi từ đó trước, nhiều nhất ba từ như vậy. Tra nghĩa không bị tính là sai.
 

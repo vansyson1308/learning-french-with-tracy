@@ -84,7 +84,7 @@ export function render(options: { apk?: string; dist?: string } = {}): string {
     ...rows.map((r) =>
       typeof r === "string"
         ? `| ${r} | not in the app |  |  |  |  |  |  |`
-        : `| ${r.id} | ${r.lessons} | ${r.words} | ${r.a1 ? "passed" : "not passed"} | ${r.exam.join(", ") || "none"}${r.formatChecked ? " (recorded)" : ""} | ${r.stories} | ${r.audioBytes === 0 ? "device voice" : mb(r.audioBytes)} | ${r.review === "accepted" ? "AI review, accepted by the owner" : r.review === "beta" ? "AI review done or running; beta label until the owner accepts" : r.review === "recorded" ? "AI review recorded, waits for the owner" : "none recorded"} |`
+        : `| ${r.id} | ${r.lessons} | ${r.words} | ${r.a1 ? "passed" : "not passed"} | ${r.exam.join(", ") || "none"}${r.formatChecked ? " (recorded)" : ""} | ${r.stories} | ${r.audioBytes === 0 ? "device voice" : mb(r.audioBytes)} | ${r.review === "accepted" ? "AI review, accepted by the owner" : r.review === "beta" ? "AI review recorded; beta label until the owner accepts" : r.review === "recorded" ? "AI review recorded, waits for the owner" : "none recorded"} |`
     ),
     "",
     "| Condition | Measured | |",

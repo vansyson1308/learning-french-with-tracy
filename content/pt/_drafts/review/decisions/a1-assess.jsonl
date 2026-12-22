@@ -1,0 +1,82 @@
+{"id": "pt.speak.cp4_name", "finding": 1, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.cp4_live", "finding": 2, "decision": "partly", "how": "requiredConcepts and refusedConcepts as proposed; the bare city name is not a variant, because the validator refuses an answer that the cue already shows (\"Em Santos\" passes)"}
+{"id": "pt.speak.cp4_price", "finding": 3, "decision": "fixed", "how": "any garment, any demonstrative; \"e sessenta reais\" (cento e sessenta) refused"}
+{"id": "pt.speak.cap_price", "finding": 4, "decision": "fixed", "how": "any garment, any demonstrative; \"e sessenta reais\" (cento e sessenta) refused"}
+{"id": "pt.speak.cp4_thanks", "finding": 5, "decision": "fixed", "how": "thanks is one shared list; the gender of the speaker does not count; \"não, obrigado\" refused"}
+{"id": "pt.speak.cp4_evening", "finding": 6, "decision": "fixed", "how": "both greeting items share the rule: the right greeting, oi, olá; the other parts of the day refused"}
+{"id": "pt.speak.cp4_time", "finding": 7, "decision": "fixed", "how": "helper clock(): the hour in any sentence, the evening hour too; \"nove e meia\", \"vinte e quatro horas\" for four refused"}
+{"id": "pt.speak.pl_bye", "finding": 8, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.k_bye", "finding": 9, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.k_sorry", "finding": 10, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.k_understand", "finding": 11, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.k_pass", "finding": 12, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.k_thanks", "finding": 13, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.k_greet", "finding": 14, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.k_repeat", "finding": 15, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.cap_day", "finding": 16, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.pl_apples", "finding": 17, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.l_from", "finding": 18, "decision": "fixed", "how": "shared FROM: the country in any spelling and sou, venho, vim, nasci; \"moro no Vietnã\" refused"}
+{"id": "pt.speak.cp4_dog", "finding": 19, "decision": "fixed", "how": "no subject noun required; \"muito pequeno\" required where the prompt says rất nhỏ; the wider adjectives accepted"}
+{"id": "pt.speak.cp4_water", "finding": 20, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.cp4_job", "finding": 21, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.speak.m_bus", "finding": 22, "decision": "fixed", "how": "chega refused; \"sete e meia\" accepted"}
+{"id": "pt.speak.n_mother", "finding": 23, "decision": "fixed", "how": "no subject noun required; \"muito pequeno\" required where the prompt says rất nhỏ; the wider adjectives accepted"}
+{"id": "pt.speak.m_children", "finding": 24, "decision": "fixed", "how": "duas filhas, um filho e uma filha, quinhentos gramas accepted"}
+{"id": "pt.write.r_hotel", "finding": 25, "decision": "fixed", "how": "12/5 as printed, 12/05, dia, with the year"}
+{"id": "pt.write.r_note", "finding": 26, "decision": "fixed", "how": "the room number and está com defeito, com problema"}
+{"id": "pt.write.q_meet", "finding": 27, "decision": "fixed", "how": "na sexta estou ocupado, na sexta não, não vai dar, à cafeteria"}
+{"id": "pt.write.cap_note_cafe", "finding": 28, "decision": "fixed", "how": "até segunda to até sexta, a gente se vê, nos vemos (lá) in the shared closing; day slots may be said twice"}
+{"id": "pt.write.cp5_today", "finding": 29, "decision": "fixed", "how": "the proposed forms added"}
+{"id": "pt.write.cap_note_ill", "finding": 30, "decision": "fixed", "how": "the proposed forms added"}
+{"id": "pt.write.p_scene", "finding": 31, "decision": "fixed", "how": "ele and ela named in the expected texts (helper third()); the wider wordings accepted; prompt without a picture"}
+{"id": "pt.write.cp5_sister", "finding": 32, "decision": "fixed", "how": "ele and ela named in the expected texts (helper third()); the wider wordings accepted; prompt without a picture"}
+{"id": "pt.write.cp5_lan", "finding": 33, "decision": "fixed", "how": "no Recife and em Recife both accepted"}
+{"id": "pt.write.o_family", "finding": 34, "decision": "fixed", "how": "1 irmã, 2 irmãs by rule; há, somos; \"dois homens e uma mulher\""}
+{"id": "pt.write.cp5_tuan", "finding": 35, "decision": "fixed", "how": "one shared COUNTRY slot"}
+{"id": "pt.write.cp5_note_dinner", "finding": 36, "decision": "fixed", "how": "venha, que tal, está, topa"}
+{"id": "pt.write.cp5_note_train", "finding": 37, "decision": "fixed", "how": "helper wrong_minutes(): nove e meia, nove e quinze are refused where the full hour is asked, in writing, speech and conversations"}
+{"id": "pt.write.q_polite", "finding": 38, "decision": "fixed", "how": "the proposed forms added"}
+{"id": "pt.write.p_not", "finding": 39, "decision": "fixed", "how": "the proposed forms added"}
+{"id": "pt.write.r_clinic", "finding": 40, "decision": "fixed", "how": "nº 25"}
+{"id": "pt.write.o_age", "finding": 41, "decision": "fixed", "how": "\"23 filhos\" refused; idade é 23 accepted"}
+{"id": "pt.write.cap_note_market", "finding": 42, "decision": "fixed", "how": "model answers as proposed"}
+{"id": "pt.write.q_late", "finding": 43, "decision": "fixed", "how": "model answers as proposed"}
+{"id": "pt.write.p_scene#prompt", "finding": 44, "decision": "fixed", "how": "prompt without a picture"}
+{"id": "pt.scenario.restaurante/l2", "finding": 45, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.scenario.feira/l1", "finding": 46, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.scenario.farmacia_remedio/l1", "finding": 47, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.scenario.trabalho_doente/l1", "finding": 48, "decision": "fixed", "how": "only \"eu não estou doente\" refused, because a transcript has no comma (\"não, estou doente\")"}
+{"id": "pt.scenario.trabalho_doente/l2", "finding": 49, "decision": "partly", "how": "as proposed, but only \"amanhã não\" and \"não posso amanhã\" are refused: \"Hoje não posso, mas amanhã eu vou\" is right"}
+{"id": "pt.scenario.cp_colega/l1", "finding": 50, "decision": "fixed", "how": "the two refusals dropped; não moro perto accepted; only \"eu não moro longe\" refused"}
+{"id": "pt.scenario.sabado/l0", "finding": 51, "decision": "partly", "how": "sim, claro, tenho, posso accepted; not every \"não\" is refused, only não posso, não estou, ocupado, trabalho: \"Sim, não vou fazer nada\" is right"}
+{"id": "pt.scenario.cp_sabado/l1", "finding": 52, "decision": "fixed", "how": "as proposed"}
+{"id": "pt.scenario.cp_sabado/l0", "finding": 53, "decision": "partly", "how": "ocupado and tenho que trabalhar accepted; refused is \"eu não trabalho\", not \"não trabalho no domingo\": without the comma this is also \"Não, trabalho no domingo\""}
+{"id": "pt.scenario.cp_sabado/l2", "finding": 54, "decision": "fixed", "how": "helper wrong_minutes(): nove e meia, nove e quinze are refused where the full hour is asked, in writing, speech and conversations"}
+{"id": "pt.scenario.cp_festa/l2", "finding": 55, "decision": "fixed", "how": "the drink may be named; one shared list ACCEPT for taking an offer"}
+{"id": "pt.scenario.cp_festa/l1", "finding": 56, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.scenario.vizinha/l2", "finding": 57, "decision": "fixed", "how": "vizinha, cp_festa, cp_sabado, cap_parque share ACCEPT"}
+{"id": "pt.scenario.vizinha/l1", "finding": 58, "decision": "fixed", "how": "parents, spouse, children; não moro refused"}
+{"id": "pt.scenario.cp_estacao/l1", "finding": 59, "decision": "fixed", "how": "the rephrase is no longer a yes or no question (\"só a ida, ou a ida e a volta?\"); a ida e a volta, os dois accepted"}
+{"id": "pt.scenario.cp_estacao/l2", "finding": 60, "decision": "fixed", "how": "chega refused"}
+{"id": "pt.scenario.cap_vizinho/l1", "finding": 61, "decision": "fixed", "how": "requiredConcepts and refusedConcepts as proposed (every production item and conversation step has them now)"}
+{"id": "pt.scenario.aula/l1", "finding": 62, "decision": "fixed", "how": "shared FROM: the country in any spelling and sou, venho, vim, nasci; \"moro no Vietnã\" refused"}
+{"id": "pt.scenario.farmacia_onde/p2", "finding": 63, "decision": "fixed", "how": "reply \"São só cinco minutos a pé\", rephrase \"É aqui perto\"; the other questions accepted"}
+{"id": "pt.scenario.farmacia_remedio/t_ok", "finding": 64, "decision": "fixed", "how": "lines as proposed"}
+{"id": "pt.scenario.cp_festa/t_ok", "finding": 65, "decision": "fixed", "how": "lines as proposed"}
+{"id": "pt.scenario.trabalho_doente/p2", "finding": 66, "decision": "fixed", "how": "lines as proposed"}
+{"id": "pt.scenario.cp_estacao/r1", "finding": 67, "decision": "fixed", "how": "lines as proposed"}
+{"id": "pt.scenario.restaurante/l1#variants", "finding": 68, "decision": "fixed", "how": "rules corrected (no eu before a noun, no lone \"da noite\", no por favor before a greeting); 3 generated lines a sentence instead of 8, 30 a step"}
+{"id": "pt.scenario.cp_festa/p0", "finding": 69, "decision": "fixed", "how": "\"Eu sou a Rafaela\""}
+{"id": "pt.scenario.cp_loja/t_ok", "finding": 70, "decision": "fixed", "how": "obrigado and obrigada follow the voice"}
+{"id": "pt.clip.cp3_dlg_cha", "finding": 71, "decision": "fixed", "how": "obrigado and obrigada follow the voice"}
+{"id": "pt.clip.uf_primeiro", "finding": 72, "decision": "partly", "how": "the clip is \"o primeiro dia\"; segundo andar stays tầng hai as its literal floor number, with a note on o térreo where andar is taught"}
+{"id": "pt.clip.ui_praia", "finding": 73, "decision": "fixed", "how": "Vai chover muito; vì trời sẽ mưa nhiều"}
+{"id": "pt.read.cp3_ana", "finding": 74, "decision": "fixed", "how": "vamos sempre à praia"}
+{"id": "pt.clip.cp3_trem", "finding": 75, "decision": "partly", "how": "clips, message and ticket conversation now have a bus; the train stays in cp5_note_train, uf-l1 and the lexicon, where no line between two cities is named"}
+{"id": "pt-vi:uj-l3-e11", "finding": 76, "decision": "fixed", "how": "asks \"Họ\""}
+{"id": "pt.cpi.s1.vocab_cheese", "finding": 77, "decision": "fixed", "how": "no pictures on Portuguese options in checkpoints and placement"}
+{"id": "pt.cpi.s2.hear_bread", "finding": 78, "decision": "fixed", "how": "pau replaced by pá"}
+{"id": "pt.scenario.cp_loja/l0", "finding": 79, "decision": "fixed", "how": "áo phông, cân everywhere in checks, conversations and speech"}
+{"id": "pt.write.cp5_note_dinner#prompt", "finding": 80, "decision": "fixed", "how": "\"lời chào cuối tin nhắn\""}
+{"id": "pt.write.cp5_tuan#prompt", "finding": 81, "decision": "fixed", "how": "names that need no marks (Nam, Hoa Mai, Minh Cao, Lan Cao)"}
+{"id": "pt.cpi.s3.note_saturday", "finding": 82, "decision": "fixed", "how": "word order as proposed"}

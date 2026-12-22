@@ -44,7 +44,7 @@
       "modelLicense": "Apache-2.0",
       "descriptionRepository": "https://huggingface.co/google/flan-t5-large",
       "descriptionRevision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
-      "install": ["pip install \"git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68\" soundfile"],
+      "install": ["pip install \"git+https://github.com/huggingface/parler-tts.git@d108732cd57788ec86bc857d99a6cabd66663d68\" \"sentencepiece==0.2.1\" soundfile"],
       "sampleRateHz": 44100,
       "lineage": [
         { "model": "Parler-TTS Mini Multilingual v1.1", "dataset": "CML-TTS, cleaned", "licence": "CC-BY-4.0", "url": "https://huggingface.co/datasets/PHBJT/cml-tts-filtered" },

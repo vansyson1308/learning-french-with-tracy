@@ -4,7 +4,7 @@
  * policies explicit instead of encoding them in magic route strings.
  */
 
-import type { MessagePointsSpec } from "../writing/message-points";
+import type { WritingPointsSpec } from "../writing/message-points";
 import type { PredictQuestion } from "../bridge/predict";
 import type { EligibleWord, TrialId } from "../trial/trial";
 import type { Skill } from "../learning/card-key";
@@ -69,9 +69,13 @@ export type ExerciseStep = {
   trial?: { id: TrialId; word: EligibleWord };
   /** A track above its course's level: words the course has not taught, to tap for their meaning (QC 2026-11-01 §2.5). */
   glossary?: { surface: string; gloss: string }[];
+  /** P5k: show the glossary only once the item is answered. */
+  glossaryAfterAnswer?: true;
   /** Exam message parts (QC 2026-10-29 §1.5): score the first answer in points with this rubric spec. */
-  writingPoints?: MessagePointsSpec;
+  writingPoints?: WritingPointsSpec;
   rule?: RuleStep;
+  /** P5k: an exam conversation scored by the share of its turns answered at the first try. */
+  pointsPerTurn?: true;
 };
 
 export type TeachStep = {
