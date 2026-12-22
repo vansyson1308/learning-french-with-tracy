@@ -25,6 +25,23 @@ What the v1.0 candidate must meet (`plan/prompts/00-MASTER-PROMPT-v2.md`) and wh
 | No open P0 or P1 in KNOWN_LIMITATIONS.md | Open P0: none. Open P1: none. | ok |
 <!-- measured:end -->
 
+## Features
+
+Shown by automatic tests in every pull request. "Emulator" names the flow of the Device acceptance suite that also opens it; the rest has not run on Android. Nobody has used any of it on a phone.
+
+| Feature | Shown by | Emulator | Limits |
+|---|---|---|---|
+| Daily words, reviews first | `daily-words.test.ts` | today, offline today | |
+| Graded stories with sound, tap for the meaning, due words asked in the story | `story-reading`, `story-recall`, `story-read-along` tests | stories | Korean stories use the phone's voice |
+| The review schedule can be seen (FSRS) | `memory-view`, `memory-strength`, `fsrs-fit` tests | practice screen | |
+| Your own reading: text, subtitles, EPUB | `own-text-import`, `own-text-library`, `own-text-words` tests | none | file picker is for the owner's walk, step 8 |
+| Grammar from your own mistakes | `grammar-detect`, `grammar-answers`, `grammar-practice` tests, neighbour test | none | silent when it is not sure |
+| Pronunciation | `shadowing.test.ts`, P5d report | shadowing | **Changed from the plan.** The app does not judge single sounds: measured on 1,126 recordings, only S and F reached 75 % right verdicts. "Nói theo" lets the learner compare by ear, in every course |
+| Ear lab | `ear-engine`, `ear-store` tests | ear | English and Korean; the voices of the other languages did not pass |
+| Hán-Việt readings for ja, zh, ko; words close to English | `hanviet`, `bridge-predict` tests | none | |
+| Trying two ways of learning on yourself | `trial` tests | none | |
+| AI tutor | `tutor-seam`, `tutor-remote` tests | none | **Not in the release build.** Stronger than "off by default": waits for the owner's terms with a provider (checklist C4) |
+
 ## Đi thử trên điện thoại (chủ dự án, khoảng 30 phút)
 
 Chưa ai làm phần này. Cài bản v1.0 đè lên bản cũ, bật **chế độ máy bay**, rồi đi lần lượt. Ghi ĐẠT hoặc LỖI kèm ảnh.
