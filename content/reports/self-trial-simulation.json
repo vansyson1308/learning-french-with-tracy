@@ -1,0 +1,87 @@
+{
+  "rule": {
+    "decisionZ": 2.9,
+    "minPerArm": 60,
+    "maxPerArm": 400,
+    "runs": 4000,
+    "looks": "after every answer"
+  },
+  "noDifference": [
+    {
+      "share": 0.5,
+      "falseWinner": 0.037
+    },
+    {
+      "share": 0.6,
+      "falseWinner": 0.043
+    },
+    {
+      "share": 0.7,
+      "falseWinner": 0.033
+    },
+    {
+      "share": 0.8,
+      "falseWinner": 0.032
+    },
+    {
+      "share": 0.9,
+      "falseWinner": 0.024
+    }
+  ],
+  "difference": [
+    {
+      "shares": [
+        0.6,
+        0.65
+      ],
+      "foundBetter": 0.173,
+      "wrongWinner": 0.001,
+      "medianWords": 398
+    },
+    {
+      "shares": [
+        0.7,
+        0.75
+      ],
+      "foundBetter": 0.199,
+      "wrongWinner": 0.001,
+      "medianWords": 426
+    },
+    {
+      "shares": [
+        0.6,
+        0.7
+      ],
+      "foundBetter": 0.671,
+      "wrongWinner": 0,
+      "medianWords": 402
+    },
+    {
+      "shares": [
+        0.7,
+        0.8
+      ],
+      "foundBetter": 0.765,
+      "wrongWinner": 0,
+      "medianWords": 372
+    },
+    {
+      "shares": [
+        0.6,
+        0.8
+      ],
+      "foundBetter": 1,
+      "wrongWinner": 0,
+      "medianWords": 154
+    },
+    {
+      "shares": [
+        0.7,
+        0.9
+      ],
+      "foundBetter": 1,
+      "wrongWinner": 0,
+      "medianWords": 138
+    }
+  ]
+}
