@@ -2,13 +2,13 @@
 import { describe, expect, test } from "bun:test";
 import { deflateRawSync } from "zlib";
 
-import { decodeText } from "../own-text/decode";
+import { decodePage, decodeText } from "../own-text/decode";
 import { importFile, importPasted, OWN_TEXT_LIMITS, sizeProblem, titleOfFile, type ImportResult } from "../own-text/import";
 import { paragraphsOf } from "../own-text/markup";
 import { MAX_SENTENCE_CHARS, paragraphsOfText, sentencesOf } from "../own-text/sentences";
 import { subtitleLines } from "../own-text/subtitles";
 import { inflate, readZipEntry, zipEntries, ZipError } from "../own-text/zip";
-import { epubOf, zipOf } from "./helpers/epub";
+import { epubOf, page, zipOf } from "./helpers/epub";
 
 const utf8 = (s: string) => new TextEncoder().encode(s);
 const utf16 = (s: string, bigEndian = false, mark = true) => {
@@ -40,6 +40,60 @@ describe("encodings", () => {
     const italian = "Perché no? È così, però può andare più giù. “Sì”, disse.";
     const cp: Record<string, number> = { "“": 0x93, "”": 0x94 };
     expect(decodeText(Uint8Array.from(italian, (c) => cp[c] ?? c.charCodeAt(0)))).toEqual({ ok: true, text: italian });
+  });
+
+  test("a damaged or cut UTF-8 file stays UTF-8; what cannot be read is marked, never turned into other letters", () => {
+    const whole = "El niño come piñas. Está bien. ".repeat(10);
+    const damaged = utf8(whole);
+    damaged[60] = 0xe9;
+    const read = decodeText(damaged);
+    expect(read.ok && read.text.includes("El niño come piñas.")).toBe(true);
+    expect(read.ok && /[ÃÂ]/.test(read.text)).toBe(false);
+    expect(read.ok && [...read.text].filter((c) => c === "\ufffd").length).toBe(1);
+    for (const [script, s] of [["latin", "Mañana está aquí, señó"], ["hangul", "오늘은 날씨가 좋아요"], ["japanese", "今日は天気がいいです"], ["han", "今天天气很好"]] as const) {
+      const bytes = utf8(s.repeat(5));
+      for (const cut of [bytes.slice(0, -1), bytes.slice(1)]) {
+        const r = decodeText(cut, script);
+        expect([script, r.ok && r.text.includes(s)]).toEqual([script, true]);
+      }
+    }
+    // Half of it damaged is another encoding.
+    expect(decodeText(Uint8Array.from([0xc3, 0xb1, 0xe9, 0x20, 0xe1, 0x20]))).toEqual({ ok: true, text: "Ã±é á " });
+  });
+
+  test("Big5 is told from GB 18030, in both directions", () => {
+    // 今天天氣很好。我們去公園吧。
+    const big5 = Uint8Array.from("a4 b5 a4 d1 a4 d1 ae f0 ab dc a6 6e a1 43 a7 da ad cc a5 68 a4 bd b6 e9 a7 61 a1 43".split(" "), (x) => parseInt(x, 16));
+    expect(decodeText(big5, "han")).toEqual({ ok: true, text: "今天天氣很好。我們去公園吧。" });
+    // 今天天气很好。 and the traditional 今天天氣很好。 in GBK.
+    const gb = Uint8Array.from("bd f1 cc ec cc ec c6 f8 ba dc ba c3 a1 a3".split(" "), (x) => parseInt(x, 16));
+    expect(decodeText(gb, "han")).toEqual({ ok: true, text: "今天天气很好。" });
+    const gbk = Uint8Array.from("bd f1 cc ec cc ec 9a e2 ba dc ba c3 a1 a3".split(" "), (x) => parseInt(x, 16));
+    expect(decodeText(gbk, "han")).toEqual({ ok: true, text: "今天天氣很好。" });
+  });
+
+  test("a page of a book that is no UTF-8 is read as it says it is", () => {
+    const sjis = Uint8Array.from([...utf8('<?xml version="1.0" encoding="Shift_JIS"?><p>'), 0x93, 0xfa, 0x96, 0x7b, 0x8c, 0xea, ...utf8("</p>")]);
+    expect(decodePage(sjis)).toMatchObject({ ok: true, text: expect.stringContaining("日本語") });
+    // Short, and it says UTF-8: one bad byte in four is still damage.
+    const bad = utf8(page("<p>El niño come. ¿Dónde estáX?</p>"));
+    bad[bad.lastIndexOf(0x58)] = 0xff;
+    expect(decodePage(bad)).toMatchObject({ ok: true, text: expect.stringContaining("El niño come. ¿Dónde está\ufffd?") });
+    const latin = Uint8Array.from([...utf8('<?xml version="1.0" encoding="ISO-8859-1"?><p>ni'), 0xf1, ...utf8("o</p>")]);
+    expect(decodePage(latin)).toMatchObject({ ok: true, text: expect.stringContaining("niño") });
+  });
+
+  test("Windows-1258, as old Vietnamese programs wrote it: composed vowels, tone marks apart, bilingual lines", () => {
+    // From the code page, not from our own table: "đ" F0, "ư" FD, "ơ" F5, "ă" E3; huyền CC, hỏi D2, ngã DE, sắc EC, nặng F2.
+    const bytes = (s: string) => Uint8Array.from(s.match(/<[0-9a-f]{2}>|[^<]/g)!, (x) => (x.length > 1 ? parseInt(x.slice(1, 3), 16) : x.charCodeAt(0)));
+    for (const [raw, expected] of [
+      ["Xin ch<e0>o c<e1>c ba<f2>n, ch<fa>c mo<f2>i ng<fd><f5><cc>i", "Xin chào các bạn, chúc mọi người"],
+      ["T<f4>i <f0>ang ho<f2>c", "Tôi đang học"],
+      ["1. perro: con ch<f3>. 2. ma<f1>ana: ng<e0>y mai, bu<f4><d2>i s<e1>ng <f0><ea><ec>n s<f5><ec>m", "1. perro: con chó. 2. ma\u00f1ana: ngày mai, buổi sáng đến sớm"],
+      ["<d0><fd><f5><cc>ng ph<f4><ec>, qu<e3>ng tr<fd><f5><cc>ng, <f0>e<f2>p", "Đường phố, quăng trường, đẹp"],
+    ] as const) expect(decodeText(bytes(raw))).toEqual({ ok: true, text: expected });
+    // Italian has the same bytes after an i, and stays Italian.
+    expect(decodeText(bytes("Cominci<f2>, mangi<f2>, lasci<f2>, cambi<f2>."))).toEqual({ ok: true, text: "Cominciò, mangiò, lasciò, cambiò." });
   });
 
   test("Windows-1258 is Vietnamese again, with its tone marks joined", () => {

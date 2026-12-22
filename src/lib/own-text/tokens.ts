@@ -12,6 +12,7 @@ import { AFTER_NOUN, isKoreanAuxiliary, KOREAN_NOUN_OR_PREDICATE, koreanUnit } f
 import type { LanguageRules } from "../languages/types";
 import type { LexemeMeta } from "../learning/lexicon-index";
 
+import { UNREADABLE } from "./decode";
 import type { LanguageForms } from "./forms";
 
 export type TextToken = {
@@ -40,8 +41,8 @@ export const tokenKey = (text: string) => text.normalize("NFC").toLowerCase().re
 const LETTER = /\p{L}/u;
 const HAN_ONLY = /^\p{Script=Han}+$/u;
 /** A run of letters with its inner apostrophes and hyphens: l'homme, don't, allez-vous. */
-const LATIN_UNIT = /\p{L}[\p{L}\p{M}]*(?:['’‑-][\p{L}\p{M}]+)*['’]?/gu;
-const HANGUL_UNIT = /[\p{L}\p{M}]+/gu;
+const LATIN_UNIT = /[\p{L}\ufffd][\p{L}\p{M}\ufffd]*(?:['’‑-][\p{L}\p{M}\ufffd]+)*['’]?/gu;
+const HANGUL_UNIT = /[\p{L}\p{M}\ufffd]+/gu;
 const INFLECTING = new Set(["noun", "adjective", "determiner", "pronoun", "numeral"]);
 /** Particles whose removal is safe on a word we do not know; 이 and 가 end too many nouns (고양이). */
 const SAFE_PARTICLE = /^([가-힣]{2,}?)(?:에서는|에게서|에서|에게|한테|으로|까지|부터|하고|은|는|을|를|에|의)$/;
@@ -136,7 +137,8 @@ function spacedReader(index: Index, unitPattern: RegExp, resolve: (unit: string,
     let start = true;
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i]!;
-      if (!part.unit) {
+      // A word with an unreadable character is no word we could name.
+      if (!part.unit || part.text.includes(UNREADABLE)) {
         out.push({ text: part.text, kind: "text" });
         continue;
       }
