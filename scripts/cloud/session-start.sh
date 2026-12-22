@@ -29,7 +29,9 @@ if [ -n "$branch" ] && [ "$branch" != "$(git branch --show-current)" ] && timeou
     echo "work branch origin/$branch exists ($(git log -1 --format='%h %ad' --date=short FETCH_HEAD)); it is not checked out"
   fi
 fi
-echo "git: branch $(git branch --show-current), $(git status --porcelain | wc -l | tr -d ' ') changed file(s), $(git rev-list HEAD --not --remotes --count 2>/dev/null || echo '?') unpushed commit(s)"
+here="$(git branch --show-current)"
+if [ "$(timeout 20 git ls-remote origin "refs/heads/$here" 2>/dev/null | cut -f1)" = "$(git rev-parse HEAD)" ]; then pushed="everything pushed"; else pushed="HEAD is NOT what origin has"; fi
+echo "git: branch $here, $(git status --porcelain | wc -l | tr -d ' ') changed file(s), $pushed"
 timeout 40 bash scripts/cloud/pr.sh brief 2>/dev/null || echo "github: not reachable right now"
 echo "next: follow plan/harness/LOOP.md. Gates: scripts/cloud/gates.sh. GitHub: scripts/cloud/pr.sh ('gh pr' and 'gh issue' do not work here)."
 exit 0

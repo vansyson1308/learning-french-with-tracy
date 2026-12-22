@@ -16,7 +16,9 @@ const cwd = process.env.CLAUDE_PROJECT_DIR || process.cwd();
 const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
 try {
   const dirty = git("status", "--porcelain").split("\n").filter(Boolean).length;
-  const unpushed = Number(git("rev-list", "HEAD", "--not", "--remotes", "--count"));
+  let unpushed = Number(git("rev-list", "HEAD", "--not", "--remotes", "--count"));
+  // A single-branch clone never updates refs/remotes for other branches: ask the server before complaining.
+  if (unpushed && git("ls-remote", "origin", `refs/heads/${git("branch", "--show-current")}`).startsWith(git("rev-parse", "HEAD"))) unpushed = 0;
   if (dirty || unpushed) {
     process.stderr.write(
       `${dirty} uncommitted file(s) and ${unpushed} unpushed commit(s). This VM can be reclaimed while idle: ` +

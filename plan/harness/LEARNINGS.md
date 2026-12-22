@@ -3,6 +3,7 @@
 One line each, newest first, at most 120 lines. The `dream` skill merges duplicates and removes what a hook, a test or a script now enforces.
 
 - 2026-12-22 · Research: a search report can say more than the paper. Two of 24 rows were too strong until the abstract was read (in-story recall, spacing of related words). Read at least the abstract before a claim shapes a feature.
+- 2026-12-22 · Git: the cloud clone tracks one branch, so `origin/<branch>` can be stale or missing after a push. Trust `git ls-remote`, or fetch with an explicit refspec.
 - 2026-12-22 · Cloud: a failed `expo export` leaves `dist/` empty; the browser test then fails on `onboarding-course-fr-en`, which looks like an app bug and is not.
 - 2026-12-22 · Git: `.claude/` was ignored until D-17, so nothing placed there reached a cloud session. New shared files under `.claude/` need `git check-ignore -v <file>` once.
 - 2026-11-05 · CI: `switchCourse` in the device flows can miss a course card below the fold (API 34 lessons). Opening the course by deep link is still to do; see `plan/reports/flakes.md`.
