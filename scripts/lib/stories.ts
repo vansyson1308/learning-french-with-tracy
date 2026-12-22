@@ -208,6 +208,8 @@ export type LexemeIndex = {
   multi: { tokens: string[]; id: string }[];
   /** Lexeme id → part of speech (gates the plural/gender endings). */
   pos: Map<string, string>;
+  /** The words of a multi-word lexeme may be joined by a hyphen (build plugin `storyHyphens`: segunda-feira). */
+  hyphens?: boolean;
 };
 
 function keysOf(lang: string, form: string): string[] {
@@ -264,7 +266,7 @@ export function buildLexemeIndex(
     single.set(key, best.id);
   }
   multi.sort((a, b) => b.tokens.length - a.tokens.length);
-  return { single, multi, pos };
+  return { single, multi, pos, ...(buildPlugin(lang).storyHyphens ? { hyphens: true } : {}) };
 }
 
 const bandRank = (b: StoryBand) => STORY_BANDS.indexOf(b);
@@ -486,7 +488,7 @@ function matchMulti(pieces: StoryPiece[], start: number, index: LexemeIndex): { 
     let end = start;
     for (let t = 0; t < m.tokens.length; t++) {
       while (p < pieces.length && !pieces[p].word && t > 0) {
-        if (pieces[p].text.trim() !== "") {
+        if (pieces[p].text.trim() !== "" && !(index.hyphens && pieces[p].text === "-")) {
           ok = false;
           break;
         }

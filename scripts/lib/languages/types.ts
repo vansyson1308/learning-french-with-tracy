@@ -178,4 +178,6 @@ export type BuildLanguagePlugin = BuildLanguage & {
    * Stem changes (umlaut plurals) are never guessed — tokenMap.
    */
   storyEndings?: readonly (readonly [RegExp, string])[];
+  /** Stories: the words of a multi-word lexeme may be joined by hyphens (Portuguese "segunda-feira", "guarda-chuva"); default false. */
+  storyHyphens?: boolean;
 };

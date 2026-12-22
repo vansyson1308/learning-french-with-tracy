@@ -92,6 +92,7 @@ export const pt: BuildLanguagePlugin = genericPlugin(
     numberWords: portugueseNumber,
     targetLanguageName: "Portuguese",
     // Plural and agreement endings; any other stem change goes in a story's tokenMap.
+    storyHyphens: true,
     storyEndings: [
       [/ões$/, "ão"],
       [/ães$/, "ão"],
