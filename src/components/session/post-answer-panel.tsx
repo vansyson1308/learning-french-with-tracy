@@ -8,7 +8,7 @@
  * confetti. Renders nothing when the item has no lexicon entry.
  */
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
@@ -16,7 +16,7 @@ import { useT } from "@/lib/i18n";
 import { SpeakerButton } from "@/components/speaker-button";
 import { exampleTexts } from "@/lib/lexicon/example-text";
 import { panelDataFor } from "@/lib/session/panel";
-import { sentenceFor } from "@/lib/stories/other-sentence";
+import { sentenceChoice } from "@/lib/stories/other-sentence";
 import { useProgress } from "@/lib/store";
 import { makeThemedStyles, radius } from "@/lib/theme";
 
@@ -42,16 +42,20 @@ export function PostAnswerPanel({
   const [expanded, setExpanded] = useState(false);
   const data = panelDataFor(courseId, itemId);
   // P5i: a stable word gets another sentence at each answer; fixed while the panel stands.
-  const example = useMemo(() => {
+  const { sentence: example, trialWord } = useMemo(() => {
     const state = useProgress.getState();
-    return sentenceFor({
+    return sentenceChoice({
       courseId,
       itemId,
       own: exampleTexts(courseId, panelDataFor(courseId, itemId)?.example),
       cards: state.courses[courseId]?.cards,
       reviewLog: state.reviewLog,
+      trial: state.trials.otherSentence,
     });
   }, [courseId, itemId]);
+  useEffect(() => {
+    if (trialWord) useProgress.getState().joinTrial("otherSentence", [trialWord]);
+  }, [trialWord]);
   const other = contrastWith === undefined ? null : panelDataFor(courseId, contrastWith);
   if (!data) return null;
 

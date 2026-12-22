@@ -45,6 +45,11 @@
  *   v13 P5i: `encounters` (words met in stories, apart from the review log)
  *       and `storyRecall` (questions inside a story, on by default) arrive.
  *       Every existing learner starts with no encounters.
+ *   v15 P5j: `trials` arrives, the trials of two ways of teaching on the
+ *       learner's own words. Every existing learner starts with none.
+ *   v14 P5c: nothing in the blob moves. The learner store beside it holds the
+ *       learner's own texts and words from here on; the number makes an older
+ *       app refuse a backup whose texts it would silently leave out.
  *   v5  P2b: assessment becomes PER TARGET LANGUAGE (`assessmentByTarget`,
  *       decision D-4; attempts and placement record their courseId).
  *   v4  P1d: assessment becomes PER COURSE (`assessmentByCourse`, the v3
@@ -75,12 +80,13 @@ import { normalizeReadingAid, type ReadingAidSettings } from "../learning/readin
 import { estimateFsrsCardFromSm2 } from "../learning/sm2-migration";
 import { normalizeEncounters, normalizeStoryRecall, type Encounter } from "../stories/encounters";
 import type { SrsEntry } from "../srs";
+import { normalizeTrials, type Trials } from "../trial/trial";
 import {
   emptyAssessmentState,
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 13;
+export const PERSIST_VERSION = 15;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -163,6 +169,8 @@ export type PersistedProgress = {
   /** v13 (P5i). */
   encounters?: Encounter[];
   storyRecall?: boolean;
+  /** v15 (P5j). */
+  trials?: Trials;
 } & Record<string, unknown>;
 
 /** Route ids that practice sessions historically wrote into completedLessons. */
@@ -639,6 +647,13 @@ export function migrateProgress(
   if (fromVersion < 13 && toVersion >= 13) {
     checkFailureSeam(13);
     state = migrateV12toV13(state as PersistedProgress);
+  }
+  // v13 → v14 (P5c): own texts and words live in the learner store; the blob is unchanged.
+  if (fromVersion < 14 && toVersion >= 14) checkFailureSeam(14);
+  // v14 → v15 (P5j): valid trials already present are kept. Idempotent.
+  if (fromVersion < 15 && toVersion >= 15) {
+    checkFailureSeam(15);
+    state = { ...(state as PersistedProgress), trials: normalizeTrials((state as PersistedProgress).trials) };
   }
   return state as PersistedProgress;
 }

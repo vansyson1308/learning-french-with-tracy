@@ -7,6 +7,15 @@
 > - Còn lại: chạy audio cho 75 đoạn mới, rồi mở PR. Chưa có người bản ngữ đọc.
 > - Báo cáo: `plan/reports/P5k.md`.
 
+> **P5c học từ văn bản của mình, P5j app tự chứng minh (22/12/2026): xong, chung một PR từ `phase-5/self-trial`.**
+> - **P5c:** dán văn bản, hoặc mở tệp `.txt`, phụ đề, sách EPUB. App cho biết "bạn biết khoảng bao nhiêu phần trăm số từ", chạm để tra, chọn từ để học. Không xin quyền, không gửi gì đi.
+> - Đọc và tra từ không bao giờ tự tạo thẻ. Từ người học tự thêm nằm riêng, không tính vào ước lượng trình độ.
+> - **P5j:** người học tự so hai cách học trên chính các từ của mình; app chia từ ngẫu nhiên và chỉ kết luận khi đủ chắc. Theo mô phỏng, phần lớn thử nghiệm sẽ không kết luận được, và app nói trước điều đó.
+> - Người phản biện tìm ra lỗi nặng ở cả hai: 132 từ tiếng Nhật bị gán dạng động từ, chữ hỏng mà không báo, thử nghiệm trong truyện đếm hai nhóm không công bằng. Đã sửa hết và mô phỏng lại.
+> - **Sửa nội dung đi kèm:** truyện tiếng Đức nối nhầm "macht" với danh từ "Macht"; một câu tiếng Hàn từng chấp nhận 14 đáp án sai (나가 몇 살이에요?); giọng Kokoro ghim lại phiên bản torch vì bản mới làm hỏng việc tạo âm thanh.
+> - Mốc mới P5k: luyện thi DELF A1 cho tiếng Pháp, khoá duy nhất còn thiếu đề luyện.
+> - Chưa thử trên điện thoại thật. Báo cáo: `plan/reports/P5c.md`, `plan/reports/P5j.md`.
+
 > **P5i truyện là ôn tập (22/12/2026): xong, PR từ `phase-5/story-retrieval`.** Từ đến hạn được hỏi ngay trong truyện, khi người học đang đọc.
 > - Cứ tám câu có nhiều nhất một câu hỏi, cả truyện nhiều nhất năm, bỏ qua được và một chạm là tắt hẳn.
 > - Đọc, nghe hay tra nghĩa không bao giờ được tính là đã ôn.
@@ -247,7 +256,7 @@
 | P4e | ko-vi + TOPIK I | – | not started | | |
 | P4f | en-vi + bậc 2 track (QĐ 1481), not VSTEP | `phase-4/en-vi` | content and AI review done, audio and CI pending; see `plan/reports/P4f-en-vi.md` | | |
 | P5a | FSRS visible | – | not started | | |
-| P5c | own-text importer | – | not started | | |
+| P5c | own-text importer | `phase-5/importer` (on `phase-5/story-retrieval`) | built, not merged; no device used | 2026-12-22 | paste, txt, srt, vtt, epub (own reader, no new library); forms data per language in `src/content/forms/`; the story reader reused; own texts and words in the learner store and backups (persist v14, learner schema 3); `plan/reports/P5c.md` |
 | P5e | mistake-driven grammar | – | not started | | |
 | P5d | pronunciation coach (en + one more) | – | not started | | |
 | P5f | constrained LLM tutor (opt-in, off by default) | – | not started | | |

@@ -12,12 +12,14 @@ import {
 import { forgetOtherCourses } from "./bridge/other-courses";
 import { defaultCourseId } from "./course-profile";
 import { dayString, localWeek } from "./dates";
-import { serializeCardKey } from "./learning/card-key";
+import { parseCardKey, serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
 import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
 import { FSRS_W } from "./learning/fsrs-defaults";
 import { cardHistories, type FitResult } from "./learning/fsrs-fit";
 import { isMemoryFit, memoryFitOf, replan, runFit, type MemoryFit, type MemoryFits } from "./learning/memory-fit";
+import { reviewOwnWord } from "./own-text/library";
+import { isOwnWordId } from "./own-text/own-words";
 import { appendEncounters, STORY_RECALL_DEFAULT, type Encounter } from "./stories/encounters";
 import type { PrimerPassedRecord } from "./learning/primer-progress";
 import type { ReadingAidSettings } from "./learning/reading-aid";
@@ -44,6 +46,7 @@ import {
 } from "./persistence/migrations";
 import { isDue, reviewWord, type SrsEntry } from "./srs";
 import { streakAfterToday, streakStatus } from "./streak";
+import { answerIn, joinIn, normalizeTrials, runningTrial, startIn, stopIn, takeBackIn, type EligibleWord, type TrialId, type Trials } from "./trial/trial";
 
 export const XP_PER_LESSON = 15;
 export const XP_PERFECT_BONUS = 5;
@@ -126,6 +129,8 @@ type ProgressState = {
   encounters: Encounter[];
   /** P5i (v13): a story may stop to ask for a due word. */
   storyRecall: boolean;
+  /** P5j (v15): trials of two ways of teaching on the learner's own words; none runs until they start one. */
+  trials: Trials;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -207,6 +212,14 @@ type ProgressState = {
   markPrimerPassed: (courseId: string) => void;
   setKeepWarm: (on: boolean) => void;
   setStoryRecall: (on: boolean) => void;
+  /** P5j. Only ever called from the trial screen; starting one ends the one that runs. */
+  startTrial: (id: TrialId) => void;
+  stopTrial: (id: TrialId) => void;
+  /** After a trial found the ordinary way better: use it for every word from now on, or go back. */
+  setOrdinaryFromNow: (id: TrialId, on: boolean) => void;
+  joinTrial: (id: TrialId, words: readonly EligibleWord[]) => void;
+  /** P5c: remove the encounters of a text the learner deletes. */
+  forgetEncounters: (story: string) => void;
   /** P5i: add to the story encounters. Touches no card and no review log. */
   recordEncounters: (added: readonly Encounter[]) => void;
   /**
@@ -336,6 +349,9 @@ function withoutLearnerData(courses: Record<string, CourseProgress>): Record<str
   return out;
 }
 
+/** P5j: the trials just before the answer that ended one, so that undoing that answer brings the trial back. Not stored. */
+let beforeTrialEnd: { at: number; trials: Trials } | null = null;
+
 export const useProgress = create<ProgressState>()(
   persist(
     (set, get) => ({
@@ -355,6 +371,7 @@ export const useProgress = create<ProgressState>()(
       memoryFits: {},
       encounters: [],
       storyRecall: STORY_RECALL_DEFAULT,
+      trials: {},
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -525,6 +542,8 @@ export const useProgress = create<ProgressState>()(
           );
           return false;
         }
+        // P5c: a word the learner added keeps its schedule apart from every course card.
+        if (isOwnWordId(ev.cardKey.itemId)) return reviewOwnWord(ev, memoryWeightsFor(get(), get().activeCourseId));
         set((state) => {
           const courseId = state.activeCourseId;
           const out = applyEvidence({
@@ -546,10 +565,19 @@ export const useProgress = create<ProgressState>()(
             logAppends: entry ? [entry] : [],
             logRemovals: [],
           });
-          return {
-            courses: { ...state.courses, [courseId]: out.course },
-            reviewLog: out.reviewLog,
-          };
+          const at = entry?.at ?? Date.now();
+          const trials = answerIn(state.trials, {
+            itemId: ev.cardKey.itemId,
+            skill: ev.cardKey.skill,
+            at,
+            correct: ev.correct,
+            assessment: out.mutated && ev.srsRole === "assessment",
+            helped: ev.hinted || ev.assisted,
+            attemptIndex: ev.attemptIndex,
+            inStory: ev.source === "story",
+          });
+          if (runningTrial(state.trials) && !runningTrial(trials)) beforeTrialEnd = { at, trials: state.trials };
+          return { courses: { ...state.courses, [courseId]: out.course }, reviewLog: out.reviewLog, trials };
         });
         return mutated;
       },
@@ -587,6 +615,8 @@ export const useProgress = create<ProgressState>()(
             ...state.reviewLog.slice(0, idx),
             ...state.reviewLog.slice(idx + 1),
           ],
+          // The answer that ended a trial: the trial goes on as it was before it.
+          trials: beforeTrialEnd?.at === entry.at ? beforeTrialEnd.trials : takeBackIn(state.trials, parseCardKey(entry.cardKey)?.itemId ?? "", entry.at),
         });
         recordLearnerDelta({
           cardUpserts: [{ courseId, cardKey: entry.cardKey, card: restored }],
@@ -608,10 +638,23 @@ export const useProgress = create<ProgressState>()(
       setReadingAid: (courseId, on) => set((s) => ({ readingAid: { ...s.readingAid, [courseId]: on } })),
       markPrimerPassed: (courseId) => set((s) => ({ primerPassed: { ...s.primerPassed, [courseId]: true } })),
       setKeepWarm: (on) => set({ keepWarm: on }),
-      setStoryRecall: (on) => set({ storyRecall: on }),
+      // Without the questions there is nothing left to compare.
+      setStoryRecall: (on) => set((s) => ({ storyRecall: on, ...(on ? {} : { trials: stopIn(s.trials, "storyRecall", Date.now()) }) })),
+      startTrial: (id) => set((s) => ({ trials: startIn(s.trials, id, Date.now()), ...(id === "storyRecall" ? { storyRecall: true } : {}) })),
+      stopTrial: (id) => set((s) => ({ trials: stopIn(s.trials, id, Date.now()) })),
+      setOrdinaryFromNow: (id, on) =>
+        set((s) => {
+          const trial = s.trials[id];
+          return trial?.endedAt === undefined ? {} : { trials: { ...s.trials, [id]: { ...trial, ordinaryFromNow: on } } };
+        }),
+      joinTrial: (id, words) => {
+        const next = joinIn(get().trials, id, words, Date.now());
+        if (next !== get().trials) set({ trials: next });
+      },
       recordEncounters: (added) => {
         if (added.length > 0) set((s) => ({ encounters: appendEncounters(s.encounters ?? [], added) }));
       },
+      forgetEncounters: (story) => set((s) => ({ encounters: (s.encounters ?? []).filter((e) => e.story !== story) })),
       fitMemory: async (courseId) => {
         const target = targetCodeOfCourse(courseId);
         const before = get().reviewLog;
@@ -685,6 +728,11 @@ export const useProgress = create<ProgressState>()(
       partialize: (state) => partializeForPersist(state) as unknown as ProgressState,
       migrate: (persisted, version) =>
         migrateProgress(persisted, version, new Date()) as unknown as ProgressState,
+      // Migration checks a blob only when its version changes; a broken trial must not stop Today.
+      merge: (persisted, current) => {
+        const stored = (persisted ?? {}) as Partial<ProgressState>;
+        return { ...current, ...stored, trials: normalizeTrials(stored.trials) };
+      },
       onRehydrateStorage: () => (_state, error) => {
         // No readable storage (the static-export render pass in Node, a
         // broken store): never touch the store here — a write would fail

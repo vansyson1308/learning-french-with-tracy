@@ -20,8 +20,8 @@ const v6 = () => clone(v6Fixture.state) as Parameters<typeof migrateProgress>[0]
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v6 → v7: reading aid setting", () => {
-  test("PERSIST_VERSION is 13 (v8 and v10: legacy re-key; v9: primerPassed)", () => {
-    expect(PERSIST_VERSION).toBe(13);
+  test("PERSIST_VERSION is 15 (v8 and v10: legacy re-key; v9: primerPassed)", () => {
+    expect(PERSIST_VERSION).toBe(15);
   });
 
   test("an existing learner gets an empty map; nothing else changes", () => {

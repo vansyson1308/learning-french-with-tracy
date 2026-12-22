@@ -21,4 +21,17 @@ describe("ko-vi review answers", () => {
       expect(off).toEqual([]);
     }, 60_000);
   }
+
+  // 나이 (age) was once read as 나 + 이, which made 나가 (review of the grammar rules, 2026-12-22)
+  test("no question asks about 나가: the subject form of 나 is 내가", () => {
+    const strings: string[] = [];
+    const walk = (v: unknown): void => {
+      if (typeof v === "string") strings.push(v);
+      else if (v !== null && typeof v === "object") Object.values(v).forEach(walk);
+    };
+    walk(JSON.parse(readFileSync("content/courses/ko-vi.json", "utf8")));
+    expect(strings.length).toBeGreaterThan(10_000);
+    // 나가 before a verb is 나가다 (먼저 나가 봐요)
+    expect(strings.filter((s) => /(^|\s)나가 (몇|얼마|어떻게|언제|뭐|무엇|누구|어디)/u.test(s))).toEqual([]);
+  });
 });

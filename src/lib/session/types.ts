@@ -6,6 +6,7 @@
 
 import type { WritingPointsSpec } from "../writing/message-points";
 import type { PredictQuestion } from "../bridge/predict";
+import type { EligibleWord, TrialId } from "../trial/trial";
 import type { Skill } from "../learning/card-key";
 import type { EvidenceSource, SrsRole } from "../learning/evidence";
 import type { Exercise, Word } from "../types";
@@ -50,6 +51,8 @@ export type ExerciseStep = {
   maxPlays?: number;
   /** P5i: the word the learner took this one for; both are shown side by side after the answer. */
   contrastWith?: string;
+  /** P5j: this word joins the learner's running trial when the step is answered. */
+  trial?: { id: TrialId; word: EligibleWord };
   /** A track above its course's level: words the course has not taught, to tap for their meaning (QC 2026-11-01 §2.5). */
   glossary?: { surface: string; gloss: string }[];
   /** P5k: show the glossary only once the item is answered. */

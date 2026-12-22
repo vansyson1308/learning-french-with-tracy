@@ -34,6 +34,7 @@ import {
   type StorySource,
   type Syllabus,
 } from "../../content/schema";
+import { lookaheadMatch, type KeyDictionary } from "../../src/lib/languages/cjk";
 import { assetFileName, codecFor, type AudioCodec, type CodecSettings } from "./audio-codec";
 import { storyClipRecipe } from "./audio-recipe";
 import { buildPlugin } from "./languages";
@@ -76,7 +77,7 @@ const APOSTROPHE = /['’]/;
  * the dictionary path of the P4b runtime tokenizer (src/lib/languages/cjk.ts):
  * left-to-right maximal match over the language's lexicon forms, its
  * morphology rows, the story's function words and token-map keys (here with
- * one step of lookahead, `matchUnspaced`) — never Intl.Segmenter, whose
+ * one step of lookahead, `lookaheadMatch`) — never Intl.Segmenter, whose
  * dictionary differs by ICU build.
  */
 const UNSPACED_SCRIPTS: ReadonlySet<ScriptKind> = new Set(["japanese", "han"]);
@@ -93,7 +94,7 @@ const LETTER = /\p{L}/u;
  * (particles: は, を) included: the matcher needs them to know where a word
  * may end. The P4b dictionary (cjk.ts) keeps only words of two or more.
  */
-export type StoryDictionary = { keys: ReadonlySet<string>; maxLength: number };
+export type StoryDictionary = KeyDictionary;
 
 /** The dictionary an unspaced-script story is segmented with: every key the resolver knows. */
 export function storyDictionary(index: LexemeIndex, functionWords: Iterable<string>, tokenMap: Record<string, string>): StoryDictionary {
@@ -103,41 +104,7 @@ export function storyDictionary(index: LexemeIndex, functionWords: Iterable<stri
   return { keys, maxLength };
 }
 
-/**
- * Maximal match over one chunk (no spaces), as cjk.ts matchChunk, with one
- * step of lookahead: the longest key wins unless the character after it
- * would start no key, no number and no punctuation while a shorter key
- * (down to a one-character particle) leaves a clean start — パンはいくら is
- * パン は いくら, not パン はい く ら. Deterministic; no Intl.Segmenter.
- */
-function matchUnspaced(chunk: string, dict: StoryDictionary): string[] {
-  const cps = [...chunk];
-  const { keys, maxLength } = dict;
-  const keyAt = (i: number, len: number) => keys.has(cps.slice(i, i + len).join(""));
-  const cleanStart = (j: number): boolean => {
-    if (j >= cps.length) return true;
-    if (!LETTER.test(cps[j]!)) return true; // digits, punctuation
-    for (let len = Math.min(maxLength, cps.length - j); len >= 1; len--) if (keyAt(j, len)) return true;
-    return false;
-  };
-  const out: string[] = [];
-  let i = 0;
-  while (i < cps.length) {
-    const lengths: number[] = [];
-    for (let len = Math.min(maxLength, cps.length - i); len >= 1; len--) if (keyAt(i, len)) lengths.push(len);
-    let end = 0;
-    if (lengths.length > 0) end = i + (lengths.find((len) => cleanStart(i + len)) ?? lengths[0]!);
-    else if (/[\p{Script=Latin}\p{Nd}]/u.test(cps[i]!)) {
-      end = i + 1;
-      while (end < cps.length && /[\p{Script=Latin}\p{Nd}]/u.test(cps[end]!)) end++;
-    } else end = i + 1;
-    out.push(cps.slice(i, end).join(""));
-    i = end;
-  }
-  return out;
-}
-
-/** Pieces of an unspaced-script sentence: whitespace kept, each chunk split by `matchUnspaced`; a word has a letter and is no number. */
+/** Pieces of an unspaced-script sentence: whitespace kept, each chunk split by `lookaheadMatch`; a word has a letter and is no number. */
 function segmentByDictionary(text: string, dictionary: StoryDictionary): StoryPiece[] {
   const out: StoryPiece[] = [];
   for (const part of text.split(/(\s+)/u)) {
@@ -146,7 +113,7 @@ function segmentByDictionary(text: string, dictionary: StoryDictionary): StoryPi
       out.push({ text: part, word: false });
       continue;
     }
-    for (const token of matchUnspaced(part, dictionary)) out.push({ text: token, word: LETTER.test(token) && !NUMBER_TOKEN.test(token) });
+    for (const token of lookaheadMatch(part, dictionary)) out.push({ text: token, word: LETTER.test(token) && !NUMBER_TOKEN.test(token) });
   }
   return out;
 }
@@ -208,6 +175,8 @@ export type LexemeIndex = {
   multi: { tokens: string[]; id: string }[];
   /** Lexeme id → part of speech (gates the plural/gender endings). */
   pos: Map<string, string>;
+  /** Per form, the best noun and the best other word: what a capital letter decides (`capitalNouns`). */
+  byCase: Map<string, { noun?: string; other?: string }>;
 };
 
 function keysOf(lang: string, form: string): string[] {
@@ -254,23 +223,25 @@ export function buildLexemeIndex(
     for (const row of verb.rows) offer(tokenKey(row.mot), id, rankOf(id, 1, order));
   });
   const single = new Map<string, string>();
+  const byCase: LexemeIndex["byCase"] = new Map();
   const before = (a: number[], b: number[]) => {
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i];
     return false;
   };
+  const best = (list: { id: string; rank: number[] }[]) => list.reduce<(typeof list)[number] | undefined>((a, c) => (a === undefined || before(c.rank, a.rank) ? c : a), undefined)?.id;
+  const isNoun = (c: { id: string }) => pos.get(c.id) === "noun";
   for (const [key, list] of candidates) {
-    let best = list[0];
-    for (const c of list) if (before(c.rank, best.rank)) best = c;
-    single.set(key, best.id);
+    single.set(key, best(list)!);
+    byCase.set(key, { noun: best(list.filter(isNoun)), other: best(list.filter((c) => !isNoun(c))) });
   }
   multi.sort((a, b) => b.tokens.length - a.tokens.length);
-  return { single, multi, pos };
+  return { single, multi, pos, byCase };
 }
 
 const bandRank = (b: StoryBand) => STORY_BANDS.indexOf(b);
 
 /** Plural and gender endings tried on nouns/adjectives (Romance languages). */
-const ENDINGS: readonly (readonly [RegExp, string])[] = [
+export const ENDINGS: readonly (readonly [RegExp, string])[] = [
   [/ones$/, "ón"],
   [/es$/, ""],
   [/s$/, ""],
@@ -295,6 +266,12 @@ export function resolveToken(
     tokenMap: Record<string, string>;
     /** The language's own endings (build plugin `storyEndings`); default: the Romance list. */
     endings?: readonly (readonly [RegExp, string])[];
+    /**
+     * How the token is written, in a language that writes nouns with a capital (build plugin `capitalNouns`): "macht" is
+     * a form of machen, "Macht" the noun. Absent where the letter says nothing: another language, or the first word of a
+     * sentence.
+     */
+    written?: "capital" | "small";
   }
 ): Resolution {
   const mapped = ctx.tokenMap[key];
@@ -302,13 +279,16 @@ export function resolveToken(
   if (mapped !== undefined) return { kind: "lexeme", lexemeId: mapped };
   if (ctx.functionWords.has(key)) return { kind: "function" };
   if (/^\d+([.,]\d+)?$/.test(key)) return { kind: "number" };
-  const direct = ctx.index.single.get(key);
+  const cased = ctx.index.byCase.get(key);
+  const direct = ctx.written === "capital" ? (cased?.noun ?? cased?.other) : ctx.written === "small" ? cased?.other : ctx.index.single.get(key);
   if (direct) return { kind: "lexeme", lexemeId: direct };
   for (const [re, rep] of ctx.endings ?? ENDINGS) {
     if (!re.test(key)) continue;
     const id = ctx.index.single.get(key.replace(re, rep));
     if (id && INFLECTING.has(ctx.index.pos.get(id) ?? "")) return { kind: "lexeme", lexemeId: id };
   }
+  // Written small although our lexicon has only the noun ("tut mir leid"): the noun is the nearest entry.
+  if (cased?.noun) return { kind: "lexeme", lexemeId: cased.noun };
   return { kind: "unresolved" };
 }
 
@@ -411,6 +391,8 @@ export function analyzeStory(
     bands: Map<string, StoryBand>;
     tokenMap?: Record<string, string>;
     endings?: readonly (readonly [RegExp, string])[];
+    /** The language writes nouns with a capital letter (build plugin `capitalNouns`). */
+    capitalNouns?: boolean;
   }
 ): StoryAnalysis {
   const tokenMap = Object.fromEntries(
@@ -435,9 +417,11 @@ export function analyzeStory(
   const sentences = story.sentences.map((sentence) => {
     const pieces = segmentSentence(lang, sentence.text, dictionary);
     const out: AnalyzedPiece[] = [];
+    let opens = true; // the next word opens a sentence, or a line of speech inside one
     for (let i = 0; i < pieces.length; i++) {
       const piece = pieces[i];
       if (!piece.word) {
+        if (/[.!?:„»“"]/u.test(piece.text)) opens = true;
         out.push({ text: piece.text });
         continue;
       }
@@ -448,11 +432,14 @@ export function analyzeStory(
         for (let w = 0; w < multi.words; w++) count(multi.id);
         out.push({ text: pieces.slice(i, multi.end + 1).map((p) => p.text).join(""), lexemeId: multi.id });
         i = multi.end;
+        opens = false;
         continue;
       }
       tokens += 1;
       const key = tokenKey(piece.text);
-      const r = resolveToken(key, { index: ctx.index, functionWords: ctx.functionWords, tokenMap, endings: ctx.endings });
+      const written = !ctx.capitalNouns ? undefined : /^\p{Ll}/u.test(piece.text) ? "small" : opens ? undefined : "capital";
+      opens = false;
+      const r = resolveToken(key, { index: ctx.index, functionWords: ctx.functionWords, tokenMap, endings: ctx.endings, written });
       if (r.kind === "lexeme") {
         count(r.lexemeId);
         out.push({ text: piece.text, lexemeId: r.lexemeId });
@@ -733,7 +720,7 @@ export function validateStories(input: {
       if (target !== "function" && target !== "name" && !lexemeIds.has(target)) err(`${story.id}: tokenMap "${surface}" → unknown lexeme ${target}`);
     }
 
-    const a = analyzeStory(lang, story, { index, functionWords, bands, tokenMap: stories.tokenMap, endings: buildPlugin(lang).storyEndings });
+    const a = analyzeStory(lang, story, { index, functionWords, bands, tokenMap: stories.tokenMap, endings: buildPlugin(lang).storyEndings, capitalNouns: buildPlugin(lang).capitalNouns });
     analyses.push(a);
     const range = storyTokenRange(story.band);
     if (a.tokens < range.min || a.tokens > range.max) err(`${story.id}: ${a.tokens} word tokens (band ${story.band} stories are ${range.min}–${range.max})`);

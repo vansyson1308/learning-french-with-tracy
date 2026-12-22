@@ -68,10 +68,12 @@ permissions:
   # on the branch it pushed to (a bot-authored head gets no checks otherwise).
   actions: write
 
-# One audio run at a time across languages: every run edits the shared voice-casts /
-# pack manifest / registry / ATTRIBUTIONS files, and concurrent pushes conflicted on rebase.
+# One audio run at a time per branch: every run edits the shared voice-casts / pack manifest /
+# registry / ATTRIBUTIONS files, and concurrent pushes to one branch conflicted on rebase. Runs of
+# different branches do not meet; their merge recompiles those files. GitHub keeps one waiting run
+# per group and cancels an older waiting one, so dispatch at most two at a time on a branch.
 concurrency:
-  group: audio
+  group: audio-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:

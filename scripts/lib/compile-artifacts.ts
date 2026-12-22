@@ -46,6 +46,7 @@ import { examTrackPaths } from "./exam-bank";
 import { compileDailyWordsArtifact, deriveSyllabus, loadLaterSyllabus, loadSyllabus, loadTopicUnits, validateLaterSyllabus, validateSyllabusData, validateTopicUnits } from "./syllabus";
 import { validateEnglishFields } from "./english-fields";
 import { validateCjkPoolReadings } from "./cjk-readings/pool";
+import { compileFormsFiles } from "./forms";
 import { compileBridgeFiles, validateBridge } from "./bridge";
 import { compileHanVietFiles, validateHanViet } from "./hanviet";
 import { compileScriptPrimerFiles, validateScriptPrimers } from "./script-primer";
@@ -973,6 +974,8 @@ export function compileAllArtifacts(): CompiledArtifacts {
 
   // P5h: the bridge of each language (src/content/bridge/<lang>.json), read by its Vietnamese course's profile.
   files.push(...compileBridgeFiles());
+  // P5c: written forms per target language, read when the learner opens a text of their own.
+  files.push(...compileFormsFiles(discoverTargets(loaded).filter((lang) => !isEvidenceOnlyTarget(lang, loaded) && !isTestOnlyTarget(lang, loaded))));
 
   // P1b: course profiles, id registries, per-course artifact modules, db
   // assets and flags — derived from everything emitted above, once for the

@@ -213,6 +213,7 @@ export function useSessionController(definition: SessionDefinition): SessionCont
       progress.courses[definition.courseId]?.cards?.[serializeCardKey(evidence.cardKey)] === undefined;
     if (evidence && !untaught) {
       const mutated = progress.submitEvidence(evidence, definition.courseId);
+      if (step.trial) progress.joinTrial(step.trial.id, [step.trial.word]);
       setLastMutated(mutated);
       if (mutated) setAssessmentsCompleted((n) => n + 1);
     } else {

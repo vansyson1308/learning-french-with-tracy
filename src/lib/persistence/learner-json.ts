@@ -10,6 +10,9 @@
 
 import type { ReviewLogEntry } from "../learning/review-log";
 
+import type { OwnWord } from "../own-text/own-words";
+import { headOf, isEmptyOwn, parseStored, readOwnData, type OwnData, type OwnText, type OwnTextHead } from "../own-text/stored";
+
 import {
   LEARNER_LOG_WINDOW,
   LEARNER_META,
@@ -26,11 +29,16 @@ import {
 } from "./learner-types";
 
 export const LEARNER_JSON_KEY = "learner-v4";
+/** P5c: texts are large and change rarely, so an answer never rewrites them. */
+export const LEARNER_OWN_JSON_KEY = "learner-own-v1";
 
 export type KeyValueStorage = {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
 };
+
+/** `damaged`: entries that could not be read, set aside as they were; gone when the learner next deletes a text. */
+type OwnDocument = OwnData & { damaged?: unknown[] };
 
 type Document = LearnerData & { meta: Record<string, string> };
 
@@ -41,7 +49,11 @@ function emptyDocument(): Document {
 export class JsonLearnerStore implements LearnerStore {
   readonly kind = "json" as const;
 
-  constructor(private readonly storage: KeyValueStorage, private readonly key = LEARNER_JSON_KEY) {}
+  constructor(
+    private readonly storage: KeyValueStorage,
+    private readonly key = LEARNER_JSON_KEY,
+    private readonly ownKey = LEARNER_OWN_JSON_KEY
+  ) {}
 
   private async read(): Promise<Document> {
     const raw = await this.storage.getItem(this.key);
@@ -99,12 +111,70 @@ export class JsonLearnerStore implements LearnerStore {
 
   async exportAll(): Promise<LearnerData> {
     const doc = await this.read();
-    return { cards: doc.cards, reviewLog: doc.reviewLog };
+    const { texts, words } = await this.readOwn();
+    const own = { texts, words };
+    return { cards: doc.cards, reviewLog: doc.reviewLog, ...(isEmptyOwn(own) ? {} : { own }) };
   }
 
   async replaceAll(data: LearnerData): Promise<void> {
     const doc = await this.read();
+    // The larger half first: when the storage is full, the cards are still the old ones.
+    const own = data.own ?? { texts: [], words: [] };
+    if (!isEmptyOwn(own) || (await this.storage.getItem(this.ownKey)) !== null) await this.writeOwn(own);
     await this.write({ cards: normalizeLearnerCards(data.cards), reviewLog: data.reviewLog, meta: doc.meta });
+  }
+
+  private async readOwn(): Promise<OwnDocument> {
+    const raw = await this.storage.getItem(this.ownKey);
+    if (raw === null) return { texts: [], words: [] };
+    const stored = parseStored(raw) as { damaged?: unknown } | undefined;
+    const { damaged, ...own } = readOwnData(stored);
+    const aside = [...(Array.isArray(stored?.damaged) ? stored.damaged : []), ...(stored === undefined ? [raw] : damaged)];
+    if (aside.length > 0) console.warn(`own texts: ${aside.length} unreadable entries set aside`);
+    return aside.length > 0 ? { ...own, damaged: aside } : own;
+  }
+
+  private async writeOwn(own: OwnDocument): Promise<void> {
+    await this.storage.setItem(this.ownKey, JSON.stringify(own));
+  }
+
+  async ownTexts(): Promise<OwnTextHead[]> {
+    return (await this.readOwn()).texts.map(headOf).sort((a, b) => b.addedAt - a.addedAt);
+  }
+
+  async ownText(id: string): Promise<OwnText | null> {
+    return (await this.readOwn()).texts.find((t) => t.id === id) ?? null;
+  }
+
+  async putOwnText(text: OwnText): Promise<void> {
+    const own = await this.readOwn();
+    await this.writeOwn({ ...own, texts: [...own.texts.filter((t) => t.id !== text.id), text] });
+  }
+
+  async setOwnTextPlace(id: string, readTo: number): Promise<void> {
+    const own = await this.readOwn();
+    await this.writeOwn({ ...own, texts: own.texts.map((t) => (t.id === id ? { ...t, readTo } : t)) });
+  }
+
+  async deleteOwnText(id: string): Promise<void> {
+    const { texts, words } = await this.readOwn();
+    // What was set aside may be this text: nothing of it stays.
+    await this.writeOwn({ texts: texts.filter((t) => t.id !== id), words });
+  }
+
+  async ownWords(): Promise<OwnWord[]> {
+    return (await this.readOwn()).words;
+  }
+
+  async putOwnWord(word: OwnWord): Promise<void> {
+    const own = await this.readOwn();
+    const at = own.words.findIndex((w) => w.id === word.id);
+    await this.writeOwn({ ...own, words: at < 0 ? [...own.words, word] : own.words.map((w, i) => (i === at ? word : w)) });
+  }
+
+  async deleteOwnWord(id: string): Promise<void> {
+    const own = await this.readOwn();
+    await this.writeOwn({ ...own, words: own.words.filter((w) => w.id !== id) });
   }
 
   async getMeta(key: string): Promise<string | null> {

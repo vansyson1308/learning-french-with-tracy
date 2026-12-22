@@ -15,6 +15,7 @@ disclosed."
 | Contact info, User ID, Purchases, Financial info, Health, Location, Contacts, Browsing/Search history, Identifiers (device/advertising) | Never read; no account, no ads, no network | not collected |
 | **Audio data** ("User's voice or sound recordings") | The app records only in memory / a temporary cache it deletes, and never transmits audio itself. Speech-to-text is performed by the operating system's speech service, which on some devices sends audio to the platform provider; that is an OS capability invoked through Apple's own framework (`SFSpeechRecognizer`), not a third-party partner the developer embeds, and the developer never receives or retains the audio | **not collected by the developer** — see reviewer note |
 | User content (other) — typed answers, writing tasks | processed on device, not retained beyond feedback, never transmitted | not collected |
+| User content (other) — texts the learner adds to read, words with the learner's own meaning (P5c) | kept in app-private storage until the learner deletes them, never transmitted; in a backup only when the learner exports one | not collected |
 | Usage data / Diagnostics / Crash data | no analytics, no crash SDK, no logs leave the device | not collected |
 | Other data | none | not collected |
 

@@ -137,7 +137,7 @@ for (const [name, open] of STORES) {
       expect(await store.getMeta("blobImportedAt")).toBeNull();
       await store.setMeta("blobImportedAt", "2026-10-15");
       expect(await store.getMeta("blobImportedAt")).toBe("2026-10-15");
-      expect(await store.getMeta("schemaVersion")).toBe("2");
+      expect(await store.getMeta("schemaVersion")).toBe("3");
     });
   });
 }
@@ -240,7 +240,7 @@ describe("cards shared per target language (D-4)", () => {
     await exec.run(`INSERT INTO cards VALUES ('es-en', 'el gato', 'recognize', ?, 3000, 30)`, [JSON.stringify(card(3000, 1))]);
     const store = new SqlLearnerStore(exec);
     await store.init();
-    expect(await store.getMeta("schemaVersion")).toBe("2");
+    expect(await store.getMeta("schemaVersion")).toBe("3");
     const all = await store.exportAll();
     expect(Object.keys(all.cards).sort()).toEqual(["es", "fr"]);
     expect(all.cards.fr["fr:w:chat|recognize"].reps).toBe(4); // the newer write (updated_at 20) won
@@ -250,7 +250,7 @@ describe("cards shared per target language (D-4)", () => {
     expect((await store.counts()).cards).toBe(2);
   });
 
-  test("json: a v1 document (course-keyed) is re-keyed on first read and persisted as v2", async () => {
+  test("json: a v1 document (course-keyed) is re-keyed on first read and persisted as the current version", async () => {
     const kv = new Map<string, string>();
     const storage = { getItem: async (k: string) => kv.get(k) ?? null, setItem: async (k: string, v: string) => void kv.set(k, v) };
     kv.set("learner-v4", JSON.stringify({ cards: { "fr-en": { "fr:w:chat|recognize": card(1000, 1) }, "fr-vi": { "fr:w:pain|listen": card(1) } }, reviewLog: [], meta: { schemaVersion: "1" } }));
@@ -258,7 +258,7 @@ describe("cards shared per target language (D-4)", () => {
     const slice = await store.loadCourse("fr-vi");
     expect(Object.keys(slice.cards).sort()).toEqual(["fr:w:chat|recognize", "fr:w:pain|listen"]);
     const written = JSON.parse(kv.get("learner-v4") as string);
-    expect(written.meta.schemaVersion).toBe("2");
+    expect(written.meta.schemaVersion).toBe("3");
     expect(Object.keys(written.cards)).toEqual(["fr"]);
   });
 });

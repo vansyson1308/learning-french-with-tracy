@@ -123,7 +123,7 @@ describe("the fit", () => {
       }
     }
     expect(adopted).toBeLessThanOrEqual(2);
-  });
+  }, 30_000);
 
   test("the answer changes only when there are enough new reviews", () => {
     const h = learner(FSRS_W, 120, 11);

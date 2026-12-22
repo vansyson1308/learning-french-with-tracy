@@ -13,11 +13,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { AccessibilityInfo, Platform, ScrollView, Text, View } from "react-native";
+import { AccessibilityInfo, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CloseButton } from "@/components/close-button";
 import { DuoButton } from "@/components/duo-button";
+import { ListenControls } from "@/components/story/listen-controls";
 import { RecallCard } from "@/components/story/recall-card";
 import { SentenceRow } from "@/components/story/sentence-row";
 import { StoryQuestions } from "@/components/story/story-questions";
@@ -39,7 +40,7 @@ import { useDeviceReadAlong, useDeviceVoice } from "@/lib/stories/use-device-rea
 import { useStoryPlayer } from "@/lib/stories/use-story-player";
 import { storyCheckLexemes } from "@/lib/stories/word-check";
 import { memoryWeightsFor, useProgress } from "@/lib/store";
-import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
+import { makeThemedStyles, useThemeColors } from "@/lib/theme";
 import { useStoryReading } from "@/lib/use-reading-aid";
 
 type Phase = "read" | "questions" | "finished";
@@ -88,11 +89,13 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
       encounters: state.encounters,
       now,
       weights: memoryWeightsFor(state, courseId),
+      trial: state.storyRecall ? state.trials.storyRecall : undefined,
       enabled: hasCapability(courseId, "fsrs"),
     });
     return {
       asks: storyAsks({ courseId, story, plan, lookup, pool: syllabusWords(courseId), day: dayString(new Date(now)) }),
       glosses: plan.glosses,
+      trialWords: plan.trialWords ?? [],
       sessionId: newSessionId(),
       openedAt: now,
     };
@@ -145,6 +148,11 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
   const exposure = (read: boolean) => {
     recordExposure(at, { heard: heard.current, ...(read ? { readSentences: story.sentences.length } : {}) });
     heard.current.clear();
+    // P5j: at the end of the story, so that both arms hold words of stories that were read.
+    // A word that was not reviewed in the story still waits for its review in Today.
+    if (read) {
+      useProgress.getState().joinTrial("storyRecall", recall.trialWords.map((w) => (answers[w.itemId] === undefined ? { ...w, waits: true as const } : w)));
+    }
   };
   const onLeave = useEffectEvent(() => {
     exposure(false);
@@ -215,33 +223,13 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
       {phase === "read" ? (
         <>
           <View style={styles.controls}>
-            {mode === "bundled" ? (
-              <DuoButton
-                label={player.state.playing ? t("stories.pause") : t("stories.listen")}
-                variant="secondary"
-                onPress={player.state.playing ? player.pause : player.play}
-                testID="story-listen"
-              />
-            ) : mode === "device-voice" ? (
-              <>
-                <DuoButton
-                  label={reader.state.playing ? t("stories.pause") : t("stories.listen")}
-                  variant="secondary"
-                  onPress={reader.state.playing ? reader.pause : reader.play}
-                  testID="story-play"
-                />
-                <View style={styles.voiceLabel} testID="story-device-voice-label">
-                  <Ionicons name="phone-portrait-outline" size={14} color={colors.textMuted} />
-                  <Text style={styles.hint}>{t("stories.deviceVoice")}</Text>
-                </View>
-              </>
-            ) : mode === "text-only" ? (
-              <Text style={styles.note} testID="story-device-voice-hint">
-                {t(Platform.OS === "ios" ? "stories.deviceVoiceHintIos" : "stories.deviceVoiceHint", {
-                  language: languageName(profile.targetCode, profile.targetLanguage),
-                })}
-              </Text>
-            ) : null}
+            <ListenControls
+              mode={mode}
+              playing={playback.playing}
+              onPlay={mode === "device-voice" ? reader.play : player.play}
+              onPause={mode === "device-voice" ? reader.pause : player.pause}
+              language={languageName(profile.targetCode, profile.targetLanguage)}
+            />
             <Text style={styles.hint}>{t("stories.tapHint")}</Text>
           </View>
           <ScrollView ref={scroll} contentContainerStyle={styles.text} testID="story-text">
@@ -345,9 +333,7 @@ const useStyles = makeThemedStyles((colors) => ({
   top: { flexDirection: "row" as const, alignItems: "center" as const, gap: 12, paddingHorizontal: 16, paddingVertical: 8 },
   title: { flex: 1, fontSize: 22, fontWeight: "800" as const, color: colors.text },
   controls: { paddingHorizontal: 20, gap: 8, paddingBottom: 8 },
-  note: { fontSize: 14, color: colors.textMuted, backgroundColor: colors.neutral100, borderRadius: radius.md, padding: 10 },
   hint: { fontSize: 13, color: colors.textMuted },
-  voiceLabel: { flexDirection: "row" as const, alignItems: "center" as const, gap: 4 },
   text: { paddingHorizontal: 12, paddingBottom: 32, gap: 4 },
   center: { flex: 1, alignItems: "center" as const, justifyContent: "center" as const, gap: 16, padding: 24 },
   score: { fontSize: 22, fontWeight: "800" as const, color: colors.text, textAlign: "center" as const },

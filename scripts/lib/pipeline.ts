@@ -89,6 +89,8 @@ export const GENERATED_TARGETS = [
   "src/content/hanviet",
   // P5h: bridge links, word pairs of two courses and computed rules (scripts/lib/bridge.ts).
   "src/content/bridge",
+  // P5c: written forms of the lexicon's words, for the learner's own texts (scripts/lib/forms.ts).
+  "src/content/forms",
   "content/hanviet/REVIEW.md",
   // P4b stage 5: script primers + their D-10 review sheets (scripts/lib/script-primer.ts).
   "src/content/primer",
