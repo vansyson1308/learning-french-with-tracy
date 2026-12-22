@@ -434,6 +434,8 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
   for (const itemId of input.lookedUp ?? []) {
     if (warmupItems.length + listenItems.length + speakPicks.length >= budgets.review) break;
     if (!isCuratedItemId(input.courseId, itemId) || !input.cards?.[`${itemId}|recognize`]) continue;
+    // After a break the few reviews belong to words that are due.
+    if (comeback && !dueQueue.some((d) => d.key === `${itemId}|recognize`)) continue;
     const surface = surfaceFor(input.courseId, itemId);
     const word = surface === undefined ? undefined : wordBySurface.get(surface);
     if (word) warmupItems.push({ itemId, word });

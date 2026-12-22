@@ -19,6 +19,7 @@ import { loadOtherCourses, useOtherCourses } from "@/lib/bridge/other-courses";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { useCourseContent } from "@/lib/content";
 import { storyList } from "@/lib/stories/content";
+import { storiesReadLately } from "@/lib/stories/encounters";
 import { todayStorySuggestion } from "@/lib/stories/selection";
 import {
   TODAY_PRESETS,
@@ -84,7 +85,10 @@ export default function TodayScreen() {
   }
 
   const caughtUp = plan.steps.length === 0;
-  const storySuggestion = hasCapability(activeCourseId, "stories") ? todayStorySuggestion(storyList(activeCourseId), course?.cards, new Date().getTime()) : null;
+  const now = new Date().getTime();
+  const storySuggestion = hasCapability(activeCourseId, "stories")
+    ? todayStorySuggestion(storyList(activeCourseId), course?.cards, now, storiesReadLately(encounters, activeCourseId, now))
+    : null;
   const storyPick = storySuggestion?.kind === "story" ? storySuggestion.pick : null;
 
   return (

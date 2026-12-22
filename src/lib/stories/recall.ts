@@ -14,8 +14,9 @@ import { hashSeed, seededRng } from "../review-builder";
 import type { SelectExercise, Word } from "../types";
 
 import type { CompiledStory } from "./content";
-import { metStory, type Encounter } from "./encounters";
+import { ASK_AGAIN_AFTER_MS, metStory, readLately, type Encounter } from "./encounters";
 import { STORY_TARGET_MAX_UNKNOWN, unknownLexemes } from "./selection";
+import { senseStandsIn } from "./sense";
 import { storyWords } from "./word-check";
 
 export const ASK_MIN_RECALL = 0.7;
@@ -28,8 +29,6 @@ export const GLOSS_MAX = 8;
  * beginner's reading speed and generous times for a question and for a shown meaning. They bite in the shortest stories.
  */
 export const READING_TIME = { wordsPerMinute: 100, askSeconds: 8, glossSeconds: 2, extraShare: 0.3 };
-/** A word looked up or answered in a story this recently is not asked there again: that would test the last minutes. */
-export const ASK_AGAIN_AFTER_MS = 20 * 3_600_000;
 
 export type StoryWordSpot = { sentence: number; lexeme: string };
 export type StoryRecallPlan = { asks: StoryWordSpot[]; glosses: StoryWordSpot[] };
@@ -39,6 +38,11 @@ const NOTHING: StoryRecallPlan = { asks: [], glosses: [] };
 /** The sentences in which a lexeme stands, in order. */
 export function sentencesWith(story: Pick<CompiledStory, "sentences">, lexeme: string): number[] {
   return story.sentences.flatMap((s, i) => (s.pieces.some((p) => p[1] === lexeme) ? [i] : []));
+}
+
+/** Those of them in which it has the meaning that a question or a shown meaning gives it. */
+export function sentencesInSense(courseId: string, story: Pick<CompiledStory, "sentences">, lexeme: string): number[] {
+  return sentencesWith(story, lexeme).filter((i) => senseStandsIn(courseId, lexeme, story.sentences[i]!.translation));
 }
 
 export function planStoryRecall(args: {
@@ -69,20 +73,22 @@ export function planStoryRecall(args: {
     else if (!introduced.has(lexeme) && !recent.has(lexeme)) strong.push({ lexeme, recall });
   }
 
-  // The first reading of a story that is still hard: no questions, the meanings help.
-  const hard = unknownLexemes(story, cards).length > STORY_TARGET_MAX_UNKNOWN && !metStory(encounters, courseId, story.id);
+  // The first reading of a story that is still hard: no questions, the meanings help. None either in a story read a
+  // few hours ago, with its translations at hand.
+  const hard = unknownLexemes(story, cards).length > STORY_TARGET_MAX_UNKNOWN && !metStory(encounters, courseId, story);
+  const again = readLately(encounters, courseId, story.id, now);
   const asks: StoryWordSpot[] = [];
   const extraSeconds = (story.tokens / READING_TIME.wordsPerMinute) * 60 * READING_TIME.extraShare;
-  const max = hard ? 0 : Math.min(ASK_MAX, Math.floor(story.sentences.length / ASK_EVERY_SENTENCES), Math.floor(extraSeconds / READING_TIME.askSeconds));
+  const max = hard || again ? 0 : Math.min(ASK_MAX, Math.floor(story.sentences.length / ASK_EVERY_SENTENCES), Math.floor(extraSeconds / READING_TIME.askSeconds));
   for (const { lexeme } of strong.sort((a, b) => a.recall - b.recall)) {
     if (asks.length >= max) break;
-    const sentence = sentencesWith(story, lexeme).find((i) => asks.every((a) => Math.abs(a.sentence - i) >= ASK_EVERY_SENTENCES));
+    const sentence = sentencesInSense(courseId, story, lexeme).find((i) => asks.every((a) => Math.abs(a.sentence - i) >= ASK_EVERY_SENTENCES));
     if (sentence !== undefined) asks.push({ sentence, lexeme });
   }
   const glosses = weak
     .sort((a, b) => a.recall - b.recall)
-    .slice(0, Math.min(GLOSS_MAX, Math.floor((extraSeconds - asks.length * READING_TIME.askSeconds) / READING_TIME.glossSeconds)))
-    .flatMap(({ lexeme }) => sentencesWith(story, lexeme).slice(0, 1).map((sentence) => ({ sentence, lexeme })));
+    .flatMap(({ lexeme }) => sentencesInSense(courseId, story, lexeme).slice(0, 1).map((sentence) => ({ sentence, lexeme })))
+    .slice(0, Math.min(GLOSS_MAX, Math.floor((extraSeconds - asks.length * READING_TIME.askSeconds) / READING_TIME.glossSeconds)));
   const inOrder = (a: StoryWordSpot, b: StoryWordSpot) => a.sentence - b.sentence;
   return { asks: asks.sort(inOrder), glosses: glosses.sort(inOrder) };
 }

@@ -11,6 +11,7 @@ import { lexemeMetaFor } from "../src/lib/learning/lexicon-index";
 import type { FsrsCardState } from "../src/lib/learning/scheduler";
 import { storyAudioSourceFor, storyList } from "../src/lib/stories/content";
 import { planStoryRecall } from "../src/lib/stories/recall";
+import { forgetSeen } from "../src/lib/stories/seen";
 import { useProgress } from "../src/lib/store";
 
 const mockAudio = { finished: false, listeners: new Set<() => void>(), play: jest.fn(), pause: jest.fn(), replace: jest.fn() };
@@ -78,6 +79,7 @@ async function choose(courseId: string, ask: { sentence: number; lexeme: string 
 const kinds = () => useProgress.getState().encounters.map((e) => e.kind);
 
 beforeEach(() => {
+  forgetSeen();
   mockAudio.play.mockClear();
   mockAudio.replace.mockClear();
   Speech.speak.mockClear();
@@ -155,7 +157,21 @@ test("with no audio: a wrong answer shows the meaning, looking a word up takes i
   await userEvent.press(screen.getAllByTestId(`story-word-${asks[0]!.lexeme}`)[0]!);
   expect(screen.getByTestId("story-word-sheet")).toBeOnTheScreen();
   expect(screen.queryByTestId("story-learn-word")).toBeNull();
+  // Opening it after the answer is not a look-up.
+  expect(kinds()).toEqual(["in-text-answer", "gloss-tap"]);
   expect(useProgress.getState().reviewLog).toHaveLength(1);
+});
+
+test("a translation once seen keeps its question away when the story is opened again", async () => {
+  const { story, asks } = open("es-vi", "bundled");
+  const id = `story-ask-${asks[0]!.sentence + 1}`;
+  await waitFor(() => expect(screen.getByTestId(id)).toBeOnTheScreen());
+  await userEvent.press(screen.getByTestId(`story-translate-${asks[0]!.sentence + 1}`));
+  expect(screen.queryByTestId(id)).toBeNull();
+  screen.unmount();
+  renderRouter("./src/app", { initialUrl: `/story/${story.id}` });
+  await waitFor(() => expect(screen.getByTestId("story-text")).toBeOnTheScreen());
+  expect(screen.queryByTestId(id)).toBeNull();
 });
 
 test("one tap stops the questions; a weak word is shown its meaning and stays due", async () => {

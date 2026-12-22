@@ -8,6 +8,7 @@ import { getPack } from "../content";
 import { chosenWord, confusionToContrast, looksAlike } from "../learning/confusions";
 import { syllabusWords } from "../learning/daily-words";
 import { applyEvidence } from "../learning/engine";
+import { itemIdFor } from "../learning/ids";
 import { lexemeMetaFor } from "../learning/lexicon-index";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
@@ -18,15 +19,19 @@ import { migrateProgress, PERSIST_VERSION } from "../persistence/migrations";
 import { buildCheckEvidence } from "../session/evidence";
 import type { ExerciseStep, SessionDefinition } from "../session/types";
 import { useProgress } from "../store";
+import { STORY_BANDS } from "../stories/bands";
 import { storyList } from "../stories/content";
-import { appendEncounters, ENCOUNTERS_MAX, inTextEvidence, lookedUpWords, sentenceRanges, type Encounter, type InTextAnswer, type PassiveEncounter } from "../stories/encounters";
+import { appendEncounters, ENCOUNTERS_MAX, inTextEvidence, lookedUpWords, sentenceRanges, storiesReadLately, type Encounter, type InTextAnswer, type PassiveEncounter } from "../stories/encounters";
 import { sentenceFor } from "../stories/other-sentence";
 import { initialStoryPlayback, storyPlaybackReducer } from "../stories/playback";
 import { initialReadAlong, readAlongCommand, readAlongReducer } from "../stories/read-along";
 import { ASK_EVERY_SENTENCES, ASK_MAX, askIsOpen, planStoryRecall, READING_TIME, sentencesWith, storyAsks } from "../stories/recall";
 import { recordAnswer, recordExposure, recordLookUp } from "../stories/record";
-import { rankStories } from "../stories/selection";
+import { rankStories, todayStorySuggestion } from "../stories/selection";
+import { glossSenses, senseStandsIn, shareSense } from "../stories/sense";
 
+const lexemeId = (courseId: string, surface: string) => storyList(courseId).flatMap((s) => s.lexemes).find((id) => lexemeMetaFor(courseId, id)!.surface === surface)!;
+const syllabusIds = (courseId: string) => syllabusWords(courseId).map((w) => itemIdFor(courseId, w.target));
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 11, 22, 12);
 const C = "es-vi";
@@ -129,6 +134,41 @@ describe("which sentences ask", () => {
     expect(plan({ cards }).asks).toEqual([]);
     const read: Encounter = { kind: "passive-read", at: NOW - 3 * DAY, courseId: C, story: story.id, from: 0, to: 9 };
     expect(plan({ cards, encounters: [read] }).asks.length).toBeGreaterThan(0);
+    const heard = (to: number): Encounter => ({ ...read, kind: "passive-listen", to }) as Encounter;
+    expect(plan({ cards, encounters: [heard(story.sentences.length - 1)] }).asks.length).toBeGreaterThan(0);
+    expect(plan({ cards, encounters: [heard(3)] }).asks).toEqual([]);
+  });
+
+  test("a story read to the end a few hours ago asks nothing", () => {
+    const read: Encounter = { kind: "passive-read", at: NOW - 3_600_000, courseId: C, story: story.id, from: 0, to: 9 };
+    expect(plan({ encounters: [read] }).asks).toEqual([]);
+  });
+
+  test("a word is asked, and its meaning shown, only where the sentence's translation has that meaning", () => {
+    for (const courseId of COURSES) {
+      for (const s of storyList(courseId)) {
+        for (const make of [strong, weak]) {
+          const { asks, glosses } = planStoryRecall({ courseId, story: s, cards: cardsOf(s.lexemes, make), encounters: [], now: NOW, enabled: true });
+          for (const spot of [...asks, ...glosses]) expect(senseStandsIn(courseId, spot.lexeme, s.sentences[spot.sentence]!.translation)).toBe(true);
+        }
+      }
+    }
+    // The links found wrong in review: Sie (you) → sie (she), auf (on) → auf (open), das (the) → das (that), ora (now) → l'ora (hour).
+    for (const [courseId, id, translation] of [
+      ["de-vi", "de:w:sie", "Ở đây có trà không anh?"],
+      ["de-vi", "de:w:sie", "Cô ấy uống nước ép."],
+      ["de-vi", "de:w:das", "Đứa trẻ uống sữa."],
+      ["de-vi", "de:w:auf", "Tôi ở trên đường cao tốc bảy tiếng."],
+      ["it-vi", lexemeId("it-vi", "l'ora"), "Giờ mình phải đi."],
+    ] as const) expect({ id, asked: senseStandsIn(courseId, id, translation) }).toEqual({ id, asked: false });
+    expect(senseStandsIn("de-vi", "de:w:wasser", "Giờ nghỉ mọi người uống nước.")).toBe(true);
+  });
+
+  test("the meanings of a gloss", () => {
+    expect(glossSenses("chúng ta (gồm cả người nghe); mình / ta")).toEqual(["chúng ta", "mình", "ta"]);
+    expect(glossSenses("to like, to love")).toEqual(["like", "love"]);
+    expect(shareSense("chúng tôi; chúng ta", "chúng ta (gồm cả người nghe)")).toBe(true);
+    expect(shareSense("rượu vang", "chân")).toBe(false);
   });
 
   test("a word looked up or answered in a story today is not asked", () => {
@@ -165,7 +205,11 @@ describe("the voice waits at the end of a sentence", () => {
     expect(s).toMatchObject({ index: 1, playing: true });
     s = r(s, { type: "sentenceEnded" });
     expect(s).toMatchObject({ index: 2, playing: false });
-    expect(r(s, { type: "play" })).toMatchObject({ index: 2, playing: true });
+    expect(s.waitsAfter).toBe(1);
+    const on = r(s, { type: "play" });
+    expect(on).toMatchObject({ index: 2, playing: true });
+    // A pause of the learner in the next sentence is not a question.
+    expect(r(on, { type: "pause" }).waitsAfter).toBeUndefined();
   });
   test("device voice", () => {
     const r = readAlongReducer(4, stops);
@@ -193,8 +237,37 @@ describe("which story comes first", () => {
     const chosen = stories[stories.length - 1]!;
     const cards = { ...cardsOf(all, () => card(10, 1, NOW + DAY)), ...cardsOf(chosen.lexemes, strong) };
     expect(rankStories(stories, cards, NOW)[0]!.story.id).toBe(chosen.id);
+    // Where words are still missing, more due words never lift a story over one of a lower band.
+    const missing = cardsOf(all.filter((_, i) => i % 12 !== 0), strong);
+    const bands = rankStories(stories, missing, NOW).filter((p) => p.reason === "target").map((p) => STORY_BANDS.indexOf(p.story.band));
+    expect(new Set(bands).size).toBeGreaterThan(1);
+    expect(bands).toEqual([...bands].sort((a, b) => a - b));
     const stretch = rankStories(stories, cardsOf(stories[3]!.lexemes.slice(0, 5), strong), NOW).filter((p) => p.reason === "stretch");
     expect(stretch.map((p) => p.unknown.length)).toEqual(stretch.map((p) => p.unknown.length).sort((a, b) => a - b));
+  });
+});
+
+describe("a story read this week", () => {
+  const stories = storyList(C);
+  const cards = cardsOf(stories[0]!.lexemes, () => card(10, 1, NOW + DAY));
+  const read = (id: string, days: number): Encounter => ({ kind: "passive-read", at: NOW - days * DAY, courseId: C, story: id, from: 0, to: 9 });
+  test("waits behind the other readable ones, and comes back", () => {
+    const pick = (days?: number) => {
+      const s = todayStorySuggestion(stories, cards, NOW, storiesReadLately(days === undefined ? [] : [read(first, days)], C, NOW));
+      return s?.kind === "story" ? s.pick.story.id : null;
+    };
+    const suggestion = todayStorySuggestion(stories, cards, NOW);
+    const first = suggestion?.kind === "story" ? suggestion.pick.story.id : "";
+    expect(pick()).toBe(first);
+    expect(pick(1)).not.toBe(first);
+    expect(pick(1)).not.toBeNull();
+    expect(pick(8)).toBe(first);
+  });
+  test("is still offered when nothing else is readable", () => {
+    const all = new Set(stories.map((s) => s.id));
+    const first = todayStorySuggestion(stories, cards, NOW);
+    expect(todayStorySuggestion(stories, cards, NOW, all)).toEqual(first);
+    expect(storiesReadLately([read("x", 1)], "fr-vi", NOW).size).toBe(0);
   });
 });
 
@@ -208,11 +281,19 @@ describe("Today asks a well-known word that was looked up", () => {
 
   test("only stable cards, not reviewed since the look-up, at most 3, the latest first", () => {
     const cards = cardsOf(["a", "b", "c", "d", "e"].map((x) => `es:w:${x}`), () => card(30, 5, NOW + 9 * DAY));
-    const taps = ["a", "b", "c", "d"].map((x, i) => tap(`es:w:${x}`, NOW - (5 - i) * 3_600_000));
+    const taps = ["a", "b", "c", "d"].map((x, i) => tap(`es:w:${x}`, NOW - DAY - (5 - i) * 3_600_000));
     expect(lookedUpWords(taps, C, cards, NOW)).toEqual(["es:w:d", "es:w:c", "es:w:b"]);
     expect(lookedUpWords([tap("es:w:a", NOW - 6 * DAY)], C, cards, NOW)).toEqual([]);
     expect(lookedUpWords([tap("es:w:a")], C, { "es:w:a|recognize": card(20, 5) }, NOW)).toEqual([]);
     expect(lookedUpWords([tap("es:w:a")], "fr-vi", cards, NOW)).toEqual([]);
+  });
+
+  test("not minutes after the meaning was read, and not for a word whose question was answered just before", () => {
+    const cards = cardsOf(["es:w:a"], () => card(60, 35, NOW + 25 * DAY));
+    expect(lookedUpWords([tap("es:w:a", NOW - 120_000)], C, cards, NOW)).toEqual([]);
+    expect(lookedUpWords([tap("es:w:a", NOW - 21 * 3_600_000)], C, cards, NOW)).toEqual(["es:w:a"]);
+    const answered: Encounter = { kind: "in-text-answer", at: NOW - DAY - 30_000, courseId: C, story: "s", sentence: 0, lexeme: "es:w:a", correct: true };
+    expect(lookedUpWords([answered, tap("es:w:a")], C, cards, NOW)).toEqual([]);
   });
 
   test("it is the first review, once; nothing looked up leaves the plan as it was", () => {
@@ -226,6 +307,10 @@ describe("Today asks a well-known word that was looked up", () => {
     const out = compose([ids[0]!]);
     expect(warm(out)[0]).toBe(ids[0]!);
     expect(out.backlogRemaining).toBe(compose().backlogRemaining);
+    // After a break the few reviews are for due words only.
+    const back = (lookedUp?: string[]) => composeTodayFromSnapshot({ courseId: C, pack, completedLessons: {}, cards: { ...cardsOf(syllabusIds(C), strong), ...cardsOf(ids.slice(0, 1), () => card(30, 5, NOW + 9 * DAY)) }, preset: "regular", lexiconWords: syllabusWords(C), now: NOW, day: "2026-12-22", comeback: true, lookedUp });
+    expect(back().comeback).toBe(true);
+    expect(JSON.stringify(back([ids[0]!]))).toBe(JSON.stringify(back()));
     // A due word looked up moves to the front and is not asked twice.
     const due = warm(compose([ids[2]!]));
     expect(due[0]).toBe(ids[2]!);
@@ -254,8 +339,8 @@ describe("another sentence for a stable word", () => {
 
 describe("two words mixed up", () => {
   test("look-alikes by spelling, in every script", () => {
-    for (const [a, b] of [["Wein", "Bein"], ["hombre", "hombro"], ["sweet", "sweat"], ["今天", "昨天"], ["불", "물"], ["はな", "はし"]]) expect({ a, b, alike: looksAlike(a!, b!) }).toEqual({ a: a!, b: b!, alike: true });
-    for (const [a, b] of [["monnaie", "argent"], ["gauche", "droite"], ["猫", "犬"], ["학교", "사람"], ["a", "e"], ["Wein", "Wein"]]) expect({ a, b, alike: looksAlike(a!, b!) }).toEqual({ a: a!, b: b!, alike: false });
+    for (const [a, b] of [["Wein", "Bein"], ["hombre", "hombro"], ["sweet", "sweat"], ["今天", "昨天"], ["불", "물"], ["はな", "はし"], ["男人", "女人"]]) expect({ a, b, alike: looksAlike(a!, b!) }).toEqual({ a: a!, b: b!, alike: true });
+    for (const [a, b] of [["monnaie", "argent"], ["gauche", "droite"], ["猫", "犬"], ["학교", "사람"], ["a", "e"], ["Wein", "Wein"], ["男人", "中国人"], ["不好意思", "晚上好"], ["passaporto", "aeroporto"], ["orecchio", "braccio"]]) expect({ a, b, alike: looksAlike(a!, b!) }).toEqual({ a: a!, b: b!, alike: false });
   });
 
   const G = "de-vi";

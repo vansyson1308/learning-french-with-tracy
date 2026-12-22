@@ -34,6 +34,7 @@ import { sentenceAudio, storyAudioSourceFor, storyFor, type CompiledStory } from
 import { readAlongMode } from "@/lib/stories/read-along";
 import { askIsOpen, planStoryRecall, storyAsks, type StoryAsk, type StoryWordSpot } from "@/lib/stories/recall";
 import { recordAnswer, recordExposure, recordLookUp } from "@/lib/stories/record";
+import { keepSeen, seenIn } from "@/lib/stories/seen";
 import { useDeviceReadAlong, useDeviceVoice } from "@/lib/stories/use-device-read-along";
 import { useStoryPlayer } from "@/lib/stories/use-story-player";
 import { storyCheckLexemes } from "@/lib/stories/word-check";
@@ -98,8 +99,13 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
   });
   const recallOn = useProgress((s) => s.storyRecall);
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [seenGlosses, setSeenGlosses] = useState<ReadonlySet<string>>(new Set());
-  const [seenTranslations, setSeenTranslations] = useState<ReadonlySet<number>>(new Set());
+  // What was seen stays seen when the story is closed and opened again a little later.
+  const [seen] = useState(() => seenIn(courseId, story.id));
+  const [seenGlosses, setSeenGlosses] = useState<ReadonlySet<string>>(seen.glosses);
+  const [seenTranslations, setSeenTranslations] = useState<ReadonlySet<number>>(seen.translations);
+  useEffect(() => {
+    keepSeen(courseId, story.id, { at: seen.at, glosses: seenGlosses, translations: seenTranslations });
+  }, [courseId, story, seen, seenGlosses, seenTranslations]);
   const asks = useMemo(
     () =>
       recall.asks.filter(
@@ -165,7 +171,8 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
     setSelected(lexemeId);
     if (seenGlosses.has(lexemeId)) return;
     setSeenGlosses((s) => new Set(s).add(lexemeId));
-    recordLookUp(at, sentence, lexemeId);
+    // After its question was answered, opening the word is part of the feedback.
+    if (answers[lexemeId] === undefined) recordLookUp(at, sentence, lexemeId);
   };
   const toggleTranslation = (i: number) => {
     setShown((s) => (s[i] ? omit(s, i) : { ...s, [i]: true }));
@@ -175,12 +182,13 @@ function StoryReader({ courseId, story }: { courseId: string; story: CompiledSto
   // While the voice waits, the question is brought into view and read out by a screen reader.
   const scroll = useRef<ScrollView>(null);
   const askY = useRef<Record<number, number>>({});
-  const waitingAt = canPlay && !playback.playing && playback.index !== null && asks.some((a) => a.sentence === playback.index! - 1) ? playback.index - 1 : null;
+  const waitingAt = canPlay && !playback.playing && playback.waitsAfter !== undefined && asks.some((a) => a.sentence === playback.waitsAfter) ? playback.waitsAfter : null;
   useEffect(() => {
     if (waitingAt === null) return;
     const y = askY.current[waitingAt];
     if (y !== undefined) scroll.current?.scrollTo({ y: Math.max(0, y - 120), animated: true });
-    AccessibilityInfo.announceForAccessibility(t("stories.askMeaning"));
+    const word = asks.find((a) => a.sentence === waitingAt)?.exercise.prompt;
+    AccessibilityInfo.announceForAccessibility([word, t("stories.askMeaning")].filter(Boolean).join(". "));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [waitingAt]);
 

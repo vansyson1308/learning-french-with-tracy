@@ -1,7 +1,8 @@
 /**
  * P5i: another sentence for a word the learner knows well. Meeting a word in new sentences helps a little later on and
  * slows the start (EVIDENCE E24), so a word keeps the sentence it was learned with until its memory lasts STABLE_DAYS.
- * The others come from the course's stories, and only those in which the learner knows every other word.
+ * The others come from the course's stories, and only those in which the learner knows every other word of the
+ * course and the word has the meaning it was learned with.
  */
 import { memoByCourse } from "../content-registry";
 import { serializeCardKey } from "../learning/card-key";
@@ -12,6 +13,7 @@ import type { ExampleTexts } from "../lexicon/example-text";
 import { storyList } from "./content";
 import { STABLE_DAYS } from "./encounters";
 import { isKnownLexeme } from "./selection";
+import { senseStandsIn } from "./sense";
 
 /** Words of a sentence that carry a meaning: with fewer there is no context, with more it is no longer an example. */
 export const OTHER_SENTENCE_WORDS = { min: 3, max: 8 };
@@ -27,6 +29,7 @@ const sentencesOf = memoByCourse<Map<string, StorySentence[]>>((courseId) => {
       if (lexemes.length < OTHER_SENTENCE_WORDS.min || lexemes.length > OTHER_SENTENCE_WORDS.max) continue;
       const entry = { target: s.text, native: s.translation, lexemes };
       for (const id of lexemes) {
+        if (!senseStandsIn(courseId, id, s.translation)) continue;
         const list = out.get(id);
         if (list) list.push(entry);
         else out.set(id, [entry]);
