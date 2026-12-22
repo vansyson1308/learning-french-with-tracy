@@ -1,0 +1,123 @@
+/**
+ * P5g: from the artifact of human-speech-source.yml (clips.json, clips/*.opus, content/reports/ear-source.json) to
+ * content/<lang>/ear/clips.json and assets/audio/<lang>-ear/. Pure over what was read; scripts/ear-import.ts writes.
+ *
+ * Whole sentences come from news and books, so somebody reads each one first: `sentences` lists them in
+ * content/<lang>/ear/sentences.json with `use: null`, the reader writes true or false, and nothing is imported while a
+ * sentence is undecided. A contrast that no longer has enough clips after that is left out as a whole.
+ */
+import { createHash } from "crypto";
+
+import { z } from "zod";
+
+import { compileEar, markedPinyin, clipErrors, type EarClipDoc, type EarClips, type EarContrasts } from "./ear-lab";
+import type { Corpus } from "./ear/corpora";
+
+const Word = { category: z.string(), word: z.string().min(1), said: z.string().optional() };
+export const ArtifactSchema = z.object({
+  language: z.string(),
+  trial: z.string(),
+  clips: z.array(
+    z.object({
+      contrast: z.string(), ...Word, foil: z.object({ ...Word, real: z.boolean() }),
+      voice: z.string().regex(/^v\d+$/), sex: z.enum(["f", "m"]),
+      /** A plain file name: nothing of an artifact is ever read from, or written to, a path it chooses. */
+      file: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]*\.opus$/),
+      sentence: z.string().optional(), durationSec: z.number(), bytes: z.number(), heldOut: z.enum(["voice", "word"]).nullable(),
+    })
+  ),
+});
+export type Artifact = z.infer<typeof ArtifactSchema>;
+export const SourceReportSchema = z.object({ languages: z.record(z.string(), z.object({ corpus: z.object({ id: z.string(), licence: z.string() }) }).loose()) });
+
+export const SentencesSchema = z.strictObject({
+  version: z.literal(1), language: z.string(), note: z.string(),
+  sentences: z.array(z.strictObject({ text: z.string().min(1), use: z.boolean().nullable(), why: z.string().optional() })),
+});
+export type Sentences = z.infer<typeof SentencesSchema>;
+const NOTE = "Every sentence of the recordings, read by a person or a reviewing agent before it ships. use: true (fit for a language course), false (say why) or null (not read yet: nothing is imported).";
+
+/** The reading list: what was decided stays, new sentences are undecided. */
+export function readingList(lang: string, artifact: Artifact, before: Sentences | null): Sentences {
+  const known = new Map((before?.sentences ?? []).map((s) => [s.text, s]));
+  const texts = new Set([...known.keys(), ...artifact.clips.flatMap((c) => (c.sentence ? [c.sentence] : []))]);
+  return { version: 1, language: lang, note: NOTE, sentences: [...texts].sort((a, b) => (a < b ? -1 : 1)).map((text) => known.get(text) ?? { text, use: null }) };
+}
+
+const isOpus = (file: Uint8Array) => {
+  const head = Buffer.from(file.subarray(0, 64)).toString("latin1");
+  return head.startsWith("OggS") && head.includes("OpusHead");
+};
+
+export type ImportInput = {
+  lang: string;
+  contrasts: EarContrasts;
+  artifact: Artifact;
+  sentences: Sentences | null;
+  corpus: Corpus | undefined;
+  allowedLicences: readonly string[];
+  read: (file: string) => Uint8Array | null;
+};
+export type ImportPlan = { problems: string[]; clips: EarClips; files: { key: string; data: Uint8Array }[]; leftOut: { contrast: string; missing: string[] }[]; unfit: number };
+
+export function planImport(input: ImportInput): ImportPlan {
+  const { lang, contrasts, artifact, corpus } = input;
+  const problems: string[] = [];
+  if (artifact.language !== lang) problems.push(`the artifact is for ${artifact.language}, not ${lang}`);
+  if (contrasts.source !== "human") problems.push(`content/${lang}/ear/contrasts.json expects synthetic voices; change its source and remove the word pairs first`);
+  if (artifact.trial !== "words" && artifact.trial !== "utterances") problems.push(`the run decided "${artifact.trial}": there are no recordings to import`);
+  if (!corpus) problems.push("the corpus of the artifact is not in scripts/lib/ear/corpora.json");
+  else {
+    if (corpus.lang !== lang) problems.push(`${corpus.id} is a corpus of ${corpus.lang}`);
+    if (!input.allowedLicences.includes(corpus.licence)) problems.push(`${corpus.id}: ${corpus.licence} is not on the allowlist`);
+    if (corpus.licenceSettled !== true) problems.push(`${corpus.id}: its licence is not settled, so its recordings cannot ship`);
+  }
+  const verdict = new Map((input.sentences?.sentences ?? []).map((s) => [s.text, s.use]));
+  const unread = new Set(artifact.clips.flatMap((c) => (c.sentence && (verdict.get(c.sentence) ?? null) === null ? [c.sentence] : [])));
+  if (unread.size > 0) problems.push(`${unread.size} sentence(s) not read yet: decide them in content/${lang}/ear/sentences.json`);
+
+  const data = new Map<string, Uint8Array>();
+  const wanted = artifact.clips.filter((c) => !c.sentence || verdict.get(c.sentence) === true);
+  const clips = wanted.flatMap((c): EarClipDoc[] => {
+    const file = input.read(c.file);
+    if (file === null || !isOpus(file)) {
+      problems.push(`${c.file}: ${file === null ? "missing" : "not an Opus file"}`);
+      return [];
+    }
+    const key = `${lang}-${createHash("sha256").update(file).digest("hex").slice(0, 16)}`;
+    data.set(key, file);
+    // Mandarin is asked in pinyin: the characters would not show the sound that differs.
+    const shown = (w: { word: string; said?: string }) => (lang === "zh" ? markedPinyin(w.said ?? w.word) : w.word);
+    return [{
+      key, contrast: c.contrast, category: c.category, word: shown(c), foil: { category: c.foil.category, word: shown(c.foil), real: c.foil.real }, voice: c.voice, sex: c.sex,
+      ...(c.heldOut ? { heldOut: c.heldOut } : {}), ...(c.sentence ? { sentence: c.sentence, ...(shown(c) === c.word ? {} : { written: c.word }) } : {}), durationSec: c.durationSec, bytes: file.length,
+    }];
+  });
+  const registryIds = [corpus?.id ?? "unknown"];
+  const all: EarClips = { version: 1, language: lang, source: "human", registryIds, clips: clips.sort((a, b) => (a.key < b.key ? -1 : 1)) };
+  problems.push(...clipErrors(contrasts, all, (key) => data.has(key)));
+  if (problems.length > 0) return { problems, clips: { ...all, clips: [] }, files: [], leftOut: [], unfit: 0 };
+
+  const { rows } = compileEar(contrasts, all);
+  const offered = new Set(rows.filter((r) => r.offered).map((r) => r.id));
+  const kept = all.clips.filter((c) => offered.has(c.contrast));
+  // One recording can serve two contrasts; its file is written once.
+  const keys = [...new Set(kept.map((c) => c.key))];
+  return {
+    problems: [], clips: { ...all, clips: kept }, files: keys.map((key) => ({ key, data: data.get(key)! })),
+    leftOut: rows.filter((r) => !r.offered).map((r) => ({ contrast: r.id, missing: r.missing })), unfit: artifact.clips.length - wanted.length,
+  };
+}
+
+const LICENCE_URL: Readonly<Record<string, string>> = { "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/", "Apache-2.0": "https://www.apache.org/licenses/LICENSE-2.0" };
+
+/** The registry line of the corpus: it becomes the attribution in ATTRIBUTIONS.md and on the Licences screen. */
+export function corpusSource(corpus: Corpus, lang: string, trial: string, today: string) {
+  return {
+    id: corpus.id, name: corpus.name, kind: "recordings of people reading aloud, used as listening clips in the ear lab", license: corpus.licence, url: corpus.page,
+    attribution: `${corpus.attribution} (${LICENCE_URL[corpus.licence] ?? corpus.licence}). Changes: ${trial === "words" ? "single words were cut out of the recordings" : "short sentences were chosen"}, brought to one loudness and re-encoded as Opus; one word of a sentence is hidden or changed in the exercise.`,
+    retrievedAt: today,
+    covers: [`assets/audio/${lang}-ear/`, `content/${lang}/ear/clips.json`, `content/${lang}/ear/sentences.json`, `src/content/ear/${lang}-ear.json`, "content/reports/ear-source.json"],
+    notes: `P5g. Licence: ${corpus.licenceSource}. Speakers are numbered by us; no name and no id of the corpus is in the app. The authors of the corpus do not endorse the app.`,
+  };
+}

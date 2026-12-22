@@ -56,6 +56,8 @@ export const EarClipSchema = z.strictObject({
   heldOut: z.enum(["voice", "word"]).optional(),
   /** The whole sentence, for clips of sentences; the compiler blanks the word. */
   sentence: z.string().min(1).optional(),
+  /** How the word stands in the sentence, when the options show it otherwise (Mandarin: characters there, pinyin here). */
+  written: z.string().min(1).optional(),
   durationSec: z.number().positive().max(15),
   bytes: z.number().int().positive(),
   /** Synthetic single words: what the recogniser made of it. A clip heard as the other word is never kept. */
@@ -202,7 +204,7 @@ export function clipErrors(doc: EarContrasts, clips: EarClips, hasFile: (key: st
     if (contrast.pairs && !contrast.pairs.some((p) => p.words.some((w) => w.word === x.word) && p.words.some((w) => w.word === x.foil.word) && (p.heldOut ? x.heldOut !== undefined : true))) {
       errors.push(`${at}: ${x.word} / ${x.foil.word} is no pair of contrasts.json, or a held-out one used in training`);
     }
-    if (x.sentence !== undefined && !x.sentence.split(/\s+/).some((w) => w.includes(x.word))) errors.push(`${at}: the sentence does not contain ${x.word}`);
+    if (x.sentence !== undefined && !blanked(x).includes(BLANK)) errors.push(`${at}: the sentence does not contain ${x.written ?? x.word}`);
     if (!hasFile(x.key)) errors.push(`${at}: no file ${earClipFile(doc.language, x.key)}`);
   }
   for (const c of doc.contrasts) {
@@ -217,13 +219,17 @@ export function clipErrors(doc: EarContrasts, clips: EarClips, hasFile: (key: st
   return errors;
 }
 
-const blanked = (sentence: string, word: string) => sentence.split(word).join(BLANK);
+/** The sentence with the asked word hidden wherever it stands as a word of its own (Chinese has no spaces: anywhere). */
+function blanked({ sentence = "", word, written = word }: Pick<EarClipDoc, "sentence" | "word" | "written">): string {
+  if (/\p{Script=Han}/u.test(written)) return sentence.split(written).join(BLANK);
+  return sentence.replace(/[\p{L}\p{M}\p{N}']+/gu, (token) => (token.toLowerCase() === written.toLowerCase() ? BLANK : token));
+}
 
 export function toContrast(doc: EarContrasts, id: string, clips: readonly EarClipDoc[]): EarContrast {
   const c = doc.contrasts.find((x) => x.id === id)!;
   const own = clips.filter((x) => x.contrast === id).sort((a, b) => (a.key < b.key ? -1 : 1));
-  const compiled: EarClip[] = own.map(({ key, category, word, reading, foil, voice, sex, heldOut, sentence, durationSec }) => ({
-    key, category, word, ...(reading ? { reading } : {}), foil, voice, sex, ...(heldOut ? { heldOut } : {}), ...(sentence ? { sentence: blanked(sentence, word) } : {}), durationSec,
+  const compiled: EarClip[] = own.map(({ key, category, word, reading, foil, voice, sex, heldOut, sentence, written, durationSec }) => ({
+    key, category, word, ...(reading ? { reading } : {}), foil, voice, sex, ...(heldOut ? { heldOut } : {}), ...(sentence ? { sentence: blanked({ sentence, word, written }) } : {}), durationSec,
   }));
   const training = new Set(compiled.filter((x) => !x.heldOut).map((x) => x.word));
   const contrast: EarContrast = {

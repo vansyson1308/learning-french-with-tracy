@@ -130,6 +130,13 @@ describe("clips", () => {
     expect(compileEar(ko, notNew).rows[1]!.missing.join()).toContain("no new voice in the probe");
   });
 
+  test("only the asked word is hidden, in Chinese the characters of the pinyin that is asked", () => {
+    const [clip] = koreanClips().clips;
+    const shown = (c: Partial<EarClipDoc>) => toContrast(ko, "ko.s-ss", [{ ...clip!, ...c }]).clips[0]!.sentence;
+    expect(shown({ sentence: "사다 그리고 사다리 사다" })).toBe("____ 그리고 사다리 ____");
+    expect(shown({ word: "máo yī", written: "毛衣", sentence: "这件毛衣很贵" })).toBe("这件____很贵");
+  });
+
   test("one woman held out and no man: the probe says one woman", () => {
     const clips = koreanClips();
     const one = { ...clips, clips: clips.clips.filter((c) => c.voice !== "v008") };
