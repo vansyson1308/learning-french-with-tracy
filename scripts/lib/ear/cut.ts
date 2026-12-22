@@ -65,9 +65,16 @@ export function spanTimes(
 
 export const CUT = {
   frameSec: 0.01,
-  /** How far an edge may move from the recogniser's time. */
-  slackOutSec: 0.12,
+  /** The recogniser's boundaries come early (see calibration in plan/reports/P5g-source.md): both are moved by this. */
+  shiftSec: Number(process.env.EAR_SHIFT ?? 0),
+  /** How far an edge may then move, out of the word and into it. */
+  slackOutSec: Number(process.env.EAR_OUT ?? 0.12),
   slackInSec: 0.04,
+  /** Speech has begun when the level stays within this of the speech level for `onsetSec`. */
+  onsetBelowSpeechDb: 20,
+  onsetSec: 0.05,
+  /** What a weak onset (a burst, breath) may take before that. */
+  onsetLeadSec: 0.15,
   /** Silence kept at an edge that lies in a pause. */
   marginSec: 0.06,
   /**
@@ -130,8 +137,18 @@ export function cutWindow(word: { start: number; end: number }, levels: Levels):
     // Silence that reaches the end of the recording counts as a pause of any length.
     return { a, b, length: a === 0 || b === n - 1 ? Math.max((b - a + 1) * f, CUT.pauseSec) : (b - a + 1) * f };
   };
-  const s = edge(word.start, "start");
-  const e = edge(word.end, "end");
+  const shift = word.start <= 0.01 ? 0 : CUT.shiftSec; // 0.0 is "the beginning", not a measured time
+  let s = edge(word.start + shift, "start");
+  const e = edge(word.end + CUT.shiftSec, "end");
+  // The first word of a sentence is timed from 0.0, silence and breath included: start where the speech starts.
+  const need = Math.round(CUT.onsetSec / f);
+  const lead = Math.round(CUT.onsetLeadSec / f);
+  let onset = s;
+  while (onset < e && !frames.slice(onset, onset + need).every((x) => x > levels.speech - CUT.onsetBelowSpeechDb)) onset++;
+  if (onset < e && onset - s > lead) {
+    s = onset;
+    for (let i = onset - lead; i < onset; i++) if (frames[i]! < frames[s]!) s = i;
+  }
   const before = quietRun(s);
   const after = quietRun(e);
   const margin = Math.round(CUT.marginSec / f);

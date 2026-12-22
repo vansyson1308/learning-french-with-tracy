@@ -138,7 +138,7 @@ async function probe() {
     const licenceFiles = members.filter(isLicenceFile).slice(0, 20);
     const texts: { file: string; licenceLines: string[] }[] = [];
     licenceFiles.forEach((m, i) => {
-      const body = tar(["-xzOf", file, m]);
+      const body = tar(["-xzOf", file, "--occurrence=1", m]);
       const name = `${a.name}.${i + 1}.${path.basename(m)}`;
       writeFileSync(path.join(out, name.endsWith(".txt") ? name : `${name}.txt`), body);
       texts.push({ file: m, licenceLines: licenceLines(body) });

@@ -38,7 +38,12 @@
         {
           "name": "data_aishell3.tgz",
           "path": "resources/93/data_aishell3.tgz",
-          "pin": null
+          "pin": {
+            "bytes": 19057141777,
+            "sha256": "be2507d431ad59419ec871e60674caedb2b585f84ffa01fe359784686db0e0cc",
+            "lastModified": "Wed, 18 Nov 2020 13:11:21 GMT",
+            "from": "`ear-source.ts probe` on 2026-12-22 on the development VM (full download through scripts/ci/fetch.sh, https://openslr.elda.org); no runner probe yet"
+          }
         }
       ]
     },

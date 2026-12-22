@@ -88,9 +88,9 @@ export function mandarinCandidates(u: Utterance, words: MandarinWords): Candidat
         const flattened = s.tone === 2 && next !== null && before !== null && (before.tone === 1 || before.tone === 2);
         if (!(s.tone === 3 && nextIsThird) && !flattened) add("zh.tone-2-3", `tone${s.tone}`, at, frame, whole);
       } else add("zh.tone-1-4", `tone${s.tone}`, at, frame, whole);
-      if (at === 0 && u.accent === "north") {
+      if (u.accent === "north") {
         const sib = sibilant(s.base);
-        if (sib) add("zh.retroflex-dental", sib.category, at, `${sib.place}·${sib.final}${s.tone}`, `${sib.place}·${sib.final}${s.tone}+${other.base}${other.tone}`);
+        if (sib) add("zh.retroflex-dental", sib.category, at, `${sib.place}·${sib.final}${s.tone}·${at}`, `${sib.place}·${sib.final}${s.tone}·${at}+${other.base}${other.tone}`);
       }
     }
   }
