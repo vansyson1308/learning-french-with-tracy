@@ -143,6 +143,7 @@ export function validateExamTrackData(input: { track: ExamTrack; lang: string; p
       if (t.pointsPerField && (t.format !== "form" || t.points === undefined)) err(`${s.id}/${t.id}: pointsPerField needs a form task with points`);
       if (t.pointsPerTurn && t.format !== "conversation") err(`${s.id}/${t.id}: pointsPerTurn needs a conversation task`);
       if (t.noPointsBelowWords !== undefined && (t.format !== "short_text" || t.points === undefined)) err(`${s.id}/${t.id}: noPointsBelowWords needs a short_text task with points`);
+      if (t.offSubjectRule && (t.format !== "short_text" || t.points === undefined)) err(`${s.id}/${t.id}: offSubjectRule needs a short_text task with points`);
       if (t.answerWords && s.skill !== "writing") err(`${s.id}/${t.id}: answerWords only applies to writing tasks`);
       if (t.playsPerRecording !== undefined && s.skill !== "listening") err(`${s.id}/${t.id}: playsPerRecording only applies to listening parts`);
       if (t.speakingMinutes && s.skill !== "speaking") err(`${s.id}/${t.id}: speakingMinutes only applies to speaking tasks`);
@@ -370,6 +371,7 @@ export function compileExamTracksArtifact(tracks: ExamTrack[], lang: string, nat
         ...(t.pointsPerField !== undefined ? { pointsPerField: t.pointsPerField } : {}),
         ...(t.pointsPerTurn !== undefined ? { pointsPerTurn: t.pointsPerTurn } : {}),
         ...(t.noPointsBelowWords !== undefined ? { noPointsBelowWords: t.noPointsBelowWords } : {}),
+        ...(t.offSubjectRule !== undefined ? { offSubjectRule: t.offSubjectRule } : {}),
         ...(t.playsPerRecording !== undefined ? { playsPerRecording: t.playsPerRecording } : {}),
         ...(t.minutes !== undefined ? { minutes: t.minutes } : {}),
       })),

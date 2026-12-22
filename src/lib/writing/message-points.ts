@@ -23,6 +23,8 @@ export type MessagePointsSpec = {
   maxPoints: number;
   /** P5k: below this many words the message earns nothing (DELF A1: 19 words or fewer). */
   noPointsBelowWords?: number;
+  /** P5k: with none of the task's points the text is off the subject: greeting, closing and length earn nothing. */
+  offSubjectRule?: true;
 };
 
 /** P5k: a form marked per right answer (DELF A1 exercise 1): the slots of its fields and the points they share. */
@@ -73,7 +75,8 @@ export function messagePoints(evaluation: WritingEvaluation, spec: MessagePoints
   const matched = new Set(evaluation.matchedSlotIds);
   const copiedPrompt = evaluation.feedback.some((m) => m.key === "rubric.ownAnswer");
   const covered = spec.pointSlotIds.filter((id) => matched.has(id)).length;
-  const part = (id: MessageCriterion["id"], share: number): MessageCriterion => ({ id, earned: r2(copiedPrompt || tooShort ? 0 : share * WEIGHTS[id] * scale), max: r2(WEIGHTS[id] * scale) });
+  const offSubject = spec.offSubjectRule === true && covered === 0;
+  const part = (id: MessageCriterion["id"], share: number): MessageCriterion => ({ id, earned: r2(copiedPrompt || tooShort || (offSubject && id !== "comprehensible") ? 0 : share * WEIGHTS[id] * scale), max: r2(WEIGHTS[id] * scale) });
   const criteria: MessageCriterion[] = [
     part("points", spec.pointSlotIds.length === 0 ? 0 : covered / spec.pointSlotIds.length),
     part("greeting", matched.has(spec.greetingSlotId) ? 1 : 0),

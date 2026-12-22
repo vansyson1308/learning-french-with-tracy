@@ -75,4 +75,13 @@ describe("Schreiben Teil 2 rubric points", () => {
     expect(wider.knownShare).toBeGreaterThan(plain.knownShare);
     expect(wider.matchedSlotIds).toEqual(plain.matchedSlotIds);
   });
+
+  test("P5k: with the off-subject rule a text with none of the points earns nothing for its form; without it nothing changes", () => {
+    const text = "Lieber Paul, heute ist es kalt. Viele Grüße, deine Anna";
+    const evaluation = evaluateGuidedWriting({ rules: languageRules("de"), targetLanguage: "German", text, rubric, promptText: "Schreiben Sie an Paul", knownVocabulary: KNOWN });
+    const spec = messagePointsSpecFor(rubric, 10)!;
+    const earned = (s: typeof spec) => messagePoints(evaluation, s)!.criteria.filter((c) => ["greeting", "closing"].includes(c.id)).map((c) => c.earned);
+    expect(earned(spec)).toEqual([1, 1]);
+    expect(earned({ ...spec, offSubjectRule: true })).toEqual([0, 0]);
+  });
 });
