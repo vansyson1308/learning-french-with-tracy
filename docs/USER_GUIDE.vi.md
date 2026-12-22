@@ -106,6 +106,10 @@ Mỗi từ tiếng Pháp trong khóa có một mục: từ loại, giống, các
 
 **Lịch ôn theo trí nhớ của bạn.** Lịch mặc định được tính từ lịch sử ôn của rất nhiều người. Khi bạn có đủ 400 lượt ôn cách lượt trước ít nhất một ngày, nút Hồ sơ → **Chỉnh theo trí nhớ của tôi** tính một lịch từ chính lịch sử của bạn, ngay trên máy, trong khoảng hai giây. App chỉ dùng lịch đó nếu nó đoán đúng hơn lịch mặc định trên những lượt ôn gần nhất được để riêng ra kiểm tra. Các lượt ôn đã xếp vẫn giữ ngày. **Dùng lại lịch mặc định** để bỏ lịch riêng. Mỗi ngôn ngữ có một lịch.
 
+**Câu ví dụ khác.** Từ đang học vẫn đi với câu bạn đã học cùng nó. Khi app ước tính bạn nhớ được từ đó ba tuần trở lên, phần giải thích sau câu trả lời sẽ đổi sang câu khác lấy từ truyện, và chỉ lấy câu mà bạn đã biết mọi từ còn lại.
+
+**Hai từ hay nhầm.** Nếu bạn hai lần chọn cùng một từ sai và hai từ viết gần giống nhau (tiếng Đức *Wein* và *Bein*), phiên Hôm nay có thêm một câu đặt hai từ cạnh nhau. Đây là câu luyện tập, không đổi ngày ôn.
+
 ## 12. Hôm nay
 
 Tab **Hôm nay** xây một phiên từ những gì trí nhớ của bạn cần: các lượt ôn đến hạn trước (dễ quên nhất trước), rồi nội dung mới từ chương hiện tại, rồi luyện tập hỗn hợp, rồi một màn ghép từ ngắn để kết thúc. Chọn **Độ dài phiên học** — 5, 10 hoặc 15 phút — và chạm **Bắt đầu phiên hôm nay**. Trên thiết bị ghi âm được, công tắc **Lúc này không nói được** xuất hiện phía trên nút: bật lên thì các lượt ôn nói được để ngoài phiên đó và vẫn đến hạn.
@@ -117,6 +121,8 @@ Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn
 **Đoán trước khi học từ mới.** Trong các khoá cho người Việt, có từ mới giống một từ bạn đã biết: qua Hán-Việt ở tiếng Hàn, tiếng Nhật và tiếng Trung, hoặc qua tiếng Anh ở tiếng Đức, Tây Ban Nha, Ý và Pháp. Trước khi dạy từ đó, tab Hôm nay có thể cho bạn xem từ trong một câu và hỏi bạn đoán nghĩa. Sau đó thẻ cho biết hai từ cùng nghĩa, chỉ gần nghĩa, hay là bẫy. Lần đoán này không tính điểm và không được ghi nhớ; từ vẫn được dạy như thường. Chọn **Chưa biết** cũng không sao.
 
 **Khi học thêm ngôn ngữ thứ hai.** Từ bạn đã nhớ ở khoá cũ có thể giúp khoá mới. Nếu khoá mới có từ sáu từ trở lên cùng gốc và cùng nghĩa với từ bạn đã nhớ, tab Hôm nay hiện **từ bạn gần như đã biết**: bạn xem danh sách rồi thử tối đa sáu từ. Chỉ từ nào bạn trả lời mới được tính. Nếu ngôn ngữ kia có từ đến hạn, tab Hôm nay còn gợi ý **Giữ ấm**: ôn tối đa năm từ, bỏ qua từ nào trùng nghĩa với từ mới hôm nay. Tắt ở Hồ sơ → **Giữ ấm ngôn ngữ kia**. Nếu bạn đóng app giữa lúc ôn, lần sau app mở ở khoá kia; hãy đổi lại ở phần chọn khoá.
+
+**Từ đã tra trong truyện.** Nếu trong truyện bạn tra một từ vốn đã nhớ lâu, phiên Hôm nay kế tiếp hỏi từ đó trước, nhiều nhất ba từ như vậy. Tra nghĩa không bị tính là sai.
 
 ## 13. Ôn tập
 
@@ -163,7 +169,11 @@ Trong màn hình đọc:
 - **Chạm một từ** để xem nghĩa; các từ mới của truyện được gạch chân. **Học từ này** thêm bất kỳ từ nào khác vào phần kiểm tra từ ở cuối.
 - **Chạm số thứ tự của câu** để xem bản dịch.
 - **Mình đọc xong rồi** mở ba câu hỏi về truyện (chỉ có phản hồi, không chấm điểm và không lưu).
-- **Kiểm tra từ mới** chạy một bài kiểm tra ngắn: mỗi từ mới được giới thiệu một lần rồi hỏi một lần. Chỉ bài kiểm tra này cập nhật lịch ôn tập của bạn; việc đọc thì không bao giờ.
+- **Kiểm tra từ mới** chạy một bài kiểm tra ngắn: mỗi từ mới được giới thiệu một lần rồi hỏi một lần. Bài kiểm tra này và các câu hỏi ngay trong truyện (xem dưới) cập nhật lịch ôn của bạn; đọc, nghe và tra nghĩa thì không bao giờ.
+
+**Câu hỏi ngay trong truyện.** Nếu một từ trong truyện đến hạn ôn và có lẽ bạn còn nhớ, một thẻ nhỏ sau câu đó hỏi từ ấy nghĩa là gì. Câu trả lời được tính là một lần ôn từ đó. Bạn có thể bỏ qua thẻ và đọc tiếp; khi đó app không ghi gì. Giọng đọc dừng ở cuối câu đó, không bao giờ dừng giữa câu; chạm **Nghe tiếp** để nghe tiếp. Cứ tám câu có nhiều nhất một câu hỏi, cả truyện nhiều nhất năm; lần đầu đọc một truyện khó thì không có câu hỏi nào, và app không hỏi từ mà bạn vừa mở nghĩa. Từ đến hạn mà có lẽ bạn đã quên thì không bị hỏi: nghĩa của từ hiện ngay dưới câu, và từ vẫn đến hạn ôn. **Không hỏi trong truyện nữa** trên thẻ, hoặc Hồ sơ → **Hỏi từ trong truyện**, tắt cả hai.
+
+Trong các truyện vừa sức, truyện có nhiều từ đến hạn ôn nhất được đưa lên đầu.
 
 ## 21. Bài kiểm tra
 

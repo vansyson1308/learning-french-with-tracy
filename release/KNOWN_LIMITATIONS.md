@@ -448,3 +448,12 @@ itself.
 - On the web tier the fit reads the whole review log from one JSON document; on a phone it reads it from SQLite.
 - There are no reminders. The evidence allows only a time the learner sets (E40), and that needs a notification library and an Android permission: the owner decides (`plan/OWNER-FINAL-CHECKLIST.md`).
 - The daily goal is counted in XP (about one point an answered item), not in minutes.
+
+## Words reviewed inside stories (P5i, 2026-12-22)
+- Asking for a word inside a story is not shown to give better memory than reading it in a good context (`plan/research/EVIDENCE.md` E20). What it saves is a separate card review. The app promises nothing more.
+- Reading time is an estimate: nobody was timed. With 100 words a minute, 8 seconds a question and 2 seconds a shown meaning, no story takes more than 1.3 times its plain reading time. Someone who only listens to the bundled audio and answers every question can need up to about 1.5 times the length of the audio in the worst story.
+- "You probably still know it" is the scheduler's estimate (70 % or more), not a fact about the learner.
+- A mistaken tap on a question inside a story cannot be undone; the reviews in Today can.
+- The app does not know which sentences were read when a story is closed before **I've read it**; it then notes only the sentences whose audio played to the end.
+- Other sentences for well-known words come only from the course's stories, so many words have none. The sentence the word was learned with is not checked for unknown words.
+- Two words are contrasted only when they are written alike. Pairs that only sound alike (Chinese 买 and 卖) are not found. Answers given before this version did not record the wrong word chosen.
