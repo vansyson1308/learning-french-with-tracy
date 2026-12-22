@@ -17,7 +17,7 @@ import { usablePairs } from "../../src/lib/ear/draw";
 import { blockVoices } from "../../src/lib/ear/training";
 import type { EarClip, EarContrast, EarOption } from "../../src/lib/ear/types";
 import { englishPairs } from "./ear/english";
-import { blockOf, jamoOf } from "./ear/korean";
+import { blockOf, jamoOf, rivalNear } from "./ear/korean";
 import { canonicalJson, readJson, safeResolve, type CompiledFile } from "./pipeline";
 
 export const EAR_ARTIFACT_ROOT = "src/content/ear";
@@ -57,6 +57,8 @@ export const EarClipSchema = z.strictObject({
   sentence: z.string().min(1).optional(),
   /** How the word stands in the sentence, when the options show it otherwise (Mandarin: characters there, pinyin here). */
   written: z.string().min(1).optional(),
+  /** Sentences: where the asked syllable was measured, in seconds of the clip. */
+  heardAt: z.strictObject({ from: z.number().min(0), to: z.number().positive() }).optional(),
   durationSec: z.number().positive().max(15),
   bytes: z.number().int().positive(),
   /** Synthetic single words: what the recogniser made of it. A clip heard as the other word is never kept. */
@@ -214,6 +216,12 @@ export function clipErrors(doc: EarContrasts, clips: EarClips, hasFile: (key: st
     if (contrast.pairs && !contrast.pairs.some((p) => p.words.some((w) => w.word === x.word) && p.words.some((w) => w.word === x.foil.word) && (p.heldOut ? x.heldOut !== undefined : true))) {
       errors.push(`${at}: ${x.word} / ${x.foil.word} is no pair of contrasts.json, or a held-out one used in training`);
     }
+    if (x.sentence !== undefined && (x.heardAt === undefined || x.heardAt.from >= x.heardAt.to || x.heardAt.to > x.durationSec + 0.1)) errors.push(`${at}: no measured place of ${x.word}`);
+    if (x.sentence !== undefined && doc.language === "ko") {
+      const words = x.sentence.split(/\s+/u).map((w) => w.replace(/[^\p{L}\p{N}]/gu, "")).filter(Boolean);
+      const index = words.indexOf(x.word);
+      if (index >= 0 && rivalNear(x.contrast, x.foil.category, words, index)) errors.push(`${at}: the other sound stands next to the asked one in ${x.word}`);
+    }
     if (x.sentence !== undefined && placeOf(x) === null) errors.push(`${at}: the sentence does not contain ${x.written ?? x.word} exactly once`);
     if (doc.source === "synthetic" && x.heard === undefined) errors.push(`${at}: no word about what the recogniser heard`);
     if (!hasFile(x.key)) errors.push(`${at}: no file ${earClipFile(doc.language, x.key)}`);
@@ -253,7 +261,7 @@ const syllables = (text: string) => [...text].filter((c) => /[\p{L}\p{N}]/u.test
 
 /**
  * Where the asked word stands in its sentence, as shares of the syllables (one letter block or one character each, so
- * for Korean and Chinese), or null when it is not there exactly once.
+ * for Korean and Chinese), or null when it is not there exactly once. The app marks the measured time, not this.
  */
 export function placeOf({ sentence = "", word, written = word }: Pick<EarClipDoc, "sentence" | "word" | "written">): { from: number; to: number } | null {
   const chinese = /\p{Script=Han}/u.test(written);
@@ -266,6 +274,12 @@ export function placeOf({ sentence = "", word, written = word }: Pick<EarClipDoc
   return { from: share(before), to: share(before + syllables(written)) };
 }
 
+/** The mark on the bar: the asked syllable as shares of the clip. */
+const shareOf = ({ heardAt, durationSec }: Pick<EarClipDoc, "heardAt" | "durationSec">) => {
+  const share = (sec: number) => Math.min(1, Math.round((sec / durationSec) * 1000) / 1000);
+  return heardAt ? { from: share(heardAt.from), to: share(heardAt.to) } : { from: 0, to: 1 };
+};
+
 export function toContrast(doc: EarContrasts, id: string, clips: readonly EarClipDoc[]): EarContrast {
   const c = doc.contrasts.find((x) => x.id === id)!;
   const own = clips.filter((x) => x.contrast === id).sort((a, b) => (a.key < b.key ? -1 : 1));
@@ -275,7 +289,7 @@ export function toContrast(doc: EarContrasts, id: string, clips: readonly EarCli
     const [letters, others] = [sign(category), sign(foil.category)];
     return {
       key, category, word, ...(reading ? { reading } : {}), foil: others === undefined ? foil : { category: foil.category, word: others, real: true }, voice, sex, ...(letters === undefined ? {} : { sign: letters }),
-      ...(heldOut ? { heldOut } : {}), ...(sentence ? { sentence, at: placeOf(x) ?? { from: 0, to: 1 } } : {}), durationSec,
+      ...(heldOut ? { heldOut } : {}), ...(sentence ? { sentence, at: shareOf(x) } : {}), durationSec,
     };
   });
   // Of the whole language: a word of another contrast's training is not new here.

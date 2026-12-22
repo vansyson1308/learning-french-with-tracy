@@ -26,7 +26,7 @@ export type EarClip = EarOption & {
   heldOut?: "voice" | "word";
   /** Sentence clips: what is said. Shown after the answer only. */
   sentence?: string;
-  /** Where the asked word stands in the sentence, as shares of its length, counted in syllables: "listen here". */
+  /** Where the asked syllable was measured, as shares of the clip: "listen here". */
   at?: { from: number; to: number };
   durationSec: number;
 };

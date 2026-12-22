@@ -103,9 +103,12 @@ Run on the development VM on 2026-12-22, on this branch with `phase-5/grammar-mi
 
 ## Korean recordings of people (22/12/2026)
 
-Imported from extract run 51067340214: 178 clips, 1.69 MB, three contrasts, eight voices in each.
+**First import, taken out again.** 178 clips of extract run 51067340214 passed every check of the importer. A fresh reviewer (an AI, not a speaker) then found seven clips in which a right answer would have been marked wrong. The bar marked the whole word although only its first syllable is asked: 목적지 holds ㅗ and ㅓ, and 국제 is said [국쩨].
 
-- All 176 sentences were read by a reviewing agent, not by a Korean speaker. Those kept out are religious texts, news about named people, party politics and war, hurtful generalisations, cut or joined sentences and non-standard Korean; `content/ko/ear/sentences.json` gives the reason for each.
-- **Order of decisions, stated openly:** after the first reading, `ko.laryngeal` had 14 of the 16 check questions it needs. Two verdicts were then read again and changed to "use" ("동 지에 실린 …" is a whole sentence, "즉 맨스플레인은 …" criticises a prejudice). The contrast now has exactly 16. The threshold did not change.
-- A recording that holds two words of one contrast is asked about once (`oncePerContrast`).
-- The sentences are news and book language, far above A1. The learner is asked about one sound, not about the meaning.
+What changed before the second extraction:
+
+- `rivalNear`: a word is refused when the sound of the wrong button is heard in the rest of it, or in the syllable right before or behind the asked one, as pronounced (tense after a stop, aspirated with ㅎ, linked). The compiler refuses such a clip too.
+- The mark is the measured time of the asked syllable. It used to be reckoned from the number of syllables. The question now says "âm tiết".
+- 51 of the first 176 sentences are refused: religious texts, news about named people and companies, politics and armed forces, generalisations, cut sentences, non-standard Korean. The extraction leaves refused sentences out, and more topics are filtered.
+- 사이다 and 세차다 joined the words that are commonly said otherwise than written.
+- Six women and six men are asked for instead of four and four, because reading takes sentences out afterwards.

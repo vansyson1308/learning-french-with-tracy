@@ -106,7 +106,7 @@ function koreanClips(perCategory = 10): EarClips {
         clips.push({
           key: `ko-${i}-${v}-${s}`, contrast: "ko.s-ss", category: s === 0 ? "s" : "ss", word, foil: { category: s === 0 ? "ss" : "s", word: words[1 - s]!, real: i < 6 },
           voice, sex: v % 2 === 0 ? "f" : "m", ...(heldVoice ? { heldOut: "voice" as const } : heldWord ? { heldOut: "word" as const } : {}),
-          sentence: `저는 ${word} ${voice} 봅니다`, durationSec: 2.5, bytes: 5000,
+          sentence: `저는 ${word} ${voice} 봅니다`, heardAt: { from: 0.5, to: 0.75 }, durationSec: 2.5, bytes: 5000,
         });
       });
     });
@@ -144,6 +144,18 @@ describe("clips", () => {
     expect(compileEar(ko, oneVoice).rows[1]!.missing.join()).toContain("1 of 4 training voices");
     const notNew = { ...clips, clips: clips.clips.filter((c) => c.heldOut !== "voice") };
     expect(compileEar(ko, notNew).rows[1]!.missing.join()).toContain("no new voice in the probe");
+  });
+
+  test("the mark is the measured syllable; a sentence without one, or with the other sound beside it, is refused", () => {
+    const clips = koreanClips();
+    const { offered: [contrast] } = compileEar(ko, clips);
+    expect(contrast!.clips.every((c) => c.at?.from === 0.2 && c.at.to === 0.3)).toBe(true);
+    const with1 = (c: Partial<EarClipDoc>) => clipErrors(ko, { ...clips, clips: [{ ...clips.clips[0]!, ...c }] }, all).join();
+    expect(with1({ heardAt: undefined })).toContain("no measured place");
+    expect(with1({ heardAt: { from: 1, to: 9 } })).toContain("no measured place");
+    const eo = { contrast: "ko.eo-o", category: "o", foil: { category: "eo", word: "먹적지에", real: false } };
+    expect(with1({ ...eo, word: "목적지에", sentence: "목적지에 갑니다" })).toContain("the other sound stands next to the asked one");
+    expect(with1({ ...eo, word: "보고", foil: { ...eo.foil, word: "버고" }, sentence: "영화를 보고 갑니다" })).not.toContain("the other sound");
   });
 
   test("where the word stands, in syllables; twice in the sentence is nowhere", () => {

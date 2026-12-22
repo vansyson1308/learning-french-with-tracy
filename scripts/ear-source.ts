@@ -30,7 +30,7 @@ import { decodeMonoF32, scanClipping } from "./lib/audio-clipping";
 import { balance, gateProblems, goDecision, holdOut, optionAbsent, stableHash, stopRule, tally, withPartners, type BalanceOptions, type Paired, type StageResult } from "./lib/ear/choose";
 import { archiveUrls, CORPORA, isLicenceFile, licenceLines, memberShapes, META_PATTERNS, pageText, publishedMd5, readCorpus, resolveRun, type Corpus, type IndexedUtterance, type MetaFile } from "./lib/ear/corpora";
 import { koreanCoverage, summariseCoverage, type CoverageSummary } from "./lib/ear/coverage";
-import { CUT, cutWindow, frameLevels, levelsOf, snrDb, spanHeard, spanTimes, speechWindow, unitsOf, type HeardWord, type UnitKind } from "./lib/ear/cut";
+import { CUT, cutWindow, frameLevels, levelsOf, snrDb, spanHeard, spanTimes, syllablePlace, speechWindow, unitsOf, type HeardWord, type UnitKind } from "./lib/ear/cut";
 import { englishCandidates, englishHeard } from "./lib/ear/english";
 import { koreanCandidates, koreanHeardSide } from "./lib/ear/korean";
 import { collectReadings, mandarinCandidates, mandarinHeard, syllablesOf, type HanziReadings, type MandarinWords, type Syllable } from "./lib/ear/mandarin";
@@ -64,7 +64,8 @@ const workFile = (name: string) => path.join(opt("work"), name);
 /** While trying: many speakers and words, since QA drops a part. The final set is small (E4: 4–6 voices, plus the two held out). */
 const TRY: BalanceOptions = { women: 10, men: 10, perCell: 8, perWord: 12, level: false };
 const TRY_SHORT: BalanceOptions = { women: 12, men: 12, perCell: 8, perWord: 12, level: false };
-const FINAL: BalanceOptions = { women: 4, men: 4, perCell: 6, perWord: 4, level: true };
+/** More speakers than the gate asks for: a reader takes out about a fifth of the sentences afterwards. */
+const FINAL: BalanceOptions = { women: 6, men: 6, perCell: 6, perWord: 4, level: true };
 /** A whole utterance offered as one trial (the stop rule's fallback). */
 const SHORT_UTTERANCE = { minSec: 0.8, maxSec: 6, units: { ko: 32, zh: 20, en: 16 } as Record<string, number> };
 
@@ -243,8 +244,11 @@ function mandarinWords(): MandarinWords {
 function pairedOf(lang: string, all: readonly IndexedUtterance[]): { paired: Paired[]; unfit: Record<string, number> } {
   const unfit: Record<string, number> = {};
   const names = lang === "ko" ? koreanNames(all.map((u) => u.text)) : undefined;
+  // What a reader of an earlier run refused is not offered again.
+  const readList = `content/${lang}/ear/sentences.json`;
+  const refused = new Set(existsSync(readList) ? load<{ sentences: { text: string; use: boolean | null }[] }>(readList).sentences.filter((s) => s.use === false).map((s) => s.text) : []);
   const fit = all.filter((u) => {
-    const why = unfitSentence(lang, u, names);
+    const why = refused.has(u.text) ? "refused by a reader" : unfitSentence(lang, u, names);
     if (why !== null) unfit[why] = (unfit[why] ?? 0) + 1;
     return why === null;
   });
@@ -326,12 +330,14 @@ const soundOf = (u: IndexedUtterance) => workFile(`src/${u.archive}/${u.member}`
 function timesPlan() {
   const lang = opt("lang");
   const byId = new Map(load<IndexedUtterance[]>(workFile("index.json")).map((u) => [u.id, u] as const));
-  const ids = [...new Set(load<Requests>(workFile("requests.json")).words.map((c) => c.utterance))].sort();
+  const requests = load<Requests>(workFile("requests.json"));
+  // Whole sentences are timed as well: the app marks the place to listen at.
+  const ids = [...new Set([...requests.words, ...requests.utterances].map((c) => c.utterance))].sort();
   save(workFile("times-plan.json"), { language: lang, items: ids.map((id) => ({ id, path: path.resolve(soundOf(byId.get(id)!)) })) });
   console.log(`${ids.length} sentences to time`);
 }
 
-type Clip = Paired & { key: string; file: string; durationSec: number; bytes: number };
+type Clip = Paired & { key: string; file: string; durationSec: number; bytes: number; /** Whole sentences: where the asked syllable is heard, in seconds of the clip. */ heardAt?: { from: number; to: number } };
 type CutDoc = { clips: Clip[]; notCut: Record<string, Record<string, number>>; technical: Record<string, Record<string, number>>; attempted: Record<string, number> };
 
 const count = (into: Record<string, Record<string, number>>, contrast: string, why: string) => {
@@ -370,7 +376,7 @@ function cut() {
   const byId = new Map(all.map((u) => [u.id, u] as const));
   const readings = readingsFor(lang, all);
   const same = bySaidOrText(readings);
-  const times = stage === "words" ? load<{ words: Record<string, HeardWord[]> }>(workFile("times.json")).words : {};
+  const times = load<{ words: Record<string, HeardWord[]> }>(workFile("times.json")).words;
   const requests = load<Requests>(workFile("requests.json"))[stage === "words" ? "words" : "utterances"];
   const outDir = workFile(`clips-${stage}`);
   mkdirSync(outDir, { recursive: true });
@@ -389,6 +395,7 @@ function cut() {
     }
     const length = sound.samples.length / sound.rate;
     let window = { start: 0, end: length };
+    let heardAt: Clip["heardAt"];
     if (stage === "words") {
       const span = spanTimes(unitsOf(u.text, unitKind(lang)), times[u.id] ?? [], c.from, c.to, unitKind(lang), same);
       if ("problem" in span) {
@@ -412,6 +419,12 @@ function cut() {
         count(doc.notCut, c.contrast, "the sentence is not 0.8 to 6 s long");
         continue;
       }
+      const span = spanTimes(unitsOf(u.text, unitKind(lang)), times[u.id] ?? [], c.from, c.to, unitKind(lang), same);
+      if ("problem" in span) {
+        count(doc.notCut, c.contrast, `no place to mark: ${span.problem}`);
+        continue;
+      }
+      heardAt = syllablePlace(span, { at: c.at, of: c.to - c.from }, window);
     }
     // From here on a failure is a failure of QA: it counts for the stop rule.
     doc.attempted[c.contrast] = (doc.attempted[c.contrast] ?? 0) + 1;
@@ -432,7 +445,7 @@ function cut() {
       for (const issue of qa.technicalIssues) count(doc.technical, c.contrast, issue.replace(/-?\d+(\.\d+)?/g, "#").slice(0, 80));
       continue;
     }
-    doc.clips.push({ ...c, key, file: path.basename(file), durationSec: qa.durationSec, bytes: qa.bytes });
+    doc.clips.push({ ...c, key, file: path.basename(file), durationSec: qa.durationSec, bytes: qa.bytes, ...(heardAt ? { heardAt } : {}) });
   }
   save(workFile(`cut-${stage}.json`), doc);
   save(workFile(`asr-plan-${stage}.json`), { language: lang, normalization: plugin.normalizeForAsr, clips: doc.clips.map((c) => ({ clipId: c.id, assetKey: c.key, codec: "opus", text: stage === "words" ? c.word : byId.get(c.utterance)!.text })) });
@@ -531,7 +544,7 @@ function report() {
     const held = holdOut(chosen);
     for (const x of chosen) {
       copyFileSync(workFile(`clips-${stage}/${x.file}`), path.join(out, "clips", x.file));
-      list.push({ contrast: spec.id, category: x.category, word: x.word, ...(x.said ? { said: x.said } : {}), foil: x.foil, voice: x.speaker, sex: x.sex, file: x.file, ...(stage === "utterances" ? { sentence: byId.get(x.utterance)!.text } : {}), durationSec: x.durationSec, bytes: x.bytes, heldOut: held.speakers.includes(x.speaker) ? "voice" : held.words.includes(x.word) ? "word" : null });
+      list.push({ contrast: spec.id, category: x.category, word: x.word, ...(x.said ? { said: x.said } : {}), foil: x.foil, voice: x.speaker, sex: x.sex, file: x.file, ...(stage === "utterances" ? { sentence: byId.get(x.utterance)!.text, heardAt: x.heardAt } : {}), durationSec: x.durationSec, bytes: x.bytes, heldOut: held.speakers.includes(x.speaker) ? "voice" : held.words.includes(x.word) ? "word" : null });
     }
     const attempted = judged.attempted[spec.id] ?? 0;
     return {

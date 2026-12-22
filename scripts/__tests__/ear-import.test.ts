@@ -52,7 +52,7 @@ function writeArtifact(dir: string): RawClip[] {
         writeFileSync(path.join(dir, "clips", file), toneFile(1000 + clips.length));
         clips.push({
           contrast: "ko.s-ss", category: s === 0 ? "s" : "ss", word, foil: { category: s === 0 ? "ss" : "s", word: words[1 - s]!, real: i < 6 },
-          voice: `v00${v}`, sex: v % 2 === 0 ? "f" : "m", file, sentence: v === 2 && i === 0 ? `그 사건은 ${word} 말했다` : `저는 ${word} 봅니다 ${"가나다라마바사아자차"[v]}`, durationSec: 0.6, bytes: 1, heldOut,
+          voice: `v00${v}`, sex: v % 2 === 0 ? "f" : "m", file, sentence: v === 2 && i === 0 ? `그 사건은 ${word} 말했다` : `저는 ${word} 봅니다 ${"가나다라마바사아자차"[v]}`, heardAt: { from: 0.1, to: 0.3 }, durationSec: 0.6, bytes: 1, heldOut,
         });
       });
     }
@@ -155,7 +155,7 @@ test("what is held out is new in every contrast: voices and words are shared, a 
     for (const voice of voices[contrast]) words[contrast].forEach((pair, i) => pair.split("/").forEach((word, s) => said.push({
       key: `ko-${contrast.slice(3)}-${voice}-${i}-${s}`, contrast, category: ids[s]!, word, foil: { category: ids[1 - s]!, word: pair.split("/")[1 - s]!, real: true },
       // Half the speakers read the same sentences.
-      voice, sex: Number(voice.slice(1)) % 2 === 0 ? "f" : "m", heldOut: voice === "v008" ? "voice" : undefined, sentence: `${word} ${Number(voice.slice(1)) % 4 < 2 ? "가" : voice}`, durationSec: 2, bytes: 1,
+      voice, sex: Number(voice.slice(1)) % 2 === 0 ? "f" : "m", heldOut: voice === "v008" ? "voice" : undefined, sentence: `${word} ${Number(voice.slice(1)) % 4 < 2 ? "가" : voice}`, heardAt: { from: 0, to: 0.4 }, durationSec: 2, bytes: 1,
     })));
   }
   const { clips: kept, dropped } = holdOutForAll(said);

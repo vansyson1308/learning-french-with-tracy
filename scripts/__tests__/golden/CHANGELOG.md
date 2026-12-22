@@ -1970,3 +1970,19 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      content/reports/ear-source.json
 - compile: new      src/content/ear/ko-ear-assets.ts
 - compile: new      src/content/ear/ko-ear.json
+
+## 2026-12-22 — ko ear lab waits for a new extraction with measured marks
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: missing  content/reports/ear-source.json
+- compile: missing  src/content/ear/ko-ear-assets.ts
+- compile: missing  src/content/ear/ko-ear.json
+
+## 2026-12-22 — ko ear lab waits for a new extraction with measured marks
+
+- no golden changed (manifest and snapshots identical)

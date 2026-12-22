@@ -575,14 +575,3 @@ Based on Lingo Lessons by Open Apps Studio, used under the MIT License. The orig
 Secondary frequency evidence from wordfreq (Speer, R. (2022). rspeer/wordfreq: v3.0 (v3.0.2). Zenodo. https://doi.org/10.5281/zenodo.7199437), data CC BY-SA 4.0 (incorporating Google Books Ngram and SUBTLEX components with their acknowledgements), code Apache-2.0.
 
 > P3a: `zipf` column of the candidate pools only (authoring evidence); never the `frequency` field of a lexeme. P4d: the zh ranks in content/zh/lexicon/derived/hsk-course.json are read from the pinned wordfreq-3.1.1 wheel's large_zh list (sha256 4b1c6ecf…) as selection evidence; zh lexemes carry no `frequency` field. P4d session 2 (2026-11-04, coordinator): wordfreq is the zh frequency source of the zh-vi course, as build-time selection evidence only (which HSK 2 words A1 takes, the order of the bare lexeme id among homographs); nothing of it ships. Licence re-read on the README of https://github.com/rspeer/wordfreq the same day: the code is redistributable under the Apache licence (LICENSE.txt), the data files under CC BY-SA 4.0, with credit to the Google Books Ngram Viewer, the SUBTLEX authors and OpenSubtitles. content/zh/lexicon/source-manifest.json keeps frequencywords as its `frequencySourceId` (the P3a pool's measurement, which no zh lexeme uses).
-
-## Zeroth-Korean
-
-- **License:** CC-BY-4.0
-- **Source:** https://www.openslr.org/40/
-- **What:** recordings of people reading aloud, used as listening clips in the ear lab
-- **Retrieved:** 2026-12-22
-
-Zeroth-Korean speech corpus by the Zeroth Project (Lucas Jo, Atlas Guide Inc.; Wonkyum Lee, Gridspace Inc.), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: short sentences were chosen, brought to one loudness and re-encoded as Opus; one word of a sentence is hidden or changed in the exercise.
-
-> P5g. Licence: https://www.openslr.org/40/ and the project's README (github.com/goodatlas/zeroth: audio CC BY 4.0), read 2026-12-22; nothing found that contradicts them. Speakers are numbered by us; no name and no id of the corpus is in the app. The authors of the corpus do not endorse the app.

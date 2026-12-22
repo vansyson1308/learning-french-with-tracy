@@ -28,7 +28,7 @@ export const ArtifactSchema = z.object({
       voice: z.string().regex(/^v\d+$/), sex: z.enum(["f", "m"]),
       /** A plain file name: nothing of an artifact is ever read from, or written to, a path it chooses. */
       file: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]*\.opus$/),
-      sentence: z.string().optional(), durationSec: z.number(), bytes: z.number(), heldOut: z.enum(["voice", "word"]).nullable(),
+      sentence: z.string().optional(), heardAt: z.object({ from: z.number(), to: z.number() }).optional(), durationSec: z.number(), bytes: z.number(), heldOut: z.enum(["voice", "word"]).nullable(),
     })
   ),
 });
@@ -145,7 +145,7 @@ export function planImport(input: ImportInput): ImportPlan {
     const shown = (w: { word: string; said?: string }) => (lang === "zh" ? markedPinyin(w.said ?? w.word) : w.word);
     return [{
       key, contrast: c.contrast, category: c.category, word: shown(c), foil: { category: c.foil.category, word: shown(c.foil), real: c.foil.real }, voice: c.voice, sex: c.sex,
-      ...(c.sentence ? { sentence: c.sentence, ...(shown(c) === c.word ? {} : { written: c.word }) } : {}), durationSec: c.durationSec, bytes: file.length,
+      ...(c.sentence ? { sentence: c.sentence, ...(c.heardAt ? { heardAt: c.heardAt } : {}), ...(shown(c) === c.word ? {} : { written: c.word }) } : {}), durationSec: c.durationSec, bytes: file.length,
     }];
   });
   // A word that stands twice in its sentence has no one place to listen at.
