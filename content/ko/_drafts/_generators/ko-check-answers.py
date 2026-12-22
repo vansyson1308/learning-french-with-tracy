@@ -193,8 +193,7 @@ def layer_rules(eid, e):
         for model in e["modelAnswers"]:
             for field, value in zip(e["fields"], (v.strip() for v in model.split(" | "))):
                 slot = next(s for s in e["rubric"]["requiredSlots"] if s["id"] == field["slotId"])
-                # A date variant stops before its 일 (ko-writing-s5.py day(): with it the app would also take 9월 21일 for 9월 20일).
-                if value not in slot["variants"] and not (re.search(r"월 \d+일$", value) and value[:-1] in slot["variants"]):
+                if value not in slot["variants"]:
                     flag(eid, "form-value", f"{value!r} is not a variant of slot {slot['id']}")
 
 

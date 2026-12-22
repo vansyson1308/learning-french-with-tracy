@@ -270,3 +270,35 @@ describe("simple form evaluation (§77)", () => {
     expect(text(r.feedback)).toBe("Check the “Age” field.");
   });
 });
+
+describe("a form field as a whole value (LanguageRules.formFieldWhole)", () => {
+  const fields = [
+    { id: "address", label: "주소", slotId: "address" },
+    { id: "phone", label: "전화번호", slotId: "phone" },
+  ];
+  const slots = (address: string[], phone: string[]) => ({
+    requiredSlots: [
+      { id: "address", description: "địa chỉ", variants: address, cueProvided: true },
+      { id: "phone", description: "số điện thoại", variants: phone, cueProvided: true },
+    ],
+    minTokens: 1,
+    maxTokens: 30,
+  });
+  const verdict = (code: string, rubric: WritingRubric, address: string, phone: string) =>
+    evaluateSimpleForm({ rules: languageRules(code), targetLanguage: "X", values: { address, phone }, fields, rubric }).verdict;
+
+  test("ko: anything beside a listed value fails; the listed polite frame, spacing and separators do not matter", () => {
+    const rubric = slots(["안산", "안산이에요", "안산입니다"], ["010-1234-5678"]);
+    for (const [address, phone] of [["안산", "010-1234-5678"], ["안산이에요.", "01012345678"], [" 안산 입니다", "010 1234 5678"]] as const) {
+      expect(verdict("ko", rubric, address, phone)).toBe("meets_rubric");
+    }
+    for (const [address, phone] of [["안산 아니에요 수원", "010-1234-5678"], ["안산 수원", "010-1234-5678"], ["안산에는", "010-1234-5678"], ["안산", "010-1234-5678-9"], ["안산", "3 010-1234-5678"]] as const) {
+      expect(verdict("ko", rubric, address, phone)).toBe("does_not_meet_rubric");
+    }
+  });
+
+  test("other languages keep finding the value inside the field (22 años, leer y nadar, Mr Tran)", () => {
+    for (const code of ["fr", "en", "de", "es", "it", "ja", "zh", "vi"]) expect(languageRules(code).formFieldWhole).toBeUndefined();
+    expect(verdict("es", slots(["leer", "nadar"], ["22"]), "leer, nadar y cocinar", "22 años")).toBe("meets_rubric");
+  });
+});

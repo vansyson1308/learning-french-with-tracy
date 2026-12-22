@@ -332,6 +332,12 @@ export function evaluateGuidedWriting(input: {
   return { ...base, verdict: "meets_rubric", feedback: [] };
 }
 
+/** Whether a form field is, as a whole, one of the slot's variants (spacing aside). */
+function isWholeVariant(answerTokens: string[], slot: WritingSlot, rules: LanguageRules): boolean {
+  const value = answerTokens.join("");
+  return slot.variants.some((variant) => tokensOf(normalizeWritten(variant, rules)).join("") === value);
+}
+
 export type FormFieldSpec = { id: string; label: string; slotId: string };
 
 export function evaluateSimpleForm(input: {
@@ -363,7 +369,8 @@ export function evaluateSimpleForm(input: {
     }
     filled += 1;
     // A form field holds one value, not the learner's sentence: it aligns as a typed answer does.
-    const kind = slotMatch(raw, answerTokens, slot, rules, rules.alignAnswerToKey);
+    const found = slotMatch(raw, answerTokens, slot, rules, rules.alignAnswerToKey);
+    const kind = rules.formFieldWhole === true && !isWholeVariant(answerTokens, slot, rules) ? null : found;
     if (kind !== null) {
       matchedSlotIds.push(slot.id);
       if (kind === "reading") readingOnlySlotIds.push(slot.id);
