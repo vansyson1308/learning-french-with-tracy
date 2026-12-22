@@ -47,6 +47,8 @@
  *       Every existing learner starts with no encounters.
  *   v15 P5j: `trials` arrives, the trials of two ways of teaching on the
  *       learner's own words. Every existing learner starts with none.
+ *   v16 P5e: `grammar` arrives: which grammar rules the learner broke and
+ *       when. Every existing learner starts with none.
  *   v14 P5c: nothing in the blob moves. The learner store beside it holds the
  *       learner's own texts and words from here on; the number makes an older
  *       app refuse a backup whose texts it would silently leave out.
@@ -67,6 +69,7 @@ import {
   grandfatherLastActiveDay,
   grandfatherTodayField,
 } from "../dates";
+import { normalizeGrammar, type GrammarProgress } from "../grammar/progress";
 import { serializeCardKey } from "../learning/card-key";
 import { FR_COURSE_ID, frItemIdFor, isWordMappedFrSurface } from "../learning/ids-fr";
 import { idRegistryForLanguage } from "../learning/ids";
@@ -87,7 +90,7 @@ import {
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 15;
+export const PERSIST_VERSION = 16;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -174,6 +177,8 @@ export type PersistedProgress = {
   trials?: Trials;
   /** P5g; optional until its own version numbers it. */
   ear?: EarState;
+  /** v16 (P5e). */
+  grammar?: GrammarProgress;
 } & Record<string, unknown>;
 
 /** Route ids that practice sessions historically wrote into completedLessons. */
@@ -657,6 +662,11 @@ export function migrateProgress(
   if (fromVersion < 15 && toVersion >= 15) {
     checkFailureSeam(15);
     state = { ...(state as PersistedProgress), trials: normalizeTrials((state as PersistedProgress).trials) };
+  }
+  // v15 → v16 (P5e): valid notes already present are kept. Idempotent.
+  if (fromVersion < 16 && toVersion >= 16) {
+    checkFailureSeam(16);
+    state = { ...(state as PersistedProgress), grammar: normalizeGrammar((state as PersistedProgress).grammar) };
   }
   return state as PersistedProgress;
 }

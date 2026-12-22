@@ -18,8 +18,9 @@ import scenarios from "../interaction/ko-scenarios.json";
 import examTracks from "../exam/ko-exam-tracks.json";
 import dailyWords from "../lexicon/ko-daily.json";
 import bridge from "../bridge/ko.json";
+import grammar from "../grammar/ko.json";
 import stories from "../stories/ko-stories.json";
 import { STORY_SENTENCE_ASSETS as storyAssets } from "../stories/ko-story-assets";
 import type { CourseArtifacts } from "../../lib/content-registry";
 
-export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, stories, storyAssets };
+export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, grammar, stories, storyAssets };

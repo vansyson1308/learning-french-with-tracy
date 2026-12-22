@@ -51,6 +51,8 @@ export type CourseArtifactPaths = {
   dailyWords?: string;
   /** P5h: words the learner already has through Hán-Việt or English (Vietnamese courses only: the notes are Vietnamese). */
   bridge?: string;
+  /** P5e: the grammar rules learners break, with their detectors (per native language). */
+  grammar?: string;
   /** P5b: graded stories (per native language) + their sentence-audio module. */
   stories?: string;
   storyAssets?: string;

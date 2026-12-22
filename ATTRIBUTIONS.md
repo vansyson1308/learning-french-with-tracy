@@ -369,6 +369,17 @@ German course content for Vietnamese speakers authored by the Learning French wi
 
 > P3d(de): clean-room authored with the P3c authoring toolkit (plan/authoring/), every record validated before compile; Vietnamese learner-facing text pending native review (content/courses/de-vi.profile.json, release/KNOWN_LIMITATIONS.md). Linguistic facts and statistics come from the committed lexicon evidence (content/de/lexicon/derived/, kaikki-en CC BY-SA 4.0 — cited per concept); exam-track items reproduce public Goethe-Zertifikat A1: Start Deutsch 1 formats only, never official items. Ships under the repository's MIT grant like the other course packs.
 
+## Learning French with Tracy — authored grammar rules with mistake detectors
+
+- **License:** MIT
+- **Source:** https://github.com/vansyson1308/learning-french-with-tracy
+- **What:** authored rule cards (Vietnamese and English), examples and deterministic answer patterns per language
+- **Retrieved:** 2026-12-22
+
+Grammar rule cards, example sentences and mistake patterns authored by the Learning French with Tracy project.
+
+> P5e: no error corpus, grammar book or dictionary was copied. Every pattern is checked against all right answers of its own course at compile time. Ships under the repository's MIT grant like the course packs.
+
 ## Learning French with Tracy — authored Hán-Việt readings (ja, zh, ko)
 
 - **License:** MIT

@@ -1,0 +1,825 @@
+{
+  "version": 1,
+  "language": "en",
+  "unit": "word",
+  "classes": {
+    "third": [
+      "he",
+      "she",
+      "it"
+    ],
+    "kin": [
+      "mother",
+      "father",
+      "sister",
+      "brother",
+      "wife",
+      "husband",
+      "friend",
+      "son",
+      "daughter",
+      "boss",
+      "manager",
+      "teacher",
+      "mom",
+      "dad",
+      "lan",
+      "mai",
+      "minh",
+      "nam",
+      "anna"
+    ],
+    "other": [
+      "i",
+      "you",
+      "we",
+      "they"
+    ],
+    "day": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "month": [
+      "january",
+      "february",
+      "march",
+      "april",
+      "may",
+      "june",
+      "july",
+      "august",
+      "september",
+      "october",
+      "november",
+      "december"
+    ],
+    "num": [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten",
+      "eleven",
+      "twelve",
+      "fifteen",
+      "twenty",
+      "thirty"
+    ],
+    "many": [
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten",
+      "eleven",
+      "twelve",
+      "twenty",
+      "thirty",
+      "forty",
+      "fifty",
+      "many",
+      "these",
+      "those"
+    ],
+    "count": [
+      "cat",
+      "dog",
+      "nurse",
+      "worker",
+      "teacher",
+      "student",
+      "doctor",
+      "driver",
+      "waiter",
+      "engineer",
+      "farmer",
+      "cook",
+      "bag",
+      "book",
+      "table",
+      "phone",
+      "car",
+      "bike",
+      "key",
+      "ticket",
+      "bus",
+      "room",
+      "house",
+      "bed",
+      "chair",
+      "hat",
+      "shirt",
+      "sister",
+      "brother",
+      "friend",
+      "son",
+      "daughter",
+      "child",
+      "question",
+      "job",
+      "map",
+      "umbrella",
+      "egg",
+      "apple",
+      "computer",
+      "uniform",
+      "engineer",
+      "appointment",
+      "manager",
+      "shop",
+      "hotel"
+    ],
+    "adj": [
+      "red",
+      "big",
+      "small",
+      "new",
+      "old",
+      "white",
+      "black",
+      "blue",
+      "green",
+      "hot",
+      "cold",
+      "good",
+      "nice",
+      "beautiful",
+      "clean",
+      "long",
+      "short",
+      "happy",
+      "tired"
+    ],
+    "verb": [
+      "work",
+      "live",
+      "like",
+      "love",
+      "want",
+      "need",
+      "eat",
+      "drink",
+      "go",
+      "have",
+      "speak",
+      "know",
+      "play",
+      "read",
+      "watch",
+      "come",
+      "cook",
+      "wash",
+      "sleep",
+      "study",
+      "help",
+      "understand"
+    ],
+    "likeverb": [
+      "like",
+      "love",
+      "want",
+      "need",
+      "enjoy"
+    ],
+    "poss": [
+      "my",
+      "your",
+      "his",
+      "her",
+      "its",
+      "our",
+      "their"
+    ]
+  },
+  "rules": [
+    {
+      "id": "en:rule:third-person-s",
+      "concept": "en:concept:present-do-does",
+      "title": {
+        "vi": "He, she, it: động từ thêm -s",
+        "en": "He, she, it: the verb takes -s"
+      },
+      "explain": {
+        "vi": "Với he, she, it hay một người, một vật, động từ ở hiện tại thêm -s: she works, he goes, it has. Với I, you, we, they thì không thêm.",
+        "en": "With he, she, it or one person or thing, the present verb takes -s: she works, he goes, it has. With I, you, we, they it does not."
+      },
+      "contrast": {
+        "vi": "Cô ấy làm việc. Tôi làm việc.",
+        "target": "She works. I work.",
+        "note": {
+          "vi": "Động từ tiếng Việt không đổi theo người. Tiếng Anh thêm -s sau he, she, it."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "She work in a factory.",
+          "right": "She works in a factory.",
+          "native": {
+            "vi": "Cô ấy làm việc ở nhà máy.",
+            "en": "She works in a factory."
+          }
+        },
+        {
+          "wrong": "He have two children.",
+          "right": "He has two children.",
+          "native": {
+            "vi": "Anh ấy có hai con.",
+            "en": "He has two children."
+          }
+        },
+        {
+          "wrong": "My brother live in Hanoi.",
+          "right": "My brother lives in Hanoi.",
+          "native": {
+            "vi": "Anh trai tôi sống ở Hà Nội.",
+            "en": "My brother lives in Hanoi."
+          }
+        },
+        {
+          "wrong": "She go to work by bus.",
+          "right": "She goes to work by bus.",
+          "accept": [
+            "She takes the bus to work."
+          ],
+          "native": {
+            "vi": "Cô ấy đi làm bằng xe buýt.",
+            "en": "She goes to work by bus."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?!(?:read|put|cut|cost|let|hit|shut|set|hurt)>)(?:have>has|do>does|go>goes|(\\w+)y>\\1ies|(\\w{2,})>\\2e?s)",
+          "before": "(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna)(?: (?:always|often|usually|sometimes|never|also|really))?"
+        },
+        {
+          "pair": "do>does",
+          "after": "(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna) \\w+.*"
+        },
+        {
+          "pair": "has>have|does>do|goes>go|(?!mrs>)(\\w+[^s])s>\\1",
+          "before": "{other}"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:do-does",
+      "concept": "en:concept:present-do-does",
+      "title": {
+        "vi": "Phủ định và câu hỏi: do, does, did",
+        "en": "Negatives and questions: do, does, did"
+      },
+      "explain": {
+        "vi": "Động từ thường không đi thẳng với not. Dùng do not, does not, did not. Sau do, does, did, động từ giữ dạng gốc: she does not work, did you go?",
+        "en": "An ordinary verb does not go straight with not. Use do not, does not, did not. After do, does, did the verb stays in its base form: she does not work, did you go?"
+      },
+      "contrast": {
+        "vi": "Tôi không thích cà phê.",
+        "target": "I do not like coffee.",
+        "note": {
+          "vi": "Tiếng Việt đặt \"không\" ngay trước động từ. Tiếng Anh cần thêm do, does hoặc did trước not."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "I not like coffee.",
+          "right": "I do not like coffee.",
+          "native": {
+            "vi": "Tôi không thích cà phê.",
+            "en": "I do not like coffee."
+          }
+        },
+        {
+          "wrong": "She does not works today.",
+          "right": "She does not work today.",
+          "native": {
+            "vi": "Hôm nay cô ấy không làm việc.",
+            "en": "She does not work today."
+          }
+        },
+        {
+          "wrong": "He no have a car.",
+          "right": "He does not have a car.",
+          "native": {
+            "vi": "Anh ấy không có ô tô.",
+            "en": "He does not have a car."
+          }
+        },
+        {
+          "wrong": "Did you went to work?",
+          "right": "Did you go to work?",
+          "native": {
+            "vi": "Bạn có đi làm không?",
+            "en": "Did you go to work?"
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:not|no)>(?:do|does|did) not",
+          "before": "(?:{other}|(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna))",
+          "after": "{verb}"
+        },
+        {
+          "pair": "(?:do|does|did) no>(?:do|does|did) not",
+          "after": "{verb}"
+        },
+        {
+          "pair": "has>have|goes>go|went>go|had>have|came>come|ate>eat|(\\w+?)e?s>\\1|(\\w+)ed>\\2",
+          "before": "(?:do|does|did)(?: (?:you|he|she|it|they|we|i|{poss} {kin}|{kin}))?(?: not)?"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:be-needed",
+      "concept": "en:concept:be",
+      "title": {
+        "vi": "Phải có am, is, are",
+        "en": "Use am, is, are"
+      },
+      "explain": {
+        "vi": "Câu nói ai đó là gì, thế nào hay ở đâu cần am, is, are: I am tired, she is a nurse, they are at home. Chọn dạng theo chủ ngữ.",
+        "en": "A sentence that says what, how or where someone is needs am, is, are: I am tired, she is a nurse, they are at home. The form follows the subject."
+      },
+      "contrast": {
+        "vi": "Tôi mệt.",
+        "target": "I am tired.",
+        "note": {
+          "vi": "Tiếng Việt nối chủ ngữ thẳng với tính từ. Tiếng Anh phải có am, is, are ở giữa."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "I tired.",
+          "right": "I am tired.",
+          "native": {
+            "vi": "Tôi mệt.",
+            "en": "I am tired."
+          }
+        },
+        {
+          "wrong": "The house big.",
+          "right": "The house is big.",
+          "native": {
+            "vi": "Ngôi nhà to.",
+            "en": "The house is big."
+          }
+        },
+        {
+          "wrong": "She a nurse.",
+          "right": "She is a nurse.",
+          "native": {
+            "vi": "Cô ấy là y tá.",
+            "en": "She is a nurse."
+          }
+        },
+        {
+          "wrong": "They is at home.",
+          "right": "They are at home.",
+          "native": {
+            "vi": "Họ ở nhà.",
+            "en": "They are at home."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": ">(?:am|is|are)",
+          "before": "\\w+",
+          "after": "\\w+"
+        },
+        {
+          "pair": "(?:is|are)>am",
+          "before": "i"
+        },
+        {
+          "pair": "(?:am|are)>is",
+          "before": "(?:{third}|this|that|(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna))"
+        },
+        {
+          "pair": "(?:am|is)>are",
+          "before": "(?:you|we|they|these|those)"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:no-be-with-verb",
+      "concept": "en:concept:be",
+      "title": {
+        "vi": "Không ghép am, is, are với động từ thường",
+        "en": "No am, is, are before an ordinary verb"
+      },
+      "explain": {
+        "vi": "I work, không phải I am work. Phủ định cũng vậy: I do not want, không phải I am not want.",
+        "en": "I work, not I am work. The negative too: I do not want, not I am not want."
+      },
+      "examples": [
+        {
+          "wrong": "I am live in Hanoi.",
+          "right": "I live in Hanoi.",
+          "native": {
+            "vi": "Tôi sống ở Hà Nội.",
+            "en": "I live in Hanoi."
+          }
+        },
+        {
+          "wrong": "They are work in a factory.",
+          "right": "They work in a factory.",
+          "native": {
+            "vi": "Họ làm việc ở nhà máy.",
+            "en": "They work in a factory."
+          }
+        },
+        {
+          "wrong": "I am not want coffee.",
+          "right": "I do not want coffee.",
+          "native": {
+            "vi": "Tôi không muốn cà phê.",
+            "en": "I do not want coffee."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:am|is|are)>",
+          "before": "(?:{other}|(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna))",
+          "after": "(?:{verb}|works|lives|likes|loves|wants|needs|eats|drinks|goes|has|speaks|knows|plays|cooks)"
+        },
+        {
+          "pair": "(?:am|is|are) (\\w+)>\\1s",
+          "before": "(?:{other}|(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna))"
+        },
+        {
+          "pair": "(?:am|is|are) not>(?:do|does|did) not",
+          "after": "{verb}"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:article-a-an",
+      "concept": "en:concept:articles",
+      "title": {
+        "vi": "Một người, một vật: a hoặc an",
+        "en": "One person or thing: a or an"
+      },
+      "explain": {
+        "vi": "Danh từ số ít đếm được cần a hoặc an: a book, a nurse. Dùng an trước âm nguyên âm: an egg, an hour.",
+        "en": "A singular noun you can count needs a or an: a book, a nurse. Use an before a vowel sound: an egg, an hour."
+      },
+      "contrast": {
+        "vi": "Tôi là y tá.",
+        "target": "I am a nurse.",
+        "note": {
+          "vi": "Tiếng Việt không cần \"một\" khi nói nghề nghiệp. Tiếng Anh vẫn cần a."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "I have dog.",
+          "right": "I have a dog.",
+          "native": {
+            "vi": "Tôi có một con chó.",
+            "en": "I have a dog."
+          }
+        },
+        {
+          "wrong": "He is doctor.",
+          "right": "He is a doctor.",
+          "native": {
+            "vi": "Anh ấy là bác sĩ.",
+            "en": "He is a doctor."
+          }
+        },
+        {
+          "wrong": "I eat a egg.",
+          "right": "I eat an egg.",
+          "native": {
+            "vi": "Tôi ăn một quả trứng.",
+            "en": "I eat an egg."
+          }
+        },
+        {
+          "wrong": "She has new phone.",
+          "right": "She has a new phone.",
+          "native": {
+            "vi": "Cô ấy có điện thoại mới.",
+            "en": "She has a new phone."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": ">(?:a|an)",
+          "before": "(?:is|am|have|has|need|want|buy|see|do not have|does not have|there is|like|not)",
+          "after": "(?:(?:{adj}) )?{count}"
+        },
+        {
+          "pair": "a>an|an>a"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:plural-after-number",
+      "concept": "en:concept:plurals",
+      "title": {
+        "vi": "Hai cái trở lên: danh từ thêm -s",
+        "en": "Two or more: the noun takes -s"
+      },
+      "explain": {
+        "vi": "Sau two, three, many, these, those, danh từ đếm được phải ở số nhiều: two books, many cars. Vài từ có dạng riêng: child, children.",
+        "en": "After two, three, many, these, those a noun you can count is plural: two books, many cars. A few have their own form: child, children."
+      },
+      "contrast": {
+        "vi": "Tôi có hai quyển sách.",
+        "target": "I have two books.",
+        "note": {
+          "vi": "Danh từ tiếng Việt không đổi khi có số đếm. Danh từ tiếng Anh đổi: book, books."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "I have two brother.",
+          "right": "I have two brothers.",
+          "native": {
+            "vi": "Tôi có hai anh em trai.",
+            "en": "I have two brothers."
+          }
+        },
+        {
+          "wrong": "It is ten dollar.",
+          "right": "It is ten dollars.",
+          "native": {
+            "vi": "Cái này mười đô la.",
+            "en": "It is ten dollars."
+          }
+        },
+        {
+          "wrong": "She has three child.",
+          "right": "She has three children.",
+          "native": {
+            "vi": "Cô ấy có ba con.",
+            "en": "She has three children."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:child|childs|childrens)>children|(?:man|mans)>men|(?:woman|womans)>women|(?:person|persons)>people|(\\w+)y>\\1ies|(\\w+)>\\2e?s",
+          "before": "(?:{many}|\\d+)(?: {adj})?"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:adjective-first",
+      "concept": "en:concept:adjectives-very-too",
+      "title": {
+        "vi": "Tính từ đứng trước danh từ",
+        "en": "The adjective comes before the noun"
+      },
+      "explain": {
+        "vi": "Nói a red car, không nói a car red. Tính từ đứng ngay trước danh từ và không thêm -s.",
+        "en": "Say a red car, not a car red. The adjective stands right before the noun and never takes -s."
+      },
+      "contrast": {
+        "vi": "một chiếc xe đỏ",
+        "target": "a red car",
+        "note": {
+          "vi": "Tiếng Việt đặt tính từ sau danh từ. Tiếng Anh đặt trước."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "I have a car red.",
+          "right": "I have a red car.",
+          "native": {
+            "vi": "Tôi có một chiếc ô tô màu đỏ.",
+            "en": "I have a red car."
+          }
+        },
+        {
+          "wrong": "It is a house big.",
+          "right": "It is a big house.",
+          "native": {
+            "vi": "Đó là một ngôi nhà to.",
+            "en": "It is a big house."
+          }
+        },
+        {
+          "wrong": "She wants a bag new.",
+          "right": "She wants a new bag.",
+          "native": {
+            "vi": "Cô ấy muốn một cái túi mới.",
+            "en": "She wants a new bag."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(\\w+) ({adj})>\\2 \\1"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:very-much",
+      "concept": "en:concept:adjectives-very-too",
+      "title": {
+        "vi": "Rất thích: like … very much",
+        "en": "Like something very much"
+      },
+      "explain": {
+        "vi": "Very không đứng trước động từ. Nói I like it very much hoặc I really like it. Very chỉ đứng trước tính từ: very good.",
+        "en": "Very does not stand before a verb. Say I like it very much or I really like it. Very goes before adjectives: very good."
+      },
+      "contrast": {
+        "vi": "Tôi rất thích trà.",
+        "target": "I like tea very much.",
+        "note": {
+          "vi": "\"Rất\" đứng trước \"thích\", nhưng very much đứng ở cuối câu."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "I very like tea.",
+          "right": "I like tea very much.",
+          "accept": [
+            "I really like tea.",
+            "I like tea a lot."
+          ],
+          "native": {
+            "vi": "Tôi rất thích trà.",
+            "en": "I like tea very much."
+          }
+        },
+        {
+          "wrong": "She very likes music.",
+          "right": "She likes music very much.",
+          "accept": [
+            "She really likes music.",
+            "She likes music a lot."
+          ],
+          "native": {
+            "vi": "Cô ấy rất thích âm nhạc.",
+            "en": "She likes music very much."
+          }
+        },
+        {
+          "wrong": "We very love this song.",
+          "right": "We love this song very much.",
+          "accept": [
+            "We really love this song.",
+            "We love this song a lot."
+          ],
+          "native": {
+            "vi": "Chúng tôi rất thích bài hát này.",
+            "en": "We love this song very much."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "very ({likeverb}s?)(.*)>\\1\\2 (?:very much|a lot)"
+        },
+        {
+          "pair": "very ({likeverb}s?)>really \\1"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:time-in-on-at",
+      "concept": "en:concept:prepositions-in-on-at",
+      "title": {
+        "vi": "Thời gian: at, on, in",
+        "en": "Time words: at, on, in"
+      },
+      "explain": {
+        "vi": "At với giờ: at seven o'clock. On với ngày và thứ: on Monday. In với buổi, tháng, năm: in the morning, in May.",
+        "en": "At with clock times: at seven o'clock. On with days: on Monday. In with parts of the day, months, years: in the morning, in May."
+      },
+      "examples": [
+        {
+          "wrong": "I do not work in Sunday.",
+          "right": "I do not work on Sunday.",
+          "accept": [
+            "I do not work on Sundays."
+          ],
+          "native": {
+            "vi": "Tôi không làm việc vào Chủ nhật.",
+            "en": "I do not work on Sunday."
+          }
+        },
+        {
+          "wrong": "I get up in six o'clock.",
+          "right": "I get up at six o'clock.",
+          "accept": [
+            "I get up at six."
+          ],
+          "native": {
+            "vi": "Tôi dậy lúc sáu giờ.",
+            "en": "I get up at six o'clock."
+          }
+        },
+        {
+          "wrong": "She works at the morning.",
+          "right": "She works in the morning.",
+          "native": {
+            "vi": "Cô ấy làm việc vào buổi sáng.",
+            "en": "She works in the morning."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:in|at)>on",
+          "after": "{day}s?"
+        },
+        {
+          "pair": "(?:in|on)>at",
+          "after": "(?:(?:{num}|\\d+) (?:o ?clock|am|pm|thirty)|(?:{num}|\\d+)$|night$)"
+        },
+        {
+          "pair": "(?:on|at)>in",
+          "after": "(?:the (?:morning|afternoon|evening)|{month})$"
+        }
+      ]
+    },
+    {
+      "id": "en:rule:past-verb",
+      "concept": "en:concept:past-did",
+      "title": {
+        "vi": "Yesterday, last, ago: động từ ở quá khứ",
+        "en": "Yesterday, last, ago: the past form"
+      },
+      "explain": {
+        "vi": "Việc đã xong cần động từ ở quá khứ, kể cả khi đã có yesterday: I went home yesterday. Nhiều động từ thêm -ed, nhiều động từ có dạng riêng.",
+        "en": "Something finished needs the past form, even with yesterday in the sentence: I went home yesterday. Many verbs add -ed, many have their own form."
+      },
+      "contrast": {
+        "vi": "Hôm qua tôi đi làm.",
+        "target": "I went to work yesterday.",
+        "note": {
+          "vi": "Tiếng Việt chỉ cần \"hôm qua\". Tiếng Anh vẫn phải đổi động từ."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "I go to work yesterday.",
+          "right": "I went to work yesterday.",
+          "accept": [
+            "Yesterday I went to work."
+          ],
+          "native": {
+            "vi": "Hôm qua tôi đi làm.",
+            "en": "I went to work yesterday."
+          }
+        },
+        {
+          "wrong": "Yesterday she cook dinner.",
+          "right": "Yesterday she cooked dinner.",
+          "accept": [
+            "She cooked dinner yesterday."
+          ],
+          "native": {
+            "vi": "Hôm qua cô ấy nấu bữa tối.",
+            "en": "Yesterday she cooked dinner."
+          }
+        },
+        {
+          "wrong": "We have a meeting last week.",
+          "right": "We had a meeting last week.",
+          "accept": [
+            "Last week we had a meeting."
+          ],
+          "native": {
+            "vi": "Tuần trước chúng tôi có cuộc họp.",
+            "en": "We had a meeting last week."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "goe?s?>went|ha(?:ve|s)>had|buys?>bought|eats?>ate|sees?>saw|comes?>came|drinks?>drank|gets?>got|sleeps?>slept|makes?>made|do(?:es)?>did|takes?>took|(?:am|is)>was|are>were|(\\w+?)s?>\\1e?d",
+          "before": "(?:yesterday|last \\w+).* ?\\w+"
+        },
+        {
+          "pair": "goe?s?>went|ha(?:ve|s)>had|buys?>bought|eats?>ate|sees?>saw|comes?>came|drinks?>drank|gets?>got|sleeps?>slept|makes?>made|do(?:es)?>did|takes?>took|(?:am|is)>was|are>were|(\\w+?)s?>\\1e?d",
+          "before": "\\w+",
+          "after": "(?:.* )?(?:yesterday|last (?:night|week|month|year)|ago)"
+        }
+      ]
+    }
+  ]
+}

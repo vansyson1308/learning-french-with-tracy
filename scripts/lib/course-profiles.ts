@@ -67,6 +67,7 @@ function artifactPathsFor(
     examTracks: pick(`${root}/exam/${nativePrefix}-exam-tracks.json`),
     dailyWords: pick(`${root}/lexicon/${code}-daily.json`),
     bridge: nativeCode === "vi" ? pick(`${root}/bridge/${code}.json`) : undefined,
+    grammar: pick(`${root}/grammar/${nativePrefix}.json`),
     stories: pick(`${root}/stories/${nativePrefix}-stories.json`),
     storyAssets: pick(`${root}/stories/${code}-story-assets.ts`),
     // P5g: the explanations compare with Vietnamese sounds, so only Vietnamese courses read them.
@@ -291,6 +292,7 @@ function renderArtifactModule(root: string, profile: CourseProfile): string {
   add("examTracks", a.examTracks);
   add("dailyWords", a.dailyWords);
   add("bridge", a.bridge);
+  add("grammar", a.grammar);
   add("stories", a.stories);
   add("storyAssets", a.storyAssets, "STORY_SENTENCE_ASSETS");
   add("ear", a.ear);

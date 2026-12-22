@@ -10,9 +10,10 @@ import {
   type PlacementResult,
 } from "./assessment/types";
 import { forgetOtherCourses } from "./bridge/other-courses";
-import { defaultCourseId } from "./course-profile";
+import { noteFixed, noteHits, RULE_FIRST_DAYS, wantsCard, type GrammarProgress, type NewHit } from "./grammar/progress";
+import { defaultCourseId, hasCapability } from "./course-profile";
 import { dayString, localWeek } from "./dates";
-import { parseCardKey, serializeCardKey } from "./learning/card-key";
+import { isRuleItemId, parseCardKey, serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
 import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
 import { FSRS_W } from "./learning/fsrs-defaults";
@@ -136,6 +137,8 @@ type ProgressState = {
   trials: Trials;
   /** P5g: what the ear lab keeps: counts and days per contrast. Nothing else in this store reads it. */
   ear: EarState;
+  /** P5e (v16): grammar rules the learner broke, per rule id; no answer is kept (grammar/progress.ts). */
+  grammar: GrammarProgress;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -223,6 +226,13 @@ type ProgressState = {
   /** After a trial found the ordinary way better: use it for every word from now on, or go back. */
   setOrdinaryFromNow: (id: TrialId, on: boolean) => void;
   joinTrial: (id: TrialId, words: readonly EligibleWord[]) => void;
+  /**
+   * P5e: rules a wrong answer broke. The second different sentence gives a rule its review card, first due tomorrow; a
+   * card that exists is left alone, because a mistake inside another exercise is no review of the rule.
+   */
+  noteRules: (courseId: string, hits: readonly NewHit[]) => void;
+  /** P5e: the learner typed or built a right sentence with the rule. */
+  ruleFixed: (rule: string) => void;
   /** P5c: remove the encounters of a text the learner deletes. */
   forgetEncounters: (story: string) => void;
   /** P5i: add to the story encounters. Touches no card and no review log. */
@@ -381,6 +391,7 @@ export const useProgress = create<ProgressState>()(
       storyRecall: STORY_RECALL_DEFAULT,
       trials: {},
       ear: EAR_DEFAULT,
+      grammar: {},
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -561,7 +572,7 @@ export const useProgress = create<ProgressState>()(
             reviewLog: state.reviewLog,
             ev,
             now: Date.now(),
-            weights: memoryWeightsFor(state, courseId),
+            weights: isRuleItemId(ev.cardKey.itemId) ? undefined : memoryWeightsFor(state, courseId),
           });
           mutated = out.mutated;
           // The delta the learner store must eventually commit: the log entry
@@ -664,6 +675,28 @@ export const useProgress = create<ProgressState>()(
       recordEarProbe: (contrast, kind, right) => set((s) => ({ ear: recordProbe(s.ear, contrast, kind, right, Date.now()) })),
       recordEarSession: (id, done) => set((s) => ({ ear: recordSession(s.ear, id, done, Date.now()) })),
       markEarSuggested: () => set((s) => ({ ear: { ...s.ear, suggestedDay: dayString(new Date()) } })),
+      noteRules: (courseId, hits) => {
+        if (hits.length === 0) return;
+        const now = Date.now();
+        set((s) => {
+          const grammar = noteHits(s.grammar, hits, now);
+          const course = s.courses[courseId];
+          // Cards of this course are in memory only when it is the active one and its data has been read.
+          if (!s.learnerReady || courseId !== s.activeCourseId || !hasCapability(courseId, "fsrs")) return { grammar };
+          const keys = [...new Set(hits.map((h) => h.rule))]
+            .filter((rule) => wantsCard(grammar[rule]))
+            .map((rule) => serializeCardKey({ itemId: rule, skill: "recognize" }))
+            .filter((key) => course?.cards?.[key] === undefined);
+          if (keys.length === 0) return { grammar };
+          const card = fsrsScheduler.initialCard(now + RULE_FIRST_DAYS * 86_400_000);
+          recordLearnerDelta({ cardUpserts: keys.map((cardKey) => ({ courseId, cardKey, card })), logAppends: [], logRemovals: [] });
+          return {
+            grammar,
+            ...updateCourse(s, courseId, (c) => ({ ...c, cards: { ...c.cards, ...Object.fromEntries(keys.map((key) => [key, card])) } })),
+          };
+        });
+      },
+      ruleFixed: (rule) => set((s) => ({ grammar: noteFixed(s.grammar, rule, Date.now()) })),
       recordEncounters: (added) => {
         if (added.length > 0) set((s) => ({ encounters: appendEncounters(s.encounters ?? [], added) }));
       },

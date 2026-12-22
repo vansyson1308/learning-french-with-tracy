@@ -556,6 +556,27 @@
       "notes": "P4b stage 2: Sino-Vietnamese words only (ja on'yomi kanji compounds, zh hanzi words, ko Sino-Korean words with hanja); readings pending the D-10 review (content/hanviet/REVIEW.md). Ships under the repository's MIT grant like the course packs."
     },
     {
+      "id": "original-grammar-rules",
+      "name": "Learning French with Tracy — authored grammar rules with mistake detectors",
+      "kind": "authored rule cards (Vietnamese and English), examples and deterministic answer patterns per language",
+      "license": "MIT",
+      "url": "https://github.com/vansyson1308/learning-french-with-tracy",
+      "attribution": "Grammar rule cards, example sentences and mistake patterns authored by the Learning French with Tracy project.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "content/de/grammar/",
+        "content/en/grammar/",
+        "content/es/grammar/",
+        "content/fr/grammar/",
+        "content/it/grammar/",
+        "content/ja/grammar/",
+        "content/ko/grammar/",
+        "content/zh/grammar/",
+        "src/content/grammar/"
+      ],
+      "notes": "P5e: no error corpus, grammar book or dictionary was copied. Every pattern is checked against all right answers of its own course at compile time. Ships under the repository's MIT grant like the course packs."
+    },
+    {
       "id": "original-language-bridge",
       "name": "Learning French with Tracy — authored links between languages (Hán-Việt and English)",
       "kind": "authored word links (same, shifted or false friend) with Vietnamese notes, their drafts and D-10 review files",

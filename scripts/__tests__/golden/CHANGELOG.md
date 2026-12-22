@@ -1802,3 +1802,61 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      content/reports/en/audio-recon-ear.json
 - compile: new      content/reports/ja/audio-recon-ear.json
 - compile: new      content/reports/zh/audio-recon-ear.json
+## 2026-12-22 — P5e: grammar rule files for eight languages; French gets new files src/content/grammar/{fr,fr-vi}.json and one line in its artifact modules and profiles; no existing French text changes
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/en-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      src/content/grammar/de.json
+- compile: new      src/content/grammar/en.json
+- compile: new      src/content/grammar/es.json
+- compile: new      src/content/grammar/fr-vi.json
+- compile: new      src/content/grammar/fr.json
+- compile: new      src/content/grammar/it.json
+- compile: new      src/content/grammar/ja.json
+- compile: new      src/content/grammar/ko.json
+- compile: new      src/content/grammar/zh.json
+
+## 2026-12-22 — P5e: persist v16 adds the grammar notes (empty for every existing learner); the ja, ko and zh grammar examples carry tiles
+
+- compile: changed  src/content/grammar/ja.json
+- compile: changed  src/content/grammar/ko.json
+- compile: changed  src/content/grammar/zh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — merge of phase-5/grammar-mistakes into phase-5/ear-lab: the manifest holds the outputs of both, nothing else changes
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/en-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      src/content/grammar/de.json
+- compile: new      src/content/grammar/en.json
+- compile: new      src/content/grammar/es.json
+- compile: new      src/content/grammar/fr-vi.json
+- compile: new      src/content/grammar/fr.json
+- compile: new      src/content/grammar/it.json
+- compile: new      src/content/grammar/ja.json
+- compile: new      src/content/grammar/ko.json
+- compile: new      src/content/grammar/zh.json
