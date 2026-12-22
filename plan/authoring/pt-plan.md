@@ -1,25 +1,33 @@
 # P3d(pt) — variety decision and working notes
 
-## Status (2026-12-22, after session 1)
+## Status (2026-12-22, after session 2)
 
-Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or compiled. Rebuild with `bash content/pt/_drafts/_generators/pt-pipeline.sh` (two runs are byte-identical).
+Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or compiled, and there is no audio. Rebuild with `bash content/pt/_drafts/_generators/pt-pipeline.sh` (two runs are byte-identical).
 
 | Layer | State | Source |
 |---|---|---|
-| Lexicon | 1,031 lexemes: A1 864, A2-1 156, Portugal's forms 11; 518 nouns with article, gender and plural | `core-*.txt`, `pt-lex.py`; `_drafts/lexicon/REPORT.md` |
+| Lexicon | 1,031 lexemes: A1 864, A2-1 156, Portugal's forms 11; 518 nouns with article, gender and plural. The 308 without pool evidence are listed one by one | `core-*.txt`, `pt-lex.py`; `_drafts/lexicon/REPORT.md` |
 | Objectives | 35 (14 required for the estimate), claim policy, attainment, RESEARCH.md | `pt-objectives.py`, `pt-policy.py` |
-| Units | 6 sections, 27 units, 108 empty lessons, 194 unit words, guidebooks in Vietnamese; syllabus of 864 A1 lexemes by unit | `pt-units.py` |
-| Concept cards | 20 cards, 36 paradigm tables (16 irregular, 20 regular), cells from `derived/morphology.json` | `pt-concepts.py` |
-| Language plugins | runtime and build rules, pt gates, the regional note on the teach card | `src/lib/languages/pt.ts`, `scripts/lib/languages/{pt,pt-gates}.ts` |
+| Units | 6 sections, 27 units, 108 lessons, guidebooks in Vietnamese; syllabus of 864 A1 lexemes by unit | `pt-units.py` |
+| Concept cards | 20 cards, each shown by a lesson; 36 paradigm tables | `pt-concepts.py` |
+| Lessons | 108 lessons, 1,304 exercises. All 864 A1 lexemes are taught, with their meaning shown, and met at least twice | `pt_lesson_lib.py`, `pt_text.py`, `pt-lessons-s1…s6.py`; proof and gate: `pt-lessons-check.py` |
+| Reception and production | 17 readings, 234 clips, 56 speech items, 33 writing tasks, 18 conversations | `pt-reception-s3.py`, `pt-speech-s4.py`, `pt-writing-s5.py`, `pt-scenarios-s6.py`, `pt-assessment.py` |
+| Checkpoints and placement | 6 checkpoints and the capstone, two forms each; 25 placement items in 4 stages | `pt-assessment.py` |
+| Answers | 2,159 right and wrong answers of every graded type, run through the app's graders | `_drafts/review/answers/*.jsonl`, `scripts/__tests__/pt-answers.test.ts` |
 
-`course-draft validate --target pt` has no error for these layers. What it still lists belongs to later steps: the stub exercises of the 108 empty lessons, `nasal-vowels` not shown by any lesson flow, no `checkpoints.json` and `placement.json` (attainment reads the first), and no `pt-vi` entry in `release/KNOWN_LIMITATIONS.md` (write it when the course is promoted).
+`course-draft validate --target pt` lists 1,135 errors and only promotion can clear them: 900 clips without audio, 234 generated files that do not exist yet, and no `pt-vi` entry in `release/KNOWN_LIMITATIONS.md`.
 
-**Next step: lessons** (`pt-lessons-s1…s6.py`, model `it-lessons-*`).
-- Each lexeme must be taught at least twice. The syllabus only gives each word a unit; the lessons have to prove the second exposure, so check it with a count.
-- Show `pt:concept:nasal-vowels` in a lesson flow with at least 6 exercises after it and 4 minimal pairs (gate in `pt-gates.ts`).
-- List *Chamo-me …* and *estou a comer* as accepted answers; words of Portugal are handled by `alignAnswerToKey`.
-- Two guidebooks and the cards write the contraction rule as "de + o"; keep that notation out of exercise targets, where the contraction gate reads it as an error.
-- Add `content/pt/languagetool-allow.json` and a pt-vi line to the CI job `languagetool`.
+**Next step: the review of the whole course (D-10), before audio.** Two `native-reviewer` passes, Vietnamese and Brazilian Portuguese, over `content/pt/_drafts/staged/content/courses/pt-vi.json` and the layers; they also read every `NOT-IN-POOL` row of `_drafts/lexicon/REPORT.md`, not a sample. Findings go to `content/pt/_drafts/review/findings/`, fixes into the generators, and each corrected answer into the answer lists. Then, in this order:
+1. `content/pt/languagetool-allow.json`, a LanguageTool run over the lessons, and a pt-vi line in the CI job `languagetool`.
+2. Audio with `pm_alex` and `pf_dora`, and its audit.
+3. The stories and the ACESSO track, if the course is to have them at promotion.
+4. Promotion: `release/KNOWN_LIMITATIONS.md`, the migration below, goldens.
+
+Known and left open:
+- A lesson may use a word in a sentence before the lesson that teaches it (252 lexemes, mostly function words). Only what the learner has to type is checked against what was shown before.
+- *Vou no mercado* is refused; it is common speech in Brazil and not the written norm. The Brazilian reviewer decides.
+- *O frigorífico está vazia* is accepted for *A geladeira está vazia*: the rewriting of Portugal's words fixes the article, not an adjective after the verb (`alignWith` in `src/lib/languages/pt.ts`). One typed item is concerned.
+- In speech a comma cannot be heard, so *Não, tenho uma mochila* and *Não tenho uma mochila* are the same transcript; both are accepted where the first is the answer.
 
 ## Decision (2026-12-22, D-12 applied): `pt-vi` teaches Brazilian Portuguese; Portugal's forms are notes and accepted answers
 

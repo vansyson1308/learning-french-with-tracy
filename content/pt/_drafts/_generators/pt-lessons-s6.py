@@ -93,7 +93,7 @@ LC uu_proximo | Chuyến xe tiếp theo đi Santos chạy lúc mấy giờ? | 9 
 f Eu [pego] o metrô às sete. | Tôi đi tàu điện ngầm lúc bảy giờ. | pega, venho, paro
 f Ela [vem] de ônibus. | Cô ấy đến bằng xe buýt. | vêm, venho, vir
 w Quero uma passagem de ida e volta. | Tôi muốn một vé khứ hồi. | um vem
-y A que horas sai o próximo ônibus? | Xe buýt tiếp theo chạy lúc mấy giờ? | A que horas é o próximo ônibus?; Que horas sai o próximo ônibus?; O próximo ônibus sai a que horas?; Quando sai o próximo ônibus?; A que horas o próximo ônibus sai?
+y A que horas sai o próximo ônibus? | Xe buýt tiếp theo chạy lúc mấy giờ? | A que horas é o próximo ônibus?; Que horas sai o próximo ônibus?; O próximo ônibus sai a que horas?; Quando sai o próximo ônibus?; A que horas o próximo ônibus sai?; A que horas parte o próximo ônibus?; Que horas parte o próximo ônibus?; Quando parte o próximo ônibus?
 """)
 lesson("uu-l3", "cabeca estou-com-dor-de-cabeca dor doer remedio febre gripe tosse garganta receita", """
 f Minha garganta [dói] muito. | Cổ họng tôi rất đau. | dor, doem, doer
