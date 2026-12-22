@@ -1,6 +1,6 @@
 # objectives — ingest report (pt-vi)
 
-Records: 35 · schema-valid: 35 · failed: 0 · validator errors after merge: 2
+Records: 35 · schema-valid: 35 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -42,11 +42,8 @@ Records: 35 · schema-valid: 35 · failed: 0 · validator errors after merge: 2
 
 ## Validator errors (fix these records and ingest again)
 
-- objectives: content/pt/assessment/RESEARCH.md is missing
-- attainment: schema validation failed — ENOENT: no such file or directory, open '/tmp/claude-0/s/001662684032/scratchpad/wt/pt/content/pt/assessment/checkpoints.json'
+- none
 
 ## Written
 
 - content/pt/assessment/objectives.json
-- content/pt/assessment/claim-policy.json
-- content/pt/assessment/attainment.json

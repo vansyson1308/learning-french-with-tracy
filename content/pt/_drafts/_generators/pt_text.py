@@ -841,6 +841,8 @@ def variants(vi, pt, ix, cap=CAP, spoken=False):
             if fold(y) not in seen:
                 seen.add(fold(y))
                 out.append(re.sub(r"[.,!?;:…]", "", y))
+    # The pronoun stands before the verb after sempre, não, nunca, também: "sempre me levanto", in Portugal as well.
+    out = [x for x in out if not re.search(r"\b(sempre|não|nunca|também)( (eu|ele|ela|você|nós))? \w+-(me|te|se|nos)\b", x.lower())]
     return out
 
 

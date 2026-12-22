@@ -76,7 +76,7 @@ mất phần điểm của lượt nói hoặc của ô đó, không mất cả 
   (`scripts/__tests__/pt-answers.test.ts`).
 - LanguageTool 6.6 đọc mọi chuỗi tiếng Bồ Đào Nha; trường hợp được phép nằm trong `content/pt/languagetool-allow.json`, mỗi
   trường hợp có lý do.
-- `pt-nonsense.py` đọc mọi câu mà quy tắc sinh ra (7.200 câu) và dừng khi gặp câu đáng ngờ chưa có ai đọc.
+- `pt-nonsense.py` đọc mọi câu mà quy tắc sinh ra (7.208 câu) và dừng khi gặp câu đáng ngờ chưa có ai đọc.
 
 ## Chưa chắc và giới hạn đã biết
 

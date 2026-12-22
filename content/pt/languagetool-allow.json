@@ -29,6 +29,11 @@
       "reason": "vai dar nove horas: usual speech, accepted and never a model"
     },
     {
+      "rule": "CONFUSÃO_À_HÁ",
+      "match": "À",
+      "reason": "À uma hora is the clock time"
+    },
+    {
       "rule": "CRASE_CONFUSION",
       "match": "à uma",
       "reason": "à uma: the hour one takes the article and the accent (card time-money)"
@@ -65,8 +70,53 @@
     },
     {
       "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um café",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um casal",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um chá",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um guaraná",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
       "match": "um quarto",
       "reason": "refused key: a quarter past, a time the learner was not given"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um quilinho",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um quilo",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um refrigerante",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "um suco",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
+    },
+    {
+      "rule": "GENERAL_NUMBER_AGREEMENT_ERRORS",
+      "match": "uma bebida",
+      "reason": "the end of a wrong number in a list of refused answers (vinte e um suco is not um suco)"
     },
     {
       "rule": "GENERAL_VERB_AGREEMENT_ERRORS",
@@ -114,6 +164,26 @@
       "reason": "a calm greeting or remark ends with a full stop"
     },
     {
+      "rule": "INTERNET_ABBREVIATIONS",
+      "match": "abs",
+      "reason": "a usual short form in a message, accepted and never a model"
+    },
+    {
+      "rule": "INTERNET_ABBREVIATIONS",
+      "match": "bj",
+      "reason": "a usual short form in a message, accepted and never a model"
+    },
+    {
+      "rule": "INTERNET_ABBREVIATIONS",
+      "match": "bjs",
+      "reason": "a usual short form in a message, accepted and never a model"
+    },
+    {
+      "rule": "LOWERCASE_RARE_WORDS_GEOGRAPHICAL",
+      "match": "brasil",
+      "reason": "a country in lower case in a grading key"
+    },
+    {
       "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "Duc",
       "reason": "name of a person or a place"
@@ -155,6 +225,11 @@
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Saigon",
+      "reason": "the Vietnamese city"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "Thảo",
       "reason": "name of a person or a place"
     },
@@ -167,6 +242,11 @@
       "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "Tết",
       "reason": "the Vietnamese new year under its own name"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Viet",
+      "reason": "Viet Nam in two words, a spelling learners use; accepted and never a model"
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
@@ -270,8 +350,33 @@
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "oie",
+      "reason": "a spelling of oi in messages, accepted and never a model"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "oii",
+      "reason": "a spelling of oi in messages, accepted and never a model"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "oiii",
+      "reason": "a spelling of oi in messages, accepted and never a model"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "partial",
       "reason": "the English value of formatFidelity, a field and not a text"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "pe",
+      "reason": "the state PE after Recife, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "pho",
+      "reason": "the Vietnamese dish without its marks"
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
@@ -297,6 +402,11 @@
       "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "tran",
       "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "viet",
+      "reason": "Viet Nam in two words, a spelling learners use; accepted and never a model"
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
@@ -429,6 +539,16 @@
       "reason": "a style hint; muito bom is right and accepted"
     },
     {
+      "rule": "PT_WORDINESS_REPLACE_POR_CAUSA_DE",
+      "match": "Por causa de",
+      "reason": "por causa de is the everyday wording of the level"
+    },
+    {
+      "rule": "PT_WORDINESS_REPLACE_POR_CAUSA_DO",
+      "match": "Por causa do",
+      "reason": "por causa de is the everyday wording of the level"
+    },
+    {
       "rule": "REGARDS_COMMA",
       "match": "!",
       "reason": "a message that ends with \"Um abraço!\" and has no signature"
@@ -465,6 +585,16 @@
     },
     {
       "rule": "REGARDS_COMMA",
+      "match": "beijinho",
+      "reason": "a closing in a grading list, without its comma"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "beijinhos",
+      "reason": "a closing in a grading list, without its comma"
+    },
+    {
+      "rule": "REGARDS_COMMA",
       "match": "beijo",
       "reason": "one closing or thanks word as a grading key, not a letter"
     },
@@ -477,6 +607,11 @@
       "rule": "REGARDS_COMMA",
       "match": "cordialmente",
       "reason": "one closing or thanks word as a grading key, not a letter"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "cumprimentos",
+      "reason": "a closing in a grading list, without its comma"
     },
     {
       "rule": "REGARDS_COMMA",
@@ -586,6 +721,11 @@
     {
       "rule": "VERB_COMMA_CONJUNCTION",
       "match": "quero sim",
+      "reason": "a transcript or typed answer without its comma; grading ignores commas"
+    },
+    {
+      "rule": "VERB_COMMA_CONJUNCTION",
+      "match": "sim",
       "reason": "a transcript or typed answer without its comma; grading ignores commas"
     }
   ]
