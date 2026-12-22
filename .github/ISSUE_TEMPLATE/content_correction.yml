@@ -1,0 +1,39 @@
+name: Câu chữ trong khoá học bị sai (Content correction)
+description: Một câu, bản dịch, quy tắc hoặc đáp án của khoá học có vẻ sai. A sentence, translation, rule or accepted answer looks wrong.
+labels: ["content"]
+body:
+  - type: dropdown
+    id: course
+    attributes:
+      label: Khoá học (Course)
+      options:
+        - Tiếng Anh (English)
+        - Tiếng Pháp (French)
+        - Tiếng Tây Ban Nha (Spanish)
+        - Tiếng Đức (German)
+        - Tiếng Ý (Italian)
+        - Tiếng Bồ Đào Nha (Portuguese)
+        - Tiếng Nhật (Japanese)
+        - Tiếng Trung (Chinese)
+        - Tiếng Hàn (Korean)
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Ở đâu (Where)
+      description: Chặng, bài, hoặc chép lại câu hỏi. Section, unit, lesson or the text of the exercise.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: App đang hiện hoặc đang chấm thế nào (What the app shows or accepts)
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Theo bạn phải thế nào, vì sao (What it should be, and why)
+    validations:
+      required: true
