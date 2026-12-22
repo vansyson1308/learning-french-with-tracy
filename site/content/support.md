@@ -57,4 +57,4 @@ If you installed an APK from GitHub Releases instead of Google Play, Android sho
 
 ## Report a bug
 
-Use [GitHub Issues]({{ISSUES}}) and pick the matching template: **Bug report**, **Audio or speech problem**, **Accessibility issue**, or **French correction**. Include the app version (Profile screen), device and OS version, and the steps to reproduce. Screenshots help; recordings are not needed.
+Use [GitHub Issues]({{ISSUES}}) and pick the matching template: **Bug report**, **Audio or speech problem**, **Accessibility issue**, or **Content correction**. Include the app version (Profile screen), device and OS version, and the steps to reproduce. Screenshots help; recordings are not needed.

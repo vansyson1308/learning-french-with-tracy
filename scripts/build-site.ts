@@ -303,7 +303,7 @@ function withToc(md: string, minHeadings = 6): string {
 function contactMarkdown(): string {
   const lines: string[] = [];
   if (contact.email) lines.push(`- Email: [${contact.email}](mailto:${contact.email})`);
-  lines.push(`- Bug reports and questions: [GitHub Issues](${contact.issues}) (templates for bugs, speech/audio, accessibility and French corrections).`);
+  lines.push(`- Bug reports and questions: [GitHub Issues](${contact.issues}) (templates for bugs, speech/audio, accessibility and corrections of a course).`);
   return lines.join("\n");
 }
 
