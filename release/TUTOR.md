@@ -30,7 +30,7 @@ learner presses the button
   -> the screen, in memory only; gone when the learner moves on
 ```
 
-Never sent: progress, level, other answers, recordings, transcripts, any identifier. The app adds no name, but 4 to 7
+Never sent: progress, level, other answers, recordings, transcripts, any identifier. The app adds no name, but 4 to 8
 writing tasks per course ask the learner to write about themselves (name, age, city): what they write there is sent, and
 the opt-in screen says so and advises an invented name. The provider also sees the network address.
 Kept on the phone: the key, the provider, its address and the model, together in the secure store. Not in the learner's

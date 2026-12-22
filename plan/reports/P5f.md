@@ -57,11 +57,13 @@ A refuter found no way to a request with the switch off, and these faults, all f
 
 ## Gates
 
-After merging `phase-5/grammar-mistakes` (`dd92f761`): `gates.sh quick` (typecheck, lint, i18n, goldens) and `content:check` pass; unit 4,083 pass, 10 skipped, 0 failed; integration, the four suites for the AI help and the grammar rules only, 25 of 25.
+After the review and after merging `phase-5/grammar-mistakes` at `08e7fe45`: `gates.sh quick` (typecheck, lint, i18n, goldens) and `content:check` pass. The four integration suites for the AI help and the grammar rules pass, 27 of 27.
 
-An Android bundle was made both ways, before that merge. Off: no provider's address, no screen, no button in it, and the export check passes. On: they are there, and the check refuses the bundle unless the switch is set for the check too.
+Unit tests with Bun 1.3.11, the version CI uses: 4,180 pass, 10 skipped, **1 failed**. It is the oversized-chapter case of `own-text-import.test.ts` (P5c). It fails each time with Bun 1.3.11, also on the parent branch, and passes with Bun 1.4.5. `phase-5/self-trial` already has the fix (`ba2ed15c`), which reaches this branch with the next merge.
 
-Not run: the whole integration suite, the browser gates, a phone or an emulator, and any request to a real provider.
+An Android bundle with the switch off: the export check passes, and no provider's name is in it.
+
+Not run: the whole integration suite, the browser gates, a phone or an emulator, and any request to a real provider. A bundle with the switch on was made before the review only.
 
 ## Left for the owner
 
