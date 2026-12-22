@@ -86,7 +86,7 @@ for (const courseId of COURSES) {
     // Only Korean has reviewers' answers on file.
     const reviewed = `content/${lang}/_drafts/review/answers/scenarios.jsonl`;
     test.if(existsSync(reviewed))("no answer that reviewers called right is a request", () => {
-      const nodes = new Map(scenarios.flatMap((s) => learnerNodes(s).map((node) => [`${s.id}/${node.id}`, { s, node }] as const)));
+      const nodes = new Map<string, { s: InteractionScenario; node: LearnerNode }>(scenarios.flatMap((s) => learnerNodes(s).map((node) => [`${s.id}/${node.id}`, { s, node }] as const)));
       const rows = readFileSync(reviewed, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as { id: string; say: string; expect: string });
       const right = rows.filter((r) => r.expect !== "no match" && nodes.has(r.id));
       expect(right.length).toBeGreaterThan(300);
