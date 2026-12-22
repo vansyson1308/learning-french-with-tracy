@@ -75,7 +75,9 @@ export const SAID_OTHERWISE: readonly string[] = [
   "바겐", "박스", "발라드", "밴드", "버그", "버스", "버전", "버터", "버튼", "베스트", "벨트", "보너스", "보디", "볼", "부츠", "브랜드", "블로그", "빌딩",
   "잼", "재즈", "저널", "점프", "제스처", "조깅", "쥬스", "주스",
   "사이버", "사이즈", "사이클", "사이트", "사인", "샌드", "샐러드", "샘플", "서비스", "서버", "서클", "선글라스", "세미나", "세일", "세트", "섹", "센서", "센스", "센터", "셀", "소스", "소프트", "솔로", "송", "쇼", "숍", "수퍼", "슈퍼", "시스템", "시즌", "시트", "심포지엄", "싱글", "싱크",
-  "좀", "조금", "세다", "세게", "센", "작다", "작은", "자르", "잘라", "과사무실", "소주", "번데기", "족집게", "없", "어른", "거지", "더럽", "더러",
+  "다른", "설을", "설이", "설은", "좀", "조금", "세다", "세게", "센", "작다", "작은", "자르", "잘라", "과사무실", "소주", "번데기", "족집게", "없", "어른", "거지", "더럽", "더러",
+  "과자", "고추", "거꾸로", "당기", "두껍", "닦", "볶", "조그만", "동그라미", "부러", "삶", "소나기",
+  "사우나", "사이렌", "사이다", "세차", "사이드", "소시지", "시멘트", "서핑", "서브", "본드", "배터리", "디스크",
 ];
 const saidOtherwise = (word: string) => SAID_OTHERWISE.some((w) => word.startsWith(w));
 
@@ -85,6 +87,50 @@ const saidOtherwise = (word: string) => SAID_OTHERWISE.some((w) => word.startsWi
  * need a measured pause. Alone or with a particle only: 수도, 살인 and 상황 are other words.
  */
 const COMPOUND_TENSE = /^(속|소리|수|시간|술|살|새|손|상|솜씨)(이|가|을|를|은|는|에|에서|에는|에도|의|도|만|로|으로|과|와|까지|부터|보다|처럼|마다|이다|조차|밖에)?$/u;
+
+/**
+ * The syllables of a run of words as they are said, as far as the contrasts go: an obstruent coda makes the next plain
+ * consonant tense (국제 [국쩨], 표준 발음법 23항), ㅎ makes it aspirated (좋다 [조타], 12항; 특히 [트키]), and a
+ * coda links onto a vowel (꽃이 [꼬치], 13–15항). `coda` is the last sound of the word before, or "".
+ */
+export function saidOnsets(chars: readonly string[]): { onset: string; nucleus: string }[] {
+  const js = chars.map(jamoOf);
+  const tense: Readonly<Record<string, string>> = { ㄱ: "ㄲ", ㄷ: "ㄸ", ㅂ: "ㅃ", ㅅ: "ㅆ", ㅈ: "ㅉ" };
+  const breathy: Readonly<Record<string, string>> = { ㄱ: "ㅋ", ㄷ: "ㅌ", ㅂ: "ㅍ", ㅈ: "ㅊ" };
+  const links: Readonly<Record<string, string>> = { ㄳ: "ㅆ", ㄵ: "ㅈ", ㄶ: "ㄴ", ㄺ: "ㄱ", ㄻ: "ㅁ", ㄼ: "ㅂ", ㄽ: "ㅆ", ㄾ: "ㅌ", ㄿ: "ㅍ", ㅀ: "ㄹ", ㅄ: "ㅆ", ㅇ: "ㅇ", ㅎ: "ㅇ" };
+  return js.map((j, i) => {
+    if (j === null) return { onset: "", nucleus: "" };
+    const before = i > 0 ? js[i - 1]! : null;
+    const coda = before?.coda ?? "";
+    const plain = { onset: j.onset, nucleus: j.nucleus };
+    if (coda === "") return plain;
+    if (j.onset === "ㅇ") return { ...plain, onset: links[coda] ?? coda };
+    if (j.onset === "ㅎ") return { ...plain, onset: breathy[CODA_SAID[coda]!] ?? "ㅎ" };
+    if (coda === "ㅎ" || coda === "ㄶ" || coda === "ㅀ") return { ...plain, onset: breathy[j.onset] ?? tense[j.onset] ?? j.onset };
+    return NASAL[CODA_SAID[coda]!] || coda === "ㄼ" || coda === "ㄾ" ? { ...plain, onset: tense[j.onset] ?? j.onset } : plain;
+  });
+}
+
+const EO = new Set(["ㅓ", "ㅕ", "ㅝ"]);
+const O = new Set(["ㅗ", "ㅛ"]);
+/** On which side of a contrast is a syllable as it is said, or null when it is on none. */
+export function sideOf(contrast: string, s: { onset: string; nucleus: string }): string | null {
+  if (contrast === "ko.laryngeal") return PLACE[s.onset]?.[1] ?? null;
+  if (contrast === "ko.s-ss") return s.onset === "ㅅ" ? "s" : s.onset === "ㅆ" ? "ss" : null;
+  return EO.has(s.nucleus) ? "eo" : O.has(s.nucleus) ? "o" : null;
+}
+
+/**
+ * Is the sound of the wrong button heard next to the asked syllable? The learner is asked about the first syllable of a
+ * word. 목적지 holds ㅗ and right behind it ㅓ; 국제 is said with a tense ㅉ: both buttons would be true. Checked are the
+ * rest of the word and the syllables directly before and behind the asked one.
+ */
+export function rivalNear(contrast: string, foil: string, words: readonly string[], index: number): boolean {
+  const word = [...words[index]!];
+  const own = saidOnsets(word).slice(1);
+  const neighbour = (w: string | undefined, end: -1 | 0) => (w === undefined ? [] : saidOnsets([...w]).slice(...(end === -1 ? [-1] : [0, 1])));
+  return [...own, ...neighbour(words[index - 1], -1), ...(word.length === 1 ? neighbour(words[index + 1], 0) : [])].some((s) => sideOf(contrast, s) === foil);
+}
 
 export const KO_MAX_SYLLABLES = 4;
 
@@ -104,11 +150,14 @@ export function koreanCandidates(u: Utterance): Candidate[] {
     const rest = chars.slice(1).join("");
     const before = contextBefore(i === 0 ? null : words[i - 1]!);
     const swap = (category: string, change: Partial<Jamo>): Swap => ({ category, word: `${blockOf({ ...first, ...change })}${rest}` });
-    const add = (contrast: ContrastId, category: string, swaps: readonly Swap[], needsPause: boolean) =>
+    const add = (contrast: ContrastId, category: string, all: readonly Swap[], needsPause: boolean) => {
+      const swaps = all.filter((s) => !rivalNear(contrast, s.category, words, i));
+      if (swaps.length === 0) return;
       out.push({
         id: `${contrast}|${u.id}|${start}`, contrast, category, utterance: u.id, speaker: u.speaker, sex: u.sex, word,
         from: start, to: start + chars.length, at: 0, swaps, needsPause,
       });
+    };
     const stop = PLACE[first.onset];
     if (stop) {
       const others = Object.entries(PLACE).filter(([onset, p]) => p[0] === stop[0] && onset !== first.onset);

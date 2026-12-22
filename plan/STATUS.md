@@ -1,5 +1,42 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P5k luyện thi DELF A1 (22/12/2026): xong.** Tiếng Pháp là khoá cuối cùng chưa có phần luyện thi.
+> - Hai đề, mỗi đề 46 câu: 21 nghe, 20 đọc, 2 viết, 3 nói. Định dạng đọc trực tiếp từ trang của France Éducation international ngày 22/12/2026.
+> - 229 từ nằm ngoài 126 từ của khoá; nghĩa hiện ra sau khi trả lời.
+> - AI đã duyệt bốn lượt: 172 phát hiện, sửa 167. Đo mù 491 câu: từ chối 1/271 câu đúng, nhận 3/220 câu sai. Bốn bài quá gần đề mẫu chính thức đã được thay. Phần Nói nay tính điểm theo từng lượt trả lời.
+> - Giọng máy đã đọc xong 75 đoạn mới. Em đọc lại từng đoạn theo máy nhận dạng và bắt được bốn đoạn đọc sai hoặc thiếu câu; cả bốn đã làm lại đúng.
+> - Chưa có người bản ngữ đọc, chưa ai nghe các đoạn này.
+> - Báo cáo: `plan/reports/P5k.md`.
+
+> **P5g phòng luyện tai (22/12/2026): xong cho tiếng Anh và tiếng Hàn.** Người học nghe những cặp âm người Việt hay lẫn, làm bài kiểm tra trước và sau, rồi thấy tai mình khá lên hay chưa.
+> - **Tiếng Hàn dùng giọng người thật:** 189 đoạn ghi âm của 12 người. Em đọc cả 287 câu và bỏ 116 câu về chính trị, tôn giáo, vụ án, hoặc sai ngữ pháp.
+> - **Tiếng Anh dùng giọng máy**, màn hình ghi rõ. **Tiếng Trung và tiếng Nhật chưa mở** vì giọng máy đọc từ đơn không đủ rõ.
+> - Chưa ai nghe các đoạn này, và chưa thử trên điện thoại thật.
+> - **Lỗi lộ ra khi phản biện, đã sửa:** trong bài đóng vai, trả lời "Vâng, nhưng tôi không đi được" vẫn được chấm là nhận lời, ở bảy ngôn ngữ, cả trong bài kiểm tra. Bản sửa đầu lại từ chối nhầm nhiều câu đúng; bản đang dùng không từ chối nhầm câu nào trong 156 câu thử, và bắt được 144 trong 223 câu từ chối.
+> - **Mơ:** 18 ý tưởng mới, không ý nào đủ mạnh để dựng ngay. Hai ý bản nhỏ để dành cho v1.1: tự kiểm tra 20 từ ngẫu nhiên sau kỳ nghỉ dài, và nút "Ngừng hỏi" cho từ mình không cần.
+> - Báo cáo: `plan/reports/P5g.md`.
+
+> **P5e ngữ pháp từ lỗi của bạn (22/12/2026): xong, chung một PR với P5d và P5f.** Trả lời sai thì app gọi tên quy tắc, bắt làm lại đúng, rồi hẹn ôn quy tắc đó. Tám ngôn ngữ, mỗi ngôn ngữ 9 hoặc 10 quy tắc.
+> - Không chắc thì app im lặng. Bản đầu gán nhầm lỗi cho 1.889 trong 26.896 câu đúng; giờ không còn câu nào trong bộ đó.
+> - Đã qua hai lượt duyệt ngôn ngữ, một lượt phản biện máy và một lượt đọc lại chỗ sửa, đều bằng AI. Chưa có người bản ngữ đọc.
+> - Điểm số không đổi, và app không lưu câu người học viết.
+> - Báo cáo: `plan/reports/P5e.md`.
+
+> **P5d nói theo mẫu (22/12/2026): xong bản rút gọn, chung một PR với P5e và P5f.** Người học nghe câu mẫu, nói theo, rồi nghe lại câu mẫu và giọng mình. App không chấm điểm.
+> - Đã đo thử việc chấm từng âm trên 1.126 câu của 209 người: chỉ âm S và F đủ tin cậy, phần lớn âm chỉ đúng 10–67 %. Vì vậy app không chấm phát âm.
+> - Mỗi ngày tối đa tám câu, từ các chương đã học hoặc được xếp qua và các truyện đã đọc hết. Hai ngày liền không trùng bộ câu.
+> - Phần này không dùng nhận dạng giọng nói. Bản ghi chỉ nằm tạm trên máy và bị xóa ngay sau khi dùng. Không XP, không đổi lịch ôn, không lưu gì.
+> - Người phản biện tìm ra hai lỗi: trên trình duyệt, micrô vẫn bật sau khi đóng màn hình lúc đang ghi; người được xếp vào chương 6 tiếng Pháp không bao giờ mở được phần này. Đã sửa cả hai.
+> - Chưa thử trên điện thoại thật; flow Maestro chưa chạy. Báo cáo: `plan/reports/P5d.md`.
+
+> **P5f trợ giúp bằng AI (22/12/2026): viết xong trên `phase-5/tutor`, nhưng không nằm trong app phát hành.**
+> - AI chạy ngay trên máy bị loại: Qwen3-1.7B giải thích đúng 6 trong 48 lỗi, sai 37. App đã tự giải thích các lỗi này, miễn phí.
+> - Phần còn lại dùng khoá riêng của người học (OpenAI hoặc Anthropic; Gemini đã bỏ vì chỉ cho người từ 18 tuổi): nút "Tại sao?" khi sai quy tắc, nút "Gợi ý" cho bài viết. Không bao giờ chấm điểm.
+> - Công tắc lúc build đang tắt: không có nút, không có màn hình, không gửi gì. Chính sách quyền riêng tư giữ nguyên.
+> - Chưa nhà cung cấp nào phù hợp với app 13+ dùng khoá riêng. Đề xuất để tắt trong v1.0: checklist C4.
+> - Chưa thử với AI thật vì không có khoá.
+> - Báo cáo: `plan/reports/P5f.md`.
+
 > **P5c học từ văn bản của mình, P5j app tự chứng minh (22/12/2026): xong, chung một PR từ `phase-5/self-trial`.**
 > - **P5c:** dán văn bản, hoặc mở tệp `.txt`, phụ đề, sách EPUB. App cho biết "bạn biết khoảng bao nhiêu phần trăm số từ", chạm để tra, chọn từ để học. Không xin quyền, không gửi gì đi.
 > - Đọc và tra từ không bao giờ tự tạo thẻ. Từ người học tự thêm nằm riêng, không tính vào ước lượng trình độ.
@@ -251,8 +288,8 @@
 | P5a | FSRS visible | – | not started | | |
 | P5c | own-text importer | `phase-5/importer` (on `phase-5/story-retrieval`) | built, not merged; no device used | 2026-12-22 | paste, txt, srt, vtt, epub (own reader, no new library); forms data per language in `src/content/forms/`; the story reader reused; own texts and words in the learner store and backups (persist v14, learner schema 3); `plan/reports/P5c.md` |
 | P5e | mistake-driven grammar | – | not started | | |
-| P5d | pronunciation coach (en + one more) | – | not started | | |
-| P5f | constrained LLM tutor (opt-in, off by default) | – | not started | | |
+| P5d | pronunciation coach, reduced to shadowing | `phase-5/shadowing` (on `phase-5/self-trial`) | built, not merged; no device used | 2026-12-22 | a verdict per sound was measured on speechocean762 and rejected (`benchmark/pronunciation/`); "Nói theo" / "Shadowing" in Practice: model, own recording, no score, nothing stored; no native module and no model download; `plan/reports/P5d.md` |
+| P5f | constrained LLM tutor (opt-in, off by default) | `phase-5/tutor` | built, in no build (flag off); cloud benchmark needs the owner's key | 2026-12-22 | `plan/reports/P5f.md` |
 | P6a | brand / store prep | – | not started | | |
 | CI-unstick | bot commits dispatch their own checks; bounded downloads; job timeouts (`plan/prompts/P-unstick-2026-10-28.md` A–C) | `ci/bot-and-fetch-hardening` / [PR #46](https://github.com/vansyson1308/learning-french-with-tracy/pull/46) | done (merged 65a4f28) | 2026-10-28 | PR #45 sat `action_required` (bot head); German ETL hung 2 h 49 min on a trickling Tatoeba download → `scripts/ci/fetch.sh` (abort < 50 kB/s for 120 s, 5 resuming retries, progress every 30 s), ETL source cache (actions/cache by URL + ETag/Last-Modified, no double download), timeout-minutes on every job; `workflow-hygiene.test.ts` |
 | Migr-v8 | legacy progress re-key (es-en / de-en surface keys → registry ids), approved by the coordinator 2026-10-28 | `fix/legacy-progress-rekey` / [PR #47](https://github.com/vansyson1308/learning-french-with-tracy/pull/47) | done (merged bfc21f1) | 2026-10-28 | persist v8: `rekeyRegistryCourses` re-keys wordStats + legacy srs of every non-French course whose target has an id registry (curated id, else reversible `<code>:legacy:` id; collisions merge; idempotent); `V8_REKEYED_TARGETS` must equal the shipped registries (a new registry — de in P3d(de) — needs its own numbered step); fixture `v3-rc3-es-de.json`; legacy review queue and Practice/Profile now read through the item id (an es-en word learned after P3a never came back for review; Profile counted 0 French words); RC3 upgrade shard seeds es-en/de-en progress and compares raw RC3 counts with the upgraded build |

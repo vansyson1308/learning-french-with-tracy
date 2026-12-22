@@ -1,30 +1,17 @@
 /**
- * Deterministic mock tutor (P9 §61): the ONLY provider tests may use —
- * CI never depends on a live paid call. Pure function of its input, no
- * network, no randomness. Production code never imports this module; it
- * exists so the seam's contract (structured feedback in, zero influence
- * on grading out) is exercisable in tests today and by a future
- * authenticated backend integration later.
+ * Deterministic mock of the AI help (P9 §61): no network, no randomness, never imported by production code. It exists so
+ * the contract (structured feedback in, no influence on grading out) can be used in tests without a paid call.
  */
-
-import type { TutorContext, TutorFeedback, TutorProvider } from "./provider";
+import type { TutorOutcome, TutorProvider, TutorTask } from "./provider";
 
 export class MockTutorProvider implements TutorProvider {
-  readonly id = "mock";
-  readonly available = true;
-
-  explain(context: TutorContext): Promise<TutorFeedback> {
-    const findings = context.deterministicFindings;
+  ask(task: TutorTask): Promise<TutorOutcome> {
     return Promise.resolve({
-      encouragement:
-        findings.length === 0
-          ? "Nice work — that does the job in French."
-          : "Good attempt — one thing would make it complete.",
-      explanations: findings.map((point) => ({ point })),
-      suggestions:
-        findings.length === 0
-          ? []
-          : [`Re-read the task and add: ${findings.join("; ")}.`],
+      ok: true,
+      feedback:
+        task.kind === "explain"
+          ? { kind: "explain", explanation: `${task.rule.title}: ${task.right[0] ?? ""}`, example: null }
+          : { kind: "hints", hints: task.missing.map((point) => ({ quote: "", hint: point })) },
     });
   }
 }

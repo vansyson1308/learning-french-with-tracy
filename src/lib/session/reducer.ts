@@ -8,8 +8,8 @@
  * controller, keyed off state transitions.
  */
 
-import { checkAnswer, productionWritingEvaluation, readingOnlyAnswer, type Answer } from "../grading";
-import { messagePoints } from "../writing/message-points";
+import { checkAnswer, isInteractionAnswer, isWrittenAnswer, productionWritingEvaluation, readingOnlyAnswer, type Answer } from "../grading";
+import { formShare, messagePoints } from "../writing/message-points";
 import type { Exercise } from "../types";
 
 import type { ExerciseStep, SessionKind, SessionStep } from "./types";
@@ -71,7 +71,8 @@ export type SessionAction =
   | { type: "skip"; declaredUnknown?: true }
   | { type: "matchComplete"; wrongAttempts: number }
   | { type: "teachContinue" }
-  | { type: "continue" }
+  /** `repair` (P5e): the sentence to write again before anything else; taken after a wrong answer only. */
+  | { type: "continue"; repair?: ExerciseStep }
   | { type: "undoCurrent" };
 
 export function emptySessionState(): SessionMachineState {
@@ -135,10 +136,13 @@ export function skipAllowed(kind: SessionKind, exerciseType: Exercise["type"]): 
   return kind === "placement" || DEVICE_DEPENDENT_TYPES.has(exerciseType);
 }
 
-function advance(state: SessionMachineState, requeueCurrent: boolean): SessionMachineState {
+/** P5e: after this many wrong tries at one repair the session goes on; the rule stays open and comes back another day. */
+export const REPAIR_TRIES = 3;
+
+function advance(state: SessionMachineState, requeueCurrent: boolean, next?: SessionStep): SessionMachineState {
   const step = state.queue[state.index];
-  const queue = requeueCurrent && step ? [...state.queue, step] : state.queue;
   const index = state.index + 1;
+  const queue = [...state.queue.slice(0, index), ...(next ? [next] : []), ...state.queue.slice(index), ...(requeueCurrent && step ? [step] : [])];
   return {
     ...state,
     queue,
@@ -149,14 +153,21 @@ function advance(state: SessionMachineState, requeueCurrent: boolean): SessionMa
   };
 }
 
+/** P5k: the share of an exam conversation's scored turns answered at the first try; null when the run gives no evidence. */
+function turnCredit(answer: Answer): number | null {
+  if (!isInteractionAnswer(answer) || answer.technicallyIncomplete || answer.scoredTurns === 0) return null;
+  return answer.matchedFirstTry / answer.scoredTurns;
+}
+
 /**
- * Rubric credit of an exam message answer (share of its points), or null when it is no evidence.
+ * Rubric credit of an exam message (or a form marked per field, P5k) as a share of its points, or null when it is no evidence.
  * Scored per slot on the production view (P4b): a slot realized only through the reading notation earns nothing.
  */
 function writingCredit(step: ExerciseStep, answer: Answer, courseId: string | undefined): number | null {
   if (!step.writingPoints || !courseId || (step.exercise.type !== "guidedWriting" && step.exercise.type !== "simpleForm")) return null;
   const evaluation = productionWritingEvaluation(step.exercise, answer, courseId);
-  const points = evaluation ? messagePoints(evaluation, step.writingPoints) : null;
+  if (evaluation && "fieldSlotIds" in step.writingPoints) return formShare(evaluation, step.writingPoints);
+  const points = evaluation && "pointSlotIds" in step.writingPoints ? messagePoints(evaluation, step.writingPoints, isWrittenAnswer(answer) && answer.kind === "text" ? answer.text : undefined) : null;
   return points === null ? null : points.points / points.maxPoints;
 }
 
@@ -187,6 +198,10 @@ export function sessionReducer(
       if (!step || step.type !== "exercise" || state.status !== "idle") return state;
       const correct = checkAnswer(step.exercise, state.answer, state.courseId);
       const attempt = state.attempts[step.stepId] ?? 0;
+      // P5e: a repair is not in the plan: no first result, no progress, no mistake.
+      if (step.rule?.kind === "repair") {
+        return { ...state, status: correct ? "correct" : "wrong", attempts: { ...state.attempts, [step.stepId]: attempt + 1 } };
+      }
       // P4b: a reading-notation answer (kana / pinyin for a target-script key)
       // is accepted as practice but yields no first-attempt evidence.
       const readingOnly = correct && readingOnlyAnswer(step.exercise, state.answer, state.courseId);
@@ -194,7 +209,7 @@ export function sessionReducer(
         attempt === 0 && !readingOnly
           ? { ...state.firstResults, [step.stepId]: correct }
           : state.firstResults;
-      const credit = attempt === 0 && !readingOnly && step.writingPoints ? writingCredit(step, state.answer, state.courseId) : null;
+      const credit = attempt > 0 || readingOnly ? null : step.writingPoints ? writingCredit(step, state.answer, state.courseId) : step.pointsPerTurn ? turnCredit(state.answer) : null;
       return {
         ...state,
         ...(credit !== null ? { firstCredits: { ...(state.firstCredits ?? {}), [step.stepId]: credit } } : {}),
@@ -275,13 +290,17 @@ export function sessionReducer(
     case "continue": {
       const step = currentStep(state);
       if (!step || step.type !== "exercise" || state.status === "idle") return state;
+      if (step.rule?.kind === "repair") {
+        const again = state.status === "wrong" && (state.attempts[step.stepId] ?? 0) < REPAIR_TRIES;
+        return advance(state, false, again ? step : undefined);
+      }
       const requeue = state.status === "wrong" && state.retryPolicy !== "none";
       // Without a retry, a wrong step is still DONE — progress must reach 1.
       const completedCount =
         state.status === "wrong" && !requeue
           ? state.completedCount + 1
           : state.completedCount;
-      return advance({ ...state, completedCount }, requeue);
+      return advance({ ...state, completedCount }, requeue, requeue ? action.repair : undefined);
     }
 
     case "undoCurrent": {

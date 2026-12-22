@@ -40,6 +40,8 @@ export type CourseCapabilities = {
   exam?: boolean;
   /** P5b: graded stories ("Đọc & nghe"); absent = none. */
   stories?: boolean;
+  /** P5g: the ear lab, for a course whose language has enough clips of at least one contrast; absent = none. */
+  ear?: boolean;
 };
 
 export type CourseArtifactPaths = {
@@ -49,9 +51,14 @@ export type CourseArtifactPaths = {
   dailyWords?: string;
   /** P5h: words the learner already has through Hán-Việt or English (Vietnamese courses only: the notes are Vietnamese). */
   bridge?: string;
+  /** P5e: the grammar rules learners break, with their detectors (per native language). */
+  grammar?: string;
   /** P5b: graded stories (per native language) + their sentence-audio module. */
   stories?: string;
   storyAssets?: string;
+  /** P5g: the ear lab's contrasts (Vietnamese courses only) + their clip module. */
+  ear?: string;
+  earAssets?: string;
   ids?: string;
   lexiconIndex?: string;
   lexiconFallback?: string;

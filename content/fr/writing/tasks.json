@@ -2634,6 +2634,2910 @@
    "scoredEligibility": true,
    "reserved": true,
    "sourceRef": "original-project"
+  },
+  {
+   "id": "fr.write.delf_a_fiche",
+   "taskFamily": "simple_form",
+   "mode": "guided",
+   "instruction": {
+    "vi": "Exercice 1 — Bạn muốn học bơi ở bể bơi thành phố và phải điền phiếu đăng ký. Bạn là phụ nữ Việt Nam, làm y tá ở Lyon. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả: ứng dụng so từng chữ, còn giám khảo thật bỏ qua lỗi chính tả nếu vẫn đọc ra từ đó.",
+    "en": "Exercise 1 — You want to take swimming lessons at the city pool and must fill in the registration form. You are a Vietnamese woman, and you work as a nurse in Lyon. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter, while a real examiner forgives a slip if the word still sounds right."
+   },
+   "cueFacts": [
+    {
+     "label": {
+      "vi": "Họ",
+      "en": "Surname"
+     },
+     "value": "NGUYEN"
+    },
+    {
+     "label": {
+      "vi": "Tên",
+      "en": "First name"
+     },
+     "value": "Mai"
+    },
+    {
+     "label": {
+      "vi": "Ngày sinh",
+      "en": "Born on"
+     },
+     "value": "14/03/1992"
+    },
+    {
+     "label": {
+      "vi": "Địa chỉ",
+      "en": "Address"
+     },
+     "value": "25 rue Pasteur, 69007 Lyon"
+    },
+    {
+     "label": {
+      "vi": "Điện thoại",
+      "en": "Phone"
+     },
+     "value": "06 39 98 14 25"
+    },
+    {
+     "label": {
+      "vi": "Email",
+      "en": "Email"
+     },
+     "value": "mai.nguyen@exemple.fr"
+    }
+   ],
+   "formFields": [
+    {
+     "id": "nom",
+     "label": "Nom",
+     "slotId": "nom"
+    },
+    {
+     "id": "prenom",
+     "label": "Prénom",
+     "slotId": "prenom"
+    },
+    {
+     "id": "naissance",
+     "label": "Date de naissance",
+     "slotId": "naissance"
+    },
+    {
+     "id": "nationalite",
+     "label": "Nationalité",
+     "slotId": "nationalite"
+    },
+    {
+     "id": "profession",
+     "label": "Profession",
+     "slotId": "profession"
+    },
+    {
+     "id": "adresse",
+     "label": "Adresse (numéro et rue)",
+     "slotId": "adresse"
+    },
+    {
+     "id": "code",
+     "label": "Code postal",
+     "slotId": "code"
+    },
+    {
+     "id": "ville",
+     "label": "Ville",
+     "slotId": "ville"
+    },
+    {
+     "id": "telephone",
+     "label": "Téléphone",
+     "slotId": "telephone"
+    },
+    {
+     "id": "courriel",
+     "label": "Courriel",
+     "slotId": "courriel"
+    }
+   ],
+   "rubric": {
+    "requiredSlots": [
+     {
+      "id": "nom",
+      "description": {
+       "vi": "họ của bạn",
+       "en": "the surname"
+      },
+      "variants": [
+       "Nguyen",
+       "N'Guyen"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "prenom",
+      "description": {
+       "vi": "tên của bạn",
+       "en": "the first name"
+      },
+      "variants": [
+       "Mai"
+      ],
+      "cueProvided": true,
+      "refused": [
+       "Nguyen Mai",
+       "Mai Nguyen"
+      ]
+     },
+     {
+      "id": "naissance",
+      "description": {
+       "vi": "ngày sinh",
+       "en": "the date of birth"
+      },
+      "variants": [
+       "14/03/1992",
+       "14 mars 1992",
+       "14/03/92",
+       "14-03-1992",
+       "14/3/1992",
+       "14-03-92",
+       "14/3/92",
+       "14 mars 92",
+       "14 mar 1992",
+       "14 / 03 / 1992"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "nationalite",
+      "description": {
+       "vi": "quốc tịch",
+       "en": "the nationality"
+      },
+      "variants": [
+       "vietnamienne",
+       "vietnamien",
+       "vietnamiene",
+       "vietnamyenne",
+       "viet-namienne",
+       "viet-namien",
+       "vietnammienne",
+       "vietnammien"
+      ],
+      "cueProvided": false
+     },
+     {
+      "id": "profession",
+      "description": {
+       "vi": "nghề nghiệp",
+       "en": "the job"
+      },
+      "variants": [
+       "infirmière",
+       "infirmier",
+       "infermière",
+       "infermier",
+       "infirmiaire",
+       "infirmère",
+       "infermère",
+       "enfermière",
+       "enfermier"
+      ],
+      "cueProvided": false
+     },
+     {
+      "id": "adresse",
+      "description": {
+       "vi": "số nhà và tên đường",
+       "en": "the house number and street"
+      },
+      "variants": [
+       "25 rue Pasteur",
+       "25 r Pasteur"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "code",
+      "description": {
+       "vi": "mã bưu chính",
+       "en": "the postcode"
+      },
+      "variants": [
+       "69007",
+       "69 007"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "ville",
+      "description": {
+       "vi": "thành phố",
+       "en": "the city"
+      },
+      "variants": [
+       "Lyon"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "telephone",
+      "description": {
+       "vi": "số điện thoại",
+       "en": "the phone number"
+      },
+      "variants": [
+       "06 39 98 14 25",
+       "0639981425",
+       "06/39/98/14/25",
+       "06 39981425",
+       "+33639981425",
+       "+33 6 39 98 14 25",
+       "0033 6 39 98 14 25",
+       "+33 (0)6 39 98 14 25",
+       "0033639981425"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "courriel",
+      "description": {
+       "vi": "địa chỉ email",
+       "en": "the email address"
+      },
+      "variants": [
+       "mai.nguyen@exemple.fr"
+      ],
+      "cueProvided": true
+     }
+    ],
+    "minTokens": 10,
+    "maxTokens": 60
+   },
+   "modelAnswers": [
+    "Nguyen | Mai | 14/03/1992 | vietnamienne | infirmière | 25 rue Pasteur | 69007 | Lyon | 06 39 98 14 25 | mai.nguyen@exemple.fr"
+   ],
+   "objectiveRefs": [
+    "fr.obj.writing.form_filling"
+   ],
+   "lexemeRefs": [
+    "fr:w:rue"
+   ],
+   "scoredEligibility": true,
+   "reserved": true,
+   "sourceRef": "original-project"
+  },
+  {
+   "id": "fr.write.delf_b_fiche",
+   "taskFamily": "simple_form",
+   "mode": "guided",
+   "instruction": {
+    "vi": "Exercice 1 — Bạn đăng ký một lớp học nấu món Pháp và phải điền phiếu. Bạn là nam giới người Việt Nam, làm giáo viên ở Nantes, và muốn học vào thứ Bảy. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả: ứng dụng so từng chữ, còn giám khảo thật bỏ qua lỗi chính tả nếu vẫn đọc ra từ đó.",
+    "en": "Exercise 1 — You are signing up for a French cooking class and must fill in the form. You are a Vietnamese man, you work as a teacher in Nantes, and you want the class on Saturdays. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter, while a real examiner forgives a slip if the word still sounds right."
+   },
+   "cueFacts": [
+    {
+     "label": {
+      "vi": "Họ",
+      "en": "Surname"
+     },
+     "value": "PHAM"
+    },
+    {
+     "label": {
+      "vi": "Tên",
+      "en": "First name"
+     },
+     "value": "Duc"
+    },
+    {
+     "label": {
+      "vi": "Tuổi",
+      "en": "Age"
+     },
+     "value": "35"
+    },
+    {
+     "label": {
+      "vi": "Địa chỉ",
+      "en": "Address"
+     },
+     "value": "8 avenue Mozart, 44000 Nantes"
+    },
+    {
+     "label": {
+      "vi": "Điện thoại",
+      "en": "Phone"
+     },
+     "value": "06 39 98 52 70"
+    },
+    {
+     "label": {
+      "vi": "Email",
+      "en": "Email"
+     },
+     "value": "duc.pham@exemple.fr"
+    }
+   ],
+   "formFields": [
+    {
+     "id": "nom",
+     "label": "Nom",
+     "slotId": "nom"
+    },
+    {
+     "id": "prenom",
+     "label": "Prénom",
+     "slotId": "prenom"
+    },
+    {
+     "id": "age",
+     "label": "Âge",
+     "slotId": "age"
+    },
+    {
+     "id": "nationalite",
+     "label": "Nationalité",
+     "slotId": "nationalite"
+    },
+    {
+     "id": "profession",
+     "label": "Profession",
+     "slotId": "profession"
+    },
+    {
+     "id": "adresse",
+     "label": "Adresse (numéro et rue)",
+     "slotId": "adresse"
+    },
+    {
+     "id": "ville",
+     "label": "Code postal et ville",
+     "slotId": "ville"
+    },
+    {
+     "id": "telephone",
+     "label": "Téléphone",
+     "slotId": "telephone"
+    },
+    {
+     "id": "courriel",
+     "label": "Courriel",
+     "slotId": "courriel"
+    },
+    {
+     "id": "jour",
+     "label": "Jour du cours",
+     "slotId": "jour"
+    }
+   ],
+   "rubric": {
+    "requiredSlots": [
+     {
+      "id": "nom",
+      "description": {
+       "vi": "họ của bạn",
+       "en": "the surname"
+      },
+      "variants": [
+       "Pham"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "prenom",
+      "description": {
+       "vi": "tên của bạn",
+       "en": "the first name"
+      },
+      "variants": [
+       "Duc"
+      ],
+      "cueProvided": true,
+      "refused": [
+       "Pham Duc",
+       "Duc Pham"
+      ]
+     },
+     {
+      "id": "age",
+      "description": {
+       "vi": "tuổi",
+       "en": "the age"
+      },
+      "variants": [
+       "35",
+       "35ans"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "nationalite",
+      "description": {
+       "vi": "quốc tịch",
+       "en": "the nationality"
+      },
+      "variants": [
+       "vietnamienne",
+       "vietnamien",
+       "vietnamiene",
+       "vietnamyenne",
+       "viet-namienne",
+       "viet-namien",
+       "vietnammienne",
+       "vietnammien"
+      ],
+      "cueProvided": false
+     },
+     {
+      "id": "profession",
+      "description": {
+       "vi": "nghề nghiệp",
+       "en": "the job"
+      },
+      "variants": [
+       "professeur",
+       "professeure",
+       "prof",
+       "enseignant",
+       "enseignante",
+       "instituteur",
+       "institutrice",
+       "maître d'école",
+       "maître",
+       "proffesseur",
+       "profeseur",
+       "proffeseur"
+      ],
+      "cueProvided": false
+     },
+     {
+      "id": "adresse",
+      "description": {
+       "vi": "số nhà và tên đường",
+       "en": "the house number and street"
+      },
+      "variants": [
+       "8 avenue Mozart",
+       "8 av Mozart",
+       "8 ave Mozart"
+      ],
+      "cueProvided": true,
+      "refused": [
+       "18 avenue Mozart",
+       "18 av Mozart",
+       "18 ave Mozart",
+       "28 avenue Mozart",
+       "28 av Mozart",
+       "28 ave Mozart",
+       "38 avenue Mozart",
+       "38 av Mozart",
+       "38 ave Mozart",
+       "48 avenue Mozart",
+       "48 av Mozart",
+       "48 ave Mozart",
+       "58 avenue Mozart",
+       "58 av Mozart",
+       "58 ave Mozart",
+       "68 avenue Mozart",
+       "68 av Mozart",
+       "68 ave Mozart",
+       "78 avenue Mozart",
+       "78 av Mozart",
+       "78 ave Mozart",
+       "88 avenue Mozart",
+       "88 av Mozart",
+       "88 ave Mozart",
+       "98 avenue Mozart",
+       "98 av Mozart",
+       "98 ave Mozart"
+      ]
+     },
+     {
+      "id": "ville",
+      "description": {
+       "vi": "mã bưu chính và thành phố",
+       "en": "the postcode and city"
+      },
+      "variants": [
+       "44000 Nantes",
+       "Nantes 44000",
+       "44 000 Nantes"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "telephone",
+      "description": {
+       "vi": "số điện thoại",
+       "en": "the phone number"
+      },
+      "variants": [
+       "06 39 98 52 70",
+       "0639985270",
+       "06/39/98/52/70",
+       "06 39985270",
+       "+33639985270",
+       "+33 6 39 98 52 70",
+       "0033 6 39 98 52 70",
+       "+33 (0)6 39 98 52 70",
+       "0033639985270"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "courriel",
+      "description": {
+       "vi": "địa chỉ email",
+       "en": "the email address"
+      },
+      "variants": [
+       "duc.pham@exemple.fr"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "jour",
+      "description": {
+       "vi": "ngày học đã chọn",
+       "en": "the chosen day"
+      },
+      "variants": [
+       "samedi",
+       "samedis",
+       "samdi",
+       "sammedi"
+      ],
+      "cueProvided": false,
+      "refused": [
+       "sauf samedi",
+       "avant samedi",
+       "après samedi",
+       "pas samedi",
+       "samedi ou",
+       "ou samedi",
+       "samedi et lundi",
+       "lundi et samedi",
+       "samedi lundi",
+       "lundi samedi",
+       "samedi et mardi",
+       "mardi et samedi",
+       "samedi mardi",
+       "mardi samedi",
+       "samedi et mercredi",
+       "mercredi et samedi",
+       "samedi mercredi",
+       "mercredi samedi",
+       "samedi et jeudi",
+       "jeudi et samedi",
+       "samedi jeudi",
+       "jeudi samedi",
+       "samedi et vendredi",
+       "vendredi et samedi",
+       "samedi vendredi",
+       "vendredi samedi",
+       "samedi et dimanche",
+       "dimanche et samedi",
+       "samedi dimanche",
+       "dimanche samedi"
+      ]
+     }
+    ],
+    "minTokens": 10,
+    "maxTokens": 60
+   },
+   "modelAnswers": [
+    "Pham | Duc | 35 ans | vietnamien | professeur | 8 avenue Mozart | 44000 Nantes | 06 39 98 52 70 | duc.pham@exemple.fr | samedi"
+   ],
+   "objectiveRefs": [
+    "fr.obj.writing.form_filling"
+   ],
+   "lexemeRefs": [
+    "fr:w:samedi"
+   ],
+   "scoredEligibility": true,
+   "reserved": true,
+   "sourceRef": "original-project"
+  },
+  {
+   "id": "fr.write.delf_a_message",
+   "taskFamily": "short_message",
+   "mode": "guided",
+   "instruction": {
+    "vi": "Exercice 2 — Bạn vừa chuyển đến nhà mới. Hãy viết cho một người bạn Pháp là Camille: nói rằng bạn có nhà mới, tả ngôi nhà, và mời Camille đến ăn tối. Có lời chào và lời chào kết. Viết ít nhất 40 từ; dưới 20 từ thì được 0 điểm, như trong kỳ thi thật. Ứng dụng chỉ tìm xem bạn đã nói đủ các ý chưa; nó không biết câu viết đúng hay sai.",
+    "en": "Exercise 2 — You have just moved. Write to your French friend Camille: say that you have a new home, describe it, and invite Camille to dinner. Start with a greeting and end with a closing. Write at least 40 words; fewer than 20 words earn 0 points, as in the real exam. The app only looks for these points; it cannot tell whether your French is correct."
+   },
+   "rubric": {
+    "requiredSlots": [
+     {
+      "id": "greeting",
+      "description": {
+       "vi": "lời chào",
+       "en": "a greeting"
+      },
+      "variants": [
+       "bonjour",
+       "bonsoir",
+       "salut",
+       "coucou",
+       "cher",
+       "chère",
+       "hello",
+       "chers",
+       "chères"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "home",
+      "description": {
+       "vi": "tin bạn có nhà mới",
+       "en": "the news of your new home"
+      },
+      "variants": [
+       "j'ai déménagé",
+       "nous avons déménagé",
+       "on a déménagé",
+       "je viens de déménager",
+       "nous venons de déménager",
+       "on vient de déménager",
+       "je déménage",
+       "nous déménageons",
+       "j'ai emménagé",
+       "nous avons emménagé",
+       "on a emménagé",
+       "je viens d'emménager",
+       "nous venons d'emménager",
+       "j'emménage",
+       "nous emménageons",
+       "j'habite maintenant",
+       "maintenant j'habite",
+       "j'habite dans un",
+       "j'habite dans une",
+       "nous habitons dans",
+       "on habite dans",
+       "je vis dans",
+       "nous vivons dans",
+       "on vit dans",
+       "je vis maintenant",
+       "maintenant je vis",
+       "nouveau chez moi",
+       "changé d'adresse",
+       "nouveau quartier",
+       "nouvelle adresse",
+       "nouvelle chambre"
+      ],
+      "cueProvided": false,
+      "repeatable": true,
+      "sentences": [
+       {
+        "all": [
+         [
+          "j'ai pris",
+          "nous avons pris",
+          "on a pris",
+          "j'ai reçu",
+          "j'ai les clés"
+         ],
+         [
+          "chambre en ville",
+          "appartement",
+          "apartement",
+          "appart",
+          "maison",
+          "studio",
+          "logement",
+          "immeuble",
+          "villa",
+          "chalet",
+          "duplex",
+          "colocation",
+          "chez moi"
+         ]
+        ],
+        "none": [
+         "je cherche",
+         "nous cherchons",
+         "on cherche",
+         "tu habites",
+         "vous habitez",
+         "je voudrais",
+         "j'aimerais",
+         "pour la maison",
+         "pour l'appartement",
+         "à la maison"
+        ]
+       },
+       {
+        "all": [
+         [
+          "nouveau",
+          "nouvel",
+          "nouvelle",
+          "neuf",
+          "neuve"
+         ],
+         [
+          "chambre en ville",
+          "appartement",
+          "apartement",
+          "appart",
+          "maison",
+          "studio",
+          "logement",
+          "immeuble",
+          "villa",
+          "chalet",
+          "duplex",
+          "colocation",
+          "chez moi"
+         ]
+        ],
+        "none": [
+         "je cherche",
+         "nous cherchons",
+         "on cherche",
+         "tu habites",
+         "vous habitez",
+         "je voudrais",
+         "j'aimerais",
+         "pour la maison",
+         "pour l'appartement",
+         "à la maison",
+         "ma sœur a un",
+         "ma sœur a une",
+         "ma sœur a son",
+         "mon frère a un",
+         "mon frère a une",
+         "mon frère a son",
+         "mon ami a un",
+         "mon ami a une",
+         "mon ami a son",
+         "mon amie a un",
+         "mon amie a une",
+         "mon amie a son",
+         "mon cousin a un",
+         "mon cousin a une",
+         "mon cousin a son",
+         "ma cousine a un",
+         "ma cousine a une",
+         "ma cousine a son",
+         "ma mère a un",
+         "ma mère a une",
+         "ma mère a son",
+         "mon père a un",
+         "mon père a une",
+         "mon père a son",
+         "mon fils a un",
+         "mon fils a une",
+         "mon fils a son",
+         "ma fille a un",
+         "ma fille a une",
+         "ma fille a son",
+         "mon voisin a un",
+         "mon voisin a une",
+         "mon voisin a son",
+         "ma voisine a un",
+         "ma voisine a une",
+         "ma voisine a son",
+         "mon collègue a un",
+         "mon collègue a une",
+         "mon collègue a son",
+         "ma collègue a un",
+         "ma collègue a une",
+         "ma collègue a son",
+         "mes parents ont",
+         "mes amis ont",
+         "il a un",
+         "il a une",
+         "elle a un",
+         "elle a une",
+         "ils ont",
+         "elles ont",
+         "tu as un",
+         "tu as une"
+        ]
+       },
+       {
+        "all": [
+         [
+          "acheté",
+          "acheter",
+          "trouvé",
+          "de trouver",
+          "loué",
+          "je loue",
+          "nous louons",
+          "on loue",
+          "de louer",
+          "changé",
+          "changer",
+          "enfin",
+          "déménagé",
+          "emménagé",
+          "déménager",
+          "emménager",
+          "suis dans",
+          "sommes dans",
+          "est dans",
+          "j'ai un",
+          "j'ai une",
+          "j'ai maintenant",
+          "j'ai mon",
+          "nous avons un",
+          "nous avons une",
+          "on a un",
+          "on a une"
+         ],
+         [
+          "chambre en ville",
+          "appartement",
+          "apartement",
+          "appart",
+          "maison",
+          "studio",
+          "logement",
+          "immeuble",
+          "villa",
+          "chalet",
+          "duplex",
+          "colocation",
+          "chez moi"
+         ]
+        ],
+        "none": [
+         "je cherche",
+         "nous cherchons",
+         "on cherche",
+         "tu habites",
+         "vous habitez",
+         "je voudrais",
+         "j'aimerais",
+         "pour la maison",
+         "pour l'appartement",
+         "à la maison"
+        ]
+       },
+       {
+        "all": [
+         [
+          "j'habite",
+          "nous habitons",
+          "on habite",
+          "je vis",
+          "nous vivons",
+          "on vit"
+         ],
+         [
+          "maintenant",
+          "depuis hier",
+          "depuis une semaine",
+          "depuis un mois",
+          "depuis peu",
+          "depuis 2",
+          "depuis le",
+          "depuis lundi",
+          "depuis mardi",
+          "depuis mercredi",
+          "depuis jeudi",
+          "depuis vendredi",
+          "depuis samedi",
+          "depuis dimanche"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "id": "describe",
+      "description": {
+       "vi": "một câu tả ngôi nhà",
+       "en": "something that describes it"
+      },
+      "variants": [
+       "deux chambres",
+       "trois chambres",
+       "quatre chambres",
+       "deux pièces",
+       "trois pièces",
+       "quatre pièces",
+       "grand jardin",
+       "petit jardin",
+       "grand balcon",
+       "petit balcon",
+       "près de",
+       "près du",
+       "à côté de",
+       "à côté du",
+       "au centre"
+      ],
+      "cueProvided": false,
+      "repeatable": true,
+      "sentences": [
+       {
+        "all": [
+         [
+          "il y a",
+          "y a",
+          "il n'y a pas",
+          "il a",
+          "elle a",
+          "on a",
+          "j'ai",
+          "nous avons",
+          "nous n'avons pas",
+          "je n'ai pas",
+          "est",
+          "sont",
+          "avec",
+          "maison a",
+          "appartement a",
+          "studio a",
+          "immeuble a",
+          "logement a",
+          "donne sur",
+          "avons"
+         ],
+         [
+          "chambre",
+          "chambres",
+          "cuisine",
+          "salon",
+          "séjour",
+          "salle",
+          "salles",
+          "balcon",
+          "balcons",
+          "jardin",
+          "terrasse",
+          "garage",
+          "étage",
+          "étages",
+          "pièce",
+          "pièces",
+          "fenêtre",
+          "fenêtres",
+          "quartier",
+          "rue",
+          "vue",
+          "ascenseur",
+          "cave",
+          "parking",
+          "piscine",
+          "bureau",
+          "meubles",
+          "toilettes",
+          "douche",
+          "voisins",
+          "mètres carrés",
+          "m2",
+          "cour",
+          "toit",
+          "porte",
+          "lumière",
+          "espace",
+          "beaucoup de place",
+          "mur",
+          "murs",
+          "sol",
+          "lit",
+          "lits",
+          "canapé",
+          "frigo",
+          "machine à laver",
+          "wifi",
+          "wi-fi",
+          "entrée",
+          "couloir",
+          "placard",
+          "placards",
+          "chauffage"
+         ]
+        ],
+        "none": [
+         "au lit",
+         "cuisine vietnamienne",
+         "cuisine française",
+         "la cuisine pour",
+         "fait la cuisine",
+         "faire la cuisine",
+         "je cuisine",
+         "est-ce que",
+         "mon frère",
+         "ma sœur",
+         "mon mari",
+         "ma femme",
+         "mon fils",
+         "ma fille",
+         "mon ami",
+         "mon amie",
+         "mon chat",
+         "mon chien"
+        ]
+       },
+       {
+        "all": [
+         [
+          "il y a",
+          "on voit",
+          "je vois",
+          "nous voyons"
+         ],
+         [
+          "parc",
+          "école",
+          "écoles",
+          "magasin",
+          "magasins",
+          "supermarché",
+          "boulangerie",
+          "arbre",
+          "arbres",
+          "fleurs",
+          "lac",
+          "métro",
+          "gare",
+          "plage",
+          "mer",
+          "forêt",
+          "rivière",
+          "restaurants",
+          "cafés",
+          "tram"
+         ],
+         [
+          "devant",
+          "derrière",
+          "à côté",
+          "près",
+          "en face",
+          "autour",
+          "dans la rue",
+          "dans le quartier",
+          "de la fenêtre",
+          "du balcon"
+         ]
+        ]
+       },
+       {
+        "all": [
+         [
+          "chambre en ville",
+          "appartement",
+          "apartement",
+          "appart",
+          "maison",
+          "studio",
+          "logement",
+          "immeuble",
+          "villa",
+          "chalet",
+          "duplex",
+          "colocation",
+          "chez moi"
+         ],
+         [
+          "grand",
+          "grande",
+          "petit",
+          "petite",
+          "beau",
+          "bel",
+          "belle",
+          "joli",
+          "jolie",
+          "calme",
+          "tranquille",
+          "clair",
+          "claire",
+          "moderne",
+          "vieux",
+          "vieille",
+          "vieil",
+          "ancien",
+          "ancienne",
+          "confortable",
+          "lumineux",
+          "lumineuse",
+          "propre",
+          "cher",
+          "chère",
+          "spacieux",
+          "spacieuse",
+          "agréable",
+          "magnifique",
+          "ensoleillé",
+          "ensoleillée",
+          "meublé",
+          "meublée",
+          "bruyant",
+          "bruyante",
+          "pratique",
+          "blanc",
+          "blanche",
+          "bleu",
+          "bleue",
+          "jaune",
+          "vert",
+          "verte",
+          "rouge",
+          "mignon",
+          "mignonne",
+          "neuf",
+          "neuve",
+          "simple",
+          "sombre",
+          "froid",
+          "froide",
+          "chaud",
+          "chaude",
+          "carrés",
+          "dans le centre",
+          "dans la rue",
+          "au nord",
+          "au sud",
+          "près",
+          "à côté",
+          "au centre",
+          "centre-ville",
+          "loin",
+          "en face",
+          "au premier",
+          "au rez-de-chaussée",
+          "au bord",
+          "minutes de",
+          "minutes du",
+          "minutes à pied",
+          "super",
+          "génial",
+          "géniale",
+          "parfait",
+          "parfaite",
+          "sympa",
+          "idéal",
+          "idéale",
+          "comme un rêve"
+         ]
+        ]
+       },
+       {
+        "all": [
+         [
+          "il est",
+          "elle est",
+          "c'est",
+          "il n'est pas",
+          "elle n'est pas",
+          "ce n'est pas",
+          "ils sont",
+          "elles sont",
+          "il fait"
+         ],
+         [
+          "grand",
+          "grande",
+          "petit",
+          "petite",
+          "beau",
+          "bel",
+          "belle",
+          "joli",
+          "jolie",
+          "calme",
+          "tranquille",
+          "clair",
+          "claire",
+          "moderne",
+          "vieux",
+          "vieille",
+          "vieil",
+          "ancien",
+          "ancienne",
+          "confortable",
+          "lumineux",
+          "lumineuse",
+          "propre",
+          "cher",
+          "chère",
+          "spacieux",
+          "spacieuse",
+          "agréable",
+          "magnifique",
+          "ensoleillé",
+          "ensoleillée",
+          "meublé",
+          "meublée",
+          "bruyant",
+          "bruyante",
+          "pratique",
+          "blanc",
+          "blanche",
+          "bleu",
+          "bleue",
+          "jaune",
+          "vert",
+          "verte",
+          "rouge",
+          "mignon",
+          "mignonne",
+          "neuf",
+          "neuve",
+          "simple",
+          "sombre",
+          "froid",
+          "froide",
+          "chaud",
+          "chaude",
+          "carrés",
+          "dans le centre",
+          "dans la rue",
+          "au nord",
+          "au sud",
+          "près",
+          "à côté",
+          "au centre",
+          "centre-ville",
+          "loin",
+          "en face",
+          "au premier",
+          "au rez-de-chaussée",
+          "au bord",
+          "minutes de",
+          "minutes du",
+          "minutes à pied",
+          "chambre",
+          "chambres",
+          "cuisine",
+          "salon",
+          "séjour",
+          "salle",
+          "salles",
+          "balcon",
+          "balcons",
+          "jardin",
+          "terrasse",
+          "garage",
+          "étage",
+          "étages",
+          "pièce",
+          "pièces",
+          "fenêtre",
+          "fenêtres",
+          "quartier",
+          "rue",
+          "vue",
+          "ascenseur",
+          "cave",
+          "parking",
+          "piscine",
+          "bureau",
+          "meubles",
+          "toilettes",
+          "douche",
+          "voisins",
+          "mètres carrés",
+          "m2",
+          "cour",
+          "toit",
+          "porte",
+          "lumière",
+          "espace",
+          "beaucoup de place",
+          "mur",
+          "murs",
+          "sol",
+          "lit",
+          "lits",
+          "canapé",
+          "frigo",
+          "machine à laver",
+          "wifi",
+          "wi-fi",
+          "entrée",
+          "couloir",
+          "placard",
+          "placards",
+          "chauffage"
+         ]
+        ],
+        "none": [
+         "au lit",
+         "cuisine vietnamienne",
+         "cuisine française",
+         "la cuisine pour",
+         "fait la cuisine",
+         "faire la cuisine",
+         "je cuisine",
+         "est-ce que",
+         "mon frère",
+         "ma sœur",
+         "mon mari",
+         "ma femme",
+         "mon fils",
+         "ma fille",
+         "mon ami",
+         "mon amie",
+         "mon chat",
+         "mon chien",
+         "il fait beau",
+         "il fait froid",
+         "il fait chaud",
+         "malade",
+         "au lit"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "invite",
+      "description": {
+       "vi": "lời mời ăn tối",
+       "en": "the invitation to dinner"
+      },
+      "variants": [
+       "viens chez moi",
+       "venir chez moi",
+       "venez chez moi",
+       "venez chez nous",
+       "viens chez nous",
+       "venir chez nous",
+       "viens à la maison",
+       "venir à la maison",
+       "venez à la maison",
+       "venir à mon appartement",
+       "venir dans mon",
+       "passe à la maison",
+       "passer à la maison",
+       "passe chez moi",
+       "passer chez moi",
+       "te recevoir",
+       "t'accueillir",
+       "t'inviter à dîner",
+       "t'inviter à manger",
+       "vous inviter à dîner",
+       "t'inviter chez",
+       "t'invite chez",
+       "t'invite à dîner",
+       "t'invite à manger",
+       "viens visiter mon",
+       "viens visiter ma",
+       "venir visiter mon",
+       "venir visiter ma",
+       "viens voir mon",
+       "viens voir ma",
+       "venir voir mon",
+       "venir voir ma"
+      ],
+      "cueProvided": false,
+      "repeatable": true,
+      "sentences": [
+       {
+        "all": [
+         [
+          "on"
+         ],
+         [
+          "dîner",
+          "dîne",
+          "dînes",
+          "dînons",
+          "dînez",
+          "manger",
+          "mange",
+          "mangeons",
+          "mangez",
+          "déjeuner",
+          "déjeune",
+          "déjeunons",
+          "souper",
+          "repas",
+          "fête",
+          "soirée",
+          "apéro",
+          "apéritif",
+          "crémaillère",
+          "boire un verre",
+          "prendre un verre",
+          "prendre un café",
+          "boire un café",
+          "boire un thé",
+          "barbecue",
+          "pizza",
+          "pizzas",
+          "phở",
+          "pho",
+          "nem",
+          "nems",
+          "raclette",
+          "crêpes",
+          "gâteau",
+          "un plat",
+          "spécialité",
+          "spécialités"
+         ],
+         [
+          "ensemble",
+          "chez moi",
+          "chez nous",
+          "avec toi",
+          "avec vous"
+         ]
+        ]
+       },
+       {
+        "all": [
+         [
+          "tu viens",
+          "viens tu",
+          "viens",
+          "venir",
+          "venez",
+          "vous venez",
+          "passer",
+          "passe",
+          "passez",
+          "tu veux",
+          "veux tu",
+          "vous voulez",
+          "voulez-vous",
+          "tu voudrais",
+          "tu aimerais",
+          "tu peux",
+          "peux-tu",
+          "vous pouvez",
+          "pouvez-vous",
+          "tu pourrais",
+          "avec toi",
+          "avec vous",
+          "pour toi",
+          "pour vous",
+          "t'attends",
+          "vous attends",
+          "libre",
+          "libres",
+          "disponible",
+          "disponibles",
+          "ça te va",
+          "ça vous va",
+          "d'accord pour",
+          "tu es là",
+          "t'invite",
+          "vous invite",
+          "invité",
+          "invitée",
+          "invités",
+          "ça te dit",
+          "dînons",
+          "mangeons",
+          "déjeunons"
+         ],
+         [
+          "dîner",
+          "dîne",
+          "dînes",
+          "dînons",
+          "dînez",
+          "manger",
+          "mange",
+          "mangeons",
+          "mangez",
+          "déjeuner",
+          "déjeune",
+          "déjeunons",
+          "souper",
+          "repas",
+          "fête",
+          "soirée",
+          "apéro",
+          "apéritif",
+          "crémaillère",
+          "boire un verre",
+          "prendre un verre",
+          "prendre un café",
+          "boire un café",
+          "boire un thé",
+          "barbecue",
+          "pizza",
+          "pizzas",
+          "phở",
+          "pho",
+          "nem",
+          "nems",
+          "raclette",
+          "crêpes",
+          "gâteau",
+          "un plat",
+          "spécialité",
+          "spécialités"
+         ],
+         [
+          "chez moi",
+          "chez nous",
+          "à la maison",
+          "avec moi",
+          "avec nous",
+          "ensemble",
+          "avec toi",
+          "avec vous",
+          "mon appartement",
+          "ma maison",
+          "notre maison",
+          "notre appartement",
+          "mon studio",
+          "lundi",
+          "mardi",
+          "mercredi",
+          "jeudi",
+          "vendredi",
+          "samedi",
+          "dimanche",
+          "ce soir",
+          "ce midi",
+          "demain",
+          "week-end",
+          "la semaine prochaine",
+          "aujourd'hui",
+          "heures",
+          "midi",
+          "le soir"
+         ]
+        ]
+       },
+       {
+        "all": [
+         [
+          "tu manges",
+          "tu dînes",
+          "vous mangez",
+          "vous dînez"
+         ],
+         [
+          "avec moi",
+          "avec nous",
+          "chez moi",
+          "chez nous"
+         ]
+        ]
+       },
+       {
+        "all": [
+         [
+          "tu viens",
+          "viens-tu",
+          "viens",
+          "venez",
+          "vous venez",
+          "viendras",
+          "viendrez",
+          "je t'invite",
+          "je vous invite",
+          "t'inviter",
+          "vous inviter",
+          "nous t'invitons",
+          "nous vous invitons",
+          "on t'invite",
+          "on vous invite",
+          "tu es invité",
+          "tu es invitée",
+          "vous êtes invités",
+          "je t'attends",
+          "je vous attends",
+          "on t'attend",
+          "nous t'attendons",
+          "ça te dit",
+          "ça vous dit",
+          "tu veux passer",
+          "veux-tu passer",
+          "tu peux passer",
+          "peux-tu passer",
+          "tu peux venir",
+          "vous pouvez venir",
+          "peux-tu venir",
+          "pouvez-vous venir",
+          "tu veux venir",
+          "veux-tu venir",
+          "vous voulez venir",
+          "voulez-vous venir",
+          "tu voudrais venir",
+          "voudrais-tu venir",
+          "tu pourrais venir",
+          "pourrais-tu venir"
+         ]
+        ],
+        "none": [
+         "je viens",
+         "je vais",
+         "je veux venir",
+         "tu viens de",
+         "tu viens du",
+         "tu viens d'",
+         "je viens de manger",
+         "je viens de dîner",
+         "viens au",
+         "viens aux",
+         "viens à la",
+         "viens à l'",
+         "venez au",
+         "venez aux",
+         "venez à la",
+         "venez à l'",
+         "venir au",
+         "venir aux",
+         "venir à la",
+         "venir à l'",
+         "viendras au",
+         "viendras aux",
+         "viendras à la",
+         "viendras à l'",
+         "viendrez au",
+         "viendrez aux",
+         "viendrez à la",
+         "viendrez à l'",
+         "invite au",
+         "invite aux",
+         "invite à la",
+         "invite à l'",
+         "inviter au",
+         "inviter aux",
+         "inviter à la",
+         "inviter à l'",
+         "passer au",
+         "passer aux",
+         "passer à la",
+         "passer à l'",
+         "invitons au",
+         "invitons aux",
+         "invitons à la",
+         "invitons à l'",
+         "attends au",
+         "attends aux",
+         "attends à la",
+         "attends à l'",
+         "avec moi au",
+         "avec moi aux",
+         "avec moi à la",
+         "avec moi à l'",
+         "avec nous au",
+         "avec nous aux",
+         "avec nous à la",
+         "avec nous à l'",
+         "samedi au",
+         "samedi aux",
+         "samedi à la",
+         "samedi à l'",
+         "dimanche au",
+         "dimanche aux",
+         "dimanche à la",
+         "dimanche à l'",
+         "demain au",
+         "demain aux",
+         "demain à la",
+         "demain à l'",
+         "vendredi au",
+         "vendredi aux",
+         "vendredi à la",
+         "vendredi à l'",
+         "ce soir au",
+         "ce soir aux",
+         "ce soir à la",
+         "ce soir à l'",
+         "cinéma",
+         "parc",
+         "piscine",
+         "café",
+         "restaurant",
+         "plage",
+         "marché",
+         "concert",
+         "musée",
+         "théâtre",
+         "stade",
+         "match",
+         "bibliothèque",
+         "montagne",
+         "magasin",
+         "magasins",
+         "école",
+         "en cours",
+         "en classe",
+         "en france",
+         "en ville",
+         "en vacances",
+         "en voyage",
+         "au vietnam",
+         "à paris",
+         "à hanoï",
+         "gare",
+         "bowling",
+         "zoo",
+         "foot",
+         "football",
+         "tennis",
+         "vélo",
+         "film",
+         "promenade",
+         "shopping"
+        ]
+       },
+       {
+        "all": [
+         [
+          "tu viens",
+          "viens-tu",
+          "viens",
+          "venez",
+          "vous venez",
+          "viendras",
+          "viendrez",
+          "je t'invite",
+          "je vous invite",
+          "t'inviter",
+          "vous inviter",
+          "nous t'invitons",
+          "nous vous invitons",
+          "on t'invite",
+          "on vous invite",
+          "tu es invité",
+          "tu es invitée",
+          "vous êtes invités",
+          "je t'attends",
+          "je vous attends",
+          "on t'attend",
+          "nous t'attendons",
+          "ça te dit",
+          "ça vous dit",
+          "tu veux passer",
+          "veux-tu passer",
+          "tu peux passer",
+          "peux-tu passer",
+          "tu peux venir",
+          "vous pouvez venir",
+          "peux-tu venir",
+          "pouvez-vous venir",
+          "tu veux venir",
+          "veux-tu venir",
+          "vous voulez venir",
+          "voulez-vous venir",
+          "tu voudrais venir",
+          "voudrais-tu venir",
+          "tu pourrais venir",
+          "pourrais-tu venir"
+         ],
+         [
+          "dîner",
+          "dîne",
+          "dînes",
+          "dînons",
+          "dînez",
+          "manger",
+          "mange",
+          "mangeons",
+          "mangez",
+          "déjeuner",
+          "déjeune",
+          "déjeunons",
+          "souper",
+          "repas",
+          "fête",
+          "soirée",
+          "apéro",
+          "apéritif",
+          "crémaillère",
+          "boire un verre",
+          "prendre un verre",
+          "prendre un café",
+          "boire un café",
+          "boire un thé",
+          "barbecue",
+          "pizza",
+          "pizzas",
+          "phở",
+          "pho",
+          "nem",
+          "nems",
+          "raclette",
+          "crêpes",
+          "gâteau",
+          "un plat",
+          "spécialité",
+          "spécialités",
+          "chambre en ville",
+          "appartement",
+          "apartement",
+          "appart",
+          "maison",
+          "studio",
+          "logement",
+          "immeuble",
+          "villa",
+          "chalet",
+          "duplex",
+          "colocation",
+          "chez moi",
+          "chez nous",
+          "rue",
+          "avenue",
+          "boulevard",
+          "adresse"
+         ]
+        ],
+        "none": [
+         "je viens",
+         "je vais",
+         "je veux venir",
+         "tu viens de",
+         "tu viens du",
+         "tu viens d'",
+         "je viens de manger",
+         "je viens de dîner"
+        ]
+       },
+       {
+        "all": [
+         [
+          "je fais",
+          "on fait",
+          "nous faisons",
+          "j'organise",
+          "nous organisons",
+          "on organise",
+          "je prépare",
+          "nous préparons",
+          "on prépare",
+          "il y a"
+         ],
+         [
+          "dîner",
+          "dîne",
+          "dînes",
+          "dînons",
+          "dînez",
+          "manger",
+          "mange",
+          "mangeons",
+          "mangez",
+          "déjeuner",
+          "déjeune",
+          "déjeunons",
+          "souper",
+          "repas",
+          "fête",
+          "soirée",
+          "apéro",
+          "apéritif",
+          "crémaillère",
+          "boire un verre",
+          "prendre un verre",
+          "prendre un café",
+          "boire un café",
+          "boire un thé",
+          "barbecue",
+          "pizza",
+          "pizzas",
+          "phở",
+          "pho",
+          "nem",
+          "nems",
+          "raclette",
+          "crêpes",
+          "gâteau",
+          "un plat",
+          "spécialité",
+          "spécialités"
+         ],
+         [
+          "lundi",
+          "mardi",
+          "mercredi",
+          "jeudi",
+          "vendredi",
+          "samedi",
+          "dimanche",
+          "ce soir",
+          "ce midi",
+          "demain",
+          "week-end",
+          "la semaine prochaine",
+          "aujourd'hui",
+          "heures",
+          "midi",
+          "le soir",
+          "chez moi",
+          "chez nous",
+          "à la maison",
+          "avec moi",
+          "avec nous",
+          "ensemble",
+          "avec toi",
+          "avec vous",
+          "mon appartement",
+          "ma maison",
+          "notre maison",
+          "notre appartement",
+          "mon studio"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "id": "closing",
+      "description": {
+       "vi": "lời chào kết",
+       "en": "a closing"
+      },
+      "variants": [
+       "à bientôt",
+       "à très bientôt",
+       "à plus",
+       "à plus tard",
+       "à tout à l'heure",
+       "à la semaine prochaine",
+       "à demain",
+       "à ce soir",
+       "bises",
+       "bise",
+       "grosses bises",
+       "bisous",
+       "gros bisous",
+       "je t'embrasse",
+       "je vous embrasse",
+       "amitiés",
+       "amicalement",
+       "cordialement",
+       "bien cordialement",
+       "bien à toi",
+       "bien à vous",
+       "au revoir",
+       "bonne journée",
+       "bonne soirée",
+       "bonne semaine",
+       "bon week-end",
+       "bon dimanche",
+       "bon après-midi",
+       "bonne nuit",
+       "bon courage",
+       "passe une bonne",
+       "merci d'avance",
+       "ton ami",
+       "ton amie",
+       "votre ami",
+       "votre amie",
+       "j'attends ta réponse",
+       "j'attends votre réponse",
+       "à très vite",
+       "à vite",
+       "salutations",
+       "on se voit bientôt",
+       "on se voit vite",
+       "te voir bientôt",
+       "te voir vite",
+       "te revoir bientôt",
+       "te lire bientôt",
+       "prends soin de toi",
+       "prenez soin de vous",
+       "porte-toi bien",
+       "mon amitié",
+       "biz",
+       "tchao",
+       "ciao ciao",
+       "à lundi",
+       "à mardi",
+       "à mercredi",
+       "à jeudi",
+       "à vendredi",
+       "à samedi",
+       "à dimanche"
+      ],
+      "cueProvided": false,
+      "repeatable": true,
+      "sentences": [
+       {
+        "all": [
+         [
+          "salut",
+          "ciao",
+          "je t'attends",
+          "on t'attend",
+          "a+"
+         ]
+        ],
+        "last": true
+       }
+      ]
+     }
+    ],
+    "minTokens": 40,
+    "maxTokens": 120,
+    "alsoKnown": [
+     "abord absence absent absente accord accueillir achat achete achetee acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien angine anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attend attendons attends autobus autre autres avion avril",
+     "baigne baigner bain balcon banh bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes boulangerie boulot bouteille bronze bronzer",
+     "cahier canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaud chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copier copine copines cote coucou couleur cour courir cours courses court cousin cousine couverts covid cremaillere cuisine cuisiner cuisines culture",
+     "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demande demander demenage demenagement demenager dernier derniere derriere desert desole desolee dessert dessin deteste deuxieme devant devoir devoirs diner dit dites divan docteur dois doit dommage dormir dors dort dos douche droit dur",
+     "ecole ecrire ecris ecrit eglise embrasse embrassons emmenage emmenager emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice exercices explique",
+     "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier fievre film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo froid fruits",
+     "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit grippe gros grosse grosses groupe guitare",
+     "ha hanoi hau haut heureuse heureux hier hiver ho hoi hopital horaire hue huit",
+     "ici idee ile iles immense immeuble instant interessant interessante invitation invite invitee inviter invites invitons italien",
+     "jamais janvier japonais jardin jardins jaune jean jeu jeudi jeune jeunes jeux joli jolie jolies jolis joue jouer jouet jouons journal juillet juin jumeaux jusqu jusque",
+     "kilometre kilometres",
+     "lac lampe langue laver lecon lecons legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locataire locaux logement loin lointain loisirs long loue louer louons lumiere lumineuse lumineux lundi lune lyon",
+     "magasins magnifique magnifiques maillot maintenant mal malade maman manque manquer manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais medecin medicament medicaments meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
+     "nage nageons nager nang natation nature neige nem nems neuve nez nha nice noir nom nombreux nord normal note notes nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
+     "occupe occupee ocean octobre oncle orange ordinateur ouest",
+     "page pages papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pends pense penser perdu personne personnes peu peur peut peux pharmacie pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
+     "quartier quelle quelles quelque quelques quitte",
+     "raconter randonnee rapide rate rater recette recevoir recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
+     "sable sac saigon saison salade sale salle salon sante sapa sauce sens sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soigne soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
+     "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete the tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tousse tout toute toutes toux trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
+     "universite",
+     "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers vomis voudrais voulez vrai vraiment vue",
+     "week weekend wifi",
+     "yeux",
+     "zoo"
+    ]
+   },
+   "modelAnswers": [
+    "Salut Camille ! Comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est petit mais très calme. Il y a une chambre, une cuisine et un beau balcon. Il est à côté du parc. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. À bientôt ! Mai",
+    "Chère Camille, je t'écris de ma nouvelle maison ! Elle est grande et elle a un jardin avec des fleurs. J'ai deux chambres et une grande cuisine. Est-ce que tu es libre dimanche ? Je t'invite à dîner à dix-neuf heures. J'habite au 12 rue du Port. Bises, Duc"
+   ],
+   "objectiveRefs": [
+    "fr.obj.writing.short_message"
+   ],
+   "lexemeRefs": [
+    "fr:w:salut",
+    "fr:w:aller",
+    "fr:w:avoir",
+    "fr:w:etre",
+    "fr:w:vouloir",
+    "fr:w:samedi",
+    "fr:w:soir",
+    "fr:w:faire",
+    "fr:w:maison",
+    "fr:w:dimanche",
+    "fr:w:heure",
+    "fr:w:habiter",
+    "fr:w:rue"
+   ],
+   "scoredEligibility": true,
+   "reserved": true,
+   "sourceRef": "original-project"
+  },
+  {
+   "id": "fr.write.delf_b_message",
+   "taskFamily": "short_message",
+   "mode": "guided",
+   "instruction": {
+    "vi": "Exercice 2 — Hôm nay bạn bị ốm. Hãy viết cho Julien, bạn cùng lớp tiếng Pháp: nói rằng bạn không đến lớp được, tả bạn thấy trong người thế nào, và hỏi bài tập về nhà. Có lời chào và lời chào kết. Viết ít nhất 40 từ; dưới 20 từ thì được 0 điểm, như trong kỳ thi thật. Ứng dụng chỉ tìm xem bạn đã nói đủ các ý chưa; nó không biết câu viết đúng hay sai.",
+    "en": "Exercise 2 — You are ill today. Write to Julien, who is in your French class: say that you cannot come to class, describe how you feel, and ask what the homework is. Start with a greeting and end with a closing. Write at least 40 words; fewer than 20 words earn 0 points, as in the real exam. The app only looks for these points; it cannot tell whether your French is correct."
+   },
+   "rubric": {
+    "requiredSlots": [
+     {
+      "id": "greeting",
+      "description": {
+       "vi": "lời chào",
+       "en": "a greeting"
+      },
+      "variants": [
+       "bonjour",
+       "bonsoir",
+       "salut",
+       "coucou",
+       "cher",
+       "chère",
+       "hello",
+       "chers",
+       "chères"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "absent",
+      "description": {
+       "vi": "tin bạn không đến lớp",
+       "en": "that you are not coming to class"
+      },
+      "variants": [
+       "je ne peux pas venir",
+       "je ne pourrai pas venir",
+       "je ne viens pas",
+       "je viens pas",
+       "je ne vais pas venir",
+       "je ne viendrai pas",
+       "je n'irai pas",
+       "je ne suis pas là",
+       "je ne serai pas là",
+       "je suis absent",
+       "je suis absente",
+       "je serai absent",
+       "je serai absente",
+       "je vais être absent",
+       "je vais être absente",
+       "je rate",
+       "je vais rater",
+       "je manque",
+       "je vais manquer",
+       "je reste à la maison",
+       "je reste chez moi",
+       "je dois rester",
+       "je vais rester",
+       "je suis resté",
+       "je suis restée",
+       "impossible de venir",
+       "impossible pour moi de venir",
+       "mon absence",
+       "pas de cours pour moi",
+       "pas de classe pour moi",
+       "pas d'école pour moi"
+      ],
+      "cueProvided": false,
+      "repeatable": true,
+      "sentences": [
+       {
+        "all": [
+         [
+          "ne",
+          "n'",
+          "pas"
+         ],
+         [
+          "je",
+          "moi",
+          "j'ai",
+          "impossible"
+         ],
+         [
+          "venir",
+          "viens",
+          "vais",
+          "aller",
+          "venu",
+          "venue",
+          "allé",
+          "allée",
+          "viendrai",
+          "irai",
+          "assister",
+          "participer",
+          "suivre",
+          "être",
+          "serai",
+          "suis"
+         ],
+         [
+          "cours",
+          "classe",
+          "école",
+          "leçon"
+         ]
+        ],
+        "none": [
+         "je ne sais pas",
+         "je ne comprends pas",
+         "tu ne",
+         "vous ne",
+         "pas bien",
+         "pas mal",
+         "ça ne va pas",
+         "pas en forme",
+         "pas de problème"
+        ],
+        "negated": true
+       },
+       {
+        "all": [
+         [
+          "ne",
+          "n'",
+          "pas"
+         ],
+         [
+          "je",
+          "moi",
+          "j'ai",
+          "impossible"
+         ],
+         [
+          "venir",
+          "viens",
+          "venu",
+          "venue",
+          "viendrai",
+          "être là",
+          "suis là",
+          "serai là",
+          "étudier",
+          "travailler"
+         ],
+         [
+          "aujourd'hui",
+          "ce matin",
+          "ce soir",
+          "cet après-midi",
+          "demain",
+          "là",
+          "avec vous",
+          "avec toi"
+         ]
+        ],
+        "none": [
+         "je ne sais pas",
+         "je ne comprends pas",
+         "tu ne",
+         "vous ne",
+         "pas bien",
+         "pas mal",
+         "ça ne va pas",
+         "pas en forme",
+         "pas de problème"
+        ],
+        "negated": true
+       },
+       {
+        "all": [
+         [
+          "je suis",
+          "je reste",
+          "rester",
+          "je resterai",
+          "je serai"
+         ],
+         [
+          "à la maison",
+          "chez moi",
+          "au lit",
+          "à l'hôpital",
+          "dans mon lit"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "id": "health",
+      "description": {
+       "vi": "bạn thấy trong người thế nào",
+       "en": "how you feel"
+      },
+      "variants": [
+       "fièvre",
+       "rhume",
+       "grippe",
+       "covid",
+       "angine",
+       "gastro",
+       "bronchite",
+       "migraine",
+       "je suis malade",
+       "je suis tombé malade",
+       "je suis tombée malade",
+       "je me sens",
+       "je ne me sens pas",
+       "je vais mal",
+       "je ne vais pas bien",
+       "ça ne va pas",
+       "ça va pas",
+       "ça va mal",
+       "mal à la",
+       "mal à l'",
+       "mal au",
+       "mal aux",
+       "mal partout",
+       "je tousse",
+       "la toux",
+       "je vomis",
+       "nez qui coule",
+       "nez bouché",
+       "je dors mal",
+       "je suis au lit",
+       "je reste au lit",
+       "fait mal",
+       "tête tourne",
+       "pas faim",
+       "pas d'appétit",
+       "pas d'énergie",
+       "pas de force",
+       "pas en forme",
+       "je ne suis pas bien",
+       "je ne suis pas très bien",
+       "pas très bien",
+       "pas dormi",
+       "ne dors pas",
+       "dors beaucoup",
+       "dors tout le temps",
+       "dors toute la journée",
+       "mon nez coule"
+      ],
+      "cueProvided": false,
+      "repeatable": true,
+      "refused": [
+       "ma mère a mal à la",
+       "ma mère a mal à l'",
+       "ma mère a mal au",
+       "ma mère a mal aux",
+       "ma mère a mal partout",
+       "ma mère a de la fièvre",
+       "ma mère a un rhume",
+       "ma mère a la grippe",
+       "ma mère a le covid",
+       "ma mère a une angine",
+       "ma mère a une migraine",
+       "mon père a mal à la",
+       "mon père a mal à l'",
+       "mon père a mal au",
+       "mon père a mal aux",
+       "mon père a mal partout",
+       "mon père a de la fièvre",
+       "mon père a un rhume",
+       "mon père a la grippe",
+       "mon père a le covid",
+       "mon père a une angine",
+       "mon père a une migraine",
+       "mon frère a mal à la",
+       "mon frère a mal à l'",
+       "mon frère a mal au",
+       "mon frère a mal aux",
+       "mon frère a mal partout",
+       "mon frère a de la fièvre",
+       "mon frère a un rhume",
+       "mon frère a la grippe",
+       "mon frère a le covid",
+       "mon frère a une angine",
+       "mon frère a une migraine",
+       "ma sœur a mal à la",
+       "ma sœur a mal à l'",
+       "ma sœur a mal au",
+       "ma sœur a mal aux",
+       "ma sœur a mal partout",
+       "ma sœur a de la fièvre",
+       "ma sœur a un rhume",
+       "ma sœur a la grippe",
+       "ma sœur a le covid",
+       "ma sœur a une angine",
+       "ma sœur a une migraine",
+       "mon mari a mal à la",
+       "mon mari a mal à l'",
+       "mon mari a mal au",
+       "mon mari a mal aux",
+       "mon mari a mal partout",
+       "mon mari a de la fièvre",
+       "mon mari a un rhume",
+       "mon mari a la grippe",
+       "mon mari a le covid",
+       "mon mari a une angine",
+       "mon mari a une migraine",
+       "ma femme a mal à la",
+       "ma femme a mal à l'",
+       "ma femme a mal au",
+       "ma femme a mal aux",
+       "ma femme a mal partout",
+       "ma femme a de la fièvre",
+       "ma femme a un rhume",
+       "ma femme a la grippe",
+       "ma femme a le covid",
+       "ma femme a une angine",
+       "ma femme a une migraine",
+       "mon fils a mal à la",
+       "mon fils a mal à l'",
+       "mon fils a mal au",
+       "mon fils a mal aux",
+       "mon fils a mal partout",
+       "mon fils a de la fièvre",
+       "mon fils a un rhume",
+       "mon fils a la grippe",
+       "mon fils a le covid",
+       "mon fils a une angine",
+       "mon fils a une migraine",
+       "ma fille a mal à la",
+       "ma fille a mal à l'",
+       "ma fille a mal au",
+       "ma fille a mal aux",
+       "ma fille a mal partout",
+       "ma fille a de la fièvre",
+       "ma fille a un rhume",
+       "ma fille a la grippe",
+       "ma fille a le covid",
+       "ma fille a une angine",
+       "ma fille a une migraine",
+       "mon ami a mal à la",
+       "mon ami a mal à l'",
+       "mon ami a mal au",
+       "mon ami a mal aux",
+       "mon ami a mal partout",
+       "mon ami a de la fièvre",
+       "mon ami a un rhume",
+       "mon ami a la grippe",
+       "mon ami a le covid",
+       "mon ami a une angine",
+       "mon ami a une migraine",
+       "mon amie a mal à la",
+       "mon amie a mal à l'",
+       "mon amie a mal au",
+       "mon amie a mal aux",
+       "mon amie a mal partout",
+       "mon amie a de la fièvre",
+       "mon amie a un rhume",
+       "mon amie a la grippe",
+       "mon amie a le covid",
+       "mon amie a une angine",
+       "mon amie a une migraine",
+       "il a mal à la",
+       "il a mal à l'",
+       "il a mal au",
+       "il a mal aux",
+       "il a mal partout",
+       "il a de la fièvre",
+       "il a un rhume",
+       "il a la grippe",
+       "il a le covid",
+       "il a une angine",
+       "il a une migraine",
+       "elle a mal à la",
+       "elle a mal à l'",
+       "elle a mal au",
+       "elle a mal aux",
+       "elle a mal partout",
+       "elle a de la fièvre",
+       "elle a un rhume",
+       "elle a la grippe",
+       "elle a le covid",
+       "elle a une angine",
+       "elle a une migraine",
+       "mon bébé a mal à la",
+       "mon bébé a mal à l'",
+       "mon bébé a mal au",
+       "mon bébé a mal aux",
+       "mon bébé a mal partout",
+       "mon bébé a de la fièvre",
+       "mon bébé a un rhume",
+       "mon bébé a la grippe",
+       "mon bébé a le covid",
+       "mon bébé a une angine",
+       "mon bébé a une migraine",
+       "mon chat a mal à la",
+       "mon chat a mal à l'",
+       "mon chat a mal au",
+       "mon chat a mal aux",
+       "mon chat a mal partout",
+       "mon chat a de la fièvre",
+       "mon chat a un rhume",
+       "mon chat a la grippe",
+       "mon chat a le covid",
+       "mon chat a une angine",
+       "mon chat a une migraine",
+       "mon chien a mal à la",
+       "mon chien a mal à l'",
+       "mon chien a mal au",
+       "mon chien a mal aux",
+       "mon chien a mal partout",
+       "mon chien a de la fièvre",
+       "mon chien a un rhume",
+       "mon chien a la grippe",
+       "mon chien a le covid",
+       "mon chien a une angine",
+       "mon chien a une migraine",
+       "tu as mal"
+      ],
+      "sentences": [
+       {
+        "all": [
+         [
+          "je suis",
+          "je me sens",
+          "je suis tombé",
+          "je suis tombée"
+         ],
+         [
+          "malade",
+          "fatigué",
+          "fatiguée",
+          "enrhumé",
+          "enrhumée",
+          "fiévreux",
+          "fiévreuse",
+          "faible",
+          "épuisé",
+          "épuisée",
+          "mal",
+          "pas bien",
+          "pas en forme"
+         ]
+        ]
+       },
+       {
+        "all": [
+         [
+          "j'ai"
+         ],
+         [
+          "mal",
+          "fièvre",
+          "température",
+          "rhume",
+          "grippe",
+          "toux",
+          "covid",
+          "angine",
+          "gastro",
+          "allergie",
+          "migraine",
+          "infection",
+          "vomi",
+          "froid",
+          "chaud",
+          "frissons",
+          "vertiges",
+          "nausée",
+          "nausées",
+          "le nez",
+          "la gorge",
+          "sommeil",
+          "bronchite"
+         ]
+        ],
+        "none": [
+         "j'ai mal compris"
+        ]
+       },
+       {
+        "all": [
+         [
+          "j'ai pris",
+          "je prends",
+          "je dois prendre"
+         ],
+         [
+          "médicament",
+          "médicaments",
+          "un cachet",
+          "du sirop"
+         ]
+        ]
+       },
+       {
+        "all": [
+         [
+          "je vais",
+          "je suis allé",
+          "je suis allée",
+          "j'ai vu",
+          "je dois aller",
+          "je dois voir",
+          "j'ai rendez-vous"
+         ],
+         [
+          "médecin",
+          "docteur",
+          "à l'hôpital",
+          "à la pharmacie",
+          "aux urgences"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "id": "homework",
+      "description": {
+       "vi": "câu hỏi về bài tập",
+       "en": "the question about the homework"
+      },
+      "variants": [
+       "quels devoirs",
+       "quels sont les devoirs",
+       "et les devoirs",
+       "pour les devoirs",
+       "les devoirs pour",
+       "les devoirs de",
+       "quelle page",
+       "quelles pages",
+       "qu'est-ce qu'il faut faire",
+       "que faut-il faire",
+       "qu'est-ce que je dois faire",
+       "que dois-je faire",
+       "qu'est-ce que nous devons faire",
+       "qu'est-ce qu'on doit faire",
+       "m'envoyer la leçon"
+      ],
+      "cueProvided": false,
+      "repeatable": true,
+      "refused": [
+       "mes devoirs sont",
+       "fait mes devoirs",
+       "fini mes devoirs",
+       "fait les devoirs",
+       "fini les devoirs",
+       "fait les exercices",
+       "fini les exercices",
+       "fait mes exercices",
+       "fini mes exercices",
+       "fais mes devoirs",
+       "fais mes exercices",
+       "tes devoirs",
+       "tes exercices",
+       "j'aime les devoirs"
+      ],
+      "sentences": [
+       {
+        "all": [
+         [
+          "devoirs",
+          "devoir",
+          "exercice",
+          "exercices",
+          "leçon",
+          "page",
+          "pages",
+          "travail à la maison",
+          "travail à faire",
+          "le travail pour",
+          "le travail à"
+         ],
+         [
+          "quel",
+          "quels",
+          "quelle",
+          "quelles",
+          "qu'est-ce",
+          "que dois",
+          "quoi",
+          "est-ce que",
+          "y a-t-il",
+          "il y a",
+          "tu peux",
+          "peux-tu",
+          "tu pourrais",
+          "pourrais-tu",
+          "vous pouvez",
+          "pouvez-vous",
+          "tu as",
+          "as-tu",
+          "vous avez",
+          "avez-vous",
+          "sais-tu",
+          "dis-moi",
+          "donne-moi",
+          "envoie-moi",
+          "écris-moi",
+          "donner",
+          "envoyer",
+          "m'envoyer",
+          "me dire",
+          "me donner",
+          "m'aider",
+          "s'il te plaît",
+          "s'il vous plaît",
+          "on a",
+          "avons-nous",
+          "nous avons",
+          "faut-il",
+          "savoir",
+          "connaître",
+          "a donné",
+          "donne",
+          "combien"
+         ]
+        ],
+        "none": [
+         "mes devoirs sont",
+         "fait mes devoirs",
+         "fini mes devoirs",
+         "fait les devoirs",
+         "fini les devoirs",
+         "fait les exercices",
+         "fini les exercices",
+         "fait mes exercices",
+         "fini mes exercices",
+         "fais mes devoirs",
+         "fais mes exercices",
+         "tes devoirs",
+         "tes exercices",
+         "j'aime les devoirs"
+        ]
+       },
+       {
+        "all": [
+         [
+          "faire quoi",
+          "quoi faire",
+          "dois faire",
+          "doit faire",
+          "devons faire",
+          "faut faire",
+          "à faire",
+          "faut-il faire",
+          "dois-je faire",
+          "dois étudier",
+          "doit étudier",
+          "faut étudier",
+          "dois apprendre",
+          "doit apprendre",
+          "devons apprendre",
+          "faut apprendre",
+          "faut-il apprendre",
+          "faut-il étudier",
+          "doit réviser",
+          "dois réviser",
+          "faut réviser",
+          "dois lire",
+          "doit lire",
+          "étudier quoi",
+          "apprendre quoi"
+         ],
+         [
+          "quoi",
+          "que",
+          "quel",
+          "quelle",
+          "quels",
+          "qu'est-ce",
+          "ce qu'on",
+          "ce que",
+          "ce qu'il"
+         ]
+        ],
+        "none": [
+         "mes devoirs sont",
+         "fait mes devoirs",
+         "fini mes devoirs",
+         "fait les devoirs",
+         "fini les devoirs",
+         "fait les exercices",
+         "fini les exercices",
+         "fait mes exercices",
+         "fini mes exercices",
+         "fais mes devoirs",
+         "fais mes exercices",
+         "tes devoirs",
+         "tes exercices",
+         "j'aime les devoirs"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "closing",
+      "description": {
+       "vi": "lời chào kết",
+       "en": "a closing"
+      },
+      "variants": [
+       "à bientôt",
+       "à très bientôt",
+       "à plus",
+       "à plus tard",
+       "à tout à l'heure",
+       "à la semaine prochaine",
+       "à demain",
+       "à ce soir",
+       "bises",
+       "bise",
+       "grosses bises",
+       "bisous",
+       "gros bisous",
+       "je t'embrasse",
+       "je vous embrasse",
+       "amitiés",
+       "amicalement",
+       "cordialement",
+       "bien cordialement",
+       "bien à toi",
+       "bien à vous",
+       "au revoir",
+       "bonne journée",
+       "bonne soirée",
+       "bonne semaine",
+       "bon week-end",
+       "bon dimanche",
+       "bon après-midi",
+       "bonne nuit",
+       "bon courage",
+       "passe une bonne",
+       "merci d'avance",
+       "ton ami",
+       "ton amie",
+       "votre ami",
+       "votre amie",
+       "j'attends ta réponse",
+       "j'attends votre réponse",
+       "à très vite",
+       "à vite",
+       "salutations",
+       "on se voit bientôt",
+       "on se voit vite",
+       "te voir bientôt",
+       "te voir vite",
+       "te revoir bientôt",
+       "te lire bientôt",
+       "prends soin de toi",
+       "prenez soin de vous",
+       "porte-toi bien",
+       "mon amitié",
+       "biz",
+       "tchao",
+       "ciao ciao",
+       "à lundi",
+       "à mardi",
+       "à mercredi",
+       "à jeudi",
+       "à vendredi",
+       "à samedi",
+       "à dimanche"
+      ],
+      "cueProvided": false,
+      "repeatable": true,
+      "sentences": [
+       {
+        "all": [
+         [
+          "salut",
+          "ciao",
+          "je t'attends",
+          "on t'attend",
+          "a+"
+         ]
+        ],
+        "last": true
+       }
+      ]
+     }
+    ],
+    "minTokens": 40,
+    "maxTokens": 120,
+    "alsoKnown": [
+     "abord absence absent absente accord accueillir achat achete achetee acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien angine anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attend attendons attends autobus autre autres avion avril",
+     "baigne baigner bain balcon banh bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes boulangerie boulot bouteille bronze bronzer",
+     "cahier canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaud chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copier copine copines cote coucou couleur cour courir cours courses court cousin cousine couverts covid cremaillere cuisine cuisiner cuisines culture",
+     "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demande demander demenage demenagement demenager dernier derniere derriere desert desole desolee dessert dessin deteste deuxieme devant devoir devoirs diner dit dites divan docteur dois doit dommage dormir dors dort dos douche droit dur",
+     "ecole ecrire ecris ecrit eglise embrasse embrassons emmenage emmenager emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice exercices explique",
+     "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier fievre film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo froid fruits",
+     "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit grippe gros grosse grosses groupe guitare",
+     "ha hanoi hau haut heureuse heureux hier hiver ho hoi hopital horaire hue huit",
+     "ici idee ile iles immense immeuble instant interessant interessante invitation invite invitee inviter invites invitons italien",
+     "jamais janvier japonais jardin jardins jaune jean jeu jeudi jeune jeunes jeux joli jolie jolies jolis joue jouer jouet jouons journal juillet juin jumeaux jusqu jusque",
+     "kilometre kilometres",
+     "lac lampe langue laver lecon lecons legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locataire locaux logement loin lointain loisirs long loue louer louons lumiere lumineuse lumineux lundi lune lyon",
+     "magasins magnifique magnifiques maillot maintenant mal malade maman manque manquer manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais medecin medicament medicaments meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
+     "nage nageons nager nang natation nature neige nem nems neuve nez nha nice noir nom nombreux nord normal note notes nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
+     "occupe occupee ocean octobre oncle orange ordinateur ouest",
+     "page pages papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pends pense penser perdu personne personnes peu peur peut peux pharmacie pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
+     "quartier quelle quelles quelque quelques quitte",
+     "raconter randonnee rapide rate rater recette recevoir recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
+     "sable sac saigon saison salade sale salle salon sante sapa sauce sens sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soigne soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
+     "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete the tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tousse tout toute toutes toux trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
+     "universite",
+     "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers vomis voudrais voulez vrai vraiment vue",
+     "week weekend wifi",
+     "yeux",
+     "zoo"
+    ]
+   },
+   "modelAnswers": [
+    "Bonjour Julien ! Aujourd'hui, je ne peux pas venir au cours de français. Je suis malade : j'ai mal à la tête et j'ai de la fièvre. Je reste au lit et je bois du thé. Qu'est-ce que nous avons comme devoirs ? Merci beaucoup et à lundi ! Mai",
+    "Salut Julien, ça va ? Moi, ça ne va pas bien. J'ai un gros rhume et j'ai mal à la gorge. Je ne vais pas en classe ce soir, je reste à la maison. Tu peux m'envoyer les exercices, s'il te plaît ? J'espère revenir mardi. Bonne soirée, Duc"
+   ],
+   "objectiveRefs": [
+    "fr.obj.writing.short_message"
+   ],
+   "lexemeRefs": [
+    "fr:w:bonjour",
+    "fr:w:etre",
+    "fr:w:avoir",
+    "fr:w:rester",
+    "fr:w:boire",
+    "fr:w:the",
+    "fr:w:merci",
+    "fr:w:salut",
+    "fr:w:aller",
+    "fr:w:soir",
+    "fr:w:maison"
+   ],
+   "scoredEligibility": true,
+   "reserved": true,
+   "sourceRef": "original-project"
   }
  ]
 }

@@ -16,11 +16,13 @@
 import { hasCapability } from "../course-profile";
 import { msg, type Message } from "../i18n/message";
 import { normalizeMemoryFits } from "../learning/memory-fit";
+import { isGrammarProgress, normalizeGrammar } from "../grammar/progress";
 import { normalizeEncounters } from "../stories/encounters";
 import { normalizeOwnData } from "../own-text/stored";
 import { isPrimerPassedRecord } from "../learning/primer-progress";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
+import { isEarState } from "../ear/progress";
 import { areTrials } from "../trial/trial";
 import type { SrsEntry } from "../srs";
 
@@ -357,6 +359,12 @@ export function runInvariants(state: PersistedProgress, now: Date, learner?: Lea
   if (state.trials !== undefined && !areTrials(state.trials)) {
     problems.push("invalid trials");
   }
+  if (state.ear !== undefined && !isEarState(state.ear)) {
+    problems.push("invalid ear lab results");
+  }
+  if (state.grammar !== undefined && !isGrammarProgress(state.grammar)) {
+    problems.push("invalid grammar notes");
+  }
 
   if (!Array.isArray(learnerData.reviewLog)) {
     problems.push("invalid review log");
@@ -486,8 +494,9 @@ export function stageImport(raw: string, now: Date): StagedImport {
     migrated = migrateProgress(clean, persistVersion, now);
     // Optional: a broken fit falls back to the default schedule, it never costs somebody their backup.
     migrated.memoryFits = normalizeMemoryFits(migrated.memoryFits);
-    // The same for single broken notes of what was met in stories.
+    // The same for single broken notes: what was met in stories, which grammar rules were broken.
     migrated.encounters = normalizeEncounters(migrated.encounters);
+    migrated.grammar = normalizeGrammar(migrated.grammar);
   } catch {
     return { ok: false, reason: msg("backup.reason.upgradeFailed") };
   }

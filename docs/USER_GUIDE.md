@@ -21,6 +21,25 @@ The first screen asks which course you want. French is the course this app is bu
 
 French, Spanish for Vietnamese speakers (`es-vi`), German for Vietnamese speakers (`de-vi`), Italian for Vietnamese speakers (`it-vi`) and English for Vietnamese speakers (`en-vi`) are the courses with the full feature set: Today sessions, listening, speaking, writing, conversations, checkpoints, the starting-point check and the A1 capstone. Both French editions have it. Your French memory is shared between them: a word you review in one edition is the same memory card in the other, and the starting-point check and checkpoint results carry over — only lesson completion and XP are counted per edition. The other courses offer the learning path, practice of mistakes and word review.
 
+### DELF A1 practice (`fr-vi` and `fr-en`)
+
+The **DELF A1 practice** card on the Practice tab follows the public format of the DELF A1 tout public (France Éducation international):
+- Listening (Compréhension de l'oral): about 20 minutes, 5 exercises; every recording plays twice;
+- Reading (Compréhension des écrits): 30 minutes, 4 exercises;
+- Writing (Production écrite): 30 minutes, a form with ten fields and a message of at least 40 words;
+- Speaking (Production orale): about 7 minutes after 10 minutes of preparation, 3 parts.
+
+It works like the DELE card: **Practise one part**, or a **timed mock** with two parallel forms. Each part carries 25 points. The format asks for at least 50 of 100 points and at least 5 in every part. Results show an **estimated readiness**.
+
+Good to know:
+- Two paper formats are in use. The app follows the one where every listening and reading answer is ticked.
+- The questions are in your language; in the real exam they are in French.
+- The course teaches 126 words, so the papers use many words beyond it. Their meaning appears after you answer.
+- The form is marked field by field, 1 point each. For the message, the app only looks for the points of the task, the greeting, the closing and the length; it cannot tell whether your French is correct. A message of fewer than 20 words earns 0, as in the real exam. A message off the subject earns almost nothing.
+- In Speaking, the app plays the examiner and looks for the words an answer needs. Each part is shared out over its turns: a turn you answer at the first try earns its share, and if the app does not understand you twice, the examiner goes on. It does not mark pronunciation or grammar. Part 2 has four word cards; the real exam has six.
+
+The practice is not issued by France Éducation international and does not predict a result; every question is original to the course.
+
 ### Spanish for Vietnamese speakers (`es-vi`) and DELE A1 practice
 
 `es-vi` teaches the Spanish of Spain to A1 — the main Latin-American words (boleto, jugo, carro…) are always accepted and shown as notes — with the same six-section structure as French; every explanation, question and piece of feedback is in Vietnamese. The older `es-en` course stays under **Other courses** in the course picker so earlier progress is kept, but it is no longer offered at first launch. While the course's Vietnamese is still being reviewed, the Learn tab shows the label **Bản beta — nội dung đang được duyệt** (beta — content under review); it disappears once the review is signed.
@@ -130,17 +149,42 @@ Below the session, **Story for today** suggests a short graded story (see *Read 
 
 Practice → **Review words**, **Review listening** and **Review speaking** each open a review session for that skill. In a review you can tap **Undo this review** right after answering if you tapped the wrong thing. Skipped speaking reviews stay due.
 
+**Mistakes you often make.** When a wrong answer breaks one of the grammar rules the app knows, it shows the rule. If the rule is about another right answer, closer to yours than the one shown, you see that answer too. With it comes the Vietnamese beside the target language where the mistake comes from Vietnamese. You then make the sentence again at once. This does not change your result. When you break the same rule in two different sentences, it appears under Practice → **Mistakes you often make**, and it is ready for a first review from the next day. Today takes up new rules one at a time, so with several rules a review can come some days later. Under Practice you can read each rule with examples and practise it whenever you like. A new rule is practised on its own; once three rules have been reviewed twice, they come mixed. That feels harder, because you have to see for yourself which rule a sentence needs. The app keeps which rule you broke and when, not what you wrote.
+
 ## 14. Listening practice
 
 Listening exercises play a recorded clip (**Play audio**, then **Play again**). Tap **Slow** for a slowed replay. In practice you can replay as often as you like; in scored checks the number of plays is limited and shown. Answer the comprehension question, then **Check**.
+
+**Ear lab.** Some courses have sounds that are easy to mix up. Where the app has enough clips for them, Practice shows the card **Ear lab**; a course without clips has no card. You need sound; headphones help. For each pair of sounds:
+
+1. A **short check** of 12 questions: you hear a word or a sentence and choose the spelling that matches the sound. In a sentence a bar shows where to listen; the sentence itself appears only after your answer, in training. The app does not say right or wrong. With 85 % or more right there is nothing to train, and the app says so.
+2. **How to tell them apart**: where tongue and breath go, compared with sounds you know.
+3. A longer **check before training**, then **sessions** of about 60 questions, at most 10 minutes, one a day. You start with one voice at a time; when you do well, the voices are mixed. After a mistake the app plays the clip, another one with the other sound, and the clip again. Sessions with fewer than 20 questions are not counted.
+4. After six sessions the same **check again**, and once more 30 days later. The app compares before and after, and says so when there is no progress or when the difference can be luck. The last check is one more number for you, without a verdict.
+
+In the checks before and after training, every question has a voice or a word that is not used in training. Not both: many questions use a word you did train, said by a new voice. The result tells you how many questions have a new voice and how many a new word. The short check at the start uses clips from the training. The label **Computer voice** means the clips were not spoken by people. Hearing the sounds better does not by itself improve your pronunciation. Nothing here changes your reviews, points or estimated level. If a check showed that you mix sounds up, Today may remind you, at most once a week.
 
 ## 15. Speaking practice
 
 Speaking exercises come in two kinds: **repeat after the model** (you hear a model clip and say it back) and **say it yourself** (you get a situation and facts, and produce the sentence). Tap **Record your answer**, speak, tap **Stop recording**. The app shows *I heard: …* with what your device's recogniser understood, and either *Sounds right — check to continue!* or *Not quite. Try again, or check what you have.* You can **Play back my recording** before you decide. You have two attempts; then the model answer is shown.
 
+### Shadowing
+
+Practice → **Shadowing** is for saying sentences after a model, as often as you like. It opens once you have finished one or two units, in the courses with a review schedule; if the starting-point check placed you further on, it is open at once or after that.
+
+1. Tap **Hear the model**. A short line above the sentence says what to listen for: the rhythm, the pauses or the melody of the whole sentence.
+2. Tap the microphone, say the sentence, tap again to stop. The app then plays the model and your recording, one after the other. **Hear both again** repeats this.
+3. Say it again, or go on to the **Next sentence**. You decide.
+
+There is no score. We measured whether the app could judge single sounds and it would have been wrong too often, so it does not try. This practice gives no XP and does not change your reviews or your level estimate.
+
+A session has up to eight sentences that you have already met: from units you finished or were placed past, and from stories you read to the end. Tomorrow brings another set. In the Korean course your device's own voice reads the model. In French it reads sentences from unit 6 on, if your device has an offline French voice; without one you get the sentences with a recorded clip.
+
+No speech recognition runs here. The recording stays on your device and is deleted when you record again, go on, close the screen or leave the app. If you do not allow the microphone, or the device cannot record, you can still hear the model and say the sentence; you just cannot hear yourself.
+
 ## 16. Microphone permission
 
-The first speaking exercise asks for **microphone** and **speech recognition** permission. If you decline, the exercise shows **Allow microphone**, or **Open Settings** when the system will no longer ask; every speaking step also offers **Skip this step**.
+The first speaking exercise asks for **microphone** and **speech recognition** permission; Shadowing asks for the microphone only, when you first tap its microphone button. If you decline, the exercise shows **Allow microphone**, or **Open Settings** when the system will no longer ask; every speaking step also offers **Skip this step**.
 
 - iPhone: Settings → Privacy & Security → Microphone, and Settings → Privacy & Security → Speech Recognition.
 - Android: Settings → Apps → Learning French with Tracy → Permissions → Microphone.
@@ -225,7 +269,7 @@ Profile → Data → **Import progress** (*Restore from a backup file.*) → pic
 
 ## 29. Data and privacy
 
-Everything lives on your device: a local database holds your cards and review history, a settings store holds everything else. The first time a version with the local database starts over older progress, it moves your history across once and keeps a copy of the old progress as `progress-before-v4-<date>.json` in the app's documents folder. The app makes no network requests of its own, has no account, no analytics and no advertising. Speaking uses your device's system recogniser (see section 17). Deleting the app deletes all its data. The full policy is under Profile → **Privacy** and on the website.
+Everything lives on your device: a local database holds your cards and review history, a settings store holds everything else. The first time a version with the local database starts over older progress, it moves your history across once and keeps a copy of the old progress as `progress-before-v4-<date>.json` in the app's documents folder. The app makes no network requests of its own, has no account, no analytics and no advertising. Speaking uses your device's system recogniser (see section 17). Deleting the app deletes all its data. The full policy is under Profile → **Privacy** and on the website. No AI checks or explains your work: the app finds and explains mistakes with rules that are part of it.
 
 ## 30. Accessibility
 

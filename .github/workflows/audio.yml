@@ -42,11 +42,11 @@ on:
         required: true
         type: string
       layer:
-        description: "pack | reception | lexicon | all"
+        description: "pack | reception | lexicon | all; ear = synthetic voices of the ear lab (en, zh, ja: recon, then generate; not part of all)"
         required: false
         default: "all"
         type: choice
-        options: [pack, reception, lexicon, all]
+        options: [pack, reception, lexicon, all, ear]
       courses:
         description: "comma-separated course ids of the language (default: all of them)"
         required: false
@@ -73,8 +73,10 @@ permissions:
   # on the branch it pushed to (a bot-authored head gets no checks otherwise).
   actions: write
 
-# One audio run at a time across languages: every run edits the shared voice-casts /
-# pack manifest / registry / ATTRIBUTIONS files, and concurrent pushes conflicted on rebase.
+# One audio run at a time per branch: every run edits the shared voice-casts / pack manifest /
+# registry / ATTRIBUTIONS files, and concurrent pushes to one branch conflicted on rebase. Runs of
+# different branches do not meet; their merge recompiles those files. GitHub keeps one waiting run
+# per group and cancels an older waiting one, so dispatch at most two at a time on a branch.
 concurrency:
   group: audio-${{ github.ref }}
   cancel-in-progress: false
@@ -222,14 +224,14 @@ jobs:
           # keep their bytes, only new keys are synthesized)
           EXISTING_DIRS=""
           if [ "$MODE_INPUT" = "generate" ]; then
-            for d in "assets/audio/$LANG_INPUT" "assets/audio/$LANG_INPUT-reception"; do
+            for d in "assets/audio/$LANG_INPUT" "assets/audio/$LANG_INPUT-reception" "assets/audio/$LANG_INPUT-ear"; do
               [ -d "$d" ] && EXISTING_DIRS="${EXISTING_DIRS:+$EXISTING_DIRS,}$d"
             done
           fi
           # First: a clip made again under the key of a committed one is the newer take.
           [ -d /tmp/reuse/tmp/audio-mp3 ] && EXISTING_DIRS="/tmp/reuse/tmp/audio-mp3${EXISTING_DIRS:+,$EXISTING_DIRS}"
           EXISTING=$([ -n "$EXISTING_DIRS" ] && echo "--existing $EXISTING_DIRS" || echo "")
-          bun scripts/audio.ts synth-script --lang "$LANG_INPUT" --plan "$PLAN" --dl "$DL" --wav "$WAV" --out "$OUT" $EXISTING > /tmp/synth.sh
+          bun scripts/audio.ts synth-script --lang "$LANG_INPUT" --layer "$LAYER_INPUT" --plan "$PLAN" --dl "$DL" --wav "$WAV" --out "$OUT" $EXISTING > /tmp/synth.sh
           bash /tmp/synth.sh
           ls "$OUT" | wc -l
 
@@ -340,8 +342,10 @@ jobs:
           if [ ! -f assets/sfx/correct.wav ]; then
             bun scripts/audio.ts sfx-script --out "$SFX" > /tmp/sfx.sh && bash /tmp/sfx.sh && SFXARG="--sfx $SFX"
           fi
-          bun scripts/audio.ts qa --lang "$LANG_INPUT" --plan "$PLAN" --outdir "$OUT" --report "$REPORTS/audio-quality.json" --asr "$ASR" --strict true
-          bun scripts/audio.ts apply --lang "$LANG_INPUT" --plan "$PLAN" --outdir "$OUT" $SFXARG
+          # The ear lab keeps a report of its own beside the one of the course audio.
+          QUALITY=$([ "$LAYER_INPUT" = "ear" ] && echo audio-quality-ear.json || echo audio-quality.json)
+          bun scripts/audio.ts qa --lang "$LANG_INPUT" --layer "$LAYER_INPUT" --plan "$PLAN" --outdir "$OUT" --report "$REPORTS/$QUALITY" --asr "$ASR" --strict true
+          bun scripts/audio.ts apply --lang "$LANG_INPUT" --layer "$LAYER_INPUT" --plan "$PLAN" --outdir "$OUT" --asr "$ASR" $SFXARG
           bun scripts/compile-content.ts
           bun scripts/validate-content.ts
           bun scripts/check-audio.ts
@@ -358,6 +362,7 @@ jobs:
             /tmp/audio-plan.json
             /tmp/audio-tech-qa.json
             content/reports/${{ inputs.lang }}/audio-quality.json
+            content/reports/${{ inputs.lang }}/audio-quality-ear.json
           retention-days: 90
           if-no-files-found: warn
 
@@ -382,5 +387,5 @@ jobs:
           } > /tmp/commit-msg.txt
           bash scripts/ci/bot-commit.sh --branch "$BRANCH" --message /tmp/commit-msg.txt \
             --reason "audio.yml $LANG_INPUT $MODE_INPUT ($LAYER_INPUT) run $GITHUB_RUN_ID" -- \
-            content/audio content/reports content/sources/registry.json "content/$LANG_INPUT/reception" \
-            "assets/audio/$LANG_INPUT" "assets/audio/$LANG_INPUT-reception" assets/sfx assets/lexicon src/content content/courses ATTRIBUTIONS.md
+            content/audio content/reports content/sources/registry.json "content/$LANG_INPUT/reception" "content/$LANG_INPUT/ear" \
+            "assets/audio/$LANG_INPUT" "assets/audio/$LANG_INPUT-reception" "assets/audio/$LANG_INPUT-ear" assets/sfx assets/lexicon src/content content/courses ATTRIBUTIONS.md

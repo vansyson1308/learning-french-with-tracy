@@ -175,4 +175,22 @@ export function speechWindow(levels: Levels): { start: number; end: number } | n
   return { start: Math.max(0, a * CUT.frameSec - CUT.onsetLeadSec), end: Math.min(levels.frames.length * CUT.frameSec, (b + need) * CUT.frameSec + 0.2) };
 }
 
+/** The mark is never shorter than this: a syllable of 0.1 s could not be seen or followed. */
+const MARK_MIN_SEC = 0.2;
+/**
+ * Where one syllable of a word is heard, in seconds from the start of the window. The word's own time is measured; the
+ * syllables inside it are taken as equally long, which is right to about half a syllable in words of up to four.
+ */
+export function syllablePlace(word: { start: number; end: number }, syllable: { at: number; of: number }, window: { start: number; end: number }): { from: number; to: number } {
+  // The first word is timed from 0.0, silence included; speechWindow leaves this much room before the first sound.
+  const start = Math.max(word.start <= 0.01 ? 0 : word.start + CUT.shiftSec, window.start + (window.start > 0 ? CUT.onsetLeadSec : 0));
+  const end = Math.max(word.end + CUT.shiftSec, start + 0.1);
+  const one = (end - start) / syllable.of;
+  const length = window.end - window.start;
+  const from = Math.min(Math.max(0, start + one * syllable.at - window.start), length - MARK_MIN_SEC);
+  const to = Math.min(length, Math.max(from + MARK_MIN_SEC, from + one));
+  const round = (x: number) => Math.round(x * 1000) / 1000;
+  return { from: round(from), to: round(to) };
+}
+
 export const snrDb = (l: Levels) => l.speech - l.floor;

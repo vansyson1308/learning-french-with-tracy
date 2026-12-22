@@ -13,9 +13,9 @@ import { ALLOWED_LICENSES } from "../../content/schema";
 import { balance, gateProblems, goDecision, holdOut, optionAbsent, stopRule, tally, withPartners, type Paired, type PartnerRules } from "../lib/ear/choose";
 import { archiveUrls, CORPORA, isLicenceFile, licenceLines, memberShapes, pageText, publishedMd5, readCorpus, resolveRun, type Corpus } from "../lib/ear/corpora";
 import { koreanCoverage, summariseCoverage } from "../lib/ear/coverage";
-import { alignUnits, cutWindow, frameLevels, levelsOf, spanHeard, spanTimes, speechWindow, unitsOf } from "../lib/ear/cut";
+import { alignUnits, cutWindow, frameLevels, levelsOf, spanHeard, spanTimes, syllablePlace, speechWindow, unitsOf } from "../lib/ear/cut";
 import { englishCandidates, englishHeard } from "../lib/ear/english";
-import { contextBefore, jamoOf, koreanCandidates, koreanHeardSide } from "../lib/ear/korean";
+import { contextBefore, jamoOf, koreanCandidates, koreanHeardSide, rivalNear, saidOnsets } from "../lib/ear/korean";
 import { collectReadings, mandarinCandidates, mandarinHeard, parseNumbered, syllablesOf, wordsIn, type Syllable } from "../lib/ear/mandarin";
 import { CONTRASTS, type Candidate, type Sex, type Utterance } from "../lib/ear/types";
 import { isKoreanName, koreanNames, unfitSentence, unfitSpelling } from "../lib/ear/unfit";
@@ -56,6 +56,26 @@ describe("Korean: is the word said as it is written?", () => {
     expect(pick(koreanCandidates(say("나무 어디 오리")), "ko.eo-o")).toEqual(["어디:eo", "오리:o"]);
     expect(pick(koreanCandidates(say("산 오리")), "ko.eo-o")).toEqual(["오리:o?"]);
     expect(pick(koreanCandidates(say("강 오리")), "ko.eo-o")).toEqual(["오리:o"]);
+  });
+
+  test("syllables as they are said: tense after a stop, aspirated with ㅎ, linked onto a vowel", () => {
+    const onsets = (w: string) => saidOnsets([...w]).map((s) => s.onset).join("");
+    expect(["국제", "집주인이", "택배", "특히", "꽃이", "좋다", "많고", "앉아", "과거", "상태였다"].map(onsets)).toEqual(["ㄱㅉ", "ㅈㅉㅇㄴ", "ㅌㅃ", "ㅌㅋ", "ㄲㅊ", "ㅈㅌ", "ㅁㅋ", "ㅇㅈ", "ㄱㄱ", "ㅅㅌㅇㄸ"]);
+  });
+
+  test("a word in which both buttons are heard is not used; nor one with the other sound right beside it", () => {
+    const eo = (text: string) => pick(koreanCandidates(say(text)), "ko.eo-o");
+    expect(["도저히", "목적지에", "농번기", "것으로", "로비력이", "보여줄", "올려"].flatMap(eo)).toEqual([]);
+    expect(eo("보고 봄이나")).toEqual(["보고:o", "봄이나:o"]);
+    expect(eo("공 퍼센트")).toEqual([]); // 공 beside 퍼
+    expect(eo("또 적절하다")).toEqual([]);
+    // 국제 is said [국쩨]: "tense" is no wrong option there, "aspirated" is.
+    const swaps = (w: string) => koreanCandidates(say(w)).filter((c) => c.contrast === "ko.laryngeal").flatMap((c) => c.swaps.map((s) => s.category));
+    expect(swaps("국제")).toEqual(["aspirated"]);
+    expect(swaps("대문")).toEqual(["tense", "aspirated"]);
+    expect(rivalNear("ko.s-ss", "ss", ["책을", "사서"], 1)).toBe(false);
+    expect(rivalNear("ko.s-ss", "ss", ["성실"], 0)).toBe(false);
+    expect(rivalNear("ko.s-ss", "ss", ["식사"], 0)).toBe(true); // [식싸]
   });
 
   test("words commonly said otherwise than written are never used (버스 [뻐스], 서비스 [써비스], 없다 [읍따])", () => {
@@ -326,6 +346,16 @@ describe("times and cuts", () => {
     expect(spanTimes(text, words, 2, 4, "characters")).toEqual({ start: 0.6, end: 1.0, previousEnd: 0.5, nextStart: 1.1 });
     expect(spanTimes(text, [{ text: "나무살이", start: 0, end: 1 }, words[2]!], 2, 4, "characters")).toEqual({ problem: "the recogniser joined the word to its neighbour" });
     expect(spanTimes(text, [words[0]!, { ...words[1]!, text: "쌀이" }, words[2]!], 2, 4, "characters")).toEqual({ problem: "the recogniser did not hear the word in the sentence" });
+  });
+
+  test("the asked syllable in a clip: measured word, equal syllables, never outside the clip", () => {
+    const window = { start: 0.3, end: 3.3 };
+    const mid = syllablePlace({ start: 1.24, end: 1.84 }, { at: 0, of: 3 }, window);
+    expect(mid).toEqual({ from: 1, to: 1.2 });
+    expect(syllablePlace({ start: 1.24, end: 2.44 }, { at: 1, of: 3 }, window)).toEqual({ from: 1.4, to: 1.8 });
+    // Timed from 0.0: starts at the first sound, not at the silence before it.
+    expect(syllablePlace({ start: 0, end: 0.94 }, { at: 0, of: 2 }, window)).toEqual({ from: 0.15, to: 0.425 });
+    expect(syllablePlace({ start: 3.2, end: 3.6 }, { at: 0, of: 1 }, window).to).toBeLessThanOrEqual(3);
   });
 
   test("alignment survives an extra word", () => {

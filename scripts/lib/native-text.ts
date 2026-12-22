@@ -256,10 +256,12 @@ export function localizeRubric(rubric: WritingRubricSource, nativeCode: string, 
       cueProvided: slot.cueProvided,
       ...(slot.repeatable !== undefined ? { repeatable: slot.repeatable } : {}),
       ...(slot.refused !== undefined ? { refused: slot.refused } : {}),
+      ...(slot.sentences !== undefined ? { sentences: slot.sentences } : {}),
     })),
     minTokens: rubric.minTokens,
     maxTokens: rubric.maxTokens,
     ...(rubric.requireSentenceVerbs !== undefined ? { requireSentenceVerbs: rubric.requireSentenceVerbs } : {}),
+    ...(rubric.alsoKnown !== undefined ? { alsoKnown: rubric.alsoKnown } : {}),
   };
 }
 

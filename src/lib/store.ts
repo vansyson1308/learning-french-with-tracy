@@ -10,9 +10,10 @@ import {
   type PlacementResult,
 } from "./assessment/types";
 import { forgetOtherCourses } from "./bridge/other-courses";
-import { defaultCourseId } from "./course-profile";
+import { normalizeGrammar, noteFixed, noteHits, RULE_FIRST_DAYS, wantsCard, type GrammarProgress, type NewHit } from "./grammar/progress";
+import { defaultCourseId, hasCapability } from "./course-profile";
 import { dayString, localWeek } from "./dates";
-import { parseCardKey, serializeCardKey } from "./learning/card-key";
+import { isRuleItemId, parseCardKey, serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
 import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
 import { FSRS_W } from "./learning/fsrs-defaults";
@@ -46,6 +47,9 @@ import {
 } from "./persistence/migrations";
 import { isDue, reviewWord, type SrsEntry } from "./srs";
 import { streakAfterToday, streakStatus } from "./streak";
+import { EAR_DEFAULT, normalizeEar, recordDiagnosis, recordProbe, recordSession, type EarState, type ProbeKind } from "./ear/progress";
+import type { TrainingState } from "./ear/training";
+import type { EarContrast } from "./ear/types";
 import { answerIn, joinIn, normalizeTrials, runningTrial, startIn, stopIn, takeBackIn, type EligibleWord, type TrialId, type Trials } from "./trial/trial";
 
 export const XP_PER_LESSON = 15;
@@ -131,6 +135,10 @@ type ProgressState = {
   storyRecall: boolean;
   /** P5j (v15): trials of two ways of teaching on the learner's own words; none runs until they start one. */
   trials: Trials;
+  /** P5g (v17): what the ear lab keeps: counts and days per contrast. Nothing else in this store reads it. */
+  ear: EarState;
+  /** P5e (v16): grammar rules the learner broke, per rule id; no answer is kept (grammar/progress.ts). */
+  grammar: GrammarProgress;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -218,8 +226,21 @@ type ProgressState = {
   /** After a trial found the ordinary way better: use it for every word from now on, or go back. */
   setOrdinaryFromNow: (id: TrialId, on: boolean) => void;
   joinTrial: (id: TrialId, words: readonly EligibleWord[]) => void;
+  /**
+   * P5e: rules a wrong answer broke. The second different sentence gives a rule its review card, first due tomorrow; a
+   * card that exists is left alone, because a mistake inside another exercise is no review of the rule.
+   */
+  noteRules: (courseId: string, hits: readonly NewHit[]) => void;
+  /** P5e: the learner typed or built a right sentence with the rule. */
+  ruleFixed: (rule: string) => void;
   /** P5c: remove the encounters of a text the learner deletes. */
   forgetEncounters: (story: string) => void;
+  /** P5g: results of the ear lab. Each is written only when that step is due. */
+  recordEarDiagnosis: (id: string, right: number, total: number) => void;
+  recordEarProbe: (contrast: EarContrast, kind: ProbeKind, right: number) => void;
+  recordEarSession: (id: string, done: Pick<TrainingState, "asked" | "right" | "mode">) => void;
+  /** Today shows its suggestion on one day, then not again for a week. */
+  markEarSuggested: () => void;
   /** P5i: add to the story encounters. Touches no card and no review log. */
   recordEncounters: (added: readonly Encounter[]) => void;
   /**
@@ -372,6 +393,8 @@ export const useProgress = create<ProgressState>()(
       encounters: [],
       storyRecall: STORY_RECALL_DEFAULT,
       trials: {},
+      ear: EAR_DEFAULT,
+      grammar: {},
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -552,7 +575,7 @@ export const useProgress = create<ProgressState>()(
             reviewLog: state.reviewLog,
             ev,
             now: Date.now(),
-            weights: memoryWeightsFor(state, courseId),
+            weights: isRuleItemId(ev.cardKey.itemId) ? undefined : memoryWeightsFor(state, courseId),
           });
           mutated = out.mutated;
           // The delta the learner store must eventually commit: the log entry
@@ -651,6 +674,32 @@ export const useProgress = create<ProgressState>()(
         const next = joinIn(get().trials, id, words, Date.now());
         if (next !== get().trials) set({ trials: next });
       },
+      recordEarDiagnosis: (id, right, total) => set((s) => ({ ear: recordDiagnosis(s.ear, id, right, total, Date.now()) })),
+      recordEarProbe: (contrast, kind, right) => set((s) => ({ ear: recordProbe(s.ear, contrast, kind, right, Date.now()) })),
+      recordEarSession: (id, done) => set((s) => ({ ear: recordSession(s.ear, id, done, Date.now()) })),
+      markEarSuggested: () => set((s) => ({ ear: { ...s.ear, suggestedDay: dayString(new Date()) } })),
+      noteRules: (courseId, hits) => {
+        if (hits.length === 0) return;
+        const now = Date.now();
+        set((s) => {
+          const grammar = noteHits(s.grammar, hits, now);
+          const course = s.courses[courseId];
+          // Cards of this course are in memory only when it is the active one and its data has been read.
+          if (!s.learnerReady || courseId !== s.activeCourseId || !hasCapability(courseId, "fsrs")) return { grammar };
+          const keys = [...new Set(hits.map((h) => h.rule))]
+            .filter((rule) => wantsCard(grammar[rule]))
+            .map((rule) => serializeCardKey({ itemId: rule, skill: "recognize" }))
+            .filter((key) => course?.cards?.[key] === undefined);
+          if (keys.length === 0) return { grammar };
+          const card = fsrsScheduler.initialCard(now + RULE_FIRST_DAYS * 86_400_000);
+          recordLearnerDelta({ cardUpserts: keys.map((cardKey) => ({ courseId, cardKey, card })), logAppends: [], logRemovals: [] });
+          return {
+            grammar,
+            ...updateCourse(s, courseId, (c) => ({ ...c, cards: { ...c.cards, ...Object.fromEntries(keys.map((key) => [key, card])) } })),
+          };
+        });
+      },
+      ruleFixed: (rule) => set((s) => ({ grammar: noteFixed(s.grammar, rule, Date.now()) })),
       recordEncounters: (added) => {
         if (added.length > 0) set((s) => ({ encounters: appendEncounters(s.encounters ?? [], added) }));
       },
@@ -728,10 +777,16 @@ export const useProgress = create<ProgressState>()(
       partialize: (state) => partializeForPersist(state) as unknown as ProgressState,
       migrate: (persisted, version) =>
         migrateProgress(persisted, version, new Date()) as unknown as ProgressState,
-      // Migration checks a blob only when its version changes; a broken trial must not stop Today.
+      // Migration checks a blob only when its version changes; a broken trial, grammar note or ear result must not stop Today.
       merge: (persisted, current) => {
         const stored = (persisted ?? {}) as Partial<ProgressState>;
-        return { ...current, ...stored, trials: normalizeTrials(stored.trials) };
+        return {
+          ...current,
+          ...stored,
+          trials: normalizeTrials(stored.trials),
+          grammar: normalizeGrammar(stored.grammar),
+          ear: normalizeEar(stored.ear),
+        };
       },
       onRehydrateStorage: () => (_state, error) => {
         // No readable storage (the static-export render pass in Node, a

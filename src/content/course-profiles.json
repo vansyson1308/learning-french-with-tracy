@@ -91,6 +91,7 @@
         "examTracks": "src/content/exam/de-exam-tracks.json",
         "dailyWords": "src/content/lexicon/de-daily.json",
         "bridge": "src/content/bridge/de.json",
+        "grammar": "src/content/grammar/de.json",
         "stories": "src/content/stories/de-stories.json",
         "storyAssets": "src/content/stories/de-story-assets.ts"
       },
@@ -123,7 +124,8 @@
         "writing": true,
         "conversation": true,
         "exam": true,
-        "stories": true
+        "stories": true,
+        "ear": true
       },
       "artifacts": {
         "ids": "src/content/ids/en.json",
@@ -144,8 +146,11 @@
         "scenarios": "src/content/interaction/en-scenarios.json",
         "examTracks": "src/content/exam/en-exam-tracks.json",
         "dailyWords": "src/content/lexicon/en-daily.json",
+        "grammar": "src/content/grammar/en.json",
         "stories": "src/content/stories/en-stories.json",
-        "storyAssets": "src/content/stories/en-story-assets.ts"
+        "storyAssets": "src/content/stories/en-story-assets.ts",
+        "ear": "src/content/ear/en-ear.json",
+        "earAssets": "src/content/ear/en-ear-assets.ts"
       },
       "beta": true
     },
@@ -234,6 +239,7 @@
         "examTracks": "src/content/exam/es-exam-tracks.json",
         "dailyWords": "src/content/lexicon/es-daily.json",
         "bridge": "src/content/bridge/es.json",
+        "grammar": "src/content/grammar/es.json",
         "stories": "src/content/stories/es-stories.json",
         "storyAssets": "src/content/stories/es-story-assets.ts"
       },
@@ -265,6 +271,7 @@
         "speaking": true,
         "writing": true,
         "conversation": true,
+        "exam": true,
         "stories": true
       },
       "artifacts": {
@@ -284,7 +291,9 @@
         "speech": "src/content/speech/fr-speech-items.json",
         "writing": "src/content/writing/fr-writing.json",
         "scenarios": "src/content/interaction/fr-scenarios.json",
+        "examTracks": "src/content/exam/fr-exam-tracks.json",
         "dailyWords": "src/content/lexicon/fr-daily.json",
+        "grammar": "src/content/grammar/fr.json",
         "stories": "src/content/stories/fr-stories.json",
         "storyAssets": "src/content/stories/fr-story-assets.ts"
       }
@@ -315,6 +324,7 @@
         "speaking": true,
         "writing": true,
         "conversation": true,
+        "exam": true,
         "stories": true
       },
       "artifacts": {
@@ -334,8 +344,10 @@
         "speech": "src/content/speech/fr-vi-speech-items.json",
         "writing": "src/content/writing/fr-vi-writing.json",
         "scenarios": "src/content/interaction/fr-vi-scenarios.json",
+        "examTracks": "src/content/exam/fr-vi-exam-tracks.json",
         "dailyWords": "src/content/lexicon/fr-daily.json",
         "bridge": "src/content/bridge/fr.json",
+        "grammar": "src/content/grammar/fr-vi.json",
         "stories": "src/content/stories/fr-vi-stories.json",
         "storyAssets": "src/content/stories/fr-story-assets.ts"
       },
@@ -426,6 +438,7 @@
         "examTracks": "src/content/exam/it-exam-tracks.json",
         "dailyWords": "src/content/lexicon/it-daily.json",
         "bridge": "src/content/bridge/it.json",
+        "grammar": "src/content/grammar/it.json",
         "stories": "src/content/stories/it-stories.json",
         "storyAssets": "src/content/stories/it-story-assets.ts"
       },
@@ -516,6 +529,7 @@
         "examTracks": "src/content/exam/ja-exam-tracks.json",
         "dailyWords": "src/content/lexicon/ja-daily.json",
         "bridge": "src/content/bridge/ja.json",
+        "grammar": "src/content/grammar/ja.json",
         "stories": "src/content/stories/ja-stories.json",
         "storyAssets": "src/content/stories/ja-story-assets.ts"
       },
@@ -585,7 +599,8 @@
         "writing": true,
         "conversation": true,
         "exam": true,
-        "stories": true
+        "stories": true,
+        "ear": true
       },
       "artifacts": {
         "ids": "src/content/ids/ko.json",
@@ -607,8 +622,11 @@
         "examTracks": "src/content/exam/ko-exam-tracks.json",
         "dailyWords": "src/content/lexicon/ko-daily.json",
         "bridge": "src/content/bridge/ko.json",
+        "grammar": "src/content/grammar/ko.json",
         "stories": "src/content/stories/ko-stories.json",
-        "storyAssets": "src/content/stories/ko-story-assets.ts"
+        "storyAssets": "src/content/stories/ko-story-assets.ts",
+        "ear": "src/content/ear/ko-ear.json",
+        "earAssets": "src/content/ear/ko-ear-assets.ts"
       },
       "beta": true,
       "deviceVoiceScoredListening": true
@@ -727,6 +745,7 @@
         "examTracks": "src/content/exam/zh-exam-tracks.json",
         "dailyWords": "src/content/lexicon/zh-daily.json",
         "bridge": "src/content/bridge/zh.json",
+        "grammar": "src/content/grammar/zh.json",
         "stories": "src/content/stories/zh-stories.json",
         "storyAssets": "src/content/stories/zh-story-assets.ts"
       },

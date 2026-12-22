@@ -45,6 +45,9 @@ export function ExamResults({
   const checks = examRuleChecks(track, score);
   const missed = checks.filter((c) => c.met === false);
   const takenSections = score.sections.filter((s) => s.points !== null);
+  // The note explains how a message is scored; the credit of a conversation (P5k) is not one.
+  const writingSections = new Set(track.sections.filter((s) => s.skill === "writing").map((s) => s.id));
+  const writingItems = new Set(track.items.filter((i) => writingSections.has(i.sectionId)).map((i) => i.id));
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -57,7 +60,7 @@ export function ExamResults({
               {t("exam.results.sectionLine", { section: s.title, points: fmt(s.points ?? 0), max: fmt(s.maxPoints), correct: s.correct, total: s.administered })}
             </Text>
           ))}
-          {itemResults.some((r) => r.credit !== undefined) ? (
+          {itemResults.some((r) => r.credit !== undefined && writingItems.has(r.itemId)) ? (
             <Text style={styles.rowMuted} testID="exam-rubric-estimate">
               {t("exam.results.rubricEstimate")}
             </Text>

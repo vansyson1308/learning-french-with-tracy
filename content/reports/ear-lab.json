@@ -1,0 +1,394 @@
+{
+  "format": "ear-lab",
+  "version": 1,
+  "note": "P5g. A contrast is offered only with enough words, voices and probe questions; otherwise the app does not show it. probe says what its result can speak for: voices never trained with, questions with a new voice, questions with a new word. recogniserHeard counts every clip that was said, also the dropped ones: a technical signal, not a listening test.",
+  "languages": {
+    "en": {
+      "source": "synthetic",
+      "contrasts": [
+        {
+          "id": "en.final-voicing",
+          "offered": true,
+          "missing": [],
+          "words": 30,
+          "clips": 84,
+          "voices": {
+            "training": 6,
+            "heldOut": 2
+          },
+          "probe": {
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 20,
+            "newVoice": 20,
+            "newWord": 14
+          },
+          "realFoils": 84,
+          "recogniserHeard": {
+            "voiced": {
+              "target": 33,
+              "foil": 5,
+              "unclear": 10
+            },
+            "voiceless": {
+              "target": 38,
+              "foil": 1,
+              "unclear": 9
+            }
+          },
+          "bytes": 118766
+        },
+        {
+          "id": "en.ih-ee",
+          "offered": true,
+          "missing": [],
+          "words": 32,
+          "clips": 94,
+          "voices": {
+            "training": 6,
+            "heldOut": 2
+          },
+          "probe": {
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 22,
+            "newVoice": 22,
+            "newWord": 16
+          },
+          "realFoils": 94,
+          "recogniserHeard": {
+            "ih": {
+              "target": 25,
+              "foil": 0,
+              "unclear": 23
+            },
+            "ee": {
+              "target": 24,
+              "foil": 1,
+              "unclear": 23
+            }
+          },
+          "bytes": 129613
+        },
+        {
+          "id": "en.th-t",
+          "offered": true,
+          "missing": [],
+          "words": 24,
+          "clips": 78,
+          "voices": {
+            "training": 6,
+            "heldOut": 2
+          },
+          "probe": {
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 24,
+            "newVoice": 24,
+            "newWord": 12
+          },
+          "realFoils": 78,
+          "recogniserHeard": {
+            "th": {
+              "target": 27,
+              "foil": 0,
+              "unclear": 12
+            },
+            "t": {
+              "target": 22,
+              "foil": 0,
+              "unclear": 17
+            }
+          },
+          "bytes": 105754
+        },
+        {
+          "id": "en.ae-e",
+          "offered": true,
+          "missing": [],
+          "words": 32,
+          "clips": 78,
+          "voices": {
+            "training": 6,
+            "heldOut": 2
+          },
+          "probe": {
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 24,
+            "newVoice": 24,
+            "newWord": 16
+          },
+          "realFoils": 78,
+          "recogniserHeard": {
+            "ae": {
+              "target": 35,
+              "foil": 3,
+              "unclear": 10
+            },
+            "e": {
+              "target": 28,
+              "foil": 6,
+              "unclear": 14
+            }
+          },
+          "bytes": 114647
+        }
+      ]
+    },
+    "ja": {
+      "source": "synthetic",
+      "contrasts": [
+        {
+          "id": "ja.long-vowel",
+          "offered": false,
+          "missing": [
+            "0 of 24 words",
+            "short: 0 of 6 words",
+            "short: no pair with both sides in training",
+            "short: not in the probe",
+            "long: 0 of 6 words",
+            "long: no pair with both sides in training",
+            "long: not in the probe",
+            "0 of 4 training voices",
+            "no woman in training",
+            "no man in training",
+            "0 of 2 voices with both sounds",
+            "no new voice in the probe",
+            "0 of 16 probe questions"
+          ],
+          "words": 0,
+          "clips": 0,
+          "voices": {
+            "training": 0,
+            "heldOut": 0
+          },
+          "probe": {
+            "voices": [],
+            "questions": 0,
+            "newVoice": 0,
+            "newWord": 0
+          },
+          "realFoils": 0,
+          "bytes": 0
+        },
+        {
+          "id": "ja.sokuon",
+          "offered": false,
+          "missing": [
+            "0 of 24 words",
+            "single: 0 of 6 words",
+            "single: no pair with both sides in training",
+            "single: not in the probe",
+            "double: 0 of 6 words",
+            "double: no pair with both sides in training",
+            "double: not in the probe",
+            "0 of 4 training voices",
+            "no woman in training",
+            "no man in training",
+            "0 of 2 voices with both sounds",
+            "no new voice in the probe",
+            "0 of 16 probe questions"
+          ],
+          "words": 0,
+          "clips": 0,
+          "voices": {
+            "training": 0,
+            "heldOut": 0
+          },
+          "probe": {
+            "voices": [],
+            "questions": 0,
+            "newVoice": 0,
+            "newWord": 0
+          },
+          "realFoils": 0,
+          "bytes": 0
+        }
+      ]
+    },
+    "ko": {
+      "source": "human",
+      "contrasts": [
+        {
+          "id": "ko.laryngeal",
+          "offered": true,
+          "missing": [],
+          "words": 38,
+          "clips": 59,
+          "voices": {
+            "training": 10,
+            "heldOut": 2
+          },
+          "probe": {
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 18,
+            "newVoice": 7,
+            "newWord": 16
+          },
+          "realFoils": 59,
+          "bytes": 592748
+        },
+        {
+          "id": "ko.s-ss",
+          "offered": true,
+          "missing": [],
+          "words": 37,
+          "clips": 49,
+          "voices": {
+            "training": 9,
+            "heldOut": 2
+          },
+          "probe": {
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 20,
+            "newVoice": 6,
+            "newWord": 18
+          },
+          "realFoils": 49,
+          "bytes": 468581
+        },
+        {
+          "id": "ko.eo-o",
+          "offered": true,
+          "missing": [],
+          "words": 60,
+          "clips": 81,
+          "voices": {
+            "training": 10,
+            "heldOut": 2
+          },
+          "probe": {
+            "voices": [
+              "f",
+              "m"
+            ],
+            "questions": 24,
+            "newVoice": 13,
+            "newWord": 24
+          },
+          "realFoils": 81,
+          "bytes": 774289
+        }
+      ]
+    },
+    "zh": {
+      "source": "synthetic",
+      "contrasts": [
+        {
+          "id": "zh.tone-2-3",
+          "offered": false,
+          "missing": [
+            "0 of 24 words",
+            "tone2: 0 of 6 words",
+            "tone2: no pair with both sides in training",
+            "tone2: not in the probe",
+            "tone3: 0 of 6 words",
+            "tone3: no pair with both sides in training",
+            "tone3: not in the probe",
+            "0 of 4 training voices",
+            "no woman in training",
+            "no man in training",
+            "0 of 2 voices with both sounds",
+            "no new voice in the probe",
+            "0 of 16 probe questions"
+          ],
+          "words": 0,
+          "clips": 0,
+          "voices": {
+            "training": 0,
+            "heldOut": 0
+          },
+          "probe": {
+            "voices": [],
+            "questions": 0,
+            "newVoice": 0,
+            "newWord": 0
+          },
+          "realFoils": 0,
+          "bytes": 0
+        },
+        {
+          "id": "zh.tone-1-4",
+          "offered": false,
+          "missing": [
+            "0 of 24 words",
+            "tone1: 0 of 6 words",
+            "tone1: no pair with both sides in training",
+            "tone1: not in the probe",
+            "tone4: 0 of 6 words",
+            "tone4: no pair with both sides in training",
+            "tone4: not in the probe",
+            "0 of 4 training voices",
+            "no woman in training",
+            "no man in training",
+            "0 of 2 voices with both sounds",
+            "no new voice in the probe",
+            "0 of 16 probe questions"
+          ],
+          "words": 0,
+          "clips": 0,
+          "voices": {
+            "training": 0,
+            "heldOut": 0
+          },
+          "probe": {
+            "voices": [],
+            "questions": 0,
+            "newVoice": 0,
+            "newWord": 0
+          },
+          "realFoils": 0,
+          "bytes": 0
+        },
+        {
+          "id": "zh.retroflex-dental",
+          "offered": false,
+          "missing": [
+            "0 of 24 words",
+            "retroflex: 0 of 6 words",
+            "retroflex: no pair with both sides in training",
+            "retroflex: not in the probe",
+            "dental: 0 of 6 words",
+            "dental: no pair with both sides in training",
+            "dental: not in the probe",
+            "0 of 4 training voices",
+            "no woman in training",
+            "no man in training",
+            "0 of 2 voices with both sounds",
+            "no new voice in the probe",
+            "0 of 16 probe questions"
+          ],
+          "words": 0,
+          "clips": 0,
+          "voices": {
+            "training": 0,
+            "heldOut": 0
+          },
+          "probe": {
+            "voices": [],
+            "questions": 0,
+            "newVoice": 0,
+            "newWord": 0
+          },
+          "realFoils": 0,
+          "bytes": 0
+        }
+      ]
+    }
+  }
+}

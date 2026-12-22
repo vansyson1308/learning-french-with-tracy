@@ -21,7 +21,15 @@ export type MessagePointsSpec = {
   minTokens: number;
   maxTokens: number;
   maxPoints: number;
+  /** P5k: below this many words the message earns nothing (DELF A1: 19 words or fewer). */
+  noPointsBelowWords?: number;
+  /** P5k: with none of the task's points the text is off the subject: greeting, closing and length earn nothing. */
+  offSubjectRule?: true;
 };
+
+/** P5k: a form marked per right answer (DELF A1 exercise 1): the slots of its fields and the points they share. */
+export type FormPointsSpec = { fieldSlotIds: string[]; maxPoints: number };
+export type WritingPointsSpec = MessagePointsSpec | FormPointsSpec;
 
 export type MessageCriterion = { id: "points" | "greeting" | "closing" | "length" | "comprehensible"; earned: number; max: number };
 export type MessagePoints = { points: number; maxPoints: number; criteria: MessageCriterion[] };
@@ -45,15 +53,30 @@ export function messagePointsSpecFor(rubric: WritingRubric, maxPoints: number): 
   };
 }
 
+/** Share (0..1) of a form's points: right fields over fields. Nothing filled in is no evidence: null. */
+export function formShare(evaluation: WritingEvaluation, spec: FormPointsSpec): number | null {
+  if (evaluation.verdict === "insufficiently_scorable") return null;
+  const matched = new Set(evaluation.matchedSlotIds);
+  return spec.fieldSlotIds.filter((id) => matched.has(id)).length / spec.fieldSlotIds.length;
+}
+
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
-export function messagePoints(evaluation: WritingEvaluation, spec: MessagePointsSpec): MessagePoints | null {
+/** Words as an exam counts them: what stands between two spaces ("j'ai" is one), a lone punctuation mark is none. */
+export function wordsBetweenSpaces(text: string): number {
+  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+}
+
+/** `text` is the message itself; only a spec with `noPointsBelowWords` needs it. */
+export function messagePoints(evaluation: WritingEvaluation, spec: MessagePointsSpec, text?: string): MessagePoints | null {
   if (evaluation.verdict === "insufficiently_scorable" || evaluation.knownShare < KNOWN_SHARE_FLOOR) return null;
+  const tooShort = spec.noPointsBelowWords !== undefined && text !== undefined && wordsBetweenSpaces(text) < spec.noPointsBelowWords;
   const scale = spec.maxPoints / 10;
   const matched = new Set(evaluation.matchedSlotIds);
   const copiedPrompt = evaluation.feedback.some((m) => m.key === "rubric.ownAnswer");
   const covered = spec.pointSlotIds.filter((id) => matched.has(id)).length;
-  const part = (id: MessageCriterion["id"], share: number): MessageCriterion => ({ id, earned: r2(copiedPrompt ? 0 : share * WEIGHTS[id] * scale), max: r2(WEIGHTS[id] * scale) });
+  const offSubject = spec.offSubjectRule === true && covered === 0;
+  const part = (id: MessageCriterion["id"], share: number): MessageCriterion => ({ id, earned: r2(copiedPrompt || tooShort || (offSubject && id !== "comprehensible") ? 0 : share * WEIGHTS[id] * scale), max: r2(WEIGHTS[id] * scale) });
   const criteria: MessageCriterion[] = [
     part("points", spec.pointSlotIds.length === 0 ? 0 : covered / spec.pointSlotIds.length),
     part("greeting", matched.has(spec.greetingSlotId) ? 1 : 0),
