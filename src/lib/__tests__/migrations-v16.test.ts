@@ -19,10 +19,10 @@ const grammar: GrammarProgress = {
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v15 → v16: grammar rules", () => {
-  test("PERSIST_VERSION is 16", () => expect(PERSIST_VERSION).toBe(16));
+  test("PERSIST_VERSION is 17", () => expect(PERSIST_VERSION).toBe(17));
 
   test("an existing learner starts with none; nothing else changes", () => {
-    const { grammar: none, ...rest } = migrateProgress(v15(), 15, NOW);
+    const { grammar: none, ear: _ear, ...rest } = migrateProgress(v15(), 15, NOW); // ear: v17
     expect(none).toEqual({});
     expect(JSON.stringify(rest)).toBe(JSON.stringify(v15()));
   });

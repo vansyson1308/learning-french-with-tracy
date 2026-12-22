@@ -49,6 +49,8 @@
  *       learner's own words. Every existing learner starts with none.
  *   v16 P5e: `grammar` arrives: which grammar rules the learner broke and
  *       when. Every existing learner starts with none.
+ *   v17 P5g: `ear` arrives: checks and sessions of the ear lab, as counts
+ *       and times. Every existing learner starts with none.
  *   v14 P5c: nothing in the blob moves. The learner store beside it holds the
  *       learner's own texts and words from here on; the number makes an older
  *       app refuse a backup whose texts it would silently leave out.
@@ -83,14 +85,14 @@ import { normalizeReadingAid, type ReadingAidSettings } from "../learning/readin
 import { estimateFsrsCardFromSm2 } from "../learning/sm2-migration";
 import { normalizeEncounters, normalizeStoryRecall, type Encounter } from "../stories/encounters";
 import type { SrsEntry } from "../srs";
-import type { EarState } from "../ear/progress";
+import { normalizeEar, type EarState } from "../ear/progress";
 import { normalizeTrials, type Trials } from "../trial/trial";
 import {
   emptyAssessmentState,
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 16;
+export const PERSIST_VERSION = 17;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -175,10 +177,10 @@ export type PersistedProgress = {
   storyRecall?: boolean;
   /** v15 (P5j). */
   trials?: Trials;
-  /** P5g; optional until its own version numbers it. */
-  ear?: EarState;
   /** v16 (P5e). */
   grammar?: GrammarProgress;
+  /** v17 (P5g). */
+  ear?: EarState;
 } & Record<string, unknown>;
 
 /** Route ids that practice sessions historically wrote into completedLessons. */
@@ -667,6 +669,11 @@ export function migrateProgress(
   if (fromVersion < 16 && toVersion >= 16) {
     checkFailureSeam(16);
     state = { ...(state as PersistedProgress), grammar: normalizeGrammar((state as PersistedProgress).grammar) };
+  }
+  // v16 → v17 (P5g): sound results already present are kept. Idempotent.
+  if (fromVersion < 17 && toVersion >= 17) {
+    checkFailureSeam(17);
+    state = { ...(state as PersistedProgress), ear: normalizeEar((state as PersistedProgress).ear) };
   }
   return state as PersistedProgress;
 }

@@ -135,7 +135,7 @@ type ProgressState = {
   storyRecall: boolean;
   /** P5j (v15): trials of two ways of teaching on the learner's own words; none runs until they start one. */
   trials: Trials;
-  /** P5g: what the ear lab keeps: counts and days per contrast. Nothing else in this store reads it. */
+  /** P5g (v17): what the ear lab keeps: counts and days per contrast. Nothing else in this store reads it. */
   ear: EarState;
   /** P5e (v16): grammar rules the learner broke, per rule id; no answer is kept (grammar/progress.ts). */
   grammar: GrammarProgress;

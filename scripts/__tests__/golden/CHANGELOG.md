@@ -1860,3 +1860,11 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      src/content/grammar/ja.json
 - compile: new      src/content/grammar/ko.json
 - compile: new      src/content/grammar/zh.json
+
+## 2026-12-22 — P5g: persist v17 adds the field ear (results of the ear lab, empty for every existing learner); no French output changes
+
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
