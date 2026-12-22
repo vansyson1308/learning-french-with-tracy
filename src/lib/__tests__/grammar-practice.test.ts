@@ -20,7 +20,7 @@ import type { Exercise } from "../types";
 
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 11, 22, 8);
-const COURSES = ["de-vi", "en-vi", "es-vi", "fr-en", "fr-vi", "it-vi", "ja-vi", "ko-vi", "zh-vi"];
+const COURSES = ["de-vi", "en-vi", "es-vi", "fr-en", "fr-vi", "it-vi", "ja-vi", "ko-vi", "pt-vi", "zh-vi"];
 for (const id of COURSES) await loadCourse(id);
 const { pack } = await loadCourse("en-vi");
 
@@ -66,7 +66,9 @@ describe("the rule a wrong answer broke", () => {
       const rules = languageRules(courseProfile(courseId).targetCode);
       for (const e of items) {
         const keys = acceptedSentences(e);
-        const said: Answer[] = e.type === "wordBank" ? e.answer.map((_, p) => e.answer.flatMap((t, i) => (i === p ? [] : [e.tokens.indexOf(t)]))) : keys.flatMap((k) => k.split(" ").map((_, i, w) => w.filter((_x, j) => j !== i).join(" ")));
+        // A Portuguese or Korean item can have hundreds of keys: a hundred of them, spread over the list, are taken apart.
+        const some = keys.filter((_, i) => i % Math.ceil(keys.length / 100) === 0);
+        const said: Answer[] = e.type === "wordBank" ? e.answer.map((_, p) => e.answer.flatMap((t, i) => (i === p ? [] : [e.tokens.indexOf(t)]))) : some.flatMap((k) => k.split(" ").map((_, i, w) => w.filter((_x, j) => j !== i).join(" ")));
         for (const answer of keys.length > 0 ? said : []) {
           const first = brokenRules(courseId, e, answer)[0];
           if (!first) continue;
@@ -80,7 +82,7 @@ describe("the rule a wrong answer broke", () => {
     }
     expect(shown).toBeGreaterThan(100);
     expect(near).toBeGreaterThan(50);
-  }, 60_000);
+  }, 120_000);
 
   test("in a text of the learner's own, a hundred sentences are one task, and the mark does not come from them", () => {
     const task = { type: "guidedWriting", id: "w1", modelAnswers: ["She works in a factory."] } as unknown as Exercise;

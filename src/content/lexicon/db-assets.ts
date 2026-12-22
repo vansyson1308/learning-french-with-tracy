@@ -20,7 +20,7 @@ export const LEXICON_DB_ASSETS: Record<string, { name: string; contentHash: stri
   "ja-en": { name: "ja-en-lexicon-v3-c8772f8b3442a06f.db", contentHash: "c8772f8b3442a06f", asset: require("../../../assets/lexicon/ja-en-lexicon-v3-c8772f8b3442a06f.db") },
   "ko": { name: "ko-lexicon-v3-a57be6c9dc92ce0d.db", contentHash: "a57be6c9dc92ce0d", asset: require("../../../assets/lexicon/ko-lexicon-v3-a57be6c9dc92ce0d.db") },
   "ko-en": { name: "ko-en-lexicon-v3-02ef3066750d9ea1.db", contentHash: "02ef3066750d9ea1", asset: require("../../../assets/lexicon/ko-en-lexicon-v3-02ef3066750d9ea1.db") },
-  "pt": { name: "pt-lexicon-v3-7c86b8023581fc75.db", contentHash: "7c86b8023581fc75", asset: require("../../../assets/lexicon/pt-lexicon-v3-7c86b8023581fc75.db") },
+  "pt": { name: "pt-lexicon-v3-6fb3019c4817ee96.db", contentHash: "6fb3019c4817ee96", asset: require("../../../assets/lexicon/pt-lexicon-v3-6fb3019c4817ee96.db") },
   "pt-en": { name: "pt-en-lexicon-v3-e6f39b04955621f6.db", contentHash: "e6f39b04955621f6", asset: require("../../../assets/lexicon/pt-en-lexicon-v3-e6f39b04955621f6.db") },
   "zh": { name: "zh-lexicon-v3-246be96fba151e7d.db", contentHash: "246be96fba151e7d", asset: require("../../../assets/lexicon/zh-lexicon-v3-246be96fba151e7d.db") },
   "zh-en": { name: "zh-en-lexicon-v3-ca3f6322a7ed8dfd.db", contentHash: "ca3f6322a7ed8dfd", asset: require("../../../assets/lexicon/zh-en-lexicon-v3-ca3f6322a7ed8dfd.db") },

@@ -18,8 +18,9 @@ import scenarios from "../interaction/pt-scenarios.json";
 import examTracks from "../exam/pt-exam-tracks.json";
 import dailyWords from "../lexicon/pt-daily.json";
 import bridge from "../bridge/pt.json";
+import grammar from "../grammar/pt.json";
 import stories from "../stories/pt-stories.json";
 import { STORY_SENTENCE_ASSETS as storyAssets } from "../stories/pt-story-assets";
 import type { CourseArtifacts } from "../../lib/content-registry";
 
-export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, stories, storyAssets };
+export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, grammar, stories, storyAssets };

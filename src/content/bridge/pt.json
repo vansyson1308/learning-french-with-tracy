@@ -3,6 +3,14 @@
   "language": "pt",
   "from": "en",
   "links": {
+    "pt:w:mulher": {
+      "match": "false",
+      "pos": "same",
+      "word": "mother",
+      "enId": "en:w:mother",
+      "sense": "mẹ",
+      "note": "mulher là người phụ nữ; mẹ (mother) là mãe."
+    },
     "pt:w:comer": {
       "match": "false",
       "pos": "same",
@@ -173,7 +181,8 @@
       "word": "today",
       "enId": "en:w:today",
       "sense": "hôm nay",
-      "note": "todo dia là mỗi ngày; hôm nay (today) là hoje."
+      "note": "todo dia là mỗi ngày; hôm nay (today) là hoje.",
+      "ask": false
     },
     "pt:w:do": {
       "match": "false",
@@ -348,6 +357,14 @@
       "word": "family",
       "enId": "en:w:family",
       "sense": "gia đình"
+    },
+    "pt:w:pai": {
+      "match": "false",
+      "pos": "different",
+      "word": "pay",
+      "enId": "en:w:pay",
+      "sense": "trả tiền",
+      "note": "pai là bố; trả tiền (pay) là pagar."
     },
     "pt:w:marido": {
       "match": "shifted",
@@ -562,6 +579,14 @@
       "enId": "en:w:six",
       "sense": "sáu"
     },
+    "pt:w:nove": {
+      "match": "same",
+      "pos": "same",
+      "word": "nine",
+      "enId": "en:w:nine",
+      "sense": "chín",
+      "note": "nove là số chín; mới (new) là novo."
+    },
     "pt:w:onze": {
       "match": "false",
       "pos": "different",
@@ -660,21 +685,13 @@
       "sense": "sống, ở",
       "note": "livre là rảnh, còn trống; sống, ở (live) là viver, morar."
     },
-    "pt:w:cansado": {
-      "match": "false",
-      "pos": "different",
-      "word": "cancel",
-      "enId": "en:w:cancel",
-      "sense": "hủy",
-      "note": "cansado là mệt; hủy (cancel) là cancelar."
-    },
     "pt:w:forte": {
       "match": "false",
       "pos": "different",
       "word": "forty",
       "enId": "en:w:forty",
       "sense": "bốn mươi",
-      "note": "forte là mạnh, khỏe; bốn mươi (forty) là quarenta."
+      "note": "forte là mạnh, khỏe, với cà phê là đậm; bốn mươi (forty) là quarenta."
     },
     "pt:w:importante": {
       "match": "same",
@@ -767,6 +784,14 @@
       "enId": "en:w:coffee",
       "sense": "cà phê",
       "note": "café da manhã là cả bữa sáng; riêng cà phê (coffee) chỉ là café."
+    },
+    "pt:w:jantar": {
+      "match": "false",
+      "pos": "same",
+      "word": "January",
+      "enId": "en:w:january",
+      "sense": "tháng Một",
+      "note": "jantar là bữa tối; tháng Một (January) là janeiro."
     },
     "pt:w:lanche": {
       "match": "false",
@@ -875,7 +900,7 @@
       "sense": "căn hộ"
     },
     "pt:w:quarto": {
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "word": "quarter",
       "enId": "en:w:quarter",
@@ -903,6 +928,14 @@
       "word": "TV",
       "enId": "en:w:tv",
       "sense": "ti vi"
+    },
+    "pt:w:mao": {
+      "match": "false",
+      "pos": "same",
+      "word": "man",
+      "enId": "en:w:man",
+      "sense": "người đàn ông",
+      "note": "mão là bàn tay; người đàn ông (man) là homem."
     },
     "pt:w:costas": {
       "match": "false",
@@ -982,7 +1015,7 @@
       "note": "lugar là chỗ, nơi; hành lý (luggage) là bagagem."
     },
     "pt:w:banco": {
-      "match": "same",
+      "match": "shifted",
       "pos": "same",
       "word": "bank",
       "enId": "en:w:bank",
@@ -1038,14 +1071,6 @@
       "word": "supermarket",
       "enId": "en:w:supermarket",
       "sense": "siêu thị"
-    },
-    "pt:w:mundo": {
-      "match": "false",
-      "pos": "same",
-      "word": "Monday",
-      "enId": "en:w:monday",
-      "sense": "thứ Hai",
-      "note": "mundo là thế giới; thứ Hai (Monday) là segunda-feira."
     },
     "pt:w:entrada": {
       "match": "shifted",
@@ -1104,7 +1129,7 @@
       "pos": "same",
       "word": "sign",
       "enId": "en:w:sign",
-      "sense": "biển báo; ký tên",
+      "sense": "dấu hiệu; biển báo; ký tên",
       "note": "sinal là đèn giao thông, dấu hiệu; biển báo (sign) là placa, ký tên là assinar."
     },
     "pt:w:trabalho": {
@@ -1121,7 +1146,7 @@
       "word": "chef",
       "enId": "en:w:chef",
       "sense": "đầu bếp",
-      "note": "chefe là sếp; đầu bếp (chef) là cozinheiro."
+      "note": "chefe là sếp; đầu bếp (chef) là cozinheiro, bếp trưởng là chefe de cozinha."
     },
     "pt:w:colega": {
       "match": "same",
@@ -1174,6 +1199,23 @@
       "word": "course",
       "enId": "en:w:course",
       "sense": "khóa học"
+    },
+    "pt:w:aluno": {
+      "match": "false",
+      "pos": "different",
+      "word": "alone",
+      "enId": "en:w:alone",
+      "sense": "một mình",
+      "note": "aluno là học sinh; một mình (alone) là sozinho."
+    },
+    "pt:w:livro": {
+      "match": "false",
+      "pos": "same",
+      "word": "library",
+      "enId": "en:w:library",
+      "sense": "thư viện",
+      "note": "livro là quyển sách; thư viện (library) là biblioteca.",
+      "ask": false
     },
     "pt:w:papel": {
       "match": "same",
@@ -1365,6 +1407,14 @@
       "enId": "en:w:idea",
       "sense": "ý tưởng, ý kiến"
     },
+    "pt:w:vida": {
+      "match": "false",
+      "pos": "same",
+      "word": "visa",
+      "enId": "en:w:visa",
+      "sense": "thị thực",
+      "note": "vida là cuộc sống; thị thực (visa) là visto."
+    },
     "pt:w:noticia": {
       "match": "false",
       "pos": "same",
@@ -1507,6 +1557,14 @@
       "word": "receive",
       "enId": "en:w:receive",
       "sense": "nhận"
+    },
+    "pt:w:tomar": {
+      "match": "false",
+      "pos": "different",
+      "word": "tomorrow",
+      "enId": "en:w:tomorrow",
+      "sense": "ngày mai",
+      "note": "tomar là uống, dùng bữa; ngày mai (tomorrow) là amanhã."
     },
     "pt:w:brincar": {
       "match": "false",
@@ -1756,7 +1814,7 @@
       "word": "time",
       "enId": "en:w:time",
       "sense": "thời gian; lần; giờ",
-      "note": "time (đọc gần như \"chi-mi\") là đội bóng; thời gian (time) là tempo."
+      "note": "time là đội bóng, đọc khác hẳn từ tiếng Anh; thời gian (time) là tempo."
     },
     "pt:w:areia": {
       "match": "false",
@@ -1803,7 +1861,8 @@
       "word": "chair",
       "enId": "en:w:chair",
       "sense": "cái ghế",
-      "note": "cair là ngã, rơi; cái ghế (chair) là cadeira."
+      "note": "cair là ngã, rơi; cái ghế (chair) là cadeira.",
+      "ask": false
     },
     "pt:w:sorrir": {
       "match": "false",
@@ -1837,6 +1896,14 @@
       "sense": "đồng ý",
       "note": "agradecer là cảm ơn; đồng ý (agree) là concordar."
     },
+    "pt:w:rico": {
+      "match": "false",
+      "pos": "different",
+      "word": "rice",
+      "enId": "en:w:rice",
+      "sense": "cơm, gạo",
+      "note": "rico là giàu; cơm, gạo (rice) là arroz."
+    },
     "pt:w:largo": {
       "match": "shifted",
       "pos": "same",
@@ -1869,7 +1936,7 @@
       "note": "de repente là đột nhiên; lặp lại (repeat) là repetir."
     },
     "pt:w:de-novo": {
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "word": "new",
       "enId": "en:w:new",
@@ -2127,6 +2194,10 @@
       "en:w:six",
       "es:w:seis"
     ],
+    "pt:w:nove": [
+      "de:w:neun",
+      "en:w:nine"
+    ],
     "pt:w:segundo": [
       "en:w:second",
       "es:w:segundo",
@@ -2223,10 +2294,6 @@
       "en:w:center",
       "es:w:centro",
       "it:w:centro"
-    ],
-    "pt:w:banco": [
-      "en:w:bank",
-      "it:w:banca"
     ],
     "pt:w:hospital": [
       "en:w:hospital",

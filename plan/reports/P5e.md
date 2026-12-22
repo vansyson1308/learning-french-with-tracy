@@ -27,6 +27,7 @@ Ngày 2026-12-22 · nhánh `phase-5/grammar-mistakes` · prompt `plan/prompts/P5
 | Japanese | 9 | 4,050 | 118 |
 | Chinese | 9 | 4,399 | 97 |
 | Korean | 10 | 13,209 | 207 |
+| Portuguese (Brazil), added with pt-vi | 10 | 10,885 | 141 |
 
 A new language needs `content/<lang>/grammar/taxonomy.json` and nothing else. `content:validate` refuses a rule without a concept of the course, a detector that speaks between two right sentences, and an example whose mistake its own rule does not find.
 
@@ -76,6 +77,8 @@ A fourth reader (AI) went through the fixes: 40 findings (19 P1, 21 P2), in `P5e
 | Called wrong before | 66 | 63 | 203 | 373 | 13 | 531 | 368 | 272 | 1,889 |
 | Called wrong now | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+  Added with pt-vi: Portuguese, 4,844 sentences and 38 pairs, 0 called wrong. There is no "before" number, and the three reviews and the recheck did not cover it.
+
   The frames and the lists have the same author, so 0 means "none that I thought of". Pairs more than two words apart are not compared.
 - **Price.** Two to thirteen fewer tags a language on the course's own wrong answers (French: none), and the test's floors for de, ja, ko and zh went down by 5 to 15. Most of the lost tags were on answers that are right in some reading; a few are mistakes outside the lists, such as うちが帰りました.
 - **Subject pronoun.** An answer accepted without it is now accepted with it, in every variant: 21 written answers and 6 spoken items of it-vi (io, noi), 5 written answers of es-vi (yo). The Italian list is `WITH_PRONOUN` in `it-review-apply.py`; Spanish has no generator and was edited in the course file.
@@ -112,5 +115,7 @@ A fresh agent (an AI, not a speaker) wrote 25 right sentences and 25 single mist
 | mistakes, right rule | 139 of 200 |
 | mistakes, wrong rule | 0 of 200 |
 | mistakes, silent | 61 of 200 |
+
+Portuguese, added with pt-vi, was not part of this measurement.
 
 The one false alarm: "Me gustó el café." (I liked the coffee) was read as "gusto", because accents are folded. All five detectors of that rule are now silent on the past tense. The check of right neighbours could not see it: it folded accents before it compared. It now decides with the function the app uses. A sweep of about 31,700 accented verb forms in course sentences (es, it, de) found no other right sentence that is tagged.

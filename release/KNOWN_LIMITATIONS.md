@@ -576,7 +576,7 @@ itself.
 - After a tapped mistake in Japanese, Chinese and Korean the learner builds another sentence of the same rule, not the one that went wrong.
 - Rule reviews use the default schedule, also when the learner's word reviews are fitted. No evidence says that word schedules suit grammar rules.
 - The app does not say that mixed practice makes learning faster.
-- Portuguese has no rules yet.
+- The Portuguese rules came later, with the Vietnamese-Portuguese course. No separate language review has read them, by AI or by a person; only their author checked them, against the course and against sentences the author wrote.
 
 ## AI help with the learner's own key (P5f, 2026-12-22)
 
