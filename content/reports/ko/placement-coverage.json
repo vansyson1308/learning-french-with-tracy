@@ -2,7 +2,7 @@
   "generator": "scripts/lib/assessment-reports.ts",
   "placementVersion": 1,
   "maxItems": 28,
-  "totalItems": 21,
+  "totalItems": 22,
   "allComfortableLessonId": "ko-vi:un-l0",
   "stages": [
     {
@@ -53,6 +53,12 @@
           "id": "ko.pcluster.exist",
           "objectiveId": "ko.obj.existence.itda",
           "anchorLessonId": "ko-vi:uc-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "ko.pcluster.numbers_native",
+          "objectiveId": "ko.obj.numbers.two_systems",
+          "anchorLessonId": "ko-vi:ud-l0",
           "itemCount": 1
         },
         {

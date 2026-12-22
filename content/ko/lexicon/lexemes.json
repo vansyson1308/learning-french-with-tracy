@@ -82,7 +82,7 @@
       "partOfSpeech": "expression",
       "glosses": {
         "en": "Goodbye (to someone leaving)",
-        "vi": "chào anh chị đi nhé (nói với người ra về)"
+        "vi": "anh chị về nhé (nói với người ra về)"
       },
       "pronunciation": {
         "value": "annyeonghi gaseyo",
@@ -118,7 +118,7 @@
       "partOfSpeech": "expression",
       "glosses": {
         "en": "Goodbye (when you leave)",
-        "vi": "chào anh chị ở lại (khi mình ra về)"
+        "vi": "tôi về nhé (nói với người ở lại)"
       },
       "pronunciation": {
         "value": "annyeonghi gyeseyo",
@@ -784,7 +784,7 @@
       "partOfSpeech": "expression",
       "glosses": {
         "en": "Thank you for the meal (before eating)",
-        "vi": "xin phép ăn (nói trước bữa ăn)"
+        "vi": "cảm ơn, tôi ăn đây (nói trước bữa ăn)"
       },
       "pronunciation": {
         "value": "jal meokgetseumnida",
@@ -800,7 +800,7 @@
           "target": "잘 먹겠습니다, 사장님.",
           "translations": {
             "en": "Thank you for the meal, boss.",
-            "vi": "Tôi xin phép ăn ạ, thưa giám đốc."
+            "vi": "Cảm ơn giám đốc, tôi ăn đây ạ."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -892,7 +892,7 @@
       "partOfSpeech": "expression",
       "glosses": {
         "en": "Keep up the good work",
-        "vi": "làm việc vui nhé (chào khi mình về trước)"
+        "vi": "anh chị làm tiếp nhé (chào khi mình về trước, không nói với cấp trên)"
       },
       "pronunciation": {
         "value": "sugohaseyo",
@@ -908,7 +908,7 @@
           "target": "먼저 갈게요. 수고하세요.",
           "translations": {
             "en": "I'm leaving first. Keep up the good work.",
-            "vi": "Tôi về trước nhé. Làm việc vui nhé."
+            "vi": "Tôi về trước nhé. Anh chị làm tiếp nhé."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -2986,7 +2986,7 @@
           "target": "우유와 빵을 먹어요.",
           "translations": {
             "en": "I have milk and bread.",
-            "vi": "Tôi ăn sữa với bánh mì."
+            "vi": "Tôi ăn bánh mì và uống sữa."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -4417,10 +4417,10 @@
       "topic": "body",
       "examples": [
         {
-          "target": "의사 선생님이 약을 줬어요.",
+          "target": "의사 선생님이 친절하세요.",
           "translations": {
-            "en": "The doctor gave me medicine.",
-            "vi": "Bác sĩ đã cho tôi thuốc."
+            "en": "The doctor is kind.",
+            "vi": "Bác sĩ rất ân cần."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -4889,7 +4889,7 @@
       "topic": "people",
       "examples": [
         {
-          "target": "식당 아주머니가 친절해요.",
+          "target": "식당 아주머니가 친절하세요.",
           "translations": {
             "en": "The lady at the canteen is kind.",
             "vi": "Cô ở nhà ăn rất tốt bụng."
@@ -7222,7 +7222,7 @@
       ]
     },
     {
-      "id": "ko:w:dalgogi",
+      "id": "ko:w:dakgogi",
       "surface": "닭고기",
       "lemma": "닭고기",
       "lookupForm": "닭고기",
@@ -7470,10 +7470,10 @@
       "topic": "time",
       "examples": [
         {
-          "target": "아침에 여섯 시에 일어나요.",
+          "target": "아침 여섯 시에 일어나요.",
           "translations": {
             "en": "I get up at six in the morning.",
-            "vi": "Buổi sáng tôi dậy lúc sáu giờ."
+            "vi": "Tôi dậy lúc sáu giờ sáng."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -8253,7 +8253,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "change (money)",
-        "vi": "tiền thối lại"
+        "vi": "tiền thừa, tiền trả lại"
       },
       "pronunciation": {
         "value": "geoseureumdon",
@@ -8269,7 +8269,7 @@
           "target": "거스름돈 여기 있어요.",
           "translations": {
             "en": "Here's your change.",
-            "vi": "Tiền thối của anh đây."
+            "vi": "Tiền thừa của anh đây."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -8674,7 +8674,7 @@
       "topic": "numbers",
       "examples": [
         {
-          "target": "제 번호는 공일공이에요.",
+          "target": "제 번호는 공일공으로 시작해요.",
           "translations": {
             "en": "My number starts with zero one zero.",
             "vi": "Số của tôi bắt đầu bằng không một không."
@@ -10958,8 +10958,8 @@
         {
           "target": "수요일에는 야근이 있어요.",
           "translations": {
-            "en": "There's night work on Wednesday.",
-            "vi": "Thứ Tư có làm đêm."
+            "en": "We work late on Wednesday.",
+            "vi": "Thứ Tư phải tăng ca tối."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -11009,7 +11009,7 @@
           "target": "목요일까지 보내 주세요.",
           "translations": {
             "en": "Please send it by Thursday.",
-            "vi": "Hãy gửi trước thứ Năm."
+            "vi": "Chậm nhất là thứ Năm, gửi giúp tôi nhé."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -11395,7 +11395,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "morning (a.m.)",
-        "vi": "buổi sáng (giờ sáng)"
+        "vi": "buổi sáng (từ 0 đến 12 giờ)"
       },
       "pronunciation": {
         "value": "ojeon",
@@ -11445,7 +11445,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "afternoon (p.m.)",
-        "vi": "buổi chiều (giờ chiều)"
+        "vi": "buổi chiều và tối (từ 12 đến 24 giờ)"
       },
       "pronunciation": {
         "value": "ohu",
@@ -11707,7 +11707,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "before",
-        "vi": "trước"
+        "vi": "trước (về thời gian)"
       },
       "pronunciation": {
         "value": "jeon",
@@ -11743,7 +11743,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "after",
-        "vi": "sau"
+        "vi": "sau (về thời gian)"
       },
       "pronunciation": {
         "value": "hu",
@@ -14020,8 +14020,8 @@
       "lookupForm": "불",
       "partOfSpeech": "noun",
       "glosses": {
-        "en": "fire; light",
-        "vi": "lửa; đèn"
+        "en": "light; fire",
+        "vi": "đèn, lửa"
       },
       "pronunciation": {
         "value": "bul",
@@ -14034,7 +14034,7 @@
       "topic": "home",
       "examples": [
         {
-          "target": "방에 불을 끄세요.",
+          "target": "방 불을 끄세요.",
           "translations": {
             "en": "Turn off the light in the room.",
             "vi": "Hãy tắt đèn trong phòng."
@@ -14600,8 +14600,8 @@
         {
           "target": "은행에서 돈을 보내요.",
           "translations": {
-            "en": "I send money at the bank.",
-            "vi": "Tôi gửi tiền ở ngân hàng."
+            "en": "I transfer money at the bank.",
+            "vi": "Tôi ra ngân hàng chuyển tiền."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -14915,7 +14915,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "road, way",
-        "vi": "đường"
+        "vi": "đường (để đi)"
       },
       "pronunciation": {
         "value": "gil",
@@ -14951,7 +14951,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "station",
-        "vi": "ga"
+        "vi": "ga (tàu)"
       },
       "pronunciation": {
         "value": "yeok",
@@ -15745,7 +15745,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "front",
-        "vi": "trước"
+        "vi": "phía trước"
       },
       "pronunciation": {
         "value": "ap",
@@ -15781,7 +15781,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "back, behind",
-        "vi": "sau"
+        "vi": "phía sau"
       },
       "pronunciation": {
         "value": "dwi",
@@ -16354,8 +16354,8 @@
       "lookupForm": "걸리다",
       "partOfSpeech": "verb",
       "glosses": {
-        "en": "to take (time)",
-        "vi": "mất (thời gian)"
+        "en": "to take (time); to catch (an illness)",
+        "vi": "mất (thời gian); bị, mắc (bệnh)"
       },
       "pronunciation": {
         "value": "geollida",
@@ -17142,10 +17142,10 @@
       "topic": "school",
       "examples": [
         {
-          "target": "반장님이 일을 가르쳐 줘요.",
+          "target": "반장님이 일을 가르쳐 주셨어요.",
           "translations": {
-            "en": "The team leader teaches me the work.",
-            "vi": "Tổ trưởng dạy việc cho tôi."
+            "en": "The team leader taught me the work.",
+            "vi": "Tổ trưởng đã dạy việc cho tôi."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -17530,8 +17530,8 @@
       "lookupForm": "쓰다",
       "partOfSpeech": "verb",
       "glosses": {
-        "en": "to write; to use; to wear (a hat)",
-        "vi": "viết; dùng; đội (mũ)"
+        "en": "to write; to use; to wear (a hat, glasses, a mask)",
+        "vi": "viết; dùng; đội (mũ), đeo (kính, khẩu trang)"
       },
       "pronunciation": {
         "value": "sseuda",
@@ -19318,7 +19318,7 @@
       ]
     },
     {
-      "id": "ko:w:maseopda",
+      "id": "ko:w:madeopda",
       "surface": "맛없다",
       "lemma": "맛없다",
       "lookupForm": "맛없다",
@@ -20213,7 +20213,7 @@
       "topic": "people",
       "examples": [
         {
-          "target": "반장님이 친절해요.",
+          "target": "반장님이 친절하세요.",
           "translations": {
             "en": "The team leader is kind.",
             "vi": "Tổ trưởng tốt bụng."
@@ -21367,10 +21367,10 @@
       "topic": "everyday",
       "examples": [
         {
-          "target": "한국어를 잘해요.",
+          "target": "어제 잘 잤어요.",
           "translations": {
-            "en": "You speak Korean well.",
-            "vi": "Bạn nói tiếng Hàn giỏi."
+            "en": "I slept well yesterday.",
+            "vi": "Hôm qua tôi ngủ ngon."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -21803,10 +21803,10 @@
       "topic": "everyday",
       "examples": [
         {
-          "target": "아마 괜찮아요.",
+          "target": "아마 괜찮을 거예요.",
           "translations": {
-            "en": "It's probably fine.",
-            "vi": "Có lẽ không sao."
+            "en": "It'll probably be fine.",
+            "vi": "Có lẽ không sao đâu."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -23193,8 +23193,8 @@
       "lookupForm": "야근",
       "partOfSpeech": "noun",
       "glosses": {
-        "en": "night work",
-        "vi": "làm buổi tối, làm đêm"
+        "en": "working late, evening overtime",
+        "vi": "tăng ca buổi tối, làm thêm đến khuya"
       },
       "pronunciation": {
         "value": "yageun",
@@ -23209,8 +23209,8 @@
         {
           "target": "오늘 야근이 있어요.",
           "translations": {
-            "en": "There's night work today.",
-            "vi": "Hôm nay có làm đêm."
+            "en": "I have to work late today.",
+            "vi": "Hôm nay tôi phải tăng ca tối."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -24184,7 +24184,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "neck; throat",
-        "vi": "cổ; họng"
+        "vi": "cổ, họng"
       },
       "pronunciation": {
         "value": "mok",
@@ -24292,7 +24292,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "leg",
-        "vi": "chân (cẳng chân)"
+        "vi": "chân (cả đùi và cẳng chân)"
       },
       "pronunciation": {
         "value": "dari",
@@ -24428,7 +24428,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "back",
-        "vi": "lưng"
+        "vi": "lưng (từ vai đến eo)"
       },
       "pronunciation": {
         "value": "deung",
@@ -24655,10 +24655,10 @@
       "topic": "body",
       "examples": [
         {
-          "target": "보험 카드 있어요?",
+          "target": "보험이 있어요?",
           "translations": {
-            "en": "Do you have an insurance card?",
-            "vi": "Có thẻ bảo hiểm không?"
+            "en": "Do you have insurance?",
+            "vi": "Bạn có bảo hiểm không?"
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -28071,10 +28071,10 @@
       "topic": "work",
       "examples": [
         {
-          "target": "회의실은 이 층에 없어요.",
+          "target": "회의실은 삼 층에 있어요.",
           "translations": {
-            "en": "The meeting room isn't on this floor.",
-            "vi": "Phòng họp không ở tầng này."
+            "en": "The meeting room is on the third floor.",
+            "vi": "Phòng họp ở tầng ba."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -28784,7 +28784,7 @@
           "target": "김치찌개 두 개 주세요.",
           "translations": {
             "en": "Two kimchi stews, please.",
-            "vi": "Cho tôi hai nồi canh kim chi."
+            "vi": "Cho tôi hai phần canh kim chi."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -28890,7 +28890,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "sugar",
-        "vi": "đường"
+        "vi": "đường (để ăn)"
       },
       "pronunciation": {
         "value": "seoltang",
@@ -29219,10 +29219,10 @@
       "topic": "everyday",
       "examples": [
         {
-          "target": "우산 좀 빌려 주세요.",
+          "target": "친구한테서 우산을 빌렸어요.",
           "translations": {
-            "en": "Can I borrow an umbrella?",
-            "vi": "Cho tôi mượn ô."
+            "en": "I borrowed an umbrella from a friend.",
+            "vi": "Tôi đã mượn ô của một người bạn."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -29399,7 +29399,7 @@
       "topic": "school",
       "examples": [
         {
-          "target": "이제 이해해요.",
+          "target": "이제 이해했어요.",
           "translations": {
             "en": "Now I understand.",
             "vi": "Giờ thì tôi hiểu rồi."
@@ -29925,8 +29925,8 @@
       "lookupForm": "충전하다",
       "partOfSpeech": "verb",
       "glosses": {
-        "en": "to charge",
-        "vi": "sạc"
+        "en": "to charge; to top up",
+        "vi": "sạc (pin); nạp (tiền vào thẻ)"
       },
       "pronunciation": {
         "value": "chungjeonhada",
@@ -30579,7 +30579,7 @@
       "topic": "people",
       "examples": [
         {
-          "target": "사장님은 젊어요.",
+          "target": "사장님은 젊으세요.",
           "translations": {
             "en": "The boss is young.",
             "vi": "Giám đốc còn trẻ."
@@ -31889,10 +31889,10 @@
       "topic": "time",
       "examples": [
         {
-          "target": "삼 년 동안 한국에서 일해요.",
+          "target": "삼 년 동안 한국에서 일했어요.",
           "translations": {
-            "en": "I work in Korea for three years.",
-            "vi": "Tôi làm việc ở Hàn Quốc ba năm."
+            "en": "I worked in Korea for three years.",
+            "vi": "Tôi đã làm việc ở Hàn Quốc ba năm."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -33013,10 +33013,10 @@
       "topic": "everyday",
       "examples": [
         {
-          "target": "이제 그만 하세요.",
+          "target": "이제 그만 먹을게요.",
           "translations": {
-            "en": "Stop now.",
-            "vi": "Giờ thì dừng lại thôi."
+            "en": "I'll stop eating now.",
+            "vi": "Tôi thôi không ăn nữa."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -33063,10 +33063,10 @@
       "topic": "everyday",
       "examples": [
         {
-          "target": "커피 아니면 차?",
+          "target": "커피 마실까요, 아니면 차 마실까요?",
           "translations": {
-            "en": "Coffee or tea?",
-            "vi": "Cà phê hay trà?"
+            "en": "Shall we have coffee or tea?",
+            "vi": "Mình uống cà phê hay uống trà?"
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -36641,8 +36641,8 @@
         {
           "target": "접시를 닦아요.",
           "translations": {
-            "en": "I wipe the plates.",
-            "vi": "Tôi lau đĩa."
+            "en": "I wash the plates.",
+            "vi": "Tôi rửa đĩa."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -37088,7 +37088,7 @@
           "target": "터미널에서 고속버스를 타요.",
           "translations": {
             "en": "I take the express bus at the terminal.",
-            "vi": "Tôi đi xe khách ở bến xe."
+            "vi": "Tôi bắt xe khách ở bến xe."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -37502,7 +37502,7 @@
       "partOfSpeech": "noun",
       "glosses": {
         "en": "gas",
-        "vi": "ga"
+        "vi": "ga (khí đốt)"
       },
       "pronunciation": {
         "value": "gaseu",
@@ -37773,7 +37773,7 @@
       "topic": "time",
       "examples": [
         {
-          "target": "추석에는 사흘 쉬어요.",
+          "target": "추석에는 삼 일 쉬어요.",
           "translations": {
             "en": "We have three days off for Chuseok.",
             "vi": "Trung thu được nghỉ ba ngày."
@@ -38070,7 +38070,7 @@
           "target": "친구에게는 반말을 해요.",
           "translations": {
             "en": "I speak casually to my friends.",
-            "vi": "Với bạn thân thì nói trống không."
+            "vi": "Với bạn bè thì tôi nói thân mật."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -38959,7 +38959,7 @@
       "topic": "feelings",
       "examples": [
         {
-          "target": "반장님이 화났어요.",
+          "target": "반장님이 화나셨어요.",
           "translations": {
             "en": "The team leader got angry.",
             "vi": "Tổ trưởng nổi giận rồi."
@@ -39477,8 +39477,8 @@
       "lookupForm": "빨다",
       "partOfSpeech": "verb",
       "glosses": {
-        "en": "to wash (by hand)",
-        "vi": "giặt (bằng tay)"
+        "en": "to wash (clothes)",
+        "vi": "giặt (quần áo)"
       },
       "pronunciation": {
         "value": "ppalda",
@@ -39785,10 +39785,10 @@
       "topic": "people",
       "examples": [
         {
-          "target": "우리 반장님은 착해요.",
+          "target": "제 동생은 착해요.",
           "translations": {
-            "en": "Our team leader is good-natured.",
-            "vi": "Tổ trưởng của chúng tôi hiền."
+            "en": "My younger sibling is good-natured.",
+            "vi": "Em tôi hiền lành."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -39835,7 +39835,7 @@
       "topic": "clothing",
       "examples": [
         {
-          "target": "겨울 옷은 두꺼워요.",
+          "target": "겨울옷은 두꺼워요.",
           "translations": {
             "en": "Winter clothes are thick.",
             "vi": "Quần áo mùa đông dày."
@@ -40333,8 +40333,8 @@
         {
           "target": "야근해서 졸려요.",
           "translations": {
-            "en": "I'm sleepy from the night shift.",
-            "vi": "Làm đêm nên tôi buồn ngủ."
+            "en": "I worked late, so I'm sleepy.",
+            "vi": "Tăng ca khuya nên tôi buồn ngủ."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -40884,7 +40884,7 @@
           "target": "제가 대신 할게요.",
           "translations": {
             "en": "I'll do it instead.",
-            "vi": "Tôi làm thay cho."
+            "vi": "Để tôi làm thay cho nhé."
           },
           "source": "original-lexicon-etl",
           "key": "add"
@@ -41883,7 +41883,7 @@
       "surface": "점점",
       "lemma": "점점",
       "lookupForm": "점점",
-      "partOfSpeech": "noun",
+      "partOfSpeech": "adverb",
       "glosses": {
         "en": "gradually",
         "vi": "dần dần"
@@ -41896,16 +41896,10 @@
       "reading": {
         "rr": "jeomjeom"
       },
-      "frequency": {
-        "source": "frequencywords",
-        "rawValue": 132.7445,
-        "rank": 252,
-        "band": "common"
-      },
       "topic": "everyday",
       "examples": [
         {
-          "target": "한국어가 점점 쉬워요.",
+          "target": "한국어가 점점 쉬워져요.",
           "translations": {
             "en": "Korean is getting easier.",
             "vi": "Tiếng Hàn dần dần dễ hơn."
@@ -41915,14 +41909,6 @@
         }
       ],
       "sourceRefs": [
-        {
-          "source": "kaikki-en",
-          "key": "점점|noun"
-        },
-        {
-          "source": "frequencywords",
-          "key": "점점"
-        },
         {
           "source": "original-lexicon-etl"
         }

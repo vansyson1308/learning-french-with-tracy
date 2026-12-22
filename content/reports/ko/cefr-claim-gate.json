@@ -87,11 +87,11 @@
     },
     {
       "level": "A1",
-      "claimable": true,
+      "claimable": false,
       "domains": [
         {
           "domain": "spoken_reception",
-          "status": "covered",
+          "status": "insufficient_breadth",
           "directAssessedObjectives": [
             "ko.obj.listening.announcements",
             "ko.obj.listening.short_dialogues",
@@ -99,7 +99,6 @@
           ],
           "breadth": {
             "taskFamilies": [
-              "dictation",
               "listeningComprehension"
             ],
             "scaleNames": [
@@ -133,8 +132,8 @@
               "Reading for orientation"
             ],
             "distinctInputsByObjective": {
-              "ko.obj.reading.short_messages": 5,
-              "ko.obj.reading.notices_info": 2,
+              "ko.obj.reading.short_messages": 4,
+              "ko.obj.reading.notices_info": 4,
               "ko.obj.reading.short_texts": 2
             }
           }
@@ -237,9 +236,11 @@
         "ko.obj.verbs.requests_rules",
         "ko.obj.vocab.everyday_basics"
       ],
-      "unassessedDomains": [],
+      "unassessedDomains": [
+        "spoken_reception"
+      ],
       "evidenceLimitations": [
-        "Listening evidence uses clear synthesized standard-French audio with limited speaker and accent diversity."
+        "Listening is assessed at this level, but the evidence does not yet span enough task families or scales for a claim."
       ]
     },
     {

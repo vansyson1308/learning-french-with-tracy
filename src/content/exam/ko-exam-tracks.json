@@ -9,7 +9,7 @@
       "level": "TOPIK I",
       "formatFidelity": "partial",
       "title": "Luyện đề TOPIK I (theo định dạng công khai)",
-      "description": "Luyện theo định dạng bài thi giấy của Kỳ thi Năng lực tiếng Hàn TOPIK I (cấp 1–2), do Viện Giáo dục Quốc tế Quốc gia Hàn Quốc (NIIED) tổ chức, theo Quy chế vận hành TOPIK số 204 (ngày 12/9/2024): phần Nghe 30 câu trong 40 phút, phần Đọc 40 câu trong 60 phút, tổng điểm tối đa 200, cấp 1 từ 80 điểm và cấp 2 từ 140 điểm. Quy chế không nêu dạng câu hỏi, số lựa chọn hay điểm của từng câu, nên các dạng câu hỏi ở đây do khoá học tự thiết kế: mỗi câu có bốn lựa chọn, mỗi phần tính 100 điểm chia đều cho các câu, mỗi đoạn nghe được phát hai lần. Mọi câu hỏi đều do khoá học tự soạn, không lấy từ đề thi hay đề mẫu. Phần Nghe dùng giọng đọc tiếng Hàn cài trên máy (khoá học chưa có âm thanh thu sẵn): nếu máy chưa có giọng đọc, phần Nghe được bỏ qua, không tính điểm, và kết quả chỉ báo phần Đọc. Cấp TOPIK không phải một bậc của khung CEFR, và đây không phải kỳ thi chính thức.",
+      "description": "Luyện theo định dạng bài thi giấy của Kỳ thi Năng lực tiếng Hàn TOPIK I (cấp 1–2), do Viện Giáo dục Quốc tế Quốc gia Hàn Quốc (NIIED) tổ chức, theo Quy chế vận hành TOPIK số 204 (ngày 12/9/2024): phần Nghe 30 câu trong 40 phút, phần Đọc 40 câu trong 60 phút, tổng điểm tối đa 200, cấp 1 từ 80 điểm và cấp 2 từ 140 điểm. Quy chế không nêu dạng câu hỏi, số lựa chọn hay điểm của từng câu, nên các dạng câu hỏi ở đây do khoá học tự thiết kế: mỗi câu có bốn lựa chọn, mỗi phần tính 100 điểm chia đều cho các câu, mỗi đoạn nghe được phát hai lần. Câu hỏi và phần lớn lựa chọn ở đây viết bằng tiếng Việt; đề thi thật viết bằng tiếng Hàn nên thường khó hơn. Mọi câu hỏi đều do khoá học tự soạn, không lấy từ đề thi hay đề mẫu. Phần Nghe dùng giọng đọc tiếng Hàn cài trên máy (khoá học chưa có âm thanh thu sẵn): nếu máy chưa có giọng đọc, phần Nghe được bỏ qua, không tính điểm, và kết quả chỉ báo phần Đọc. Cấp TOPIK không phải một bậc của khung CEFR, và đây không phải kỳ thi chính thức.",
       "formatSource": {
         "publisher": "National Institute for International Education (NIIED, 국립국제교육원)",
         "references": [
@@ -21,12 +21,15 @@
           {
             "url": "https://www.topik.go.kr/TWGUIDE/TWGUIDE0010.do",
             "title": "topik.go.kr test guide — not read: the page renders by JavaScript and returned only its title on 2026-11-05; to compare by hand"
+          },
+          {
+            "url": "https://www.mitoyocenter.com/wp-content/uploads/2019/04/60th-TOPIK-I-Test-Papers.pdf",
+            "title": "제60회 한국어능력시험 TOPIK Ⅰ B (2018), a copy on a test centre's site: layout only (language of the paper, options and points per item)",
+            "retrieved": "2026-12-22"
           }
         ],
-        "checkedAgainstOfficialGuide": true,
-        "checkedBy": "coding agent (owner-delegated)",
-        "checkedAt": "2026-11-05",
-        "note": "Số câu, thời gian của hai phần và ngưỡng điểm cấp 1–2 được đối chiếu với Quy chế vận hành TOPIK số 204 của NIIED ngày 2026-11-05. Trang hướng dẫn topik.go.kr hiển thị bằng JavaScript nên chưa đọc được, và chưa đối chiếu với đề mẫu nào. Những điều quy chế không nêu do khoá học chọn: dạng câu hỏi, bốn lựa chọn mỗi câu, 100 điểm mỗi phần và hai lần nghe."
+        "checkedAgainstOfficialGuide": false,
+        "note": "Số câu, thời gian của hai phần và ngưỡng điểm cấp 1–2 được đối chiếu với Quy chế vận hành TOPIK số 204 của NIIED ngày 5/11/2026. Khoá học chưa đọc được trang hướng dẫn topik.go.kr. Một đề đã công bố (kỳ thi thứ 60, năm 2018) chỉ được mở xem cách trình bày: câu hỏi và lựa chọn đều bằng tiếng Hàn, mỗi câu có bốn lựa chọn và được 2–4 điểm, và có những dạng câu mà bài luyện này không có, như chọn tranh, tìm ý chính và sắp xếp câu. Dạng câu hỏi, 100 điểm chia đều trong mỗi phần và hai lần nghe là do khoá học chọn."
       },
       "sections": [
         {
@@ -84,7 +87,7 @@
             {
               "id": "r1",
               "title": "Dạng 1 — Chủ đề",
-              "instruction": "Đọc hai câu và chọn chuyện hai câu nói tới.",
+              "instruction": "Đọc hai câu rồi chọn chủ đề phù hợp.",
               "format": "mcq4",
               "itemsPerForm": 4
             },
@@ -208,7 +211,7 @@
                 "text": "시장에서 샀어요."
               },
               {
-                "text": "과일이 맛있어요."
+                "text": "사과가 작지만 아주 맛있어요."
               }
             ],
             "correct": 1
@@ -269,7 +272,7 @@
             "question": "Bạn nghe một câu nói. Chọn câu đáp lại phù hợp nhất.",
             "options": [
               {
-                "text": "역에서 친구를 만나요."
+                "text": "내일 역 앞에서 친구를 만나요."
               },
               {
                 "text": "기차가 아주 빨라요."
@@ -824,7 +827,7 @@
                 "text": "Ký túc xá có ba máy giặt."
               },
               {
-                "text": "Người phụ nữ sẽ giặt đồ vào buổi sáng."
+                "text": "Người phụ nữ sẽ giặt quần áo vào sáng sớm ngày mai."
               },
               {
                 "text": "Cả hai máy giặt đều dùng được."
@@ -872,7 +875,7 @@
                 "text": "Đi tàu đến sân bay mất khoảng một tiếng."
               },
               {
-                "text": "Người đàn ông bảo đi xe buýt."
+                "text": "Người đàn ông khuyên đi xe buýt vì xe buýt rẻ."
               },
               {
                 "text": "Taxi chậm hơn tàu."
@@ -1003,16 +1006,16 @@
             "question": "Câu nào đúng với nội dung bạn nghe?",
             "options": [
               {
-                "text": "Người phụ nữ dậy lúc sáu giờ sáng."
+                "text": "Lan dậy lúc sáu giờ sáng."
               },
               {
-                "text": "Người đàn ông sẽ tắt ti vi lúc mười giờ."
+                "text": "Jun-ho sẽ tắt ti vi lúc mười giờ."
               },
               {
-                "text": "Người phụ nữ hay xem ti vi buổi tối."
+                "text": "Lan hay xem ti vi buổi tối."
               },
               {
-                "text": "Người đàn ông dậy lúc sáu giờ sáng."
+                "text": "Jun-ho dậy lúc sáu giờ sáng."
               }
             ],
             "correct": 0
@@ -1034,6 +1037,7 @@
             "ko:w:si",
             "ko:w:sikkeureopda",
             "ko:w:sori",
+            "ko:w:ssi",
             "ko:w:tellebijeon",
             "ko:w:yeoseot"
           ]
@@ -1139,16 +1143,16 @@
             "question": "Ở ga này có thể đổi sang tuyến nào?",
             "options": [
               {
-                "text": "Tuyến số 1"
-              },
-              {
                 "text": "Tuyến số 3"
               },
               {
-                "text": "Tuyến số 10"
+                "text": "Tuyến số 4"
               },
               {
-                "text": "Tuyến số 4"
+                "text": "Tuyến số 5"
+              },
+              {
+                "text": "Tuyến số 2"
               }
             ],
             "correct": 3
@@ -1427,19 +1431,19 @@
             "type": "listeningComprehension",
             "id": "ko-exx-topik_i-a_l5_08",
             "clipId": "ko.clip.topik_a_l5_08",
-            "question": "Sau mấy giờ thì không được nấu ăn?",
+            "question": "Từ mấy giờ thì không được nấu ăn?",
             "options": [
               {
-                "text": "Sau mười giờ đêm"
+                "text": "Từ mười giờ đêm"
               },
               {
-                "text": "Sau mười một giờ đêm"
+                "text": "Từ mười một giờ đêm"
               },
               {
-                "text": "Sau chín giờ tối"
+                "text": "Từ chín giờ tối"
               },
               {
-                "text": "Sau mười hai giờ đêm"
+                "text": "Từ mười hai giờ đêm"
               }
             ],
             "correct": 1
@@ -1460,7 +1464,6 @@
             "ko:w:gamsahamnida",
             "ko:w:geureonde",
             "ko:w:gisuksa",
-            "ko:w:hu",
             "ko:w:i",
             "ko:w:il",
             "ko:w:itda",
@@ -2232,7 +2235,7 @@
                 "text": "Jun-ho đá bóng vào mỗi Chủ nhật."
               },
               {
-                "text": "Jun-ho thường đá bóng một mình."
+                "text": "Jun-ho thường đá bóng một mình vào cuối tuần."
               },
               {
                 "text": "Chị Linh ít khi xem phim."
@@ -2367,7 +2370,7 @@
                 "text": "Min-su nghỉ ở nhà cả hai ngày."
               },
               {
-                "text": "Min-su đi bảo tàng vào Chủ nhật."
+                "text": "Min-su đi bảo tàng cùng với người hỏi vào Chủ nhật."
               },
               {
                 "text": "Người hỏi đi bảo tàng vào thứ Bảy."
@@ -2518,11 +2521,11 @@
             "ko.obj.listening.announcements"
           ],
           "lexemeRefs": [
-            "ko:w:bonaeda",
             "ko:w:cheung",
             "ko:w:hada",
             "ko:w:il",
             "ko:w:itda",
+            "ko:w:jeopsu",
             "ko:w:ollagada",
             "ko:w:sam",
             "ko:w:songgeum",
@@ -2549,7 +2552,7 @@
                 "text": "Từ ban đêm"
               },
               {
-                "text": "Mưa cả ngày"
+                "text": "Từ tối hôm trước"
               },
               {
                 "text": "Từ buổi chiều"
@@ -2789,11 +2792,10 @@
           "sectionId": "reading",
           "taskId": "r1",
           "exercise": {
-            "type": "select",
+            "type": "readingComprehension",
             "id": "ko-exx-topik_i-a_r1_01",
-            "mode": "targetToNative",
-            "prompt": "저는 공장에서 일해요. 제 친구는 식당에서 일해요.",
-            "audioTarget": "저는 공장에서 일해요. 제 친구는 식당에서 일해요.",
+            "readingId": "ko.read.topik_a_r1_01",
+            "question": "Hai câu này nói về chủ đề gì?",
             "options": [
               {
                 "text": "Chỗ làm việc"
@@ -2817,6 +2819,10 @@
             "ko:w:chin-gu",
             "ko:w:gongjang",
             "ko:w:ilhada",
+            "ko:w:iyagi",
+            "ko:w:je",
+            "ko:w:jeo",
+            "ko:w:jjalda",
             "ko:w:sikdang"
           ]
         },
@@ -2826,11 +2832,10 @@
           "sectionId": "reading",
           "taskId": "r1",
           "exercise": {
-            "type": "select",
+            "type": "readingComprehension",
             "id": "ko-exx-topik_i-a_r1_02",
-            "mode": "targetToNative",
-            "prompt": "제 방에는 침대가 있어요. 책상하고 의자도 있어요.",
-            "audioTarget": "제 방에는 침대가 있어요. 책상하고 의자도 있어요.",
+            "readingId": "ko.read.topik_a_r1_02",
+            "question": "Hai câu này nói về chủ đề gì?",
             "options": [
               {
                 "text": "Món ăn"
@@ -2855,6 +2860,9 @@
             "ko:w:chaeksang",
             "ko:w:chimdae",
             "ko:w:itda",
+            "ko:w:iyagi",
+            "ko:w:je",
+            "ko:w:jjalda",
             "ko:w:uija"
           ]
         },
@@ -2864,11 +2872,10 @@
           "sectionId": "reading",
           "taskId": "r1",
           "exercise": {
-            "type": "select",
+            "type": "readingComprehension",
             "id": "ko-exx-topik_i-a_r1_03",
-            "mode": "targetToNative",
-            "prompt": "저는 지하철로 출근해요. 동료는 자전거를 타요.",
-            "audioTarget": "저는 지하철로 출근해요. 동료는 자전거를 타요.",
+            "readingId": "ko.read.topik_a_r1_03",
+            "question": "Hai câu này nói về chủ đề gì?",
             "options": [
               {
                 "text": "Mua sắm"
@@ -2891,8 +2898,11 @@
           "lexemeRefs": [
             "ko:w:chulgeunhada",
             "ko:w:dongnyo",
+            "ko:w:iyagi",
             "ko:w:jajeon-geo",
+            "ko:w:jeo",
             "ko:w:jihacheol",
+            "ko:w:jjalda",
             "ko:w:tada"
           ]
         },
@@ -2902,11 +2912,10 @@
           "sectionId": "reading",
           "taskId": "r1",
           "exercise": {
-            "type": "select",
+            "type": "readingComprehension",
             "id": "ko-exx-topik_i-a_r1_04",
-            "mode": "targetToNative",
-            "prompt": "이 바지는 삼만 원이에요. 저 티셔츠는 만 원이에요.",
-            "audioTarget": "이 바지는 삼만 원이에요. 저 티셔츠는 만 원이에요.",
+            "readingId": "ko.read.topik_a_r1_04",
+            "question": "Hai câu này nói về chủ đề gì?",
             "options": [
               {
                 "text": "Màu sắc"
@@ -2928,6 +2937,10 @@
           ],
           "lexemeRefs": [
             "ko:w:baji",
+            "ko:w:i",
+            "ko:w:iyagi",
+            "ko:w:jeo",
+            "ko:w:jjalda",
             "ko:w:man",
             "ko:w:sam",
             "ko:w:tisyeocheu",
@@ -2944,7 +2957,6 @@
             "id": "ko-exx-topik_i-a_r2_01",
             "mode": "nativeToTarget",
             "prompt": "저는 매일 공장(   ) 일해요.",
-            "audioTarget": "저는 매일 공장에서 일해요.",
             "options": [
               {
                 "text": "에서"
@@ -2980,7 +2992,6 @@
             "id": "ko-exx-topik_i-a_r2_02",
             "mode": "nativeToTarget",
             "prompt": "어제 저녁에 마트에서 과일을 (   ).",
-            "audioTarget": "어제 저녁에 마트에서 과일을 샀어요.",
             "options": [
               {
                 "text": "살 거예요"
@@ -3017,8 +3028,7 @@
             "type": "select",
             "id": "ko-exx-topik_i-a_r2_03",
             "mode": "nativeToTarget",
-            "prompt": "(   ) 버스를 타요? 정류장 앞에서 타요.",
-            "audioTarget": "어디에서 버스를 타요? 정류장 앞에서 타요.",
+            "prompt": "(   ) 버스를 타요? 시청 앞에서 타요.",
             "options": [
               {
                 "text": "언제"
@@ -3041,7 +3051,7 @@
           "lexemeRefs": [
             "ko:w:ap",
             "ko:w:beoseu",
-            "ko:w:jeongnyujang",
+            "ko:w:sicheong",
             "ko:w:tada"
           ]
         },
@@ -3055,7 +3065,6 @@
             "id": "ko-exx-topik_i-a_r2_04",
             "mode": "nativeToTarget",
             "prompt": "손을 다쳐서 오늘은 일을 (   ) 해요.",
-            "audioTarget": "손을 다쳐서 오늘은 일을 못 해요.",
             "options": [
               {
                 "text": "않"
@@ -3094,7 +3103,6 @@
             "id": "ko-exx-topik_i-a_r2_05",
             "mode": "nativeToTarget",
             "prompt": "편의점에서 계산하고 (   )을 받았어요.",
-            "audioTarget": "편의점에서 계산하고 영수증을 받았어요.",
             "options": [
               {
                 "text": "영수증"
@@ -3131,7 +3139,6 @@
             "id": "ko-exx-topik_i-a_r2_06",
             "mode": "nativeToTarget",
             "prompt": "오늘은 금요일이에요. 내일은 (   )이에요.",
-            "audioTarget": "오늘은 금요일이에요. 내일은 토요일이에요.",
             "options": [
               {
                 "text": "목요일"
@@ -3168,7 +3175,6 @@
             "id": "ko-exx-topik_i-a_r2_07",
             "mode": "nativeToTarget",
             "prompt": "머리를 다칠 수 있어요. (   )를 쓰세요.",
-            "audioTarget": "머리를 다칠 수 있어요. 안전모를 쓰세요.",
             "options": [
               {
                 "text": "장갑"
@@ -3206,7 +3212,6 @@
             "id": "ko-exx-topik_i-a_r2_08",
             "mode": "nativeToTarget",
             "prompt": "회사까지 버스로 (   ) 시간 걸려요.",
-            "audioTarget": "회사까지 버스로 두 시간 걸려요.",
             "options": [
               {
                 "text": "이"
@@ -3243,7 +3248,6 @@
             "id": "ko-exx-topik_i-a_r2_09",
             "mode": "nativeToTarget",
             "prompt": "냉장고에 우유가 (   ). 그래서 마트에서 우유를 살 거예요.",
-            "audioTarget": "냉장고에 우유가 없어요. 그래서 마트에서 우유를 살 거예요.",
             "options": [
               {
                 "text": "없어요"
@@ -3281,7 +3285,6 @@
             "id": "ko-exx-topik_i-a_r2_10",
             "mode": "nativeToTarget",
             "prompt": "기계가 이상해요. 빨리 기계를 (   ).",
-            "audioTarget": "기계가 이상해요. 빨리 기계를 멈추세요.",
             "options": [
               {
                 "text": "멈추고"
@@ -3539,7 +3542,7 @@
             "type": "readingComprehension",
             "id": "ko-exx-topik_i-a_r3_06",
             "readingId": "ko.read.topik_a_r3_06",
-            "question": "Lan nên đợi Thủy ở đâu?",
+            "question": "Lan nên đợi Thúy ở đâu?",
             "options": [
               {
                 "text": "Ở ga tàu điện ngầm"
@@ -3692,7 +3695,7 @@
                 "text": "Hương hỏi có nên mua táo mang về không."
               },
               {
-                "text": "Tối nay hai người ăn ở quán."
+                "text": "Tối nay hai người sẽ đi ăn ở một quán gần chợ."
               }
             ],
             "correct": 2
@@ -3739,7 +3742,7 @@
                 "text": "Có thể đi bộ bên cạnh xe nâng."
               },
               {
-                "text": "Khi bị thương, hãy về ký túc xá nghỉ."
+                "text": "Khi bị thương, hãy về ký túc xá nghỉ rồi báo sau."
               },
               {
                 "text": "Khi máy có vấn đề, phải báo ngay cho tổ trưởng."
@@ -3789,7 +3792,7 @@
                 "text": "Người viết rời ký túc xá lúc tám giờ."
               },
               {
-                "text": "Người viết đi xe buýt thẳng đến công ty."
+                "text": "Người viết đi xe buýt thẳng từ ký túc xá đến công ty."
               }
             ],
             "correct": 0
@@ -3895,7 +3898,7 @@
                 "text": "Cuộc họp ở phòng họp tầng hai."
               },
               {
-                "text": "Nhân viên sẽ nhận hồ sơ sau cuộc họp."
+                "text": "Nhân viên sẽ nhận hồ sơ để đọc sau khi họp xong."
               },
               {
                 "text": "Cuộc họp diễn ra vào chiều thứ Hai tuần sau."
@@ -3926,7 +3929,6 @@
             "ko:w:kkok",
             "ko:w:oda",
             "ko:w:ohu",
-            "ko:w:sajangnim",
             "ko:w:sam",
             "ko:w:seoryu",
             "ko:w:si",
@@ -3995,7 +3997,7 @@
             "type": "readingComprehension",
             "id": "ko-exx-topik_i-a_r5_01",
             "readingId": "ko.read.topik_a_r5_01",
-            "question": "Người viết bắt đầu làm ở nhà máy khi nào?",
+            "question": "Người viết sang Hàn Quốc khi nào?",
             "options": [
               {
                 "text": "Tháng ba năm ngoái"
@@ -4456,7 +4458,7 @@
                 "text": "Taxi"
               },
               {
-                "text": "Tàu hỏa"
+                "text": "Tàu hoả"
               },
               {
                 "text": "Xe buýt sân bay"
@@ -4649,7 +4651,6 @@
             "ko:w:aju",
             "ko:w:chinjeolhada",
             "ko:w:da-eum-ju",
-            "ko:w:daedap",
             "ko:w:datda",
             "ko:w:eul",
             "ko:w:gada",
@@ -4708,7 +4709,6 @@
             "ko:w:aju",
             "ko:w:chinjeolhada",
             "ko:w:da-eum-ju",
-            "ko:w:daedap",
             "ko:w:datda",
             "ko:w:eul",
             "ko:w:gada",
@@ -4740,11 +4740,10 @@
           "sectionId": "reading",
           "taskId": "r1",
           "exercise": {
-            "type": "select",
+            "type": "readingComprehension",
             "id": "ko-exx-topik_i-b_r1_01",
-            "mode": "targetToNative",
-            "prompt": "오늘은 하늘이 흐려요. 오후에는 비가 많이 올 거예요.",
-            "audioTarget": "오늘은 하늘이 흐려요. 오후에는 비가 많이 올 거예요.",
+            "readingId": "ko.read.topik_b_r1_01",
+            "question": "Hai câu này nói về chủ đề gì?",
             "options": [
               {
                 "text": "Thời tiết"
@@ -4768,6 +4767,8 @@
             "ko:w:bi",
             "ko:w:haneul",
             "ko:w:heurida",
+            "ko:w:iyagi",
+            "ko:w:jjalda",
             "ko:w:mani",
             "ko:w:oda",
             "ko:w:ohu",
@@ -4780,11 +4781,10 @@
           "sectionId": "reading",
           "taskId": "r1",
           "exercise": {
-            "type": "select",
+            "type": "readingComprehension",
             "id": "ko-exx-topik_i-b_r1_02",
-            "mode": "targetToNative",
-            "prompt": "저는 사진을 좋아해요. 휴일에는 공원에서 사진을 찍어요.",
-            "audioTarget": "저는 사진을 좋아해요. 휴일에는 공원에서 사진을 찍어요.",
+            "readingId": "ko.read.topik_b_r1_02",
+            "question": "Hai câu này nói về chủ đề gì?",
             "options": [
               {
                 "text": "Thời tiết"
@@ -4807,6 +4807,9 @@
           "lexemeRefs": [
             "ko:w:gong-won",
             "ko:w:hyu-il",
+            "ko:w:iyagi",
+            "ko:w:jeo",
+            "ko:w:jjalda",
             "ko:w:jjikda",
             "ko:w:joahada",
             "ko:w:sajin"
@@ -4818,11 +4821,10 @@
           "sectionId": "reading",
           "taskId": "r1",
           "exercise": {
-            "type": "select",
+            "type": "readingComprehension",
             "id": "ko-exx-topik_i-b_r1_03",
-            "mode": "targetToNative",
-            "prompt": "목이 아파요. 그리고 기침도 많이 나요.",
-            "audioTarget": "목이 아파요. 그리고 기침도 많이 나요.",
+            "readingId": "ko.read.topik_b_r1_03",
+            "question": "Hai câu này nói về chủ đề gì?",
             "options": [
               {
                 "text": "Thời tiết"
@@ -4846,6 +4848,8 @@
             "ko:w:apeuda",
             "ko:w:geurigo",
             "ko:w:gichim",
+            "ko:w:iyagi",
+            "ko:w:jjalda",
             "ko:w:mani",
             "ko:w:mok",
             "ko:w:nada"
@@ -4857,11 +4861,10 @@
           "sectionId": "reading",
           "taskId": "r1",
           "exercise": {
-            "type": "select",
+            "type": "readingComprehension",
             "id": "ko-exx-topik_i-b_r1_04",
-            "mode": "targetToNative",
-            "prompt": "제 친구는 하노이에서 왔어요. 지금은 서울에 살아요.",
-            "audioTarget": "제 친구는 하노이에서 왔어요. 지금은 서울에 살아요.",
+            "readingId": "ko.read.topik_b_r1_04",
+            "question": "Hai câu này nói về chủ đề gì?",
             "options": [
               {
                 "text": "Sức khỏe"
@@ -4884,7 +4887,10 @@
           "lexemeRefs": [
             "ko:w:chin-gu",
             "ko:w:hanoi",
+            "ko:w:iyagi",
+            "ko:w:je",
             "ko:w:jigeum",
+            "ko:w:jjalda",
             "ko:w:oda",
             "ko:w:salda",
             "ko:w:seoul"
@@ -4900,7 +4906,6 @@
             "id": "ko-exx-topik_i-b_r2_01",
             "mode": "nativeToTarget",
             "prompt": "어제 우체국(   ) 소포를 보냈어요.",
-            "audioTarget": "어제 우체국에서 소포를 보냈어요.",
             "options": [
               {
                 "text": "에서"
@@ -4937,7 +4942,6 @@
             "id": "ko-exx-topik_i-b_r2_02",
             "mode": "nativeToTarget",
             "prompt": "어제 친구하고 병원에 (   ).",
-            "audioTarget": "어제 친구하고 병원에 갔어요.",
             "options": [
               {
                 "text": "갈 거예요"
@@ -4974,7 +4978,6 @@
             "id": "ko-exx-topik_i-b_r2_03",
             "mode": "nativeToTarget",
             "prompt": "(   )은 토요일이에요. 그래서 내일은 일요일이에요.",
-            "audioTarget": "오늘은 토요일이에요. 그래서 내일은 일요일이에요.",
             "options": [
               {
                 "text": "어제"
@@ -5012,7 +5015,6 @@
             "id": "ko-exx-topik_i-b_r2_04",
             "mode": "nativeToTarget",
             "prompt": "주말에 친구하고 커피 (   ) 잔을 마셨어요.",
-            "audioTarget": "주말에 친구하고 커피 두 잔을 마셨어요.",
             "options": [
               {
                 "text": "둘"
@@ -5021,7 +5023,7 @@
                 "text": "이"
               },
               {
-                "text": "이십"
+                "text": "열둘"
               },
               {
                 "text": "두"
@@ -5049,7 +5051,6 @@
             "id": "ko-exx-topik_i-b_r2_05",
             "mode": "nativeToTarget",
             "prompt": "목이 아파서 노래를 (   ) 불러요.",
-            "audioTarget": "목이 아파서 노래를 못 불러요.",
             "options": [
               {
                 "text": "못"
@@ -5087,7 +5088,6 @@
             "id": "ko-exx-topik_i-b_r2_06",
             "mode": "nativeToTarget",
             "prompt": "저는 한국 통장이 (   ). 그래서 내일 은행에서 통장을 만들 거예요.",
-            "audioTarget": "저는 한국 통장이 없어요. 그래서 내일 은행에서 통장을 만들 거예요.",
             "options": [
               {
                 "text": "있어요"
@@ -5127,7 +5127,6 @@
             "id": "ko-exx-topik_i-b_r2_07",
             "mode": "nativeToTarget",
             "prompt": "여기에 이름하고 전화번호를 (   ).",
-            "audioTarget": "여기에 이름하고 전화번호를 쓰세요.",
             "options": [
               {
                 "text": "쓰고"
@@ -5163,7 +5162,6 @@
             "id": "ko-exx-topik_i-b_r2_08",
             "mode": "nativeToTarget",
             "prompt": "날씨가 좋아요. 이번 주말에 친구하고 바다에 가고 (   ).",
-            "audioTarget": "날씨가 좋아요. 이번 주말에 친구하고 바다에 가고 싶어요.",
             "options": [
               {
                 "text": "싶고"
@@ -5203,7 +5201,6 @@
             "id": "ko-exx-topik_i-b_r2_09",
             "mode": "nativeToTarget",
             "prompt": "우체국이 (   )에 있어요? 은행 옆에 있어요.",
-            "audioTarget": "우체국이 어디에 있어요? 은행 옆에 있어요.",
             "options": [
               {
                 "text": "어디"
@@ -5240,7 +5237,6 @@
             "id": "ko-exx-topik_i-b_r2_10",
             "mode": "nativeToTarget",
             "prompt": "밖에 비가 와요. (   )을 가져가세요.",
-            "audioTarget": "밖에 비가 와요. 우산을 가져가세요.",
             "options": [
               {
                 "text": "안경"
@@ -5619,7 +5615,7 @@
                 "text": "Chuyến đi đến Busan mất ba tiếng."
               },
               {
-                "text": "Cuối tuần đó trời nắng đẹp suốt."
+                "text": "Cuối tuần đó ở Busan trời nắng đẹp suốt cả hai ngày."
               }
             ],
             "correct": 1
@@ -5680,16 +5676,15 @@
           ],
           "lexemeRefs": [
             "ko:w:beon",
+            "ko:w:deulda",
             "ko:w:haru",
             "ko:w:hu",
             "ko:w:i",
             "ko:w:masida",
-            "ko:w:meokda",
             "ko:w:se",
             "ko:w:siksa",
             "ko:w:sohwaje",
             "ko:w:sul",
-            "ko:w:ttae",
             "ko:w:yak",
             "ko:w:yakguk"
           ]
@@ -5800,7 +5795,7 @@
             "question": "Câu nào đúng với nội dung đoạn văn?",
             "options": [
               {
-                "text": "Người viết gửi tiền cho bạn ở Hàn Quốc."
+                "text": "Người viết gửi tiền hằng tháng cho một người bạn ở Hàn Quốc."
               },
               {
                 "text": "Dạo này người viết chuyển tiền bằng điện thoại."
@@ -5856,10 +5851,10 @@
                 "text": "Hôm nay khám bệnh đến tám giờ tối."
               },
               {
-                "text": "Đến khám phải có thẻ đăng ký người nước ngoài."
+                "text": "Đến khám phải có thẻ cư trú."
               },
               {
-                "text": "Đơn đăng ký phải viết ở nhà thuốc."
+                "text": "Đơn đăng ký phải viết ở tầng hai."
               }
             ],
             "correct": 2
@@ -5870,7 +5865,9 @@
           "lexemeRefs": [
             "ko:w:byeong-won",
             "ko:w:cheo-eum",
+            "ko:w:cheung",
             "ko:w:i",
+            "ko:w:il",
             "ko:w:jeopsu",
             "ko:w:jillyo",
             "ko:w:kkeunnada",
@@ -6451,7 +6448,6 @@
             "ko:w:achim",
             "ko:w:bi",
             "ko:w:chin-gu",
-            "ko:w:doragada",
             "ko:w:eopda",
             "ko:w:gada",
             "ko:w:gapjagi",
@@ -6512,7 +6508,6 @@
             "ko:w:achim",
             "ko:w:bi",
             "ko:w:chin-gu",
-            "ko:w:doragada",
             "ko:w:eopda",
             "ko:w:gada",
             "ko:w:gapjagi",

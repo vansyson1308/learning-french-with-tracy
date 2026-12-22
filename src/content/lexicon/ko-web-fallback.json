@@ -1,5 +1,5 @@
 {
-  "contentHash": "c6707f097d5bd0f1",
+  "contentHash": "3070525450929ed0",
   "schemaVersion": 3,
   "searchMode": "cjk",
   "datasetLicense": "CC-BY-SA-4.0",
@@ -88,7 +88,7 @@
       "surface": "안녕히 가세요",
       "lookupForm": "안녕히 가세요",
       "lemma": "안녕히 가세요",
-      "gloss": "chào anh chị đi nhé (nói với người ra về)",
+      "gloss": "anh chị về nhé (nói với người ra về)",
       "pos": "expression",
       "topic": "greetings",
       "pronunciation": {
@@ -116,7 +116,7 @@
       "surface": "안녕히 계세요",
       "lookupForm": "안녕히 계세요",
       "lemma": "안녕히 계세요",
-      "gloss": "chào anh chị ở lại (khi mình ra về)",
+      "gloss": "tôi về nhé (nói với người ở lại)",
       "pos": "expression",
       "topic": "greetings",
       "pronunciation": {
@@ -637,7 +637,7 @@
       "surface": "잘 먹겠습니다",
       "lookupForm": "잘 먹겠습니다",
       "lemma": "잘 먹겠습니다",
-      "gloss": "xin phép ăn (nói trước bữa ăn)",
+      "gloss": "cảm ơn, tôi ăn đây (nói trước bữa ăn)",
       "pos": "expression",
       "topic": "greetings",
       "pronunciation": {
@@ -650,7 +650,7 @@
       "examples": [
         {
           "ko": "잘 먹겠습니다, 사장님.",
-          "vi": "Tôi xin phép ăn ạ, thưa giám đốc.",
+          "vi": "Cảm ơn giám đốc, tôi ăn đây ạ.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -721,7 +721,7 @@
       "surface": "수고하세요",
       "lookupForm": "수고하세요",
       "lemma": "수고하세요",
-      "gloss": "làm việc vui nhé (chào khi mình về trước)",
+      "gloss": "anh chị làm tiếp nhé (chào khi mình về trước, không nói với cấp trên)",
       "pos": "expression",
       "topic": "work",
       "pronunciation": {
@@ -734,7 +734,7 @@
       "examples": [
         {
           "ko": "먼저 갈게요. 수고하세요.",
-          "vi": "Tôi về trước nhé. Làm việc vui nhé.",
+          "vi": "Tôi về trước nhé. Anh chị làm tiếp nhé.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -2387,7 +2387,7 @@
       "examples": [
         {
           "ko": "우유와 빵을 먹어요.",
-          "vi": "Tôi ăn sữa với bánh mì.",
+          "vi": "Tôi ăn bánh mì và uống sữa.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -3527,8 +3527,8 @@
       },
       "examples": [
         {
-          "ko": "의사 선생님이 약을 줬어요.",
-          "vi": "Bác sĩ đã cho tôi thuốc.",
+          "ko": "의사 선생님이 친절하세요.",
+          "vi": "Bác sĩ rất ân cần.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -3911,7 +3911,7 @@
       },
       "examples": [
         {
-          "ko": "식당 아주머니가 친절해요.",
+          "ko": "식당 아주머니가 친절하세요.",
           "vi": "Cô ở nhà ăn rất tốt bụng.",
           "source": "original-lexicon-etl"
         }
@@ -5795,7 +5795,7 @@
       ]
     },
     {
-      "id": "ko:w:dalgogi",
+      "id": "ko:w:dakgogi",
       "surface": "닭고기",
       "lookupForm": "닭고기",
       "lemma": "닭고기",
@@ -5995,8 +5995,8 @@
       },
       "examples": [
         {
-          "ko": "아침에 여섯 시에 일어나요.",
-          "vi": "Buổi sáng tôi dậy lúc sáu giờ.",
+          "ko": "아침 여섯 시에 일어나요.",
+          "vi": "Tôi dậy lúc sáu giờ sáng.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -6625,7 +6625,7 @@
       "surface": "거스름돈",
       "lookupForm": "거스름돈",
       "lemma": "거스름돈",
-      "gloss": "tiền thối lại",
+      "gloss": "tiền thừa, tiền trả lại",
       "pos": "noun",
       "topic": "shopping",
       "pronunciation": {
@@ -6638,7 +6638,7 @@
       "examples": [
         {
           "ko": "거스름돈 여기 있어요.",
-          "vi": "Tiền thối của anh đây.",
+          "vi": "Tiền thừa của anh đây.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -6967,7 +6967,7 @@
       },
       "examples": [
         {
-          "ko": "제 번호는 공일공이에요.",
+          "ko": "제 번호는 공일공으로 시작해요.",
           "vi": "Số của tôi bắt đầu bằng không một không.",
           "source": "original-lexicon-etl"
         }
@@ -8777,7 +8777,7 @@
       "examples": [
         {
           "ko": "수요일에는 야근이 있어요.",
-          "vi": "Thứ Tư có làm đêm.",
+          "vi": "Thứ Tư phải tăng ca tối.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -8818,7 +8818,7 @@
       "examples": [
         {
           "ko": "목요일까지 보내 주세요.",
-          "vi": "Hãy gửi trước thứ Năm.",
+          "vi": "Chậm nhất là thứ Năm, gửi giúp tôi nhé.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -9130,7 +9130,7 @@
       "surface": "오전",
       "lookupForm": "오전",
       "lemma": "오전",
-      "gloss": "buổi sáng (giờ sáng)",
+      "gloss": "buổi sáng (từ 0 đến 12 giờ)",
       "pos": "noun",
       "topic": "time",
       "frequency": {
@@ -9171,7 +9171,7 @@
       "surface": "오후",
       "lookupForm": "오후",
       "lemma": "오후",
-      "gloss": "buổi chiều (giờ chiều)",
+      "gloss": "buổi chiều và tối (từ 12 đến 24 giờ)",
       "pos": "noun",
       "topic": "time",
       "frequency": {
@@ -9382,7 +9382,7 @@
       "surface": "전",
       "lookupForm": "전",
       "lemma": "전",
-      "gloss": "trước",
+      "gloss": "trước (về thời gian)",
       "pos": "noun",
       "topic": "time",
       "pronunciation": {
@@ -9410,7 +9410,7 @@
       "surface": "후",
       "lookupForm": "후",
       "lemma": "후",
-      "gloss": "sau",
+      "gloss": "sau (về thời gian)",
       "pos": "noun",
       "topic": "time",
       "pronunciation": {
@@ -11243,7 +11243,7 @@
       "surface": "불",
       "lookupForm": "불",
       "lemma": "불",
-      "gloss": "lửa; đèn",
+      "gloss": "đèn, lửa",
       "pos": "noun",
       "topic": "home",
       "pronunciation": {
@@ -11255,7 +11255,7 @@
       },
       "examples": [
         {
-          "ko": "방에 불을 끄세요.",
+          "ko": "방 불을 끄세요.",
           "vi": "Hãy tắt đèn trong phòng.",
           "source": "original-lexicon-etl"
         }
@@ -11714,7 +11714,7 @@
       "examples": [
         {
           "ko": "은행에서 돈을 보내요.",
-          "vi": "Tôi gửi tiền ở ngân hàng.",
+          "vi": "Tôi ra ngân hàng chuyển tiền.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -11970,7 +11970,7 @@
       "surface": "길",
       "lookupForm": "길",
       "lemma": "길",
-      "gloss": "đường",
+      "gloss": "đường (để đi)",
       "pos": "noun",
       "topic": "travel",
       "pronunciation": {
@@ -11998,7 +11998,7 @@
       "surface": "역",
       "lookupForm": "역",
       "lemma": "역",
-      "gloss": "ga",
+      "gloss": "ga (tàu)",
       "pos": "noun",
       "topic": "travel",
       "pronunciation": {
@@ -12643,7 +12643,7 @@
       "surface": "앞",
       "lookupForm": "앞",
       "lemma": "앞",
-      "gloss": "trước",
+      "gloss": "phía trước",
       "pos": "noun",
       "topic": "places",
       "pronunciation": {
@@ -12671,7 +12671,7 @@
       "surface": "뒤",
       "lookupForm": "뒤",
       "lemma": "뒤",
-      "gloss": "sau",
+      "gloss": "phía sau",
       "pos": "noun",
       "topic": "places",
       "pronunciation": {
@@ -13128,7 +13128,7 @@
       "surface": "걸리다",
       "lookupForm": "걸리다",
       "lemma": "걸리다",
-      "gloss": "mất (thời gian)",
+      "gloss": "mất (thời gian); bị, mắc (bệnh)",
       "pos": "verb",
       "topic": "travel",
       "pronunciation": {
@@ -13761,8 +13761,8 @@
       },
       "examples": [
         {
-          "ko": "반장님이 일을 가르쳐 줘요.",
-          "vi": "Tổ trưởng dạy việc cho tôi.",
+          "ko": "반장님이 일을 가르쳐 주셨어요.",
+          "vi": "Tổ trưởng đã dạy việc cho tôi.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -14068,7 +14068,7 @@
       "surface": "쓰다",
       "lookupForm": "쓰다",
       "lemma": "쓰다",
-      "gloss": "viết; dùng; đội (mũ)",
+      "gloss": "viết; dùng; đội (mũ), đeo (kính, khẩu trang)",
       "pos": "verb",
       "topic": "school",
       "frequency": {
@@ -15491,7 +15491,7 @@
       ]
     },
     {
-      "id": "ko:w:maseopda",
+      "id": "ko:w:madeopda",
       "surface": "맛없다",
       "lookupForm": "맛없다",
       "lemma": "맛없다",
@@ -16210,7 +16210,7 @@
       },
       "examples": [
         {
-          "ko": "반장님이 친절해요.",
+          "ko": "반장님이 친절하세요.",
           "vi": "Tổ trưởng tốt bụng.",
           "source": "original-lexicon-etl"
         }
@@ -17135,8 +17135,8 @@
       },
       "examples": [
         {
-          "ko": "한국어를 잘해요.",
-          "vi": "Bạn nói tiếng Hàn giỏi.",
+          "ko": "어제 잘 잤어요.",
+          "vi": "Hôm qua tôi ngủ ngon.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -17485,8 +17485,8 @@
       },
       "examples": [
         {
-          "ko": "아마 괜찮아요.",
-          "vi": "Có lẽ không sao.",
+          "ko": "아마 괜찮을 거예요.",
+          "vi": "Có lẽ không sao đâu.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -18609,7 +18609,7 @@
       "surface": "야근",
       "lookupForm": "야근",
       "lemma": "야근",
-      "gloss": "làm buổi tối, làm đêm",
+      "gloss": "tăng ca buổi tối, làm thêm đến khuya",
       "pos": "noun",
       "topic": "work",
       "pronunciation": {
@@ -18622,7 +18622,7 @@
       "examples": [
         {
           "ko": "오늘 야근이 있어요.",
-          "vi": "Hôm nay có làm đêm.",
+          "vi": "Hôm nay tôi phải tăng ca tối.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -19398,7 +19398,7 @@
       "surface": "목",
       "lookupForm": "목",
       "lemma": "목",
-      "gloss": "cổ; họng",
+      "gloss": "cổ, họng",
       "pos": "noun",
       "topic": "body",
       "pronunciation": {
@@ -19482,7 +19482,7 @@
       "surface": "다리",
       "lookupForm": "다리",
       "lemma": "다리",
-      "gloss": "chân (cẳng chân)",
+      "gloss": "chân (cả đùi và cẳng chân)",
       "pos": "noun",
       "topic": "body",
       "frequency": {
@@ -19592,7 +19592,7 @@
       "surface": "등",
       "lookupForm": "등",
       "lemma": "등",
-      "gloss": "lưng",
+      "gloss": "lưng (từ vai đến eo)",
       "pos": "noun",
       "topic": "body",
       "pronunciation": {
@@ -19775,8 +19775,8 @@
       },
       "examples": [
         {
-          "ko": "보험 카드 있어요?",
-          "vi": "Có thẻ bảo hiểm không?",
+          "ko": "보험이 있어요?",
+          "vi": "Bạn có bảo hiểm không?",
           "source": "original-lexicon-etl"
         }
       ],
@@ -22547,8 +22547,8 @@
       },
       "examples": [
         {
-          "ko": "회의실은 이 층에 없어요.",
-          "vi": "Phòng họp không ở tầng này.",
+          "ko": "회의실은 삼 층에 있어요.",
+          "vi": "Phòng họp ở tầng ba.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -23115,7 +23115,7 @@
       "examples": [
         {
           "ko": "김치찌개 두 개 주세요.",
-          "vi": "Cho tôi hai nồi canh kim chi.",
+          "vi": "Cho tôi hai phần canh kim chi.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -23199,7 +23199,7 @@
       "surface": "설탕",
       "lookupForm": "설탕",
       "lemma": "설탕",
-      "gloss": "đường",
+      "gloss": "đường (để ăn)",
       "pos": "noun",
       "topic": "food",
       "frequency": {
@@ -23461,8 +23461,8 @@
       },
       "examples": [
         {
-          "ko": "우산 좀 빌려 주세요.",
-          "vi": "Cho tôi mượn ô.",
+          "ko": "친구한테서 우산을 빌렸어요.",
+          "vi": "Tôi đã mượn ô của một người bạn.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -23601,7 +23601,7 @@
       },
       "examples": [
         {
-          "ko": "이제 이해해요.",
+          "ko": "이제 이해했어요.",
           "vi": "Giờ thì tôi hiểu rồi.",
           "source": "original-lexicon-etl"
         }
@@ -24009,7 +24009,7 @@
       "surface": "충전하다",
       "lookupForm": "충전하다",
       "lemma": "충전하다",
-      "gloss": "sạc",
+      "gloss": "sạc (pin); nạp (tiền vào thẻ)",
       "pos": "verb",
       "topic": "technology",
       "pronunciation": {
@@ -24523,7 +24523,7 @@
       },
       "examples": [
         {
-          "ko": "사장님은 젊어요.",
+          "ko": "사장님은 젊으세요.",
           "vi": "Giám đốc còn trẻ.",
           "source": "original-lexicon-etl"
         }
@@ -25576,8 +25576,8 @@
       },
       "examples": [
         {
-          "ko": "삼 년 동안 한국에서 일해요.",
-          "vi": "Tôi làm việc ở Hàn Quốc ba năm.",
+          "ko": "삼 년 동안 한국에서 일했어요.",
+          "vi": "Tôi đã làm việc ở Hàn Quốc ba năm.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -26484,8 +26484,8 @@
       },
       "examples": [
         {
-          "ko": "이제 그만 하세요.",
-          "vi": "Giờ thì dừng lại thôi.",
+          "ko": "이제 그만 먹을게요.",
+          "vi": "Tôi thôi không ăn nữa.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -26525,8 +26525,8 @@
       },
       "examples": [
         {
-          "ko": "커피 아니면 차?",
-          "vi": "Cà phê hay trà?",
+          "ko": "커피 마실까요, 아니면 차 마실까요?",
+          "vi": "Mình uống cà phê hay uống trà?",
           "source": "original-lexicon-etl"
         }
       ],
@@ -29396,7 +29396,7 @@
       "examples": [
         {
           "ko": "접시를 닦아요.",
-          "vi": "Tôi lau đĩa.",
+          "vi": "Tôi rửa đĩa.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -29751,7 +29751,7 @@
       "examples": [
         {
           "ko": "터미널에서 고속버스를 타요.",
-          "vi": "Tôi đi xe khách ở bến xe.",
+          "vi": "Tôi bắt xe khách ở bến xe.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -30083,7 +30083,7 @@
       "surface": "가스",
       "lookupForm": "가스",
       "lemma": "가스",
-      "gloss": "ga",
+      "gloss": "ga (khí đốt)",
       "pos": "noun",
       "topic": "home",
       "frequency": {
@@ -30302,7 +30302,7 @@
       },
       "examples": [
         {
-          "ko": "추석에는 사흘 쉬어요.",
+          "ko": "추석에는 삼 일 쉬어요.",
           "vi": "Trung thu được nghỉ ba ngày.",
           "source": "original-lexicon-etl"
         }
@@ -30538,7 +30538,7 @@
       "examples": [
         {
           "ko": "친구에게는 반말을 해요.",
-          "vi": "Với bạn thân thì nói trống không.",
+          "vi": "Với bạn bè thì tôi nói thân mật.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -31235,7 +31235,7 @@
       },
       "examples": [
         {
-          "ko": "반장님이 화났어요.",
+          "ko": "반장님이 화나셨어요.",
           "vi": "Tổ trưởng nổi giận rồi.",
           "source": "original-lexicon-etl"
         }
@@ -31641,7 +31641,7 @@
       "surface": "빨다",
       "lookupForm": "빨다",
       "lemma": "빨다",
-      "gloss": "giặt (bằng tay)",
+      "gloss": "giặt (quần áo)",
       "pos": "verb",
       "topic": "home",
       "pronunciation": {
@@ -31882,8 +31882,8 @@
       },
       "examples": [
         {
-          "ko": "우리 반장님은 착해요.",
-          "vi": "Tổ trưởng của chúng tôi hiền.",
+          "ko": "제 동생은 착해요.",
+          "vi": "Em tôi hiền lành.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -31923,7 +31923,7 @@
       },
       "examples": [
         {
-          "ko": "겨울 옷은 두꺼워요.",
+          "ko": "겨울옷은 두꺼워요.",
           "vi": "Quần áo mùa đông dày.",
           "source": "original-lexicon-etl"
         }
@@ -32320,7 +32320,7 @@
       "examples": [
         {
           "ko": "야근해서 졸려요.",
-          "vi": "Làm đêm nên tôi buồn ngủ.",
+          "vi": "Tăng ca khuya nên tôi buồn ngủ.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -32765,7 +32765,7 @@
       "examples": [
         {
           "ko": "제가 대신 할게요.",
-          "vi": "Tôi làm thay cho.",
+          "vi": "Để tôi làm thay cho nhé.",
           "source": "original-lexicon-etl"
         }
       ],
@@ -33574,13 +33574,8 @@
       "lookupForm": "점점",
       "lemma": "점점",
       "gloss": "dần dần",
-      "pos": "noun",
+      "pos": "adverb",
       "topic": "everyday",
-      "frequency": {
-        "band": "common",
-        "rank": 252,
-        "perMillion": 132.7445
-      },
       "pronunciation": {
         "value": "jeomjeom",
         "notation": "rr"
@@ -33590,20 +33585,12 @@
       },
       "examples": [
         {
-          "ko": "한국어가 점점 쉬워요.",
+          "ko": "한국어가 점점 쉬워져요.",
           "vi": "Tiếng Hàn dần dần dễ hơn.",
           "source": "original-lexicon-etl"
         }
       ],
       "sourceRefs": [
-        {
-          "source": "kaikki-en",
-          "key": "점점|noun"
-        },
-        {
-          "source": "frequencywords",
-          "key": "점점"
-        },
         {
           "source": "original-lexicon-etl"
         }

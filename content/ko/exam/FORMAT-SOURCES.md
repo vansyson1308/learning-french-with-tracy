@@ -13,6 +13,7 @@ CEFR levels, and the app never says they are.
 | [한국어능력시험(TOPIK) 기본운영규정, 규정 제204호 (2024.9.12)](https://www.niied.go.kr/convert/preview/1764681490990/index.html) | 국립국제교육원 (NIIED), the test administrator | yes |
 | [사업 > 한국어능력시험 > TOPIK](https://www.niied.go.kr/web/niied/contents/niied_topik) | NIIED | overview only |
 | [topik.go.kr 시험 안내](https://www.topik.go.kr/TWGUIDE/TWGUIDE0010.do) | NIIED | no — the page is rendered by JavaScript; on 2026-11-05 the fetch returned only the title |
+| [제60회 TOPIK Ⅰ B (2018)](https://www.mitoyocenter.com/wp-content/uploads/2019/04/60th-TOPIK-I-Test-Papers.pdf) | a test centre's copy of the published paper, not an official host | layout only, opened 2026-12-22 |
 
 ## TOPIK I (paper-based, PBT) — 제3조제2항, 〔별표 1〕
 
@@ -33,9 +34,21 @@ Level by the total of the section scores: **1급 80–139**, **2급 140–200**.
 - points per item and per section (only level ranges by total score);
 - the number of answer options; the item types within each section.
 
+## Seen in one published paper (제60회, 2018; layout only)
+
+Questions, instructions and options are all in Korean (the cover also gives its rules in English). Every item has four options and is worth 2, 3
+or 4 points. It has kinds of items the course's track does not have: choosing a picture, the main idea, putting
+sentences in order, placing a sentence in a text. Nothing was copied, and no item was compared with the course's items.
+
 ## What the course does with it
 
-- Section 3 (understanding) and the reading / listening items of the capstone are the TOPIK I-aligned practice: listening
-  and reading of the kinds TOPIK I tests (signs, notices, short messages, short dialogues, announcements).
-- Course choice: these items are 4-option choices.
+- Section 3 (understanding) and the reading / listening items of the capstone prepare for the two skills TOPIK I tests,
+  listening and reading. Their kinds of text (signs, notices, short messages, short dialogues, announcements) are the
+  course's choice.
+- The practice track `ko.exam.topik_i` (2 forms of 30 listening + 40 reading items) follows the PBT item counts, times and
+  level thresholds. Its item types, four options, 100 points a section shared equally and two plays of a recording are
+  course choices. Its questions and most options are in Vietnamese, and the track's description says so.
+- `checkedAgainstOfficialGuide` is `false`: the regulation was read, the test guide on topik.go.kr was not. The track's
+  page shows the note that says what was read. **Owner:** open the guide in a browser before release.
+- Every checkpoint item on these texts is a 4-option choice (a course choice).
 - No TOPIK item is reproduced; every item is original.

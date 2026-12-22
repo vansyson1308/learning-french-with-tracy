@@ -89,7 +89,7 @@
     {
       "id": "ko.read.uf_card",
       "kind": "notice",
-      "title": "저는요",
+      "title": "저는 남이에요",
       "blocks": [
         {
           "kind": "paragraph",
@@ -101,7 +101,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "직업: 근로자"
+          "text": "직업: 회사원"
         },
         {
           "kind": "paragraph",
@@ -112,11 +112,12 @@
         "ko.obj.reading.familiar_words"
       ],
       "lexemeRefs": [
+        "ko:w:jeo",
         "ko:w:ireum",
         "ko:w:nara",
         "ko:w:beteunam",
         "ko:w:jigeop",
-        "ko:w:geulloja",
+        "ko:w:hoesawon",
         "ko:w:jeonhwabeonho"
       ],
       "supportGlossary": [],
@@ -262,7 +263,7 @@
     {
       "id": "ko.read.ug_msg_leader",
       "kind": "message",
-      "title": "문자",
+      "title": "반장님 문자",
       "blocks": [
         {
           "kind": "paragraph",
@@ -271,16 +272,13 @@
         {
           "kind": "paragraph",
           "text": "식당 앞에서 만나요."
-        },
-        {
-          "kind": "paragraph",
-          "text": "반장님"
         }
       ],
       "objectiveRefs": [
         "ko.obj.reading.short_messages"
       ],
       "lexemeRefs": [
+        "ko:w:banjangnim",
         "ko:w:munja",
         "ko:w:ssi",
         "ko:w:naeil",
@@ -289,8 +287,7 @@
         "ko:w:chulgeunhada",
         "ko:w:sikdang",
         "ko:w:ap",
-        "ko:w:mannada",
-        "ko:w:banjangnim"
+        "ko:w:mannada"
       ],
       "supportGlossary": [],
       "sourceRef": "original-project",
@@ -883,10 +880,6 @@
         {
           "kind": "paragraph",
           "text": "일 층 화장실을 쓰세요."
-        },
-        {
-          "kind": "paragraph",
-          "text": "사장님"
         }
       ],
       "objectiveRefs": [
@@ -902,8 +895,7 @@
         "ko:w:hwajangsil",
         "ko:w:sseuda",
         "ko:w:eopda",
-        "ko:w:il",
-        "ko:w:sajangnim"
+        "ko:w:il"
       ],
       "supportGlossary": [],
       "sourceRef": "original-project",
@@ -949,7 +941,7 @@
     {
       "id": "ko.read.cp3_msg_leader",
       "kind": "message",
-      "title": "문자",
+      "title": "반장님 문자",
       "blocks": [
         {
           "kind": "paragraph",
@@ -958,10 +950,6 @@
         {
           "kind": "paragraph",
           "text": "서류를 가져오세요."
-        },
-        {
-          "kind": "paragraph",
-          "text": "반장님"
         }
       ],
       "objectiveRefs": [
@@ -969,6 +957,7 @@
         "ko.obj.vocab.time_calendar"
       ],
       "lexemeRefs": [
+        "ko:w:banjangnim",
         "ko:w:munja",
         "ko:w:ssi",
         "ko:w:naeil",
@@ -977,8 +966,7 @@
         "ko:w:yeol",
         "ko:w:si",
         "ko:w:seoryu",
-        "ko:w:gajyeooda",
-        "ko:w:banjangnim"
+        "ko:w:gajyeooda"
       ],
       "supportGlossary": [],
       "sourceRef": "original-project",
@@ -1075,7 +1063,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "일곱 시부터예요. 같이 가요?"
+          "text": "일곱 시부터예요. 올 수 있어요?"
         },
         {
           "kind": "paragraph",
@@ -1094,8 +1082,8 @@
         "ko:w:jip",
         "ko:w:hada",
         "ko:w:ilgop",
-        "ko:w:gachi",
-        "ko:w:gada",
+        "ko:w:oda",
+        "ko:w:itda",
         "ko:w:jiyeong"
       ],
       "supportGlossary": [],
@@ -1221,7 +1209,7 @@
     {
       "id": "ko.read.topik_a_r3_02",
       "kind": "message",
-      "title": "문자",
+      "title": "반장님 문자",
       "blocks": [
         {
           "kind": "paragraph",
@@ -1234,16 +1222,13 @@
         {
           "kind": "paragraph",
           "text": "저녁은 회사 식당에서 같이 먹어요."
-        },
-        {
-          "kind": "paragraph",
-          "text": "반장님"
         }
       ],
       "objectiveRefs": [
         "ko.obj.reading.short_messages"
       ],
       "lexemeRefs": [
+        "ko:w:banjangnim",
         "ko:w:munja",
         "ko:w:ssi",
         "ko:w:oneul",
@@ -1256,13 +1241,12 @@
         "ko:w:hoesa",
         "ko:w:sikdang",
         "ko:w:gachi",
-        "ko:w:meokda",
-        "ko:w:banjangnim"
+        "ko:w:meokda"
       ],
       "supportGlossary": [],
       "sourceRef": "original-project",
       "authoringSpec": {
-        "informationUnits": 4,
+        "informationUnits": 3,
         "inferenceDemand": "locate"
       },
       "use": "exam"
@@ -1755,10 +1739,6 @@
         {
           "kind": "paragraph",
           "text": "회의는 한 시간 정도 걸릴 거예요."
-        },
-        {
-          "kind": "paragraph",
-          "text": "사장님"
         }
       ],
       "objectiveRefs": [
@@ -1786,8 +1766,7 @@
         "ko:w:han",
         "ko:w:sigan",
         "ko:w:jeongdo",
-        "ko:w:geollida",
-        "ko:w:sajangnim"
+        "ko:w:geollida"
       ],
       "supportGlossary": [],
       "sourceRef": "original-project",
@@ -2124,7 +2103,7 @@
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "흐엉 씨의 공장은 지난달에 문을 닫았어요. 그래서 흐엉 씨는 고용센터에 갔어요. 고용센터 직원이 아주 친절했어요. 직원이 수원에 있는 공장의 전화번호를 줬어요. 다음 주 화요일에 그 공장에서 면접이 있어요. 흐엉 씨는 매일 한국어 대답을 연습해요. 면접 날에는 외국인 등록증을 꼭 가져갈 거예요."
+          "text": "흐엉 씨의 공장은 지난달에 문을 닫았어요. 그래서 흐엉 씨는 고용센터에 갔어요. 고용센터 직원이 아주 친절했어요. 직원이 수원에 있는 공장의 전화번호를 줬어요. 다음 주 화요일에 그 공장에서 면접이 있어요. 흐엉 씨는 매일 한국어로 면접을 연습해요. 면접 날에는 외국인 등록증을 꼭 가져갈 거예요."
         }
       ],
       "objectiveRefs": [
@@ -2152,7 +2131,6 @@
         "ko:w:myeonjeop",
         "ko:w:maeil",
         "ko:w:han-gugeo",
-        "ko:w:daedap",
         "ko:w:yeonseupada",
         "ko:w:nal",
         "ko:w:eul",
@@ -2547,15 +2525,15 @@
         },
         {
           "kind": "paragraph",
-          "text": "식사 후에 먹으세요."
+          "text": "식사 후에 드세요."
         },
         {
           "kind": "paragraph",
-          "text": "하루에 세 번 먹으세요."
+          "text": "하루에 세 번 드세요."
         },
         {
           "kind": "paragraph",
-          "text": "약을 먹을 때 술은 마시지 마세요."
+          "text": "술은 마시지 마세요."
         }
       ],
       "objectiveRefs": [
@@ -2568,11 +2546,10 @@
         "ko:w:sohwaje",
         "ko:w:siksa",
         "ko:w:hu",
-        "ko:w:meokda",
+        "ko:w:deulda",
         "ko:w:haru",
         "ko:w:se",
         "ko:w:beon",
-        "ko:w:ttae",
         "ko:w:sul",
         "ko:w:masida"
       ],
@@ -2679,7 +2656,7 @@
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "저는 월급을 받으면 베트남의 부모님에게 돈을 보내요. 은행의 송금 수수료는 조금 비싸요. 그래서 요즘은 핸드폰으로 송금을 해요. 핸드폰으로 하면 빠르고 편해요."
+          "text": "저는 월급을 받으면 베트남 부모님께 돈을 보내요. 은행의 송금 수수료는 조금 비싸요. 그래서 요즘은 핸드폰으로 송금을 해요. 핸드폰으로 하면 빠르고 편해요."
         }
       ],
       "objectiveRefs": [
@@ -2720,7 +2697,7 @@
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "처음 오면 접수에서 신청서를 쓰세요."
+          "text": "처음 오면 일 층에서 신청서를 쓰세요."
         },
         {
           "kind": "paragraph",
@@ -2740,6 +2717,8 @@
         "ko:w:jeopsu",
         "ko:w:cheo-eum",
         "ko:w:oda",
+        "ko:w:il",
+        "ko:w:cheung",
         "ko:w:sincheongseo",
         "ko:w:sseuda",
         "ko:w:i",
@@ -2907,11 +2886,11 @@
     {
       "id": "ko.read.topik_b_r5_03",
       "kind": "narrative",
-      "title": "엄마의 생일",
+      "title": "엄마 생일",
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "다음 주에 엄마의 생일이 있어요. 그래서 어제 우체국에 갔어요. 베트남에 소포를 보내고 싶었어요. 옷과 과자를 상자에 넣었어요. 직원이 주소를 확인했어요. 소포는 일주일 후에 도착할 거예요. 엄마가 선물을 좋아할 거예요."
+          "text": "다음 주에 엄마 생일이 있어요. 그래서 어제 우체국에 갔어요. 베트남에 소포를 보내고 싶었어요. 옷과 과자를 상자에 넣었어요. 직원이 주소를 확인했어요. 소포는 일주일 후에 도착할 거예요. 엄마가 선물을 좋아할 거예요."
         }
       ],
       "objectiveRefs": [
@@ -2958,7 +2937,7 @@
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "저는 기숙사에서 혼자 살아요. 그래서 처음에는 조금 외로웠어요. 그런데 지난달부터 노래를 배워요. 매주 토요일 오후에 학교에서 수업이 있어요. 선생님은 한국 사람이고 아주 친절해요. 수업에서 친구도 많이 만났어요. 이제 주말이 정말 재미있어요."
+          "text": "저는 기숙사에서 혼자 살아요. 그래서 처음에는 조금 외로웠어요. 그런데 지난달부터 노래를 배워요. 매주 토요일 오후에 학교에서 수업이 있어요. 선생님은 한국 사람이고 아주 친절해요. 수업에서 새 친구도 많이 만났어요. 이제 주말이 정말 재미있어요."
         }
       ],
       "objectiveRefs": [
@@ -3013,7 +2992,7 @@
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "토요일 아침에 하늘이 맑았어요. 그래서 친구하고 공원에 갔어요. 공원에는 꽃이 많았어요. 우리는 사진을 많이 찍고 김밥을 먹었어요. 그런데 오후에 갑자기 비가 왔어요. 우산이 없어서 편의점에서 우산을 샀어요. 그리고 집에 일찍 돌아갔어요."
+          "text": "토요일 아침에 하늘이 맑았어요. 그래서 친구하고 공원에 갔어요. 공원에는 꽃이 많았어요. 우리는 사진을 많이 찍고 김밥을 먹었어요. 그런데 오후에 갑자기 비가 왔어요. 우산이 없어서 편의점에서 우산을 샀어요. 그리고 집에 일찍 왔어요."
         }
       ],
       "objectiveRefs": [
@@ -3047,8 +3026,7 @@
         "ko:w:sada",
         "ko:w:geurigo",
         "ko:w:jip",
-        "ko:w:iljjik",
-        "ko:w:doragada"
+        "ko:w:iljjik"
       ],
       "supportGlossary": [],
       "sourceRef": "original-project",
@@ -3101,6 +3079,257 @@
       "sourceRef": "original-project",
       "authoringSpec": {
         "informationUnits": 5,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "ko.read.topik_a_r1_01",
+      "kind": "description",
+      "title": "짧은 이야기",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "저는 공장에서 일해요. 제 친구는 식당에서 일해요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "ko:w:jjalda",
+        "ko:w:iyagi",
+        "ko:w:jeo",
+        "ko:w:gongjang",
+        "ko:w:ilhada",
+        "ko:w:je",
+        "ko:w:chin-gu",
+        "ko:w:sikdang"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "ko.read.topik_a_r1_02",
+      "kind": "description",
+      "title": "짧은 이야기",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "제 방에는 침대가 있어요. 책상하고 의자도 있어요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "ko:w:jjalda",
+        "ko:w:iyagi",
+        "ko:w:je",
+        "ko:w:bang",
+        "ko:w:chimdae",
+        "ko:w:itda",
+        "ko:w:chaeksang",
+        "ko:w:uija"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "ko.read.topik_a_r1_03",
+      "kind": "description",
+      "title": "짧은 이야기",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "저는 지하철로 출근해요. 동료는 자전거를 타요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "ko:w:jjalda",
+        "ko:w:iyagi",
+        "ko:w:jeo",
+        "ko:w:jihacheol",
+        "ko:w:chulgeunhada",
+        "ko:w:dongnyo",
+        "ko:w:jajeon-geo",
+        "ko:w:tada"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "ko.read.topik_a_r1_04",
+      "kind": "description",
+      "title": "짧은 이야기",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "이 바지는 삼만 원이에요. 저 티셔츠는 만 원이에요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "ko:w:jjalda",
+        "ko:w:iyagi",
+        "ko:w:i",
+        "ko:w:baji",
+        "ko:w:sam",
+        "ko:w:won",
+        "ko:w:jeo",
+        "ko:w:tisyeocheu",
+        "ko:w:man"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "ko.read.topik_b_r1_01",
+      "kind": "description",
+      "title": "짧은 이야기",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "오늘은 하늘이 흐려요. 오후에는 비가 많이 올 거예요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "ko:w:jjalda",
+        "ko:w:iyagi",
+        "ko:w:oneul",
+        "ko:w:haneul",
+        "ko:w:heurida",
+        "ko:w:ohu",
+        "ko:w:bi",
+        "ko:w:mani",
+        "ko:w:oda"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "ko.read.topik_b_r1_02",
+      "kind": "description",
+      "title": "짧은 이야기",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "저는 사진을 좋아해요. 휴일에는 공원에서 사진을 찍어요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "ko:w:jjalda",
+        "ko:w:iyagi",
+        "ko:w:jeo",
+        "ko:w:sajin",
+        "ko:w:joahada",
+        "ko:w:hyu-il",
+        "ko:w:gong-won",
+        "ko:w:jjikda"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "ko.read.topik_b_r1_03",
+      "kind": "description",
+      "title": "짧은 이야기",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "목이 아파요. 그리고 기침도 많이 나요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "ko:w:jjalda",
+        "ko:w:iyagi",
+        "ko:w:mok",
+        "ko:w:apeuda",
+        "ko:w:geurigo",
+        "ko:w:gichim",
+        "ko:w:mani",
+        "ko:w:nada"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
+        "inferenceDemand": "locate"
+      },
+      "use": "exam"
+    },
+    {
+      "id": "ko.read.topik_b_r1_04",
+      "kind": "description",
+      "title": "짧은 이야기",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "제 친구는 하노이에서 왔어요. 지금은 서울에 살아요."
+        }
+      ],
+      "objectiveRefs": [
+        "ko.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "ko:w:jjalda",
+        "ko:w:iyagi",
+        "ko:w:je",
+        "ko:w:chin-gu",
+        "ko:w:hanoi",
+        "ko:w:oda",
+        "ko:w:jigeum",
+        "ko:w:seoul",
+        "ko:w:salda"
+      ],
+      "supportGlossary": [],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 2,
         "inferenceDemand": "locate"
       },
       "use": "exam"

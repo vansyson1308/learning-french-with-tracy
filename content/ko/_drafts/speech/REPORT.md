@@ -1,6 +1,6 @@
 # speech — ingest report (ko-vi)
 
-Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 0
+Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 32
 
 ## Records
 
@@ -61,7 +61,38 @@ Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 0
 
 ## Validator errors (fix these records and ingest again)
 
-- none
+- speech: ko-vi:uk-l0-e10: acceptedVariants differ from item ko.speak.k_greet_leader
+- speech: ko-vi:uk-l2-e9: acceptedVariants differ from item ko.speak.k_sorry
+- speech: ko-vi:uk-l3-e6: acceptedVariants differ from item ko.speak.k_greet_leader
+- speech: ko-vi:ul-l1-e8: acceptedVariants differ from item ko.speak.l_work
+- speech: ko-vi:ul-l2-e7: acceptedVariants differ from item ko.speak.l_like
+- speech: ko-vi:ul-l3-e8: acceptedVariants differ from item ko.speak.l_work
+- speech: ko-vi:um-l1-e7: acceptedVariants differ from item ko.speak.m_time
+- speech: ko-vi:um-l1-e9: acceptedVariants differ from item ko.speak.m_day
+- speech: ko-vi:um-l2-e8: acceptedVariants differ from item ko.speak.m_tickets
+- speech: ko-vi:um-l3-e7: acceptedVariants differ from item ko.speak.m_time
+- speech: ko-vi:um-l3-e8: acceptedVariants differ from item ko.speak.m_day
+- speech: ko-vi:un-l0-e7: acceptedVariants differ from item ko.speak.n_rep_keoyo
+- speech: ko-vi:un-l0-e8: acceptedVariants differ from item ko.speak.n_box
+- speech: ko-vi:un-l1-e8: acceptedVariants differ from item ko.speak.n_car
+- speech: ko-vi:un-l1-e9: acceptedVariants differ from item ko.speak.n_cat
+- speech: ko-vi:un-l2-e7: acceptedVariants differ from item ko.speak.n_rep_past
+- speech: ko-vi:un-l2-e8: acceptedVariants differ from item ko.speak.n_weekend
+- speech: ko-vi:un-l2-e9: acceptedVariants differ from item ko.speak.n_tomorrow
+- speech: ko-vi:un-l3-e6: acceptedVariants differ from item ko.speak.n_box
+- speech: ko-vi:un-l3-e7: acceptedVariants differ from item ko.speak.n_car
+- speech: ko-vi:un-l3-e8: acceptedVariants differ from item ko.speak.n_cat
+- speech: ko-cpx-s4-work_store: acceptedVariants differ from item ko.speak.cp4_work_store
+- speech: ko-cpx-s4-time_ten: acceptedVariants differ from item ko.speak.cp4_time_ten
+- speech: ko-cpx-s4-day_friday: acceptedVariants differ from item ko.speak.cp4_day_friday
+- speech: ko-cpx-s4-tickets_three: acceptedVariants differ from item ko.speak.cp4_tickets_three
+- speech: ko-cpx-s4-desc_dog: acceptedVariants differ from item ko.speak.cp4_desc_dog
+- speech: ko-cpx-s4-desc_bag: acceptedVariants differ from item ko.speak.cp4_desc_bag
+- speech: ko-cpx-s4-desc_room: acceptedVariants differ from item ko.speak.cp4_desc_room
+- speech: ko-cpx-s4-desc_bike: acceptedVariants differ from item ko.speak.cp4_desc_bike
+- speech: ko-cpx-cap-speak_time: acceptedVariants differ from item ko.speak.a1cap_time_nine
+- speech: ko-cpx-cap-speak_day: acceptedVariants differ from item ko.speak.a1cap_day_sunday
+- speech: ko-plx-s4-car: acceptedVariants differ from item ko.speak.pl_big_car
 
 ## Written
 

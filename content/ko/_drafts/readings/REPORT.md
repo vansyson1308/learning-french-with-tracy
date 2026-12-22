@@ -1,6 +1,6 @@
 # readings — ingest report (ko-vi)
 
-Records: 69 · schema-valid: 69 · failed: 0 · validator errors after merge: 275
+Records: 77 · schema-valid: 77 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -33,324 +33,58 @@ Records: 69 · schema-valid: 69 · failed: 0 · validator errors after merge: 27
 - ✅ line 27 `ko.read.a1cap_invite`
 - ✅ line 28 `ko.read.pl_notice_shop`
 - ✅ line 29 `ko.read.pl_message`
-- ✅ line 30 `ko.read.topik_a_r3_01`
-- ✅ line 31 `ko.read.topik_a_r3_02`
-- ✅ line 32 `ko.read.topik_a_r3_03`
-- ✅ line 33 `ko.read.topik_a_r3_04`
-- ✅ line 34 `ko.read.topik_a_r3_05`
-- ✅ line 35 `ko.read.topik_a_r3_06`
-- ✅ line 36 `ko.read.topik_a_r4_01`
-- ✅ line 37 `ko.read.topik_a_r4_02`
-- ✅ line 38 `ko.read.topik_a_r4_03`
-- ✅ line 39 `ko.read.topik_a_r4_04`
-- ✅ line 40 `ko.read.topik_a_r4_05`
-- ✅ line 41 `ko.read.topik_a_r4_06`
-- ✅ line 42 `ko.read.topik_a_r4_07`
-- ✅ line 43 `ko.read.topik_a_r4_08`
-- ✅ line 44 `ko.read.topik_a_r5_01`
-- ✅ line 45 `ko.read.topik_a_r5_02`
-- ✅ line 46 `ko.read.topik_a_r5_03`
-- ✅ line 47 `ko.read.topik_a_r5_04`
-- ✅ line 48 `ko.read.topik_a_r5_05`
-- ✅ line 49 `ko.read.topik_a_r5_06`
-- ✅ line 50 `ko.read.topik_b_r3_01`
-- ✅ line 51 `ko.read.topik_b_r3_02`
-- ✅ line 52 `ko.read.topik_b_r3_03`
-- ✅ line 53 `ko.read.topik_b_r3_04`
-- ✅ line 54 `ko.read.topik_b_r3_05`
-- ✅ line 55 `ko.read.topik_b_r3_06`
-- ✅ line 56 `ko.read.topik_b_r4_01`
-- ✅ line 57 `ko.read.topik_b_r4_02`
-- ✅ line 58 `ko.read.topik_b_r4_03`
-- ✅ line 59 `ko.read.topik_b_r4_04`
-- ✅ line 60 `ko.read.topik_b_r4_05`
-- ✅ line 61 `ko.read.topik_b_r4_06`
-- ✅ line 62 `ko.read.topik_b_r4_07`
-- ✅ line 63 `ko.read.topik_b_r4_08`
-- ✅ line 64 `ko.read.topik_b_r5_01`
-- ✅ line 65 `ko.read.topik_b_r5_02`
-- ✅ line 66 `ko.read.topik_b_r5_03`
-- ✅ line 67 `ko.read.topik_b_r5_04`
-- ✅ line 68 `ko.read.topik_b_r5_05`
-- ✅ line 69 `ko.read.topik_b_r5_06`
+- ✅ line 30 `ko.read.topik_a_r1_01`
+- ✅ line 31 `ko.read.topik_a_r1_02`
+- ✅ line 32 `ko.read.topik_a_r1_03`
+- ✅ line 33 `ko.read.topik_a_r1_04`
+- ✅ line 34 `ko.read.topik_a_r3_01`
+- ✅ line 35 `ko.read.topik_a_r3_02`
+- ✅ line 36 `ko.read.topik_a_r3_03`
+- ✅ line 37 `ko.read.topik_a_r3_04`
+- ✅ line 38 `ko.read.topik_a_r3_05`
+- ✅ line 39 `ko.read.topik_a_r3_06`
+- ✅ line 40 `ko.read.topik_a_r4_01`
+- ✅ line 41 `ko.read.topik_a_r4_02`
+- ✅ line 42 `ko.read.topik_a_r4_03`
+- ✅ line 43 `ko.read.topik_a_r4_04`
+- ✅ line 44 `ko.read.topik_a_r4_05`
+- ✅ line 45 `ko.read.topik_a_r4_06`
+- ✅ line 46 `ko.read.topik_a_r4_07`
+- ✅ line 47 `ko.read.topik_a_r4_08`
+- ✅ line 48 `ko.read.topik_a_r5_01`
+- ✅ line 49 `ko.read.topik_a_r5_02`
+- ✅ line 50 `ko.read.topik_a_r5_03`
+- ✅ line 51 `ko.read.topik_a_r5_04`
+- ✅ line 52 `ko.read.topik_a_r5_05`
+- ✅ line 53 `ko.read.topik_a_r5_06`
+- ✅ line 54 `ko.read.topik_b_r1_01`
+- ✅ line 55 `ko.read.topik_b_r1_02`
+- ✅ line 56 `ko.read.topik_b_r1_03`
+- ✅ line 57 `ko.read.topik_b_r1_04`
+- ✅ line 58 `ko.read.topik_b_r3_01`
+- ✅ line 59 `ko.read.topik_b_r3_02`
+- ✅ line 60 `ko.read.topik_b_r3_03`
+- ✅ line 61 `ko.read.topik_b_r3_04`
+- ✅ line 62 `ko.read.topik_b_r3_05`
+- ✅ line 63 `ko.read.topik_b_r3_06`
+- ✅ line 64 `ko.read.topik_b_r4_01`
+- ✅ line 65 `ko.read.topik_b_r4_02`
+- ✅ line 66 `ko.read.topik_b_r4_03`
+- ✅ line 67 `ko.read.topik_b_r4_04`
+- ✅ line 68 `ko.read.topik_b_r4_05`
+- ✅ line 69 `ko.read.topik_b_r4_06`
+- ✅ line 70 `ko.read.topik_b_r4_07`
+- ✅ line 71 `ko.read.topik_b_r4_08`
+- ✅ line 72 `ko.read.topik_b_r5_01`
+- ✅ line 73 `ko.read.topik_b_r5_02`
+- ✅ line 74 `ko.read.topik_b_r5_03`
+- ✅ line 75 `ko.read.topik_b_r5_04`
+- ✅ line 76 `ko.read.topik_b_r5_05`
+- ✅ line 77 `ko.read.topik_b_r5_06`
 
 ## Validator errors (fix these records and ingest again)
 
-- reception: ko.clip.uf_nalssi: generated asset aa2cfd3481fc7dec8875.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_bi: generated asset 9607e3abafbd8c75120a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_usan: generated asset faf2bbc1ea05e3c275fe.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_baram: generated asset 8d6a5c0ebce0995b073b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_bom: generated asset 4e8f839cd10a700323f7.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_gyeoul: generated asset f72c53da6002139f8a37.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_deowoyo: generated asset fad9c0e8f087e5d45011.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_chuwoyo: generated asset 40eeebc9dd7dcb2c5d91.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_bi_wayo: generated asset a6d74a4203e491263e3a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_malgayo: generated asset 5b2be37867fb2364718f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_usan_isseoyo: generated asset a15dd934226938bdeb28.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_moreugesseoyo: generated asset 6d784177138e27a59275.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_dasi: generated asset c9cb33487378d877ffa8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_cheoncheonhi: generated asset 4df62651952e0ef02e17.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_rain_tomorrow: generated asset 6a85d75e240708512b80.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uf_cold_wind: generated asset 0abcf774eedc5f56bfc0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ug_stop: generated asset 071b062a0ddcca67b291.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ug_helmet: generated asset 7b0ee731221a9f7981ba.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ug_gloves: generated asset 513e971f6d5afaac1ea3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ug_exit: generated asset 67f38238894d8f455ec8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ug_lunch: generated asset 979ed38428c952185038.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ug_off: generated asset bfd4375df796600ed4a5.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uh_this_station: generated asset d06b7e1630f5212d1fc6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uh_next_station: generated asset 05e6af7bfc97158d18e8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uh_transfer: generated asset ae1ecb6dea3bdada0045.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uh_exit3: generated asset d1d06a58559c82293a6f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uh_bus_soon: generated asset 79e7b4aaf90d5e2c3234.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uh_bus_cityhall: generated asset 67dcaa44e2386991d33b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uh_next_stop: generated asset 2c3ac9e6ea30b1464bc8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uh_ten_minutes: generated asset bbbac724bda3c80db6a3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ui_bag: generated asset 81a2801c8e483443690f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ui_price: generated asset b85c10910c1008163237.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ui_card: generated asset a96d9800e69dda427a0a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ui_bento: generated asset 0fcc60e1d91e4b647ebc.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ui_ramen: generated asset ae5d71731582d640569a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ui_welcome: generated asset 06694788d2c4616b480a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uj_nam_ansan: generated asset a1b8c862ba3e520f2272.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uj_seoul: generated asset 14e02cb66735f4783aa9.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uj_third_floor: generated asset fa2e7455f1a49989704f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uj_trash: generated asset bb170659a6a6a33ec166.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uj_quiet: generated asset cafe1dc4ce5c1f9c7fb9.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_train: generated asset 14ecf34beb99d1a8b42e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_bus_late: generated asset 3bb8dfb77dc1a8ab125d.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_mart: generated asset bb6295ec2f0ee3008546.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_floor: generated asset b1a7bcb21d25166b4f2a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_price: generated asset 22856bd133a780aae0ac.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_class: generated asset a3f1531e467e2233636a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_party: generated asset 2dee08ce35d91fd15b6e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_dlg_drink: generated asset a14027b269d3403a1e1a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_dlg_live: generated asset 0f82a7249e4e7706e005.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_dlg_movie: generated asset 755dafea7bebf95052e5.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_dlg_doctor: generated asset 8cd2d64a785de28d2c34.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_word_bus: generated asset 7e719a3d5ca60d5cffc6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_word_milk: generated asset 422f5ab9966eb17f506b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_meeting: generated asset 3fabd14af09abf1f3efa.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_dict_work: generated asset 7ab9aca36d597aaac83f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_dict_station: generated asset 7afcb15eb3743cf9c6e0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.cp3_dict_door: generated asset 7b0ee731221a9f7981ba.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.a1cap_bank: generated asset c0ac738a327f8291174e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.a1cap_bus: generated asset 6541ec5c7b7707274162.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.a1cap_pharmacy: generated asset 1a2b46c33528b4e67256.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.a1cap_bag: generated asset 7af4b36cf7346d021090.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.pl_mul: generated asset 7c4c680729bd602c0153.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.pl_shop: generated asset eb423b95b78bda194b41.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.pl_pay: generated asset da133c9f0b0bbba53bca.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_rep_annyeong: generated asset c2fc803180bc6d59fa2c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_greet_leader: generated asset fceb669ebd5daa341939.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_rep_sugo: generated asset 5768d9b6c0f859b180b8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_sugo: generated asset 5768d9b6c0f859b180b8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_thanks: generated asset 920b6a27f4247b5babb3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_rep_meonjeo: generated asset 475b570c711ec328231b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_leave_first: generated asset 475b570c711ec328231b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_sorry: generated asset f3048f4c6fecae2c6d21.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.uk_model_excuse: generated asset 2a3d75c0a3e1bcdf7675.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ul_model_rep_cheoeum: generated asset 9132af0faf6394cf8075.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ul_model_name: generated asset 7775e68567106dd23668.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ul_model_from: generated asset 51b667cfe682ee20e561.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ul_model_age: generated asset ce2b09e7011de13e4771.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ul_model_work: generated asset ce48f17e26d95edcf422.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ul_model_like: generated asset 9134a4d163352492fa67.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ul_model_rep_butak: generated asset 013b28f81cf76e7ffb05.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.um_model_rep_price: generated asset e2dbf2a11d376675c8ff.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.um_model_price: generated asset 084f96cd7368e18c2959.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.um_model_time: generated asset 17aeba840a5740aa783c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.um_model_rep_half: generated asset 445b61f94ae59f1399f2.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.um_model_day: generated asset 399351ab6931dee907a7.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.um_model_birthday: generated asset 77cddfb028bf55bcd331.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.um_model_tickets: generated asset c44647836a73851bac02.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.un_model_rep_keoyo: generated asset ce93aa4bbc443ab94070.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.un_model_box: generated asset 99558e8dd9cc2a60c59b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.un_model_car: generated asset 622e27f387bbb7624d3a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.un_model_cat: generated asset 9624f2065cd86143bd88.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.un_model_rep_past: generated asset cd5fac989bade688a34c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.un_model_weekend: generated asset 3079b943efe18cfbbea1.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.un_model_tomorrow: generated asset c47c9120a54255486de7.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_store_bag_miss: generated asset b9bc91728956a2b73623.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_store_bag_0: generated asset 6277837c3ac7c3449988.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_store_bag_0_s: generated asset 780b12a83b2352a6bb6c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_store_bag_1: generated asset 67f80b5248719d71606a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_store_bag_1_s: generated asset 580685cd04218f4588cf.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_store_bag_end: generated asset 874f84775f12ec6e9bb4.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_restaurant_order_miss: generated asset b9bc91728956a2b73623.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_restaurant_order_0: generated asset 858349d015b9750096d7.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_restaurant_order_0_s: generated asset abdc132dc5e78bc32761.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_restaurant_order_1: generated asset 9d871287d11fc691ebe6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_restaurant_order_1_s: generated asset a1c30c27d1f70a23e589.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_restaurant_order_end: generated asset ccf89fa7ec7c34a479bd.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_ask_station_miss: generated asset 36e351f713f14ffec02c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_ask_station_0: generated asset 6cce926de5ece12224de.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_ask_station_0_s: generated asset 80fb2012a034a161d599.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_ask_station_1: generated asset 1bfc457e911287e96458.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_ask_station_1_s: generated asset 39333aea0f795117b022.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_ask_station_end: generated asset 8741e82ba29238f6aa19.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_subway_transfer_miss: generated asset c9cb33487378d877ffa8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_subway_transfer_0: generated asset 80fb2012a034a161d599.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_subway_transfer_0_s: generated asset b8673236d62e652c5b43.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_subway_transfer_1: generated asset ffa20a6cf8c23aa1e56e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_subway_transfer_1_s: generated asset b54eea163460b9d3ec0a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_subway_transfer_end: generated asset 098dc062a73a9d33e4b3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_pharmacy_miss: generated asset c9cb33487378d877ffa8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_pharmacy_0: generated asset 25ce499e9013621c0e4b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_pharmacy_0_s: generated asset 539fd207285a07d05473.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_pharmacy_1: generated asset 2c452ff212f3f81c6a9d.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_pharmacy_1_s: generated asset cf47518742701064412d.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_pharmacy_end: generated asset 20ebb8b5d88b19e383ba.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_clinic_doctor_miss: generated asset e97d5bb942326ed624ad.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_clinic_doctor_0: generated asset 4155bcddf5a14f430efa.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_clinic_doctor_0_s: generated asset 9a207ea21e094158d0a6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_clinic_doctor_1: generated asset 9d84dd310263346b84d7.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_clinic_doctor_1_s: generated asset d7bf755d3b7f56e62d3e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_clinic_doctor_end: generated asset 090128ae8e1bf7ca0579.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_call_sick_miss: generated asset 388479a93cc269b2f6f3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_call_sick_0: generated asset 131484d3dc9255875423.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_call_sick_0_s: generated asset f81291911773834d68c0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_call_sick_1: generated asset b3edcfcc9a45552fa086.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_call_sick_1_s: generated asset ae0cfcb76111ee2ce4da.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_call_sick_end: generated asset 069e7dbc715bee6515a8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_bank_account_miss: generated asset b9bc91728956a2b73623.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_bank_account_0: generated asset 59253b0169a117eca3ce.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_bank_account_0_s: generated asset b8673236d62e652c5b43.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_bank_account_1: generated asset 99e6a08a64960cdc2063.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_bank_account_1_s: generated asset 5217db24b6faa539f114.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_bank_account_end: generated asset dc58652ffe487faa1518.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_new_colleague_miss: generated asset 82e6d3500760a9c88452.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_new_colleague_0: generated asset 0fd4944d2031d58ff71c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_new_colleague_0_s: generated asset 261b081344578e1758df.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_new_colleague_1: generated asset f5642e4ca47b86e71733.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_new_colleague_1_s: generated asset cbc569e79081698d7989.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_new_colleague_end: generated asset 967ebe95eb75aabb9ea4.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_interview_miss: generated asset 920b6a27f4247b5babb3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_interview_0: generated asset 0580bf12311146e36b46.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_interview_0_s: generated asset 059532da54a3a32ecff7.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_interview_1: generated asset 40ee3864d7454b6ed1b5.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_interview_1_s: generated asset 38c1ffb9ab61e1e8d46e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_interview_end: generated asset c5857921694229d361ca.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_store_pay_miss: generated asset b9bc91728956a2b73623.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_store_pay_0: generated asset 3ec66d6ee2b3b40e6c41.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_store_pay_0_s: generated asset d53cb66e25396d6190da.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_store_pay_1: generated asset e3aa0778512c0a1ef9cd.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_store_pay_1_s: generated asset e6fcaa48d60690444eb9.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_store_pay_end: generated asset 129a7398857ef221a7d6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_way_bank_miss: generated asset 36e351f713f14ffec02c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_way_bank_0: generated asset 6cce926de5ece12224de.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_way_bank_0_s: generated asset 80fb2012a034a161d599.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_way_bank_1: generated asset cc9bb5b0cbdeba4305ec.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_way_bank_1_s: generated asset 5db5dfab3171c7f006c6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_way_bank_end: generated asset 8741e82ba29238f6aa19.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_clinic_cough_miss: generated asset 7761e740c0be9b62e316.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_clinic_cough_0: generated asset 4155bcddf5a14f430efa.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_clinic_cough_0_s: generated asset 9a207ea21e094158d0a6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_clinic_cough_1: generated asset f71b0f0367f3217b05ad.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_clinic_cough_1_s: generated asset 5449f336f4339d17d7f6.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_clinic_cough_end: generated asset a729c8f065f62ed728fb.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_call_office_miss: generated asset d61d6676cfcd57347f16.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_call_office_0: generated asset d42ad522be5feba819aa.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_call_office_0_s: generated asset 1b27b29af234e9253c20.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_call_office_1: generated asset 95de7982449b8c9db357.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_call_office_1_s: generated asset 323cef549beed7a8c697.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_call_office_end: generated asset 5df17773a5f3ca966796.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_weekend_miss: generated asset 5c985cd66e10f91f2f6c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_weekend_0: generated asset 519fd319545449840bf7.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_weekend_0_s: generated asset 841f476a878179f28f31.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_weekend_1: generated asset f886c984ce53b6007b9e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_weekend_1_s: generated asset ae440b595d09095854d1.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_weekend_end: generated asset 768c4d6ab27b653dc5bc.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_pharmacy_miss: generated asset b9bc91728956a2b73623.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_pharmacy_0: generated asset 806086e28c031357757d.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_pharmacy_0_s: generated asset 4155bcddf5a14f430efa.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_pharmacy_1: generated asset 6678e293b2041a716110.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_pharmacy_1_s: generated asset 8d189da85f662a482ea5.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_cp6_pharmacy_end: generated asset 9e946ba14ff24fe19991.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_first_day_miss: generated asset 42578a4be3fa0b9ff8d9.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_first_day_0: generated asset 6f4587f34e2cb9ffe60d.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_first_day_0_s: generated asset bf48ad8787fda63a28c0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_first_day_1: generated asset 9431319f811ba775294c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_first_day_1_s: generated asset 562a34cf3703496dac3e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_first_day_end: generated asset 20a167a7e4c2cbf07860.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_neighbor_miss: generated asset d61d6676cfcd57347f16.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_neighbor_0: generated asset ff596b9fa92bf4161d8f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_neighbor_0_s: generated asset f4d77b97bd42c073c600.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_neighbor_1: generated asset e895310d8e0b5da8401c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_neighbor_1_s: generated asset e99d7845c0f3fa33cd82.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_neighbor_end: generated asset c7cfbfc13db2853f22a5.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_friend_plan_miss: generated asset 6b414cced2cd0763b5b2.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_friend_plan_0: generated asset 2eb2fe42a49a4b22cb4d.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_friend_plan_0_s: generated asset 1cfd2e8b5390acd13b80.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_friend_plan_1: generated asset 8eedfa2a50ceb78c46f9.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_friend_plan_1_s: generated asset 0590b3d35666c1f8dab1.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_friend_plan_end: generated asset c95cb1ef8dd854427a4b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_lunch_miss: generated asset c7627d86666f14398763.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_lunch_0: generated asset fdd9a6dbfc09bb5d7bca.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_lunch_0_s: generated asset 29ab5048606c1b073b5f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_lunch_1: generated asset b5a6c22d001ef6030e2e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_lunch_1_s: generated asset a1c30c27d1f70a23e589.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.ix_a1cap_lunch_end: generated asset f6cf56abb283def844a3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l1_01: generated asset 0fe56e88cd82e3ebdbbb.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l1_02: generated asset 3dda49042c6d930e4c2f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l1_03: generated asset b1b4d3f87038b8e2205a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l1_04: generated asset e5f6de0b32169b4568f8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l1_05: generated asset 87e4756f2e8c04b70864.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l1_06: generated asset f5bd6e70e7cac94c126e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l2_01: generated asset 7dc96861b918e0fd9acd.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l2_02: generated asset b34a2cb0c9d028b1999a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l2_03: generated asset 82a658d6e04fddca912c.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l2_04: generated asset 8b2d26fcaf319b0414d5.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l3_01: generated asset 76ce9fa142824b3fd719.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l3_02: generated asset acb39619b82f2239f817.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l3_03: generated asset b21bd50e31300c6555f8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l3_04: generated asset e09e3abd6ac43f728e87.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l4_01: generated asset 539e04365347f8e58772.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l4_02: generated asset 52fdf17bad3be1499b6b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l4_03: generated asset 9ae20801b497be9ed4f1.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l4_04: generated asset 73c9ba998cb2fa7b1854.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l4_05: generated asset 316dc3fa49bd6a9f9fca.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l4_06: generated asset 2b09fb0f0c2ff05af82e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l4_07: generated asset 7df8b7a6b924053e3037.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l4_08: generated asset 2196da6ded4d1994e242.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l5_01: generated asset 4a6925443d0a3395938a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l5_02: generated asset 620cd7d7203b86c4f1c9.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l5_03: generated asset add5dd1ca471693909df.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l5_04: generated asset 0e3c9b6225f5ae1bcd47.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l5_05: generated asset 0b1179e32955b3a7aabf.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l5_06: generated asset 9d7152366979fbf66aeb.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l5_07: generated asset a6c679fd308c3ee3fafc.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_a_l5_08: generated asset 4ee75e83d14b166041a0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l1_01: generated asset a7d7713c302f43515577.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l1_02: generated asset 41015fbb3255dbbd7578.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l1_03: generated asset ccfacff0bfa967e340af.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l1_04: generated asset 02b2d4b5698966354db8.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l1_05: generated asset 95ad6c52f3fe19248ab9.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l1_06: generated asset 0f01d8dd46ee5047040a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l2_01: generated asset 31b6b31a72da478e8f08.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l2_02: generated asset a8c6389ea531c7aff0ed.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l2_03: generated asset d754232297f575a1b82e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l2_04: generated asset 1150ba7207dd704ff68e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l3_01: generated asset 05063c1ad100e77f52b2.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l3_02: generated asset 4d7d44bebdb7c837ef01.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l3_03: generated asset 76938366e40ba9653593.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l3_04: generated asset 67545064e9cc07b1bc96.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l4_01: generated asset c42e30ae7035a08ed8cc.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l4_02: generated asset 2da3b84c383465884017.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l4_03: generated asset f6c4823388f47a544350.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l4_04: generated asset 02eebdb0d2eb67e72f30.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l4_05: generated asset 07ca551d283535fb55dc.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l4_06: generated asset 07a8f081e2ca76245e13.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l4_07: generated asset 9d14d76dc99c28c10127.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l4_08: generated asset 220030995fb672e89f73.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l5_01: generated asset ad39748f9b604c694eb3.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l5_02: generated asset 9edc456bf8d4ec1260e0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l5_03: generated asset e0e67a390d1204f1d40f.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l5_04: generated asset 995004ee31ef968554d0.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l5_05: generated asset 851e03f2ae6630ea477b.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l5_06: generated asset f639821b54d005606a29.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l5_07: generated asset 93576138685ca141d71a.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: ko.clip.topik_b_l5_08: generated asset 928420434271eae4b59f.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- none
 
 ## Written
 

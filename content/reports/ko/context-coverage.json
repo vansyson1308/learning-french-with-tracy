@@ -3,15 +3,15 @@
   "rule": "a syllabus lexeme has context when a lesson exercise grades it, a reading or listening clip references it, or a graded story uses it — counted only from sources whose band is at or below the lexeme's CEFR level (lesson: its unit's band; reading/clip: the earliest unit using it, else the level's last band; story: its band)",
   "level": "A1",
   "syllabus": 783,
-  "withContext": 688,
-  "share": 0.8787,
+  "withContext": 690,
+  "share": 0.8812,
   "bySource": {
-    "lessons": 376,
-    "readings": 359,
-    "listening": 348,
-    "stories": 552
+    "lessons": 375,
+    "readings": 364,
+    "listening": 349,
+    "stories": 553
   },
-  "aboveLevelOnly": 25,
+  "aboveLevelOnly": 24,
   "units": [
     {
       "unitId": "ko-vi:unit-1",
@@ -50,7 +50,7 @@
       "missing": [
         "ko:w:sogeum",
         "ko:w:kolla",
-        "ko:w:dalgogi",
+        "ko:w:dakgogi",
         "ko:w:sogogi"
       ],
       "aboveLevelOnly": []
@@ -81,8 +81,7 @@
         "ko:w:hante"
       ],
       "aboveLevelOnly": [
-        "ko:w:sasil",
-        "ko:w:jul"
+        "ko:w:sasil"
       ]
     },
     {
@@ -107,6 +106,7 @@
       "total": 116,
       "withContext": 101,
       "missing": [
+        "ko:w:geureoke",
         "ko:w:geuman",
         "ko:w:mullon",
         "ko:w:anida",
@@ -120,41 +120,37 @@
         "ko:w:natda",
         "ko:w:nopda",
         "ko:w:byeok",
-        "ko:w:jopda",
-        "ko:w:jjalda"
+        "ko:w:jopda"
       ],
       "aboveLevelOnly": [
+        "ko:w:geureoke",
         "ko:w:mullon",
         "ko:w:anida",
         "ko:w:gyeongchal",
         "ko:w:geonmul",
-        "ko:w:juchajang",
-        "ko:w:nopda"
+        "ko:w:juchajang"
       ]
     },
     {
       "unitId": "ko-vi:unit-d",
       "total": 65,
-      "withContext": 58,
+      "withContext": 60,
       "missing": [
-        "ko:w:olhae",
         "ko:w:naenyeon",
         "ko:w:kkaji",
         "ko:w:buteo",
         "ko:w:yoil",
-        "ko:w:wol",
-        "ko:w:hyu-il"
+        "ko:w:wol"
       ],
-      "aboveLevelOnly": [
-        "ko:w:olhae"
-      ]
+      "aboveLevelOnly": []
     },
     {
       "unitId": "ko-vi:unit-e",
       "total": 33,
-      "withContext": 24,
+      "withContext": 23,
       "missing": [
         "ko:w:siheom",
+        "ko:w:daedap",
         "ko:w:daehakgyo",
         "ko:w:sukje",
         "ko:w:doseogwan",
@@ -190,6 +186,7 @@
         "ko:w:japda"
       ],
       "aboveLevelOnly": [
+        "ko:w:malsseum",
         "ko:w:japda"
       ]
     },
@@ -215,12 +212,11 @@
     {
       "unitId": "ko-vi:unit-j",
       "total": 31,
-      "withContext": 25,
+      "withContext": 26,
       "missing": [
         "ko:w:an-gyeong",
         "ko:w:chima",
         "ko:w:dakda",
-        "ko:w:beotda",
         "ko:w:syawohada",
         "ko:w:sesuhada"
       ],

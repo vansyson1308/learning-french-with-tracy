@@ -621,7 +621,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "오늘은 춥고 바람이 많아요."
+          "text": "오늘은 춥고 바람이 많이 불어요."
         }
       ],
       "objectiveRefs": [
@@ -631,13 +631,13 @@
         "ko:w:oneul",
         "ko:w:chupda",
         "ko:w:baram",
-        "ko:w:manta"
+        "ko:w:mani"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "a393bca47d01a924fd4b",
+      "assetKey": "03fdff29eda77b171be7",
       "durationSec": null
     },
     "ko.clip.ug_stop": {
@@ -6048,7 +6048,7 @@
         },
         {
           "speaker": "B",
-          "text": "역에서 공항 기차를 타세요. 한 시간 정도 걸려요."
+          "text": "역에서 공항 가는 기차를 타세요. 한 시간 정도 걸려요."
         },
         {
           "speaker": "A",
@@ -6083,7 +6083,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "1dc698871084c69b0bb1",
+      "assetKey": "27e106466bc019d93369",
       "durationSec": null
     },
     "ko.clip.topik_a_l4_05": {
@@ -6180,11 +6180,11 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "밤에 텔레비전 소리가 좀 시끄러워요."
+          "text": "준호 씨, 밤에 텔레비전 소리가 좀 시끄러워요."
         },
         {
           "speaker": "B",
-          "text": "아, 미안해요. 이제 텔레비전을 열한 시에 끌 거예요."
+          "text": "아, 란 씨, 미안해요. 이제 열한 시에 끌게요."
         },
         {
           "speaker": "A",
@@ -6195,6 +6195,7 @@
         "ko.obj.listening.short_dialogues"
       ],
       "lexemeRefs": [
+        "ko:w:ssi",
         "ko:w:bam",
         "ko:w:tellebijeon",
         "ko:w:sori",
@@ -6215,7 +6216,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "871cc8748cf6b944f64b",
+      "assetKey": "7e41ea87e49674e53c17",
       "durationSec": null
     },
     "ko.clip.topik_a_l4_08": {
@@ -6228,7 +6229,7 @@
         },
         {
           "speaker": "B",
-          "text": "사호선을 타세요. 십 분 정도 걸려요."
+          "text": "이호선을 타세요. 십 분 정도 걸려요."
         },
         {
           "speaker": "A",
@@ -6259,7 +6260,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "a67c2d6036b61e1e5f47",
+      "assetKey": "b461eb336de0b7ad6661",
       "durationSec": null
     },
     "ko.clip.topik_a_l5_01": {
@@ -6303,7 +6304,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "이번 역은 시청입니다. 이 역에서 사호선으로 갈아탈 수 있습니다."
+          "text": "이번 역은 시청입니다. 이 역에서 이호선으로 갈아탈 수 있습니다."
         }
       ],
       "objectiveRefs": [
@@ -6321,7 +6322,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "78ebc20d114d49f0ff65",
+      "assetKey": "ab4f3cdd202a6f45ddb6",
       "durationSec": null
     },
     "ko.clip.topik_a_l5_03": {
@@ -6533,7 +6534,7 @@
         },
         {
           "speaker": "A",
-          "text": "좋아요. 회의실에서 기다려요."
+          "text": "좋아요. 회의실에서 기다릴게요."
         }
       ],
       "objectiveRefs": [
@@ -6567,7 +6568,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "8492933c7e8a8f858410",
+      "assetKey": "a17955ec1a05a12fea68",
       "durationSec": null
     },
     "ko.clip.topik_a_l5_08": {
@@ -6588,7 +6589,7 @@
         },
         {
           "speaker": "B",
-          "text": "일 층에 있어요. 그런데 밤 열한 시 후에는 요리할 수 없어요."
+          "text": "일 층에 있어요. 그런데 밤 열한 시부터는 요리할 수 없어요."
         },
         {
           "speaker": "A",
@@ -6620,7 +6621,6 @@
         "ko:w:geureonde",
         "ko:w:bam",
         "ko:w:si",
-        "ko:w:hu",
         "ko:w:yorihada",
         "ko:w:eopda",
         "ko:w:ne",
@@ -6630,7 +6630,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "db1ccdd4a9eb2efa3cd4",
+      "assetKey": "56a881cef2d2c1ce6a16",
       "durationSec": null
     },
     "ko.clip.topik_b_l1_01": {
@@ -7515,7 +7515,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "손님 여러분, 소포를 보내는 손님은 삼 층으로 올라가십시오. 일 층에서는 송금만 할 수 있습니다."
+          "text": "손님 여러분, 소포 접수는 삼 층에서 합니다. 삼 층으로 올라가십시오. 일 층에서는 송금만 할 수 있습니다."
         }
       ],
       "objectiveRefs": [
@@ -7525,20 +7525,20 @@
         "ko:w:sonnim",
         "ko:w:yeoreobun",
         "ko:w:sopo",
-        "ko:w:bonaeda",
+        "ko:w:jeopsu",
         "ko:w:sam",
         "ko:w:cheung",
+        "ko:w:hada",
         "ko:w:ollagada",
         "ko:w:il",
         "ko:w:songgeum",
-        "ko:w:hada",
         "ko:w:itda"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "ac99c50785f2b42fc317",
+      "assetKey": "f3e13e0eaaa8a0f1edb4",
       "durationSec": null
     },
     "ko.clip.topik_b_l5_04": {

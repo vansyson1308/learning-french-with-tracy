@@ -176,7 +176,7 @@
             "audioTarget": "빵",
             "options": [
               {
-                "text": "밥"
+                "text": "과일"
               },
               {
                 "text": "빵"
@@ -466,26 +466,26 @@
           "essential": true
         },
         {
-          "id": "ko.cpi.s1.num_cheap",
+          "id": "ko.cpi.s1.num_eight_thousand",
           "itemVersion": 1,
           "exercise": {
             "type": "select",
-            "id": "ko-cpx-s1-num_cheap",
+            "id": "ko-cpx-s1-num_eight_thousand",
             "mode": "targetToNative",
-            "prompt": "이거 싸요.",
-            "audioTarget": "이거 싸요.",
+            "prompt": "이거 팔천 원이에요.",
+            "audioTarget": "이거 팔천 원이에요.",
             "options": [
               {
-                "text": "Cái này đắt."
+                "text": "Cái này giá tám trăm won."
               },
               {
-                "text": "Cái này ngon."
+                "text": "Cái này giá tám mươi nghìn won."
               },
               {
-                "text": "Cái này bao nhiêu?"
+                "text": "Cái này giá bảy nghìn won."
               },
               {
-                "text": "Cái này rẻ."
+                "text": "Cái này giá tám nghìn won."
               }
             ],
             "correct": 3
@@ -520,7 +520,7 @@
             "ko.cpi.s1.read_student",
             "ko.cpi.s1.read_name",
             "ko.cpi.s1.num_ten_thousand",
-            "ko.cpi.s1.num_cheap"
+            "ko.cpi.s1.num_eight_thousand"
           ]
         }
       ],
@@ -538,7 +538,7 @@
         "vi": "Kiểm tra Phần 2"
       },
       "description": {
-        "vi": "Những viên gạch nền: câu \"A là B\", trợ từ, động từ ở thì hiện tại lịch sự, có và không có, chữ Hangul và từ để hỏi, gõ Hangul, và chọn cách nói trang trọng hay lịch sự hằng ngày."
+        "vi": "Những viên gạch nền: câu \"A là B\", trợ từ, động từ ở thì hiện tại lịch sự, có và không có, chữ Hangul và từ để hỏi, gõ Hangul, hai hệ số đếm, và chọn cách nói trang trọng hay lịch sự hằng ngày."
       },
       "items": [
         {
@@ -744,7 +744,9 @@
             "verb": "가다",
             "cell": "haeyo:pre",
             "answer": "가요",
-            "alternatives": []
+            "alternatives": [
+              "갑니다"
+            ]
           },
           "objectiveTargets": [
             "ko.obj.verbs.haeyo_present"
@@ -762,7 +764,9 @@
             "verb": "사다",
             "cell": "haeyo:pre",
             "answer": "사요",
-            "alternatives": []
+            "alternatives": [
+              "삽니다"
+            ]
           },
           "objectiveTargets": [
             "ko.obj.verbs.haeyo_present"
@@ -924,7 +928,7 @@
             "type": "select",
             "id": "ko-cpx-s2-hangul_ga",
             "mode": "nativeToTarget",
-            "prompt": "Chữ nào đọc là \"ga\"?",
+            "prompt": "Chữ nào có cách viết La-tinh (RR) là \"ga\"?",
             "audioTarget": "가",
             "options": [
               {
@@ -948,26 +952,26 @@
           "essential": true
         },
         {
-          "id": "ko.cpi.s2.hangul_tense",
+          "id": "ko.cpi.s2.hangul_cha",
           "itemVersion": 1,
           "exercise": {
             "type": "select",
-            "id": "ko-cpx-s2-hangul_tense",
-            "mode": "listen",
-            "prompt": "Nghe rồi chọn từ bạn nghe thấy.",
-            "audioTarget": "딸",
+            "id": "ko-cpx-s2-hangul_cha",
+            "mode": "nativeToTarget",
+            "prompt": "Chữ nào có cách viết La-tinh (RR) là \"cha\"?",
+            "audioTarget": "차",
             "options": [
               {
-                "text": "달"
+                "text": "자"
               },
               {
-                "text": "탈"
+                "text": "짜"
               },
               {
-                "text": "땀"
+                "text": "타"
               },
               {
-                "text": "딸"
+                "text": "차"
               }
             ],
             "correct": 3
@@ -978,26 +982,26 @@
           "essential": true
         },
         {
-          "id": "ko.cpi.s2.hangul_cha",
+          "id": "ko.cpi.s2.hangul_tense",
           "itemVersion": 1,
           "exercise": {
             "type": "select",
-            "id": "ko-cpx-s2-hangul_cha",
-            "mode": "nativeToTarget",
-            "prompt": "Chữ nào đọc là \"cha\"?",
-            "audioTarget": "차",
+            "id": "ko-cpx-s2-hangul_tense",
+            "mode": "listen",
+            "prompt": "Nghe rồi chọn từ bạn nghe thấy.",
+            "audioTarget": "딸",
             "options": [
               {
-                "text": "차"
+                "text": "딸"
               },
               {
-                "text": "자"
+                "text": "달"
               },
               {
-                "text": "짜"
+                "text": "탈"
               },
               {
-                "text": "타"
+                "text": "팔"
               }
             ],
             "correct": 0
@@ -1067,17 +1071,73 @@
               "저는 한국어를 공부해요.",
               "한국어 공부해요.",
               "한국어를 공부합니다.",
-              "저는 한국어 공부해요.",
+              "한국말을 공부해요.",
+              "한국말을 배워요.",
+              "한국어를 공부하고 있어요.",
+              "한국어를 배우고 있어요.",
+              "한국말을 공부하고 있어요.",
+              "한국말을 배우고 있어요.",
+              "한국어 공부를 해요.",
               "저는 한국어를 공부합니다.",
+              "저는 한국어 공부해요.",
+              "저는 한국어 공부를 해요.",
+              "저는 한국말을 공부해요.",
               "한국어 공부합니다.",
+              "한국어 공부를 합니다.",
+              "한국말을 공부합니다.",
+              "한국말 공부해요.",
+              "한국말 공부를 해요.",
               "저는 한국어 공부합니다.",
+              "저는 한국어 공부를 합니다.",
+              "저는 한국말을 공부합니다.",
+              "저는 한국말 공부해요.",
+              "저는 한국말 공부를 해요.",
+              "한국말 공부합니다.",
+              "한국말 공부를 합니다.",
+              "저는 한국말 공부합니다.",
+              "저는 한국말 공부를 합니다.",
               "저는 한국어를 배워요.",
-              "한국어 배워요.",
               "한국어를 배웁니다.",
-              "저는 한국어 배워요.",
+              "한국어 배워요.",
               "저는 한국어를 배웁니다.",
+              "저는 한국어 배워요.",
+              "저는 한국말을 배워요.",
               "한국어 배웁니다.",
-              "저는 한국어 배웁니다."
+              "한국말을 배웁니다.",
+              "한국말 배워요.",
+              "저는 한국어 배웁니다.",
+              "저는 한국말을 배웁니다.",
+              "저는 한국말 배워요.",
+              "한국말 배웁니다.",
+              "저는 한국말 배웁니다.",
+              "저는 한국어를 공부하고 있어요.",
+              "한국어를 공부하고 있습니다.",
+              "한국어 공부하고 있어요.",
+              "저는 한국어를 공부하고 있습니다.",
+              "저는 한국어 공부하고 있어요.",
+              "저는 한국말을 공부하고 있어요.",
+              "한국어 공부하고 있습니다.",
+              "한국말을 공부하고 있습니다.",
+              "한국말 공부하고 있어요.",
+              "저는 한국어 공부하고 있습니다.",
+              "저는 한국말을 공부하고 있습니다.",
+              "저는 한국말 공부하고 있어요.",
+              "한국말 공부하고 있습니다.",
+              "저는 한국말 공부하고 있습니다.",
+              "저는 한국어를 배우고 있어요.",
+              "한국어를 배우고 있습니다.",
+              "한국어 배우고 있어요.",
+              "저는 한국어를 배우고 있습니다.",
+              "저는 한국어 배우고 있어요.",
+              "저는 한국말을 배우고 있어요.",
+              "한국어 배우고 있습니다.",
+              "한국말을 배우고 있습니다.",
+              "한국말 배우고 있어요.",
+              "저는 한국어 배우고 있습니다.",
+              "저는 한국말을 배우고 있습니다.",
+              "저는 한국말 배우고 있어요.",
+              "한국말 배우고 있습니다.",
+              "저는 한국말 배우고 있습니다."
             ]
           },
           "objectiveTargets": [
@@ -1236,79 +1296,19 @@
             "audioTarget": "저는 남입니다.",
             "options": [
               {
-                "text": "저는 남이에요?"
+                "text": "저는 남이에요."
               },
               {
-                "text": "남이에요?"
+                "text": "나는 남이야."
               },
               {
                 "text": "저는 남입니다."
               },
               {
-                "text": "저는 남입니까?"
+                "text": "저는 남이 아니에요."
               }
             ],
             "correct": 2
-          },
-          "objectiveTargets": [
-            "ko.obj.politeness.speech_levels"
-          ],
-          "essential": true
-        },
-        {
-          "id": "ko.cpi.s2.pol_daily",
-          "itemVersion": 1,
-          "exercise": {
-            "type": "select",
-            "id": "ko-cpx-s2-pol_daily",
-            "mode": "nativeToTarget",
-            "prompt": "Giờ nghỉ, một đồng nghiệp lớn tuổi hỏi bạn uống gì. Bạn trả lời lịch sự: \"Tôi uống cà phê.\"",
-            "audioTarget": "커피를 마셔요.",
-            "options": [
-              {
-                "text": "커피를 마십니까?"
-              },
-              {
-                "text": "커피를 마셔."
-              },
-              {
-                "text": "커피를 마시십시오."
-              },
-              {
-                "text": "커피를 마셔요."
-              }
-            ],
-            "correct": 3
-          },
-          "objectiveTargets": [
-            "ko.obj.politeness.speech_levels"
-          ],
-          "essential": true
-        },
-        {
-          "id": "ko.cpi.s2.pol_sorry",
-          "itemVersion": 1,
-          "exercise": {
-            "type": "select",
-            "id": "ko-cpx-s2-pol_sorry",
-            "mode": "nativeToTarget",
-            "prompt": "Bạn xin lỗi giám đốc. Câu nào trang trọng nhất?",
-            "audioTarget": "죄송합니다.",
-            "options": [
-              {
-                "text": "죄송합니다."
-              },
-              {
-                "text": "미안해요."
-              },
-              {
-                "text": "괜찮아요."
-              },
-              {
-                "text": "감사합니다."
-              }
-            ],
-            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.politeness.speech_levels"
@@ -1322,26 +1322,190 @@
             "type": "select",
             "id": "ko-cpx-s2-pol_bank",
             "mode": "nativeToTarget",
-            "prompt": "Nhân viên ngân hàng chào khách một cách trang trọng. Câu nào đúng?",
+            "prompt": "Nhân viên ngân hàng chào khách. Câu nào trang trọng nhất?",
             "audioTarget": "안녕하십니까?",
             "options": [
               {
                 "text": "안녕히 계세요."
               },
               {
-                "text": "안녕하십니까?"
-              },
-              {
                 "text": "안녕하세요?"
               },
               {
                 "text": "잘 먹겠습니다."
+              },
+              {
+                "text": "안녕하십니까?"
+              }
+            ],
+            "correct": 3
+          },
+          "objectiveTargets": [
+            "ko.obj.politeness.speech_levels"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s2.pol_daily",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "select",
+            "id": "ko-cpx-s2-pol_daily",
+            "mode": "nativeToTarget",
+            "prompt": "Một đồng nghiệp lớn tuổi hỏi buổi sáng bạn hay uống gì. Bạn trả lời lịch sự: \"Tôi uống cà phê.\"",
+            "audioTarget": "커피를 마셔요.",
+            "options": [
+              {
+                "text": "커피를 마셔요."
+              },
+              {
+                "text": "커피를 마십니까?"
+              },
+              {
+                "text": "커피를 마셔."
+              },
+              {
+                "text": "커피를 마시십시오."
+              }
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "ko.obj.politeness.speech_levels"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s2.pol_job",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "select",
+            "id": "ko-cpx-s2-pol_job",
+            "mode": "nativeToTarget",
+            "prompt": "Chủ nhà hỏi bạn làm việc ở đâu. Bạn trả lời lịch sự: \"Tôi làm việc ở nhà máy.\"",
+            "audioTarget": "공장에서 일해요.",
+            "options": [
+              {
+                "text": "공장에서 일해."
+              },
+              {
+                "text": "공장에서 일해요."
+              },
+              {
+                "text": "공장에서 일하세요."
+              },
+              {
+                "text": "공장에서 일합니까?"
               }
             ],
             "correct": 1
           },
           "objectiveTargets": [
             "ko.obj.politeness.speech_levels"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s2.num_time_ten_past",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "select",
+            "id": "ko-cpx-s2-num_time_ten_past",
+            "mode": "nativeToTarget",
+            "prompt": "Bây giờ là 3 giờ 10 phút.",
+            "audioTarget": "지금 세 시 십 분이에요.",
+            "options": [
+              {
+                "text": "지금 삼 시 십 분이에요."
+              },
+              {
+                "text": "지금 세 시 열 분이에요."
+              },
+              {
+                "text": "지금 세 시 십 분이에요."
+              },
+              {
+                "text": "지금 삼 시 열 분이에요."
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "ko.obj.numbers.two_systems"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s2.num_time_twenty_past",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "select",
+            "id": "ko-cpx-s2-num_time_twenty_past",
+            "mode": "nativeToTarget",
+            "prompt": "Bây giờ là 8 giờ 20 phút.",
+            "audioTarget": "지금 여덟 시 이십 분이에요.",
+            "options": [
+              {
+                "text": "지금 팔 시 이십 분이에요."
+              },
+              {
+                "text": "지금 여덟 시 스무 분이에요."
+              },
+              {
+                "text": "지금 팔 시 스무 분이에요."
+              },
+              {
+                "text": "지금 여덟 시 이십 분이에요."
+              }
+            ],
+            "correct": 3
+          },
+          "objectiveTargets": [
+            "ko.obj.numbers.two_systems"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s2.num_age",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "fillBlank",
+            "id": "ko-cpx-s2-num_age",
+            "sentence": "저는 ___ 살이에요.",
+            "translation": "Tôi hai mươi tuổi.",
+            "audioTarget": "저는 스무 살이에요.",
+            "options": [
+              "스무",
+              "이십",
+              "스물",
+              "두"
+            ],
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "ko.obj.numbers.two_systems"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s2.num_people",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "fillBlank",
+            "id": "ko-cpx-s2-num_people",
+            "sentence": "방에 사람이 ___ 명 있어요.",
+            "translation": "Trong phòng có ba người.",
+            "audioTarget": "방에 사람이 세 명 있어요.",
+            "options": [
+              "삼",
+              "세",
+              "셋",
+              "네"
+            ],
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "ko.obj.numbers.two_systems"
           ],
           "essential": true
         }
@@ -1359,13 +1523,15 @@
             "ko.cpi.s2.exist_time",
             "ko.cpi.s2.exist_cat",
             "ko.cpi.s2.hangul_ga",
-            "ko.cpi.s2.hangul_cha",
+            "ko.cpi.s2.hangul_tense",
             "ko.cpi.s2.type_flower",
             "ko.cpi.s2.type_water",
             "ko.cpi.s2.q_who",
             "ko.cpi.s2.q_price",
             "ko.cpi.s2.pol_meeting",
-            "ko.cpi.s2.pol_sorry"
+            "ko.cpi.s2.pol_daily",
+            "ko.cpi.s2.num_time_ten_past",
+            "ko.cpi.s2.num_age"
           ]
         },
         {
@@ -1379,14 +1545,16 @@
             "ko.cpi.s2.haeyo_listen",
             "ko.cpi.s2.exist_bed",
             "ko.cpi.s2.exist_book",
-            "ko.cpi.s2.hangul_tense",
+            "ko.cpi.s2.hangul_cha",
             "ko.cpi.s2.hangul_korea",
             "ko.cpi.s2.type_study",
             "ko.cpi.s2.type_student",
             "ko.cpi.s2.q_where",
             "ko.cpi.s2.q_name",
-            "ko.cpi.s2.pol_daily",
-            "ko.cpi.s2.pol_bank"
+            "ko.cpi.s2.pol_bank",
+            "ko.cpi.s2.pol_job",
+            "ko.cpi.s2.num_time_twenty_past",
+            "ko.cpi.s2.num_people"
           ]
         }
       ],
@@ -1404,7 +1572,7 @@
         "vi": "Kiểm tra Phần 3"
       },
       "description": {
-        "vi": "Nghe và đọc như phần thi TOPIK I: thông báo, hội thoại ngắn, tin nhắn, biển báo và đoạn văn ngắn. Kết quả là mức sẵn sàng ước tính, không phải điểm TOPIK."
+        "vi": "Nghe và đọc để hướng tới TOPIK I, với các dạng câu do khoá học tự soạn: thông báo, hội thoại ngắn, tin nhắn, biển báo và đoạn văn ngắn. Kết quả là mức sẵn sàng ước tính, không phải điểm TOPIK."
       },
       "items": [
         {
@@ -1500,16 +1668,28 @@
           "essential": true
         },
         {
-          "id": "ko.cpi.s3.dict_helmet",
+          "id": "ko.cpi.s3.ann_helmet",
           "itemVersion": 1,
           "exercise": {
-            "type": "dictation",
-            "id": "ko-cpx-s3-dict_helmet",
+            "type": "listeningComprehension",
+            "id": "ko-cpx-s3-ann_helmet",
             "clipId": "ko.clip.cp3_dict_door",
-            "answer": "안전모를 쓰세요.",
-            "alternatives": [
-              "안전모를쓰세요."
-            ]
+            "question": "Bạn phải làm gì?",
+            "options": [
+              {
+                "text": "đội mũ bảo hộ"
+              },
+              {
+                "text": "đeo găng tay"
+              },
+              {
+                "text": "tắt máy"
+              },
+              {
+                "text": "rửa tay"
+              }
+            ],
+            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.listening.announcements"
@@ -1526,10 +1706,10 @@
             "question": "Tàu đi Busan xuất phát lúc mấy giờ?",
             "options": [
               {
-                "text": "6 giờ"
+                "text": "7 giờ"
               },
               {
-                "text": "7 giờ"
+                "text": "6 giờ"
               },
               {
                 "text": "16 giờ"
@@ -1538,7 +1718,7 @@
                 "text": "6 giờ rưỡi"
               }
             ],
-            "correct": 0
+            "correct": 1
           },
           "objectiveTargets": [
             "ko.obj.listening.announcements"
@@ -1558,16 +1738,16 @@
                 "text": "5 phút"
               },
               {
-                "text": "15 phút"
+                "text": "50 phút"
               },
               {
-                "text": "50 phút"
+                "text": "15 phút"
               },
               {
                 "text": "10 phút"
               }
             ],
-            "correct": 1
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.listening.announcements"
@@ -1590,13 +1770,13 @@
                 "text": "9 giờ tối"
               },
               {
-                "text": "10 giờ tối"
+                "text": "11 giờ tối"
               },
               {
-                "text": "11 giờ tối"
+                "text": "10 giờ tối"
               }
             ],
-            "correct": 2
+            "correct": 3
           },
           "objectiveTargets": [
             "ko.obj.listening.announcements"
@@ -1613,6 +1793,9 @@
             "question": "Văn phòng ở tầng mấy?",
             "options": [
               {
+                "text": "tầng 5"
+              },
+              {
                 "text": "tầng 3"
               },
               {
@@ -1620,12 +1803,9 @@
               },
               {
                 "text": "tầng 15"
-              },
-              {
-                "text": "tầng 5"
               }
             ],
-            "correct": 3
+            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.listening.announcements"
@@ -1642,10 +1822,10 @@
             "question": "Chiếc áo phông giá bao nhiêu?",
             "options": [
               {
-                "text": "15.000 won"
+                "text": "5.000 won"
               },
               {
-                "text": "5.000 won"
+                "text": "15.000 won"
               },
               {
                 "text": "50.000 won"
@@ -1654,7 +1834,7 @@
                 "text": "1.500 won"
               }
             ],
-            "correct": 0
+            "correct": 1
           },
           "objectiveTargets": [
             "ko.obj.listening.short_info"
@@ -1674,16 +1854,16 @@
                 "text": "7 giờ sáng"
               },
               {
-                "text": "7 giờ tối"
+                "text": "8 giờ tối"
               },
               {
-                "text": "8 giờ tối"
+                "text": "7 giờ tối"
               },
               {
                 "text": "1 giờ chiều"
               }
             ],
-            "correct": 1
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.listening.short_info"
@@ -1706,13 +1886,13 @@
                 "text": "tối Chủ nhật"
               },
               {
-                "text": "tối thứ Bảy"
+                "text": "tối thứ Sáu"
               },
               {
-                "text": "tối thứ Sáu"
+                "text": "tối thứ Bảy"
               }
             ],
-            "correct": 2
+            "correct": 3
           },
           "objectiveTargets": [
             "ko.obj.listening.short_info"
@@ -1729,6 +1909,9 @@
             "question": "Cuộc họp bắt đầu lúc mấy giờ?",
             "options": [
               {
+                "text": "3 giờ rưỡi"
+              },
+              {
                 "text": "3 giờ"
               },
               {
@@ -1736,12 +1919,9 @@
               },
               {
                 "text": "13 giờ rưỡi"
-              },
-              {
-                "text": "3 giờ rưỡi"
               }
             ],
-            "correct": 3
+            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.listening.short_info"
@@ -1758,10 +1938,10 @@
             "question": "Người thứ hai chọn gì?",
             "options": [
               {
-                "text": "trà"
+                "text": "cà phê"
               },
               {
-                "text": "cà phê"
+                "text": "trà"
               },
               {
                 "text": "nước"
@@ -1770,7 +1950,7 @@
                 "text": "sữa"
               }
             ],
-            "correct": 0
+            "correct": 1
           },
           "objectiveTargets": [
             "ko.obj.listening.short_dialogues"
@@ -1790,16 +1970,16 @@
                 "text": "gần công viên"
               },
               {
-                "text": "bên cạnh nhà ga"
+                "text": "gần nhà máy"
               },
               {
-                "text": "gần nhà máy"
+                "text": "bên cạnh nhà ga"
               },
               {
                 "text": "trước siêu thị"
               }
             ],
-            "correct": 1
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.listening.short_dialogues"
@@ -1822,13 +2002,13 @@
                 "text": "cùng đi làm"
               },
               {
-                "text": "cùng xem phim"
+                "text": "cùng đi mua sắm"
               },
               {
-                "text": "cùng đi mua sắm"
+                "text": "cùng xem phim"
               }
             ],
-            "correct": 2
+            "correct": 3
           },
           "objectiveTargets": [
             "ko.obj.listening.short_dialogues"
@@ -1845,6 +2025,9 @@
             "question": "Người thứ hai bị làm sao?",
             "options": [
               {
+                "text": "đau đầu"
+              },
+              {
                 "text": "đau bụng"
               },
               {
@@ -1852,12 +2035,9 @@
               },
               {
                 "text": "bị ho"
-              },
-              {
-                "text": "đau đầu"
               }
             ],
-            "correct": 3
+            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.listening.short_dialogues"
@@ -1874,10 +2054,10 @@
             "question": "Tàu của Lan đến lúc mấy giờ?",
             "options": [
               {
-                "text": "5 giờ"
+                "text": "2 giờ"
               },
               {
-                "text": "2 giờ"
+                "text": "5 giờ"
               },
               {
                 "text": "4 giờ"
@@ -1886,65 +2066,7 @@
                 "text": "15 giờ"
               }
             ],
-            "correct": 0
-          },
-          "objectiveTargets": [
-            "ko.obj.reading.short_messages"
-          ],
-          "essential": true
-        },
-        {
-          "id": "ko.cpi.s3.msg_bags",
-          "itemVersion": 1,
-          "exercise": {
-            "type": "readingComprehension",
-            "id": "ko-cpx-s3-msg_bags",
-            "readingId": "ko.read.cp3_msg_lan",
-            "question": "Lan có mấy cái túi?",
-            "options": [
-              {
-                "text": "một cái"
-              },
-              {
-                "text": "hai cái"
-              },
-              {
-                "text": "ba cái"
-              },
-              {
-                "text": "không có túi nào"
-              }
-            ],
             "correct": 1
-          },
-          "objectiveTargets": [
-            "ko.obj.reading.short_messages"
-          ],
-          "essential": true
-        },
-        {
-          "id": "ko.cpi.s3.staff_toilet",
-          "itemVersion": 1,
-          "exercise": {
-            "type": "readingComprehension",
-            "id": "ko-cpx-s3-staff_toilet",
-            "readingId": "ko.read.cp3_notice_staff",
-            "question": "Hôm nay nhân viên nên dùng nhà vệ sinh ở đâu?",
-            "options": [
-              {
-                "text": "ở tầng này"
-              },
-              {
-                "text": "ở tầng ba"
-              },
-              {
-                "text": "ở tầng một"
-              },
-              {
-                "text": "ở văn phòng giám đốc"
-              }
-            ],
-            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.reading.short_messages"
@@ -1967,13 +2089,71 @@
                 "text": "2 giờ chiều"
               },
               {
-                "text": "1 giờ sáng"
+                "text": "10 giờ sáng"
               },
               {
-                "text": "10 giờ sáng"
+                "text": "1 giờ sáng"
+              }
+            ],
+            "correct": 2
+          },
+          "objectiveTargets": [
+            "ko.obj.reading.short_messages"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s3.msg_bags",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "ko-cpx-s3-msg_bags",
+            "readingId": "ko.read.cp3_msg_lan",
+            "question": "Lan có mấy cái túi?",
+            "options": [
+              {
+                "text": "một cái"
+              },
+              {
+                "text": "ba cái"
+              },
+              {
+                "text": "không có túi nào"
+              },
+              {
+                "text": "hai cái"
               }
             ],
             "correct": 3
+          },
+          "objectiveTargets": [
+            "ko.obj.reading.short_messages"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s3.leader_bring",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "ko-cpx-s3-leader_bring",
+            "readingId": "ko.read.cp3_msg_leader",
+            "question": "Hương phải mang theo gì?",
+            "options": [
+              {
+                "text": "hồ sơ"
+              },
+              {
+                "text": "hộ chiếu"
+              },
+              {
+                "text": "mũ bảo hộ"
+              },
+              {
+                "text": "bữa trưa"
+              }
+            ],
+            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.reading.short_messages"
@@ -1990,10 +2170,10 @@
             "question": "Cửa hàng mở cửa từ mấy giờ đến mấy giờ?",
             "options": [
               {
-                "text": "từ 10 giờ sáng đến 10 giờ tối"
+                "text": "từ 8 giờ sáng đến 10 giờ tối"
               },
               {
-                "text": "từ 8 giờ sáng đến 10 giờ tối"
+                "text": "từ 10 giờ sáng đến 10 giờ tối"
               },
               {
                 "text": "từ 10 giờ sáng đến 6 giờ chiều"
@@ -2002,7 +2182,36 @@
                 "text": "từ 9 giờ sáng đến 8 giờ tối"
               }
             ],
-            "correct": 0
+            "correct": 1
+          },
+          "objectiveTargets": [
+            "ko.obj.reading.notices_info"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s3.staff_toilet",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "ko-cpx-s3-staff_toilet",
+            "readingId": "ko.read.cp3_notice_staff",
+            "question": "Hôm nay nhân viên nên dùng nhà vệ sinh ở đâu?",
+            "options": [
+              {
+                "text": "ở tầng hai"
+              },
+              {
+                "text": "ở tầng ba"
+              },
+              {
+                "text": "ở tầng một"
+              },
+              {
+                "text": "ở văn phòng giám đốc"
+              }
+            ],
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.reading.notices_info"
@@ -2022,16 +2231,16 @@
                 "text": "cả ngày Chủ nhật"
               },
               {
-                "text": "sáng Chủ nhật"
-              },
-              {
                 "text": "sáng thứ Bảy"
               },
               {
                 "text": "tối Chủ nhật"
+              },
+              {
+                "text": "sáng Chủ nhật"
               }
             ],
-            "correct": 1
+            "correct": 3
           },
           "objectiveTargets": [
             "ko.obj.reading.notices_info"
@@ -2039,28 +2248,58 @@
           "essential": true
         },
         {
-          "id": "ko.cpi.s3.shop_pay",
+          "id": "ko.cpi.s3.staff_closed",
           "itemVersion": 1,
           "exercise": {
             "type": "readingComprehension",
-            "id": "ko-cpx-s3-shop_pay",
-            "readingId": "ko.read.cp3_notice_shop",
-            "question": "Khách trả tiền ở đâu?",
+            "id": "ko-cpx-s3-staff_closed",
+            "readingId": "ko.read.cp3_notice_staff",
+            "question": "Hôm nay nhân viên không dùng được gì?",
             "options": [
               {
-                "text": "ở cửa ra vào"
+                "text": "nhà vệ sinh ở tầng hai"
               },
               {
-                "text": "trên mạng"
+                "text": "nhà vệ sinh ở tầng một"
               },
               {
-                "text": "ở quầy thanh toán"
+                "text": "thang máy ở tầng hai"
               },
               {
-                "text": "ở ngân hàng"
+                "text": "phòng họp ở tầng một"
               }
             ],
-            "correct": 2
+            "correct": 0
+          },
+          "objectiveTargets": [
+            "ko.obj.reading.notices_info"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s3.sign_exit",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "select",
+            "id": "ko-cpx-s3-sign_exit",
+            "mode": "targetToNative",
+            "prompt": "비상구",
+            "audioTarget": "비상구",
+            "options": [
+              {
+                "text": "Lối vào"
+              },
+              {
+                "text": "Lối thoát hiểm"
+              },
+              {
+                "text": "Thang máy"
+              },
+              {
+                "text": "Quầy thanh toán"
+              }
+            ],
+            "correct": 1
           },
           "objectiveTargets": [
             "ko.obj.reading.notices_info"
@@ -2084,13 +2323,13 @@
                 "text": "Lối ra"
               },
               {
-                "text": "Cấm hút thuốc"
+                "text": "Cấm ra vào"
               },
               {
-                "text": "Cấm ra vào"
+                "text": "Cấm hút thuốc"
               }
             ],
-            "correct": 3
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.reading.notices_info"
@@ -2104,11 +2343,8 @@
             "type": "readingComprehension",
             "id": "ko-cpx-s3-friend_age",
             "readingId": "ko.read.cp3_text_friend",
-            "question": "Chị Thuỷ bao nhiêu tuổi?",
+            "question": "Chị Thúy bao nhiêu tuổi?",
             "options": [
-              {
-                "text": "hai mươi bốn"
-              },
               {
                 "text": "mười bốn"
               },
@@ -2117,6 +2353,38 @@
               },
               {
                 "text": "hai mươi"
+              },
+              {
+                "text": "hai mươi bốn"
+              }
+            ],
+            "correct": 3
+          },
+          "objectiveTargets": [
+            "ko.obj.reading.short_texts"
+          ],
+          "essential": true
+        },
+        {
+          "id": "ko.cpi.s3.week_bike",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "readingComprehension",
+            "id": "ko-cpx-s3-week_bike",
+            "readingId": "ko.read.cp3_text_week",
+            "question": "Anh Min-su đi làm bằng gì?",
+            "options": [
+              {
+                "text": "xe đạp"
+              },
+              {
+                "text": "xe buýt"
+              },
+              {
+                "text": "tàu điện"
+              },
+              {
+                "text": "đi bộ"
               }
             ],
             "correct": 0
@@ -2133,7 +2401,7 @@
             "type": "readingComprehension",
             "id": "ko-cpx-s3-friend_work",
             "readingId": "ko.read.cp3_text_friend",
-            "question": "Chị Thuỷ làm việc ở đâu?",
+            "question": "Chị Thúy làm việc ở đâu?",
             "options": [
               {
                 "text": "ở một nhà máy ở Suwon"
@@ -2156,35 +2424,6 @@
           "essential": true
         },
         {
-          "id": "ko.cpi.s3.week_bike",
-          "itemVersion": 1,
-          "exercise": {
-            "type": "readingComprehension",
-            "id": "ko-cpx-s3-week_bike",
-            "readingId": "ko.read.cp3_text_week",
-            "question": "Anh Min-su đi làm bằng gì?",
-            "options": [
-              {
-                "text": "xe buýt"
-              },
-              {
-                "text": "tàu điện"
-              },
-              {
-                "text": "xe đạp"
-              },
-              {
-                "text": "đi bộ"
-              }
-            ],
-            "correct": 2
-          },
-          "objectiveTargets": [
-            "ko.obj.reading.short_texts"
-          ],
-          "essential": true
-        },
-        {
           "id": "ko.cpi.s3.week_sunday",
           "itemVersion": 1,
           "exercise": {
@@ -2200,13 +2439,13 @@
                 "text": "đi làm"
               },
               {
-                "text": "đi xe đạp"
+                "text": "đọc sách ở nhà"
               },
               {
-                "text": "đọc sách ở nhà"
+                "text": "đi xe đạp"
               }
             ],
-            "correct": 3
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.reading.short_texts"
@@ -2226,8 +2465,10 @@
             "answer": "쓰세요",
             "alternatives": [
               "써 주세요",
+              "쓰십시오",
+              "써 주십시오",
               "써주세요",
-              "쓰십시오"
+              "써주십시오"
             ]
           },
           "objectiveTargets": [
@@ -2248,8 +2489,10 @@
             "answer": "기다리세요",
             "alternatives": [
               "기다려 주세요",
+              "기다리십시오",
+              "기다려 주십시오",
               "기다려주세요",
-              "기다리십시오"
+              "기다려주십시오"
             ]
           },
           "objectiveTargets": [
@@ -2270,8 +2513,10 @@
             "answer": "하세요",
             "alternatives": [
               "해 주세요",
+              "하십시오",
+              "해 주십시오",
               "해주세요",
-              "하십시오"
+              "해주십시오"
             ]
           },
           "objectiveTargets": [
@@ -2290,9 +2535,6 @@
             "audioTarget": "여기는 금연이에요.",
             "options": [
               {
-                "text": "여기는 금연이에요."
-              },
-              {
                 "text": "여기는 비상구예요."
               },
               {
@@ -2300,9 +2542,12 @@
               },
               {
                 "text": "여기는 출구예요."
+              },
+              {
+                "text": "여기는 금연이에요."
               }
             ],
-            "correct": 0
+            "correct": 3
           },
           "objectiveTargets": [
             "ko.obj.verbs.requests_rules"
@@ -2316,7 +2561,7 @@
           "itemIds": [
             "ko.cpi.s3.dict_work",
             "ko.cpi.s3.word_bus",
-            "ko.cpi.s3.dict_helmet",
+            "ko.cpi.s3.ann_helmet",
             "ko.cpi.s3.ann_bus",
             "ko.cpi.s3.ann_floor",
             "ko.cpi.s3.info_price",
@@ -2324,11 +2569,12 @@
             "ko.cpi.s3.dlg_drink",
             "ko.cpi.s3.dlg_movie",
             "ko.cpi.s3.msg_time",
-            "ko.cpi.s3.staff_toilet",
+            "ko.cpi.s3.msg_bags",
             "ko.cpi.s3.shop_hours",
-            "ko.cpi.s3.shop_pay",
+            "ko.cpi.s3.shop_closed",
+            "ko.cpi.s3.sign_exit",
             "ko.cpi.s3.friend_age",
-            "ko.cpi.s3.week_bike",
+            "ko.cpi.s3.friend_work",
             "ko.cpi.s3.req_write",
             "ko.cpi.s3.req_call"
           ]
@@ -2344,11 +2590,12 @@
             "ko.cpi.s3.info_meeting",
             "ko.cpi.s3.dlg_live",
             "ko.cpi.s3.dlg_doctor",
-            "ko.cpi.s3.msg_bags",
             "ko.cpi.s3.leader_meeting",
-            "ko.cpi.s3.shop_closed",
+            "ko.cpi.s3.leader_bring",
+            "ko.cpi.s3.staff_toilet",
+            "ko.cpi.s3.staff_closed",
             "ko.cpi.s3.sign_noentry",
-            "ko.cpi.s3.friend_work",
+            "ko.cpi.s3.week_bike",
             "ko.cpi.s3.week_sunday",
             "ko.cpi.s3.req_wait",
             "ko.cpi.s3.req_rule"
@@ -2598,8 +2845,12 @@
             "acceptedVariants": [
               "편의점에서 일해요",
               "편의점에서 일합니다",
+              "편의점에서 일을 해요",
+              "편의점에서 일을 합니다",
               "저는 편의점에서 일해요",
-              "저는 편의점에서 일합니다"
+              "저는 편의점에서 일합니다",
+              "저는 편의점에서 일을 해요",
+              "저는 편의점에서 일을 합니다"
             ],
             "evidenceLexemeRefs": [
               "ko:w:pyeonuijeom",
@@ -2668,8 +2919,8 @@
               "열 시예요",
               "열 시입니다",
               "지금 열 시예요",
-              "지금은 열 시예요",
               "지금 열 시입니다",
+              "지금은 열 시예요",
               "지금은 열 시입니다"
             ],
             "evidenceLexemeRefs": [
@@ -2702,8 +2953,8 @@
             "target": "오늘은 금요일이에요.",
             "acceptedVariants": [
               "오늘은 금요일이에요",
-              "오늘 금요일이에요",
               "오늘은 금요일입니다",
+              "오늘 금요일이에요",
               "오늘 금요일입니다",
               "금요일이에요",
               "금요일입니다"
@@ -2740,10 +2991,28 @@
             "acceptedVariants": [
               "표 세 장 주세요",
               "표 세 장 주십시오",
+              "표 세 장을 주세요",
+              "표 세 장 좀 주세요",
               "표를 세 장 주세요",
+              "표 세 장을 주십시오",
+              "표 세 장 좀 주십시오",
+              "표 세 장을 좀 주세요",
               "표를 세 장 주십시오",
+              "표를 세 장 좀 주세요",
+              "표 세 장을 좀 주십시오",
+              "표를 세 장 좀 주십시오",
+              "표를 세 장을 좀 주세요",
+              "표를 세 장을 좀 주십시오",
+              "표를 세 장을 주세요",
+              "표를 세 장을 주십시오",
               "세 장 주세요",
               "세 장 주십시오",
+              "세 장을 주세요",
+              "세 장 좀 주세요",
+              "세 장을 주십시오",
+              "세 장 좀 주십시오",
+              "세 장을 좀 주세요",
+              "세 장을 좀 주십시오",
               "표 세 장이요"
             ],
             "evidenceLexemeRefs": [
@@ -2773,6 +3042,8 @@
             "acceptedVariants": [
               "개가 커요",
               "개가 큽니다",
+              "개 커요",
+              "개 큽니다",
               "큰 개예요",
               "큰 개입니다",
               "커요",
@@ -2805,7 +3076,9 @@
             "acceptedVariants": [
               "가방이 비싸요",
               "가방이 비쌉니다",
+              "가방 비싸요",
               "가방은 비싸요",
+              "가방 비쌉니다",
               "가방은 비쌉니다",
               "비싼 가방이에요",
               "비싼 가방입니다",
@@ -2839,7 +3112,9 @@
             "acceptedVariants": [
               "방이 작아요",
               "방이 작습니다",
+              "방 작아요",
               "방은 작아요",
+              "방 작습니다",
               "방은 작습니다",
               "작은 방이에요",
               "작은 방입니다",
@@ -2873,7 +3148,9 @@
             "acceptedVariants": [
               "자전거가 싸요",
               "자전거가 쌉니다",
+              "자전거 싸요",
               "자전거는 싸요",
+              "자전거 쌉니다",
               "자전거는 쌉니다",
               "싼 자전거예요",
               "싼 자전거입니다",
@@ -3031,6 +3308,96 @@
           "essential": true
         },
         {
+          "id": "ko.cpi.s5.profile_mai",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "guidedWriting",
+            "id": "ko-cpx-s5-profile_mai",
+            "writingTaskId": "ko.write.cp5_profile_mai",
+            "writingMode": "guided",
+            "instruction": "Bạn là Mai. Hãy tự giới thiệu: tên, tuổi và thành phố bạn sống.",
+            "cueFacts": [
+              {
+                "label": "Tên",
+                "value": "Mai (viết 마이)"
+              },
+              {
+                "label": "Tuổi",
+                "value": "22"
+              },
+              {
+                "label": "Thành phố",
+                "value": "Ansan (viết 안산)"
+              }
+            ],
+            "rubric": {
+              "requiredSlots": [
+                {
+                  "id": "name",
+                  "description": "tên",
+                  "variants": [
+                    "마이",
+                    "마이는",
+                    "마이가",
+                    "마이예요",
+                    "마이입니다",
+                    "마이였어요",
+                    "마이였습니다",
+                    "마이라고 해요",
+                    "마이라고 합니다",
+                    "마이 씨"
+                  ],
+                  "cueProvided": true
+                },
+                {
+                  "id": "age",
+                  "description": "tuổi",
+                  "variants": [
+                    "스물두 살",
+                    "스물두 살은",
+                    "스물두 살이",
+                    "스물두 살을",
+                    "스물두 살에",
+                    "스물두 살에는",
+                    "스물두 살도",
+                    "스물두 살이에요",
+                    "스물두 살입니다",
+                    "스물두 살이었어요",
+                    "스물두 살이었습니다"
+                  ],
+                  "cueProvided": true
+                },
+                {
+                  "id": "city",
+                  "description": "thành phố",
+                  "variants": [
+                    "안산",
+                    "안산은",
+                    "안산이",
+                    "안산에",
+                    "안산에서",
+                    "안산에는",
+                    "안산에서는",
+                    "안산도",
+                    "안산이에요",
+                    "안산입니다"
+                  ],
+                  "cueProvided": true
+                }
+              ],
+              "minTokens": 6,
+              "maxTokens": 30
+            },
+            "modelAnswers": [
+              "저는 마이예요. 스물두 살이에요. 안산에 살아요."
+            ]
+          },
+          "objectiveTargets": [
+            "ko.obj.writing.personal_info"
+          ],
+          "essential": true
+        },
+        {
           "id": "ko.cpi.s5.profile_tuan",
           "itemVersion": 1,
           "exercise": {
@@ -3114,96 +3481,6 @@
             },
             "modelAnswers": [
               "저는 뚜언이에요. 베트남에서 왔어요. 공장에서 일해요."
-            ]
-          },
-          "objectiveTargets": [
-            "ko.obj.writing.personal_info"
-          ],
-          "essential": true
-        },
-        {
-          "id": "ko.cpi.s5.profile_mai",
-          "itemVersion": 1,
-          "exercise": {
-            "type": "guidedWriting",
-            "id": "ko-cpx-s5-profile_mai",
-            "writingTaskId": "ko.write.cp5_profile_mai",
-            "writingMode": "guided",
-            "instruction": "Bạn là Mai. Hãy tự giới thiệu: tên, tuổi và thành phố bạn sống.",
-            "cueFacts": [
-              {
-                "label": "Tên",
-                "value": "Mai (viết 마이)"
-              },
-              {
-                "label": "Tuổi",
-                "value": "22"
-              },
-              {
-                "label": "Thành phố",
-                "value": "Ansan (viết 안산)"
-              }
-            ],
-            "rubric": {
-              "requiredSlots": [
-                {
-                  "id": "name",
-                  "description": "tên",
-                  "variants": [
-                    "마이",
-                    "마이는",
-                    "마이가",
-                    "마이예요",
-                    "마이입니다",
-                    "마이였어요",
-                    "마이였습니다",
-                    "마이라고 해요",
-                    "마이라고 합니다",
-                    "마이 씨"
-                  ],
-                  "cueProvided": true
-                },
-                {
-                  "id": "age",
-                  "description": "tuổi",
-                  "variants": [
-                    "스물두 살",
-                    "스물두 살은",
-                    "스물두 살이",
-                    "스물두 살을",
-                    "스물두 살에",
-                    "스물두 살에는",
-                    "스물두 살도",
-                    "스물두 살이에요",
-                    "스물두 살입니다",
-                    "스물두 살이었어요",
-                    "스물두 살이었습니다"
-                  ],
-                  "cueProvided": true
-                },
-                {
-                  "id": "city",
-                  "description": "thành phố",
-                  "variants": [
-                    "안산",
-                    "안산은",
-                    "안산이",
-                    "안산에",
-                    "안산에서",
-                    "안산에는",
-                    "안산에서는",
-                    "안산도",
-                    "안산이에요",
-                    "안산입니다"
-                  ],
-                  "cueProvided": true
-                }
-              ],
-              "minTokens": 6,
-              "maxTokens": 30
-            },
-            "modelAnswers": [
-              "저는 마이예요. 스물두 살이에요. 안산에 살아요."
             ]
           },
           "objectiveTargets": [
@@ -3318,12 +3595,14 @@
                   "description": "bạn thích âm nhạc",
                   "variants": [
                     "음악을 좋아해요",
-                    "음악 좋아해요",
                     "음악을 좋아합니다",
+                    "음악 좋아해요",
                     "음악 좋아합니다",
                     "음악이 좋아요",
                     "음악이 좋습니다",
+                    "음악 좋아요",
                     "음악은 좋아요",
+                    "음악 좋습니다",
                     "음악은 좋습니다"
                   ],
                   "cueProvided": false
@@ -3423,7 +3702,9 @@
                   "variants": [
                     "방이 작아요",
                     "방이 작습니다",
+                    "방 작아요",
                     "방은 작아요",
+                    "방 작습니다",
                     "방은 작습니다",
                     "작은 방",
                     "작은 방은",
@@ -3444,20 +3725,19 @@
                   "description": "có một cái giường",
                   "variants": [
                     "침대가 있어요",
-                    "침대 있어요",
                     "침대가 있습니다",
                     "침대는 있어요",
                     "침대 있습니다",
                     "침대는 있습니다",
                     "침대가 하나 있어요",
                     "침대가 하나 있습니다",
+                    "침대 하나 있어요",
                     "침대는 하나 있어요",
                     "침대는 하나 있습니다",
+                    "침대 하나 있습니다",
                     "침대 하나가 있어요",
-                    "침대 하나 있어요",
                     "침대 하나가 있습니다",
                     "침대 하나는 있어요",
-                    "침대 하나 있습니다",
                     "침대 하나는 있습니다"
                   ],
                   "cueProvided": false
@@ -3491,16 +3771,16 @@
                   "description": "bạn không ăn thịt",
                   "variants": [
                     "고기를 안 먹어요",
-                    "고기를 먹지 않아요",
-                    "고기 안 먹어요",
                     "고기를 안 먹습니다",
+                    "고기 안 먹어요",
+                    "고기를 먹지 않아요",
+                    "고기는 안 먹어요",
+                    "고기 안 먹습니다",
+                    "고기는 안 먹습니다",
                     "고기 먹지 않아요",
                     "고기를 먹지 않습니다",
-                    "고기 안 먹습니다",
-                    "고기 먹지 않습니다",
-                    "고기는 안 먹어요",
                     "고기는 먹지 않아요",
-                    "고기는 안 먹습니다",
+                    "고기 먹지 않습니다",
                     "고기는 먹지 않습니다"
                   ],
                   "cueProvided": false
@@ -3646,12 +3926,12 @@
                     "쉬어도 됩니다",
                     "쉴게요",
                     "못 가요",
-                    "가지 못해요",
                     "못 갑니다",
+                    "가지 못해요",
                     "가지 못합니다",
                     "출근 못 해요",
-                    "출근하지 못해요",
                     "출근 못 합니다",
+                    "출근하지 못해요",
                     "출근하지 못합니다",
                     "쉴 거예요",
                     "쉴 겁니다"
@@ -4152,7 +4432,8 @@
                     "쩐 남이었습니다",
                     "쩐 남이라고 해요",
                     "쩐 남이라고 합니다",
-                    "쩐 남 씨"
+                    "쩐 남 씨",
+                    "남 씨, 쩐"
                   ],
                   "cueProvided": true
                 },
@@ -4204,12 +4485,12 @@
             "translation": "Tôi không ăn sáng (vì không muốn).",
             "audioTarget": "저는 아침을 안 먹어요.",
             "options": [
-              "못",
               "안",
+              "못",
               "잘",
               "또"
             ],
-            "correct": 1
+            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.negation.an_mot"
@@ -4227,11 +4508,11 @@
             "audioTarget": "머리가 아파요. 오늘은 회사에 못 가요.",
             "options": [
               "안",
-              "잘",
               "못",
+              "잘",
               "또"
             ],
-            "correct": 2
+            "correct": 1
           },
           "objectiveTargets": [
             "ko.obj.negation.an_mot"
@@ -4245,23 +4526,23 @@
             "type": "select",
             "id": "ko-cpx-s5-neg_coffee",
             "mode": "nativeToTarget",
-            "prompt": "Tôi không uống cà phê.",
-            "audioTarget": "저는 커피를 안 마셔요.",
+            "prompt": "Tôi không uống được cà phê.",
+            "audioTarget": "저는 커피를 못 마셔요.",
             "options": [
               {
-                "text": "저는 커피를 마셔요."
+                "text": "저는 커피를 안 마셔요."
               },
               {
                 "text": "저는 커피를 많이 마셔요."
               },
               {
-                "text": "저는 차를 안 마셔요."
+                "text": "저는 커피를 못 마셔요."
               },
               {
-                "text": "저는 커피를 안 마셔요."
+                "text": "저는 차를 못 마셔요."
               }
             ],
-            "correct": 3
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.negation.an_mot"
@@ -4279,20 +4560,28 @@
             "answer": "영화를 안 봐요.",
             "alternatives": [
               "저는 영화를 안 봐요.",
-              "영화를 보지 않아요.",
-              "영화 안 봐요.",
+              "영화는 안 봐요.",
+              "저는 영화는 안 봐요.",
               "영화를 안 봅니다.",
-              "저는 영화를 보지 않아요.",
-              "저는 영화 안 봐요.",
+              "영화 안 봐요.",
+              "영화를 보지 않아요.",
               "저는 영화를 안 봅니다.",
+              "저는 영화 안 봐요.",
+              "저는 영화를 보지 않아요.",
+              "영화 안 봅니다.",
+              "영화는 안 봅니다.",
               "영화 보지 않아요.",
               "영화를 보지 않습니다.",
-              "영화 안 봅니다.",
+              "영화는 보지 않아요.",
+              "저는 영화 안 봅니다.",
+              "저는 영화는 안 봅니다.",
               "저는 영화 보지 않아요.",
               "저는 영화를 보지 않습니다.",
-              "저는 영화 안 봅니다.",
+              "저는 영화는 보지 않아요.",
               "영화 보지 않습니다.",
-              "저는 영화 보지 않습니다."
+              "영화는 보지 않습니다.",
+              "저는 영화 보지 않습니다.",
+              "저는 영화는 보지 않습니다."
             ]
           },
           "objectiveTargets": [
@@ -4306,7 +4595,7 @@
           "formId": "a",
           "itemIds": [
             "ko.cpi.s5.profile_hoa",
-            "ko.cpi.s5.profile_mai",
+            "ko.cpi.s5.profile_tuan",
             "ko.cpi.s5.like_music",
             "ko.cpi.s5.room",
             "ko.cpi.s5.note_movie",
@@ -4320,7 +4609,7 @@
         {
           "formId": "b",
           "itemIds": [
-            "ko.cpi.s5.profile_tuan",
+            "ko.cpi.s5.profile_mai",
             "ko.cpi.s5.profile_hung",
             "ko.cpi.s5.sister",
             "ko.cpi.s5.neg_meat",
@@ -4502,9 +4791,6 @@
             "question": "Ngân hàng mở cửa lúc mấy giờ?",
             "options": [
               {
-                "text": "9 giờ"
-              },
-              {
                 "text": "5 giờ"
               },
               {
@@ -4512,9 +4798,12 @@
               },
               {
                 "text": "10 giờ"
+              },
+              {
+                "text": "9 giờ"
               }
             ],
-            "correct": 0
+            "correct": 3
           },
           "objectiveTargets": [
             "ko.obj.listening.short_info"
@@ -4531,10 +4820,10 @@
             "question": "Xe buýt số 5 dừng ở đâu?",
             "options": [
               {
-                "text": "trước nhà ga"
+                "text": "trước bệnh viện"
               },
               {
-                "text": "trước bệnh viện"
+                "text": "trước nhà ga"
               },
               {
                 "text": "trước ngân hàng"
@@ -4543,7 +4832,7 @@
                 "text": "sau bệnh viện"
               }
             ],
-            "correct": 1
+            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.listening.short_info"
@@ -4563,16 +4852,16 @@
                 "text": "bên cạnh ngân hàng"
               },
               {
-                "text": "trước bưu điện"
+                "text": "bên cạnh bưu điện"
               },
               {
-                "text": "bên cạnh bưu điện"
+                "text": "trước bưu điện"
               },
               {
                 "text": "bên cạnh nhà ga"
               }
             ],
-            "correct": 2
+            "correct": 1
           },
           "objectiveTargets": [
             "ko.obj.listening.short_info"
@@ -4595,13 +4884,13 @@
                 "text": "15.000 won"
               },
               {
-                "text": "52.000 won"
+                "text": "25.000 won"
               },
               {
-                "text": "25.000 won"
+                "text": "52.000 won"
               }
             ],
-            "correct": 3
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.listening.short_info"
@@ -4618,9 +4907,6 @@
             "question": "Mẹ của Hương làm việc đến mấy giờ?",
             "options": [
               {
-                "text": "6 giờ"
-              },
-              {
                 "text": "5 giờ"
               },
               {
@@ -4628,9 +4914,12 @@
               },
               {
                 "text": "10 giờ"
+              },
+              {
+                "text": "6 giờ"
               }
             ],
-            "correct": 0
+            "correct": 3
           },
           "objectiveTargets": [
             "ko.obj.reading.short_messages"
@@ -4647,10 +4936,10 @@
             "question": "Trong tủ lạnh có gì?",
             "options": [
               {
-                "text": "nước"
+                "text": "bữa tối"
               },
               {
-                "text": "bữa tối"
+                "text": "nước"
               },
               {
                 "text": "sữa"
@@ -4659,7 +4948,7 @@
                 "text": "kim chi"
               }
             ],
-            "correct": 1
+            "correct": 0
           },
           "objectiveTargets": [
             "ko.obj.reading.short_messages"
@@ -4679,16 +4968,16 @@
                 "text": "sáng thứ Sáu"
               },
               {
-                "text": "tối thứ Bảy"
+                "text": "tối thứ Sáu"
               },
               {
-                "text": "tối thứ Sáu"
+                "text": "tối thứ Bảy"
               },
               {
                 "text": "tối Chủ nhật"
               }
             ],
-            "correct": 2
+            "correct": 1
           },
           "objectiveTargets": [
             "ko.obj.reading.short_messages"
@@ -4711,13 +5000,13 @@
                 "text": "8 giờ"
               },
               {
-                "text": "1 giờ"
+                "text": "7 giờ"
               },
               {
-                "text": "7 giờ"
+                "text": "1 giờ"
               }
             ],
-            "correct": 3
+            "correct": 2
           },
           "objectiveTargets": [
             "ko.obj.reading.short_messages"
@@ -4743,8 +5032,8 @@
               "아홉 시예요",
               "아홉 시입니다",
               "지금 아홉 시예요",
-              "지금은 아홉 시예요",
               "지금 아홉 시입니다",
+              "지금은 아홉 시예요",
               "지금은 아홉 시입니다"
             ],
             "evidenceLexemeRefs": [
@@ -4811,8 +5100,8 @@
             "target": "오늘은 일요일이에요.",
             "acceptedVariants": [
               "오늘은 일요일이에요",
-              "오늘 일요일이에요",
               "오늘은 일요일입니다",
+              "오늘 일요일이에요",
               "오늘 일요일입니다",
               "일요일이에요",
               "일요일입니다"
@@ -5078,6 +5367,8 @@
                   "variants": [
                     "집에 가요",
                     "집에 갑니다",
+                    "집 가요",
+                    "집 갑니다",
                     "집에 돌아가요",
                     "집에 돌아갑니다",
                     "집에 갈 거예요",
@@ -5169,12 +5460,12 @@
                     "쉬어도 됩니다",
                     "쉴게요",
                     "못 가요",
-                    "가지 못해요",
                     "못 갑니다",
+                    "가지 못해요",
                     "가지 못합니다",
                     "출근 못 해요",
-                    "출근하지 못해요",
                     "출근 못 합니다",
+                    "출근하지 못해요",
                     "출근하지 못합니다",
                     "쉴 거예요",
                     "쉴 겁니다"

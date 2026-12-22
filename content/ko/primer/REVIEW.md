@@ -20,7 +20,7 @@ Review every Vietnamese line: correct, natural, clear for a beginner? The kana /
 | jamo-and-blocks.note1 | ㅓ (eo) đọc gần «ơ», ㅡ (eu) gần «ư», ㅗ (o) như «ô», ㅜ (u) như «u». Đừng đọc eo thành «e-o»: đó chỉ là cách viết Latinh của một nguyên âm. | ㅓ (eo) is close to an open “uh”, ㅡ (eu) is said with spread lips; eo and eu are single vowels, not two letters. |
 | jamo-and-blocks.note2 | ㄱ ㄷ ㅂ ㅈ ở đầu từ nghe gần «c, t, p, ch» nhẹ; giữa hai nguyên âm thì kêu thành g, d, b, j. Vì vậy 가 viết là ga nhưng nghe gần «ca». | ㄱ ㄷ ㅂ ㅈ at the start of a word sound close to a soft k, t, p, ch; between vowels they are voiced (g, d, b, j). |
 | tense-aspirated.title | Phụ âm căng và bật hơi: 가, 까, 카 | Tense and aspirated consonants: 가, 까, 카 |
-| tense-aspirated.explanation | Năm phụ âm ㄱ ㄷ ㅂ ㅅ ㅈ có thêm dạng căng, viết đôi: ㄲ ㄸ ㅃ ㅆ ㅉ. Âm căng đọc siết cổ, không có hơi, gần «c, t, p» rất gọn của tiếng Việt. Bốn phụ âm ㅋ ㅌ ㅍ ㅊ (đã học) là âm bật hơi, có luồng hơi mạnh, gần «kh, th». Ba âm này làm đổi nghĩa: 달 (mặt trăng), 딸 (con gái), 탈 (mặt nạ). So sánh với tiếng Việt chỉ là gần đúng; hãy nghe và nhại lại. | ㄱ ㄷ ㅂ ㅅ ㅈ each have a tense form, written double: ㄲ ㄸ ㅃ ㅆ ㅉ, said with a tight throat and no breath. ㅋ ㅌ ㅍ ㅊ (already learnt) are aspirated, with a strong puff. The three change the meaning: 달 (moon), 딸 (daughter), 탈 (mask). Vietnamese comparisons are only approximate; listen and repeat. |
+| tense-aspirated.explanation | Năm phụ âm ㄱ ㄷ ㅂ ㅅ ㅈ có thêm dạng căng, viết đôi: ㄲ ㄸ ㅃ ㅆ ㅉ. Âm căng đọc siết cổ, không có hơi, gần «c, t, p» rất gọn của tiếng Việt. Bốn phụ âm ㅋ ㅌ ㅍ ㅊ (đã học) là âm bật hơi, có luồng hơi mạnh như «th» của tiếng Việt; ㅋ là «c» kèm hơi mạnh, không phải «kh». Ba âm này làm đổi nghĩa: 달 (mặt trăng), 딸 (con gái), 탈 (mặt nạ). So sánh với tiếng Việt chỉ là gần đúng; hãy nghe và nhại lại. | ㄱ ㄷ ㅂ ㅅ ㅈ each have a tense form, written double: ㄲ ㄸ ㅃ ㅆ ㅉ, said with a tight throat and no breath. ㅋ ㅌ ㅍ ㅊ (already learnt) are aspirated, with a strong puff like Vietnamese th; ㅋ is a k with a puff, not Vietnamese kh. The three change the meaning: 달 (moon), 딸 (daughter), 탈 (mask). Vietnamese comparisons are only approximate; listen and repeat. |
 | tense-aspirated.row1 | Thường · căng · bật hơi | Plain · tense · aspirated |
 | tense-aspirated.row5 | ㅅ chỉ có dạng căng ㅆ, không có dạng bật hơi | ㅅ has a tense ㅆ but no aspirated form |
 | tense-aspirated.row6 | Cặp từ chỉ khác một âm | Words that differ in one sound |
@@ -41,9 +41,9 @@ Review every Vietnamese line: correct, natural, clear for a beginner? The kana /
 | compound-vowels.회사 | công ty | company |
 | compound-vowels.의자 | cái ghế | chair |
 | compound-vowels.왜 | tại sao | why |
-| compound-vowels.note1 | Khi gõ trên bàn phím, nguyên âm ghép gõ bằng hai phím: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ. | On a keyboard a compound vowel takes two keys: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ. |
+| compound-vowels.note1 | Trên bàn phím, ㅐ và ㅔ có phím riêng (giữ Shift để gõ ㅒ, ㅖ). Các chữ có ㅗ, ㅜ, ㅡ đứng trước gõ bằng hai phím: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ, ㅡ + ㅣ = ㅢ. | On a keyboard ㅐ and ㅔ have their own keys (Shift for ㅒ, ㅖ). Those that start with ㅗ, ㅜ, ㅡ take two: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ, ㅡ + ㅣ = ㅢ. |
 | final-consonants.title | Phụ âm cuối (받침): bảy âm | Final consonants (받침): seven sounds |
-| final-consonants.explanation | Phụ âm ở đáy khối gọi là 받침. Viết có nhiều chữ, nhưng đọc chỉ có bảy âm cuối, giống các âm cuối của tiếng Việt: «k» (như «học»), «n», «t» (như «hát»), «l», «m», «p» (như «họp»), «ng». Âm cuối không bật ra: miệng khép lại rồi dừng. ㄱ ㅋ ㄲ đọc «k»; ㅅ ㅆ ㅈ ㅊ ㅌ (và ㄷ) đọc «t»; ㅂ ㅍ đọc «p». | A consonant at the bottom of a block is a 받침. Many letters are written there, but only seven final sounds are said, like the Vietnamese finals: k, n, t, l, m, p, ng. Finals are unreleased. ㄱ ㅋ ㄲ read k; ㅅ ㅆ ㅈ ㅊ ㅌ (and ㄷ) read t; ㅂ ㅍ read p. |
+| final-consonants.explanation | Phụ âm ở đáy khối gọi là 받침. Viết có nhiều chữ, nhưng đọc chỉ có bảy âm cuối. Sáu âm tiếng Việt có sẵn: «k» (như «các»), «n», «t» (như «hát»), «m», «p» (như «họp»), «ng»; chúng cũng không bật ra: miệng khép lại rồi dừng. Âm thứ bảy, «l», tiếng Việt không có ở cuối: đầu lưỡi chạm lợi trên và giữ nguyên. ㄱ ㅋ ㄲ đọc «k»; ㅅ ㅆ ㅈ ㅊ ㅌ (và ㄷ) đọc «t»; ㅂ ㅍ đọc «p». | A consonant at the bottom of a block is a 받침. Many letters are written there, but only seven final sounds are said. Vietnamese has six of them, also unreleased: k, n, t, m, p, ng. The seventh, l, never ends a Vietnamese word: touch the gum with the tongue tip and hold. ㄱ ㅋ ㄲ read k; ㅅ ㅆ ㅈ ㅊ ㅌ (and ㄷ) read t; ㅂ ㅍ read p. |
 | final-consonants.row1 | Đọc «k» | Read k |
 | final-consonants.국 | canh | soup |
 | final-consonants.부엌 | bếp | kitchen |
@@ -60,9 +60,9 @@ Review every Vietnamese line: correct, natural, clear for a beginner? The kana /
 | final-consonants.물 | nước | water |
 | final-consonants.몸 | cơ thể | body |
 | final-consonants.강 | sông | river |
-| final-consonants.note1 | ㄹ cuối đọc gần «l» cong lưỡi nhẹ, không như «n». | A final ㄹ is a light l, not an n. |
+| final-consonants.note1 | Với 물, 달: nói «l» rồi giữ lưỡi ở đó, đừng đọc thành «n» và đừng thêm nguyên âm phía sau. | For 물 and 달, say l and keep the tongue there: not n, and no extra vowel after it. |
 | double-finals.title | Hai phụ âm cuối | Double final consonants |
-| double-finals.explanation | Một số khối có hai phụ âm ở đáy: 값, 닭, 앉다. Đứng một mình hoặc trước phụ âm, thường chỉ đọc một trong hai chữ: 값 «kap», 닭 «tak», 여덟 «yeo-đơl». Trước nguyên âm thì chữ thứ hai nối sang khối sau: 값이 «kap-si». Học cách đọc cùng với từ. | Some blocks carry two consonants at the bottom: 값, 닭, 앉다. Alone or before a consonant only one is usually read: 값 gap, 닭 dak, 여덟 yeodeol. Before a vowel the second moves on: 값이 gapsi. Learn the reading with the word. |
+| double-finals.explanation | Một số khối có hai phụ âm ở đáy: 값, 닭, 앉다. Đứng một mình hoặc trước phụ âm, thường chỉ đọc một trong hai chữ: 값 [갑], 닭 [닥], 여덟 [여덜]. Trước nguyên âm thì chữ thứ hai thường nối sang khối sau: 읽어요 [일거요]. Học cách đọc cùng với từ. | Some blocks carry two consonants at the bottom: 값, 닭, 앉다. Alone or before a consonant only one is usually read: 값 [갑], 닭 [닥], 여덟 [여덜]. Before a vowel the second usually moves on: 읽어요 [일거요]. Learn the reading with the word. |
 | double-finals.값 | giá | price |
 | double-finals.닭 | con gà | chicken |
 | double-finals.여덟 | tám | eight |
@@ -73,7 +73,7 @@ Review every Vietnamese line: correct, natural, clear for a beginner? The kana /
 | double-finals.많다 | nhiều | many |
 | sound-changes.title | Đọc liền: nối âm và biến âm | Reading words together: liaison and sound changes |
 | sound-changes.explanation | Tiếng Hàn đọc liền các khối, nên vài âm đổi khi đứng cạnh nhau. Chữ viết không đổi; chỉ cách đọc đổi. Dòng trong ngoặc vuông là cách đọc. Bạn không cần thuộc tên quy tắc: nghe nhiều rồi sẽ quen. | Korean reads blocks together, so some sounds change side by side. The spelling never changes, only the sound; the brackets show how a word is said. You need not learn the rule names: listening makes them familiar. |
-| sound-changes.row1 | Nối âm (연음): phụ âm cuối nối sang nguyên âm sau | Liaison (연음): a final moves onto the next vowel |
+| sound-changes.row1 | Nối âm (연음): phụ âm cuối nối sang nguyên âm sau, trừ ㅇ (영어, 병원) | Liaison (연음): a final moves onto the next vowel, except ㅇ (영어, 병원) |
 | sound-changes.한국어 | tiếng Hàn | Korean |
 | sound-changes.음악 | âm nhạc | music |
 | sound-changes.옷이 | quần áo (chủ ngữ) | clothes (subject) |
@@ -81,7 +81,7 @@ Review every Vietnamese line: correct, natural, clear for a beginner? The kana /
 | sound-changes.합니다 | làm (trang trọng) | do (formal) |
 | sound-changes.감사합니다 | cảm ơn | thank you |
 | sound-changes.한국말 | tiếng Hàn | Korean |
-| sound-changes.row3 | ㅎ: gặp ㄱ ㄷ ㅂ ㅈ thì bật hơi; trước nguyên âm thì câm | ㅎ aspirates ㄱ ㄷ ㅂ ㅈ; before a vowel it is silent |
+| sound-changes.row3 | ㅎ cạnh ㄱ ㄷ ㅂ ㅈ làm chúng bật hơi; ㅎ ở cuối khối thì câm trước nguyên âm | ㅎ next to ㄱ ㄷ ㅂ ㅈ aspirates them; a final ㅎ is silent before a vowel |
 | sound-changes.좋다 | tốt | good |
 | sound-changes.축하합니다 | chúc mừng | congratulations |
 | sound-changes.좋아요 | tốt | good |

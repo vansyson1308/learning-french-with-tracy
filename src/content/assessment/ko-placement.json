@@ -25,9 +25,6 @@
                 "audioTarget": "처음 뵙겠습니다",
                 "options": [
                   {
-                    "text": "처음 뵙겠습니다"
-                  },
-                  {
                     "text": "잘 먹었습니다"
                   },
                   {
@@ -35,9 +32,12 @@
                   },
                   {
                     "text": "수고하세요"
+                  },
+                  {
+                    "text": "처음 뵙겠습니다"
                   }
                 ],
-                "correct": 0
+                "correct": 3
               },
               "objectiveTargets": [
                 "ko.obj.greetings.basic"
@@ -54,10 +54,10 @@
                 "audioTarget": "안녕히 가세요",
                 "options": [
                   {
-                    "text": "안녕히 계세요"
+                    "text": "안녕히 가세요"
                   },
                   {
-                    "text": "안녕히 가세요"
+                    "text": "안녕히 계세요"
                   },
                   {
                     "text": "잘 먹겠습니다"
@@ -66,7 +66,7 @@
                     "text": "처음 뵙겠습니다"
                   }
                 ],
-                "correct": 1
+                "correct": 0
               },
               "objectiveTargets": [
                 "ko.obj.greetings.basic"
@@ -93,16 +93,16 @@
                     "text": "mẹ"
                   },
                   {
-                    "text": "anh trai"
+                    "text": "bố"
                   },
                   {
-                    "text": "bố"
+                    "text": "anh trai"
                   },
                   {
                     "text": "ông"
                   }
                 ],
-                "correct": 2
+                "correct": 1
               },
               "objectiveTargets": [
                 "ko.obj.vocab.everyday_basics"
@@ -125,13 +125,13 @@
                     "text": "물"
                   },
                   {
-                    "text": "고기"
+                    "text": "밥"
                   },
                   {
-                    "text": "밥"
+                    "text": "고기"
                   }
                 ],
-                "correct": 3
+                "correct": 2
               },
               "objectiveTargets": [
                 "ko.obj.vocab.everyday_basics"
@@ -155,9 +155,6 @@
                 "audioTarget": "저는 물을 마셔요.",
                 "options": [
                   {
-                    "text": "Tôi uống nước."
-                  },
-                  {
                     "text": "Tôi uống trà."
                   },
                   {
@@ -165,9 +162,12 @@
                   },
                   {
                     "text": "Mẹ tôi uống nước."
+                  },
+                  {
+                    "text": "Tôi uống nước."
                   }
                 ],
-                "correct": 0
+                "correct": 3
               },
               "objectiveTargets": [
                 "ko.obj.reading.familiar_words"
@@ -184,10 +184,10 @@
                 "audioTarget": "형은 회사원이에요.",
                 "options": [
                   {
-                    "text": "Em tôi là nhân viên công ty."
+                    "text": "Anh trai tôi là nhân viên công ty."
                   },
                   {
-                    "text": "Anh trai tôi là nhân viên công ty."
+                    "text": "Em tôi là nhân viên công ty."
                   },
                   {
                     "text": "Anh trai tôi là học sinh."
@@ -196,7 +196,7 @@
                     "text": "Bố tôi là nhân viên công ty."
                   }
                 ],
-                "correct": 1
+                "correct": 0
               },
               "objectiveTargets": [
                 "ko.obj.reading.familiar_words"
@@ -216,23 +216,23 @@
                 "type": "select",
                 "id": "ko-plx-s1-price",
                 "mode": "targetToNative",
-                "prompt": "삼천 원이에요.",
-                "audioTarget": "삼천 원이에요.",
+                "prompt": "구천 원이에요.",
+                "audioTarget": "구천 원이에요.",
                 "options": [
                   {
-                    "text": "Ba trăm won."
+                    "text": "Chín trăm won."
                   },
                   {
-                    "text": "Ba mươi nghìn won."
+                    "text": "Chín nghìn won."
                   },
                   {
-                    "text": "Ba nghìn won."
+                    "text": "Chín mươi nghìn won."
                   },
                   {
-                    "text": "Ba mươi won."
+                    "text": "Chín mươi won."
                   }
                 ],
-                "correct": 2
+                "correct": 1
               },
               "objectiveTargets": [
                 "ko.obj.numbers.two_systems"
@@ -263,10 +263,10 @@
                 "options": [
                   "는",
                   "을",
-                  "를",
-                  "은"
+                  "은",
+                  "를"
                 ],
-                "correct": 3
+                "correct": 2
               },
               "objectiveTargets": [
                 "ko.obj.particles.core"
@@ -290,7 +290,9 @@
                 "verb": "타다",
                 "cell": "haeyo:pre",
                 "answer": "타요",
-                "alternatives": []
+                "alternatives": [
+                  "탑니다"
+                ]
               },
               "objectiveTargets": [
                 "ko.obj.verbs.haeyo_present"
@@ -313,15 +315,43 @@
                 "translation": "Trong phòng có con mèo.",
                 "audioTarget": "방에 고양이가 있어요.",
                 "options": [
-                  "가",
                   "이",
                   "를",
-                  "을"
+                  "을",
+                  "가"
+                ],
+                "correct": 3
+              },
+              "objectiveTargets": [
+                "ko.obj.existence.itda"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ko.pcluster.numbers_native",
+          "objectiveId": "ko.obj.numbers.two_systems",
+          "anchorLessonId": "ko-vi:ud-l0",
+          "items": [
+            {
+              "id": "ko.pli.s2.hour",
+              "itemVersion": 1,
+              "exercise": {
+                "type": "fillBlank",
+                "id": "ko-plx-s2-hour",
+                "sentence": "지금 ___ 시예요.",
+                "translation": "Bây giờ là bốn giờ.",
+                "audioTarget": "지금 네 시예요.",
+                "options": [
+                  "네",
+                  "사",
+                  "넷",
+                  "세"
                 ],
                 "correct": 0
               },
               "objectiveTargets": [
-                "ko.obj.existence.itda"
+                "ko.obj.numbers.two_systems"
               ]
             }
           ]
@@ -693,7 +723,9 @@
                 "acceptedVariants": [
                   "자동차가 커요",
                   "자동차가 큽니다",
+                  "자동차 커요",
                   "자동차는 커요",
+                  "자동차 큽니다",
                   "자동차는 큽니다",
                   "큰 자동차예요",
                   "큰 자동차입니다",
