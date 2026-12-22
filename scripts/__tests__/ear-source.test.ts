@@ -10,7 +10,7 @@ import { ALLOWED_LICENSES } from "../../content/schema";
 import { balance, gateProblems, goDecision, holdOut, stopRule, tally, withFoils, type Paired } from "../lib/ear/choose";
 import { archiveUrls, CORPORA, isLicenceFile, licenceLines, memberShapes, pageText, publishedMd5, readCorpus, resolveRun, type Corpus } from "../lib/ear/corpora";
 import { koreanCoverage, summariseCoverage } from "../lib/ear/coverage";
-import { alignUnits, cutWindow, frameLevels, levelsOf, spanHeard, spanTimes, unitsOf } from "../lib/ear/cut";
+import { alignUnits, cutWindow, frameLevels, levelsOf, spanHeard, spanTimes, speechWindow, unitsOf } from "../lib/ear/cut";
 import { englishCandidates, englishHeard } from "../lib/ear/english";
 import { codaSaid, contextBefore, jamoOf, koreanCandidates, koreanHeardSide } from "../lib/ear/korean";
 import { collectReadings, mandarinCandidates, mandarinHeard, parseNumbered, wordsIn, type Syllable } from "../lib/ear/mandarin";
@@ -116,9 +116,9 @@ describe("Mandarin: the tone that is said", () => {
     expect(wordsIn([..."在中国"].map((text) => ({ text })), zhWords)).toEqual([{ from: 1, to: 3, word: "中国" }]);
   });
 
-  test("zh ch sh / z c s: at the word's start and only from a speaker labelled north", () => {
+  test("zh ch sh / z c s: the frame holds place, final, tone and position; only from a speaker labelled north", () => {
     const of = (accent: string) => mandarinCandidates(zh("四si4 季ji4", { accent }), zhWords).filter((c) => c.contrast === "zh.retroflex-dental");
-    expect(of("north").map((c) => [c.category, c.frame])).toEqual([["dental", "S·i4"]]);
+    expect(of("north").map((c) => [c.category, c.frame])).toEqual([["dental", "S·i4·0"]]);
     expect(of("south")).toEqual([]);
   });
 
@@ -245,23 +245,38 @@ describe("times and cuts", () => {
     expect(spanHeard([..."abcd"], [..."abxcd"], 1, 3)).toBe(false);
   });
 
-  // 10 ms frames: silence, a word, silence, a word that touches the next one at a dip.
+  // The recogniser's times are 0.06 s early (CUT.shiftSec). 10 ms frames: silence, a word, silence, a word that touches the next one at a dip.
   const db = [...Array(30).fill(-80), ...Array(40).fill(-20), ...Array(30).fill(-80), ...Array(30).fill(-22), ...Array(3).fill(-45), ...Array(30).fill(-20), ...Array(20).fill(-80)];
 
   test("an edge in a pause keeps a margin; an edge between two words goes to the dip", () => {
-    const first = cutWindow({ start: 0.33, end: 0.72 }, levelsOf(db));
+    const first = cutWindow({ start: 0.27, end: 0.66 }, levelsOf(db));
     if ("problem" in first) throw new Error(first.problem);
     expect(first.start).toBeCloseTo(0.23, 1);
     expect(first.end).toBeCloseTo(0.77, 1);
     expect(first.pauseBeforeSec).toBeGreaterThanOrEqual(0.2);
-    const second = cutWindow({ start: 1.0, end: 1.28 }, levelsOf(db));
+    const second = cutWindow({ start: 0.94, end: 1.22 }, levelsOf(db));
     if ("problem" in second) throw new Error(second.problem);
     expect(second.end).toBeCloseTo(1.31, 1);
     expect(second.pauseAfterSec).toBeLessThan(0.2);
   });
 
+  test("a first word timed from 0.0 starts at its onset, not at a click or a breath before it", () => {
+    const click = [...Array(5).fill(-45), ...Array(60).fill(-70), ...Array(40).fill(-20), ...Array(40).fill(-85), ...Array(30).fill(-20)];
+    const w = cutWindow({ start: 0, end: 1.0 }, levelsOf(click));
+    if ("problem" in w) throw new Error(w.problem);
+    expect(w.start).toBeGreaterThanOrEqual(0.5);
+    expect(w.start).toBeLessThan(0.65);
+  });
+
+  test("a whole sentence loses the silence around it", () => {
+    const w = speechWindow(levelsOf([...Array(80).fill(-80), ...Array(100).fill(-20), ...Array(90).fill(-80)]))!;
+    expect(w.start).toBeCloseTo(0.65, 2);
+    expect(w.end).toBeCloseTo(2.0, 2);
+    expect(speechWindow(levelsOf([...Array(20).fill(-20), -80, -80].flatMap((x) => [x, -80])))).toBeNull();
+  });
+
   test("an edge inside a sound is refused", () => {
-    expect(cutWindow({ start: 1.45, end: 1.7 }, levelsOf(db))).toEqual({ problem: "the start cuts through a sound" });
+    expect(cutWindow({ start: 1.39, end: 1.64 }, levelsOf(db))).toEqual({ problem: "the start cuts through a sound" });
   });
 
   test("frame levels", () => {

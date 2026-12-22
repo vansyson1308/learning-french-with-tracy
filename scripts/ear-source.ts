@@ -30,7 +30,7 @@ import { decodeMonoF32, scanClipping } from "./lib/audio-clipping";
 import { balance, gateProblems, goDecision, holdOut, stableHash, stopRule, tally, withFoils, type BalanceOptions, type Paired, type StageResult } from "./lib/ear/choose";
 import { archiveUrls, CORPORA, isLicenceFile, licenceLines, memberShapes, META_PATTERNS, pageText, publishedMd5, readCorpus, resolveRun, type Corpus, type IndexedUtterance, type MetaFile } from "./lib/ear/corpora";
 import { koreanCoverage, summariseCoverage, type CoverageSummary } from "./lib/ear/coverage";
-import { CUT, cutWindow, frameLevels, levelsOf, snrDb, spanHeard, spanTimes, unitsOf, type HeardWord, type UnitKind } from "./lib/ear/cut";
+import { CUT, cutWindow, frameLevels, levelsOf, snrDb, spanHeard, spanTimes, speechWindow, unitsOf, type HeardWord, type UnitKind } from "./lib/ear/cut";
 import { englishCandidates, englishHeard } from "./lib/ear/english";
 import { koreanCandidates, koreanHeardSide } from "./lib/ear/korean";
 import { collectReadings, mandarinCandidates, mandarinHeard, type HanziReadings, type MandarinWords, type Syllable } from "./lib/ear/mandarin";
@@ -62,7 +62,7 @@ const workFile = (name: string) => path.join(opt("work"), name);
 
 /** While trying: many speakers and words, since QA drops a part. The final set is small (E4: 4–6 voices, plus the two held out). */
 const TRY: BalanceOptions = { women: 8, men: 8, perCell: 8, perWord: 12, level: false };
-const TRY_SHORT: BalanceOptions = { women: 6, men: 6, perCell: 4, perWord: 6, level: false };
+const TRY_SHORT: BalanceOptions = { women: 8, men: 8, perCell: 8, perWord: 8, level: false };
 const FINAL: BalanceOptions = { women: 4, men: 4, perCell: 6, perWord: 4, level: true };
 /** A whole utterance offered as one trial (the stop rule's fallback). */
 const SHORT_UTTERANCE = { minSec: 0.8, maxSec: 6, units: { ko: 26, zh: 20, en: 16 } as Record<string, number> };
@@ -373,9 +373,13 @@ function cut() {
         continue;
       }
       window = w;
-    } else if (length < SHORT_UTTERANCE.minSec || length > SHORT_UTTERANCE.maxSec) {
-      count(doc.notCut, c.contrast, "the sentence is not 0.8 to 6 s long");
-      continue;
+    } else {
+      window = speechWindow(sound.levels) ?? window;
+      const said = window.end - window.start;
+      if (said < SHORT_UTTERANCE.minSec || said > SHORT_UTTERANCE.maxSec) {
+        count(doc.notCut, c.contrast, "the sentence is not 0.8 to 6 s long");
+        continue;
+      }
     }
     // From here on a failure is a failure of QA: it counts for the stop rule.
     doc.attempted[c.contrast] = (doc.attempted[c.contrast] ?? 0) + 1;

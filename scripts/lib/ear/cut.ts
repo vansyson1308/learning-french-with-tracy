@@ -66,9 +66,9 @@ export function spanTimes(
 export const CUT = {
   frameSec: 0.01,
   /** The recogniser's boundaries come early (see calibration in plan/reports/P5g-source.md): both are moved by this. */
-  shiftSec: Number(process.env.EAR_SHIFT ?? 0),
+  shiftSec: 0.06,
   /** How far an edge may then move, out of the word and into it. */
-  slackOutSec: Number(process.env.EAR_OUT ?? 0.12),
+  slackOutSec: 0.08,
   slackInSec: 0.04,
   /** Speech has begun when the level stays within this of the speech level for `onsetSec`. */
   onsetBelowSpeechDb: 20,
@@ -159,6 +159,20 @@ export function cutWindow(word: { start: number; end: number }, levels: Levels):
   if (before.length < CUT.pauseSec && frames[start]! > peak - CUT.edgeDropDb) return { problem: "the start cuts through a sound" };
   if (after.length < CUT.pauseSec && frames[end]! > peak - CUT.edgeDropDb) return { problem: "the end cuts through a sound" };
   return { start: start * f, end: (end + 1) * f, pauseBeforeSec: s === 0 ? CUT.pauseSec : before.length, pauseAfterSec: after.length };
+}
+
+/** A whole sentence without the silence around it: from the first to the last sustained speech, with a little room. */
+export function speechWindow(levels: Levels): { start: number; end: number } | null {
+  const need = Math.round(CUT.onsetSec / CUT.frameSec);
+  const loud = (i: number) => levels.frames.slice(i, i + need).every((x) => x > levels.speech - CUT.onsetBelowSpeechDb);
+  const last = levels.frames.length - need;
+  let a = 0;
+  while (a <= last && !loud(a)) a++;
+  if (a > last) return null;
+  let b = last;
+  while (!loud(b)) b--;
+  // A weak final fricative or a fading vowel takes longer than a weak onset.
+  return { start: Math.max(0, a * CUT.frameSec - CUT.onsetLeadSec), end: Math.min(levels.frames.length * CUT.frameSec, (b + need) * CUT.frameSec + 0.2) };
 }
 
 export const snrDb = (l: Levels) => l.speech - l.floor;
