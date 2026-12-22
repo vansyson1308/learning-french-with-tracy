@@ -175,6 +175,19 @@ Trong màn hình đọc:
 
 Trong các truyện vừa sức, truyện có nhiều từ đến hạn ôn nhất được đưa lên đầu.
 
+### Bài đọc của bạn
+
+Luyện tập → **Đọc & nghe** → **Đọc bài của riêng bạn** mở những bài do chính bạn đưa vào, trong mọi khóa có truyện. Bạn dán văn bản, hoặc mở tệp `.txt`, `.srt`, `.vtt` hay `.epub`. Sách hoặc văn bản rất dài được thêm từng chương hay từng phần. Sách có khóa bản quyền (DRM) thì không mở được.
+
+- **Bạn biết bao nhiêu:** một dòng như *Bạn biết khoảng 82% số từ trong bài.* Con số này đếm những từ đã có trong lịch ôn của bạn, không tính tên riêng, số và các từ ngữ pháp nhỏ. Đây là ước tính cho bài này, không phải trình độ của bạn.
+- **Chạm vào một từ** để xem nghĩa. Từ gạch chân là từ chưa học; từ nền xám là từ đang học. Nếu một dạng có thể thuộc về hai từ, bạn thấy cả hai. Đọc và chạm không bao giờ thêm từ vào lịch ôn.
+- **Từ chưa học** liệt kê các từ bạn chưa biết, từ gặp nhiều nhất trong bài đứng trước. Chọn tối đa tám từ rồi chạm **Học**: mỗi từ được giới thiệu một lần, hỏi một lần, sau đó trở lại trong các lần ôn.
+- **Từ app không có:** bạn tự ghi nghĩa rồi lưu. Các từ này được ôn ở **Bài đọc của bạn** → **Từ bạn tự thêm**. Chúng không tính vào số từ của khóa học hay phần ước lượng trình độ.
+- **Nghe** dùng giọng đọc ngoại tuyến của điện thoại, như với truyện chưa có âm thanh đi kèm.
+- **Trang sau** đánh dấu là đã đọc trang đó và giữ chỗ cho bạn. Biểu tượng thùng rác xóa một bài hoặc một từ; những từ của khóa học mà bạn đã học từ bài vẫn còn.
+
+Bài đọc nằm trên thiết bị của bạn và có trong các bản sao lưu bạn tạo. Giới hạn: 50 bài, mỗi bài 200.000 ký tự, tệp tối đa 5 MB, sách tối đa 30 MB. Nếu chữ hiện sai, hãy lưu lại tệp ở dạng UTF-8.
+
 ## 21. Bài kiểm tra
 
 Mỗi phần kết thúc bằng một bài kiểm tra (tab Học, sau bài cuối; *Hoàn thành các bài của phần này để mở khóa*). Bài kiểm tra có chấm điểm: thứ tự đáp án xáo mỗi lần, đoạn nghe có số lượt giới hạn, và bài kiểm tra nói cần micrô (**Đã hiểu — bắt đầu kiểm tra** sau thông báo quyền). Kết quả cho biết mục tiêu nào bạn đã thể hiện; bạn có thể làm lại bài kiểm tra sau thời gian chờ hiển thị trên màn hình kết quả.

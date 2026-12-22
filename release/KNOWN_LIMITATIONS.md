@@ -464,3 +464,18 @@ itself.
 - The app does not say that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`).
 - A "Giữ ấm" review runs in the other course. If the app is closed in the middle, it opens in that course.
 - No bridge for Portuguese until its course for Vietnamese speakers ships.
+
+## Your own texts (P5c, 2026-12-22)
+- Nothing was tried on a phone or an emulator: the system picker, the device voice, the speed on a slow phone and the reader with large text are open (`plan/OWNER-FINAL-CHECKLIST.md`).
+- The share of known words is an estimate about one text. It counts a word as known when it has a recognition card, whatever happened outside the app, and an ambiguous form as known when one of its words is.
+- The word lists are small, 777 to 1,288 words, and 126 for French. Most words of an ordinary French text are therefore "not in the app's dictionary", and the share of known words is low.
+- Forms come from the kaikki data and, for Korean, from rules. The rules read 97.8 % of the listed Korean forms; the rest belong to one rare verb. Words joined in a way the data does not list (long German compounds, rare endings) count as unknown words outside the dictionary.
+- In Japanese and Chinese, words we do not have are cut by the device's own segmenter where it has one, and otherwise character by character. The tapped piece can be shorter or longer than the real word; the learner can correct it before saving.
+- Offered in the courses with a review schedule (all `-vi` courses and `fr-en`), not in the basic packs and not in Portuguese.
+- Expressions of several words are read word by word.
+- Names are recognised only by a capital letter that never appears in lower case, so a name at the start of a sentence can look like an unknown word. Chinese, Japanese and Korean names are not recognised.
+- "This text does not look like …" needs at least 30 words and is only a hint. Closely related languages can pass it.
+- Files: `.txt`, `.srt`, `.vtt` and `.epub`. No PDF, no Word files, no web addresses. Pictures, tables and ruby readings in a book are left out. Encodings without a mark are guessed (UTF-8, UTF-16, Windows-1258 and the common Asian and Western ones).
+- A word the learner added has one kind of question and a schedule with the default settings. It is not in Today; its review starts from **Your own texts**.
+- Safety copies and backups made before a text was deleted still contain it.
+- The app does not say that reading own texts makes learning faster.

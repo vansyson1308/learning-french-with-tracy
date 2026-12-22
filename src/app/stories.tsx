@@ -44,10 +44,6 @@ export default function StoriesScreen() {
             <StoryCard story={pick.story} unknown={pick.unknown.length} highlight testID="stories-recommended" />
           </>
         ) : null}
-        <Text style={styles.section}>{t("stories.listTitle")}</Text>
-        {stories.map((story) => (
-          <StoryCard key={story.id} story={story} unknown={unknownLexemes(story, cards).length} testID={`stories-item-${story.id}`} />
-        ))}
         {ownTextsOffered(courseId) ? (
           <>
             <Text style={styles.section}>{t("ownText.title")}</Text>
@@ -60,6 +56,10 @@ export default function StoriesScreen() {
             </Pressable>
           </>
         ) : null}
+        <Text style={styles.section}>{t("stories.listTitle")}</Text>
+        {stories.map((story) => (
+          <StoryCard key={story.id} story={story} unknown={unknownLexemes(story, cards).length} testID={`stories-item-${story.id}`} />
+        ))}
       </ScrollView>
     </SafeAreaView>
   );
