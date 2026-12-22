@@ -4,7 +4,7 @@
 > - **Tiếng Hàn dùng giọng người thật:** 189 đoạn ghi âm của 12 người. Em đọc cả 287 câu và bỏ 116 câu về chính trị, tôn giáo, vụ án, hoặc sai ngữ pháp.
 > - **Tiếng Anh dùng giọng máy**, màn hình ghi rõ. **Tiếng Trung và tiếng Nhật chưa mở** vì giọng máy đọc từ đơn không đủ rõ.
 > - Chưa ai nghe các đoạn này, và chưa thử trên điện thoại thật.
-> - **Lỗi lộ ra khi phản biện, đã sửa:** trong bài đóng vai, trả lời "Vâng, tôi không đi được" vẫn được chấm là nhận lời, ở bảy ngôn ngữ, cả trong bài kiểm tra.
+> - **Lỗi lộ ra khi phản biện, đã sửa:** trong bài đóng vai, trả lời "Vâng, nhưng tôi không đi được" vẫn được chấm là nhận lời, ở bảy ngôn ngữ, cả trong bài kiểm tra. Bản sửa đầu lại từ chối nhầm nhiều câu đúng; bản đang dùng không từ chối nhầm câu nào trong 156 câu thử, và bắt được 144 trong 223 câu từ chối.
 > - **Mơ:** 18 ý tưởng mới, không ý nào đủ mạnh để dựng ngay. Hai ý bản nhỏ để dành cho v1.1: tự kiểm tra 20 từ ngẫu nhiên sau kỳ nghỉ dài, và nút "Ngừng hỏi" cho từ mình không cần.
 > - Báo cáo: `plan/reports/P5g.md`.
 

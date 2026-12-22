@@ -124,7 +124,7 @@ What changed before the second extraction:
 
 1.75 MB. Not known without listening: whether each speaker made the contrast clearly. The recognisers can guess a word from its sentence, so 98 % is a check of the cut, not of the sound.
 
-**An accidental find, fixed on this branch.** "はい、食べません" and "Yes, but I can't" passed as accepting an invitation, in 26 checkpoint turns of seven languages and in some lessons. A yes that comes with a refusal answers nothing now (`LanguageRules.agreement`, test `agreement-refusal.test.ts` for all nine languages).
+**An accidental find, fixed on this branch.** "はい、食べません" and "Yes, but I can't" passed as accepting an invitation, in 26 checkpoint turns of seven languages and in some lessons. The first rule (a refusal anywhere hollows the yes) was wrong: a refuter with 379 answers showed that it refused 142 of 156 right ones, such as "Yes, I can't wait!" and "좋아요. 그런데 매운 거 못 먹어요". The rule that ships looks at the whole answer: only a yes, a "but", a sorry and one listed refusal, and nothing else, count as a refusal (`LanguageRules.agreement`). On the same answers it refuses none of the 156 right ones and catches 144 of 223 refusals, against 28 before. The answers are a permanent test (`agreement-probes.test.ts`). What still passes: a yes with a refusal in words that are not listed.
 
 ## Synthetic voices: what the runs gave (22/12/2026)
 

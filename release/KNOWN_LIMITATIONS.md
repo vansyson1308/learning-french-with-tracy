@@ -495,6 +495,10 @@ itself.
 - The words of different languages are mixed in one trial. A trial says nothing about another learner.
 - Nobody has run a trial to its end yet.
 
+## Yes, but no (2026-12-22)
+
+- In a role play, "yes" with a refusal in unusual words still counts as a yes. 144 of 223 such answers written by a reviewer are caught; the rest pass, because the app would rather miss one than refuse a right answer.
+
 ## Ear lab (P5g, 2026-12-22)
 
 - Mandarin has none: the synthetic voices said single characters so badly that a recogniser heard the right word in 10 to 42 % of the clips, and half is needed.

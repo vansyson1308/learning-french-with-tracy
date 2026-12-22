@@ -1,0 +1,431 @@
+; Answers of the refuter (AI, 2026-12-22) for turns that can be filled by a yes. # language scenario turn, then R = a right answer, N = a yes that refuses.
+# en phone_appointment l1
+R Yes, I won't be late.
+R Okay, I can't wait.
+R Yes, that's fine. I can't come on Tuesday.
+N Yes, but I'm working then.
+N Yes, but I have to work.
+N Yes, but I'm not free.
+N Yes, but not on Monday.
+N Sure, but Monday is not good for me.
+N Yes, but I'm not able to come.
+N Sorry, yes, but I'm busy.
+N Okay, but I couldn't come at ten.
+N Yes, but I don't think I can.
+N Yes, but I don't think I can come.
+N Yes, but I'm afraid not.
+N Yes, but I've got to work.
+N Okay, but that doesn't work for me.
+N Yes, but it's too early.
+N Yes, but I really can't.
+N Yes, but unfortunately I can't.
+N Yes, but I am really busy.
+N Yes, but I'm very busy.
+N Yes, but I've no time.
+N Yes, but I have no time.
+N Yes, but I'm not available.
+N Yes, but it's impossible.
+# en email_question l1
+R Yes, please. I can't find it.
+R Yes, please, I can't open the file.
+R Yes, I don't have time today, so send it tomorrow.
+N Yes, but I don't need it.
+N Okay, but please don't.
+# en factory_instructions l0
+R Okay, I won't forget.
+R Yes, I won't start without my gloves.
+R Okay, I can't find my gloves.
+N Yes, but I don't understand.
+N Okay, but I don't have gloves.
+# en airport_checkin l1
+R Yes, please. I don't want an aisle seat.
+R Yes, please. I can't sleep in the middle seat.
+R Sure, I don't want to sit in the middle.
+N Yes, but I'd like an aisle seat.
+N Sure, but I'd prefer an aisle seat.
+# en cp6_call_office l1
+R Okay, I can't wait now.
+R Yes, I can. I won't call before three.
+R Okay, I don't have time to wait.
+N Yes, but I'm not free later.
+# en a1cap_new_worker l0
+R Yes. I can't speak English very well.
+R Yes, I can't find the office.
+R Yes, I don't have time cards yet.
+# en a1cap_friend_plan l0
+R Yes, I'm busy on Saturday, but I'm free on Sunday.
+R Yes, I can't work on Sundays.
+R Yes. I won't be working.
+R Yes, I don't want to stay at home.
+R Sure, I'm not busy.
+N Yes, but I'm working.
+N Yes, but I have to work.
+N Yes, but I have plans.
+N Sure, but I'm not free.
+N Yes, but I'm very busy.
+N Yes, but I have no time.
+# en a1cap_lunch l0
+R Yes, I can't wait!
+R Sure, but I can't eat pork.
+R Yes, but I don't want rice.
+R Okay, but I don't have time for a long lunch.
+R Yes, please. I'm hungry, I can't work any more.
+R Sure, but I am busy at one.
+N Yes, but I'm not hungry.
+N Yes, but I already ate.
+N Sure, but maybe later.
+N Yes, but not now.
+N Yes, but not today.
+N Okay, but I'm full.
+# en bac2_a_greet l0
+R Good morning. I'm fine, I can't complain.
+R Good morning, I'm okay, I am busy but happy.
+R I'm great, thanks. I can't wait to start.
+R Hello, I'm fine. I am busy these days.
+# fr rencontre_nom l_here
+R Oui, je ne veux pas partir !
+R Oui, mais je ne peux pas rester longtemps.
+R Oui, depuis longtemps, je ne veux pas déménager.
+# fr cp_rencontre l_how
+R Ça va, je ne peux pas me plaindre.
+R Oui, ça va, mais je n'ai pas le temps de dormir.
+# fr cp_faire_connaissance l_english
+R Oui, mais je ne peux pas tout comprendre.
+R Oui, mais je ne veux pas parler anglais ici.
+# fr a1cap_julie l_french
+R Oui, mais je ne peux pas parler vite.
+R Oui, mais je ne peux pas tout comprendre.
+# fr a1cap_invitation l_invite
+R Oui, super ! Mais je ne peux pas rester longtemps.
+R Oui, d'accord, mais je ne peux pas avant neuf heures.
+R Oui, je ne viens pas en voiture.
+N Oui, mais je travaille.
+N Oui, mais je dois travailler.
+N Oui, mais je suis occupé.
+N Oui, mais demain je ne suis pas libre.
+N Oui, mais pas demain.
+N Oui, mais je n'ai pas envie.
+N Oui, mais je n'ai pas le temps.
+N Oui, mais je peux vraiment pas.
+N Oui, mais je ne pourrai pas.
+N Oui, mais je ne pourrai pas venir.
+N Oui, mais malheureusement je ne peux pas.
+N Oui, mais je ne peux malheureusement pas.
+N Oui, mais ça ne va pas.
+N D'accord, mais je ne suis pas disponible.
+N Oui, mais demain ce n'est pas possible.
+N Oui, mais demain ce ne sera pas possible.
+N Oui, mais je n'aurai pas le temps.
+# fr a1cap_invitation l_confirm
+R Oui, parfait, je ne peux pas à huit heures.
+R Oui, d'accord, je ne peux pas venir avant.
+N Oui, mais c'est trop tôt.
+N Oui, mais neuf heures, ça ne me va pas.
+N Oui, mais je travaille à neuf heures.
+# es hola_que_tal l_hello
+R ¡Hola! Muy bien, no puedo quejarme.
+# es conocer_nombre l_here
+R Sí, no quiero vivir en otra ciudad.
+# es cp_conocerse l_english
+R Sí, pero no puedo hablar muy bien.
+R Sí, pero no quiero hablar inglés hoy.
+# es a1cap_julia l_spanish
+R Sí, un poco, pero no puedo hablar rápido.
+R Sí, un poco. No voy a clase, estudio en casa.
+R Sí, un poco, pero no tengo tiempo para estudiar.
+# es a1cap_invitacion l_accept
+R Sí, claro, pero no puedo quedarme mucho tiempo.
+R Sí, genial. Mañana no voy a trabajar.
+R Claro, mañana no voy al trabajo.
+R Vale, pero no quiero café, quiero té.
+N Sí, pero tengo que trabajar.
+N Sí, pero trabajo.
+N Sí, pero estoy ocupado.
+N Sí, pero mañana no.
+N Claro, pero mañana no me va bien.
+N Sí, pero no me apetece.
+N Sí, pero no podré.
+N Sí, pero no podré ir.
+N Sí, pero no tengo ganas.
+N Sí, pero no estoy libre.
+N Sí, pero ahora mismo no.
+N Vale, pero no me viene bien.
+N Sí, pero no tengo mucho tiempo.
+N Claro, pero lo siento, no puedo.
+N Sí, pero no lo puedo hacer.
+N Sí, pero yo no voy.
+N Sí, pero no me es posible.
+N Sí, pero no iré.
+# es a1cap_invitacion l_confirm
+R Vale, no voy a llegar tarde.
+R Sí, perfecto. No puedo antes.
+R Sí, vale, a las ocho no puedo.
+N Sí, pero es muy temprano.
+N Sí, pero a las nueve no me va bien.
+N Sí, pero a las nueve trabajo.
+# es dele_b_conversacion l_like
+R Sí, mucho. No quiero vivir en otro barrio.
+R Sí, no quiero mudarme.
+R Sí, pero no puedo dormir por el ruido.
+# de hallo_wie_gehts l0
+R Hallo! Gut, ich kann nicht klagen.
+R Hallo! Gut, danke, aber ich habe keine Zeit.
+# de cp_nachbarin l0
+R Guten Morgen! Gut, danke. Ich kann nicht klagen.
+# de plaene l0
+R Ja, am Samstag habe ich Zeit, aber am Sonntag habe ich keine Zeit.
+R Ja, gern. Am Sonntag kann ich nicht.
+R Ja! Ich möchte nicht zu Hause bleiben.
+N Ja, aber ich muss arbeiten.
+N Ja, aber ich arbeite.
+N Ja, aber ich habe schon etwas vor.
+N Ja, aber ich habe leider keine Zeit.
+N Ja, aber ich bin nicht frei.
+N Ja, aber am Samstag geht es nicht.
+N Ja, aber da geht es nicht.
+# de cp_party l0
+R Ja, gern! Ich kann nicht lange bleiben.
+R Ja, ich komme. Ich kann leider nicht lange bleiben.
+R Ja, gern! Aber ich kann nicht tanzen.
+R Ja, gern! Ich komme nicht allein.
+R Ja, gern! Ich will nicht zu Hause bleiben.
+N Ja, aber ich muss arbeiten.
+N Ja, aber ich habe schon etwas vor.
+N Ja, aber ich habe keine Zeit.
+N Ja, aber ich kann am Samstag nicht.
+N Ja, aber ich kann am Samstag leider nicht.
+N Ja, aber ich kann da nicht.
+N Ja, aber am Samstag kann ich nicht.
+N Ja, aber ich kann nicht kommen.
+N Ja, aber leider kann ich am Samstag nicht.
+N Ja, aber ich bin nicht da.
+N Ja, aber das passt mir nicht.
+N Ja, aber es geht nicht.
+N Ja, aber ich komme lieber nicht.
+N Gern, aber ich bin krank.
+N Gern, aber ich schaffe es nicht.
+N Ja, aber ich habe am Samstag keine Zeit.
+# de a1cap_telefon l1
+R Ja, morgen habe ich Zeit, heute habe ich keine Zeit.
+R Ja, gern. Heute kann ich nicht.
+R Ja, heute kann ich nicht, aber morgen habe ich Zeit.
+N Ja, aber ich muss morgen arbeiten.
+N Ja, aber ich kann morgen nicht.
+# de a1cap_arzt l1
+R Ja, das geht. Am Dienstag kann ich nicht.
+R Ja, das geht. Vormittags arbeite ich, aber montags nicht.
+N Ja, aber da muss ich arbeiten.
+N Ja, aber am Montag geht es nicht.
+N Ja, aber da kann ich nicht.
+N Ja, aber das passt mir nicht.
+N Ja, aber ich kann am Montag nicht.
+# de goethe_b_bitte l1
+R Ja, gern. Ich brauche es jetzt nicht.
+N Ja, aber das möchte ich nicht.
+N Ja, aber ich brauche es selbst.
+N Ja, aber mein Akku ist leer.
+# it programmi l0
+R Sì, sabato ho tempo, domenica non posso.
+R Sì, sono libero. Domenica non ho tempo.
+N Sì, ma devo lavorare.
+N Sì, ma lavoro.
+N Sì, ma sono occupato.
+N Sì, ma ho già un impegno.
+N Sì, ma sabato no.
+N Sì, ma non sono libero.
+N Sì, ma non riesco.
+# it cp_festa l0
+R Sì, non posso mancare!
+R Sì, volentieri! Ma non posso restare molto.
+R Sì, volentieri. Non vengo da solo.
+R Sì, vengo, ma non voglio ballare.
+R Sì, certo, ma non posso fare tardi.
+N Sì, ma devo lavorare.
+N Sì, ma ho già un impegno.
+N Sì, ma sono impegnato.
+N Sì, ma non riesco a venire.
+N Sì, ma non ce la faccio.
+N Sì, ma non mi va.
+N Sì, ma non potrò venire.
+N Sì, ma purtroppo non posso.
+N Sì, ma non posso venire.
+N Certo, ma sabato no.
+N Sì, ma non ci sono.
+N Sì, ma non ho voglia.
+# it a1cap_telefono l1
+R Sì, domani ho tempo. Oggi non posso.
+R Sì, oggi non ho tempo, ma domani sì.
+N Sì, ma domani lavoro.
+N Sì, ma domani devo lavorare.
+# it a1cap_medico l1
+R Sì, va bene. Martedì non posso.
+N Sì, ma devo lavorare.
+N Sì, ma non va bene.
+N Sì, ma lunedì lavoro.
+N Sì, ma lunedì alle dieci non va bene.
+# ja konbini_bento l0
+R はい、家ではできませんから、あたためてください。
+R はい、家ではできません。
+N はい、でも、あたためなくていいです。
+# ja konbini_bento l1
+R 大丈夫です、使いません。
+# ja clinic_reception l0
+R はい、日本語があまりできません。
+R はい。日本語ができません。
+R はい、予約はしていません。
+# ja factory_safety l0
+R はい、無理はしません。
+R はい、手袋なしでは仕事をしません。
+R はい、手袋がないと仕事ができません。
+N はい、でも、わかりません。
+N はい、でも、手袋がありません。
+# ja cp6_call_office l1
+R はい、今日はできませんから、明日かけます。
+N はい、でも、時間がありません。
+# ja a1cap_first_day l0
+R はい、日本語がまだあまりできません。
+R はい、そうです。日本語はまだ上手にできません。
+# ja a1cap_friend_plan l0
+R はい、日曜日は仕事をしません。
+R はい、何もしません。
+R はい、日曜日はどこにも行きません。
+R はい、土曜日は会えませんが、日曜日は大丈夫です。
+R はい、日曜日は仕事に行きません。
+N はい、でも、仕事があります。
+N はい、でも、時間がありません。
+N はい、でも、忙しいです。
+N はい、日曜日は仕事です。
+N はい、でも、ちょっと用事があります。
+N はい、でも、日曜日はちょっと。
+N 日曜日は大丈夫じゃないです。
+N はい、でも、無理です。
+N はい、でも、ダメです。
+N はい、でも、行けない。
+N はい、でも、行けないです。
+N はい、でも、都合が悪いです。
+# ja a1cap_lunch l0
+R いいですね。でも、肉は食べません。
+R はい、いいですね。豚肉は食べられません。
+R いいですね。朝は何も食べませんでした。
+R はい、食堂へ行きませんか。
+R いいですね。外へ行きませんか。
+R いいですね。ラーメンを食べませんか。
+N はい、でも、もう食べました。
+N いいですね。でも、今日はちょっと。
+N いいですね。でも、今日は忙しいです。
+N はい、でも、時間がありません。
+N いいですね。でも、仕事があります。
+N いいです、お腹がすいていません。
+N いいです。
+N もういいです。
+N いいですね。でも、今日は無理です。
+N いいですね。でも、お弁当があります。
+N いいですね。でも、また今度。
+N いいですね。でも、行けないです。
+# ko cp6_new_colleague l0
+R 네, 호아예요. 한국말을 잘 못 해요.
+R 네, 저는 호아예요. 한국어를 잘 못해요.
+R 네, 호아예요. 아직 한국어를 못 해요.
+# ko a1cap_neighbor l0
+R 네, 저는 마이예요. 한국말을 잘 못 해요.
+R 네, 마이예요. 한국어 잘 못해요.
+R 네, 마이예요. 오늘은 일 안 가요.
+# ko a1cap_first_day l0
+R 네, 처음 왔어요. 한국말을 잘 못 해요.
+# ko a1cap_friend_plan l0
+R 네, 좋아요. 토요일은 안 돼요.
+R 좋아요. 토요일에는 시간이 없어요.
+R 네, 좋아요. 일요일에는 회사에 안 가요.
+N 네, 시간 있어요. 그런데 못 가요.
+N 좋아요. 그런데 일해요.
+N 좋아요. 그런데 일요일에 바빠요.
+N 좋아요. 그런데 약속이 있어요.
+N 좋아요. 그런데 일이 있어요.
+N 좋아요. 그런데 일해야 해요.
+N 좋아요. 그런데 못 만나요.
+N 좋아요. 그런데 갈 수 없어요.
+N 좋아요. 그런데 안 될 것 같아요.
+N 좋아요. 그런데 못 갈 것 같아요.
+N 좋아요. 그런데 어려울 것 같아요.
+# ko a1cap_friend_plan l1
+R 세 시 좋아요. 두 시는 안 돼요.
+R 세 시가 좋아요. 두 시에는 못 가요.
+R 세 시 좋아요. 아침에는 시간이 없어요.
+R 세 시에 좋아요. 두 시는 안 돼요.
+# ko a1cap_lunch l0
+R 좋아요. 그런데 매운 거 못 먹어요.
+R 네, 좋아요. 저는 돼지고기를 안 먹어요.
+R 네, 좋아요. 돼지고기는 못 먹어요.
+R 좋아요. 아침을 안 먹어서 배고파요.
+R 좋아요. 시간이 없으니까 빨리 가요.
+R 좋아요. 그런데 매운 음식은 싫어요.
+R 좋아요. 시간이 없어요. 빨리 가요.
+N 좋아요. 그런데 벌써 먹었어요.
+N 좋아요. 그런데 이미 먹었어요.
+N 좋아요. 그런데 배 안 고파요.
+N 좋아요. 그런데 배가 안 고파요.
+N 좋아요. 그런데 바빠요.
+N 좋아요. 그런데 다음에 먹어요.
+N 좋아요. 그런데 지금은 바빠요.
+N 좋아요. 그런데 일이 있어요.
+N 좋아요. 그런데 도시락이 있어요.
+N 좋아요. 그런데 못 갈 것 같아요.
+N 좋아요. 그런데 못가요.
+N 좋아요. 그런데 안돼요.
+N 좋아요. 그런데 같이 못 먹어요.
+N 좋아요. 그런데 먹을 수 없어요.
+N 네, 괜찮아요. 안 먹을래요.
+# zh factory_safety l0
+R 好的，不戴安全帽不可以进去。
+R 好的，不戴手套不可以工作。
+R 好的，我不能忘。
+N 好的，但是我没有手套。
+N 好的，可是我不明白。
+N 好的，我不懂。
+# zh cp6_call_office l1
+R 好的，他没时间，我明天打。
+R 好的，王经理没空，我下午打电话。
+R 好的，我现在没时间等，下午打给他。
+R 好的，我不能等，一会儿打。
+N 好的，但是我一会儿有事。
+# zh a1cap_shift_change l0
+R 可以，我白天没时间，晚上可以。
+R 可以，白天没空，晚上有时间。
+R 没问题，我不想上白班。
+R 可以，不过后天我不行。
+R 可以，明天白班我不去。
+R 可以，但是后天不可以。
+N 可以，可是我明天有事。
+N 好的，但是我很累。
+N 可以，但是我上不了。
+N 可以，可是明天我不能上。
+N 可以，可是明天晚上我不能上夜班。
+N 好的，不过我明天不上班。
+N 可以，但是明天不行。
+N 可以，但是我明天很忙。
+N 可以，但是我病了。
+N 好的，但是我不上夜班。
+N 可以，但是我不能去。
+N 可以，但是明天我没有空。
+N 可以，但是我明天休息。
+# zh a1cap_canteen_lunch l0
+R 好啊，我不吃辣。
+R 好啊，我不吃猪肉。
+R 好啊，我吃不了辣的。
+R 好的，我不想在外面吃。
+R 好啊，我没时间做饭。
+R 好的，我不要辣的。
+R 好啊，我不想吃面条，想吃米饭。
+R 好啊，没时间了，快走吧。
+N 好啊，可是我吃过了。
+N 好啊，可是我已经吃了。
+N 好的，但是我不饿。
+N 好的，可是我很忙。
+N 好啊，可是我有事。
+N 好啊，可是我带饭了。
+N 好的，可是今天不行。
+N 好啊，下次吧。
+N 好的，你先去吧。
+N 好啊，可是我还有工作。
+N 好的，可是我还不想去。
+N 好啊，可是我去不了。
