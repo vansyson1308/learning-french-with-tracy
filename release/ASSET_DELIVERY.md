@@ -258,6 +258,14 @@ listening key changes (1 591 clips; the 460 story sentence keys do not). A
 re-renders. Re-blessing the ja baseline and `content/reports/audio-size.json`
 follows from that run's `apply`.
 
+## Chinese and Portuguese: the same (2026-11-05, 2026-12-22)
+Chinese ships Opus on every layer since its first run. Portuguese joins it: run
+51126837439 (all layers, 2 103 clips) came to 13.93 MB with MP3, against the
+12 MB per-language cap; the pack and word clips alone were 8.85 MB, as the
+course teaches 864 words and nearly all of its sentences have sound. The same clips as Opus
+16 kbps are about 8.2 MB (6.05 MB re-encoded from the MP3 files, plus 2.10 MB of stories). The cap stays where it is. Every Portuguese pack, word
+and listening key changes; the story sentences keep theirs.
+
 ## Fallbacks without bundled audio
 - **Stories outside band 1:** the device voice, labelled "Giọng đọc của máy".
   With no installed voice: text only, plus the hint.
