@@ -4,7 +4,8 @@
  *
  * One row per finding: the finding, what the author says was done (`how`), and for every item it names `before` (the staged
  * pack in the commit the reviewer read) and `after` (the staged pack now). Only what changed is listed: a list of accepted
- * wordings is given as `removed` (refused now) and `added`. `quoted` holds the wordings the reviewer quoted, graded by the app now.
+ * wordings is given as `removed` (refused now) and `added`. `quoted` holds the wordings the reviewer quoted, graded by the app now
+ * (many are pieces or wrong answers the reviewer quoted: "refused" is not in itself a fault).
  * Exercise ids moved between the rounds; `now` is the same exercise today, found by its text inside the same lesson.
  */
 import { execFileSync } from "child_process";
@@ -105,6 +106,7 @@ function idsIn(s: string): string[] {
   return [...new Set(out)];
 }
 const verdict = (ids: string[], say: string): string | undefined => {
+  if (/[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(say) && !ids.some((i) => /[đơưạ]/.test(String(now.get(i)?.answer ?? "")))) return undefined; // the prompt
   let seen: string | undefined;
   for (const i of ids) {
     const nodes = i.includes("scenario") && !i.includes("/") ? [0, 1, 2, 3].map((n) => `${i}/l${n}`) : [i];
@@ -113,7 +115,7 @@ const verdict = (ids: string[], say: string): string | undefined => {
         const g = grade(n, say);
         if (/^(not an option|cannot be built)/.test(g)) continue;
         if (g === "true" || (n.includes("/") && g !== "no match" && g !== "false")) return "accepted" + (n.includes("/") ? ` (${g})` : "");
-        seen = "refused";
+        if (!/^pt\.write\./.test(i) && !now.get(i)?.writingTaskId) seen = "refused"; // a piece of a note is no answer to a writing task
       } catch { /* an id without a grader: a word, a card */ }
     }
   }
