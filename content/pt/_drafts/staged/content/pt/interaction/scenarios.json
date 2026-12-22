@@ -257,8 +257,11 @@
                 "Porque trabalho no Brasil",
                 "Eu trabalho no Brasil",
                 "Trabalho no Brasil",
+                "No Brasil eu trabalho",
                 "Para trabalhar no Brasil",
                 "Pra trabalhar no Brasil",
+                "No Brasil para trabalhar",
+                "No Brasil pra trabalhar",
                 "Porque eu trabalho aqui no Brasil",
                 "Porque trabalho aqui no Brasil"
               ],
@@ -300,8 +303,11 @@
                 "Porque trabalho no Brasil",
                 "Eu trabalho no Brasil",
                 "Trabalho no Brasil",
+                "No Brasil eu trabalho",
                 "Para trabalhar no Brasil",
                 "Pra trabalhar no Brasil",
+                "No Brasil para trabalhar",
+                "No Brasil pra trabalhar",
                 "Porque eu trabalho aqui no Brasil",
                 "Porque trabalho aqui no Brasil"
               ],
@@ -390,7 +396,11 @@
                 "Moro, sim, no segundo andar",
                 "Eu moro sim no segundo andar",
                 "Vivo sim no segundo andar",
+                "No segundo andar moro sim",
                 "Eu vivo sim no segundo andar",
+                "No segundo andar eu moro sim",
+                "No segundo andar vivo sim",
+                "No segundo andar eu vivo sim",
                 "Boa noite, moro no segundo andar",
                 "Boa noite vivo no segundo andar",
                 "Sim, no segundo andar",
@@ -436,7 +446,11 @@
                 "Moro, sim, no segundo andar",
                 "Eu moro sim no segundo andar",
                 "Vivo sim no segundo andar",
+                "No segundo andar moro sim",
                 "Eu vivo sim no segundo andar",
+                "No segundo andar eu moro sim",
+                "No segundo andar vivo sim",
+                "No segundo andar eu vivo sim",
                 "Boa noite, moro no segundo andar",
                 "Boa noite vivo no segundo andar",
                 "Sim, no segundo andar",
@@ -947,12 +961,12 @@
               "acceptedVariants": [
                 "Não, obrigado. A conta, por favor",
                 "Não obrigada A conta por favor",
-                "Por favor não obrigado A conta",
-                "Por favor não obrigada A conta",
+                "Não por favor obrigado A conta",
+                "Não por favor obrigada A conta",
                 "A conta, por favor",
                 "Por favor a conta",
                 "Não, só a conta, por favor",
-                "Por favor não só a conta",
+                "Não por favor só a conta",
                 "Só a conta, por favor",
                 "Por favor só a conta",
                 "Não, obrigado, quero pagar",
@@ -966,7 +980,15 @@
                 "Pode trazer a conta, por favor",
                 "Por favor pode trazer a conta",
                 "Posso pagar",
-                "Eu posso pagar"
+                "Eu posso pagar",
+                "Queria a conta, por favor",
+                "Por favor queria a conta",
+                "Não, obrigado, queria a conta, por favor",
+                "Não obrigada queria a conta por favor",
+                "Não por favor obrigado queria a conta",
+                "Não por favor obrigada queria a conta",
+                "Eu queria a conta, por favor",
+                "Por favor eu queria a conta"
               ],
               "next": "t_ok"
             }
@@ -994,12 +1016,12 @@
               "acceptedVariants": [
                 "Não, obrigado. A conta, por favor",
                 "Não obrigada A conta por favor",
-                "Por favor não obrigado A conta",
-                "Por favor não obrigada A conta",
+                "Não por favor obrigado A conta",
+                "Não por favor obrigada A conta",
                 "A conta, por favor",
                 "Por favor a conta",
                 "Não, só a conta, por favor",
-                "Por favor não só a conta",
+                "Não por favor só a conta",
                 "Só a conta, por favor",
                 "Por favor só a conta",
                 "Não, obrigado, quero pagar",
@@ -1013,7 +1035,15 @@
                 "Pode trazer a conta, por favor",
                 "Por favor pode trazer a conta",
                 "Posso pagar",
-                "Eu posso pagar"
+                "Eu posso pagar",
+                "Queria a conta, por favor",
+                "Por favor queria a conta",
+                "Não, obrigado, queria a conta, por favor",
+                "Não obrigada queria a conta por favor",
+                "Não por favor obrigado queria a conta",
+                "Não por favor obrigada queria a conta",
+                "Eu queria a conta, por favor",
+                "Por favor eu queria a conta"
               ],
               "next": "t_ok"
             }
@@ -1265,18 +1295,17 @@
                 "Não obrigada tenho uma mochila",
                 "Não, eu tenho mochila",
                 "Não tenho mochila",
-                "Eu não tenho mochila",
                 "Não, tenho uma mochila",
-                "Eu não tenho uma mochila",
+                "Não eu tenho uma mochila",
                 "Não precisa, eu tenho uma mochila",
                 "Não, estou com a mochila",
-                "Eu não estou com a mochila",
+                "Não eu estou com a mochila",
                 "Não tô com a mochila",
-                "Eu não tô com a mochila",
+                "Não eu tô com a mochila",
                 "Não, tenho a minha mochila",
-                "Eu não tenho a minha mochila",
+                "Não eu tenho a minha mochila",
                 "Não tenho minha mochila",
-                "Eu não tenho minha mochila"
+                "Não eu tenho minha mochila"
               ],
               "requiredConcepts": [
                 [
@@ -1287,6 +1316,11 @@
                 [
                   "mochila"
                 ]
+              ],
+              "refusedConcepts": [
+                "não tenho",
+                "não estou com",
+                "não trouxe"
               ],
               "next": "t_ok"
             }
@@ -1318,18 +1352,17 @@
                 "Não obrigada tenho uma mochila",
                 "Não, eu tenho mochila",
                 "Não tenho mochila",
-                "Eu não tenho mochila",
                 "Não, tenho uma mochila",
-                "Eu não tenho uma mochila",
+                "Não eu tenho uma mochila",
                 "Não precisa, eu tenho uma mochila",
                 "Não, estou com a mochila",
-                "Eu não estou com a mochila",
+                "Não eu estou com a mochila",
                 "Não tô com a mochila",
-                "Eu não tô com a mochila",
+                "Não eu tô com a mochila",
                 "Não, tenho a minha mochila",
-                "Eu não tenho a minha mochila",
+                "Não eu tenho a minha mochila",
                 "Não tenho minha mochila",
-                "Eu não tenho minha mochila"
+                "Não eu tenho minha mochila"
               ],
               "requiredConcepts": [
                 [
@@ -1340,6 +1373,11 @@
                 [
                   "mochila"
                 ]
+              ],
+              "refusedConcepts": [
+                "não tenho",
+                "não estou com",
+                "não trouxe"
               ],
               "next": "t_ok"
             }
@@ -1413,6 +1451,7 @@
                 "Tem uma farmácia aqui perto",
                 "Há uma farmácia aqui perto",
                 "Tem farmácia aqui perto",
+                "Há farmácia aqui perto",
                 "Por favor, onde fica a farmácia",
                 "Onde fica a farmácia por favor",
                 "Eu procuro uma farmácia",
@@ -1472,6 +1511,7 @@
                 "Tem uma farmácia aqui perto",
                 "Há uma farmácia aqui perto",
                 "Tem farmácia aqui perto",
+                "Há farmácia aqui perto",
                 "Por favor, onde fica a farmácia",
                 "Onde fica a farmácia por favor",
                 "Eu procuro uma farmácia",
@@ -1527,14 +1567,20 @@
               "acceptedVariants": [
                 "É longe",
                 "Fica longe",
+                "Está longe",
+                "Tá longe",
                 "É muito longe",
                 "É perto",
                 "Fica perto",
+                "Está perto",
+                "Tá perto",
                 "Obrigado, é longe",
                 "Obrigada é longe",
                 "E é longe",
                 "É longe daqui",
                 "Fica longe daqui",
+                "Está longe daqui",
+                "Tá longe daqui",
                 "É longe a pé"
               ],
               "requiredConcepts": [
@@ -1570,14 +1616,20 @@
               "acceptedVariants": [
                 "É longe",
                 "Fica longe",
+                "Está longe",
+                "Tá longe",
                 "É muito longe",
                 "É perto",
                 "Fica perto",
+                "Está perto",
+                "Tá perto",
                 "Obrigado, é longe",
                 "Obrigada é longe",
                 "E é longe",
                 "É longe daqui",
                 "Fica longe daqui",
+                "Está longe daqui",
+                "Tá longe daqui",
                 "É longe a pé"
               ],
               "requiredConcepts": [
@@ -1769,8 +1821,13 @@
                   "dores de cabeça",
                   "cabeça dói",
                   "cabeça está doendo",
-                  "dor na cabeça"
+                  "dor na cabeça",
+                  "dói a cabeça"
                 ]
+              ],
+              "refusedConcepts": [
+                "não estou com dor",
+                "não tenho dor"
               ],
               "next": "p1"
             }
@@ -1818,8 +1875,13 @@
                   "dores de cabeça",
                   "cabeça dói",
                   "cabeça está doendo",
-                  "dor na cabeça"
+                  "dor na cabeça",
+                  "dói a cabeça"
                 ]
+              ],
+              "refusedConcepts": [
+                "não estou com dor",
+                "não tenho dor"
               ],
               "next": "p1"
             }
@@ -1851,6 +1913,7 @@
                 "Não eu não tenho febre",
                 "Não, não estou com febre",
                 "Não eu não estou com febre",
+                "Não não tô com febre",
                 "Não eu não tô com febre",
                 "Não tenho febre",
                 "Eu não tenho febre",
@@ -1893,6 +1956,7 @@
                 "Não eu não tenho febre",
                 "Não, não estou com febre",
                 "Não eu não estou com febre",
+                "Não não tô com febre",
                 "Não eu não tô com febre",
                 "Não tenho febre",
                 "Eu não tenho febre",
@@ -1937,11 +2001,14 @@
                 "Eu posso pagar com cartão",
                 "Posso pagar no cartão",
                 "Eu posso pagar no cartão",
+                "No cartão posso pagar",
+                "No cartão eu posso pagar",
                 "Aceita cartão",
                 "Aceitam cartão",
                 "Vocês aceitam cartão",
                 "Pode ser com cartão",
                 "Pode ser no cartão",
+                "No cartão pode ser",
                 "Dá para pagar com cartão",
                 "Dá pra pagar com cartão"
               ],
@@ -1986,11 +2053,14 @@
                 "Eu posso pagar com cartão",
                 "Posso pagar no cartão",
                 "Eu posso pagar no cartão",
+                "No cartão posso pagar",
+                "No cartão eu posso pagar",
                 "Aceita cartão",
                 "Aceitam cartão",
                 "Vocês aceitam cartão",
                 "Pode ser com cartão",
                 "Pode ser no cartão",
+                "No cartão pode ser",
                 "Dá para pagar com cartão",
                 "Dá pra pagar com cartão"
               ],
@@ -2307,15 +2377,35 @@
               "acceptedVariants": [
                 "Às sete da noite",
                 "Da noite às sete",
+                "Às 7 da noite",
+                "Da noite às 7",
+                "Da noite às sete horas",
+                "Às sete horas da noite",
+                "Da noite às 7 horas",
+                "Às 7 horas da noite",
                 "Às sete",
                 "Às sete horas",
-                "Às sete horas da noite",
-                "Da noite às sete horas",
+                "Às 7 horas",
                 "Vamos às sete",
+                "Vamos às 7",
+                "Vamos às sete horas",
+                "Vamos para as 7",
+                "Vamos às 7 horas",
+                "Vamos pras 7",
+                "Vamos para as 7 horas",
+                "Vamos pras 7 horas",
                 "Pode ser às sete",
                 "Às sete pode ser",
+                "Pode ser às 7",
+                "Pode ser às sete horas",
+                "Às 7 pode ser",
+                "Às sete horas pode ser",
+                "Pode ser às 7 horas",
+                "Às 7 horas pode ser",
                 "Pode ser às sete da noite",
-                "Às dezenove horas"
+                "Pode ser às 7 da noite",
+                "Às dezenove horas",
+                "Às 19 horas"
               ],
               "requiredConcepts": [
                 [
@@ -2350,15 +2440,35 @@
               "acceptedVariants": [
                 "Às sete da noite",
                 "Da noite às sete",
+                "Às 7 da noite",
+                "Da noite às 7",
+                "Da noite às sete horas",
+                "Às sete horas da noite",
+                "Da noite às 7 horas",
+                "Às 7 horas da noite",
                 "Às sete",
                 "Às sete horas",
-                "Às sete horas da noite",
-                "Da noite às sete horas",
+                "Às 7 horas",
                 "Vamos às sete",
+                "Vamos às 7",
+                "Vamos às sete horas",
+                "Vamos para as 7",
+                "Vamos às 7 horas",
+                "Vamos pras 7",
+                "Vamos para as 7 horas",
+                "Vamos pras 7 horas",
                 "Pode ser às sete",
                 "Às sete pode ser",
+                "Pode ser às 7",
+                "Pode ser às sete horas",
+                "Às 7 pode ser",
+                "Às sete horas pode ser",
+                "Pode ser às 7 horas",
+                "Às 7 horas pode ser",
                 "Pode ser às sete da noite",
-                "Às dezenove horas"
+                "Pode ser às 7 da noite",
+                "Às dezenove horas",
+                "Às 19 horas"
               ],
               "requiredConcepts": [
                 [
@@ -2560,10 +2670,8 @@
               "intent": "ill",
               "acceptedVariants": [
                 "Não, estou doente",
-                "Eu não estou doente",
+                "Não eu estou doente",
                 "Não tô doente",
-                "Eu não tô doente",
-                "Não, eu estou doente",
                 "Não eu tô doente",
                 "Estou doente",
                 "Eu estou doente",
@@ -2580,21 +2688,21 @@
                 "Não tô bem tô doente",
                 "Eu não tô bem tô doente",
                 "Não, estou com febre",
-                "Eu não estou com febre",
+                "Não eu estou com febre",
                 "Não tô com febre",
-                "Eu não tô com febre",
+                "Não eu tô com febre",
                 "Estou com gripe",
                 "Eu estou com gripe",
                 "Tô com gripe",
                 "Eu tô com gripe",
                 "Não, estou passando mal",
-                "Eu não estou passando mal",
+                "Não eu estou passando mal",
                 "Não tô passando mal",
                 "Não estou a passar mal",
-                "Eu não tô passando mal",
-                "Eu não estou a passar mal",
+                "Não eu tô passando mal",
+                "Não eu estou a passar mal",
                 "Não tô a passar mal",
-                "Eu não tô a passar mal"
+                "Não eu tô a passar mal"
               ],
               "requiredConcepts": [
                 [
@@ -2605,6 +2713,10 @@
                   "com gripe",
                   "passando mal"
                 ]
+              ],
+              "refusedConcepts": [
+                "eu não estou",
+                "não não estou"
               ],
               "next": "p2"
             }
@@ -2631,10 +2743,8 @@
               "intent": "ill",
               "acceptedVariants": [
                 "Não, estou doente",
-                "Eu não estou doente",
+                "Não eu estou doente",
                 "Não tô doente",
-                "Eu não tô doente",
-                "Não, eu estou doente",
                 "Não eu tô doente",
                 "Estou doente",
                 "Eu estou doente",
@@ -2651,21 +2761,21 @@
                 "Não tô bem tô doente",
                 "Eu não tô bem tô doente",
                 "Não, estou com febre",
-                "Eu não estou com febre",
+                "Não eu estou com febre",
                 "Não tô com febre",
-                "Eu não tô com febre",
+                "Não eu tô com febre",
                 "Estou com gripe",
                 "Eu estou com gripe",
                 "Tô com gripe",
                 "Eu tô com gripe",
                 "Não, estou passando mal",
-                "Eu não estou passando mal",
+                "Não eu estou passando mal",
                 "Não tô passando mal",
                 "Não estou a passar mal",
-                "Eu não tô passando mal",
-                "Eu não estou a passar mal",
+                "Não eu tô passando mal",
+                "Não eu estou a passar mal",
                 "Não tô a passar mal",
-                "Eu não tô a passar mal"
+                "Não eu tô a passar mal"
               ],
               "requiredConcepts": [
                 [
@@ -2676,6 +2786,10 @@
                   "com gripe",
                   "passando mal"
                 ]
+              ],
+              "refusedConcepts": [
+                "eu não estou",
+                "não não estou"
               ],
               "next": "p2"
             }
@@ -2705,18 +2819,24 @@
               "acceptedVariants": [
                 "Não, hoje não posso trabalhar",
                 "Não hoje eu não posso trabalhar",
+                "Não não posso trabalhar hoje",
+                "Não eu não posso trabalhar hoje",
                 "Hoje não posso trabalhar",
                 "Hoje eu não posso trabalhar",
                 "Não posso trabalhar hoje",
                 "Eu não posso trabalhar hoje",
                 "Não, hoje eu não posso",
                 "Não hoje não posso",
+                "Não eu não posso hoje",
+                "Não não posso hoje",
                 "Não, não posso",
                 "Não eu não posso",
                 "Não posso",
                 "Eu não posso",
                 "Não, hoje não vou trabalhar",
                 "Não hoje eu não vou trabalhar",
+                "Não não vou trabalhar hoje",
+                "Não eu não vou trabalhar hoje",
                 "Hoje não vou trabalhar",
                 "Hoje eu não vou trabalhar",
                 "Não vou trabalhar hoje",
@@ -2727,15 +2847,16 @@
                 "Hoje eu não posso ir",
                 "Não, desculpe, hoje não posso",
                 "Não desculpe hoje eu não posso",
+                "Não me desculpe hoje não posso",
+                "Não desculpa hoje não posso",
+                "Não me desculpe hoje eu não posso",
+                "Não desculpa hoje eu não posso",
+                "Não me desculpa hoje não posso",
+                "Não me desculpa hoje eu não posso",
                 "Não, hoje não",
                 "Desculpe, não posso trabalhar hoje",
                 "Desculpe eu não posso trabalhar hoje",
-                "Hoje desculpe não posso trabalhar",
-                "Hoje desculpe eu não posso trabalhar",
-                "Não vou poder trabalhar hoje",
-                "Eu não vou poder trabalhar hoje",
-                "Hoje não vou poder trabalhar",
-                "Hoje eu não vou poder trabalhar"
+                "Hoje desculpe não posso trabalhar"
               ],
               "requiredConcepts": [
                 [
@@ -2777,18 +2898,24 @@
               "acceptedVariants": [
                 "Não, hoje não posso trabalhar",
                 "Não hoje eu não posso trabalhar",
+                "Não não posso trabalhar hoje",
+                "Não eu não posso trabalhar hoje",
                 "Hoje não posso trabalhar",
                 "Hoje eu não posso trabalhar",
                 "Não posso trabalhar hoje",
                 "Eu não posso trabalhar hoje",
                 "Não, hoje eu não posso",
                 "Não hoje não posso",
+                "Não eu não posso hoje",
+                "Não não posso hoje",
                 "Não, não posso",
                 "Não eu não posso",
                 "Não posso",
                 "Eu não posso",
                 "Não, hoje não vou trabalhar",
                 "Não hoje eu não vou trabalhar",
+                "Não não vou trabalhar hoje",
+                "Não eu não vou trabalhar hoje",
                 "Hoje não vou trabalhar",
                 "Hoje eu não vou trabalhar",
                 "Não vou trabalhar hoje",
@@ -2799,15 +2926,16 @@
                 "Hoje eu não posso ir",
                 "Não, desculpe, hoje não posso",
                 "Não desculpe hoje eu não posso",
+                "Não me desculpe hoje não posso",
+                "Não desculpa hoje não posso",
+                "Não me desculpe hoje eu não posso",
+                "Não desculpa hoje eu não posso",
+                "Não me desculpa hoje não posso",
+                "Não me desculpa hoje eu não posso",
                 "Não, hoje não",
                 "Desculpe, não posso trabalhar hoje",
                 "Desculpe eu não posso trabalhar hoje",
-                "Hoje desculpe não posso trabalhar",
-                "Hoje desculpe eu não posso trabalhar",
-                "Não vou poder trabalhar hoje",
-                "Eu não vou poder trabalhar hoje",
-                "Hoje não vou poder trabalhar",
-                "Hoje eu não vou poder trabalhar"
+                "Hoje desculpe não posso trabalhar"
               ],
               "requiredConcepts": [
                 [
@@ -3003,6 +3131,13 @@
                 "Estudo",
                 "Eu estudo na universidade",
                 "Estudo na universidade",
+                "Eu estou estudando na universidade",
+                "Na universidade eu estudo",
+                "Estou estudando na universidade",
+                "Eu tô estudando na universidade",
+                "Eu estou a estudar na universidade",
+                "Na universidade eu estou estudando",
+                "Tô estudando na universidade",
                 "Sou aluna",
                 "Eu sou aluna",
                 "Sou aluno",
@@ -3050,6 +3185,13 @@
                 "Estudo",
                 "Eu estudo na universidade",
                 "Estudo na universidade",
+                "Eu estou estudando na universidade",
+                "Na universidade eu estudo",
+                "Estou estudando na universidade",
+                "Eu tô estudando na universidade",
+                "Eu estou a estudar na universidade",
+                "Na universidade eu estou estudando",
+                "Tô estudando na universidade",
                 "Sou aluna",
                 "Eu sou aluna",
                 "Sou aluno",
@@ -3366,10 +3508,8 @@
               "intent": "far",
               "acceptedVariants": [
                 "Não, moro longe",
-                "Eu não moro longe",
+                "Não eu moro longe",
                 "Não vivo longe",
-                "Eu não vivo longe",
-                "Não, eu moro longe",
                 "Não eu vivo longe",
                 "Moro longe",
                 "Eu moro longe",
@@ -3379,10 +3519,12 @@
                 "Não, minha casa é longe",
                 "Não a minha casa é longe",
                 "Não, moro muito longe",
-                "Eu não moro muito longe",
+                "Não eu moro muito longe",
                 "Não vivo muito longe",
-                "Eu não vivo muito longe",
-                "Não, fica longe"
+                "Não eu vivo muito longe",
+                "Não, fica longe",
+                "Não está longe",
+                "Não tá longe"
               ],
               "requiredConcepts": [
                 [
@@ -3418,10 +3560,8 @@
               "intent": "far",
               "acceptedVariants": [
                 "Não, moro longe",
-                "Eu não moro longe",
+                "Não eu moro longe",
                 "Não vivo longe",
-                "Eu não vivo longe",
-                "Não, eu moro longe",
                 "Não eu vivo longe",
                 "Moro longe",
                 "Eu moro longe",
@@ -3431,10 +3571,12 @@
                 "Não, minha casa é longe",
                 "Não a minha casa é longe",
                 "Não, moro muito longe",
-                "Eu não moro muito longe",
+                "Não eu moro muito longe",
                 "Não vivo muito longe",
-                "Eu não vivo muito longe",
-                "Não, fica longe"
+                "Não eu vivo muito longe",
+                "Não, fica longe",
+                "Não está longe",
+                "Não tá longe"
               ],
               "requiredConcepts": [
                 [
@@ -3510,6 +3652,9 @@
               "intent": "no",
               "acceptedVariants": [
                 "Desculpe, no domingo não posso",
+                "Me desculpe no domingo não posso",
+                "Desculpa no domingo não posso",
+                "Me desculpa no domingo não posso",
                 "Não posso no domingo",
                 "Eu não posso no domingo",
                 "No domingo não posso",
@@ -3517,6 +3662,8 @@
                 "Domingo não posso",
                 "Eu domingo não posso",
                 "Não, no domingo eu trabalho",
+                "Não eu trabalho no domingo",
+                "Não trabalho no domingo",
                 "Não posso",
                 "Eu não posso",
                 "No domingo não dá",
@@ -3558,6 +3705,9 @@
               "intent": "no",
               "acceptedVariants": [
                 "Desculpe, no domingo não posso",
+                "Me desculpe no domingo não posso",
+                "Desculpa no domingo não posso",
+                "Me desculpa no domingo não posso",
                 "Não posso no domingo",
                 "Eu não posso no domingo",
                 "No domingo não posso",
@@ -3565,6 +3715,8 @@
                 "Domingo não posso",
                 "Eu domingo não posso",
                 "Não, no domingo eu trabalho",
+                "Não eu trabalho no domingo",
+                "Não trabalho no domingo",
                 "Não posso",
                 "Eu não posso",
                 "No domingo não dá",
@@ -3737,13 +3889,27 @@
               "acceptedVariants": [
                 "Às nove da manhã",
                 "Da manhã às nove",
+                "Às 9 da manhã",
+                "Da manhã às 9",
+                "Da manhã às nove horas",
+                "Às nove horas da manhã",
+                "Da manhã às 9 horas",
+                "Às 9 horas da manhã",
                 "Às nove",
                 "Às nove horas",
-                "Às nove horas da manhã",
-                "Da manhã às nove horas",
+                "Às 9 horas",
                 "Pode ser às nove",
                 "Às nove pode ser",
-                "Vamos às nove da manhã"
+                "Pode ser às 9",
+                "Pode ser às nove horas",
+                "Às 9 pode ser",
+                "Às nove horas pode ser",
+                "Pode ser às 9 horas",
+                "Às 9 horas pode ser",
+                "Vamos às nove da manhã",
+                "Vamos às 9 da manhã",
+                "Vamos para as 9 da manhã",
+                "Vamos pras 9 da manhã"
               ],
               "requiredConcepts": [
                 [
@@ -3751,7 +3917,9 @@
                 ]
               ],
               "refusedConcepts": [
-                "não às nove"
+                "não às nove",
+                "da noite",
+                "da tarde"
               ],
               "next": "t_ok"
             }
@@ -3779,13 +3947,27 @@
               "acceptedVariants": [
                 "Às nove da manhã",
                 "Da manhã às nove",
+                "Às 9 da manhã",
+                "Da manhã às 9",
+                "Da manhã às nove horas",
+                "Às nove horas da manhã",
+                "Da manhã às 9 horas",
+                "Às 9 horas da manhã",
                 "Às nove",
                 "Às nove horas",
-                "Às nove horas da manhã",
-                "Da manhã às nove horas",
+                "Às 9 horas",
                 "Pode ser às nove",
                 "Às nove pode ser",
-                "Vamos às nove da manhã"
+                "Pode ser às 9",
+                "Pode ser às nove horas",
+                "Às 9 pode ser",
+                "Às nove horas pode ser",
+                "Pode ser às 9 horas",
+                "Às 9 horas pode ser",
+                "Vamos às nove da manhã",
+                "Vamos às 9 da manhã",
+                "Vamos para as 9 da manhã",
+                "Vamos pras 9 da manhã"
               ],
               "requiredConcepts": [
                 [
@@ -3793,7 +3975,9 @@
                 ]
               ],
               "refusedConcepts": [
-                "não às nove"
+                "não às nove",
+                "da noite",
+                "da tarde"
               ],
               "next": "t_ok"
             }
@@ -3861,26 +4045,41 @@
               "acceptedVariants": [
                 "Eu quero uma camiseta",
                 "Quero uma camiseta",
+                "Eu quero uma t-shirt",
+                "Quero uma t-shirt",
                 "Quero uma camiseta, por favor",
                 "Eu quero uma camiseta por favor",
                 "Por favor quero uma camiseta",
+                "Quero uma t-shirt por favor",
                 "Por favor eu quero uma camiseta",
+                "Eu quero uma t-shirt por favor",
+                "Por favor quero uma t-shirt",
+                "Por favor eu quero uma t-shirt",
                 "Eu gostaria de uma camiseta",
                 "Eu gostaria duma camiseta",
+                "Eu gostaria de uma t-shirt",
+                "Eu gostaria duma t-shirt",
                 "Eu procuro uma camiseta",
                 "Procuro uma camiseta",
+                "Eu procuro uma t-shirt",
+                "Procuro uma t-shirt",
                 "Estou procurando uma camiseta",
                 "Eu estou procurando uma camiseta",
                 "Tô procurando uma camiseta",
                 "Estou a procurar uma camiseta",
+                "Estou procurando uma t-shirt",
                 "Eu tô procurando uma camiseta",
                 "Eu estou a procurar uma camiseta",
-                "Tô a procurar uma camiseta",
-                "Eu tô a procurar uma camiseta",
+                "Eu estou procurando uma t-shirt",
+                "Tô procurando uma t-shirt",
                 "Eu quero comprar uma camiseta",
                 "Quero comprar uma camiseta",
+                "Eu quero comprar uma t-shirt",
+                "Quero comprar uma t-shirt",
                 "Uma camiseta, por favor",
-                "Por favor uma camiseta"
+                "Por favor uma camiseta",
+                "Uma t-shirt por favor",
+                "Por favor uma t-shirt"
               ],
               "requiredConcepts": [
                 [
@@ -3917,26 +4116,41 @@
               "acceptedVariants": [
                 "Eu quero uma camiseta",
                 "Quero uma camiseta",
+                "Eu quero uma t-shirt",
+                "Quero uma t-shirt",
                 "Quero uma camiseta, por favor",
                 "Eu quero uma camiseta por favor",
                 "Por favor quero uma camiseta",
+                "Quero uma t-shirt por favor",
                 "Por favor eu quero uma camiseta",
+                "Eu quero uma t-shirt por favor",
+                "Por favor quero uma t-shirt",
+                "Por favor eu quero uma t-shirt",
                 "Eu gostaria de uma camiseta",
                 "Eu gostaria duma camiseta",
+                "Eu gostaria de uma t-shirt",
+                "Eu gostaria duma t-shirt",
                 "Eu procuro uma camiseta",
                 "Procuro uma camiseta",
+                "Eu procuro uma t-shirt",
+                "Procuro uma t-shirt",
                 "Estou procurando uma camiseta",
                 "Eu estou procurando uma camiseta",
                 "Tô procurando uma camiseta",
                 "Estou a procurar uma camiseta",
+                "Estou procurando uma t-shirt",
                 "Eu tô procurando uma camiseta",
                 "Eu estou a procurar uma camiseta",
-                "Tô a procurar uma camiseta",
-                "Eu tô a procurar uma camiseta",
+                "Eu estou procurando uma t-shirt",
+                "Tô procurando uma t-shirt",
                 "Eu quero comprar uma camiseta",
                 "Quero comprar uma camiseta",
+                "Eu quero comprar uma t-shirt",
+                "Quero comprar uma t-shirt",
                 "Uma camiseta, por favor",
-                "Por favor uma camiseta"
+                "Por favor uma camiseta",
+                "Uma t-shirt por favor",
+                "Por favor uma t-shirt"
               ],
               "requiredConcepts": [
                 [
@@ -4946,16 +5160,23 @@
                 "Eu trabalho num hospital",
                 "Trabalho num hospital",
                 "Eu trabalho em um hospital",
+                "Num hospital eu trabalho",
                 "Trabalho em um hospital",
+                "Em um hospital eu trabalho",
                 "Trabalho no hospital",
                 "Eu trabalho no hospital",
+                "No hospital eu trabalho",
                 "No hospital",
                 "Num hospital",
                 "Em um hospital",
                 "Sou médico no hospital",
                 "Eu sou médico no hospital",
                 "Sou médica no hospital",
-                "Eu sou médica no hospital"
+                "No hospital sou médico",
+                "Eu sou médica no hospital",
+                "No hospital eu sou médico",
+                "No hospital sou médica",
+                "No hospital eu sou médica"
               ],
               "requiredConcepts": [
                 [
@@ -4992,16 +5213,23 @@
                 "Eu trabalho num hospital",
                 "Trabalho num hospital",
                 "Eu trabalho em um hospital",
+                "Num hospital eu trabalho",
                 "Trabalho em um hospital",
+                "Em um hospital eu trabalho",
                 "Trabalho no hospital",
                 "Eu trabalho no hospital",
+                "No hospital eu trabalho",
                 "No hospital",
                 "Num hospital",
                 "Em um hospital",
                 "Sou médico no hospital",
                 "Eu sou médico no hospital",
                 "Sou médica no hospital",
-                "Eu sou médica no hospital"
+                "No hospital sou médico",
+                "Eu sou médica no hospital",
+                "No hospital eu sou médico",
+                "No hospital sou médica",
+                "No hospital eu sou médica"
               ],
               "requiredConcepts": [
                 [
@@ -5347,6 +5575,13 @@
                 "Eu gosto de ler livros",
                 "Eu leio um livro",
                 "Leio um livro",
+                "Eu estou lendo um livro",
+                "Estou lendo um livro",
+                "Eu tô lendo um livro",
+                "Eu estou a ler um livro",
+                "Tô lendo um livro",
+                "Estou a ler um livro",
+                "Eu tô a ler um livro",
                 "Ler"
               ],
               "requiredConcepts": [
@@ -5397,6 +5632,13 @@
                 "Eu gosto de ler livros",
                 "Eu leio um livro",
                 "Leio um livro",
+                "Eu estou lendo um livro",
+                "Estou lendo um livro",
+                "Eu tô lendo um livro",
+                "Eu estou a ler um livro",
+                "Tô lendo um livro",
+                "Estou a ler um livro",
+                "Eu tô a ler um livro",
                 "Ler"
               ],
               "requiredConcepts": [

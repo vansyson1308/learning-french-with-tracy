@@ -25,7 +25,7 @@ ROWS = [
            ["Obrigada", "Muito obrigado", "Muito obrigada", "Obrigado, senhor", "Obrigada, senhora", "Obrigado, senhora", "Obrigada, senhor", "Obrigado, bom dia", "Obrigada, bom dia", "Valeu"]),
     speech("k_rep_repetir", F, FORM, R, None, "Pode repetir, por favor?"),
     speech("k_repeat", F, FORM, S, ("Bạn nghe không kịp. Hãy nhờ người ta nói lại.", "You did not catch it. Ask them to say it again."), "Pode repetir, por favor?",
-           ["Pode repetir", "Você pode repetir", "Você pode repetir, por favor", "Repita, por favor", "Por favor, repita", "Pode falar de novo, por favor", "Pode falar mais devagar, por favor", "Mais devagar, por favor", "O senhor pode repetir, por favor", "A senhora pode repetir, por favor"],
+           ["Pode repetir", "Você pode repetir", "Repete, por favor", "Repete para mim, por favor", "Você pode repetir, por favor", "Repita, por favor", "Por favor, repita", "Pode falar de novo, por favor", "Pode falar mais devagar, por favor", "Mais devagar, por favor", "O senhor pode repetir, por favor", "A senhora pode repetir, por favor"],
            concepts=[["pode repetir", "pode dizer de novo", "pode falar de novo", "repita"]]),
     speech("k_understand", F, FORM, S, ("Có người nói quá nhanh. Hãy xin lỗi và nói bạn không hiểu.", "Somebody speaks too fast. Apologise and say you do not understand."), "Desculpe, não entendo.",
            ["Não entendo", "Desculpe, não entendi", "Não entendi", "Desculpe, eu não entendo", "Desculpe, eu não entendi", "Desculpa, não entendi", "Não estou entendendo", "Desculpe, não estou entendendo", "Desculpe, não compreendo"]),
@@ -70,7 +70,7 @@ ROWS = [
     speech("n_flat", DE, DESC, I, ("Hãy tả căn hộ của bạn: hai phòng ngủ và một nhà bếp.", "Describe your flat: two bedrooms and a kitchen."), "Meu apartamento tem dois quartos e uma cozinha.", ["O apartamento tem dois quartos e uma cozinha", "O meu apartamento tem dois quartos e uma cozinha", "Tem dois quartos e uma cozinha", "Tem dois quartos e cozinha", "Moro num apartamento com dois quartos e uma cozinha"],
            [("Căn hộ", "Flat", "2 phòng ngủ, 1 nhà bếp")], concepts=[["dois quartos"], ["cozinha"]]),
     speech("n_room", DE, DESC, S, ("Bạn vừa xem phòng khách sạn. Hãy nói phòng sạch nhưng rất nhỏ.", "You have just seen the hotel room. Say it is clean but very small."), "O quarto é limpo, mas é muito pequeno.",
-           ["O quarto está limpo, mas é muito pequeno", "O quarto é limpo, mas muito pequeno", "O quarto é muito pequeno, mas está limpo", "O quarto é muito pequeno, mas é limpo", "É limpo, mas é muito pequeno", "Está limpo, mas é muito pequeno", "O quarto está limpo, mas muito pequeno"],
+           ["O quarto está limpo, mas é muito pequeno", "O quarto é limpo, mas muito pequeno", "É limpo, mas é muito pequeno", "É limpo, mas muito pequeno", "Está limpo, mas é muito pequeno", "O quarto é muito pequeno, mas está limpo", "O quarto é muito pequeno, mas é limpo", "É limpo, mas é muito pequeno", "Está limpo, mas é muito pequeno", "O quarto está limpo, mas muito pequeno"],
            concepts=[["quarto", "ele"], ["limpo"], ["mas", "só que"], ["muito pequeno", "pequeno demais", "bem pequeno"]]),
 ]
 put("speech", [r for r, _ in ROWS])

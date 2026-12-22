@@ -4,6 +4,7 @@ they do not. It reads content/pt/_drafts/lessons/OUTPUT.jsonl and the layers, no
   taught   one lesson has the lexeme in its teach list, and that lesson shows its form with its Vietnamese meaning (a match
            pair, a choose-the-meaning item) before the end of the lesson;
   typed    an answer the learner types holds only words an exercise before it showed, or the lesson itself teaches;
+  options  a wrong option is not another fair rendering of the right one, as the rules of pt_text know them;
   met      the exercises of the course that hold the lexeme in the prompt, the key, a match, or the text or clip they are
            about. Wrong options and spare tiles do not count. At least two.
 usage: python3 -I pt-lessons-check.py <repo root>"""
@@ -52,6 +53,19 @@ for s in A1:
         problems.append(f"{s}: met {met[s]} time(s)")
 problems += [f"{s}: taught in {l}, not in the A1 syllabus" for s, l in taught.items() if s not in A1]
 cards = {x["concept"] for r in lessons for x in r.get("flow", ()) if "concept" in x}
+# A wrong option must be wrong: not another fair rendering of the right one (order, pronoun, em um/num, tu/você).
+# A pair that differs by an accent only (avó / avô) is what its exercise asks about.
+# pt_lesson_lib refuses the words of Portugal among the options.
+for e in (e for r in lessons for e in r["exercises"]):
+    if e["type"] == "fillBlank":
+        fill, vi = (lambda o, e=e: e["sentence"].replace("___", o)), e["translation"]
+    elif e["type"] == "select" and e["mode"] == "nativeToTarget":
+        fill, vi = (lambda o: o["text"]), e["prompt"]
+    else:
+        continue
+    right, opts = fill(e["options"][e["correct"]]), e["options"]
+    fair = {pt_text.fold(x) for x in [right] + pt_text.variants(vi, right, IX)}
+    problems += [f"{e['id']}: the wrong option {o!r} is right too" for i, o in enumerate(opts) if i != e["correct"] and pt_text.fold(fill(o)) in fair - {pt_text.fold(right)}]
 types = Counter(e["type"] for r in lessons for e in r["exercises"])
 low = Counter(min(met[s], 6) for s in A1)
 print(f"{len(lessons)} lessons, {sum(types.values())} exercises, {len(cards)} concept cards shown; A1 syllabus {len(A1)} lexemes: {sum(s in taught for s in A1)} taught, {sum(met[s] >= 2 for s in A1)} met at least twice "

@@ -21,7 +21,7 @@ SP k_pass
 SP k_sorry
 s Bạn muốn xin phép vào phòng. | Com licença, posso entrar? | Obrigado, posso entrar?; De nada, posso entrar?; Até logo, posso entrar?
 f Não [esqueça] o passaporte. | Đừng quên hộ chiếu. | lembre, leve, traga
-f Você [traz] a sobremesa? | Bạn mang món tráng miệng đến chứ? | leva, perde, usa
+f Você [traz] a sobremesa? | Bạn mang món tráng miệng đến chứ? | vende, perde, usa
 w Eu levo as crianças à escola. | Tôi đưa bọn trẻ đến trường. | trago na
 y Eu uso um relógio. | Tôi đeo một chiếc đồng hồ. | Eu uso relógio.; Eu tenho um relógio.
 """)
@@ -55,7 +55,7 @@ s Bạn muốn biết một người từ đâu đến. | De onde você é? | Co
 f Eu [me] chamo Hoa. | Tôi tên là Hoa. | te, meu, se
 w O Vietnã fica na Ásia. | Việt Nam nằm ở châu Á. | está em
 c brazil-portugal
-y O Brasil é um país grande. | Brazil là một đất nước lớn.
+y O Brasil é um país grande. | Brazil là một đất nước lớn. | O Brasil é um grande país.
 """)
 lesson("ul-l1", "tenho-vinte-anos vietnamita brasileiro portugues apartamento bairro predio casado solteiro sozinho", """
 SP l_rep_live
@@ -65,7 +65,7 @@ f Eu [tenho] vinte anos. | Tôi hai mươi tuổi. | sou, estou, faço
 f A comida [vietnamita] é ótima. | Món ăn Việt Nam rất tuyệt. | brasileira, portuguesa, vietnamitas
 f Ele [mora] sozinho. | Anh ấy sống một mình. | moro, moram, moramos
 w O prédio tem dez andares. | Toà nhà có mười tầng. | está doze
-y Meu bairro tem uma escola. | Khu phố của tôi có một trường học. | No meu bairro tem uma escola.; No meu bairro há uma escola.
+y Meu bairro tem uma escola. | Khu phố của tôi có một trường học. | No meu bairro tem uma escola.; No meu bairro há uma escola.; Tem uma escola no meu bairro.
 """)
 lesson("ul-l2", "trabalho empresa medico medica advogado engenheiro enfermeira cozinheiro jogar tocar violao", """
 SP l_speak
@@ -158,7 +158,7 @@ f O chão está [sujo]. | Sàn nhà bẩn. | suja, limpo, cheio
 f O ônibus está [cheio]. | Xe buýt đông khách. | vazio, cheia, limpo
 f Este é o [melhor] restaurante. | Đây là nhà hàng tốt nhất. | bom, pior, ótimo
 w Ela tem cabelo comprido. | Cô ấy có mái tóc dài. | curto é
-y A geladeira está vazia. | Tủ lạnh trống không.
+y A geladeira está vazia. | Tủ lạnh trống không. | O frigorífico está vazio.
 x @claro | Tôi thích màu tối hơn.; Tôi thích áo sáng màu hơn.; Tôi không thích màu sáng.
 """)
 finish("s4")

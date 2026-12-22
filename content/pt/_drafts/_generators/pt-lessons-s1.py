@@ -179,7 +179,7 @@ c contractions
 f A chave está [na] recepção. | Chìa khóa ở quầy lễ tân. | no, em, do
 f O hotel fica [no] centro. | Khách sạn ở trung tâm. | na, da, em
 w Tenho uma reserva para hoje. | Tôi có đặt phòng cho hôm nay. | um reservas
-y Tenho uma reserva no hotel. | Tôi có đặt chỗ ở khách sạn. | Tenho reserva no hotel.; Eu fiz uma reserva no hotel.
+y Tenho uma reserva no hotel. | Tôi có đặt chỗ ở khách sạn. | Tenho reserva no hotel.; Eu fiz uma reserva no hotel.; Tenho uma reserva em um hotel.
 x @mapa | Bản đồ thành phố đắt lắm.; Tôi mua bản đồ thành phố.; Hướng dẫn viên miễn phí.
 f O [guia] fala inglês. | Hướng dẫn viên nói tiếng Anh. | mapa, hotel, reserva
 f O [turista] tira muitas fotos. | Khách du lịch chụp nhiều ảnh. | mapa, hotel, sinal

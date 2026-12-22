@@ -1,0 +1,257 @@
+{"id": "pt.scenario.aula/l0", "say": "eu sou o minh", "expect": "name"}
+{"id": "pt.scenario.aula/l0", "say": "me chamo minh", "expect": "name"}
+{"id": "pt.scenario.aula/l0", "say": "meu nome é minh", "expect": "name"}
+{"id": "pt.scenario.aula/l0", "say": "eu sou a lan", "expect": "no match"}
+{"id": "pt.scenario.aula/l0", "say": "sou do vietnã", "expect": "no match"}
+{"id": "pt.scenario.aula/l1", "say": "sou do vietnã", "expect": "from"}
+{"id": "pt.scenario.aula/l1", "say": "eu sou vietnamita", "expect": "from"}
+{"id": "pt.scenario.aula/l1", "say": "eu venho do vietnã", "expect": "from"}
+{"id": "pt.scenario.aula/l1", "say": "sou do brasil", "expect": "no match"}
+{"id": "pt.scenario.aula/l1", "say": "não sou do vietnã", "expect": "no match"}
+{"id": "pt.scenario.aula/l2", "say": "porque eu trabalho no brasil", "expect": "why"}
+{"id": "pt.scenario.aula/l2", "say": "porque trabalho aqui", "expect": "why"}
+{"id": "pt.scenario.aula/l2", "say": "trabalho no brasil", "expect": "why"}
+{"id": "pt.scenario.aula/l2", "say": "porque eu não trabalho no brasil", "expect": "no match"}
+{"id": "pt.scenario.aula/l2", "say": "porque eu moro no brasil", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l0", "say": "sim eu moro no segundo andar", "expect": "floor"}
+{"id": "pt.scenario.vizinha/l0", "say": "moro no segundo andar", "expect": "floor"}
+{"id": "pt.scenario.vizinha/l0", "say": "no segundo andar", "expect": "floor"}
+{"id": "pt.scenario.vizinha/l0", "say": "moro no primeiro andar", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l0", "say": "não moro no segundo andar", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l1", "say": "com a minha família", "expect": "family"}
+{"id": "pt.scenario.vizinha/l1", "say": "eu moro com minha família", "expect": "family"}
+{"id": "pt.scenario.vizinha/l1", "say": "moro com a família", "expect": "family"}
+{"id": "pt.scenario.vizinha/l1", "say": "moro sozinho", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l1", "say": "não moro com minha família", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l2", "say": "sim obrigada", "expect": "accept"}
+{"id": "pt.scenario.vizinha/l2", "say": "quero sim muito obrigado", "expect": "accept"}
+{"id": "pt.scenario.vizinha/l2", "say": "claro obrigado", "expect": "accept"}
+{"id": "pt.scenario.vizinha/l2", "say": "eu quero obrigada", "expect": "accept"}
+{"id": "pt.scenario.vizinha/l2", "say": "não obrigado", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l2", "say": "não quero obrigado", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l2", "say": "sim", "expect": "no match"}
+{"id": "pt.scenario.restaurante/l0", "say": "uma feijoada por favor", "expect": "food"}
+{"id": "pt.scenario.restaurante/l0", "say": "eu queria uma feijoada", "expect": "food"}
+{"id": "pt.scenario.restaurante/l0", "say": "vou querer a feijoada", "expect": "food"}
+{"id": "pt.scenario.restaurante/l0", "say": "uma pizza por favor", "expect": "no match"}
+{"id": "pt.scenario.restaurante/l0", "say": "não quero feijoada", "expect": "no match"}
+{"id": "pt.scenario.restaurante/l1", "say": "um suco de limão por favor", "expect": "drink"}
+{"id": "pt.scenario.restaurante/l1", "say": "quero uma limonada", "expect": "drink"}
+{"id": "pt.scenario.restaurante/l1", "say": "um sumo de limão por favor", "expect": "drink"}
+{"id": "pt.scenario.restaurante/l1", "say": "um suco de laranja por favor", "expect": "no match"}
+{"id": "pt.scenario.restaurante/l1", "say": "não quero suco de limão", "expect": "no match"}
+{"id": "pt.scenario.restaurante/l2", "say": "não obrigado a conta por favor", "expect": "bill"}
+{"id": "pt.scenario.restaurante/l2", "say": "não obrigada queria a conta por favor", "expect": "bill"}
+{"id": "pt.scenario.restaurante/l2", "say": "não só a conta por favor", "expect": "bill"}
+{"id": "pt.scenario.restaurante/l2", "say": "sim obrigado", "expect": "no match"}
+{"id": "pt.scenario.restaurante/l2", "say": "não obrigado", "expect": "no match"}
+{"id": "pt.scenario.feira/l0", "say": "um quilo de tomate por favor", "expect": "tomato"}
+{"id": "pt.scenario.feira/l0", "say": "eu quero um quilo de tomates", "expect": "tomato"}
+{"id": "pt.scenario.feira/l0", "say": "queria um quilo de tomate", "expect": "tomato"}
+{"id": "pt.scenario.feira/l0", "say": "dois quilos de tomate", "expect": "no match"}
+{"id": "pt.scenario.feira/l0", "say": "um quilo de batata", "expect": "no match"}
+{"id": "pt.scenario.feira/l1", "say": "não obrigado quanto custa", "expect": "price"}
+{"id": "pt.scenario.feira/l1", "say": "não obrigada quanto é", "expect": "price"}
+{"id": "pt.scenario.feira/l1", "say": "não quanto custa", "expect": "price"}
+{"id": "pt.scenario.feira/l1", "say": "sim quanto custa", "expect": "no match"}
+{"id": "pt.scenario.feira/l1", "say": "não obrigado", "expect": "no match"}
+{"id": "pt.scenario.feira/l2", "say": "não obrigado tenho uma mochila", "expect": "bag"}
+{"id": "pt.scenario.feira/l2", "say": "não eu tenho uma mochila", "expect": "bag"}
+{"id": "pt.scenario.feira/l2", "say": "sim por favor", "expect": "no match"}
+{"id": "pt.scenario.feira/l2", "say": "quero uma sacola", "expect": "no match"}
+{"id": "pt.scenario.farmacia_onde/l0", "say": "onde fica a farmácia", "expect": "where"}
+{"id": "pt.scenario.farmacia_onde/l0", "say": "onde tem uma farmácia", "expect": "where"}
+{"id": "pt.scenario.farmacia_onde/l0", "say": "por favor onde é a farmácia", "expect": "where"}
+{"id": "pt.scenario.farmacia_onde/l0", "say": "tem uma farmácia aqui perto", "expect": "where"}
+{"id": "pt.scenario.farmacia_onde/l0", "say": "onde fica o banco", "expect": "no match"}
+{"id": "pt.scenario.farmacia_onde/l0", "say": "a farmácia", "expect": "no match"}
+{"id": "pt.scenario.farmacia_onde/l1", "say": "é longe", "expect": "far"}
+{"id": "pt.scenario.farmacia_onde/l1", "say": "fica longe daqui", "expect": "far"}
+{"id": "pt.scenario.farmacia_onde/l1", "say": "é perto", "expect": "far"}
+{"id": "pt.scenario.farmacia_onde/l1", "say": "onde é", "expect": "no match"}
+{"id": "pt.scenario.farmacia_onde/l1", "say": "quanto custa", "expect": "no match"}
+{"id": "pt.scenario.farmacia_onde/l2", "say": "obrigada tchau", "expect": "thanks"}
+{"id": "pt.scenario.farmacia_onde/l2", "say": "muito obrigado tchau", "expect": "thanks"}
+{"id": "pt.scenario.farmacia_onde/l2", "say": "obrigado até logo", "expect": "thanks"}
+{"id": "pt.scenario.farmacia_onde/l2", "say": "bom dia", "expect": "no match"}
+{"id": "pt.scenario.farmacia_remedio/l0", "say": "estou com dor de cabeça", "expect": "headache"}
+{"id": "pt.scenario.farmacia_remedio/l0", "say": "tenho dor de cabeça", "expect": "headache"}
+{"id": "pt.scenario.farmacia_remedio/l0", "say": "minha cabeça dói", "expect": "headache"}
+{"id": "pt.scenario.farmacia_remedio/l0", "say": "me dói a cabeça", "expect": "headache"}
+{"id": "pt.scenario.farmacia_remedio/l0", "say": "estou com dor de barriga", "expect": "no match"}
+{"id": "pt.scenario.farmacia_remedio/l0", "say": "não estou com dor de cabeça", "expect": "no match"}
+{"id": "pt.scenario.farmacia_remedio/l1", "say": "não não tenho febre", "expect": "no_fever"}
+{"id": "pt.scenario.farmacia_remedio/l1", "say": "não tenho febre", "expect": "no_fever"}
+{"id": "pt.scenario.farmacia_remedio/l1", "say": "não estou com febre", "expect": "no_fever"}
+{"id": "pt.scenario.farmacia_remedio/l1", "say": "sim tenho febre", "expect": "no match"}
+{"id": "pt.scenario.farmacia_remedio/l1", "say": "estou com febre", "expect": "no match"}
+{"id": "pt.scenario.farmacia_remedio/l2", "say": "posso pagar com cartão", "expect": "card"}
+{"id": "pt.scenario.farmacia_remedio/l2", "say": "vocês aceitam cartão", "expect": "card"}
+{"id": "pt.scenario.farmacia_remedio/l2", "say": "pode ser com cartão", "expect": "card"}
+{"id": "pt.scenario.farmacia_remedio/l2", "say": "posso pagar com dinheiro", "expect": "no match"}
+{"id": "pt.scenario.farmacia_remedio/l2", "say": "não tenho cartão", "expect": "no match"}
+{"id": "pt.scenario.sabado/l0", "say": "sim estou livre", "expect": "free"}
+{"id": "pt.scenario.sabado/l0", "say": "estou livre sim", "expect": "free"}
+{"id": "pt.scenario.sabado/l0", "say": "sim tenho tempo", "expect": "free"}
+{"id": "pt.scenario.sabado/l0", "say": "não estou livre", "expect": "no match"}
+{"id": "pt.scenario.sabado/l0", "say": "não tenho tempo", "expect": "no match"}
+{"id": "pt.scenario.sabado/l1", "say": "vamos ao cinema", "expect": "cinema"}
+{"id": "pt.scenario.sabado/l1", "say": "ao cinema", "expect": "cinema"}
+{"id": "pt.scenario.sabado/l1", "say": "prefiro o cinema", "expect": "cinema"}
+{"id": "pt.scenario.sabado/l1", "say": "vamos à praia", "expect": "no match"}
+{"id": "pt.scenario.sabado/l1", "say": "não quero ir ao cinema", "expect": "no match"}
+{"id": "pt.scenario.sabado/l2", "say": "às sete da noite", "expect": "time"}
+{"id": "pt.scenario.sabado/l2", "say": "às 7 da noite", "expect": "time"}
+{"id": "pt.scenario.sabado/l2", "say": "pode ser às sete", "expect": "time"}
+{"id": "pt.scenario.sabado/l2", "say": "às dezenove horas", "expect": "time"}
+{"id": "pt.scenario.sabado/l2", "say": "às seis da noite", "expect": "no match"}
+{"id": "pt.scenario.sabado/l2", "say": "às oito", "expect": "no match"}
+{"id": "pt.scenario.trabalho_doente/l0", "say": "bom dia aqui é a lan", "expect": "who"}
+{"id": "pt.scenario.trabalho_doente/l0", "say": "oi é a lan", "expect": "who"}
+{"id": "pt.scenario.trabalho_doente/l0", "say": "bom dia eu sou a lan", "expect": "who"}
+{"id": "pt.scenario.trabalho_doente/l0", "say": "bom dia aqui é a hoa", "expect": "no match"}
+{"id": "pt.scenario.trabalho_doente/l1", "say": "não estou com febre e doente", "expect": "ill"}
+{"id": "pt.scenario.trabalho_doente/l1", "say": "não eu estou doente", "expect": "ill"}
+{"id": "pt.scenario.trabalho_doente/l1", "say": "eu estou doente", "expect": "ill"}
+{"id": "pt.scenario.trabalho_doente/l1", "say": "não estou bem estou doente", "expect": "ill"}
+{"id": "pt.scenario.trabalho_doente/l1", "say": "eu não estou doente", "expect": "no match"}
+{"id": "pt.scenario.trabalho_doente/l1", "say": "estou bem", "expect": "no match"}
+{"id": "pt.scenario.trabalho_doente/l2", "say": "hoje não posso trabalhar", "expect": "absent"}
+{"id": "pt.scenario.trabalho_doente/l2", "say": "não hoje eu não vou trabalhar", "expect": "absent"}
+{"id": "pt.scenario.trabalho_doente/l2", "say": "não posso ir ao trabalho hoje", "expect": "absent"}
+{"id": "pt.scenario.trabalho_doente/l2", "say": "hoje posso trabalhar", "expect": "no match"}
+{"id": "pt.scenario.trabalho_doente/l2", "say": "sim posso", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l0", "say": "me chamo lan", "expect": "name"}
+{"id": "pt.scenario.cp_festa/l0", "say": "eu sou a lan", "expect": "name"}
+{"id": "pt.scenario.cp_festa/l0", "say": "meu nome é lan", "expect": "name"}
+{"id": "pt.scenario.cp_festa/l0", "say": "meu nome é hoa", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l1", "say": "sou estudante", "expect": "job"}
+{"id": "pt.scenario.cp_festa/l1", "say": "eu estudo na universidade", "expect": "job"}
+{"id": "pt.scenario.cp_festa/l1", "say": "eu sou uma estudante", "expect": "job"}
+{"id": "pt.scenario.cp_festa/l1", "say": "sou médico", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l1", "say": "não sou estudante", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l1", "say": "eu trabalho", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l2", "say": "sim por favor", "expect": "drink"}
+{"id": "pt.scenario.cp_festa/l2", "say": "quero sim obrigada", "expect": "drink"}
+{"id": "pt.scenario.cp_festa/l2", "say": "claro muito obrigado", "expect": "drink"}
+{"id": "pt.scenario.cp_festa/l2", "say": "não obrigado", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l2", "say": "obrigado não quero", "expect": "no match"}
+{"id": "pt.scenario.cp_colega/l0", "say": "sou do vietnã", "expect": "from"}
+{"id": "pt.scenario.cp_colega/l0", "say": "eu sou vietnamita", "expect": "from"}
+{"id": "pt.scenario.cp_colega/l0", "say": "do vietnã", "expect": "from"}
+{"id": "pt.scenario.cp_colega/l0", "say": "sou do brasil", "expect": "no match"}
+{"id": "pt.scenario.cp_colega/l0", "say": "não sou do vietnã", "expect": "no match"}
+{"id": "pt.scenario.cp_colega/l1", "say": "não moro muito longe", "expect": "far"}
+{"id": "pt.scenario.cp_colega/l1", "say": "não eu moro longe", "expect": "far"}
+{"id": "pt.scenario.cp_colega/l1", "say": "não é longe", "expect": "far"}
+{"id": "pt.scenario.cp_colega/l1", "say": "moro longe", "expect": "far"}
+{"id": "pt.scenario.cp_colega/l1", "say": "sim moro perto", "expect": "no match"}
+{"id": "pt.scenario.cp_colega/l1", "say": "eu não moro longe", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l0", "say": "não posso no domingo", "expect": "no"}
+{"id": "pt.scenario.cp_sabado/l0", "say": "desculpa no domingo eu trabalho", "expect": "no"}
+{"id": "pt.scenario.cp_sabado/l0", "say": "domingo não dá", "expect": "no"}
+{"id": "pt.scenario.cp_sabado/l0", "say": "sim vamos", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l0", "say": "no domingo eu posso", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "sim posso", "expect": "yes"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "no sábado eu posso", "expect": "yes"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "sábado está bem", "expect": "yes"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "pode ser", "expect": "yes"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "não posso no sábado", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l1", "say": "no sábado não", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l2", "say": "às nove da manhã", "expect": "time"}
+{"id": "pt.scenario.cp_sabado/l2", "say": "pode ser às 9", "expect": "time"}
+{"id": "pt.scenario.cp_sabado/l2", "say": "às nove horas", "expect": "time"}
+{"id": "pt.scenario.cp_sabado/l2", "say": "às dez", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l2", "say": "às dezenove", "expect": "no match"}
+{"id": "pt.scenario.cp_sabado/l2", "say": "às nove da noite", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l0", "say": "quero comprar uma camiseta", "expect": "shirt"}
+{"id": "pt.scenario.cp_loja/l0", "say": "eu queria uma camiseta por favor", "expect": "shirt"}
+{"id": "pt.scenario.cp_loja/l0", "say": "estou procurando uma camiseta", "expect": "shirt"}
+{"id": "pt.scenario.cp_loja/l0", "say": "quero um sapato", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l0", "say": "não quero uma camiseta", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1", "say": "azul por favor", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "quero a azul", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "prefiro azul", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "preta por favor", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1", "say": "não quero azul", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l2", "say": "com cartão", "expect": "card"}
+{"id": "pt.scenario.cp_loja/l2", "say": "vou pagar com cartão", "expect": "card"}
+{"id": "pt.scenario.cp_loja/l2", "say": "posso pagar com cartão", "expect": "card"}
+{"id": "pt.scenario.cp_loja/l2", "say": "no cartão por favor", "expect": "card"}
+{"id": "pt.scenario.cp_loja/l2", "say": "com dinheiro", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l2", "say": "não vou pagar com cartão", "expect": "no match"}
+{"id": "pt.scenario.cp_hotel/l0", "say": "sim eu tenho uma reserva", "expect": "booking"}
+{"id": "pt.scenario.cp_hotel/l0", "say": "tenho sim", "expect": "booking"}
+{"id": "pt.scenario.cp_hotel/l0", "say": "sim", "expect": "booking"}
+{"id": "pt.scenario.cp_hotel/l0", "say": "não tenho reserva", "expect": "no match"}
+{"id": "pt.scenario.cp_hotel/l0", "say": "não", "expect": "no match"}
+{"id": "pt.scenario.cp_hotel/l0", "say": "não tenho uma reserva", "expect": "no match"}
+{"id": "pt.scenario.cp_hotel/l1", "say": "meu nome é minh", "expect": "name"}
+{"id": "pt.scenario.cp_hotel/l1", "say": "me chamo minh", "expect": "name"}
+{"id": "pt.scenario.cp_hotel/l1", "say": "minh", "expect": "name"}
+{"id": "pt.scenario.cp_hotel/l1", "say": "meu nome é lan", "expect": "no match"}
+{"id": "pt.scenario.cp_hotel/l2", "say": "a que horas é o café da manhã", "expect": "breakfast"}
+{"id": "pt.scenario.cp_hotel/l2", "say": "que horas começa o café da manhã", "expect": "breakfast"}
+{"id": "pt.scenario.cp_hotel/l2", "say": "quando é o café da manhã", "expect": "breakfast"}
+{"id": "pt.scenario.cp_hotel/l2", "say": "o café da manhã é a que horas", "expect": "breakfast"}
+{"id": "pt.scenario.cp_hotel/l2", "say": "a que horas é o pequeno almoço", "expect": "breakfast"}
+{"id": "pt.scenario.cp_hotel/l2", "say": "onde é o café da manhã", "expect": "no match"}
+{"id": "pt.scenario.cp_hotel/l2", "say": "a que horas é o jantar", "expect": "no match"}
+{"id": "pt.scenario.cp_estacao/l0", "say": "uma passagem para santos por favor", "expect": "ticket"}
+{"id": "pt.scenario.cp_estacao/l0", "say": "quero um bilhete para santos", "expect": "ticket"}
+{"id": "pt.scenario.cp_estacao/l0", "say": "para santos", "expect": "ticket"}
+{"id": "pt.scenario.cp_estacao/l0", "say": "eu queria uma passagem para santos", "expect": "ticket"}
+{"id": "pt.scenario.cp_estacao/l0", "say": "uma passagem para o rio", "expect": "no match"}
+{"id": "pt.scenario.cp_estacao/l0", "say": "não quero ir para santos", "expect": "no match"}
+{"id": "pt.scenario.cp_estacao/l1", "say": "ida e volta por favor", "expect": "return"}
+{"id": "pt.scenario.cp_estacao/l1", "say": "quero ida e volta", "expect": "return"}
+{"id": "pt.scenario.cp_estacao/l1", "say": "de ida e volta", "expect": "return"}
+{"id": "pt.scenario.cp_estacao/l1", "say": "só ida", "expect": "no match"}
+{"id": "pt.scenario.cp_estacao/l1", "say": "só ida por favor", "expect": "no match"}
+{"id": "pt.scenario.cp_estacao/l2", "say": "a que horas sai o trem", "expect": "time"}
+{"id": "pt.scenario.cp_estacao/l2", "say": "que horas parte o trem", "expect": "time"}
+{"id": "pt.scenario.cp_estacao/l2", "say": "quando sai o trem", "expect": "time"}
+{"id": "pt.scenario.cp_estacao/l2", "say": "o trem sai a que horas", "expect": "time"}
+{"id": "pt.scenario.cp_estacao/l2", "say": "onde fica o trem", "expect": "no match"}
+{"id": "pt.scenario.cp_estacao/l2", "say": "quanto custa", "expect": "no match"}
+{"id": "pt.scenario.cap_vizinho/l0", "say": "meu nome é minh", "expect": "name"}
+{"id": "pt.scenario.cap_vizinho/l0", "say": "sou o minh", "expect": "name"}
+{"id": "pt.scenario.cap_vizinho/l0", "say": "sou a lan", "expect": "no match"}
+{"id": "pt.scenario.cap_vizinho/l1", "say": "trabalho num hospital", "expect": "job"}
+{"id": "pt.scenario.cap_vizinho/l1", "say": "eu trabalho no hospital", "expect": "job"}
+{"id": "pt.scenario.cap_vizinho/l1", "say": "em um hospital", "expect": "job"}
+{"id": "pt.scenario.cap_vizinho/l1", "say": "trabalho num banco", "expect": "no match"}
+{"id": "pt.scenario.cap_vizinho/l1", "say": "não trabalho no hospital", "expect": "no match"}
+{"id": "pt.scenario.cap_telefone/l0", "say": "é a lan", "expect": "name"}
+{"id": "pt.scenario.cap_telefone/l0", "say": "oi aqui é a lan", "expect": "name"}
+{"id": "pt.scenario.cap_telefone/l0", "say": "eu sou a lan", "expect": "name"}
+{"id": "pt.scenario.cap_telefone/l0", "say": "é a hoa", "expect": "no match"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "sim tenho tempo", "expect": "free"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "tenho tempo sim", "expect": "free"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "sim estou livre", "expect": "free"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "amanhã estou livre", "expect": "free"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "não tenho tempo", "expect": "no match"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "amanhã não posso", "expect": "no match"}
+{"id": "pt.scenario.cap_parque/l0", "say": "gosto de ler", "expect": "hobby"}
+{"id": "pt.scenario.cap_parque/l0", "say": "eu leio livros", "expect": "hobby"}
+{"id": "pt.scenario.cap_parque/l0", "say": "eu gosto de ler livros", "expect": "hobby"}
+{"id": "pt.scenario.cap_parque/l0", "say": "gosto de nadar", "expect": "no match"}
+{"id": "pt.scenario.cap_parque/l0", "say": "não gosto de ler", "expect": "no match"}
+{"id": "pt.scenario.cap_parque/l1", "say": "sim claro", "expect": "yes"}
+{"id": "pt.scenario.cap_parque/l1", "say": "quero sim", "expect": "yes"}
+{"id": "pt.scenario.cap_parque/l1", "say": "vamos", "expect": "yes"}
+{"id": "pt.scenario.cap_parque/l1", "say": "aceito obrigado", "expect": "yes"}
+{"id": "pt.scenario.cap_parque/l1", "say": "não obrigado", "expect": "no match"}
+{"id": "pt.scenario.cap_parque/l1", "say": "não quero", "expect": "no match"}
+{"id": "pt.scenario.cap_aula/l0", "say": "tudo bem e você", "expect": "fine"}
+{"id": "pt.scenario.cap_aula/l0", "say": "estou bem e você", "expect": "fine"}
+{"id": "pt.scenario.cap_aula/l0", "say": "bem obrigado e você", "expect": "fine"}
+{"id": "pt.scenario.cap_aula/l0", "say": "tudo ótimo e com você", "expect": "fine"}
+{"id": "pt.scenario.cap_aula/l0", "say": "tudo bem", "expect": "no match"}
+{"id": "pt.scenario.cap_aula/l0", "say": "não estou bem e você", "expect": "no match"}
+{"id": "pt.scenario.cap_aula/l1", "say": "falo um pouco", "expect": "english"}
+{"id": "pt.scenario.cap_aula/l1", "say": "sim um pouco", "expect": "english"}
+{"id": "pt.scenario.cap_aula/l1", "say": "eu falo um pouco de inglês", "expect": "english"}
+{"id": "pt.scenario.cap_aula/l1", "say": "não falo inglês", "expect": "no match"}
+{"id": "pt.scenario.cap_aula/l1", "say": "falo muito bem", "expect": "no match"}
+{"id": "pt.scenario.cap_aula/l1", "say": "não", "expect": "no match"}

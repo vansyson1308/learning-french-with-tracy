@@ -8,7 +8,7 @@ from pt_lesson_lib import finish, lesson  # noqa: E402
 lesson("uo-l0", "idade sobrenome celular certo errado igual diferente", """
 w Meu nome é Lan. | Tên tôi là Lan. | sou chama
 WR o_name
-y Meu sobrenome é Nguyen. | Họ của tôi là Nguyen.
+y Meu sobrenome é Nguyen. | Họ của tôi là Nguyen. | Meu apelido é Nguyen.
 f Qual é a [idade] dela? | Cô ấy bao nhiêu tuổi? | nome, sobrenome, ano
 WR o_age
 f A resposta está [certa]. | Câu trả lời đúng. | certo, errada, igual
@@ -28,15 +28,15 @@ f Minha avó [cuida] das crianças. | Bà tôi chăm sóc bọn trẻ. | cuido, 
 f Você [parece] cansado. | Trông bạn mệt. | pareço, cuida, muda
 w Hoje é um dia especial. | Hôm nay là một ngày đặc biệt. | uma está
 y Eu mudo de casa em maio. | Tôi chuyển nhà vào tháng Năm. | Vou mudar de casa em maio.; Eu me mudo em maio.; Em maio eu mudo de casa.
-y Ele é um cantor famoso. | Anh ấy là ca sĩ nổi tiếng. | Ele é cantor famoso.
+y Ele é um cantor famoso. | Anh ấy là ca sĩ nổi tiếng. | Ele é cantor famoso.; Ele é um famoso cantor.; Ele é cantor famoso.
 """)
 lesson("uo-l3", "interessante dificil facil perigoso legal acontecer muita-gente tao bastante", """
 WR o_all
 f O que [aconteceu]? | Chuyện gì đã xảy ra? | acontecem, aconteci, acontecer
-f O Rio é [tão] bonito! | Rio đẹp quá! | bem, só, também
+f O Rio é [tão] bonito! | Rio đẹp quá! | mal, só, também
 w Tem muita gente na praia. | Trên bãi biển có nhiều người. | muito nas
 y O livro é interessante. | Quyển sách thú vị. | Este livro é interessante.
-y A prova é fácil. | Bài kiểm tra dễ.
+y A prova é fácil. | Bài kiểm tra dễ. | O teste é fácil.
 n tao: bastante dificil facil
 x @perigoso | Con đường này nguy hiểm vào buổi sáng.; Con đường này an toàn vào ban đêm.; Con đường này tối vào ban đêm.
 """)
@@ -48,7 +48,7 @@ f [Como] você vai ao trabalho? | Bạn đi làm bằng gì? | Quando, Mal, Assi
 w Ela anda depressa. | Cô ấy đi nhanh. | devagar é
 y Ele come devagar. | Anh ấy ăn chậm.
 f Ela [recebe] muitas mensagens. | Cô ấy nhận được nhiều tin nhắn. | recebo, guarda, recebem
-y Eu quero pão e queijo. | Tôi muốn bánh mì và phô mai.
+y Eu quero pão e queijo. | Tôi muốn bánh mì và phô mai. | Eu quero pão com queijo.
 """)
 lesson("up-l1", "mas porque ou se talvez so apenas que colocar procurar", """
 WR p_not
@@ -72,9 +72,9 @@ lesson("up-l3", "juntos ocupado pronto funcionar lhe mais-ou-menos dentro fora",
 WR p_scene
 f O almoço está [pronto]. | Bữa trưa đã xong. | pronta, ocupado, juntos
 f O elevador [funciona] hoje. | Hôm nay thang máy chạy được. | funcionam, funciono, fica
-w Vamos juntos à festa? | Chúng mình cùng đi dự tiệc nhé? | junto na
+w Vamos juntos à festa? | Chúng mình cùng đi dự tiệc nhé? | junto na | Vamos à festa juntos?
 s Bạn bận, không nói chuyện được. | Desculpe, estou ocupado. | Desculpe, estou pronto.; Desculpe, estou livre.; Desculpe, estou feliz.
-y A chave está dentro da bolsa. | Chìa khoá ở trong túi xách. | A chave está na bolsa.
+y A chave está dentro da bolsa. | Chìa khoá ở trong túi xách. | A chave está na bolsa.; A chave está na bolsa.; As chaves estão na bolsa.; As chaves estão dentro da bolsa.
 f Eu [lhe] dou o endereço. | Tôi cho ông ấy địa chỉ. | ele, seu, o
 """)
 # ---- unit q: messages
@@ -100,7 +100,7 @@ f A [reunião] é às três. | Cuộc họp lúc ba giờ. | chefe, escritório,
 f O escritório [é] no quinto andar. | Văn phòng ở tầng năm. | tem, são, estou
 s Trong nhà hàng, bạn gọi trà một cách lịch sự. | Eu gostaria de um chá, por favor. | Eu gosto de um chá, por favor.; Me dá chá!; Eu reservo um chá, por favor.
 w Quero reservar um quarto. | Tôi muốn đặt một phòng. | uma reservo
-y O chefe chega às nove. | Sếp đến lúc chín giờ. | Meu chefe chega às nove.; O chefe chega às 9 horas.
+y O chefe chega às nove. | Sếp đến lúc chín giờ. | Meu chefe chega às nove.; O chefe chega às 9 horas.; O chefe vem às nove.
 """)
 lesson("uq-l3", "site senha biblioteca correio hospital banco passar", """
 WR q_late
@@ -117,15 +117,15 @@ f [Preencha] o formulário, por favor. | Xin điền tờ khai. | Assine, Envie,
 f [Assine] aqui, por favor. | Xin ký vào đây. | Preencha, Escute, Assino
 w Escreva seu e-mail aqui. | Hãy viết e-mail của bạn vào đây. | sua escrevo
 s Tờ khai hỏi "Sobrenome". Bạn viết gì? | Nguyen | 25 anos; Vietnã; Rua das Flores
-y Preencha seu nome aqui. | Hãy điền tên bạn vào đây. | Escreva seu nome aqui.
+y Preencha seu nome aqui. | Hãy điền tên bạn vào đây. | Escreva seu nome aqui.; Escreva seu nome aqui.
 """)
 lesson("ur-l1", "ida-e-volta gratis subir descer aqui ali ai recibo", """
 WR r_hotel
 f A entrada é [grátis]. | Vào cửa miễn phí. | barato, recibo, aberto
 w Suba a escada. | Hãy đi lên cầu thang. | desça na
-y Quero o recibo, por favor. | Cho tôi xin biên nhận. | O recibo, por favor.; Eu gostaria do recibo, por favor.
+y Quero o recibo, por favor. | Cho tôi xin biên nhận. | O recibo, por favor.; Eu gostaria do recibo, por favor.; Quero um recibo, por favor.; O recibo, por favor.; Um recibo, por favor.
 s Bạn hỏi người đối diện đang cầm gì. | O que você tem aí? | O que eu tenho aqui?; O que ele tem lá?; O que tem ali?
-y Eu desço no próximo ponto. | Tôi xuống ở trạm tới. | Vou descer no próximo ponto.
+y Eu desço no próximo ponto. | Tôi xuống ở trạm tới. | Vou descer no próximo ponto.; Eu desço na próxima parada.
 x @ida-e-volta | Tôi muốn một vé một chiều.; Tôi muốn hai vé khứ hồi.; Tôi muốn đổi vé khứ hồi.
 """)
 lesson("ur-l2", "em-cima embaixo atras ao-lado em-frente perto longe lado", """
@@ -142,7 +142,7 @@ WR r_clinic
 f A loja [aceita] cartão. | Cửa hàng nhận thẻ. | aceito, assina, paga
 f Ela tem [olhos] castanhos. | Cô ấy có đôi mắt nâu. | cabelo, rosto, olho
 w Meu avô lê o jornal. | Ông tôi đọc báo. | leio uma
-y Meu corpo está cansado. | Cơ thể tôi mệt mỏi.
+y Meu corpo está cansado. | Cơ thể tôi mệt mỏi. | Estou com o corpo cansado.
 y Seu cabelo está bonito. | Tóc bạn đẹp. | O seu cabelo é bonito.
 s Bạn gọi người phục vụ trong nhà hàng. | Garçom, por favor! | Vendedor, por favor!; Cliente, por favor!; Jornal, por favor!
 """)

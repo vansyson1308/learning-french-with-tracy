@@ -27,7 +27,7 @@ LC uf_ontem | Người nói xem phim lúc nào? | hôm qua | hôm nay; ngày mai
 LC uf_momento | Người nói muốn bạn làm gì? | chờ một chút | nói nhanh hơn; đi ra ngoài; trả tiền
 D uf_momento
 D uf_hoje
-y Agora são dez horas. | Bây giờ là mười giờ. | São dez horas agora.; São dez horas.; Agora são dez.
+y Agora são dez horas. | Bây giờ là mười giờ. | São dez horas agora.; São dez horas.; Agora são dez.; São dez horas.
 """)
 lesson("uf-l3", "primeiro segundo terceiro vez ja", """
 LC uf_primeiro | Bạn nghe thấy gì? | tầng một | tầng hai; tầng ba; ngày đầu tiên

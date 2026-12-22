@@ -34,8 +34,8 @@ f O livro está [no] carro. | Quyển sách ở trong xe hơi. | na, do, em {no}
 f Vamos [ao] mercado? | Chúng ta đi chợ nhé? | à, do, em {ao}
 f Ela vai [à] praia no domingo. | Chủ nhật cô ấy đi biển. | ao, da, em {a-preposition}
 f O ônibus passa [pelo] centro. | Xe buýt đi qua trung tâm. | pela, por, em {pelo}
-f A porta [da] casa é verde. | Cửa của ngôi nhà màu xanh lá cây. | do, de, na {da}
-w Eu moro em São Paulo com minha família. | Tôi sống ở São Paulo với gia đình. | na do {em,com}
+f A porta [da] casa é verde. | Cửa của ngôi nhà màu xanh lá cây. | do, dos, na {da}
+w Eu moro em São Paulo com minha família. | Tôi sống ở São Paulo với gia đình. | na do {em,com} | Eu moro com minha família em São Paulo.
 y As crianças estão na escola. | Bọn trẻ ở trường. | {na}
 v @para | anh
 w Nós andamos pela praia. | Chúng tôi đi dạo qua bãi biển. | pelo na {pela}
@@ -64,7 +64,7 @@ k ser pre:3p | Eles ___ do Brasil. | Họ đến từ Brazil.
 f Ela [está] cansada hoje. | Hôm nay cô ấy mệt. | é, tem, são
 f [Quem] é ele? | Anh ấy là ai? | Onde, Quando, Qual
 w Nós somos do Vietnã. | Chúng tôi đến từ Việt Nam. | estamos eles
-y Eu estou em casa. | Tôi đang ở nhà.
+y Eu estou em casa. | Tôi đang ở nhà. | Eu estou na minha casa.
 x @haver | Có một khách sạn ở xa đây.; Khách sạn này ở gần đây.; Gần đây không có khách sạn.
 f Vocês [têm] tempo? | Các bạn có thời gian không? | são, estão, tenho
 """)
@@ -92,7 +92,7 @@ k poder pre:1s | ___ entrar? | Tôi vào được không?
 k querer pre:3p | As crianças ___ sorvete. | Bọn trẻ muốn ăn kem.
 f O que você [faz] no sábado? | Bạn làm gì vào thứ Bảy? | faço, vai, fazem
 w Você pode me ajudar? | Bạn giúp tôi được không? | posso ajuda
-y Eu quero aprender português. | Tôi muốn học tiếng Bồ Đào Nha.
+y Eu quero aprender português. | Tôi muốn học tiếng Bồ Đào Nha. | Eu quero estudar português.
 x @dever | Bạn có thể nghỉ ngơi.; Tôi nên nghỉ ngơi.; Bạn không cần nghỉ ngơi.
 c negation-questions
 w O que é isso? | Cái đó là cái gì? | quem são
@@ -117,7 +117,7 @@ lesson("uc-l0", "taxi internet computador musica cinema restaurante bar telefone
 f Vamos de [táxi]? | Mình đi taxi nhé? | bar, cinema, telefone
 f O [telefone] do hotel não funciona. | Điện thoại của khách sạn bị hỏng. | táxi, bar, cinema
 w Eu escuto música no ônibus. | Tôi nghe nhạc trên xe buýt. | na internet
-y O hotel tem internet. | Khách sạn có internet. | O hotel tem wi-fi.
+y O hotel tem internet. | Khách sạn có internet. | O hotel tem wi-fi.; Tem internet no hotel.
 f Quanto custa [esse] chapéu? | Cái mũ đó bao nhiêu tiền? | essa, isso, esses {esse}
 x @bar | Hôm nay quán bar đóng cửa.; Hôm nay nhà hàng có nhạc.; Quán bar không có nhạc.
 v @restaurante | sáng đóng
@@ -146,7 +146,7 @@ x @noticia | Tin tức mới.; Ý tưởng hay.; Thông tin sai.
 lesson("uc-l3", "coisa vida parte ajuda barulho razao qual cada todo", """
 f Tem muito [barulho] na rua. | Ngoài đường ồn quá. | ajuda, vida, parte
 f Você tem [razão]. | Bạn nói đúng. | ajuda, vida, coisa
-f [Qual] é o seu telefone? | Số điện thoại của bạn là gì? | Quem, Onde, Como
+f [Qual] é o seu telefone? | Số điện thoại của bạn là gì? | Quem, Onde, Quando
 w Preciso de ajuda. | Tôi cần sự giúp đỡ. | em ajudar
 w Cada bilhete custa dez reais. | Mỗi vé giá mười real. | todo uma
 y Eu trabalho todo dia. | Ngày nào tôi cũng làm việc. | Eu trabalho todos os dias.; Eu trabalho cada dia.
@@ -162,7 +162,7 @@ f O ano tem [doze] meses. | Một năm có mười hai tháng. | dois, onze, dez
 f [Duas] cervejas, por favor. | Cho tôi hai cốc bia ạ. | Dois, Doze, Dez {duas}
 f A casa tem [três] quartos. | Ngôi nhà có ba phòng ngủ. | treze, dois, seis
 w Tenho dois filhos. | Tôi có hai con. | duas tem
-y São onze horas. | Mười một giờ rồi. | São onze.; São onze horas agora.
+y São onze horas. | Mười một giờ rồi. | São onze.; São onze horas agora.; Já são onze horas.
 x @oito | Tôi làm việc tám ngày một tháng.; Mỗi ngày tôi làm việc chín tiếng.; Tôi làm việc lúc tám giờ.
 h São três horas. | São treze horas.; São seis horas.; São dez horas.
 """)
@@ -252,7 +252,7 @@ f Meu [avô] acorda cedo. | Ông tôi dậy sớm. | avó, avós, ave
 h o avô | a avó; o ovo; a vó
 m carro caro aquele algum nenhum
 y Você mora no meu coração. | Bạn sống trong trái tim tôi.
-w O café é para você e para mim. | Cà phê là cho bạn và cho tôi. | esta meu
+w O café é para você e para mim. | Cà phê là cho bạn và cho tôi. | esta meu | O café é para mim e para você.
 x O pai e a mãe estão no Japão. | Bố và mẹ đang ở Nhật Bản. | Bố là người Nhật Bản.; Bố hay mẹ đang ở Nhật Bản?; Bố và mẹ đến từ Nhật Bản.
 m mundo mau sobre contra sem
 """)

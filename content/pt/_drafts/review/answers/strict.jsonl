@@ -1,0 +1,48 @@
+{"id": "pt-vi:ub-l0-e3", "key": "sou", "say": "sou", "expect": true}
+{"id": "pt-vi:ub-l0-e3", "key": "sou", "say": "Sou eu", "expect": false}
+{"id": "pt-vi:ub-l0-e3", "key": "sou", "say": "é", "expect": false}
+{"id": "pt-vi:ub-l0-e3", "key": "sou", "say": "estou", "expect": false}
+{"id": "pt-vi:ub-l0-e4", "key": "está", "say": "está", "expect": true}
+{"id": "pt-vi:ub-l0-e4", "key": "está", "say": "esta", "expect": false}
+{"id": "pt-vi:ub-l0-e4", "key": "está", "say": "estar", "expect": false}
+{"id": "pt-vi:ub-l0-e4", "key": "está", "say": "é", "expect": false}
+{"id": "pt-vi:ub-l0-e5", "key": "temos", "say": "temos", "expect": true}
+{"id": "pt-vi:ub-l0-e5", "key": "temos", "say": "tem", "expect": false}
+{"id": "pt-vi:ub-l0-e5", "key": "temos", "say": "têm", "expect": false}
+{"id": "pt-vi:ub-l0-e6", "key": "são", "say": "são", "expect": true}
+{"id": "pt-vi:ub-l0-e6", "key": "são", "say": "sao", "expect": false}
+{"id": "pt-vi:ub-l0-e6", "key": "são", "say": "é", "expect": false}
+{"id": "pt-vi:ub-l0-e6", "key": "são", "say": "estão", "expect": false}
+{"id": "pt-vi:ub-l1-e4", "key": "moramos", "say": "moramos", "expect": true}
+{"id": "pt-vi:ub-l1-e4", "key": "moramos", "say": "moram", "expect": false}
+{"id": "pt-vi:ub-l1-e4", "key": "moramos", "say": "moro", "expect": false}
+{"id": "pt-vi:ub-l2-e6", "key": "posso", "say": "posso", "expect": true}
+{"id": "pt-vi:ub-l2-e6", "key": "posso", "say": "pode", "expect": false}
+{"id": "pt-vi:ub-l2-e6", "key": "posso", "say": "poço", "expect": false}
+{"id": "pt-vi:ub-l3-e5", "key": "fui", "say": "fui", "expect": true}
+{"id": "pt-vi:ub-l3-e5", "key": "fui", "say": "foi", "expect": false}
+{"id": "pt-vi:ub-l3-e5", "key": "fui", "say": "vou", "expect": false}
+{"id": "pt-vi:ub-l3-e10", "key": "fez", "say": "fez", "expect": true}
+{"id": "pt-vi:ub-l3-e10", "key": "fez", "say": "faz", "expect": false}
+{"id": "pt-vi:ub-l3-e10", "key": "fez", "say": "fiz", "expect": false}
+{"id": "pt-vi:uf-l0-e6", "key": "uma palavra", "say": "uma palavra", "expect": true}
+{"id": "pt-vi:uf-l0-e6", "key": "uma palavra", "say": "Uma palavra.", "expect": true}
+{"id": "pt-vi:uf-l0-e6", "key": "uma palavra", "say": "um palavra", "expect": false}
+{"id": "pt-vi:uf-l0-e6", "key": "uma palavra", "say": "palavra", "expect": false}
+{"id": "pt-vi:uf-l0-e7", "key": "à noite", "say": "à noite", "expect": true}
+{"id": "pt-vi:uf-l0-e7", "key": "à noite", "say": "a noite", "expect": false}
+{"id": "pt-vi:uf-l0-e7", "key": "à noite", "say": "a noite toda", "expect": false}
+{"id": "pt-vi:uf-l2-e6", "key": "Um momento, por favor.", "say": "Um momento, por favor.", "expect": true}
+{"id": "pt-vi:uf-l2-e6", "key": "Um momento, por favor.", "say": "um momento por favor", "expect": true}
+{"id": "pt-vi:uf-l2-e6", "key": "Um momento, por favor.", "say": "um momento", "expect": false}
+{"id": "pt-vi:uf-l2-e6", "key": "Um momento, por favor.", "say": "Um momento, obrigado.", "expect": false}
+{"id": "pt-vi:uf-l2-e7", "key": "Hoje eu não tenho tempo.", "say": "Hoje eu não tenho tempo.", "expect": true}
+{"id": "pt-vi:uf-l2-e7", "key": "Hoje eu não tenho tempo.", "say": "hoje eu não tenho tempo", "expect": true}
+{"id": "pt-vi:uf-l2-e7", "key": "Hoje eu não tenho tempo.", "say": "Hoje eu tenho tempo.", "expect": false}
+{"id": "pt-vi:uf-l2-e7", "key": "Hoje eu não tenho tempo.", "say": "Hoje não tenho tempo.", "expect": false}
+{"id": "pt-vi:uh-l2-e9", "key": "Escreva a resposta no caderno, por favor.", "say": "Escreva a resposta no caderno, por favor.", "expect": true}
+{"id": "pt-vi:uh-l2-e9", "key": "Escreva a resposta no caderno, por favor.", "say": "Escreva a resposta no quadro, por favor.", "expect": false}
+{"id": "pt-vi:uh-l2-e9", "key": "Escreva a resposta no caderno, por favor.", "say": "Escreve a resposta no caderno, por favor.", "expect": false}
+{"id": "pt-vi:ui-l3-e6", "key": "Desculpe, que horas são? São três e meia.", "say": "Desculpe, que horas são? São três e meia.", "expect": true}
+{"id": "pt-vi:ui-l3-e6", "key": "Desculpe, que horas são? São três e meia.", "say": "Desculpe, que horas são? São 3 e meia.", "expect": true}
+{"id": "pt-vi:ui-l3-e6", "key": "Desculpe, que horas são? São três e meia.", "say": "Desculpe, que horas são? São três.", "expect": false}

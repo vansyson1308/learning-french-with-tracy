@@ -12,7 +12,7 @@ LC us_moca | Carla là ai? | đồng nghiệp hoặc bạn học của anh trai 
 f Eu [conheço] seu irmão. | Tôi quen anh trai của bạn. | conhece, sei, conhecer
 f Está quente hoje, [né]? | Hôm nay nóng nhỉ? | sim, não, já
 w Tem um banco nesta rua. | Trên phố này có một ngân hàng. | é uma
-y Vamos, o ônibus chegou! | Đi thôi, xe buýt đến rồi! | Vamos lá, o ônibus chegou!
+y Vamos, o ônibus chegou! | Đi thôi, xe buýt đến rồi! | Vamos lá, o ônibus chegou!; Vamos, o ônibus já chegou!
 """)
 lesson("us-l1", "casar saude ficar compra roupa", """
 s Bạn hỏi thăm sức khoẻ một ông cụ hàng xóm. | Como vai o senhor? | Como se chama o senhor?; Quantos anos tem o senhor?; De onde é o senhor?
@@ -25,7 +25,7 @@ y Preciso de roupa de frio. | Tôi cần quần áo ấm. | Preciso de roupa que
 lesson("us-l2", "bolsa mochila oculos", """
 f Como você se [chama]? | Bạn tên là gì? | chamo, nome, chamas
 s Bạn được hỏi "De onde você é?". | Eu sou do Vietnã. | Eu tenho vinte anos.; Meu nome é Minh.; Eu moro sozinho.
-w Eu uso óculos para ler. | Tôi đeo kính để đọc. | por leio
+w Eu uso óculos para ler. | Tôi đeo kính để đọc. | por leio | Para ler eu uso óculos.
 y Porque eu trabalho no Brasil. | Vì tôi làm việc ở Brazil. | Eu trabalho no Brasil.; Porque trabalho aqui no Brasil.
 IX aula
 """)
@@ -50,7 +50,7 @@ f Quero uma [feijoada], por favor. | Cho tôi một phần feijoada. | faca, gar
 f Um suco de [limão], por favor. | Cho một ly nước chanh ép. | sal, óleo, garfo
 s Trên bàn thiếu một cái nĩa. | Falta um garfo na mesa. | Falta um copo na mesa.; Falta uma faca na mesa.; Tem um garfo na mesa.
 w Falta sal na sopa. | Súp thiếu muối. | óleo no
-y A conta, por favor. | Tính tiền giúp tôi. | A conta.; Quero a conta, por favor.; A conta, se faz favor.; Pode trazer a conta, por favor?
+y A conta, por favor. | Tính tiền giúp tôi. | A conta.; Quero a conta, por favor.; A conta, se faz favor.; Pode trazer a conta, por favor?; Queria pagar a conta, por favor.
 IX restaurante
 """)
 lesson("ut-l2", "comprar camisa camiseta saia vestido calca casaco sapato tenis tamanho experimentar", """
@@ -115,7 +115,7 @@ y No domingo eu trabalho. | Chủ nhật tôi đi làm. | Eu trabalho no domingo
 m reuniao consulta jogo filme festa
 """)
 lesson("uv-l1", "", """
-f Sim, [estou] livre. | Có, tôi rảnh. | sou, tenho, fico
+f Sim, [estou] livre. | Có, tôi rảnh. | sou, tenho, vou
 s Bạn thích đi xem phim hơn đi biển. | Prefiro o cinema. | Prefiro a praia.; Não gosto de cinema.; O cinema fica na praia.
 s Bạn đề nghị hẹn lúc bảy giờ tối. | Pode ser às sete da noite? | Pode ser às sete da manhã?; Pode ser em sete dias?; São sete da noite?
 w Vamos ao cinema às sete. | Chúng mình đi xem phim lúc bảy giờ nhé. | na são
@@ -130,7 +130,7 @@ s Bạn gọi phòng khám để đặt lịch. | Eu gostaria de uma consulta, p
 f Estou com dor de [dente]. | Tôi bị đau răng. | boca, braço, pé
 f Meu braço [dói]. | Cánh tay tôi đau. | dor, doem, doer
 w Estou com dor nas costas. | Tôi bị đau lưng. | no costa
-y Abra a boca, por favor. | Xin há miệng ra. | Por favor, abra a boca.; Abre a boca, por favor.
+y Abra a boca, por favor. | Xin há miệng ra. | Por favor, abra a boca.; Abre a boca, por favor.; Abra a boca.
 """)
 lesson("uv-l3", "alo", """
 s Bạn nhấc điện thoại lên. | Alô, quem fala? | Tchau, quem fala?; Oi, onde fica?; Alô, quanto custa?

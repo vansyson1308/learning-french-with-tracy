@@ -1,0 +1,173 @@
+{"id": "pt.write.o_name", "say": "Meu nome é Lan.", "expect": true}
+{"id": "pt.write.o_name", "say": "Me chamo Lan.", "expect": true}
+{"id": "pt.write.o_name", "say": "Eu sou a Lan.", "expect": true}
+{"id": "pt.write.o_name", "say": "Chamo-me Lan.", "expect": true}
+{"id": "pt.write.o_name", "say": "O meu nome é Lan.", "expect": true}
+{"id": "pt.write.o_name", "say": "Lan", "expect": false}
+{"id": "pt.write.o_name", "say": "Meu nome é Hoa.", "expect": false}
+{"id": "pt.write.o_name", "say": "Tenho 23 anos.", "expect": false}
+{"id": "pt.write.o_age", "say": "Tenho 23 anos.", "expect": true}
+{"id": "pt.write.o_age", "say": "Eu tenho vinte e três anos.", "expect": true}
+{"id": "pt.write.o_age", "say": "Eu tenho 32 anos.", "expect": false}
+{"id": "pt.write.o_age", "say": "Não tenho 23 anos.", "expect": false}
+{"id": "pt.write.o_home", "say": "Sou do Vietnã. Moro em Campinas.", "expect": true}
+{"id": "pt.write.o_home", "say": "Eu venho do Vietnã e vivo em Campinas.", "expect": true}
+{"id": "pt.write.o_home", "say": "Sou vietnamita e agora moro em Campinas.", "expect": true}
+{"id": "pt.write.o_home", "say": "Sou do Vietnã.", "expect": false}
+{"id": "pt.write.o_home", "say": "Moro em Campinas.", "expect": false}
+{"id": "pt.write.o_home", "say": "Sou do Vietnã. Não moro em Campinas.", "expect": false}
+{"id": "pt.write.o_family", "say": "Tenho dois irmãos e uma irmã.", "expect": true}
+{"id": "pt.write.o_family", "say": "Eu tenho uma irmã e dois irmãos.", "expect": true}
+{"id": "pt.write.o_family", "say": "Tenho duas irmãs e um irmão.", "expect": false}
+{"id": "pt.write.o_family", "say": "Tenho dois irmãos.", "expect": false}
+{"id": "pt.write.o_all", "say": "Me chamo Minh, tenho 28 anos e moro em Santos.", "expect": true}
+{"id": "pt.write.o_all", "say": "Eu sou o Minh. Tenho vinte e oito anos. Vivo em Santos.", "expect": true}
+{"id": "pt.write.o_all", "say": "Me chamo Minh e moro em Santos.", "expect": false}
+{"id": "pt.write.o_all", "say": "Meu nome é Minh. Tenho 28 anos.", "expect": false}
+{"id": "pt.write.p_who", "say": "Ana trabalha num hospital.", "expect": true}
+{"id": "pt.write.p_who", "say": "A Ana trabalha em um hospital.", "expect": true}
+{"id": "pt.write.p_who", "say": "Ela trabalha no hospital.", "expect": true}
+{"id": "pt.write.p_who", "say": "Ana trabalha num banco.", "expect": false}
+{"id": "pt.write.p_who", "say": "Ana não trabalha num hospital.", "expect": false}
+{"id": "pt.write.p_who", "say": "Ana é médica.", "expect": false}
+{"id": "pt.write.p_not", "say": "Não como carne, mas como peixe.", "expect": true}
+{"id": "pt.write.p_not", "say": "Eu não como carne. Eu como peixe.", "expect": true}
+{"id": "pt.write.p_not", "say": "Não como carne, só como peixe.", "expect": true}
+{"id": "pt.write.p_not", "say": "Eu como carne, mas não como peixe.", "expect": false}
+{"id": "pt.write.p_not", "say": "Eu não como carne e não como peixe.", "expect": false}
+{"id": "pt.write.p_not", "say": "Eu como carne e como peixe.", "expect": false}
+{"id": "pt.write.p_not", "say": "Eu não como carne.", "expect": false}
+{"id": "pt.write.p_ask", "say": "Onde fica a farmácia?", "expect": true}
+{"id": "pt.write.p_ask", "say": "Onde é a farmácia?", "expect": true}
+{"id": "pt.write.p_ask", "say": "Onde tem uma farmácia?", "expect": true}
+{"id": "pt.write.p_ask", "say": "A farmácia fica onde?", "expect": true}
+{"id": "pt.write.p_ask", "say": "A farmácia fica aqui.", "expect": false}
+{"id": "pt.write.p_ask", "say": "Onde fica o hospital?", "expect": false}
+{"id": "pt.write.p_ask", "say": "Quando abre a farmácia?", "expect": false}
+{"id": "pt.write.p_like", "say": "Gosto de futebol, mas não gosto de correr.", "expect": true}
+{"id": "pt.write.p_like", "say": "Eu adoro futebol. Não gosto de correr.", "expect": true}
+{"id": "pt.write.p_like", "say": "Não gosto de futebol, mas gosto de correr.", "expect": false}
+{"id": "pt.write.p_like", "say": "Gosto de futebol e gosto de correr.", "expect": false}
+{"id": "pt.write.p_like", "say": "Gosto muito de futebol e de nadar.", "expect": false}
+{"id": "pt.write.p_scene", "say": "O gato branco está no sofá.", "expect": true}
+{"id": "pt.write.p_scene", "say": "Tem um gato branco em cima do sofá.", "expect": true}
+{"id": "pt.write.p_scene", "say": "O gato é branco e está no sofá.", "expect": true}
+{"id": "pt.write.p_scene", "say": "O gato preto está no sofá.", "expect": false}
+{"id": "pt.write.p_scene", "say": "O gato branco está na cama.", "expect": false}
+{"id": "pt.write.p_scene", "say": "O gato branco não está no sofá.", "expect": false}
+{"id": "pt.write.q_party", "say": "Oi, Pedro! Tem uma festa no sábado às oito. Você vem?", "expect": true}
+{"id": "pt.write.q_party", "say": "Olá, Pedro! Vamos à festa no sábado às 20 horas?", "expect": true}
+{"id": "pt.write.q_party", "say": "Pedro, tem uma festa no sábado às oito.", "expect": false}
+{"id": "pt.write.q_party", "say": "Oi, Pedro! Tem uma festa no domingo às oito.", "expect": false}
+{"id": "pt.write.q_party", "say": "Oi, Pedro! Vamos ao cinema no sábado às oito.", "expect": false}
+{"id": "pt.write.q_meet", "say": "Oi, Carla! Na sexta não posso. Vamos ao cinema no domingo?", "expect": true}
+{"id": "pt.write.q_meet", "say": "Oi, Carla! Não posso na sexta-feira. A gente se encontra no domingo no parque?", "expect": true}
+{"id": "pt.write.q_meet", "say": "Oi, Carla! Na sexta eu posso. Vamos ao cinema no domingo?", "expect": false}
+{"id": "pt.write.q_meet", "say": "Oi, Carla! Na sexta não posso. Vamos ao cinema no sábado?", "expect": false}
+{"id": "pt.write.q_polite", "say": "Bom dia, professora. Hoje não posso ir à aula porque estou doente. Obrigada!", "expect": true}
+{"id": "pt.write.q_polite", "say": "Boa tarde, professora Marta. Não vou à aula hoje. Estou com febre. Até amanhã!", "expect": true}
+{"id": "pt.write.q_polite", "say": "Bom dia, professora. Hoje vou à aula. Estou doente. Obrigada!", "expect": false}
+{"id": "pt.write.q_polite", "say": "Bom dia, professora. Hoje não posso ir à aula. Obrigada!", "expect": false}
+{"id": "pt.write.q_late", "say": "Oi, Bruno! Desculpe, vou chegar dez minutos atrasado.", "expect": true}
+{"id": "pt.write.q_late", "say": "Olá, Bruno. Desculpa, estou atrasada. Chego em 10 minutos.", "expect": true}
+{"id": "pt.write.q_late", "say": "Oi, Bruno! Vou chegar dez minutos atrasado.", "expect": false}
+{"id": "pt.write.q_late", "say": "Oi, Bruno! Desculpe, vou chegar vinte minutos atrasado.", "expect": false}
+{"id": "pt.write.r_note", "say": "Bom dia. O chuveiro não funciona. Obrigado!", "expect": true}
+{"id": "pt.write.r_note", "say": "Boa tarde! O chuveiro do meu quarto está quebrado. Obrigada.", "expect": true}
+{"id": "pt.write.r_note", "say": "Bom dia. O chuveiro funciona. Obrigado!", "expect": false}
+{"id": "pt.write.r_note", "say": "Bom dia. O elevador não funciona. Obrigado!", "expect": false}
+{"id": "pt.write.cp5_lan", "say": "Me chamo Lan. Tenho 26 anos e moro em Recife.", "expect": true}
+{"id": "pt.write.cp5_lan", "say": "Eu sou a Lan. Eu tenho vinte e seis anos. Vivo em Recife.", "expect": true}
+{"id": "pt.write.cp5_lan", "say": "Meu nome é Lan. Tenho 26 anos. Moro na cidade de Recife.", "expect": true}
+{"id": "pt.write.cp5_lan", "say": "Me chamo Lan. Tenho 26 anos.", "expect": false}
+{"id": "pt.write.cp5_lan", "say": "Me chamo Lan. Tenho 62 anos e moro em Recife.", "expect": false}
+{"id": "pt.write.cp5_lan", "say": "Me chamo Lan. Tenho 26 anos e não moro em Recife.", "expect": false}
+{"id": "pt.write.cp5_tuan", "say": "Me chamo Tuan. Venho do Vietnã e sou engenheiro.", "expect": true}
+{"id": "pt.write.cp5_tuan", "say": "Eu sou o Tuan. Sou vietnamita. Trabalho como engenheiro.", "expect": true}
+{"id": "pt.write.cp5_tuan", "say": "Me chamo Tuan. Sou do Vietnã.", "expect": false}
+{"id": "pt.write.cp5_tuan", "say": "Me chamo Tuan. Sou do Vietnã e não sou engenheiro.", "expect": false}
+{"id": "pt.write.cp5_tuan", "say": "Me chamo Tuan. Sou do Vietnã e sou médico.", "expect": false}
+{"id": "pt.write.cp5_mai", "say": "Me chamo Mai. Falo português e vietnamita.", "expect": true}
+{"id": "pt.write.cp5_mai", "say": "Eu sou a Mai e falo vietnamita e um pouco de português.", "expect": true}
+{"id": "pt.write.cp5_mai", "say": "Me chamo Mai. Falo vietnamita.", "expect": false}
+{"id": "pt.write.cp5_mai", "say": "Me chamo Mai. Não falo vietnamita. Não falo português.", "expect": false}
+{"id": "pt.write.cp5_music", "say": "Gosto de música.", "expect": true}
+{"id": "pt.write.cp5_music", "say": "Eu gosto muito de música.", "expect": true}
+{"id": "pt.write.cp5_music", "say": "Eu adoro música.", "expect": true}
+{"id": "pt.write.cp5_music", "say": "Gosto de ouvir música.", "expect": true}
+{"id": "pt.write.cp5_music", "say": "Não gosto de música.", "expect": false}
+{"id": "pt.write.cp5_music", "say": "Eu gosto de futebol.", "expect": false}
+{"id": "pt.write.cp5_music", "say": "Música.", "expect": false}
+{"id": "pt.write.cp5_sister", "say": "Minha irmã trabalha num banco.", "expect": true}
+{"id": "pt.write.cp5_sister", "say": "A minha irmã trabalha em um banco.", "expect": true}
+{"id": "pt.write.cp5_sister", "say": "Minha irmã trabalha no banco.", "expect": true}
+{"id": "pt.write.cp5_sister", "say": "Meu irmão trabalha num banco.", "expect": false}
+{"id": "pt.write.cp5_sister", "say": "Minha irmã não trabalha num banco.", "expect": false}
+{"id": "pt.write.cp5_sister", "say": "Minha irmã trabalha numa loja.", "expect": false}
+{"id": "pt.write.cp5_today", "say": "Hoje não trabalho. Estou em casa.", "expect": true}
+{"id": "pt.write.cp5_today", "say": "Não vou trabalhar hoje, fico em casa.", "expect": true}
+{"id": "pt.write.cp5_today", "say": "Hoje eu não trabalho e estou na minha casa.", "expect": true}
+{"id": "pt.write.cp5_today", "say": "Hoje eu trabalho em casa.", "expect": false}
+{"id": "pt.write.cp5_today", "say": "Hoje não estou em casa. Trabalho.", "expect": false}
+{"id": "pt.write.cp5_today", "say": "Hoje não trabalho e não estou em casa.", "expect": false}
+{"id": "pt.write.cp5_note_train", "say": "Oi, Pedro! O trem sai às nove.", "expect": true}
+{"id": "pt.write.cp5_note_train", "say": "Olá, Pedro. O trem parte às 9h.", "expect": true}
+{"id": "pt.write.cp5_note_train", "say": "Bom dia, Pedro! O nosso trem sai às 9 horas.", "expect": true}
+{"id": "pt.write.cp5_note_train", "say": "Pedro, o trem sai às nove.", "expect": false}
+{"id": "pt.write.cp5_note_train", "say": "Oi, Pedro! O trem sai às oito.", "expect": false}
+{"id": "pt.write.cp5_note_train", "say": "Oi, Pedro! O trem não sai às nove.", "expect": false}
+{"id": "pt.write.cp5_note_train", "say": "Oi, Pedro! O ônibus sai às nove.", "expect": false}
+{"id": "pt.write.cp5_note_dinner", "say": "Oi, Ana! Vamos ao restaurante no domingo? Até logo!", "expect": true}
+{"id": "pt.write.cp5_note_dinner", "say": "Olá, Ana! Você quer jantar num restaurante no domingo? Beijos!", "expect": true}
+{"id": "pt.write.cp5_note_dinner", "say": "Oi, Ana! Vamos ao restaurante no sábado? Até logo!", "expect": false}
+{"id": "pt.write.cp5_note_dinner", "say": "Oi, Ana! Vamos ao cinema no domingo? Até logo!", "expect": false}
+{"id": "pt.write.cp5_note_shop", "say": "Oi, Bruno! Estou na loja. Volto para casa às cinco.", "expect": true}
+{"id": "pt.write.cp5_note_shop", "say": "Olá, Bruno. Eu estou numa loja. Chego em casa às 17h.", "expect": true}
+{"id": "pt.write.cp5_note_shop", "say": "Oi, Bruno! Não estou na loja. Volto para casa às cinco.", "expect": false}
+{"id": "pt.write.cp5_note_shop", "say": "Oi, Bruno! Estou na loja. Volto para casa às seis.", "expect": false}
+{"id": "pt.write.cp5_note_shop", "say": "Estou na loja. Volto para casa às cinco.", "expect": false}
+{"id": "pt.write.cap_note_bus", "say": "Oi, Paulo! O ônibus sai às sete.", "expect": true}
+{"id": "pt.write.cap_note_bus", "say": "Olá, Paulo! Nosso ônibus parte às 7 horas.", "expect": true}
+{"id": "pt.write.cap_note_bus", "say": "Oi, Paulo! O autocarro sai às sete.", "expect": true}
+{"id": "pt.write.cap_note_bus", "say": "Oi, Paulo! O ônibus sai às seis.", "expect": false}
+{"id": "pt.write.cap_note_bus", "say": "Oi, Paulo! O trem sai às sete.", "expect": false}
+{"id": "pt.write.cap_note_bus", "say": "Oi, Paulo! O ônibus não sai às sete.", "expect": false}
+{"id": "pt.write.cap_note_market", "say": "Oi, Lia! Estou no supermercado. O que você quer?", "expect": true}
+{"id": "pt.write.cap_note_market", "say": "Olá, Lia! Eu estou no supermercado. Você precisa de alguma coisa?", "expect": true}
+{"id": "pt.write.cap_note_market", "say": "Oi, Lia! Estou no supermercado. Do que você precisa?", "expect": true}
+{"id": "pt.write.cap_note_market", "say": "Oi, Lia! Estou em casa. O que você quer?", "expect": false}
+{"id": "pt.write.cap_note_market", "say": "Oi, Lia! Estou no supermercado. Até logo!", "expect": false}
+{"id": "pt.write.cap_note_market", "say": "Oi, Lia! Não estou no supermercado. O que você quer?", "expect": false}
+{"id": "pt.write.cap_note_cafe", "say": "Oi, Davi! Vamos ao bar na sexta? Tchau!", "expect": true}
+{"id": "pt.write.cap_note_cafe", "say": "Davi, a gente se encontra no bar na sexta-feira. Até lá!", "expect": true}
+{"id": "pt.write.cap_note_cafe", "say": "Oi, Davi! Vamos ao bar no sábado? Tchau!", "expect": false}
+{"id": "pt.write.cap_note_cafe", "say": "Oi, Davi! Vamos ao parque na sexta? Tchau!", "expect": false}
+{"id": "pt.write.cap_note_ill", "say": "Bom dia! Hoje não posso trabalhar porque estou com febre.", "expect": true}
+{"id": "pt.write.cap_note_ill", "say": "Bom dia, chefe. Hoje não vou trabalhar. Tenho febre.", "expect": true}
+{"id": "pt.write.cap_note_ill", "say": "Bom dia! Não posso ir ao trabalho hoje. Estou com febre.", "expect": true}
+{"id": "pt.write.cap_note_ill", "say": "Bom dia! Hoje posso trabalhar. Não tenho febre.", "expect": false}
+{"id": "pt.write.cap_note_ill", "say": "Bom dia! Hoje não posso trabalhar.", "expect": false}
+{"id": "pt.write.cap_note_ill", "say": "Bom dia! Não estou com febre. Hoje não posso trabalhar.", "expect": false}
+{"id": "pt.write.r_course", "fields": ["Minh", "Nguyen", "Curitiba", "41 99876 5432"], "expect": true}
+{"id": "pt.write.r_course", "fields": ["minh", "nguyễn", "curitiba", "41998765432"], "expect": true}
+{"id": "pt.write.r_course", "fields": ["Nguyen", "Minh", "Curitiba", "41 99876 5432"], "expect": false}
+{"id": "pt.write.r_course", "fields": ["Minh", "Nguyen", "Santos", "41 99876 5432"], "expect": false}
+{"id": "pt.write.r_course", "fields": ["Minh", "Nguyen", "Curitiba", ""], "expect": false}
+{"id": "pt.write.r_hotel", "fields": ["Lan Pham", "Vietnã", "12 de maio", "3"], "expect": true}
+{"id": "pt.write.r_hotel", "fields": ["Lan Pham", "Vietnam", "12-05", "3 noites"], "expect": true}
+{"id": "pt.write.r_hotel", "fields": ["Pham Lan", "Vietnã", "12-5", "3"], "expect": true}
+{"id": "pt.write.r_hotel", "fields": ["Lan Pham", "Brasil", "12 de maio", "3"], "expect": false}
+{"id": "pt.write.r_hotel", "fields": ["Lan Pham", "Vietnã", "3", "12 de maio"], "expect": false}
+{"id": "pt.write.r_clinic", "fields": ["Tran", "31", "Rua das Flores, 25", "dor de cabeça"], "expect": true}
+{"id": "pt.write.r_clinic", "fields": ["Trần", "31 anos", "Rua das Flores 25", "estou com dor de cabeça"], "expect": true}
+{"id": "pt.write.r_clinic", "fields": ["Tran", "13", "Rua das Flores, 25", "dor de cabeça"], "expect": false}
+{"id": "pt.write.r_clinic", "fields": ["Tran", "31", "Rua das Flores, 25", "dor de barriga"], "expect": false}
+{"id": "pt.write.cp5_form_library", "fields": ["Hoa", "Tran", "22", "Santos"], "expect": true}
+{"id": "pt.write.cp5_form_library", "fields": ["hoa", "Trần", "22 anos", "santos"], "expect": true}
+{"id": "pt.write.cp5_form_library", "fields": ["Tran", "Hoa", "22", "Santos"], "expect": false}
+{"id": "pt.write.cp5_form_library", "fields": ["Hoa", "Tran", "Santos", "22"], "expect": false}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Le", "Vietnã", "2", "11 98765 4321"], "expect": true}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Lê Minh", "Vietnam", "2 pessoas", "11987654321"], "expect": true}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Le", "Vietnã", "duas pessoas", "(11) 98765-4321"], "expect": true}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Le", "Vietnã", "3", "11 98765 4321"], "expect": false}
+{"id": "pt.write.cp5_form_hotel", "fields": ["Minh Le", "2", "Vietnã", "11 98765 4321"], "expect": false}
