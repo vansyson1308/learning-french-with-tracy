@@ -323,7 +323,9 @@ describe("epub", () => {
   test("a zip that is no book, a book without pages, an empty and an oversized chapter", () => {
     expect(reason(importFile(zipOf([{ name: "a.txt", data: "hola" }]), "x.epub", "latin"))).toBe("damaged");
     expect(reason(importFile(epubOf({ chapters: [], opf: "<package><manifest/><spine/></package>" }), "x.epub", "latin"))).toBe("empty");
-    const r = parts(importFile(epubOf({ chapters: [{ title: "Foto", body: "<img src='a.png'/>" }, { title: "Bomba", body: "<p>a</p>".repeat(700_000) }, { title: "Largo", body: "<p>Hola a todos los amigos de aquí.</p>".repeat(9000) }] }), "x.epub", "latin"));
+    // Numbered lines: one line 9,000 times packs so well that the guard against bombs stops it with some zlib builds.
+    const lines = Array.from({ length: 9000 }, (_, i) => `Hola a los ${i} amigos de aquí.`);
+    const r = parts(importFile(epubOf({ chapters: [{ title: "Foto", body: "<img src='a.png'/>" }, { title: "Bomba", body: "<p>a</p>".repeat(700_000) }, { title: "Largo", body: lines.map((l) => `<p>${l}</p>`).join("") }] }), "x.epub", "latin"));
     expect(reason(r.read(0))).toBe("empty");
     expect(reason(r.read(1))).toBe("bookTooLarge");
     // A chapter above the cap is offered in parts like a long plain text, and the parts are the whole chapter.
@@ -331,6 +333,6 @@ describe("epub", () => {
     if (long.kind !== "parts") throw new Error(JSON.stringify(long));
     const pieces = long.parts.map((_, i) => text({ source: "epub", title: "", ...long.read(i) } as ImportResult));
     expect(pieces.length).toBeGreaterThan(1);
-    expect(pieces.flat()).toEqual(Array<string>(9000).fill("Hola a todos los amigos de aquí."));
+    expect(pieces.flat()).toEqual(lines);
   });
 });

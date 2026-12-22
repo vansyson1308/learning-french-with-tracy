@@ -18,7 +18,7 @@ import type { UiLanguage } from "./i18n/translate";
 import { TUTOR_BUILT } from "./tutor/flag";
 import { PRIVACY_POLICY_VERSION_WITH_AI, WITH_AI, type AiEdits } from "./tutor/policy";
 
-export const PRIVACY_POLICY_VERSION = "1.5";
+export const PRIVACY_POLICY_VERSION = "1.6";
 export const PRIVACY_POLICY_EFFECTIVE = "2026-12-22";
 
 export type PolicySection = { title: string; paragraphs: string[] };
@@ -48,6 +48,7 @@ export const PRIVACY_POLICY_SECTIONS: readonly PolicySection[] = [
       "To understand what you said, the app uses your device's operating-system speech recognition (Apple's speech framework on iPhone, the Android speech recognizer on Android). The app asks for on-device recognition whenever your device supports it and has the speech pack for the language you are learning installed. If it does not, the operating system's service may send the audio to the platform provider (Apple or Google) to be recognized, under that provider's own privacy terms. The app does not operate any speech server and never receives your audio from anyone.",
       "Before a spoken check that could use network-backed recognition, the app tells you so and lets you choose to skip it. Skipping never counts against you.",
       "What the app keeps: the recognized text is used only to check your answer and is held in memory for the current session; it is not written to your progress data or to backups. In practice mode, when your device supports it, a recording of your attempt is saved in a temporary cache folder so you can listen to yourself; it is deleted when you move on and the whole folder is swept at the end of the session. Scored checks never keep a recording.",
+      "In \"Shadowing\", where you say a sentence after a model, no speech recognition runs: your device only records you, so that you can hear yourself after the model. There is one such recording at a time, in the app's temporary cache folder. It is deleted when you record again, go on, close the screen or leave the app, and at the latest the next time the app starts. The app does not judge it, turn it into text or send it anywhere.",
       "You can withdraw microphone or speech-recognition permission at any time in your device's settings. Every lesson, reading, listening and writing feature keeps working without them; only the speaking parts are then skipped.",
     ],
   },
@@ -120,6 +121,7 @@ export const PRIVACY_POLICY_SECTIONS_VI: readonly PolicySection[] = [
       "Để hiểu bạn đã nói gì, ứng dụng dùng tính năng nhận dạng giọng nói của hệ điều hành trên thiết bị (khung nhận dạng giọng nói của Apple trên iPhone, bộ nhận dạng giọng nói của Android trên Android). Ứng dụng yêu cầu nhận dạng ngay trên thiết bị bất cứ khi nào thiết bị của bạn hỗ trợ và đã cài gói nhận dạng cho ngôn ngữ bạn đang học. Nếu không, dịch vụ của hệ điều hành có thể gửi âm thanh đến nhà cung cấp nền tảng (Apple hoặc Google) để nhận dạng, theo điều khoản quyền riêng tư của chính nhà cung cấp đó. Ứng dụng không vận hành máy chủ nhận dạng giọng nói nào và không bao giờ nhận âm thanh của bạn từ bất kỳ ai.",
       "Trước một bài kiểm tra nói có thể dùng nhận dạng qua mạng, ứng dụng sẽ báo cho bạn biết và cho bạn chọn bỏ qua. Bỏ qua không bao giờ bị tính là điểm trừ.",
       "Những gì ứng dụng giữ lại: văn bản được nhận dạng chỉ dùng để kiểm tra câu trả lời và được giữ trong bộ nhớ tạm cho phiên hiện tại; nó không được ghi vào dữ liệu tiến độ hay bản sao lưu. Ở chế độ luyện tập, khi thiết bị hỗ trợ, bản ghi âm lượt thử của bạn được lưu trong một thư mục bộ nhớ đệm tạm thời để bạn nghe lại chính mình; nó bị xóa khi bạn chuyển bước và cả thư mục được dọn sạch khi kết thúc phiên. Các bài kiểm tra có chấm điểm không bao giờ giữ bản ghi âm.",
+      "Trong phần “Nói theo”, khi bạn nói lại một câu theo mẫu, ứng dụng không dùng nhận dạng giọng nói: thiết bị chỉ ghi âm để bạn nghe lại giọng mình sau câu mẫu. Mỗi lúc chỉ có một bản ghi như vậy, trong thư mục bộ nhớ đệm tạm thời của ứng dụng. Nó bị xóa khi bạn nói lại, sang câu khác, đóng màn hình hoặc rời ứng dụng, và chậm nhất là lần mở ứng dụng kế tiếp. Ứng dụng không chấm bản ghi này, không chuyển nó thành văn bản và không gửi nó đi đâu.",
       "Bạn có thể thu hồi quyền micrô hoặc nhận dạng giọng nói bất cứ lúc nào trong cài đặt của thiết bị. Mọi tính năng bài học, đọc, nghe và viết vẫn hoạt động mà không cần các quyền đó; chỉ các phần nói sẽ được bỏ qua.",
     ],
   },

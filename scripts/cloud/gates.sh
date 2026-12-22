@@ -30,9 +30,17 @@ quick() {
   gate i18n bun scripts/i18n-keys.ts --check
   gate golden bun scripts/golden.ts --check
 }
+# The unit tests run on the Bun version CI pins (another one has another zlib and another JavaScriptCore; #74).
+# LFT_BUN names that binary; without it a different local version is said aloud.
+unit() {
+  local pinned; pinned="$(grep -m1 -o 'bun-version: [0-9.]*' .github/workflows/ci.yml | cut -d' ' -f2)"
+  if [ -n "${LFT_BUN:-}" ]; then PATH="$(dirname "$LFT_BUN"):$PATH"; export PATH; fi
+  gate unit bun run test
+  [ "$(bun --version)" = "$pinned" ] || echo "NOTE  unit ran on Bun $(bun --version), CI uses $pinned (set LFT_BUN)"
+}
 full() {
   quick
-  gate unit bun run test
+  unit
   gate integration bunx jest
   gate content bun run content:check
   gate audio bun run audio:check
