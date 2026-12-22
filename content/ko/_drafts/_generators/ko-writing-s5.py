@@ -127,14 +127,24 @@ REST = (ASK_OFF + now("쉬다") + plan("쉬다") + ["쉬어야 해요", "쉬어�
 # Today is asked for: tomorrow or another day does not do it (오늘 쉬고 내일 출근할게요 and 오늘하고 내일 쉬어도 돼요? do).
 TODAY_OFF = x(["오늘", "오늘은", "오늘 하루", "오늘만"], ["쉬고"], ["내일", "내일부터", "내일은"], ["회사에", ""], plan("가다") + plan("출근하다") + plan("일하다") + now("출근하다") + now("가다")) + x(["오늘하고 내일", "오늘과 내일", "오늘이랑 내일", "오늘부터 내일까지"], ASK_OFF)
 WEEK = [d + "요일" for d in "월화수목금토일"]
+BACK = ["갈게요", "가겠습니다", "갈 거예요", "출근할게요", "출근하겠습니다", "출근할 거예요", "일할게요", "일하겠습니다", "일할 거예요"]
+TODAY_OFF += x(["오늘", "오늘 하루", "오늘만"], ["쉬고"], ["모레", "모레부터", "다음 주에", "다음 주부터", *(d + e for d in WEEK for e in ("에", "부터"))], BACK)
 
 
 def other_days(*days):
     """Runs that ask for another day off (WritingSlot.refused)."""
-    return x([d + e for d in days for e in ("", "에", "은", "에는")], ["", "하루", "회사에", "출근", "일"], ["쉬어도", "쉴", "쉬고 싶어요", "쉬고 싶습니다", "쉬고 싶은데", "쉬면", "쉬겠습니다", "쉬어요", "쉬어야", "휴가", "연차", "안 가도", "못"])
+    return x([d + e for d in days for e in (("", "에") if d in WEEK else ("",))], ["", "하루", "회사에", "출근", "일", "아파서", "몸이 아파서", "감기에 걸려서", "병원에 가서", "병원에 가야 해서", "집에서"], ["쉬어도", "쉴", "쉬고 싶어요", "쉬고 싶습니다", "쉬고 싶은데", "쉬면", "쉬겠습니다", "쉬어요", "쉬어야", "휴가", "연차", "안 가도", "못"])
 
 
 NOT_TODAY = other_days("내일", "모레", "주말", "다음 주", *WEEK)
+
+
+def day_off(day, following):
+    """The asked day beside another one: 다음 주 목요일 is that day, 목요일하고 금요일 holds it, and one comes back on the next."""
+    return (x([f"내일 {day}에", f"{day}하고 {following}에", f"{day}이랑 {following}에"], ASK_OFF)
+            + x([day, f"{day}에", f"{day} 하루"], ["쉬고"], [f"{following}에", f"{following}부터"], BACK))
+
+
 LATE_SORRY = x(["늦어서"], ["죄송합니다", "죄송해요", "미안합니다"])
 # What the writer is going to do, so not 늦었어요 ("I was late"), which stands in q_late after the bus that does not come.
 LATE = (now("늦다") + plan("늦다") + ["늦어서"] + now("지각하다") + plan("지각하다")
@@ -302,7 +312,7 @@ def works(place, who):
     """Works there now: not 일하고 alone, which 일하고 싶어요 (would like to) holds too."""
     return (x([f"{place}에서"], now("일하다") + ing("일하다") + cop(f"일하는 {who}", plain=True) + cop("일하는 사람", plain=True) + ["근무해요", "근무합니다", "근무하고 있어요", "근무하고 있습니다", "일을 해요", "일을 합니다", "일을 하고 있어요", "일을 하고 있습니다"])
             + x([f"{place}에서"], ["지금", "매일", "밤에", "낮에", "열심히"], now("일하다")) + x([f"{place}에서"], ["아르바이트", "알바"], ["해요", "합니다", "하고 있어요", "하고 있습니다"])
-            + [f"{place}에 다녀요", f"{place}에 다닙니다"] + x(["직장", "회사", "일하는 곳"], cop(place)[:3]) + [w for job in ("직원", "근로자", "아르바이트생") for w in cop(f"{place} {job}")] + [f"일은 {place}에서 해요"])
+            + [f"{place}에 다녀요", f"{place}에 다닙니다"] + x(["직장", "회사", "일하는 곳"], cop(place)[:3]) + [w for job in ("직원", "근로자", "아르바이트생") for w in cop(f"{place} {job}") + cop(f"{place}에서 일하는 {job}")] + (x(["공장에서"], ["자동차", "옷", "핸드폰", "상자", "기계"], ["만들어요", "만듭니다", "만들고 있어요", "만들고 있습니다"]) if place == "공장" else []) + [f"일은 {place}에서 해요"])
 
 
 ARRIVE = now("도착하다") + past("도착하다") + ["도착할 거예요", "도착할 겁니다", "도착할 것 같아요", "올 것 같아요", "도착이에요", "도착입니다", "도착 시간은", "도착 시간이", "올 거예요", "올 겁니다", "도착해", "도착할 거야", "시에 와", "올 거야"] + now("오다") + past("오다")
@@ -354,7 +364,7 @@ RESERVED = {
                    [("sorry", "lời xin lỗi lịch sự", SORRY, False), ("minutes", "đến muộn bao lâu", cop("십오 분", plain=True), True), ("late", "bạn sẽ đến muộn", LATE, False, x(["버스", "지하철", "기차"], ["십오 분", "십오 분쯤", "십오 분 정도"], now("늦다") + ["늦게"]))], 4, 45,
                    "죄송합니다. 십오 분 늦어요.", None),
  "cp5_mail_shift": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: chào, rồi hỏi thứ Bảy bạn có thể nghỉ không.", [("Ngày", "thứ Bảy")],
-                    [("greeting", "lời chào", GREET, False), ("day", "ngày nghỉ", ["토요일에"] + cop("토요일", plain=True), False), ("rest", "câu hỏi xin nghỉ", ASK_OFF, False)], 5, 50,
+                    [("greeting", "lời chào", GREET, False), ("day", "ngày nghỉ", ["토요일에"] + cop("토요일", plain=True), False), ("rest", "câu hỏi xin nghỉ", ASK_OFF + day_off("토요일", "일요일"), False, other_days("오늘", "내일", "모레", *(d for d in WEEK if d != "토요일")))], 5, 50,
                     "반장님, 안녕하세요. 토요일에 쉬어도 돼요?", None),
  "cp5_form_center": ("simple_form", FORM, "Hãy điền phiếu ở trung tâm việc làm với các thông tin trên thẻ." + HANGUL_FORM, [("Tên", "Phạm Linh (viết 팜 린)"), ("Địa chỉ", "Suwon (viết 수원)"), ("Điện thoại", "010-2222-3333")],
                      [("name", "tên", name_field("팜 린"), True), ("address", "địa chỉ", city_field("수원"), True), ("phone", "số điện thoại", phone("010-2222-3333"), True)], 2, 30, "팜 린 | 수원 | 010-2222-3333",
@@ -386,14 +396,14 @@ RESERVED = {
                        [("greeting", "lời chào", GREET, False), ("day", "ngày nghỉ", ["목요일에"] + cop("목요일", plain=True), False),
                         ("hospital", "bạn đi bệnh viện", x(["병원에"], now("가다") + ["가야 해요", "가야 돼요", "가야 합니다", "가야 해서", "가야 돼서", "가고 싶어요", "가고 싶습니다", "가서", "가니까", "가는데", "가기 때문에", "가려고 해요", "가려고 합니다"] + plan("가다"))
                          + ["병원 예약이 있어요", "병원 예약이 있습니다", "병원 진료가 있어요", "병원 진료가 있습니다", "병원 가요", "병원 갑니다"], False),
-                        ("rest", "xin nghỉ", REST, False, other_days("오늘", "내일", "모레", "주말", "다음 주", *(d for d in WEEK if d != "목요일")))], 5, 60, "반장님, 안녕하세요. 목요일에 병원에 가요. 목요일에 쉬어도 돼요?", None),
+                        ("rest", "xin nghỉ", REST + day_off("목요일", "금요일"), False, other_days("오늘", "내일", "모레", "주말", *(d for d in WEEK if d != "목요일")))], 5, 60, "반장님, 안녕하세요. 목요일에 병원에 가요. 목요일에 쉬어도 돼요?", None),
 }
 
 # Words of the variants that are in neither the course nor ko_text.ANSWER_ONLY: accepted from a learner, never shown (the
 # check of a shown text, INDEX.course, does not know them). Nouns may take particles and the copula. A word that is not
 # here and that the lexicon cannot explain is a slip of the pen, and stops the generator.
 ANSWER_NOUNS = set("""친구들 몸살 경기도 고장 곳 국적 극장 댁 도착 동료들 때문 베트남인 수원시 슈퍼 슈퍼마켓 아침밥 아르바이트 아르바이트생 안산시 알바 예약 요리 우리나라 작동 직장 출신""".split())
-ANSWER_WORDS = set("""결근하겠습니다 결근할게요 가려고 갈래요 감기라서 감사드려요 감사드립니다 감사해요 갑시다 걸렸으니까 게 그다음 그다음에 그러고 근무합니다 근무해요 근무했습니다 근무했어요 남아 남인데
+ANSWER_WORDS = set("""모레 모레부터 결근하겠습니다 결근할게요 가려고 갈래요 감기라서 감사드려요 감사드립니다 감사해요 갑시다 걸렸으니까 게 그다음 그다음에 그러고 근무합니다 근무해요 근무했습니다 근무했어요 남아 남인데
                    다녀요 다녔습니다 다녔어요 다니고 다닙니다 돌아올 돌아올게요 돌아와요 되나요 뚜언이라고 뚜언인데 란아 란이라고 란인데 마이라고 마이인데 멈췄으니까 만나기로 만날래요 만납시다
                    많으십니다 말씀해 먹을래요 볼래요 봅시다 부탁합니다 사나요 사랑합니다 사랑해요 사시나요 사시는 사십니까 수고하십니다 쉬게 시쯤 시쯤에 싶고 싶었습니다 싶은데
                    않아서 않았습니다 어디서 어디십니까 어떠십니까 왔고 움직여요 움직이지 작동하지 움직입니다 이후에 있나요 정각 주실 주실래요 지내요 축하드려요 축하해요 투이라고 투이인데

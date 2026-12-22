@@ -423,14 +423,22 @@ const PEOPLE = [
 const NATIVE_COUNT = [...NATIVE_ATTRIBUTIVE_UNITS.slice(1), "열", "열한", "열두"].join("|");
 const WEEKDAY = "[월화수목금토일]요일";
 const PART_OF_DAY = "아침|점심|저녁|낮|밤|새벽|오전|오후";
+const SINO_COUNT = "[일이삼사오육칠팔구십]+";
+/** People one goes along with who are not in PEOPLE: said of them alone, the sentence may still be about the speaker's work. */
+const COMPANY = [...PEOPLE, "남자친구", "여자친구", "사람", "이모", "삼촌", "사촌", "반장님", "사장님", "팀장님", "선배", "후배", "외국인"];
 
 /** When, since when, until when, how long and with whom (without spaces): it stands anywhere and leaves the rest as it is. */
 const CIRCUMSTANCES = [
   `(?:${PART_OF_DAY}|야간|평일|주말|${WEEKDAY})에(?:만)?`,
   `(?:매일|오늘|어제|그저께|지난주|지난)?(?:${PART_OF_DAY}|${WEEKDAY})(?:부터|까지)`,
-  "(?:오늘|어제|그저께|지난주|어젯밤|아까|며칠전|조금전)부터",
+  "(?:오늘|어제|그저께|지난주|지난달|작년|올해|어젯밤|아까|며칠전|조금전)부터",
+  // 아침 아홉 시부터 저녁 여섯 시까지, 여덟 시 반에
+  `(?:${PART_OF_DAY})?(?:${NATIVE_COUNT})시(?:반|(?:${SINO_COUNT})분)?(?:부터|까지|에)`,
+  // 2년 동안, 일 년째, 삼 일 전부터, 두 달 전에
+  `(?:(?:${SINO_COUNT})(?:년|개월|일|주일|주)|(?:${NATIVE_COUNT})(?:달|해)|하루|이틀|사흘|나흘|며칠|일주일)(?:동안|째|전부터|전에)`,
+  `(?:주말|날|${WEEKDAY})마다`,
   `(?:하루에|하루)?(?:${NATIVE_COUNT})시간(?:씩|정도|동안)?`,
-  `(?:제|저의|내|우리|저희)?(?:베트남|한국|회사|고향|같은회사)?(?:${[...PEOPLE, "사람", "이모", "삼촌", "사촌"].join("|")})(?:들|(?:${NATIVE_COUNT})명)?(?:하고|이?랑|와|과)`,
+  `(?:제|저의|내|우리|저희)?(?:베트남|한국|회사|고향|같은회사|남자|여자|친한|다른)?(?:${COMPANY.join("|")})(?:들|(?:${NATIVE_COUNT})명)?(?:하고|이?랑|와|과)`,
 ];
 
 /**
@@ -446,9 +454,10 @@ const SLOT_RUNS: SlotRunRules = {
     words: [
       "은", "는", "이", "가", "을", "를", "도", "좀", "아주", "정말", "진짜", "너무", "매우", "조금", "많이", "잘", "아직", "벌써", "이미", "빨리", "천천히",
       "자주", "가끔", "항상", "보통", "같이", "함께", "꼭", "다시", "계속", "조금만", "제일", "가장", "엄청", "꽤", "참", "굉장히", "갑자기", "자꾸", "또", "요즘", "심하게",
+      "되게", "무척", "정말로", "진짜로", "상당히", "혼자",
     ],
     patterns: CIRCUMSTANCES,
-    maxTokens: 6,
+    maxTokens: 8,
     numerals: ["한"],
     measures: ["개", "명", "마리", "장", "병", "잔", "권", "대", "시간", "그릇", "번", "분"],
   },
@@ -461,7 +470,7 @@ const SLOT_RUNS: SlotRunRules = {
 const CONCEPT_RUNS: SlotRunRules = {
   joinTokens: true,
   whole: isNumberToken,
-  insertions: { words: [...SLOT_RUNS.insertions!.words, "매일", "열심히", "혼자", "지금", "저는"], patterns: CIRCUMSTANCES, maxTokens: 6 },
+  insertions: { words: [...SLOT_RUNS.insertions!.words, "매일", "열심히", "지금", "저는"], patterns: CIRCUMSTANCES, maxTokens: 8 },
 };
 
 /** 제 친구는 …, 형이 …, 제 친구 이름은 …: said of somebody else, not of the speaker. 아파서, 오니까, 가는데 … close a clause (에서, 께서 do not). */

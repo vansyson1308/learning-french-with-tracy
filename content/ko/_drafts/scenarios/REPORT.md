@@ -1,6 +1,6 @@
 # scenarios — ingest report (ko-vi)
 
-Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 3
+Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -27,9 +27,7 @@ Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 3
 
 ## Validator errors (fix these records and ingest again)
 
-- speech: ko-vi:ul-l1-e8: requiredConcepts differ from item ko.speak.l_work
-- speech: ko-vi:ul-l3-e8: requiredConcepts differ from item ko.speak.l_work
-- writing: ko-vi:uq-l0-e8: rubric does not mirror task ko.write.q_sick
+- none
 
 ## Written
 

@@ -7,7 +7,7 @@ import { evaluateGuidedWriting, type WritingSlot } from "../writing/rubric";
 
 const words = [
   "저", "는", "호아", "예요", "공장", "에서", "일해요", "안산", "에", "살아요", "친구", "하고", "룸메이트", "수원", "민수", "씨", "내일", "오늘", "쉬어도", "돼요", "월요일", "금요일", "부터", "까지", "아침",
-  "저녁", "하루", "여덟", "시간", "배", "가", "아파요", "어제", "갑자기", "식당", "제", "베트남",
+  "저녁", "하루", "여덟", "시간", "배", "가", "아파요", "어제", "갑자기", "식당", "제", "베트남", "아홉", "여섯", "다섯", "시",
 ];
 const rules = ko.withLexicon!({ entries: words.map((surface, i) => ({ id: `ko:w:t${i}`, surface })) } as unknown as Parameters<NonNullable<typeof ko.withLexicon>>[0]);
 
@@ -27,6 +27,13 @@ describe("circumstances inside a run", () => {
   test("since when, from when to when, how long and with whom", () => {
     for (const heard of ["공장에서 오후에 일해요", "공장에서 월요일부터 금요일까지 일해요", "공장에서 하루에 여덟 시간 일해요", "공장에서 제 친구들하고 같이 일해요"]) expect([heard, says(heard, [["공장에서 일해요"]])]).toEqual([heard, true]);
     for (const heard of ["배가 어제부터 아파요", "배가 갑자기 아파요", "배가 오늘 아침부터 아파요"]) expect([heard, says(heard, [["배 아파요"]])]).toEqual([heard, true]);
+  });
+  test("clock spans, how long, how often, and which friends", () => {
+    for (const heard of [
+      "공장에서 여덟 시부터 다섯 시까지 일해요", "공장에서 아침 아홉 시부터 저녁 여섯 시까지 일해요", "공장에서 일 년째 일해요", "공장에서 2년 동안 일해요", "공장에서 주말마다 일해요",
+      "공장에서 남자 친구랑 일해요", "공장에서 친한 친구하고 일해요", "공장에서 반장님하고 일해요",
+    ]) expect([heard, says(heard, [["공장에서 일해요"]])]).toEqual([heard, true]);
+    for (const heard of ["배가 이틀 전부터 아파요", "배가 삼 일 전부터 아파요", "배가 되게 아파요"]) expect([heard, says(heard, [["배 아파요"]])]).toEqual([heard, true]);
   });
   test("never another place or another person", () => {
     for (const heard of ["공장 옆 식당에서 일해요", "공장에서 친구가 일해요", "공장에서 안 일해요"]) expect([heard, says(heard, [["공장에서 일해요"]])]).toEqual([heard, false]);

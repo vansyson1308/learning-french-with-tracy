@@ -1622,3 +1622,19 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/packs/ko-vi.json
 - compile: changed  src/content/speech/ko-speech-items.json
 - compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — ko: second-to-last answer-key recheck (refix-d), 16 findings
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — ko: answer-key recheck refix-d, the two interview answers kept apart
+
+- no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — ko: answer-key recheck refix-d, the two interview answers kept apart
+
+- compile: changed  src/content/interaction/ko-scenarios.json

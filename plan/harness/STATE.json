@@ -6,9 +6,9 @@
     "id": "P4e",
     "branch": "phase-4/ko-vi",
     "next": [
-      "Apply findings of content/ko/_drafts/review/findings/a2-swi.jsonl and check-decisions.jsonl (generators, then ko-pipeline.sh, course-draft validate, author.ts promote --target ko, golden --update) and of the refuter; log decisions; add cases to review/answers/",
-      "Independent audit (native-reviewer, about 10 % of lines no pass flagged, limit 2 % P0+P1) on a fixed commit; then content/ko/REVIEW-AI.md, plan/reports/P4e-ko-vi.md, STATUS, LEARNINGS, RC_HISTORY, ai-review:ko-vi in OWNER-FINAL-CHECKLIST",
-      "gates.sh full and web, PR, merge, confirm main; state.ts done P4e; dream; then P5g (session A is on branch phase-5/ear-source)"
+      "Last recheck of the ko answer keys (refix-d): apply its findings in content/ko/_drafts/_generators, promote, golden --update, add content/ko/_drafts/review/{findings,decisions,answers}/refix-d.jsonl; then fill content/ko/REVIEW-AI.md and plan/reports/P4e-ko-vi.md",
+      "gates.sh full and web, PR from phase-4/ko-vi, ready, wait, merge, confirm main; state.ts done P4e; dream",
+      "Then in this order, each on its pushed branch: phase-5/ear-source (P5g session A: refuter findings, PR, dispatch probe then extract for ko and zh), phase-5/language-bridge (P5h: merge main, recompile, gates, refuter, PR), phase-5/fsrs-visible (P5a: refuter findings, gates, PR), phase-5/story-retrieval (P5i, in work), phase-4/pt-vi (P3d-pt: voice decision, lexicon, units in work)"
     ]
   },
   "queue": [
