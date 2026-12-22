@@ -40,12 +40,12 @@ READINGS = [
  # Unit f: the weather.
  ("uf_forecast", "notice", "이번 주 날씨", para(["월요일은 맑아요.", "화요일에는 비가 와요.", "수요일은 흐려요.", "목요일부터 추워요."]), [R_NOTICE, TIME], [], 4),
  ("uf_seasons", "description", "한국의 날씨", para(["한국에는 봄, 여름, 가을, 겨울이 있어요. 여름은 덥고 비가 많이 와요. 겨울은 아주 추워요. 저는 가을을 제일 좋아해요."]), [R_TEXT], [], 4),
- ("uf_card", "notice", "저는요", para(["이름: 응우옌 남", "나라: 베트남", "직업: 근로자", "전화번호: 010-1234-5678"]), [R_WORDS], [], 4),
+ ("uf_card", "notice", "자기소개", para(["이름: 응우옌 남", "나라: 베트남", "직업: 회사원", "전화번호: 010-1234-5678"]), [R_WORDS], [], 4),
  # Unit g: signs, rules and messages at the factory.
  ("ug_signs", "notice", "공장 안", para(["위험", "금연", "출입 금지", "비상구", "소화기"]), [R_NOTICE, WORK], [], 5),
  ("ug_rules", "notice", "공장에서", para(["공장에서는 안전모를 쓰세요.", "장갑을 끼세요.", "기계에 손을 넣지 마세요.", "공장은 금연이에요."]), [R_NOTICE, RULES], [], 4),
  ("ug_shift", "notice", "근무 시간", para(["주간: 오전 여덟 시부터 오후 다섯 시까지", "야간: 오후 여덟 시부터 오전 다섯 시까지", "점심시간: 열두 시부터 한 시까지"]), [R_NOTICE, TIME], [], 3),
- ("ug_msg_leader", "message", "문자", para(["남 씨, 내일은 일곱 시에 출근하세요.", "식당 앞에서 만나요.", "반장님"]), [R_MSG], [], 3),
+ ("ug_msg_leader", "message", "반장님 문자", para(["남 씨, 내일은 일곱 시에 출근하세요.", "식당 앞에서 만나요."]), [R_MSG], [], 3),
  ("ug_menu", "notice", "식당 메뉴", para(["김밥 3,000원", "라면 4,000원", "비빔밥 7,000원", "음료수 1,500원"]), [R_NOTICE, NUM], [], 4),
  # Unit h: the station and the bus.
  ("uh_exits", "notice", "출구", para(["1번 출구: 시청", "2번 출구: 병원", "3번 출구: 고용센터"]), [R_NOTICE, NUM], [], 3),
@@ -64,13 +64,13 @@ READINGS = [
  # Checkpoint 3 (never used in lessons).
  ("cp3_msg_lan", "message", "문자", para(["남 씨, 기차가 다섯 시에 도착해요.", "역에 와 주세요. 가방이 두 개 있어요.", "란"]), [R_MSG], [], 3),
  ("cp3_notice_shop", "notice", "가게", para(["매일 오전 열 시부터 밤 열 시까지", "일요일 오전은 쉬어요.", "계산대에서 계산하세요."]), [R_NOTICE, TIME], [], 3),
- ("cp3_notice_staff", "notice", "직원 여러분", para(["오늘 이 층 화장실은 쓸 수 없어요.", "일 층 화장실을 쓰세요.", "사장님"]), [R_MSG, R_NOTICE], [], 2),
+ ("cp3_notice_staff", "notice", "직원 여러분", para(["오늘 이 층 화장실은 쓸 수 없어요.", "일 층 화장실을 쓰세요."]), [R_MSG, R_NOTICE], [], 2),
  ("cp3_text_friend", "description", "제 친구 투이", para(["투이 씨는 제 친구예요. 스물네 살이에요. 수원의 병원에서 일해요. 역 옆의 아파트에 살아요. 음악을 좋아해요."]), [R_TEXT], [], 5),
- ("cp3_msg_leader", "message", "문자", para(["흐엉 씨, 내일 회의는 오전 열 시예요.", "서류를 가져오세요.", "반장님"]), [R_MSG, TIME], [], 2),
+ ("cp3_msg_leader", "message", "반장님 문자", para(["흐엉 씨, 내일 회의는 오전 열 시예요.", "서류를 가져오세요."]), [R_MSG, TIME], [], 2),
  ("cp3_text_week", "narrative", "민수 씨의 한 주", para(["민수 씨는 월요일부터 금요일까지 일해요. 매일 자전거로 회사에 가요. 토요일에는 마트에서 장을 봐요. 일요일에는 집에서 책을 읽어요."]), [R_TEXT], [gl("장을 봐요", "đi chợ, mua đồ")], 4),
  # Capstone and placement.
  ("a1cap_msg_mother", "message", "문자", para(["흐엉, 엄마는 여섯 시까지 일해. 냉장고에 저녁이 있어."]), [R_MSG], [], 2),
- ("a1cap_invite", "message", "파티", para(["남 씨, 금요일 저녁에 우리 집에서 파티를 해요.", "일곱 시부터예요. 같이 가요?", "지영"]), [R_MSG], [], 3),
+ ("a1cap_invite", "message", "파티", para(["남 씨, 금요일 저녁에 우리 집에서 파티를 해요.", "일곱 시부터예요. 올 수 있어요?", "지영"]), [R_MSG], [], 3),
  ("pl_notice_shop", "notice", "식당", para(["점심: 열한 시부터 두 시까지", "저녁: 다섯 시부터 아홉 시까지", "월요일은 쉬어요."]), [R_NOTICE], [], 3),
  ("pl_message", "message", "문자", para(["민수 씨, 오늘은 집에 있어요. 저녁에 전화해 주세요. 란"]), [R_MSG], [], 2),
 ]
@@ -104,7 +104,7 @@ for slug, seg in [("nalssi", A("날씨")), ("bi", B("비")), ("usan", A("우산"
     CLIPS.append(C(f"uf_{slug}", "word_phrase", seg, [FW]))
 CLIPS += [
  C("uf_rain_tomorrow", "factual", A("내일은 비가 올 거예요."), [INFO, TIME], 2),
- C("uf_cold_wind", "factual", B("오늘은 춥고 바람이 많아요."), [INFO], 2),
+ C("uf_cold_wind", "factual", B("오늘은 춥고 바람이 많이 불어요."), [INFO], 2),
 ]
 # Unit g: instructions and facts at the factory.
 CLIPS += [

@@ -973,6 +973,9 @@ def _topic_object_forms(ko, index):
     return out
 
 
+HONOURED = re.compile(r"(어머니|아버지|부모님|할머니|할아버지|[가-힣]님)$")
+
+
 def _swap_forms(ko, index):
     out = []
     toks = ko.split(" ")
@@ -999,9 +1002,22 @@ def _swap_forms(ko, index):
         for p in ("와", "과"):
             if t.endswith(p) and len(t) > 1 and i + 1 < len(toks) and ends_in_consonant(t[:-1]) == (p == "과") and index.nounish(t[:-1]) and t not in index.forms:
                 out.append(" ".join(toks[:i] + [t[:-1] + "하고"] + toks[i + 1:]))
-        # 에게 ⇄ 한테
+        # 에게 ⇄ 한테, and 께 for the people one honours
         if t.endswith("에게"):
             out.append(" ".join(toks[:i] + [t[:-2] + "한테"] + toks[i + 1:]))
+            if HONOURED.search(t[:-2]):
+                out.append(" ".join(toks[:i] + [t[:-2] + "께"] + toks[i + 1:]))
+        if t.endswith("께") and HONOURED.search(t[:-1]):
+            out.append(" ".join(toks[:i] + [t[:-1] + "에게"] + toks[i + 1:]))
+        # 한국어 ⇄ 한국말 with its particle (한국어 책 keeps 한국어)
+        m = re.match(r"^한국(어|말)(를|을|는|은|가|이)$", t)
+        if m:
+            other = "한국말" if m.group(1) == "어" else "한국어"
+            out.append(" ".join(toks[:i] + [{"를": obj, "을": obj, "는": topic, "은": topic, "가": subj, "이": subj}[m.group(2)](other)] + toks[i + 1:]))
+        # 친구를 만나요 ⇄ 친구하고 만나요
+        nxt = re.sub(r"[.?!]+$", "", toks[i + 1]) if i + 1 < len(toks) else ""
+        if t[-1:] in ("을", "를") and index.nounish(t[:-1]) and index.forms.get(nxt, ("", ""))[0] == "만나다":
+            out.append(" ".join(toks[:i] + [t[:-1] + "하고"] + toks[i + 1:]))
         if t.endswith("한테"):
             out.append(" ".join(toks[:i] + [t[:-2] + "에게"] + toks[i + 1:]))
     # a leading time word with or without 은/는
@@ -1026,7 +1042,8 @@ def _formal_forms(vi, ko, index):
         body, punct = m.group(1), m.group(2)
         toks = body.split(" ")
         last = toks[-1]
-        q = punct.startswith("?")
+        # a question also without its mark (the spoken variants carry none): 어디예요 → 어디입니까, 갈까요 has no 합쇼체
+        q = punct.startswith("?") or (not punct and bool(re.search(r"(^| )(어디|몇|뭐|무엇|누구|누가|얼마|어떻게|언제|왜|무슨|어느)", body)))
         new = None
         info = index.forms.get(last)
         AUX = {"거예요": "겁니", "싶어요": "싶습니", "않아요": "않습니", "못해요": "못합니", "아니에요": "아닙니"}
@@ -1043,8 +1060,8 @@ def _formal_forms(vi, ko, index):
                 new = _formal(lemma, q)
             elif last == _past(lemma) + "어요":
                 new = _past(lemma) + ("습니까" if q else "습니다")
-            elif last == _eu(lemma, "세요") and not q:
-                new = _eu(lemma, "십시오")
+            elif last == _eu(lemma, "세요"):
+                new = _eu(lemma, "세요")[:-2] + "십니까" if q else _eu(lemma, "십시오")
         else:
             for cop, formal in (("이었어요", "이었습니"), ("였어요", "였습니"), ("이에요", "입니"), ("예요", "입니")):
                 if last.endswith(cop) and index.nounish(last[: -len(cop)]):
