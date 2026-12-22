@@ -14,6 +14,7 @@ import type { TodaySummaryStats } from "@/components/session/session-summary";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { useCourseContent } from "@/lib/content";
 import { dueReviewQueue } from "@/lib/learning/engine";
+import { BACKLOG_SHOWN_MAX } from "@/lib/learning/memory-view";
 import {
   TODAY_PRESETS,
   type TodayPlan,
@@ -23,6 +24,7 @@ import { todayPlanOf } from "@/lib/learning/today-snapshot";
 import { firstAttemptAccuracy } from "@/lib/session/reducer";
 import type { SessionDefinition } from "@/lib/session/types";
 import { useProgress, XP_PER_LESSON } from "@/lib/store";
+import { returning } from "@/lib/streak";
 
 function isPreset(value: unknown): value is TodayPreset {
   return typeof value === "string" && value in TODAY_PRESETS;
@@ -87,7 +89,9 @@ export default function TodaySessionRoute() {
         const firsts = Object.entries(controller.state.firstResults).filter(([id]) =>
           assessmentStepIds.has(id)
         );
+        const remainingBacklog = dueReviewQueue(definition.courseId, live?.cards).length;
         return {
+          spread: remainingBacklog > BACKLOG_SHOWN_MAX || returning(useProgress.getState(), new Date()) !== null,
           reviewsCompleted: plan.reviewCount,
           newWordsIntroduced: plan.newCount,
           firstAttemptAccuracy:
@@ -95,7 +99,7 @@ export default function TodaySessionRoute() {
               ? firstAttemptAccuracy(controller.state)
               : firsts.filter(([, ok]) => ok).length / firsts.length,
           xpEarned: Math.min(controller.assessmentsCompleted, XP_PER_LESSON),
-          remainingBacklog: dueReviewQueue(definition.courseId, live?.cards).length,
+          remainingBacklog,
         };
       }}
     />

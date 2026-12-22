@@ -80,6 +80,8 @@ Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm 
 - ☐ Mở một khoá tiếng Nhật/Hàn/Trung (gói cơ bản): phiên âm hiện dưới lựa chọn; Hồ sơ → "Hiện phiên âm" tắt được (P4a).
 - ☐ Để ý app có tự thoát lúc mở không (L13 trong `release/KNOWN_LIMITATIONS.md`: chỉ thấy một lần trên emulator x86_64; điện thoại arm64 chưa ai thử). Các mục trên đã chạy tự động trên emulator API 34/30 (P3h, `plan/reports/P3h.md`), nên lượt này chỉ để xác nhận trên máy thật.
 - ☐ Báo Claude kết quả (ĐẠT / LỖI + ảnh chụp). Lỗi P0/P1 → Claude sửa → candidate tiếp theo (cùng khoá).
+- ☐ **Nhắc học theo giờ người học tự đặt (P5a): có làm không?** Hiện app không gửi thông báo nào. Muốn có, app cần thêm thư viện `expo-notifications` và quyền thông báo của Android, nên phải sửa phần khai báo quyền trên cửa hàng. Đề xuất: chưa làm trong v1.0; nếu tester đóng thử nghiệm hỏi thì làm ở bản sau, tắt sẵn, mỗi ngày tối đa một lần, chỉ theo giờ người học đặt.
+- ☐ Xem lịch ôn trên điện thoại thật: Luyện tập (bảng 7 ngày), Hồ sơ → "Trí nhớ từ vựng", dòng "Vì sao hỏi lúc này" sau một câu trả lời; cỡ chữ lớn nhất không bị cắt (P5a).
 
 ## E. Thông tin cửa hàng (P6a)
 - ☐ Xác nhận email hỗ trợ (`release/support-contact.json` hiện là `duymank250997@gmail.com`, tạm thời) và tên nhà phát triển hiển thị trên cửa hàng.

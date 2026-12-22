@@ -50,7 +50,9 @@ Phase 10 and verified on the merged manifest.
 The closed-testing track needs the complete form. Enter the answers above
 ("No data collected"); the Console-by-Console list is in
 `PLAY_STORE_LISTING.md` § Data safety. Privacy policy 1.3 (2026-11-05) only
-generalised the course wording; data handling is unchanged.
+generalised the course wording; data handling is unchanged. Policy 1.4
+(2026-12-22) names two new on-device records, the words met in stories and the
+fitted review schedule. Nothing new leaves the device: the answers stay the same.
 
 ## Owner-supplied items
 

@@ -48,6 +48,8 @@ export type ExerciseStep = {
   phase?: TodayPhase;
   /** Exam listening parts (QC 2026-10-29 §1.4): plays allowed, overriding the clip's scored policy. */
   maxPlays?: number;
+  /** P5i: the word the learner took this one for; both are shown side by side after the answer. */
+  contrastWith?: string;
   /** A track above its course's level: words the course has not taught, to tap for their meaning (QC 2026-11-01 §2.5). */
   glossary?: { surface: string; gloss: string }[];
   /** Exam message parts (QC 2026-10-29 §1.5): score the first answer in points with this rubric spec. */
