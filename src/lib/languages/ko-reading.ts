@@ -88,26 +88,53 @@ function isPlainForm(unit: string, s: string, u: string, a: string): boolean {
 export type KoreanWords = {
   /** Words that take particles, by spelling. */
   nouns: ReadonlyMap<string, readonly string[]>;
+  /** Of those, the spellings that are pronouns. */
+  pronouns: ReadonlySet<string>;
   /** Predicates: [lexeme id, stems]. */
   predicates: readonly (readonly [string, string])[];
 };
+
+/** Pronouns that changed with their particle, and the pronoun they belong to. */
+const CONTRACTED: Readonly<Record<string, string>> = { 내: "나", 내가: "나", 내게: "나", 난: "나", 제가: "저", 제게: "저" };
+/** Particles that show the syllable before them to be a word of its own; copula and 요 also follow a stem. */
+const CLEAR_PARTICLE = /^들?(?:(은|이|을|과|이랑|으로)|(는|가|를|와|랑)|(?:의|에|에서|에게|에게서|한테|한테서|도|만|하고|로|까지|부터|보다|처럼|마다|밖에)(?:는|도|만)?)$/;
+/** Numbers and adverbs of one syllable: 오는 is "coming", hardly ever "five" with a particle. */
+const NO_TOPIC = new Set([..."이사오한두세좀잘안못다또왜"]);
+
+/** One syllable and a particle that goes with its last sound (물은, 차는; not 길는, a form of 길다). */
+function standsAlone(syllable: string, rest: string): boolean {
+  const m = CLEAR_PARTICLE.exec(rest);
+  if (m === null || NO_TOPIC.has(syllable)) return false;
+  const closed = finalOf(syllable) !== 0;
+  return rest.startsWith("들") || !((m[1] !== undefined && !closed) || (m[2] !== undefined && closed));
+}
 
 /** Helper predicates of grammar, no entry of the lexicon: want to, not, cannot, stop. */
 const AUXILIARIES = ["싶|싶으|싶어", "않|않으|않아", "못하|못하|못해", "말|말|말아"];
 export const isKoreanAuxiliary = (unit: string) => AUXILIARIES.some((stems) => isKoreanPredicateForm(unit, stems));
 
+/** Nouns spelt like a common form of a predicate we also have (해: the sun, or 하다). */
+export const KOREAN_NOUN_OR_PREDICATE: ReadonlySet<string> = new Set(["해", "사고", "산"]);
+
 /** Every word of the lexicon `unit` can be: predicates that fit, and the longest noun that leaves only particles. */
 export function koreanUnit(unit: string, words: KoreanWords): string[] {
   const out: string[] = [];
   for (const [id, stems] of words.predicates) if (isKoreanPredicateForm(unit, stems)) out.push(id);
+  const pronoun = CONTRACTED[unit];
+  if (pronoun !== undefined && words.nouns.has(pronoun)) return [...words.nouns.get(pronoun)!, ...out];
   for (let len = unit.length; len >= 1; len--) {
-    const ids = words.nouns.get(unit.slice(0, len));
-    if (ids !== undefined && AFTER_NOUN.test(unit.slice(len))) {
-      // A one-syllable noun with a long tail is more often the start of an unknown word (이+야기).
-      if (len === 1 && out.length > 0) break;
-      for (const id of ids) if (!out.includes(id)) out.push(id);
-      break;
+    const noun = unit.slice(0, len);
+    const rest = unit.slice(len);
+    const ids = words.nouns.get(noun);
+    if (ids === undefined || !AFTER_NOUN.test(rest)) continue;
+    if (len === 1 && out.length > 0) {
+      // 자고 is 자다, not a word 자 with the copula. 나는 and 봄에 (not 보다 + ㅁ) are the noun; 배는, 입은 can be both.
+      if (!standsAlone(noun, rest)) break;
+      if ((words.pronouns.has(noun) && rest !== "가") || finalOf(noun) === FINAL.mieum) return [...ids];
+      if (words.pronouns.has(noun)) break;
     }
+    for (const id of ids) if (!out.includes(id)) out.push(id);
+    break;
   }
   return out;
 }

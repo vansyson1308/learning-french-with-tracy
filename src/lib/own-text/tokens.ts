@@ -8,7 +8,7 @@
  * lexicon (the story segmenter), with Intl.Segmenter only for the stretches no entry covers.
  */
 import { keyDictionary, lookaheadMatch } from "../languages/cjk";
-import { AFTER_NOUN, isKoreanAuxiliary, koreanUnit } from "../languages/ko-reading";
+import { AFTER_NOUN, isKoreanAuxiliary, KOREAN_NOUN_OR_PREDICATE, koreanUnit } from "../languages/ko-reading";
 import type { LanguageRules } from "../languages/types";
 import type { LexemeMeta } from "../learning/lexicon-index";
 
@@ -209,24 +209,30 @@ function latinResolver(index: Index, rules: LanguageRules, endings: readonly (re
 
 function koreanResolver(index: Index, stems: Record<string, string>) {
   const nouns = new Map<string, string[]>();
+  const pronouns = new Set<string>();
+  /** Particles have entries of their own, but written alone 하고 is a form of 하다. */
+  const particles = new Set<string>();
   for (const [form, ids] of index.heads) {
     const nominal = ids.filter((id) => !["verb", "adjective", "expression", "interjection", "other", "conjunction"].includes(index.pos.get(id) ?? ""));
     // Counters (시, 층, 살) take particles too; the particles themselves are no nouns.
     if (!AFTER_NOUN.test(form)) nominal.push(...ids.filter((id) => index.pos.get(id) === "other"));
+    else if (ids.every((id) => index.pos.get(id) === "other")) particles.add(form);
     if (nominal.length > 0 && !form.includes(" ")) nouns.set(form, nominal);
+    if (ids.some((id) => index.pos.get(id) === "pronoun")) pronouns.add(form);
   }
-  const words = { nouns, predicates: Object.entries(stems).filter(([id]) => index.pos.has(id)) };
+  const words = { nouns, pronouns, predicates: Object.entries(stems).filter(([id]) => index.pos.has(id)) };
   const cache = new Map<string, Omit<TextToken, "text">>();
   return (text: string): TextToken[] => {
     const key = tokenKey(text);
     let found = cache.get(key);
     if (found === undefined) {
       const direct = lookUp(key, index);
-      const ids = direct === null ? koreanUnit(key, words) : [];
+      const either = direct?.kind === "word" && KOREAN_NOUN_OR_PREDICATE.has(key);
+      const ids = direct === null || either || particles.has(key) ? koreanUnit(key, words) : [];
       const bare = SAFE_PARTICLE.exec(key)?.[1] ?? key;
       const own = index.own.get(bare);
-      if (direct !== null) found = direct;
-      else if (ids.length > 0) found = { kind: "word", ids };
+      if (direct !== null && (ids.length === 0 || direct.kind !== "word")) found = direct;
+      else if (ids.length > 0) found = { kind: "word", ids: either ? [...new Set([...direct.ids!, ...ids])] : ids };
       else if (own !== undefined) found = { kind: "own", ids: [own] };
       else if (isKoreanAuxiliary(key)) found = { kind: "function" };
       else found = { kind: "outside", key: bare };

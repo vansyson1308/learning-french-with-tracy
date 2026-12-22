@@ -59,6 +59,19 @@ describe("words of a sentence", () => {
     expect(show("es", "Fuimos al río.")).toBe("Fuimos>ser/ir al>· río>rio/reir");
   });
 
+  test("Korean: a word of one syllable keeps its particle, beside or before a predicate that looks the same", () => {
+    const cases: [string, string][] = [
+      ["나는", "na"], ["나도", "na"], ["나를", "na"], ["나만", "na"], ["내가", "na"], ["내", "na"], ["난", "na/nada"], ["나가", "nagada"], ["나고", "nada"], ["나요", "nada"],
+      ["저는", "jeo"], ["저도", "jeo"], ["제가", "jeo"], ["제", "je"], ["너는", "?"], ["네가", "?"],
+      ["물은", "mul"], ["집에", "jip"], ["책도", "chaek"], ["차는", "cha"], ["배를", "bae"], ["눈이", "nun"], ["말은", "mal"], ["일도", "il"], ["그는", "geu"], ["이는", "i"],
+      ["봄에", "bom"], ["입은", "ipda/ip"], ["해도", "hada/hae"], ["길는", "gilda"], ["오는", "oda"], ["사도", "sada"], ["하는", "hada"], ["자는", "jada"],
+      // Written alone a particle is the predicate it looks like: 하고 싶어요, 여기 와.
+      ["하고", "hada"], ["와", "oda"], ["해", "hae/hada"], ["사고", "sago/sada"],
+    ];
+    for (const [unit, expected] of cases) expect(show("ko", unit)).toBe(`${unit}>${expected}`);
+    expect(show("ko", "공부를 하고 싶어요.")).toBe("공부를>gongbu 하고>hada 싶어요>·");
+  });
+
   test("German: a capital inside a sentence tells the noun from the verb; at its start both stay", () => {
     expect(show("de", "Ich habe eine Frage.")).toContain("Frage>frage");
     expect(show("de", "Ich frage dich.")).toContain("frage>fragen");
