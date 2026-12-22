@@ -15,7 +15,7 @@ export type NewHit = { rule: string; ref: string };
 export const RULE_HITS_MAX = 10;
 /** Different sentences that make a rule worth a card. */
 export const RULE_CARD_HITS = 2;
-/** The first review of a new rule. The schedule's own first steps keep the next ones close (rule-schedule test: within 3 days). */
+/** When the first review of a new rule falls due. Today takes one new rule at a time, so with several it can come later. */
 export const RULE_FIRST_DAYS = 1;
 
 const whole = (n: unknown): n is number => typeof n === "number" && Number.isInteger(n) && n >= 0;

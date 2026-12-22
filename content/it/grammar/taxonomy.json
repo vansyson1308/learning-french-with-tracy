@@ -8,7 +8,6 @@
       "tre",
       "quattro",
       "cinque",
-      "sei",
       "sette",
       "otto",
       "nove",
@@ -176,8 +175,8 @@
         "en": "il, lo, la, l': the right article"
       },
       "explain": {
-        "vi": "Giống đực: il libro, lo zaino (trước z, s + phụ âm), l'amico. Giống cái: la casa, l'amica. Số nhiều: i, gli, le.",
-        "en": "Masculine: il libro, lo zaino (before z, s + consonant), l'amico. Feminine: la casa, l'amica. Plural: i, gli, le."
+        "vi": "Giống đực: il libro, lo zaino (trước z, s + phụ âm và vài âm khác), l'amico. Giống cái: la casa, l'amica. Số nhiều: i, gli, le.",
+        "en": "Masculine: il libro, lo zaino (before z, s + consonant and a few more), l'amico. Feminine: la casa, l'amica. Plural: i, gli, le."
       },
       "contrast": {
         "vi": "ngôi nhà, quyển sách",
@@ -191,7 +190,7 @@
           "wrong": "Il casa è grande.",
           "right": "La casa è grande.",
           "native": {
-            "vi": "Ngôi nhà to.",
+            "vi": "Ngôi nhà đó to.",
             "en": "The house is big."
           }
         },
@@ -199,7 +198,7 @@
           "wrong": "Il zaino è nuovo.",
           "right": "Lo zaino è nuovo.",
           "native": {
-            "vi": "Ba lô mới.",
+            "vi": "Cái ba lô đó mới.",
             "en": "The backpack is new."
           }
         },
@@ -207,7 +206,7 @@
           "wrong": "La acqua è fredda.",
           "right": "L'acqua è fredda.",
           "native": {
-            "vi": "Nước lạnh.",
+            "vi": "Nước này lạnh.",
             "en": "The water is cold."
           }
         },
@@ -289,7 +288,7 @@
           "after": "(?:{noun}|zaino|studente|amico|albergo|appuntamento|ospedale)"
         },
         {
-          "pair": "(?:un|uno|una) ([aeiou]\\w+)>un\\1"
+          "pair": "(?:un|uno) ([aeiou]\\w+)>un\\1"
         },
         {
           "pair": "un([aeiou]\\w+)>un \\1"
@@ -304,16 +303,17 @@
         "en": "Age, hunger, thirst, sleepiness: avere"
       },
       "explain": {
-        "vi": "Người Ý \"có\" tuổi, \"có\" cơn đói: Ho venti anni, ho fame, ho sonno. Không dùng essere ở đây.",
-        "en": "In Italian you \"have\" years and hunger: Ho venti anni, ho fame, ho sonno. Do not use essere here."
+        "vi": "Người Ý \"có\" tuổi, \"có\" cơn đói: Ho vent'anni, ho fame, ho sonno. Không dùng essere ở đây.",
+        "en": "In Italian you \"have\" years and hunger: Ho vent'anni, ho fame, ho sonno. Do not use essere here."
       },
       "examples": [
         {
-          "wrong": "Sono venti anni.",
-          "right": "Ho venti anni.",
+          "wrong": "Io sono vent'anni.",
+          "right": "Io ho vent'anni.",
           "accept": [
             "Ho vent'anni.",
-            "Io ho venti anni."
+            "Io ho venti anni.",
+            "Ho venti anni."
           ],
           "native": {
             "vi": "Tôi hai mươi tuổi.",
@@ -332,11 +332,12 @@
           }
         },
         {
-          "wrong": "Lui è trenta anni.",
-          "right": "Lui ha trenta anni.",
+          "wrong": "Lui è trent'anni.",
+          "right": "Lui ha trent'anni.",
           "accept": [
-            "Ha trenta anni.",
-            "Lui ha trent'anni."
+            "Ha trent'anni.",
+            "Lui ha trenta anni.",
+            "Ha trenta anni."
           ],
           "native": {
             "vi": "Anh ấy ba mươi tuổi.",
@@ -359,8 +360,8 @@
         "en": "There is, there are: c'è, ci sono"
       },
       "explain": {
-        "vi": "C'è với một thứ, ci sono với nhiều thứ: C'è un bar, ci sono due letti. Avere chỉ dùng khi ai đó sở hữu.",
-        "en": "C'è for one thing, ci sono for several: C'è un bar, ci sono due letti. Avere is only for what someone owns."
+        "vi": "C'è với một thứ, ci sono với nhiều thứ: C'è un bar, ci sono due letti. Avere cần một chủ thể có thứ đó: Ho un gatto.",
+        "en": "C'è for one thing, ci sono for several: C'è un bar, ci sono due letti. Avere needs someone who has the thing: Ho un gatto."
       },
       "contrast": {
         "vi": "Ở đây có một quán bar.",
@@ -371,7 +372,7 @@
       },
       "examples": [
         {
-          "wrong": "Ha un bar qui vicino.",
+          "wrong": "Ci sono un bar qui vicino.",
           "right": "C'è un bar qui vicino.",
           "accept": [
             "Qui vicino c'è un bar."
@@ -390,7 +391,7 @@
           }
         },
         {
-          "wrong": "Ha due chiavi qui.",
+          "wrong": "C'è due chiavi qui.",
           "right": "Ci sono due chiavi qui.",
           "accept": [
             "Qui ci sono due chiavi."
@@ -477,7 +478,8 @@
       "detect": [
         {
           "pair": "({stem})(?:o|i|a|e|iamo|ate|ete|ite|ano|ono|are|ere|ire|isco|isci|isce|iscono)>\\1(?:o|i|a|e|iamo|ate|ete|ite|ano|ono|are|ere|ire|isco|isci|isce|iscono)",
-          "before": "(?:io|tu|lui|lei|noi|voi|loro|marco|anna|paolo|(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane))(?: non)?"
+          "before": "(?:io|tu|lui|lei|noi|voi|loro|marco|anna|paolo|(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane))(?: non)?",
+          "silentOn": "\\w[òéèì]$"
         },
         {
           "pair": "(?:{essere}|essere)>{essere}|(?:{avere}|avere)>{avere}",
@@ -530,7 +532,8 @@
           "wrong": "Non mi piaccio il caffè.",
           "right": "Non mi piace il caffè.",
           "accept": [
-            "A me non piace il caffè."
+            "A me non piace il caffè.",
+            "Il caffè non mi piace."
           ],
           "native": {
             "vi": "Tôi không thích cà phê.",
@@ -576,7 +579,7 @@
           "wrong": "La casa è piccolo.",
           "right": "La casa è piccola.",
           "native": {
-            "vi": "Ngôi nhà nhỏ.",
+            "vi": "Ngôi nhà đó nhỏ.",
             "en": "The house is small."
           }
         },
@@ -584,7 +587,7 @@
           "wrong": "Le scarpe sono nero.",
           "right": "Le scarpe sono nere.",
           "native": {
-            "vi": "Đôi giày màu đen.",
+            "vi": "Đôi giày đó có màu đen.",
             "en": "The shoes are black."
           }
         },
@@ -592,7 +595,7 @@
           "wrong": "I ragazzi sono alto.",
           "right": "I ragazzi sono alti.",
           "native": {
-            "vi": "Các cậu bé cao.",
+            "vi": "Các cậu bé đó cao.",
             "en": "The boys are tall."
           }
         },
@@ -600,7 +603,7 @@
           "wrong": "La macchina è nuovo.",
           "right": "La macchina è nuova.",
           "native": {
-            "vi": "Chiếc ô tô mới.",
+            "vi": "Chiếc ô tô đó mới.",
             "en": "The car is new."
           }
         }
@@ -608,7 +611,7 @@
       "detect": [
         {
           "pair": "({adjo}h?)(?:o|a|i|e)>\\1(?:o|a|i|e)|(vecch)(?:io|ia|i|ie)>\\2(?:io|ia|i|ie)|(grand|gentil|verd)(?:o|a|i|e)>\\3(?:e|i)",
-          "before": "^(?!.*\\b(?:io|tu|sei|siamo|siete|mi)\\b).*\\b(?:il|lo|la|i|gli|le|un|uno|una|mio|mia|{num}|l\\w+|un\\w+)(?: .*)?"
+          "before": "^(?!.*\\b{avere}(?: molt[oa])?$)(?!.*\\b(?:io|tu|sei|siamo|siete|mi)\\b).*\\b(?:il|lo|la|i|gli|le|un|uno|una|mio|mia|{num}|l\\w+|un\\w+)(?: .*)?"
         }
       ]
     },
@@ -620,8 +623,8 @@
         "en": "Two or more: the plural form"
       },
       "explain": {
-        "vi": "Đuôi -o và -e thành -i, đuôi -a thành -e: due libri, due chiavi, due case. Từ mượn như film không đổi.",
-        "en": "Endings -o and -e become -i, ending -a becomes -e: due libri, due chiavi, due case. Loanwords such as film do not change."
+        "vi": "Đuôi -o và -e thành -i, danh từ giống cái đuôi -a thành -e: due libri, due chiavi, due case. Giống đực đuôi -a thành -i: due problemi. Từ mượn như film không đổi.",
+        "en": "Endings -o and -e become -i, feminine -a becomes -e: due libri, due chiavi, due case. Masculine -a becomes -i: due problemi. Loanwords such as film do not change."
       },
       "contrast": {
         "vi": "Tôi có hai quyển sách.",
@@ -665,7 +668,7 @@
       "detect": [
         {
           "pair": "(\\w+)[oe]>\\1i|(\\w+)a>\\2e|(\\w+)io>\\3i|(\\w+)a>\\4i",
-          "before": "(?:{num}|\\d+)"
+          "before": "(?:(?<!\\b(?:alle|dalle|le) )(?:{num}|\\d+)|(?:ho|hai|ha|abbiamo|avete|hanno|ci sono|vorrei) sei)"
         }
       ]
     },
@@ -677,15 +680,17 @@
         "en": "The past: avere or essere + participle"
       },
       "explain": {
-        "vi": "Ho mangiato, ho dormito; nhưng động từ di chuyển đi với essere: sono andato, sono arrivata. Sau đó là phân từ, không phải nguyên thể.",
-        "en": "Ho mangiato, ho dormito; but verbs of movement take essere: sono andato, sono arrivata. What follows is the participle, not the infinitive."
+        "vi": "Ho mangiato, ho dormito; nhưng andare, arrivare, venire, partire đi với essere: sono andato, sono arrivata. Sau đó là phân từ, không phải nguyên thể.",
+        "en": "Ho mangiato, ho dormito; but andare, arrivare, venire, partire take essere: sono andato, sono arrivata. What follows is the participle, not the infinitive."
       },
       "examples": [
         {
           "wrong": "Ho andato a Roma.",
           "right": "Sono andato a Roma.",
           "accept": [
-            "Sono andata a Roma."
+            "Sono andata a Roma.",
+            "Io sono andato a Roma.",
+            "Io sono andata a Roma."
           ],
           "native": {
             "vi": "Tôi đã đi Roma.",
@@ -710,7 +715,7 @@
             "Noi abbiamo mangiato la pasta."
           ],
           "native": {
-            "vi": "Chúng tôi đã ăn mì.",
+            "vi": "Chúng tôi đã ăn mì Ý.",
             "en": "We ate the pasta."
           }
         }

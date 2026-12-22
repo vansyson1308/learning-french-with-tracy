@@ -43,6 +43,26 @@ describe("grammar detectors (P5e)", () => {
     expect(run("I have cat a", "I have a cat")).toEqual([]);
   });
 
+  test("accents are folded, but a detector may stay silent on a word that only its accent tells apart", () => {
+    const es = compileRuleSet({ unit: "word", classes: {}, rules: [{ id: "es:rule:person", detect: [{ pair: "habl(?:o|e|a)>habl(?:o|e|a)", silentOn: "[óé]$" }] }] });
+    const said = (answer: string, key: string) => detectRules(es, answer, [key], languageRules("es")).map((t) => t.ruleId);
+    expect(said("Yo habla español.", "Yo hablo español.")).toEqual(["es:rule:person"]);
+    // Another tense, not another person, on either side.
+    expect(said("Yo hablé español.", "Yo hablo español.")).toEqual([]);
+    expect(said("Ella habla.", "Ella habló.")).toEqual([]);
+    // An accent both sentences have says nothing.
+    expect(said("Yo habla con José.", "Yo hablo con José.")).toEqual(["es:rule:person"]);
+  });
+
+  test("the answer on screen comes first; a tag says which accepted answer it was read from", () => {
+    const tags = detectRules(en, "She have a cat", ["She has got a cat.", "She has a cat.", "She has a cat now."], languageRules("en"));
+    expect(tags).toMatchObject([{ ruleId: "en:rule:third-person-s", key: "She has a cat." }]);
+    const both = detectRules(en, "She have a cat now", ["He she has a cat now", "She has a cat now."], languageRules("en"));
+    expect(both[0]!.key).toBe("She has a cat now.");
+    // Both explain it: the shown one, also when the other is as close.
+    expect(detectRules(en, "I have cat", ["I have a cat.", "I have cats and a cat.", "I have a cat, yes."], languageRules("en"))[0]!.key).toBe("I have a cat.");
+  });
+
   test("the closest key decides, and an unrelated answer has no tag", () => {
     expect(run("Good morning", "She drinks coffee.")).toEqual([]);
     expect(run("", "She drinks coffee.")).toEqual([]);

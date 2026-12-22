@@ -49,6 +49,8 @@ export type SessionController = {
   assessmentsCompleted: number;
   /** P5e: after a wrong answer, the grammar rule to show: the one it broke, or the one the step is about. */
   brokenRule: GrammarRule | null;
+  /** The accepted answer that rule was read from, when it is not the one shown as correct. */
+  brokenRuleNear: string | null;
   onAnswer: (value: SessionMachineState["answer"]) => void;
   onCheck: () => void;
   /** "I don't know" (§117) — placement only; records a declared gap. */
@@ -276,7 +278,8 @@ export function useSessionController(definition: SessionDefinition): SessionCont
       dispatch({ type: "continue" });
       return;
     }
-    progress.noteRules(definition.courseId, broken.filter((b) => b.ref !== "").map((b) => ({ rule: b.rule.id, ref: b.ref })));
+    // Only the rule that was shown and is practised next: another one would stay open without a word about it.
+    if (first.ref !== "") progress.noteRules(definition.courseId, [{ rule: first.rule.id, ref: first.ref }]);
     dispatch({ type: "continue", repair: repairStep(definition.courseId, step, state.attempts[step.stepId] ?? 1, first) });
   }, [state, definition, progress, broken]);
 
@@ -341,6 +344,7 @@ export function useSessionController(definition: SessionDefinition): SessionCont
     lastMutated,
     assessmentsCompleted,
     brokenRule: broken[0]?.rule ?? null,
+    brokenRuleNear: broken[0]?.near ?? null,
     onAnswer,
     onCheck,
     onSkip,

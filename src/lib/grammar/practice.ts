@@ -19,7 +19,7 @@ import { grammarFor, type GrammarRule } from "./content";
 import { detectRules } from "./detect";
 import { isOpen, lastHit, sentenceRef, wantsCard, type GrammarProgress, type RuleNote } from "./progress";
 
-export type BrokenRule = { rule: GrammarRule; /** For the store: which sentence, not what was written. */ ref: string; /** The learner's sentence, for the screen only. */ sentence: string };
+export type BrokenRule = { rule: GrammarRule; /** For the store: which sentence, not what was written. */ ref: string; /** The learner's sentence, for the screen only. */ sentence: string; /** The accepted answer the rule was read from, when the screen shows another one. */ near?: string };
 
 /** Rules a WRONG answer broke, at most two. Empty when the detectors cannot name the mistake for certain. */
 export function brokenRules(courseId: string, exercise: Exercise, answer: Answer): BrokenRule[] {
@@ -34,7 +34,7 @@ export function brokenRules(courseId: string, exercise: Exercise, answer: Answer
     const ref = sentenceRef(exercise.type === "guidedWriting" ? exercise.id : form.keys[0]!);
     for (const tag of detectRules(grammar.set, form.answer, form.keys, rules)) {
       const rule = grammar.byId.get(tag.ruleId);
-      if (rule && !found.has(rule.id)) found.set(rule.id, { rule, ref, sentence: form.answer });
+      if (rule && !found.has(rule.id)) found.set(rule.id, { rule, ref, sentence: form.answer, ...(tag.key === form.keys[0] ? {} : { near: tag.key }) });
     }
   }
   return [...found.values()].slice(0, 2);

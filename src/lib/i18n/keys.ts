@@ -490,6 +490,7 @@ export type MessageKey =
   | "rules.less"
   | "rules.mixNote"
   | "rules.more"
+  | "rules.near"
   | "rules.nothing"
   | "rules.open"
   | "rules.practiceFixed"
@@ -775,4 +776,4 @@ export type MessageKey =
   | "weekdayFull.5"
   | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 773;
+export const MESSAGE_KEY_COUNT = 774;

@@ -134,9 +134,12 @@ export function ExplainHelp({ courseId, exercise, answer }: { courseId: string; 
     // A text of the learner's own has no single right sentence to explain with; it has "Gợi ý" instead.
     const broken = exercise && exercise.type !== "guidedWriting" ? brokenRules(courseId, exercise, answer)[0] : undefined;
     if (!exercise || !broken) return null;
+    const accepted = acceptedSentences(exercise);
     return {
       kind: "explain", courseId, ruleId: broken.rule.id, targetLanguage: courseProfile(courseId).targetLanguage, explainIn: LANGUAGE[lang],
-      rule: { title: broken.rule.title, text: broken.rule.explain }, meaning: meaningOf(exercise), wrong: broken.sentence, right: acceptedSentences(exercise),
+      rule: { title: broken.rule.title, text: broken.rule.explain }, meaning: meaningOf(exercise), wrong: broken.sentence,
+      // First the one the rule is about.
+      right: broken.near === undefined ? accepted : [broken.near, ...accepted.filter((s) => s !== broken.near)],
     };
   }, [courseId, exercise, answer, lang]);
   return task ? <Ask task={task} label={t("tutor.why")} testID="tutor-why" /> : null;

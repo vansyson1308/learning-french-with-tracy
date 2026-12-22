@@ -196,6 +196,97 @@
       "need",
       "enjoy"
     ],
+    "plur": [
+      "cat",
+      "dog",
+      "nurse",
+      "worker",
+      "teacher",
+      "student",
+      "doctor",
+      "driver",
+      "waiter",
+      "engineer",
+      "farmer",
+      "bag",
+      "book",
+      "table",
+      "phone",
+      "car",
+      "bike",
+      "key",
+      "ticket",
+      "bus",
+      "room",
+      "house",
+      "bed",
+      "chair",
+      "hat",
+      "shirt",
+      "sister",
+      "brother",
+      "friend",
+      "son",
+      "daughter",
+      "question",
+      "job",
+      "map",
+      "umbrella",
+      "egg",
+      "apple",
+      "computer",
+      "uniform",
+      "appointment",
+      "manager",
+      "shop",
+      "hotel",
+      "dollar",
+      "euro",
+      "cent",
+      "year",
+      "month",
+      "week",
+      "day",
+      "hour",
+      "minute",
+      "night",
+      "coffee",
+      "tea",
+      "bottle",
+      "cup",
+      "box",
+      "dish",
+      "sandwich",
+      "lesson",
+      "word",
+      "language",
+      "picture",
+      "photo",
+      "shoe",
+      "window",
+      "door",
+      "meal",
+      "cake",
+      "banana",
+      "orange",
+      "tomato",
+      "potato",
+      "letter",
+      "email",
+      "message",
+      "meeting",
+      "floor",
+      "street",
+      "school",
+      "neighbour",
+      "neighbor",
+      "boy",
+      "girl",
+      "parent",
+      "colleague",
+      "customer",
+      "guest"
+    ],
     "poss": [
       "my",
       "your",
@@ -211,7 +302,7 @@
       "id": "en:rule:third-person-s",
       "conceptId": "en:concept:present-do-does",
       "title": "He, she, it: động từ thêm -s",
-      "explain": "Với he, she, it hay một người, một vật, động từ ở hiện tại thêm -s: she works, he goes, it has. Với I, you, we, they thì không thêm.",
+      "explain": "Với he, she, it hay một người, một vật, động từ thường ở hiện tại thêm -s: she works, he goes, it has. Với I, you, we, they thì không thêm.",
       "contrast": {
         "native": "Cô ấy làm việc. Tôi làm việc.",
         "target": "She works. I work.",
@@ -226,7 +317,7 @@
         {
           "wrong": "He have two children.",
           "right": "He has two children.",
-          "native": "Anh ấy có hai con."
+          "native": "Anh ấy có hai người con."
         },
         {
           "wrong": "My brother live in Hanoi.",
@@ -261,7 +352,7 @@
       "id": "en:rule:do-does",
       "conceptId": "en:concept:present-do-does",
       "title": "Phủ định và câu hỏi: do, does, did",
-      "explain": "Động từ thường không đi thẳng với not. Dùng do not, does not, did not. Sau do, does, did, động từ giữ dạng gốc: she does not work, did you go?",
+      "explain": "Với động từ thường, trước not phải có do, does hoặc did. Sau do, does, did, động từ giữ dạng gốc: she does not work, did you go?",
       "contrast": {
         "native": "Tôi không thích cà phê.",
         "target": "I do not like coffee.",
@@ -281,12 +372,15 @@
         {
           "wrong": "He no have a car.",
           "right": "He does not have a car.",
+          "accept": [
+            "He has no car."
+          ],
           "native": "Anh ấy không có ô tô."
         },
         {
-          "wrong": "Did you went to work?",
-          "right": "Did you go to work?",
-          "native": "Bạn có đi làm không?"
+          "wrong": "Did you went to work yesterday?",
+          "right": "Did you go to work yesterday?",
+          "native": "Hôm qua bạn có đi làm không?"
         }
       ],
       "detect": [
@@ -309,7 +403,7 @@
       "id": "en:rule:be-needed",
       "conceptId": "en:concept:be",
       "title": "Phải có am, is, are",
-      "explain": "Câu nói ai đó là gì, thế nào hay ở đâu cần am, is, are: I am tired, she is a nurse, they are at home. Chọn dạng theo chủ ngữ.",
+      "explain": "Câu nói ai đó là gì, thế nào hay ở đâu cần am, is, are: I am tired, she is a nurse, they are at home. Động từ có đuôi -ing cũng vậy: she is working. Chọn dạng theo chủ ngữ.",
       "contrast": {
         "native": "Tôi mệt.",
         "target": "I am tired.",
@@ -322,9 +416,9 @@
           "native": "Tôi mệt."
         },
         {
-          "wrong": "The house big.",
-          "right": "The house is big.",
-          "native": "Ngôi nhà to."
+          "wrong": "This house very big.",
+          "right": "This house is very big.",
+          "native": "Ngôi nhà này rất to."
         },
         {
           "wrong": "She a nurse.",
@@ -360,13 +454,16 @@
     {
       "id": "en:rule:no-be-with-verb",
       "conceptId": "en:concept:be",
-      "title": "Không ghép am, is, are với động từ thường",
-      "explain": "I work, không phải I am work. Phủ định cũng vậy: I do not want, không phải I am not want.",
+      "title": "Không ghép am, is, are với động từ dạng gốc",
+      "explain": "I work, không phải I am work. Phủ định cũng vậy: I do not want, không phải I am not want. Động từ có đuôi -ing thì cần am, is, are: I am working now.",
       "examples": [
         {
-          "wrong": "I am live in Hanoi.",
-          "right": "I live in Hanoi.",
-          "native": "Tôi sống ở Hà Nội."
+          "wrong": "I am eat rice every day.",
+          "right": "I eat rice every day.",
+          "accept": [
+            "Every day I eat rice."
+          ],
+          "native": "Tôi ăn cơm mỗi ngày."
         },
         {
           "wrong": "They are work in a factory.",
@@ -399,7 +496,7 @@
       "id": "en:rule:article-a-an",
       "conceptId": "en:concept:articles",
       "title": "Một người, một vật: a hoặc an",
-      "explain": "Danh từ số ít đếm được cần a hoặc an: a book, a nurse. Dùng an trước âm nguyên âm: an egg, an hour.",
+      "explain": "Danh từ số ít đếm được thường không đứng một mình. Khi nói tới một người, một vật bất kỳ, dùng a hoặc an: a book, a nurse. Dùng an trước âm nguyên âm: an egg, an hour. Đã có the, my, this thì không thêm a.",
       "contrast": {
         "native": "Tôi là y tá.",
         "target": "I am a nurse.",
@@ -417,9 +514,12 @@
           "native": "Anh ấy là bác sĩ."
         },
         {
-          "wrong": "I eat a egg.",
-          "right": "I eat an egg.",
-          "native": "Tôi ăn một quả trứng."
+          "wrong": "I eat a egg every morning.",
+          "right": "I eat an egg every morning.",
+          "accept": [
+            "Every morning I eat an egg."
+          ],
+          "native": "Sáng nào tôi cũng ăn một quả trứng."
         },
         {
           "wrong": "She has new phone.",
@@ -462,12 +562,12 @@
         {
           "wrong": "She has three child.",
           "right": "She has three children.",
-          "native": "Cô ấy có ba con."
+          "native": "Cô ấy có ba người con."
         }
       ],
       "detect": [
         {
-          "pair": "(?:child|childs|childrens)>children|(?:man|mans)>men|(?:woman|womans)>women|(?:person|persons)>people|(\\w+)y>\\1ies|(\\w+)>\\2e?s",
+          "pair": "(?:child|childs|childrens)>children|(?:man|mans)>men|(?:woman|womans)>women|(?:person|persons)>people|(bab|famil|cit|countr|part|lad)y>\\1ies|({plur})>\\2e?s",
           "before": "(?:{many}|\\d+)(?: {adj})?"
         }
       ]
@@ -476,7 +576,7 @@
       "id": "en:rule:adjective-first",
       "conceptId": "en:concept:adjectives-very-too",
       "title": "Tính từ đứng trước danh từ",
-      "explain": "Nói a red car, không nói a car red. Tính từ đứng ngay trước danh từ và không thêm -s.",
+      "explain": "Khi đi cùng danh từ, tính từ đứng trước và không thêm -s: a red car, không nói a car red. Sau am, is, are thì tính từ đứng một mình: the car is red.",
       "contrast": {
         "native": "một chiếc xe đỏ",
         "target": "a red car",
@@ -501,7 +601,7 @@
       ],
       "detect": [
         {
-          "pair": "(\\w+) ({adj})>\\2 \\1"
+          "pair": "(?!(?:am|is|are|was|were|be|do|does|did|how|very|so|too|not) )(\\w+) ({adj})>\\2 \\1"
         }
       ]
     },
@@ -509,17 +609,18 @@
       "id": "en:rule:very-much",
       "conceptId": "en:concept:adjectives-very-too",
       "title": "Rất thích: like … very much",
-      "explain": "Very không đứng trước động từ. Nói I like it very much hoặc I really like it. Very chỉ đứng trước tính từ: very good.",
+      "explain": "Một mình very không đứng trước động từ. Nói I like it very much hoặc I really like it. Very đứng trước tính từ: very good.",
       "contrast": {
         "native": "Tôi rất thích trà.",
         "target": "I like tea very much.",
-        "note": "\"Rất\" đứng trước \"thích\", nhưng very much đứng ở cuối câu."
+        "note": "\"Rất\" đứng trước \"thích\", nhưng very much thường đứng sau thứ được thích."
       },
       "examples": [
         {
           "wrong": "I very like tea.",
           "right": "I like tea very much.",
           "accept": [
+            "I very much like tea.",
             "I really like tea.",
             "I like tea a lot."
           ],
@@ -529,6 +630,7 @@
           "wrong": "She very likes music.",
           "right": "She likes music very much.",
           "accept": [
+            "She very much likes music.",
             "She really likes music.",
             "She likes music a lot."
           ],
@@ -538,6 +640,7 @@
           "wrong": "We very love this song.",
           "right": "We love this song very much.",
           "accept": [
+            "We very much love this song.",
             "We really love this song.",
             "We love this song a lot."
           ],
@@ -557,7 +660,7 @@
       "id": "en:rule:time-in-on-at",
       "conceptId": "en:concept:prepositions-in-on-at",
       "title": "Thời gian: at, on, in",
-      "explain": "At với giờ: at seven o'clock. On với ngày và thứ: on Monday. In với buổi, tháng, năm: in the morning, in May.",
+      "explain": "At với giờ: at seven o'clock. On với ngày và thứ: on Monday. In với buổi, tháng, năm: in the morning, in May; nhưng at night.",
       "examples": [
         {
           "wrong": "I do not work in Sunday.",

@@ -357,7 +357,7 @@ export function SessionScreen({
             </Animated.View>
           )}
           {controller.brokenRule ? (
-            <RuleBox courseId={definition.courseId} rule={controller.brokenRule} again={!repairsUsedUp}>
+            <RuleBox courseId={definition.courseId} rule={controller.brokenRule} near={controller.brokenRuleNear} again={!repairsUsedUp}>
               <ExplainHelp key={step.stepId} courseId={definition.courseId} exercise={exercise} answer={state.answer} />
             </RuleBox>
           ) : null}

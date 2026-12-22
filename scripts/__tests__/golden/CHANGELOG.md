@@ -1828,3 +1828,24 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — P5j: the simulation report also gives the power with the words of one course; no French output moves
 
 - compile: changed  content/reports/self-trial-simulation.json
+
+## 2026-12-22 — P5e review: grammar rule files reworded and detectors narrowed after three reviews (all languages; French rule files are P5e's own, French course packs unchanged); en-vi, es-vi, it-vi accept five more right answers; a zh concept card no longer says never
+
+- compile: changed  src/content/concepts/zh-concepts.json
+- compile: changed  src/content/grammar/de.json
+- compile: changed  src/content/grammar/en.json
+- compile: changed  src/content/grammar/es.json
+- compile: changed  src/content/grammar/fr-vi.json
+- compile: changed  src/content/grammar/fr.json
+- compile: changed  src/content/grammar/it.json
+- compile: changed  src/content/grammar/ja.json
+- compile: changed  src/content/grammar/ko.json
+- compile: changed  src/content/grammar/zh.json
+- compile: changed  src/content/packs/en-vi.json
+- compile: changed  src/content/packs/es-vi.json
+- compile: changed  src/content/packs/it-vi.json
+
+## 2026-12-22 — P5e review: two sentences of the German and English rule texts reworded
+
+- compile: changed  src/content/grammar/de.json
+- compile: changed  src/content/grammar/en.json

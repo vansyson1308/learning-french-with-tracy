@@ -2,11 +2,14 @@
 import { describe, expect, test } from "bun:test";
 
 import { loadCourse } from "../course-bundle";
-import { answerForms } from "../grammar/answers";
+import { courseProfile } from "../course-profile";
+import { acceptedSentences, answerForms } from "../grammar/answers";
 import { grammarFor } from "../grammar/content";
+import { detectRules } from "../grammar/detect";
 import { brokenRules, buildRuleSessionDefinition, exampleExercise, MIX_MIN, repairStep, RULE_MET, ruleRows, todayRuleSteps } from "../grammar/practice";
 import { noteFixed, noteHits, type GrammarProgress } from "../grammar/progress";
 import { checkAnswer, type Answer } from "../grading";
+import { languageRules } from "../languages";
 import { fsrsScheduler } from "../learning/fsrs-adapter";
 import type { FsrsCardState } from "../learning/scheduler";
 import { composeTodayFromSnapshot } from "../learning/today";
@@ -35,6 +38,49 @@ describe("the rule a wrong answer broke", () => {
     // Another wrong try at the same task is the same mistake.
     expect(brokenRules("en-vi", typed("She works in a factory."), "she work in factory").every((b) => b.ref === broken!.ref)).toBe(true);
   });
+
+  test("comes with the accepted answer it is about when the screen shows another one, and the shown one goes first", () => {
+    const e = typed("I speak English.", ["I am speaking English."]);
+    expect(brokenRules("en-vi", e, "I speaking English.")[0]).toMatchObject({ rule: { id: "en:rule:be-needed" }, near: "I am speaking English." });
+    expect(brokenRules("en-vi", typed("She works here.", ["She is working here."]), "She work here.")[0]!.near).toBeUndefined();
+  });
+
+  test("never asks for a tile that is not on offer", () => {
+    const tiles: Exercise = { type: "wordBank", id: "w", direction: "nativeToTarget", prompt: "Tôi là Minh.", tokens: ["Ich", "heiße", "Minh"], answer: ["Ich", "heiße", "Minh"], alternatives: [["Ich", "bin", "Minh"]] };
+    expect(brokenRules("de-vi", tiles, [0, 2])).toEqual([]);
+    expect(brokenRules("de-vi", { ...tiles, tokens: [...tiles.tokens, "bin"] }, [0, 2])[0]!.near).toBe("Ich bin Minh");
+  });
+
+  test("on every answer of the courses: a rule explains the shown answer, or its own answer is shown with it", async () => {
+    let [shown, near] = [0, 0];
+    for (const courseId of COURSES) {
+      const items: Exercise[] = [];
+      const walk = (x: unknown): void => {
+        if (Array.isArray(x)) return x.forEach(walk);
+        if (x === null || typeof x !== "object") return;
+        if ("type" in x && "id" in x && (x.type === "wordBank" || x.type === "typeAnswer")) items.push(x as Exercise);
+        Object.values(x).forEach(walk);
+      };
+      walk((await loadCourse(courseId)).pack);
+      const { set } = grammarFor(courseId)!;
+      const rules = languageRules(courseProfile(courseId).targetCode);
+      for (const e of items) {
+        const keys = acceptedSentences(e);
+        const said: Answer[] = e.type === "wordBank" ? e.answer.map((_, p) => e.answer.flatMap((t, i) => (i === p ? [] : [e.tokens.indexOf(t)]))) : keys.flatMap((k) => k.split(" ").map((_, i, w) => w.filter((_x, j) => j !== i).join(" ")));
+        for (const answer of keys.length > 0 ? said : []) {
+          const first = brokenRules(courseId, e, answer)[0];
+          if (!first) continue;
+          const key = first.near ?? keys[0]!;
+          expect(detectRules(set, first.sentence, [key], rules).map((t) => t.ruleId)).toContain(first.rule.id);
+          if (e.type === "wordBank") expect(key.split(" ").every((t) => e.tokens.includes(t) || e.tokens.some((x) => x.split(" ").includes(t)))).toBe(true);
+          if (first.near === undefined) shown++;
+          else near++;
+        }
+      }
+    }
+    expect(shown).toBeGreaterThan(100);
+    expect(near).toBeGreaterThan(50);
+  }, 60_000);
 
   test("in a text of the learner's own, a hundred sentences are one task, and the mark does not come from them", () => {
     const task = { type: "guidedWriting", id: "w1", modelAnswers: ["She works in a factory."] } as unknown as Exercise;
@@ -191,6 +237,8 @@ describe("the review of rules", () => {
     const withRules = today(added);
     expect(withRules.steps.filter((s) => !(s.type === "exercise" && s.rule))).toEqual(usual.steps);
     expect(withRules.steps.length).toBe(usual.steps.length + 2);
-    expect([withRules.reviewCount, withRules.newCount]).toEqual([usual.reviewCount, usual.newCount]);
+    // The word counts stay; the preview and the summary add the rule sentences.
+    expect([withRules.reviewCount, withRules.newCount, withRules.ruleCount]).toEqual([usual.reviewCount, usual.newCount, 2]);
+    expect(usual.ruleCount).toBeUndefined();
   });
 });

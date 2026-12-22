@@ -480,7 +480,10 @@ itself.
 ## Grammar rules from your mistakes (P5e, 2026-12-22)
 
 - Six to ten rules per language, not a grammar checker. The app stays silent when it cannot name the mistake for certain, so many mistakes get no rule.
-- The rules, their explanations and the detectors were written by AI. No native speaker has read them.
+- The rules, their explanations and the detectors were written by AI, and two AI language reviews corrected them. No native speaker has read them.
+- The rule may be about another right answer than the one shown as correct, because yours was closer to it. Then that answer is shown too.
+- When an answer breaks two rules, only the first is shown and kept.
+- With several new rules, Today takes them up one at a time, so a first review can come some days after it falls due. Practice has no such limit.
 - No detector calls an answer wrong that the course accepts: that is tested on every authored answer. A right sentence that the course does not accept can still be marked wrong by the grader, and then a rule may be named for it.
 - Mistakes in speaking, listening, dictation and translation into Vietnamese are not looked at. In the French course most tasks are choices, so a rule there is mostly found by a tapped answer.
 - After a tapped mistake in Japanese, Chinese and Korean the learner builds another sentence of the same rule, not the one that went wrong.

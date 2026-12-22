@@ -134,6 +134,8 @@ export type TodayPlan = {
   steps: SessionStep[];
   /** Warm-up reviews included in this session (listening included). */
   reviewCount: number;
+  /** P5e: sentences about due grammar rules. Beside reviewCount, which counts words. */
+  ruleCount?: number;
   /** Listening reviews among reviewCount (bounded share, P7 §135). */
   listenCount: number;
   /** Speaking reviews among reviewCount (bounded share, P8 §17). */
@@ -687,6 +689,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
     steps,
     ...(comeback ? { comeback } : {}),
     reviewCount,
+    ...(input.ruleSteps?.length ? { ruleCount: input.ruleSteps.length } : {}),
     listenCount,
     speakCount,
     newCount: newItems.length,

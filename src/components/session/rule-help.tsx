@@ -51,12 +51,18 @@ export function RuleBanner({ step, rule }: { step: ExerciseStep; rule: GrammarRu
 }
 
 /** In the footer after a wrong answer. It scrolls inside itself, so the button below never leaves the screen. */
-export function RuleBox({ courseId, rule, again, children }: { courseId: string; rule: GrammarRule; /** A sentence to write follows. */ again: boolean; children?: React.ReactNode }) {
+export function RuleBox({ courseId, rule, near, again, children }: { courseId: string; rule: GrammarRule; /** The accepted answer the rule is about, when another one is shown above. */ near: string | null; /** A sentence to write follows. */ again: boolean; children?: React.ReactNode }) {
   const styles = useStyles();
   const { t } = useT();
   const { height } = useWindowDimensions();
   return (
     <ScrollView style={[styles.box, { maxHeight: Math.round(height * 0.32) }]} contentContainerStyle={styles.boxBody} testID="rule-box">
+      {near !== null ? (
+        <View testID="rule-near">
+          <Text style={styles.label}>{t("rules.near")}</Text>
+          <Text style={styles.sentence}>{near}</Text>
+        </View>
+      ) : null}
       <Text style={styles.label}>{t("rules.inAnswer")}</Text>
       <Text style={styles.title}>{rule.title}</Text>
       <Text style={styles.text}>{rule.explain}</Text>
