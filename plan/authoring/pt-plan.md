@@ -26,7 +26,7 @@
 - The exam track is now `pt.exam.a1_brasil`, "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)". The Practice card says what it is through the new optional field `cardNote`. Its graders work by groups of meaning (`pattern()` in `pt_layers.py`), a share of the points per field and per turn.
 - `pt-twins.py` lists items with one target sentence and different answer lists.
 - Progress v16 keys `pt-en` by the pt registry (`migrations-v16-pt.test.ts`). `UNREGISTERED` in `src/lib/__tests__/helpers/` is the made-up course for the tests of the plain engine.
-- `content/bridge/pt.json` (252 words that look like English ones) is written; see `plan/reports/P5h.md`. Open: a second reader for it and for the last corrections.
+- `content/bridge/pt.json` (260 words that look like English ones) is written and read a second time; see `plan/reports/P5h.md`.
 
 ## Audio: voices, layers, dispatch
 

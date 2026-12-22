@@ -20,7 +20,7 @@
 {"id": "pt:w:minha", "enId": "en:w:mine", "match": "shifted", "pos": "different", "enSense": "của tôi (đứng một mình)", "note": "minha đứng cả trước danh từ như my: minha mãe; mine luôn đứng một mình."}
 {"id": "pt:w:outro", "enId": "en:w:other", "match": "same", "pos": "same", "enSense": "khác"}
 {"id": "pt:w:outra", "enId": "en:w:other", "match": "same", "pos": "same", "enSense": "khác"}
-{"id": "pt:w:todo", "enId": "en:w:today", "match": "false", "pos": "different", "enSense": "hôm nay", "note": "todo dia là mỗi ngày; hôm nay (today) là hoje."}
+{"id": "pt:w:todo", "enId": "en:w:today", "match": "false", "pos": "different", "enSense": "hôm nay", "note": "todo dia là mỗi ngày; hôm nay (today) là hoje.", "ask": false}
 {"id": "pt:w:do", "enId": "en:w:do", "match": "false", "pos": "different", "enSense": "làm", "note": "do là de + o, nghĩa là của, từ; làm (do) là fazer."}
 {"id": "pt:w:no", "enId": "en:w:no", "match": "false", "pos": "different", "enSense": "không", "note": "no là em + o, nghĩa là ở, trong; không (no) là não."}
 {"id": "pt:w:num", "enId": "en:w:number", "match": "false", "pos": "different", "enSense": "số", "note": "num là em + um, nghĩa là trong một; số (number) là número."}
@@ -86,8 +86,7 @@
 {"id": "pt:w:caro", "enId": "en:w:car", "match": "false", "pos": "different", "enSense": "ô tô", "note": "caro là đắt; ô tô (car) là carro, viết hai chữ r."}
 {"id": "pt:w:dificil", "enId": "en:w:difficult", "match": "same", "pos": "same", "enSense": "khó"}
 {"id": "pt:w:livre", "enId": "en:w:live", "match": "false", "pos": "different", "enSense": "sống, ở", "note": "livre là rảnh, còn trống; sống, ở (live) là viver, morar."}
-{"id": "pt:w:cansado", "enId": "en:w:cancel", "match": "false", "pos": "different", "enSense": "hủy", "note": "cansado là mệt; hủy (cancel) là cancelar."}
-{"id": "pt:w:forte", "enId": "en:w:forty", "match": "false", "pos": "different", "enSense": "bốn mươi", "note": "forte là mạnh, khỏe; bốn mươi (forty) là quarenta."}
+{"id": "pt:w:forte", "enId": "en:w:forty", "match": "false", "pos": "different", "enSense": "bốn mươi", "note": "forte là mạnh, khỏe, với cà phê là đậm; bốn mươi (forty) là quarenta."}
 {"id": "pt:w:importante", "enId": "en:w:important", "match": "same", "pos": "same", "enSense": "quan trọng"}
 {"id": "pt:w:interessante", "enId": "en:w:interesting", "match": "same", "pos": "same", "enSense": "thú vị"}
 {"id": "pt:w:salgado", "enId": "en:w:salt", "match": "shifted", "pos": "different", "enSense": "muối", "note": "salgado là tính từ \"mặn\"; muối (salt) là sal."}
@@ -114,7 +113,7 @@
 {"id": "pt:w:conta", "enId": "en:w:account", "match": "shifted", "pos": "same", "enSense": "tài khoản", "note": "conta ở quán ăn là hóa đơn tính tiền, còn ở ngân hàng là tài khoản (account)."}
 {"id": "pt:w:fome", "enId": "en:w:home", "match": "false", "pos": "same", "enSense": "nhà, ở nhà", "note": "fome là cơn đói; nhà (home) là casa."}
 {"id": "pt:w:apartamento", "enId": "en:w:apartment", "match": "same", "pos": "same", "enSense": "căn hộ"}
-{"id": "pt:w:quarto", "enId": "en:w:quarter", "match": "false", "pos": "same", "enSense": "một phần tư; mười lăm phút", "note": "quarto ở đây là phòng, phòng ngủ; một phần tư (a quarter) cũng viết là um quarto."}
+{"id": "pt:w:quarto", "enId": "en:w:quarter", "match": "shifted", "pos": "same", "enSense": "một phần tư; mười lăm phút", "note": "quarto ở đây là phòng, phòng ngủ; một phần tư (a quarter) cũng viết là um quarto."}
 {"id": "pt:w:sala", "enId": "en:w:sale", "match": "false", "pos": "same", "enSense": "việc bán", "note": "sala là phòng, phòng khách; việc bán (sale) là venda."}
 {"id": "pt:w:elevador", "enId": "en:w:elevator", "match": "same", "pos": "same", "enSense": "thang máy"}
 {"id": "pt:w:televisao", "enId": "en:w:tv", "match": "same", "pos": "same", "enSense": "ti vi"}
@@ -128,7 +127,7 @@
 {"id": "pt:w:centro", "enId": "en:w:center", "match": "same", "pos": "same", "enSense": "trung tâm"}
 {"id": "pt:w:praca", "enId": "en:w:place", "match": "shifted", "pos": "same", "enSense": "nơi, chỗ", "note": "praça là quảng trường; nơi, chỗ nói chung (place) là lugar."}
 {"id": "pt:w:lugar", "enId": "en:w:luggage", "match": "false", "pos": "same", "enSense": "hành lý", "note": "lugar là chỗ, nơi; hành lý (luggage) là bagagem."}
-{"id": "pt:w:banco", "enId": "en:w:bank", "match": "same", "pos": "same", "enSense": "ngân hàng", "note": "banco còn là ghế dài, ví dụ ở công viên."}
+{"id": "pt:w:banco", "enId": "en:w:bank", "match": "shifted", "pos": "same", "enSense": "ngân hàng", "note": "banco còn là ghế dài, ví dụ ở công viên."}
 {"id": "pt:w:hospital", "enId": "en:w:hospital", "match": "same", "pos": "same", "enSense": "bệnh viện"}
 {"id": "pt:w:farmacia", "enId": "en:w:pharmacy", "match": "same", "pos": "same", "enSense": "hiệu thuốc"}
 {"id": "pt:w:teatro", "enId": "en:w:movie-theater", "match": "shifted", "pos": "same", "enSense": "rạp chiếu phim", "note": "teatro là nhà hát; rạp chiếu phim (movie theater) là cinema."}
@@ -136,7 +135,6 @@
 {"id": "pt:w:restaurante", "enId": "en:w:restaurant", "match": "same", "pos": "same", "enSense": "nhà hàng"}
 {"id": "pt:w:mercado", "enId": "en:w:market", "match": "same", "pos": "same", "enSense": "chợ"}
 {"id": "pt:w:supermercado", "enId": "en:w:supermarket", "match": "same", "pos": "same", "enSense": "siêu thị"}
-{"id": "pt:w:mundo", "enId": "en:w:monday", "match": "false", "pos": "same", "enSense": "thứ Hai", "note": "mundo là thế giới; thứ Hai (Monday) là segunda-feira."}
 {"id": "pt:w:entrada", "enId": "en:w:entrance", "match": "shifted", "pos": "same", "enSense": "lối vào", "note": "entrada là lối vào, còn là vé vào cửa."}
 {"id": "pt:w:carro", "enId": "en:w:car", "match": "same", "pos": "same", "enSense": "ô tô"}
 {"id": "pt:w:moto", "enId": "en:w:motorbike", "match": "same", "pos": "same", "enSense": "xe máy"}
@@ -144,9 +142,9 @@
 {"id": "pt:w:bilhete", "enId": "en:w:bill", "match": "false", "pos": "same", "enSense": "hóa đơn (phải trả)", "note": "bilhete là vé; hóa đơn (bill) là conta."}
 {"id": "pt:w:passaporte", "enId": "en:w:passport", "match": "same", "pos": "same", "enSense": "hộ chiếu"}
 {"id": "pt:w:recepcao", "enId": "en:w:receptionist", "match": "shifted", "pos": "same", "enSense": "nhân viên lễ tân", "note": "recepção là quầy lễ tân; nhân viên lễ tân (receptionist) là recepcionista."}
-{"id": "pt:w:sinal", "enId": "en:w:sign", "match": "shifted", "pos": "same", "enSense": "biển báo; ký tên", "note": "sinal là đèn giao thông, dấu hiệu; biển báo (sign) là placa, ký tên là assinar."}
+{"id": "pt:w:sinal", "enId": "en:w:sign", "match": "shifted", "pos": "same", "enSense": "dấu hiệu; biển báo; ký tên", "note": "sinal là đèn giao thông, dấu hiệu; biển báo (sign) là placa, ký tên là assinar."}
 {"id": "pt:w:trabalho", "enId": "en:w:travel", "match": "false", "pos": "different", "enSense": "đi lại, đi du lịch", "note": "trabalho là công việc; đi du lịch (travel) là viajar."}
-{"id": "pt:w:chefe", "enId": "en:w:chef", "match": "false", "pos": "same", "enSense": "đầu bếp", "note": "chefe là sếp; đầu bếp (chef) là cozinheiro."}
+{"id": "pt:w:chefe", "enId": "en:w:chef", "match": "false", "pos": "same", "enSense": "đầu bếp", "note": "chefe là sếp; đầu bếp (chef) là cozinheiro, bếp trưởng là chefe de cozinha."}
 {"id": "pt:w:colega", "enId": "en:w:colleague", "match": "same", "pos": "same", "enSense": "đồng nghiệp", "note": "colega còn là bạn cùng lớp; không phải trường đại học (college)."}
 {"id": "pt:w:horario", "enId": "en:w:hour", "match": "shifted", "pos": "same", "enSense": "giờ, tiếng đồng hồ", "note": "horário là giờ giấc, lịch; một tiếng đồng hồ (hour) là uma hora."}
 {"id": "pt:w:motorista", "enId": "en:w:motorbike", "match": "false", "pos": "same", "enSense": "xe máy", "note": "motorista là tài xế; xe máy (motorbike) là moto."}
@@ -231,13 +229,13 @@
 {"id": "pt:w:exame", "enId": "en:w:exam", "match": "shifted", "pos": "same", "enSense": "kỳ thi", "note": "exame là bài thi, còn là xét nghiệm: exame de sangue (xét nghiệm máu)."}
 {"id": "pt:w:maquina-de-lavar", "enId": "en:w:machine", "match": "shifted", "pos": "same", "enSense": "máy móc", "note": "máquina là máy (machine); cả cụm, \"máy để giặt\", là máy giặt."}
 {"id": "pt:w:sonho", "enId": "en:w:son", "match": "false", "pos": "same", "enSense": "con trai", "note": "sonho là giấc mơ, ước mơ; con trai (son) là filho."}
-{"id": "pt:w:time", "enId": "en:w:time", "match": "false", "pos": "same", "enSense": "thời gian; lần; giờ", "note": "time (đọc gần như \"chi-mi\") là đội bóng; thời gian (time) là tempo."}
+{"id": "pt:w:time", "enId": "en:w:time", "match": "false", "pos": "same", "enSense": "thời gian; lần; giờ", "note": "time là đội bóng, đọc khác hẳn từ tiếng Anh; thời gian (time) là tempo."}
 {"id": "pt:w:areia", "enId": "en:w:area", "match": "false", "pos": "same", "enSense": "khu vực", "note": "areia là cát; khu vực (area) là área."}
 {"id": "pt:w:carteira", "enId": "en:w:card", "match": "false", "pos": "same", "enSense": "thẻ", "note": "carteira là cái ví; thẻ (card) là cartão."}
 {"id": "pt:w:aviso", "enId": "en:w:advice", "match": "false", "pos": "same", "enSense": "lời khuyên", "note": "aviso là thông báo; lời khuyên (advice) là conselho."}
 {"id": "pt:w:contar", "enId": "en:w:count", "match": "shifted", "pos": "same", "enSense": "đếm", "note": "contar là đếm, và cả kể: contar uma história (kể chuyện)."}
 {"id": "pt:w:decidir", "enId": "en:w:decide", "match": "same", "pos": "same", "enSense": "quyết định"}
-{"id": "pt:w:cair", "enId": "en:w:chair", "match": "false", "pos": "different", "enSense": "cái ghế", "note": "cair là ngã, rơi; cái ghế (chair) là cadeira."}
+{"id": "pt:w:cair", "enId": "en:w:chair", "match": "false", "pos": "different", "enSense": "cái ghế", "note": "cair là ngã, rơi; cái ghế (chair) là cadeira.", "ask": false}
 {"id": "pt:w:sorrir", "enId": "en:w:sorry", "match": "false", "pos": "different", "enSense": "xin lỗi; tiếc", "note": "sorrir là mỉm cười; xin lỗi (sorry) là desculpe."}
 {"id": "pt:w:estacionar", "enId": "en:w:station", "match": "false", "pos": "different", "enSense": "nhà ga", "note": "estacionar là đỗ xe; nhà ga (station) là estação."}
 {"id": "pt:w:carregar", "enId": "en:w:carry", "match": "shifted", "pos": "same", "enSense": "mang, vác", "note": "carregar là mang vác, còn là sạc pin: carregar o celular."}
@@ -246,8 +244,18 @@
 {"id": "pt:w:apertado", "enId": "en:w:apartment", "match": "false", "pos": "different", "enSense": "căn hộ", "note": "apertado là chật; căn hộ (apartment) là apartamento."}
 {"id": "pt:w:possivel", "enId": "en:w:possible", "match": "same", "pos": "same", "enSense": "có thể"}
 {"id": "pt:w:de-repente", "enId": "en:w:repeat", "match": "false", "pos": "different", "enSense": "lặp lại", "note": "de repente là đột nhiên; lặp lại (repeat) là repetir."}
-{"id": "pt:w:de-novo", "enId": "en:w:new", "match": "false", "pos": "different", "enSense": "mới", "note": "novo là mới (new), nhưng de novo là lại, lần nữa."}
+{"id": "pt:w:de-novo", "enId": "en:w:new", "match": "shifted", "pos": "different", "enSense": "mới", "note": "novo là mới (new), nhưng de novo là lại, lần nữa."}
 {"id": "pt:w:algo", "enId": "en:w:also", "match": "false", "pos": "different", "enSense": "cũng", "note": "algo là cái gì đó; cũng (also) là também."}
 {"id": "pt:w:durante", "enId": "en:w:during", "match": "same", "pos": "same", "enSense": "trong lúc"}
 {"id": "pt:w:instrutor", "enId": "en:w:instruction", "match": "shifted", "pos": "same", "enSense": "hướng dẫn, chỉ dẫn", "note": "instrutor là người hướng dẫn; lời hướng dẫn (instruction) là instrução."}
+{"id": "pt:w:mao", "enId": "en:w:man", "match": "false", "pos": "same", "enSense": "người đàn ông", "note": "mão là bàn tay; người đàn ông (man) là homem."}
+{"id": "pt:w:livro", "enId": "en:w:library", "match": "false", "pos": "same", "enSense": "thư viện", "note": "livro là quyển sách; thư viện (library) là biblioteca.", "ask": false}
+{"id": "pt:w:mulher", "enId": "en:w:mother", "match": "false", "pos": "same", "enSense": "mẹ", "note": "mulher là người phụ nữ; mẹ (mother) là mãe."}
+{"id": "pt:w:aluno", "enId": "en:w:alone", "match": "false", "pos": "different", "enSense": "một mình", "note": "aluno là học sinh; một mình (alone) là sozinho."}
+{"id": "pt:w:tomar", "enId": "en:w:tomorrow", "match": "false", "pos": "different", "enSense": "ngày mai", "note": "tomar là uống, dùng bữa; ngày mai (tomorrow) là amanhã."}
+{"id": "pt:w:jantar", "enId": "en:w:january", "match": "false", "pos": "same", "enSense": "tháng Một", "note": "jantar là bữa tối; tháng Một (January) là janeiro."}
+{"id": "pt:w:vida", "enId": "en:w:visa", "match": "false", "pos": "same", "enSense": "thị thực", "note": "vida là cuộc sống; thị thực (visa) là visto."}
+{"id": "pt:w:rico", "enId": "en:w:rice", "match": "false", "pos": "different", "enSense": "cơm, gạo", "note": "rico là giàu; cơm, gạo (rice) là arroz."}
+{"id": "pt:w:pai", "enId": "en:w:pay", "match": "false", "pos": "different", "enSense": "trả tiền", "note": "pai là bố; trả tiền (pay) là pagar."}
+{"id": "pt:w:nove", "enId": "en:w:nine", "match": "same", "pos": "same", "enSense": "chín", "note": "nove là số chín; mới (new) là novo."}
 {"id": "_read", "lines": 1038}

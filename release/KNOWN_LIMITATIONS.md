@@ -481,7 +481,7 @@ itself.
 - The word links (Hán-Việt, and English for the European courses) were written and reviewed by AI only; an independent audit of 220 links found 2 with a serious error (0.9 %).
 - The app does not say that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`).
 - A "Giữ ấm" review runs in the other course. If the app is closed in the middle, it opens in that course.
-- The 252 Portuguese links were written later, by AI. The audit above did not cover them, and no second reader has checked them yet.
+- The 260 Portuguese links were written later, by AI; a second AI reading corrected 13 of them. No person has checked them.
 
 ## Your own texts (P5c, 2026-12-22)
 - Nothing was tried on a phone or an emulator: the system picker, the device voice, the speed on a slow phone and the reader with large text are open (`plan/OWNER-FINAL-CHECKLIST.md`).

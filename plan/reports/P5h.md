@@ -18,7 +18,7 @@ Branch `phase-5/language-bridge`. Data in `content/bridge/`, written from the re
 | Spanish | en | 193 | 193 | 104 | 31 | 58 |
 | Italian | en | 186 | 186 | 124 | 12 | 50 |
 | French | en | 48 | 48 | 26 | 4 | 18 |
-| Portuguese | en | 252 | 252 | 130 | 44 | 78 |
+| Portuguese | en | 260 | 260 | 130 | 47 | 83 |
 
 1,296 links in the first seven courses, 1,548 with Portuguese (added later, see below). For Korean, Japanese and Chinese every word that has Han characters is decided, with a reason when it gets no link; the European files list only words with a link.
 
@@ -47,7 +47,7 @@ A reviewer with a fresh context: no P0, 3 P1, 9 P2, all fixed. The P1s: two Mand
 
 ## Portuguese (added with P3d-pt)
 `content/bridge/pt.json`, made as the other European files were: the author read all 1,038 words of the pt-vi lexicon (`_drafts/pt.input.tsv`; Portugal's 11 regional forms are left out, because they are never a new word) against the 868 words of the English course. Each link was decided from the meaning and the sentence taught in the course, not from a similarity score. `bun scripts/bridge-import.ts pt` writes the file from `_drafts/pt.jsonl`.
-- 252 links: 130 same, 44 shifted, 78 false friends. Among them: *puxar* / push, *parente* / parent, *livraria* / library, *time* / time, *lanche* / lunch, *chefe* / chef, *carta* / card, *no* / no. *Pasta*, *pretender* and *assistir* are not taught, so they have no link.
+- 260 links: 130 same, 47 shifted, 83 false friends. An independent AI reading of the first 252 found 3 wrong (1.2 %) and 12 smaller points; two were dropped, ten missing links added. Among them: *puxar* / push, *parente* / parent, *livraria* / library, *time* / time, *lanche* / lunch, *chefe* / chef, *carta* / card, *no* / no. *Pasta*, *pretender* and *assistir* are not taught, so they have no link.
 - The notes give the Brazilian word for the wrong sense (*đẩy (push) là empurrar*).
 - 36 more words resemble an English word that our English course does not teach (*advogado* / avocado, *legal* / legal). They are in `_drafts/pt.missing.jsonl` and not used.
 - Left out on purpose: *parar* / park (in "O ônibus para na praça" the wrong guess would nearly fit), and pairs that would hide a true relative (*toalha* / toilet, when the relative is towel).
