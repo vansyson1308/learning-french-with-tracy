@@ -196,6 +196,8 @@ def slot(sid, vi, en, variants, cue=False, repeatable=True, refused=None, senten
 
 
 GREETING = slot("greeting", "lời chào", "a greeting", GREET, repeatable=True)
+# A note may open with the bare name: "Pedro, o trem sai às nove."
+GREETING_TO = lambda name: slot("greeting", "lời chào", "a greeting", GREET + [name], cue=True, repeatable=True)
 CLOSING = slot("closing", "lời chào cuối tin nhắn hoặc lời cảm ơn", "a closing or thanks", CLOSE, repeatable=True)
 
 

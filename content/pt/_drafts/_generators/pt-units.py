@@ -376,7 +376,7 @@ unit(3, "unit-i", "ui", "Pequenos diálogos", "Nghe hiểu những cuộc trò c
 
 ### Đồng ý
 - *Claro que sim!* — Tất nhiên rồi!
-- *Está bem.* — Được thôi. Khi nói nhanh: *Tá bom.*
+- *Está bem.* — Được thôi. Trong lời nói hằng ngày, người Brazil hay dùng *Tá bom*.
 
 ### Trả lời bằng động từ
 - — *Você quer café?* — Bạn muốn cà phê không?

@@ -1,6 +1,6 @@
 # scenarios — ingest report (pt-vi)
 
-Records: 22 · schema-valid: 22 · failed: 0 · validator errors after merge: 0
+Records: 22 · schema-valid: 22 · failed: 0 · validator errors after merge: 3
 
 ## Records
 
@@ -29,7 +29,9 @@ Records: 22 · schema-valid: 22 · failed: 0 · validator errors after merge: 0
 
 ## Validator errors (fix these records and ingest again)
 
-- none
+- writing: pt-vi:up-l2-e4: rubric does not mirror task pt.write.p_like
+- writing: pt-vi:uq-l1-e3: rubric does not mirror task pt.write.q_meet
+- writing: pt-vi:ur-l2-e3: rubric does not mirror task pt.write.r_note
 
 ## Written
 

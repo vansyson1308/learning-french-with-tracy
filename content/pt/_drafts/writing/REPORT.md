@@ -1,6 +1,6 @@
 # writing — ingest report (pt-vi)
 
-Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 0
+Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 9
 
 ## Records
 
@@ -44,7 +44,15 @@ Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 0
 
 ## Validator errors (fix these records and ingest again)
 
-- none
+- writing: pt-vi:up-l2-e4: rubric does not mirror task pt.write.p_like
+- writing: pt-vi:uq-l1-e3: rubric does not mirror task pt.write.q_meet
+- writing: pt-vi:ur-l2-e3: rubric does not mirror task pt.write.r_note
+- writing: pt-cpx-s5-note_train: rubric does not mirror task pt.write.cp5_note_train
+- writing: pt-cpx-s5-note_dinner: rubric does not mirror task pt.write.cp5_note_dinner
+- writing: pt-cpx-s5-note_shop: rubric does not mirror task pt.write.cp5_note_shop
+- writing: pt-cpx-cap-write_bus: rubric does not mirror task pt.write.cap_note_bus
+- writing: pt-cpx-cap-write_market: rubric does not mirror task pt.write.cap_note_market
+- writing: pt-exx-a1_brasil-a_s2_01: rubric does not mirror task pt.write.simulado_a_mensagem
 
 ## Written
 
