@@ -10,7 +10,7 @@ Ngày 2026-12-22 · nhánh `phase-5/grammar-mistakes` · prompt `plan/prompts/P5
 4. **Ôn trộn:** từ ba quy tắc đã ôn hai lần trở lên thì xen lẫn nhau, kèm một dòng nói vì sao thấy khó hơn.
 5. **Không đổi điểm.** Quy tắc được tìm sau khi đã chấm. Bài kiểm tra, xếp lớp và đề thi không xem tới phần này.
 6. **App không lưu câu người học viết**, chỉ lưu quy tắc nào và lúc nào.
-7. **Đã sửa sau ba lượt đánh giá bằng AI:** 113 trong 115 góp ý ngôn ngữ và cả sáu lỗi máy.
+7. **Đã sửa sau ba lượt đánh giá bằng AI** (115 góp ý ngôn ngữ, sáu lỗi máy). Lượt đọc lại thấy 15 chỗ sửa chưa đứng vững, nên các bộ dò được thu hẹp theo từng nhóm từ. Gần 27.000 câu đúng ghép từ vốn từ của khóa học giờ không câu nào bị gọi là sai.
 8. **Chưa làm được:** chưa có người bản ngữ đọc các quy tắc; chưa chạy trên điện thoại hay máy ảo.
 
 ## Rules and what they were run on
@@ -19,14 +19,14 @@ Ngày 2026-12-22 · nhánh `phase-5/grammar-mistakes` · prompt `plan/prompts/P5
 
 | Language | Rules | Right sentences | Tagged |
 |---|---|---|---|
-| English | 10 | 4,240 | 148 |
-| German | 10 | 4,936 | 206 |
-| Spanish | 9 | 4,307 | 68 |
-| Italian | 9 | 3,102 | 249 |
+| English | 10 | 4,240 | 143 |
+| German | 10 | 4,936 | 196 |
+| Spanish | 9 | 4,316 | 66 |
+| Italian | 9 | 3,144 | 242 |
 | French (from Vietnamese and from English) | 9 | 1,186 | 89 |
-| Japanese | 9 | 4,050 | 131 |
-| Chinese | 9 | 4,399 | 104 |
-| Korean | 10 | 13,223 | 220 |
+| Japanese | 9 | 4,050 | 118 |
+| Chinese | 9 | 4,399 | 97 |
+| Korean | 10 | 13,209 | 207 |
 
 A new language needs `content/<lang>/grammar/taxonomy.json` and nothing else. `content:validate` refuses a rule without a concept of the course, a detector that speaks between two right sentences, and an example whose mistake its own rule does not find.
 
@@ -44,24 +44,42 @@ A new language needs `content/<lang>/grammar/taxonomy.json` and nothing else. `c
 
 All three reviewers were AI agents, not native speakers. Findings: `P5e-findings-cjk.jsonl` (44) and `P5e-findings-eu.jsonl` (71). A decision for each: `P5e-decisions.jsonl`.
 
-**Language, 115 findings: 113 fixed, 2 declined.** Declined: `나가 몇 살이에요`, which is being fixed on another branch, and 我昨天不去, for which the reviewer asks for no change.
+**Language, 115 findings: 113 fixed, 2 declined** (15 of the fixes did not hold; see the recheck below). Declined: `나가 몇 살이에요`, which is being fixed on another branch, and 我昨天不去, for which the reviewer asks for no change.
 
 - **Examples.** Every "wrong" sentence that is right in some reading was replaced (テレビで見ます, 我工作在工厂, 他是高, 친구가 만나요, "Sono venti anni.", "Aquí tiene un hotel." and others).
 - **Texts.** False universals are gone: 二 above ten, 吗 with a question word, "kein" before every noun, the German verb "always" second.
 - **Detectors** stay silent for right sentences and for mistakes of another kind. 102 sentences from the reviews are regression tests.
-- **Not taken over whole:** a detector for a missing 很. The course has 今天热 as a right sentence.
+- **A missing 很** was first declined, because the course has 今天热 as a right sentence. It is named after a pronoun now.
 - **Right answers the courses refused:** "I very much like it." (en-vi), "Io ho vent'anni." (it-vi) and "Soy vietnamita.", "Yo soy vietnamita.", "Vengo de Vietnam." (es-vi) are accepted now. The other refusals came from the rules' own examples. Nothing had to change in fr-en.
 
 **Machine findings, all six fixed.**
 
 | Finding | Now |
 |---|---|
-| The rule could contradict the answer on screen | It is read from the shown answer first. If only another accepted answer explains it, that answer is shown with the rule. Leaving out one word at a time in all nine courses: 162 rules fit the shown answer, 134 bring their own, 0 do neither. A tile that is not on offer is never asked for |
+| The rule could contradict the answer on screen | It is read from the shown answer first. If only another accepted answer explains it, that answer is shown with the rule. Leaving out one word at a time in all nine courses: 143 rules fit the shown answer, 94 bring their own, 0 do neither. A tile that is not on offer is never asked for |
 | A second noted rule stayed open for good | Only the rule that is shown is noted |
 | The guide promised a review the next day | Guide and limits say that Today takes up new rules one at a time. The load a day is unchanged |
 | Today did not count rule sentences | Preview and summary count them |
 | Damaged notes stopped the app or a backup | Each damaged note is dropped, at start and on import |
 | hablé read as hablo, sei as six | A detector can name accents that silence it. `sei` counts as a number only after a verb such as ho |
+
+## The recheck: neighbours of the reviewers' sentences
+
+A fourth reader (AI) went through the fixes: 40 findings (19 P1, 21 P2), in `P5e-findings-recheck.jsonl`. In 15 cases the reviewer's sentence was silent and the one beside it was still called wrong. All 40 are fixed; decisions `recheck:1` to `recheck:40`, and the 15 older ones carry `supersededBy`.
+
+- **Closed lists.** A detector no longer takes "any word". It takes listed nouns of one gender, listed verbs, places, people or times, mostly in a fixed frame. Where the surroundings cannot tell a right sentence from a mistake, the pair is gone (パンで食べます, 今天是冷, "Ich fahre in Berlin").
+- **Neighbour test** (`scripts/__tests__/helpers-grammar-neighbours.ts`). Frames filled with the course's words, compared with each other and with every right sentence of the course, plus 157 pairs read one by one (15 to 23 a language; some of them are mistakes of another kind, such as 좋는 날씨예요).
+
+| | en | de | es | it | fr | ja | ko | zh | all |
+|---|---|---|---|---|---|---|---|---|---|
+| Sentences | 2,417 | 3,492 | 2,705 | 2,541 | 1,411 | 4,970 | 3,288 | 6,072 | 26,896 |
+| Called wrong before | 66 | 63 | 203 | 373 | 13 | 531 | 368 | 272 | 1,889 |
+| Called wrong now | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+  The frames and the lists have the same author, so 0 means "none that I thought of". Pairs more than two words apart are not compared.
+- **Price.** Two to thirteen fewer tags a language on the course's own wrong answers (French: none), and the test's floors for de, ja, ko and zh went down by 5 to 15. Most of the lost tags were on answers that are right in some reading; a few are mistakes outside the lists, such as うちが帰りました.
+- **Subject pronoun.** An answer accepted without it is now accepted with it, in every variant: 21 written answers and 6 spoken items of it-vi (io, noi), 5 written answers of es-vi (yo). The Italian list is `WITH_PRONOUN` in `it-review-apply.py`; Spanish has no generator and was edited in the course file.
+- `release/PRIVACY_POLICY.md` was behind the policy in the app by one Vietnamese sentence after the last merge. Rendered again.
 
 ## Decisions that differ from the prompt
 
@@ -78,7 +96,7 @@ All three reviewers were AI agents, not native speakers. Findings: `P5e-findings
 
 ## Gates
 
-After the review fixes, on `ebc972e8` (later edits touch only this report and `release/KNOWN_LIMITATIONS.md`): `scripts/cloud/gates.sh full` once, all nine gates pass (typecheck, lint, i18n, goldens, unit, integration, content, audio, identity). `gates.sh web` once, all five pass (export, no diagnostics, entry budget, browser smoke, user-guide walk). The browser runs do not open the rule screens; those are covered by the integration tests. The one failure of the first run, a time limit in `interaction-repair.test.ts`, is gone with the fix merged from `phase-5/self-trial`.
+After the recheck, on `ae30ae2b` (later edits touch only `plan/reports/`): `scripts/cloud/gates.sh full` once, all nine gates pass (typecheck, lint, i18n, goldens, unit, integration, content, audio, identity). `gates.sh web` once: all five pass (export, no diagnostics, entry budget, browser smoke, user-guide walk). The browser runs do not open the rule screens; those are covered by the integration tests.
 
 ## Left for the owner
 
