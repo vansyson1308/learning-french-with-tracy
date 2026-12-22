@@ -107,6 +107,9 @@ export const it: BuildLanguagePlugin = genericPlugin(
     numberWords: italianNumber,
     targetLanguageName: "Italian",
     // Plural and agreement endings; a stem change (amico → amici is fine, uomo → uomini is not) goes in the tokenMap.
+    verbFunctionWords: ["abbiamo", "avete", "hai", "hanno", "siamo", "siete", "sono", "è"],
+    // A reflexive verb is written apart from its pronoun (mi lavo): the forms of lavare. "gli aerei": the plural without its article.
+    writtenForms: ({ lemma, rows, rowsOf, plural }) => [...(lemma.endsWith("rsi") ? rowsOf(`${lemma.slice(0, -2)}e`) : rows).map((r) => r.mot), ...(plural === undefined || plural === "—" ? [] : [plural.replace(/^(?:i |gli |le |gl'|l')/u, "")])],
     storyEndings: [
       [/chi$/, "co"],
       [/ghi$/, "go"],

@@ -34,6 +34,7 @@ import {
   type StorySource,
   type Syllabus,
 } from "../../content/schema";
+import { lookaheadMatch, type KeyDictionary } from "../../src/lib/languages/cjk";
 import { assetFileName, codecFor, type AudioCodec, type CodecSettings } from "./audio-codec";
 import { storyClipRecipe } from "./audio-recipe";
 import { buildPlugin } from "./languages";
@@ -76,7 +77,7 @@ const APOSTROPHE = /['’]/;
  * the dictionary path of the P4b runtime tokenizer (src/lib/languages/cjk.ts):
  * left-to-right maximal match over the language's lexicon forms, its
  * morphology rows, the story's function words and token-map keys (here with
- * one step of lookahead, `matchUnspaced`) — never Intl.Segmenter, whose
+ * one step of lookahead, `lookaheadMatch`) — never Intl.Segmenter, whose
  * dictionary differs by ICU build.
  */
 const UNSPACED_SCRIPTS: ReadonlySet<ScriptKind> = new Set(["japanese", "han"]);
@@ -93,7 +94,7 @@ const LETTER = /\p{L}/u;
  * (particles: は, を) included: the matcher needs them to know where a word
  * may end. The P4b dictionary (cjk.ts) keeps only words of two or more.
  */
-export type StoryDictionary = { keys: ReadonlySet<string>; maxLength: number };
+export type StoryDictionary = KeyDictionary;
 
 /** The dictionary an unspaced-script story is segmented with: every key the resolver knows. */
 export function storyDictionary(index: LexemeIndex, functionWords: Iterable<string>, tokenMap: Record<string, string>): StoryDictionary {
@@ -103,41 +104,7 @@ export function storyDictionary(index: LexemeIndex, functionWords: Iterable<stri
   return { keys, maxLength };
 }
 
-/**
- * Maximal match over one chunk (no spaces), as cjk.ts matchChunk, with one
- * step of lookahead: the longest key wins unless the character after it
- * would start no key, no number and no punctuation while a shorter key
- * (down to a one-character particle) leaves a clean start — パンはいくら is
- * パン は いくら, not パン はい く ら. Deterministic; no Intl.Segmenter.
- */
-function matchUnspaced(chunk: string, dict: StoryDictionary): string[] {
-  const cps = [...chunk];
-  const { keys, maxLength } = dict;
-  const keyAt = (i: number, len: number) => keys.has(cps.slice(i, i + len).join(""));
-  const cleanStart = (j: number): boolean => {
-    if (j >= cps.length) return true;
-    if (!LETTER.test(cps[j]!)) return true; // digits, punctuation
-    for (let len = Math.min(maxLength, cps.length - j); len >= 1; len--) if (keyAt(j, len)) return true;
-    return false;
-  };
-  const out: string[] = [];
-  let i = 0;
-  while (i < cps.length) {
-    const lengths: number[] = [];
-    for (let len = Math.min(maxLength, cps.length - i); len >= 1; len--) if (keyAt(i, len)) lengths.push(len);
-    let end = 0;
-    if (lengths.length > 0) end = i + (lengths.find((len) => cleanStart(i + len)) ?? lengths[0]!);
-    else if (/[\p{Script=Latin}\p{Nd}]/u.test(cps[i]!)) {
-      end = i + 1;
-      while (end < cps.length && /[\p{Script=Latin}\p{Nd}]/u.test(cps[end]!)) end++;
-    } else end = i + 1;
-    out.push(cps.slice(i, end).join(""));
-    i = end;
-  }
-  return out;
-}
-
-/** Pieces of an unspaced-script sentence: whitespace kept, each chunk split by `matchUnspaced`; a word has a letter and is no number. */
+/** Pieces of an unspaced-script sentence: whitespace kept, each chunk split by `lookaheadMatch`; a word has a letter and is no number. */
 function segmentByDictionary(text: string, dictionary: StoryDictionary): StoryPiece[] {
   const out: StoryPiece[] = [];
   for (const part of text.split(/(\s+)/u)) {
@@ -146,7 +113,7 @@ function segmentByDictionary(text: string, dictionary: StoryDictionary): StoryPi
       out.push({ text: part, word: false });
       continue;
     }
-    for (const token of matchUnspaced(part, dictionary)) out.push({ text: token, word: LETTER.test(token) && !NUMBER_TOKEN.test(token) });
+    for (const token of lookaheadMatch(part, dictionary)) out.push({ text: token, word: LETTER.test(token) && !NUMBER_TOKEN.test(token) });
   }
   return out;
 }
@@ -270,7 +237,7 @@ export function buildLexemeIndex(
 const bandRank = (b: StoryBand) => STORY_BANDS.indexOf(b);
 
 /** Plural and gender endings tried on nouns/adjectives (Romance languages). */
-const ENDINGS: readonly (readonly [RegExp, string])[] = [
+export const ENDINGS: readonly (readonly [RegExp, string])[] = [
   [/ones$/, "ón"],
   [/es$/, ""],
   [/s$/, ""],

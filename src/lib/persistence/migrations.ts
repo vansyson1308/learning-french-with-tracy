@@ -45,6 +45,9 @@
  *   v13 P5i: `encounters` (words met in stories, apart from the review log)
  *       and `storyRecall` (questions inside a story, on by default) arrive.
  *       Every existing learner starts with no encounters.
+ *   v14 P5c: nothing in the blob moves. The learner store beside it holds the
+ *       learner's own texts and words from here on; the number makes an older
+ *       app refuse a backup whose texts it would silently leave out.
  *   v5  P2b: assessment becomes PER TARGET LANGUAGE (`assessmentByTarget`,
  *       decision D-4; attempts and placement record their courseId).
  *   v4  P1d: assessment becomes PER COURSE (`assessmentByCourse`, the v3
@@ -80,7 +83,7 @@ import {
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 13;
+export const PERSIST_VERSION = 14;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -640,5 +643,7 @@ export function migrateProgress(
     checkFailureSeam(13);
     state = migrateV12toV13(state as PersistedProgress);
   }
+  // v13 → v14 (P5c): own texts and words live in the learner store; the blob is unchanged.
+  if (fromVersion < 14 && toVersion >= 14) checkFailureSeam(14);
   return state as PersistedProgress;
 }

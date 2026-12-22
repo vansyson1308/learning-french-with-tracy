@@ -19,7 +19,7 @@ import { existsSync } from "fs";
 import { readJson, safeResolve } from "../pipeline";
 
 import { genericPlugin } from "./generic";
-import { JA_GROUPS, JA_PARADIGM_CELLS, japaneseGroupRules } from "./ja-morph";
+import { JA_GROUPS, JA_PARADIGM_CELLS, japaneseGroupRules, japaneseReadingForms } from "./ja-morph";
 import type { BuildLanguagePlugin, MorphVerb, ParadigmSpec } from "./types";
 
 const MORPHOLOGY_SOURCE = "content/ja/lexicon/derived/morphology.json";
@@ -45,5 +45,5 @@ export const JA_PARADIGM: ParadigmSpec = {
 
 export const ja: BuildLanguagePlugin = genericPlugin(
   { code: "ja", recognitionLocale: "ja-JP", ttsLocale: "ja-JP", script: "japanese", flagAsset: "jp", readings: ["kana"], typedScripts: ["katakana"], validatedWithLexicon: true },
-  { paradigm: JA_PARADIGM }
+  { paradigm: JA_PARADIGM, writtenForms: japaneseReadingForms }
 );

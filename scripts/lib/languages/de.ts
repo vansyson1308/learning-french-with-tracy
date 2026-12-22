@@ -12,6 +12,7 @@ import { existsSync } from "fs";
 import { de as deRules, germanNumber } from "../../../src/lib/languages/de";
 import { readJson, safeResolve } from "../pipeline";
 
+import { germanPluralForms, germanVerbForms } from "./de-morph";
 import { germanCourseErrors, loadGermanGateData, scenarioRegisterErrors } from "./de-gates";
 import { genericPlugin } from "./generic";
 import type { ArticleRules, BuildLanguagePlugin, MorphVerb, ParadigmSpec } from "./types";
@@ -105,6 +106,10 @@ export const de: BuildLanguagePlugin = genericPlugin(
     // Plurals (-en, -n, -er, -e, -s, -nen; dative plural -ern) and adjective endings (-e, -en, -er, -es, -em;
     // after a stem in -e only -r / -m: böse → böser, bösem).
     // -nen last: "einen" is ein + -en, not Ei + -nen.
+    writtenForms: ({ lemma, partOfSpeech, rows, rowsOf, plural }) => [
+      ...(partOfSpeech === "verb" && rows.length < 4 ? germanVerbForms(lemma, rowsOf) : rows.map((r) => r.mot)),
+      ...(plural === undefined ? [] : germanPluralForms(lemma, plural)),
+    ],
     storyEndings: [
       [/ern$/, ""],
       [/en$/, ""],

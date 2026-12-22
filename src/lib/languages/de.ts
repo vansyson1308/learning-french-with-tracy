@@ -87,6 +87,7 @@ export const de: LanguageRules = latinRules(
     negation: NEGATION,
     repair: REPAIR,
     numberToWords: germanNumber,
+    nounsCapitalised: true,
     spellDigits: spellGermanDigits,
     normalizeLenient: normalizeLenientGerman,
     normalizeLenientAlternate: normalizeLenientGermanTransliterated,

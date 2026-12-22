@@ -199,6 +199,13 @@ export type LanguageRules = {
    * returned unchanged. Identity for languages without a speller.
    */
   spellDigits(token: string): string;
+  /**
+   * P5c: the word a contraction in running text belongs to ("don't" → "do", "she's" → "she"), or undefined. Elided
+   * words are not contractions: "l'homme" is two words and is split at its apostrophe.
+   */
+  contractionBase?(token: string): string | undefined;
+  /** P5c: nouns are written with a capital, so a capital marks a noun and not a name (German). */
+  nounsCapitalised?: true;
   /** Lenient comparison form: case, punctuation and (where safe) diacritics folded. */
   normalizeLenient(text: string): string;
   /**

@@ -19,6 +19,7 @@ import { readJson, safeResolve } from "../pipeline";
 
 import { genericPlugin } from "./generic";
 import { KO_GROUPS, KO_PARADIGM_CELLS, koreanGroupRules, tagKoreanCells } from "./ko-morph";
+import { koreanStems } from "./ko-stems";
 import type { BuildLanguagePlugin, MorphVerb, ParadigmSpec } from "./types";
 
 const MORPHOLOGY_SOURCE = "content/ko/lexicon/derived/morphology.json";
@@ -37,5 +38,5 @@ export const KO_PARADIGM: ParadigmSpec = {
 
 export const ko: BuildLanguagePlugin = genericPlugin(
   { code: "ko", recognitionLocale: "ko-KR", ttsLocale: "ko-KR", script: "hangul", flagAsset: "kr", readings: ["rr"] },
-  { paradigm: KO_PARADIGM }
+  { paradigm: KO_PARADIGM, predicateStems: koreanStems, writtenForms: () => [] }
 );
