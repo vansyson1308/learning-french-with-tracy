@@ -242,7 +242,7 @@
 | P5a | FSRS visible | – | not started | | |
 | P5c | own-text importer | `phase-5/importer` (on `phase-5/story-retrieval`) | built, not merged; no device used | 2026-12-22 | paste, txt, srt, vtt, epub (own reader, no new library); forms data per language in `src/content/forms/`; the story reader reused; own texts and words in the learner store and backups (persist v14, learner schema 3); `plan/reports/P5c.md` |
 | P5e | mistake-driven grammar | – | not started | | |
-| P5d | pronunciation coach (en + one more) | – | not started | | |
+| P5d | pronunciation coach, reduced to shadowing | `phase-5/shadowing` (on `phase-5/self-trial`) | built, not merged; no device used | 2026-12-22 | a verdict per sound was measured on speechocean762 and rejected (`benchmark/pronunciation/`); "Nói theo" / "Shadowing" in Practice: model, own recording, no score, nothing stored; no native module and no model download; `plan/reports/P5d.md` |
 | P5f | constrained LLM tutor (opt-in, off by default) | – | not started | | |
 | P6a | brand / store prep | – | not started | | |
 | CI-unstick | bot commits dispatch their own checks; bounded downloads; job timeouts (`plan/prompts/P-unstick-2026-10-28.md` A–C) | `ci/bot-and-fetch-hardening` / [PR #46](https://github.com/vansyson1308/learning-french-with-tracy/pull/46) | done (merged 65a4f28) | 2026-10-28 | PR #45 sat `action_required` (bot head); German ETL hung 2 h 49 min on a trickling Tatoeba download → `scripts/ci/fetch.sh` (abort < 50 kB/s for 120 s, 5 resuming retries, progress every 30 s), ETL source cache (actions/cache by URL + ETag/Last-Modified, no double download), timeout-minutes on every job; `workflow-hygiene.test.ts` |

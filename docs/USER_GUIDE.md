@@ -138,9 +138,23 @@ Listening exercises play a recorded clip (**Play audio**, then **Play again**). 
 
 Speaking exercises come in two kinds: **repeat after the model** (you hear a model clip and say it back) and **say it yourself** (you get a situation and facts, and produce the sentence). Tap **Record your answer**, speak, tap **Stop recording**. The app shows *I heard: …* with what your device's recogniser understood, and either *Sounds right — check to continue!* or *Not quite. Try again, or check what you have.* You can **Play back my recording** before you decide. You have two attempts; then the model answer is shown.
 
+### Shadowing
+
+Practice → **Shadowing** is for saying sentences after a model, as often as you like. It opens once you have finished the first unit or two, in the courses with a review schedule.
+
+1. Tap **Hear the model**. A short line above the sentence says what to listen for: the rhythm, the pauses or the melody of the whole sentence.
+2. Tap the microphone, say the sentence, tap again to stop. The app then plays the model and your recording, one after the other. **Hear both again** repeats this.
+3. Say it again, or go on to the **Next sentence**. You decide.
+
+There is no score. We measured whether the app could judge single sounds and it would have been wrong too often, so it does not try. This practice gives no XP and does not change your reviews or your level estimate.
+
+A session has up to eight sentences that you have already met: from units you finished and from stories you read to the end. Tomorrow brings another set. In the Korean course your device's own voice reads the model.
+
+No speech recognition runs here. The recording stays on your device and is deleted when you record again, go on or close the screen. If you do not allow the microphone, or the device cannot record, you can still hear the model and say the sentence; you just cannot hear yourself.
+
 ## 16. Microphone permission
 
-The first speaking exercise asks for **microphone** and **speech recognition** permission. If you decline, the exercise shows **Allow microphone**, or **Open Settings** when the system will no longer ask; every speaking step also offers **Skip this step**.
+The first speaking exercise asks for **microphone** and **speech recognition** permission; Shadowing asks for the microphone only, when you first tap its microphone button. If you decline, the exercise shows **Allow microphone**, or **Open Settings** when the system will no longer ask; every speaking step also offers **Skip this step**.
 
 - iPhone: Settings → Privacy & Security → Microphone, and Settings → Privacy & Security → Speech Recognition.
 - Android: Settings → Apps → Learning French with Tracy → Permissions → Microphone.

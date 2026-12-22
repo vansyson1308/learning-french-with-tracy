@@ -494,3 +494,14 @@ itself.
 - About half of the guesses for Chinese, Korean and Japanese ask for a reading, not a meaning. The outcome is always the meaning.
 - The words of different languages are mixed in one trial. A trial says nothing about another learner.
 - Nobody has run a trial to its end yet.
+
+## Shadowing (P5d, 2026-12-22)
+
+- **No verdict on pronunciation.** It was measured on speechocean762 (209 Mandarin speakers of English). To be shown, a verdict had to be right at least 75 % of the time. Of 39 sounds only S and F held that in nearly every grouping of the speakers; most were right 10–67 % of the time (`benchmark/pronunciation/`). The app therefore gives no score, no colour and no hint about a sound. No other language and no Vietnamese speaker was measured.
+- It is listening and then repeating, not speaking along with the voice.
+- The research we have (E36 in `plan/research/EVIDENCE.md`) finds that shadowing helps fluency, rhythm and being understood, with weak study designs, and is unclear about single sounds. The app promises no effect and measures none.
+- Nothing was tried on a phone: recording, the loudness of the own voice after the model, the permission dialog and Bluetooth headsets are open (`plan/OWNER-FINAL-CHECKLIST.md`). The Maestro flow has not run yet.
+- The model voices are the course's own: computer voices in the sentence clips, and the device's voice in Korean. Their melody is not always that of a person.
+- French sentences with a clip exist in units 1 to 5 only (38); after that new ones come from stories read to the end. Portuguese and the basic packs do not have it.
+- With only a few sentences (6 is the least), some can come back on the next day; the set as a whole always differs.
+- A recording ends by itself after 20 seconds, and is thrown away when the app goes to the background.
