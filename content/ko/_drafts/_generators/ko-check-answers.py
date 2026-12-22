@@ -33,7 +33,7 @@ lessons/parts/*.jsonl into lessons/OUTPUT.jsonl, then flags, built up front from
     guided slot realized in the model answer, every form value a variant of its slot; every teaching reading, clip,
     speech item and writing task used by a lesson.
 10. (coordinator 2026-11-05, session 4) every writing slot lists its 해요 and 합니다 forms where they apply: a 해요
-    variant its 합쇼체 rendering, a bare noun of a guided slot its copula in both styles (남이에요 / 남입니다).
+    variant its 합쇼체 rendering (of a proposal: -(으)ㅂ시다), a bare noun of a guided slot its copula in both styles (남이에요 / 남입니다).
 11. (session 4) every checkpoint and placement exercise goes through rules 1-10, and a Section 1 bank item holds no
     typed Korean.
 12. (coordinator 2026-11-05, session 5) a register item names its listener: an exercise whose wrong option is a 반말
@@ -176,7 +176,8 @@ def layer_rules(eid, e):
             have = {_bare(v) for v in slot["variants"]}
             for v in slot["variants"]:
                 for f in _formal_forms("", v, INDEX):
-                    if _bare(f) not in have:
+                    # A proposal (봐요: let's) is -(으)ㅂ시다 in 합쇼체, not the statement 봅니다.
+                    if _bare(f) not in have and _bare(re.sub(r"니다$", "시다", f)) not in have:
                         flag(eid, "slot-levels", f"slot {slot['id']}: {v!r} is listed, its 합쇼체 {f!r} is not")
                 last = v.split(" ")[-1]
                 if e["writingMode"] == "guided" and INDEX.nounish(last) and last != "씨" and "," not in v:
@@ -192,7 +193,8 @@ def layer_rules(eid, e):
         for model in e["modelAnswers"]:
             for field, value in zip(e["fields"], (v.strip() for v in model.split(" | "))):
                 slot = next(s for s in e["rubric"]["requiredSlots"] if s["id"] == field["slotId"])
-                if value not in slot["variants"]:
+                # A date variant stops before its 일 (ko-writing-s5.py day(): with it the app would also take 9월 21일 for 9월 20일).
+                if value not in slot["variants"] and not (re.search(r"월 \d+일$", value) and value[:-1] in slot["variants"]):
                     flag(eid, "form-value", f"{value!r} is not a variant of slot {slot['id']}")
 
 
