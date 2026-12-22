@@ -80,6 +80,7 @@ export const de: LanguageRules = latinRules(
     ...articleTable(["der", "die", "das"]),
     negation: NEGATION,
     numberToWords: germanNumber,
+    nounsCapitalised: true,
     spellDigits: spellGermanDigits,
     normalizeLenient: normalizeLenientGerman,
     normalizeLenientAlternate: normalizeLenientGermanTransliterated,

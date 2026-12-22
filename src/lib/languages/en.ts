@@ -394,6 +394,15 @@ const NEGATION: NegationRules = {
   clauseBreaks: ["but", "because", "so", "and", "or", "although", "though", "if", "when", "while", "since"],
 };
 
+/** "don't" → "do", "won't" → "will", "she's" → "she", "John's" → "john": the word a reader looks up. */
+export function englishContractionBase(token: string): string | undefined {
+  const t = token.toLowerCase().replace(/’/g, "'");
+  if (t === "cannot" || t === "can't") return "can";
+  if (t === "won't") return "will";
+  if (t === "shan't") return "shall";
+  return /^(.+)n't$/.exec(t)?.[1] ?? /^(.+)'(?:s|re|ve|ll|d|m)$/.exec(t)?.[1];
+}
+
 export const en: LanguageRules = latinRules(
   { code: "en", ttsLocale: "en-US", recognitionLocale: "en-US" },
   {
@@ -405,6 +414,7 @@ export const en: LanguageRules = latinRules(
     alignWrittenToKey,
     normalizeStrict: (text) => usSpelling(normalizeStrictLatin(text)),
     foldSpoken: foldSpokenEnglish,
+    contractionBase: englishContractionBase,
     // The Vietnamese wording of the note lives in the i18n catalog; these are the target's own names, as for every language.
     grammarLabels: {
       persons: { "pre:1s": "I", "pre:2s": "you", "pre:3s": "he/she/it", "pre:1p": "we", "pre:2p": "you", "pre:3p": "they" },

@@ -1769,3 +1769,15 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — stories: merge of the memory and bridge branches
 
 - no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — P5c: new files src/content/forms/* (written forms of the lexicon words for reading own texts); every earlier output, French included, is byte-identical
+
+- compile: new      src/content/forms/de.json
+- compile: new      src/content/forms/en.json
+- compile: new      src/content/forms/es.json
+- compile: new      src/content/forms/fr.json
+- compile: new      src/content/forms/it.json
+- compile: new      src/content/forms/ja.json
+- compile: new      src/content/forms/ko.json
+- compile: new      src/content/forms/loaders.ts
+- compile: new      src/content/forms/zh.json
