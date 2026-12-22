@@ -253,7 +253,7 @@
 {"id": "de:w:fur", "enId": "en:w:for", "match": "same", "pos": "same", "enSense": "cho; trong (bao lâu)", "rule": null}
 {"id": "de:w:an", "enId": "en:w:an", "match": "false", "pos": "different", "enSense": "một (trước âm nguyên âm)", "note": "an là ở, trên, vào (ngày), không phải mạo từ an của tiếng Anh.", "rule": null}
 {"id": "de:w:vor", "enId": "en:w:for", "match": "false", "pos": "same", "enSense": "cho; trong (bao lâu)", "note": "vor là trước, không phải cho (for); cho là für.", "rule": null}
-{"id": "de:w:als", "enId": "en:w:as", "match": "shifted", "pos": "same", "enSense": "với vai trò là; như", "note": "als là khi (việc đã qua) hoặc hơn; chỉ đôi khi có nghĩa với vai trò là (as).", "rule": null}
+{"id": "de:w:als", "enId": "en:w:as", "match": "shifted", "pos": "same", "enSense": "với vai trò là; như", "note": "als là khi (việc đã qua) hoặc hơn (so sánh); als còn là với vai trò là (as).", "rule": null}
 {"id": "de:w:mein", "enId": "en:w:mine", "match": "shifted", "pos": "different", "enSense": "của tôi (đứng một mình)", "note": "mein đứng trước danh từ như my: mein Buch; mine là meiner, meine, meins.", "rule": "ei ~ i"}
 {"id": "de:w:all", "enId": "en:w:all", "match": "same", "pos": "same", "enSense": "tất cả", "rule": null}
 {"id": "de:w:ihr", "enId": "en:w:her", "match": "shifted", "pos": "same", "enSense": "cô ấy; của cô ấy", "note": "ihr là của cô ấy, nhưng còn là của họ (their).", "rule": null}
@@ -395,7 +395,7 @@
 {"id": "de:w:telefonieren", "enId": "en:w:phone", "match": "shifted", "pos": "different", "enSense": "điện thoại", "note": "telefonieren là động từ: nói chuyện điện thoại; cái điện thoại là Telefon.", "rule": "f ~ ph"}
 {"id": "de:w:test", "enId": "en:w:test", "match": "same", "pos": "same", "enSense": "bài kiểm tra", "rule": null}
 {"id": "de:w:text", "enId": "en:w:text", "match": "shifted", "pos": "different", "enSense": "văn bản; nhắn tin", "note": "der Text là văn bản, bài đọc; nhắn tin (text) là eine Nachricht schicken.", "rule": null}
-{"id": "de:w:toilette", "enId": "en:w:toilet", "match": "shifted", "pos": "same", "enSense": "bồn cầu", "note": "die Toilette là cả nhà vệ sinh; toilet ở Mỹ thường chỉ là bồn cầu.", "rule": "-e ~ (không đuôi)"}
+{"id": "de:w:toilette", "enId": "en:w:toilet", "match": "shifted", "pos": "same", "enSense": "nhà vệ sinh; bồn cầu", "note": "die Toilette là cả nhà vệ sinh; toilet ở Mỹ thường chỉ là bồn cầu.", "rule": "-e ~ (không đuôi)"}
 {"id": "de:w:tomate", "enId": "en:w:tomato", "match": "same", "pos": "same", "enSense": "quả cà chua", "rule": null}
 {"id": "de:w:ubernachten", "enId": "en:w:night", "match": "shifted", "pos": "different", "enSense": "đêm", "note": "übernachten là động từ: ngủ lại qua đêm; đêm là Nacht.", "rule": "ch ~ gh"}
 {"id": "de:w:vorname", "enId": "en:w:name", "match": "shifted", "pos": "same", "enSense": "tên", "note": "der Vorname chỉ là tên gọi, không gồm họ.", "rule": null}

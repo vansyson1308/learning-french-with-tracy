@@ -5,6 +5,7 @@
  *
  *   match  same     guessing the everyday sense of the known word gives the meaning taught
  *          shifted  the guess helps, the note says what differs
+ *                   (also when the course word keeps the known sense beside the one taught: 出口 is an exit and export)
  *          false    the guess misleads; the runtime shows such a link only with a sentence (EVIDENCE E11)
  *
  * No link comes from string similarity: every line is a reviewed decision. ja, zh and ko decide EVERY lexeme (a `none`
