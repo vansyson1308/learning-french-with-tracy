@@ -37,6 +37,7 @@ const card = (dueInDays: number, stability: number): FsrsCardState => ({
 
 function seed(due: number, away: number, extra: Record<string, unknown> = {}) {
   const cards = Object.fromEntries(ids.slice(0, due + 5).map((itemId, i) => [serializeCardKey({ itemId, skill: "recognize" }), i < due ? card(-1, 3) : card(2, 40)]));
+  for (const itemId of ids.slice(0, due)) cards[serializeCardKey({ itemId, skill: "listen" })] = card(-1, 3);
   const days = [away, away + 1, away + 2].map((n) => dayString(addDays(new Date(), -n)));
   useProgress.setState({
     activeCourseId: "fr-en",
@@ -65,6 +66,13 @@ test("after a pause: a small first session, a resting streak, and no count of wh
   expect(screen.getByText("Streak resting")).toBeOnTheScreen();
 });
 
+test("after a pause with little due: a welcome, and no promise of a small session", async () => {
+  seed(2, 10);
+  renderRouter("./src/app", { initialUrl: "/today" });
+  await waitFor(() => expect(screen.getByText("Welcome back")).toBeOnTheScreen());
+  expect(screen.queryByTestId("today-back")).toBeNull();
+});
+
 test("without a pause nothing of this shows", async () => {
   seed(12, 1);
   renderRouter("./src/app", { initialUrl: "/today" });
@@ -87,6 +95,10 @@ test("Practice after a pause: no day holds more than ten and the number due is n
   await waitFor(() => expect(screen.getByTestId("review-outlook")).toBeOnTheScreen());
   expect(screen.getByLabelText("Today: 10 words")).toBeOnTheScreen();
   expect(screen.queryByText(/25/)).toBeNull();
+  // Each day has its whole name for a screen reader; nor is a listening or speaking backlog counted.
+  const tomorrow = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][addDays(new Date(), 1).getDay()]!;
+  expect(screen.getByLabelText(new RegExp(`^${tomorrow}: `))).toBeOnTheScreen();
+  expect(screen.queryByText(/to recognize by ear|to say aloud\.$/)).toBeNull();
 });
 
 test("Profile: bands of memory, too few reviews to fit, and the way back to the default schedule", async () => {

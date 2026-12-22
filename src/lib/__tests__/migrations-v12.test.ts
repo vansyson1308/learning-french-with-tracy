@@ -1,20 +1,20 @@
 /**
  * v11 → v12 migration (P5a): `memoryFits` arrives, empty for every existing learner; a valid fit is kept and a broken one
- * falls back to the default schedule; nothing else changes; backups carry it and reject a malformed one.
+ * falls back to the default schedule; nothing else changes; backups carry it, and a broken one never costs the backup.
  */
 import { afterEach, describe, expect, test } from "bun:test";
 
 import v11Fixture from "../__fixtures__/progress/v11-before-memory-fit.json";
 import { FSRS_W } from "../learning/fsrs-defaults";
 import { FIT_ENGINE, type MemoryFit } from "../learning/memory-fit";
-import { createEnvelope, runInvariants, stageImport } from "../persistence/backup-core";
+import { createEnvelope, stageImport } from "../persistence/backup-core";
 import { learnerDataFromBlob } from "../persistence/learner";
 import { __setMigrationFailureForTests, migrateProgress, PERSIST_VERSION } from "../persistence/migrations";
 
 const NOW = new Date(Date.UTC(2026, 11, 22, 12));
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const v11 = () => clone(v11Fixture.state) as Parameters<typeof migrateProgress>[0] & Record<string, unknown>;
-const fit: MemoryFit = { w: FSRS_W.map((w, i) => (i === 2 ? 4 : w)), engine: FIT_ENGINE, at: NOW.getTime(), reviews: 500, checkedOn: 100, lossBefore: 0.4, lossAfter: 0.35 };
+const fit: MemoryFit = { w: FSRS_W.map((w, i) => (i === 2 ? 3 : w)), engine: FIT_ENGINE, at: NOW.getTime(), reviews: 500, checkedOn: 100, lossBefore: 0.4, lossAfter: 0.35 };
 
 afterEach(() => __setMigrationFailureForTests(null));
 
@@ -40,12 +40,14 @@ describe("v11 → v12: a schedule fitted to the learner", () => {
     expect(() => migrateProgress(v11(), 11, NOW)).toThrow();
   });
 
-  test("a v12 backup round-trips the fit; a v11 backup imports without one; a malformed one is rejected", () => {
+  test("a v12 backup round-trips the fit; a v11 backup imports without one; a broken one is dropped, never the backup", () => {
     const state = { ...migrateProgress(v11(), 11, NOW), memoryFits: { fr: fit } };
     const staged = stageImport(JSON.stringify(createEnvelope(state, learnerDataFromBlob(state), PERSIST_VERSION, NOW)), NOW);
     expect(staged.ok && staged.state.memoryFits).toEqual({ fr: fit });
     const old = stageImport(JSON.stringify(createEnvelope(v11() as never, learnerDataFromBlob(v11() as never), 11, NOW)), NOW);
     expect(old.ok && old.state.memoryFits).toEqual({});
-    expect(runInvariants({ ...state, memoryFits: { fr: { ...fit, w: [1] } } } as never, NOW).join("|")).toContain("invalid memory fit");
+const broken = { ...state, memoryFits: { fr: fit, ko: { ...fit, engine: "fsrs-7" }, ja: { ...fit, w: [1] } } };
+    const kept = stageImport(JSON.stringify(createEnvelope(broken as never, learnerDataFromBlob(state), PERSIST_VERSION, NOW)), NOW);
+    expect(kept.ok && kept.state.memoryFits).toEqual({ fr: fit });
   });
 });

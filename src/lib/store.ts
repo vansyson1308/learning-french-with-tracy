@@ -14,8 +14,9 @@ import { dayString, localWeek } from "./dates";
 import { serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
 import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
-import { historiesOf, type FitResult } from "./learning/fsrs-fit";
-import { memoryFitOf, runFit, type MemoryFits } from "./learning/memory-fit";
+import { FSRS_W } from "./learning/fsrs-defaults";
+import { cardHistories, type FitResult } from "./learning/fsrs-fit";
+import { isMemoryFit, memoryFitOf, replan, runFit, type MemoryFit, type MemoryFits } from "./learning/memory-fit";
 import type { PrimerPassedRecord } from "./learning/primer-progress";
 import type { ReadingAidSettings } from "./learning/reading-aid";
 import { applyEvidence } from "./learning/engine";
@@ -27,7 +28,7 @@ import type { FsrsCardState } from "./learning/scheduler";
 import {
   bootstrapLearner,
   flushLearnerWrites,
-  loadWholeReviewLog,
+  loadWholeLearner,
   loadCourseLearnerSlice,
   mergeCourseSlice,
   recordLearnerDelta,
@@ -201,11 +202,12 @@ type ProgressState = {
   setKeepWarm: (on: boolean) => void;
   /**
    * P5a: fit the schedule of a course's language to the whole stored review history. Only ever called from the Profile
-   * screen, so the weights never change inside a session. Reviews already planned keep their dates.
+   * screen, and it rejects, changing nothing, when
+   * an answer, an undo or a restore came in while it worked. Reviews already planned keep their dates.
    */
   fitMemory: (courseId: string) => Promise<FitResult>;
-  /** Back to the default schedule for a course's language. */
-  resetMemoryFit: (courseId: string) => void;
+  /** Back to the default schedule for a course's language; reviews that it would ask sooner move to that day. */
+  resetMemoryFit: (courseId: string) => Promise<void>;
   finishOnboarding: (courseId: string, goal: number) => void;
   /** Commit the pending learner-store buffer (one transaction); safe when empty. */
   flushLearner: () => Promise<void>;
@@ -237,9 +239,32 @@ export function assessmentFor(
   return a;
 }
 
-/** The weights in use for a course's language; undefined = the defaults. */
+const checkedFits = new WeakMap<object, boolean>();
+
+/** The fit in use for a course's language; undefined = the default schedule, also when the stored entry is broken. */
+export function memoryFitFor(state: Pick<ProgressState, "memoryFits">, courseId: string): MemoryFit | undefined {
+  const fit: unknown = state.memoryFits?.[targetCodeOfCourse(courseId)];
+  if (typeof fit !== "object" || fit === null) return undefined;
+  if (!checkedFits.has(fit)) checkedFits.set(fit, isMemoryFit(fit));
+  return checkedFits.get(fit) ? (fit as MemoryFit) : undefined;
+}
+
 export function memoryWeightsFor(state: Pick<ProgressState, "memoryFits">, courseId: string): readonly number[] | undefined {
-  return state.memoryFits?.[targetCodeOfCourse(courseId)]?.w;
+  return memoryFitFor(state, courseId)?.w;
+}
+
+/** Cards of one language written over the ones in memory, wherever they are loaded, and into the learner store. */
+function withCards(state: ProgressState, target: string, cards: Record<string, FsrsCardState>): Pick<ProgressState, "courses"> {
+  recordLearnerDelta({ cardUpserts: Object.entries(cards).map(([cardKey, card]) => ({ courseId: target, cardKey, card })), logAppends: [], logRemovals: [] });
+  return {
+    courses: Object.fromEntries(
+      Object.entries(state.courses).map(([id, course]) => {
+        if (targetCodeOfCourse(id) !== target || !course.cards) return [id, course];
+        const held = Object.keys(course.cards).filter((key) => cards[key]);
+        return [id, { ...course, cards: { ...course.cards, ...Object.fromEntries(held.map((key) => [key, cards[key]!])) } }];
+      })
+    ),
+  };
 }
 
 function bumpDailyXp(state: ProgressState, amount: number, today: string) {
@@ -574,20 +599,38 @@ export const useProgress = create<ProgressState>()(
       setKeepWarm: (on) => set({ keepWarm: on }),
       fitMemory: async (courseId) => {
         const target = targetCodeOfCourse(courseId);
-        const log = await loadWholeReviewLog();
-        const result = await runFit(historiesOf(log, (id) => targetCodeOfCourse(id) === target));
+        const before = get().reviewLog;
+        const learner = await loadWholeLearner();
+        const histories = cardHistories(learner.reviewLog, (id) => targetCodeOfCourse(id) === target);
+        const result = await runFit([...histories.values()]);
         if (result.kind === "too_few") return result;
-        set((s) => {
-          const { [target]: _old, ...others } = s.memoryFits;
-          return { memoryFits: result.kind === "fitted" ? { ...others, [target]: memoryFitOf(result, Date.now()) } : others };
-        });
+        if (result.kind === "keep_defaults") {
+          if (memoryFitFor(get(), courseId)) await get().resetMemoryFit(courseId);
+          return result;
+        }
+        if (get().reviewLog !== before) throw new Error("the review log changed while the fit was working");
+        set((s) => ({
+          ...withCards(s, target, replan(learner.cards[target] ?? {}, histories, result.w, false)),
+          memoryFits: { ...s.memoryFits, [target]: memoryFitOf(result, Date.now()) },
+        }));
         return result;
       },
-      resetMemoryFit: (courseId) =>
+      resetMemoryFit: async (courseId) => {
+        const target = targetCodeOfCourse(courseId);
         set((s) => {
-          const { [targetCodeOfCourse(courseId)]: _old, ...others } = s.memoryFits;
+          const { [target]: _old, ...others } = s.memoryFits;
           return { memoryFits: others };
-        }),
+        });
+        // An answer that comes in meanwhile is already on the default schedule: read again with it.
+        for (let tries = 0; tries < 5; tries++) {
+          const before = get().reviewLog;
+          const learner = await loadWholeLearner();
+          if (get().reviewLog !== before) continue;
+          const histories = cardHistories(learner.reviewLog, (id) => targetCodeOfCourse(id) === target);
+          set((s) => withCards(s, target, replan(learner.cards[target] ?? {}, histories, FSRS_W, true)));
+          return;
+        }
+      },
 
       finishOnboarding: (courseId, goal) => {
         set({ activeCourseId: courseId, dailyGoal: goal, onboardingDone: true });

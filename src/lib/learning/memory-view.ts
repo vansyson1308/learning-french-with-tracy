@@ -54,8 +54,12 @@ export function reviewForecast(cards: readonly FsrsCardState[], now: Date, optio
 export function estimatedRetention(cards: readonly FsrsCardState[], now: number, weights?: readonly number[]): number | null {
   const reviewed = cards.filter((c) => c.last_review !== undefined);
   if (reviewed.length === 0) return null;
-  const scheduler = schedulerWith(weights);
-  return reviewed.reduce((sum, c) => sum + scheduler.retrievability(c, now), 0) / reviewed.length;
+  try {
+    const scheduler = schedulerWith(weights);
+    return reviewed.reduce((sum, c) => sum + scheduler.retrievability(c, now), 0) / reviewed.length;
+  } catch {
+    return null;
+  }
 }
 
 /** Upper bounds, in days, of the bands of "memory health". Stability: days until recall falls to an estimated 90 %. */

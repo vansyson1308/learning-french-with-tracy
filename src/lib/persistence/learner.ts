@@ -275,8 +275,8 @@ export async function loadCourseLearnerSlice(courseId: string): Promise<CourseLe
   return store.loadCourse(courseId, LEARNER_LOG_WINDOW);
 }
 
-/** Every stored review, oldest first (P5a: the schedule fit; memory holds only a window of them). */
-export async function loadWholeReviewLog(): Promise<ReviewLogEntry[]> {
+/** Every stored card and review (P5a: the schedule fit; memory holds only the active course and a window of the log). */
+export async function loadWholeLearner(): Promise<LearnerData> {
   await flushLearnerWrites();
-  return (await (await learnerStore()).exportAll()).reviewLog;
+  return (await learnerStore()).exportAll();
 }

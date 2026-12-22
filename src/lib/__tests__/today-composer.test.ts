@@ -410,6 +410,13 @@ describe("coming back after a pause (P5a)", () => {
     expect(plan.backlogRemaining).toBe(30);
   });
 
+  test("words that cannot be asked do not make a small session of nothing", () => {
+    const cards = Object.fromEntries(Object.entries(cardsFor(ids.slice(0, 8))).map(([key, c]) => [key.replace("|recognize", "|speak"), c]));
+    const plan = composeTodaySession(input({ cards, comeback: true, preset: "short", ...daily }));
+    expect(plan.comeback).toBeUndefined();
+    expect(plan.steps.length).toBeGreaterThan(0);
+  });
+
   test("with next to nothing due it is the ordinary short session", () => {
     const cards = cardsFor(ids.slice(0, COMEBACK_MIN_DUE - 1));
     expect(composeTodaySession(input({ cards, comeback: true, preset: "short", ...daily }))).toEqual(composeTodaySession(input({ cards, preset: "short", ...daily })));

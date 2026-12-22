@@ -103,3 +103,9 @@ describe("gentle streak", () => {
     expect(daysAway(null, at(0))).toBeNull();
   });
 });
+
+test("a day history that does not add up never gives fewer than no days off", () => {
+  const saturday = dayString(at(5));
+  const status = streakStatus({ streak: 10, lastActiveDay: saturday, activeDays: { [saturday]: { lessons: 1 } } }, at(5));
+  expect(status).toMatchObject({ kind: "running", restLeft: 0 });
+});

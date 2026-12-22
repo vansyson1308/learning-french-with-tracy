@@ -15,7 +15,7 @@
 
 import { hasCapability } from "../course-profile";
 import { msg, type Message } from "../i18n/message";
-import { isMemoryFits } from "../learning/memory-fit";
+import { normalizeMemoryFits } from "../learning/memory-fit";
 import { isPrimerPassedRecord } from "../learning/primer-progress";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
@@ -347,9 +347,6 @@ export function runInvariants(state: PersistedProgress, now: Date, learner?: Lea
   if (state.keepWarm !== undefined && typeof state.keepWarm !== "boolean") {
     problems.push("invalid keep-warm setting");
   }
-  if (state.memoryFits !== undefined && !isMemoryFits(state.memoryFits)) {
-    problems.push("invalid memory fit");
-  }
 
   if (!Array.isArray(learnerData.reviewLog)) {
     problems.push("invalid review log");
@@ -476,6 +473,8 @@ export function stageImport(raw: string, now: Date): StagedImport {
   let migrated: PersistedProgress;
   try {
     migrated = migrateProgress(clean, persistVersion, now);
+    // Optional: a broken fit falls back to the default schedule, it never costs somebody their backup.
+    migrated.memoryFits = normalizeMemoryFits(migrated.memoryFits);
   } catch {
     return { ok: false, reason: msg("backup.reason.upgradeFailed") };
   }

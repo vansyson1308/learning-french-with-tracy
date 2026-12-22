@@ -9,9 +9,9 @@ import { FIT_ENGINE, runFit, type MemoryFit } from "../learning/memory-fit";
 import { estimatedRetention, memoryHealth, reviewForecast, whyNow, wordCards } from "../learning/memory-view";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
-import { __setLearnerStoreForTests, recordLearnerDelta } from "../persistence/learner";
+import { __setLearnerStoreForTests, loadWholeLearner, recordLearnerDelta } from "../persistence/learner";
 import { JsonLearnerStore } from "../persistence/learner-json";
-import { useProgress, whenLearnerReady } from "../store";
+import { memoryWeightsFor, useProgress, whenLearnerReady } from "../store";
 import { memoryStorage } from "./helpers/mocks";
 
 const DAY = 86_400_000;
@@ -27,7 +27,7 @@ const card = (over: Partial<FsrsCardState> = {}): FsrsCardState => ({
   last_review: NOW.getTime() - 10 * DAY,
   ...over,
 });
-const W2 = FSRS_W.map((w, i) => (i === 2 ? 5 : i === 8 ? 2.1 : w));
+const W2 = FSRS_W.map((w, i) => (i === 2 ? 3.4 : i === 8 ? 1.9 : w));
 
 describe("the week ahead", () => {
   test("words fall on their local day; those waiting fall on today; later ones are left out", () => {
@@ -124,7 +124,7 @@ describe("the store", () => {
     expect(stabilityAfterReview()).toBe(byDefault);
     useProgress.setState({ memoryFits: { fr: fit } });
     expect(stabilityAfterReview()).not.toBe(byDefault);
-    useProgress.getState().resetMemoryFit("fr-vi");
+    void useProgress.getState().resetMemoryFit("fr-vi");
     expect(useProgress.getState().memoryFits).toEqual({});
     expect(stabilityAfterReview()).toBe(byDefault);
   });
@@ -138,16 +138,74 @@ describe("the store", () => {
     expect(useProgress.getState().memoryFits).toEqual({ fr: fit });
   });
 
-  test("a learner who remembers for longer gets a schedule of their own; resetting it brings the default back", async () => {
+  /** 160 words answered right four times, 25 days apart: a memory better than the default schedule thinks. */
+  const longMemory = () => {
+    const at = (c: number, i: number) => NOW.getTime() - 200 * DAY + (c % 20) * DAY + i * 25 * DAY;
     const entry = (c: number, i: number): ReviewLogEntry =>
-      ({ ...review(i), sessionId: `s${c}-${i}`, cardKey: `fr:w:${c}|recognize`, courseId: "fr-en", at: NOW.getTime() - 200 * DAY + (c % 20) * DAY + i * 25 * DAY, mutation: { grade: "good", prevCard: { ...card(), reps: i } } }) as unknown as ReviewLogEntry;
-    recordLearnerDelta({ cardUpserts: [], logRemovals: [], logAppends: Array.from({ length: 160 }, (_, c) => [0, 1, 2, 3].map((i) => entry(c, i))).flat() });
-    const result = await useProgress.getState().fitMemory("fr-en");
-    expect(result).toMatchObject({ kind: "fitted", reviews: 480 });
+      ({ ...review(i), sessionId: `s${c}-${i}`, cardKey: `fr:w:${c}|recognize`, courseId: "fr-en", at: at(c, i), mutation: { grade: "good", prevCard: { ...card(), reps: i } } }) as unknown as ReviewLogEntry;
+    const now = (c: number): FsrsCardState => {
+      let one = fsrsScheduler.initialCard(at(c, 0));
+      for (let i = 0; i < 4; i++) one = fsrsScheduler.review(one, "good", at(c, i)).card;
+      return one;
+    };
+    const cards = Object.fromEntries(Array.from({ length: 160 }, (_, c) => [`fr:w:${c}|recognize`, now(c)]));
+    recordLearnerDelta({
+      cardUpserts: Object.entries(cards).map(([cardKey, one]) => ({ courseId: "fr", cardKey, card: one })),
+      logRemovals: [],
+      logAppends: Array.from({ length: 160 }, (_, c) => [0, 1, 2, 3].map((i) => entry(c, i))).flat(),
+    });
+    useProgress.setState({ courses: { "fr-en": { xp: 0, completedLessons: {}, mistakes: [], wordStats: {}, cards } as never } });
+    return cards;
+  };
+  const inMemory = () => useProgress.getState().courses["fr-en"]!.cards!;
+
+  test("a fit is run as it was checked: memory worked out again from the history, dates kept; the default undoes it", async () => {
+    const cards = longMemory();
+    const key = "fr:w:7|recognize";
+    const result = await useProgress.getState().fitMemory("fr-vi");
+    expect(result).toMatchObject({ kind: "fitted", reviews: 400 });
     const stored = useProgress.getState().memoryFits.fr!;
     expect(stored.lossAfter).toBeLessThan(stored.lossBefore);
     expect(stored.w[2]!).toBeGreaterThan(FSRS_W[2]!);
-    useProgress.getState().resetMemoryFit("fr-en");
+    expect(inMemory()[key]!.stability).toBeGreaterThan(cards[key]!.stability * 1.2);
+    expect(inMemory()[key]!.due).toBe(cards[key]!.due);
+    expect((await loadWholeLearner()).cards.fr![key]).toEqual(inMemory()[key]);
+
+    // A review on the fitted schedule goes further away; back on the default one it is planned as it always was.
+    const s = useProgress.getState();
+    const soon = cards[key]!.last_review! + 3 * DAY;
+    const again = schedulerWith(memoryWeightsFor(s, "fr-en")).review(inMemory()[key]!, "good", soon);
+    const plain = fsrsScheduler.review(cards[key]!, "good", soon);
+    expect(again.card.due).toBeGreaterThan(plain.card.due);
+    recordLearnerDelta({
+      cardUpserts: [{ courseId: "fr", cardKey: key, card: again.card }],
+      logRemovals: [],
+      logAppends: [{ ...review(9), sessionId: "s7-9", cardKey: key, courseId: "fr-en", at: soon, mutation: { grade: "good", prevCard: { ...card(), reps: 4 } } } as unknown as ReviewLogEntry],
+    });
+    useProgress.setState((p) => ({ courses: { "fr-en": { ...p.courses["fr-en"]!, cards: { ...inMemory(), [key]: again.card } } } }));
+    await useProgress.getState().resetMemoryFit("fr-en");
     expect(useProgress.getState().memoryFits).toEqual({});
+    expect(inMemory()[key]!.due).toBe(plain.card.due);
+    expect(inMemory()[key]!.stability).toBeCloseTo(plain.card.stability, 3);
+    expect(inMemory()["fr:w:8|recognize"]!.due).toBe(cards["fr:w:8|recognize"]!.due);
+  });
+
+  test("an answer that comes in while the fit works: nothing changes", async () => {
+    longMemory();
+    const running = useProgress.getState().fitMemory("fr-en");
+    expect(useProgress.getState().submitEvidence(review(1) as never, "fr-en")).toBe(true);
+    const after = inMemory();
+    await expect(running).rejects.toThrow("changed");
+    expect(useProgress.getState().memoryFits).toEqual({});
+    expect(inMemory()).toBe(after);
+  });
+
+  test("a broken stored fit is the default schedule", () => {
+    const byDefault = stabilityAfterReview();
+    for (const broken of [{ ...fit, engine: "fsrs-7" }, { ...fit, w: [1] }, { ...fit, w: FSRS_W.map((v, i) => (i === 9 ? 0.5 : v)) }, null]) {
+      useProgress.setState({ memoryFits: { fr: broken } as never });
+      expect(memoryWeightsFor(useProgress.getState(), "fr-en")).toBeUndefined();
+      expect(stabilityAfterReview()).toBe(byDefault);
+    }
   });
 });

@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 
 import { fsrsScheduler } from "../learning/fsrs-adapter";
 import { FSRS_W } from "../learning/fsrs-defaults";
-import { FIT_MIN_REVIEWS, historiesOf, nextMemory, recallAfter, startFit, validWeights, type FitReview, type Memory } from "../learning/fsrs-fit";
+import { cardHistories, FIT_MIN_REVIEWS, FIT_STEP, nextMemory, recallAfter, startFit, validWeights, type FitReview, type Memory } from "../learning/fsrs-fit";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { Grade } from "../learning/scheduler";
 import { seededRng } from "../review-builder";
@@ -90,6 +90,50 @@ describe("the fit", () => {
     expect(kept).toBeGreaterThanOrEqual(6);
   });
 
+  test("right every time: the gaps stay near the ones the learner has had, whatever the fit says", () => {
+    const always = learner(FSRS_W, 140, 1, 150).map((h) => h.map((r) => ({ ...r, grade: 3 as const })));
+    const gaps = (w: readonly number[]) => {
+      const out: number[] = [];
+      let m: Memory | null = null;
+      for (let i = 0; i < 4; i++) {
+        m = nextMemory(w, m, out[i - 1] ?? 0, 3);
+        out.push(Math.max(1, Math.min(365, Math.round(m.stability))));
+      }
+      return out;
+    };
+    const usual = gaps(FSRS_W);
+    const r = run(always);
+    if (r.kind === "fitted") gaps(r.w).forEach((g, i) => expect(g).toBeLessThanOrEqual(2.3 * usual[i]!));
+    // And at the far end of every range, which no fit can pass.
+    const far = FSRS_W.map((v, i) => ({ 0: 1, 1: 2.2, 2: 3.5, 4: 5.8, 8: 1.95, 10: 0.85 })[i] ?? v);
+    expect(validWeights(far)).toBe(true);
+    gaps(far).forEach((g, i) => expect(g).toBeLessThanOrEqual(2.3 * usual[i]!));
+  });
+
+  test("a learner like the default is not worn down by asking again and again", () => {
+    let adopted = 0;
+    for (let seed = 300; seed < 315; seed++) {
+      const h = learner(FSRS_W, 90, seed, 260);
+      for (let day = 60; day <= 260; day += 14) {
+        const r = run(h.map((c) => c.filter((x) => x.at < T0 + day * DAY)).filter((c) => c.length > 1));
+        if (r.kind === "fitted") {
+          adopted += 1;
+          break;
+        }
+      }
+    }
+    expect(adopted).toBeLessThanOrEqual(2);
+  });
+
+  test("the answer changes only when there are enough new reviews", () => {
+    const h = learner(FSRS_W, 120, 11);
+    const times = h.flatMap((c) => c.filter((r) => r.days >= 1).map((r) => r.at)).sort((a, b) => a - b);
+    const upTo = (n: number) => run(h.map((c) => c.filter((r) => r.at <= times[n - 1]!)).filter((c) => c.length > 1));
+    const [a, b] = [upTo(FIT_MIN_REVIEWS + 5), upTo(FIT_MIN_REVIEWS + FIT_STEP - 20)];
+    expect([a.reviews, b.reviews]).toEqual([FIT_MIN_REVIEWS, FIT_MIN_REVIEWS]);
+    expect(b.kind).toBe(a.kind);
+  });
+
   test("the same history gives the same weights, and a stopped fit is still judged", () => {
     const h = learner([...FSRS_W.slice(0, 2), 0.7, ...FSRS_W.slice(3)], 120, 5);
     expect(run(h)).toEqual(run(h));
@@ -120,7 +164,7 @@ describe("histories from the log", () => {
       entry(T0, "c|recognize", "good", 0, "zh-vi"),
       { ...entry(T0 + DAY, "a|recognize", "good", 1), mutation: undefined } as ReviewLogEntry,
     ];
-    expect(historiesOf(log, (id) => id.startsWith("ko-"))).toEqual([[{ days: 0, grade: 3, at: T0 }, { days: 3, grade: 1, at: T0 + 3 * DAY }]]);
+    expect([...cardHistories(log, (id) => id.startsWith("ko-"))]).toEqual([["a|recognize", [{ days: 0, grade: 3, at: T0 }, { days: 3, grade: 1, at: T0 + 3 * DAY }]]]);
   });
 });
 

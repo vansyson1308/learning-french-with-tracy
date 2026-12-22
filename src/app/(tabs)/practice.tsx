@@ -42,7 +42,9 @@ export default function PracticeScreen() {
     ? dueReviewQueue(activeCourseId, courseProgress.cards).length
     : dueSrsWords(courseProgress.srs ?? {}).length;
   // P5a: words that waited through a pause, or that no session could hold, are spread out and not counted.
-  const spread = dueCount > BACKLOG_SHOWN_MAX || returning(progress, new Date()) !== null;
+  const afterPause = returning(progress, new Date()) !== null;
+  const hides = (count: number) => afterPause || count > BACKLOG_SHOWN_MAX;
+  const spread = hides(dueCount);
   // Listening review (P7 §79-81): due listen cards whose word clip has a
   // bundled asset. Capability-gated; zero for every other course.
   const dueListenCount = caps.listening
@@ -149,7 +151,7 @@ export default function PracticeScreen() {
               <Text style={styles.cardTitle}>{t("practice.listeningReview")}</Text>
             </View>
             <Text style={styles.cardSubtitle}>
-              {dueListenCount === 0 ? t("practice.noListeningDue") : t("practice.listeningDue", { n: dueListenCount })}
+              {dueListenCount === 0 ? t("practice.noListeningDue") : hides(dueListenCount) ? t("practice.wordsDueMany") : t("practice.listeningDue", { n: dueListenCount })}
             </Text>
             <DuoButton
               label={t("practice.reviewListening")}
@@ -171,8 +173,12 @@ export default function PracticeScreen() {
               {dueSpeak.total === 0
                 ? t("practice.noSpeakingDue")
                 : dueSpeak.sessionable === 0
-                  ? t("practice.speakingDueNoPrompts", { n: dueSpeak.total })
-                  : t("practice.speakingDue", { n: dueSpeak.sessionable })}
+                  ? hides(dueSpeak.total)
+                    ? t("practice.speakingDueNoPromptsMany")
+                    : t("practice.speakingDueNoPrompts", { n: dueSpeak.total })
+                  : hides(dueSpeak.sessionable)
+                    ? t("practice.wordsDueMany")
+                    : t("practice.speakingDue", { n: dueSpeak.sessionable })}
             </Text>
             <DuoButton
               label={t("practice.reviewSpeaking")}
