@@ -303,6 +303,7 @@ describe("a sampled voice that leaves its script (runs 41364808723, 51084502476,
       ["Null, eins, sieben, sechs — vier, drei, acht, neun.", "0176 4389"],
       ["Das Ticket kostet zwanzig Euro.", "Das Ticket kostet 20 Euro."],
       ["Kein Problem. Danke schön!", "Kein Problem. Dankeschön."],
+      ["Tomaten und Obst, zum Beispiel Birnen, zwanzig Prozent billiger.", "Tomaten und Obst, z.B. Birnen, 20% billiger."],
     ] as const) expect(losesWords(nicole, "de", text, heard)).toBe(false);
   });
 

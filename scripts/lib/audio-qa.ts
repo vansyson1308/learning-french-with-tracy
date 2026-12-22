@@ -129,6 +129,9 @@ export function misheardWord(voiceIds: readonly string[], text: string, heard: s
   return letters(heard) !== letters(text);
 }
 
+/** What the recogniser shortens in writing. */
+const SHORTENED: readonly [RegExp, string][] = [[/z\. ?B\./gu, "zum Beispiel"], [/%/gu, " Prozent"]];
+
 /** From this many letters fewer than the text on, a word is missing. */
 const LETTERS_CUT = 5;
 
@@ -139,7 +142,7 @@ const LETTERS_CUT = 5;
  */
 export function losesWords(voiceIds: readonly string[], language: string, text: string, heard: string | undefined): boolean {
   if (heard === undefined || latinWords(text) < WORDS_OFF || !voiceIds.some((v) => v.startsWith("parler-"))) return false;
-  const words = (s: string) => (s.toLowerCase().match(/\d+|\p{L}+/gu) ?? []).map((w) => languageRules(language).spellDigits(w));
+  const words = (s: string) => (SHORTENED.reduce((t, [short, full]) => t.replace(short, full), s).toLowerCase().match(/\d+|\p{L}+/gu) ?? []).map((w) => languageRules(language).spellDigits(w));
   const letters = (s: string) => words(s).join("").replace(/\d/g, "four").replace(/ /g, "");
   const numbers = (heard.match(/\d+/g) ?? []).map((n) => languageRules(language).spellDigits(n)).filter((n) => !/\d/.test(n));
   return letters(text).length - letters(heard).length >= LETTERS_CUT || numbers.some((n) => !letters(text).includes(n.replace(/ /g, "")));
