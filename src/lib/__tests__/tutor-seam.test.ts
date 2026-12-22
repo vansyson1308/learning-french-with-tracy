@@ -7,6 +7,8 @@
  *    session, writing, speech or interaction layers imports the tutor
  *    module — the import graph makes tutor influence on any score,
  *    scheduler write, placement or attempt structurally impossible.
+ *  - P5g: the same for the ear lab: its results reach the store, the backup
+ *    and its own screens, and nothing else.
  *  - §51: no model-vendor API key anywhere in the client source or app
  *    configuration.
  *  - §62-§63: writing practice serves only taught writing steps; the
@@ -114,6 +116,31 @@ describe("§69: the import graph makes tutor grading impossible", () => {
       for (const entry of readdirSync(path)) scan(join(path, entry));
     };
     for (const root of roots) scan(root);
+  });
+});
+
+describe("P5g: the ear lab stays beside the course", () => {
+  const all = (dir: string): string[] =>
+    readdirSync(dir).flatMap((name) => {
+      const path = join(dir, name);
+      return statSync(path).isDirectory() ? (name === "__tests__" || name === "__fixtures__" ? [] : all(path)) : /\.tsx?$/.test(name) ? [path] : [];
+    });
+  const importsOf = (file: string): string[] => [...readFileSync(file, "utf8").matchAll(/(?:from|import|require)\s*\(?\s*["']([^"']+)["']/g)].map((m) => m[1]!);
+  const isEar = (from: string) => /(^|\/)ear(\/|$)/.test(from);
+  /** They keep and move the results; none of them computes a review, a score, a trial or a level. */
+  const KEEPERS = /^src\/lib\/(ear\/|persistence\/|store\.ts$|backup\.ts$)/;
+
+  test("no other module of src/lib can read an ear result: not the schedule, XP, trials, exams or the level estimate", () => {
+    const files = all("src/lib").filter((f) => !KEEPERS.test(f));
+    expect(files.length).toBeGreaterThan(100);
+    expect(files.filter((f) => importsOf(f).some(isEar))).toEqual([]);
+  });
+
+  test("the ear lab knows days, content and the seeded dice, and nothing that grades", () => {
+    const allowed = new Set(["../dates", "../review-builder", "../content-registry", "react", "expo-audio"]);
+    for (const file of all("src/lib/ear")) {
+      expect({ file, other: importsOf(file).filter((from) => !from.startsWith("./") && !allowed.has(from)) }).toEqual({ file, other: [] });
+    }
   });
 });
 
