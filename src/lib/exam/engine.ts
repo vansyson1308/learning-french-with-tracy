@@ -37,6 +37,8 @@ export type CompiledExamTask = {
   pointsPerTurn?: true;
   /** P5k: a message of fewer words than this earns nothing. */
   noPointsBelowWords?: number;
+  /** P5k: a message with none of the task's points earns nothing for its form either. */
+  offSubjectRule?: true;
   /** Listening: this part's own play count (Goethe Hören Teil 2: once); otherwise the section's. */
   playsPerRecording?: number;
   /** The format's time for this part, when it times parts separately. */
@@ -148,7 +150,12 @@ function writingSpecFor(section: CompiledExamSection | undefined, item: Compiled
   }
   if (task.format !== "short_text") return null;
   const spec = item.exercise.type === "guidedWriting" ? messagePointsSpecFor(item.exercise.rubric, task.points) : null;
-  return spec && task.noPointsBelowWords !== undefined ? { ...spec, noPointsBelowWords: task.noPointsBelowWords } : spec;
+  if (spec === null) return null;
+  return {
+    ...spec,
+    ...(task.noPointsBelowWords !== undefined ? { noPointsBelowWords: task.noPointsBelowWords } : {}),
+    ...(task.offSubjectRule === true ? { offSubjectRule: true as const } : {}),
+  };
 }
 
 /** How often each recording of a part plays: the part's own count, else the section's (QC 2026-10-29 §1.4). */

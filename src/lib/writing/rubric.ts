@@ -51,7 +51,16 @@ export type WritingSlot = {
    * 쉬어도 돼요), and so does another occurrence elsewhere in the answer.
    */
   refused?: string[];
+  /** P5k: whole sentences that realize the slot by meaning groups, beside the fixed variants. */
+  sentences?: WritingSentencePattern[];
 };
+
+/**
+ * One sentence that holds a run of every group, in any order, and none of the `none` runs. A denied group does not
+ * count ("Je n'ai pas de maison"), unless the pattern itself says "not" (`negated`: "Je ne peux pas venir"). `last`:
+ * only the last two sentences (the closing and the signature) of a text of four sentences or more are looked at.
+ */
+export type WritingSentencePattern = { all: string[][]; none?: string[]; negated?: true; last?: true };
 
 export type WritingRubric = {
   requiredSlots: WritingSlot[];
@@ -144,6 +153,23 @@ function slotMatch(raw: string, answerTokens: string[], slot: WritingSlot, rules
   );
 }
 
+/** Whether one sentence of the answer fits one of the slot's patterns (P5k). Slots without patterns: never. */
+function sentenceMatch(raw: string, slot: WritingSlot, rules: LanguageRules): boolean {
+  if (slot.sentences === undefined) return false;
+  const normalize = (text: string) => normalizeWritten(text, rules);
+  const authored = authoredWritten(rules);
+  const sentences = raw.split(/[.!?…\n]+/).filter((s) => tokensOf(normalize(s)).length > 0);
+  return sentences.some((sentence, i) => {
+    const tokens = tokensOf(normalize(sentence));
+    const atEnd = sentences.length >= 4 && i >= sentences.length - 2;
+    const plain = (run: string) => slotRunSpans(tokens, tokensOf(authored(run)), rules.slotRuns).length > 0;
+    const affirmed = negationAwareMatcher(slot.cueProvided ? {} : rules, sentence, tokens, normalize, rules.slotRuns, authored);
+    return slot.sentences!.some(
+      (p) => (p.last !== true || atEnd) && !(p.none ?? []).some(plain) && p.all.every((group) => group.some((run) => (p.negated ? plain(run) : affirmed(tokensOf(authored(run))))))
+    );
+  });
+}
+
 /**
  * P4c: the answer's tokens with every slot realized only through the reading notation replaced by the variant it
  * spells (がくせい → 学生), for the known-vocabulary share. No such slot: the answer's own tokens.
@@ -222,7 +248,7 @@ export function evaluateGuidedWriting(input: {
   // What is said of somebody else fills no slot, unless the task names that person (languages/other-person.ts).
   const own = withoutOtherPeople(input.text, rules, rubric.requiredSlots.flatMap((s) => s.variants));
   const ownTokens = own === input.text ? answerTokens : tokensOf(normalizeWritten(own, rules));
-  const kinds = new Map(rubric.requiredSlots.map((s) => [s, slotMatch(own, ownTokens, s, rules, rules.alignWrittenToKey)]));
+  const kinds = new Map(rubric.requiredSlots.map((s) => [s, slotMatch(own, ownTokens, s, rules, rules.alignWrittenToKey) ?? (sentenceMatch(own, s, rules) ? ("script" as const) : null)]));
   const matched = rubric.requiredSlots.filter((s) => kinds.get(s) !== null);
   const missing = rubric.requiredSlots
     .filter((s) => !matched.includes(s))
@@ -236,6 +262,7 @@ export function evaluateGuidedWriting(input: {
     for (const v of slot.variants) {
       for (const t of tokensOf(authoredWritten(rules)(v))) taskTokens.add(t);
     }
+    for (const v of (slot.sentences ?? []).flatMap((p) => p.all.flat())) for (const t of tokensOf(authoredWritten(rules)(v))) taskTokens.add(t);
   }
   for (const word of rubric.alsoKnown ?? []) for (const t of tokensOf(authoredWritten(rules)(word))) taskTokens.add(t);
   // P4c: a slot realized only through the reading notation counts with the words it stands for, and a token
