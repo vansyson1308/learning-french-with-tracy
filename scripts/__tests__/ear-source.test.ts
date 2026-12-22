@@ -136,6 +136,9 @@ describe("Mandarin: the tone that is said", () => {
     expect(mandarinHeard(target, "时记", readings)).toBe(false);
     expect(mandarinHeard(target, "试", readings)).toBe(false);
     expect(mandarinHeard(target, "试记了", readings)).toBe(false);
+    // One slip among many labels is not a reading.
+    const slip = collectReadings([[...Array(9).fill({ text: "己", pinyin: "ji3" }), { text: "己", pinyin: "ji1" }]], new Map());
+    expect([...slip.get("己")!]).toEqual(["ji3"]);
   });
 });
 
@@ -149,6 +152,8 @@ describe("English: a small lookup, no guess from the spelling", () => {
     expect(englishHeard("ship", "Ship.")).toBe(true);
     expect(englishHeard("ship", "Sheep.")).toBe(false);
     expect(englishHeard("write", "Right.")).toBe(true);
+    expect(englishHeard("ten", "10")).toBe(true);
+    expect(englishHeard("tan", "10")).toBe(false);
   });
 });
 

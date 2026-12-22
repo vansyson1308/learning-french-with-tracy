@@ -54,11 +54,11 @@ export function englishCandidates(u: Utterance): Candidate[] {
 const HOMOPHONES: readonly (readonly string[])[] = [
   ["right", "write", "rite"], ["week", "weak"], ["meet", "meat"], ["peak", "peek"], ["heel", "heal"], ["steel", "steal"], ["road", "rode", "rowed"], ["led", "lead"], ["seen", "scene"], ["need", "knead"],
   ["knit", "nit"], ["sight", "site", "cite"], ["beat", "beet"], ["threw", "through", "thru"], ["peace", "piece"],
-  ["raise", "rays"], ["sent", "cent", "scent"], ["team", "teem"],
+  ["raise", "rays"], ["ten", "10"], ["three", "3"], ["sent", "cent", "scent"], ["team", "teem"],
 ];
 
 /** The recogniser wrote the word itself or a homophone of it (never the other word of the pair). */
 export function englishHeard(word: string, heard: string): boolean {
-  const text = heard.toLowerCase().replace(/[^a-z' ]/g, "").trim();
+  const text = heard.toLowerCase().replace(/[^a-z0-9' ]/g, "").trim();
   return text === word || HOMOPHONES.some((group) => group.includes(word) && group.includes(text));
 }

@@ -97,23 +97,29 @@ export function mandarinCandidates(u: Utterance, words: MandarinWords): Candidat
   return out;
 }
 
+/** Labels are as said: a third tone turned second (己 ji2) and slips (己 ji1, once) are not readings of the character. */
+const MIN_READING_SHARE = 0.2;
+
 /** hanzi → every reading a corpus or a lexicon gives it ("hao3"): the small pronunciation lookup of the ASR check. */
 export type HanziReadings = ReadonlyMap<string, ReadonlySet<string>>;
 
 export function collectReadings(sentences: Iterable<readonly { text: string; pinyin: string }[]>, words: MandarinWords): Map<string, Set<string>> {
-  const out = new Map<string, Set<string>>();
-  const add = (ch: string, s: Syllable) => {
-    const set = out.get(ch) ?? new Set<string>();
-    set.add(`${s.base}${s.tone}`);
-    out.set(ch, set);
-  };
+  const counts = new Map<string, Map<string, number>>();
   for (const units of sentences) {
     for (const x of units) {
       const s = parseNumbered(x.pinyin);
-      if (s !== null && [...x.text].length === 1) add(x.text, s);
+      if (s === null || [...x.text].length !== 1) continue;
+      const own = counts.get(x.text) ?? new Map<string, number>();
+      own.set(`${s.base}${s.tone}`, (own.get(`${s.base}${s.tone}`) ?? 0) + 1);
+      counts.set(x.text, own);
     }
   }
-  for (const [surface, syl] of words) [...surface].forEach((ch, k) => syl[k] && add(ch, syl[k]!));
+  const out = new Map<string, Set<string>>();
+  for (const [ch, own] of counts) {
+    const total = [...own.values()].reduce((a, b) => a + b, 0);
+    out.set(ch, new Set([...own].filter(([, n]) => n >= total * MIN_READING_SHARE).map(([r]) => r)));
+  }
+  for (const [surface, syl] of words) [...surface].forEach((ch, k) => syl[k] && out.set(ch, (out.get(ch) ?? new Set()).add(`${syl[k]!.base}${syl[k]!.tone}`)));
   return out;
 }
 
