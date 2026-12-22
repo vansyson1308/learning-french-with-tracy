@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "language": "fr",
+  "nativeCode": "en",
+  "unit": "word",
+  "classes": {
+    "fem": [
+      "maison",
+      "question",
+      "verite",
+      "chance",
+      "situation",
+      "raison",
+      "vie",
+      "securite",
+      "musique",
+      "liberte",
+      "solution",
+      "direction",
+      "librairie",
+      "journee",
+      "monnaie",
+      "gare",
+      "valise",
+      "carte",
+      "rue",
+      "vache",
+      "souris",
+      "fille",
+      "femme",
+      "mere",
+      "pomme",
+      "voiture",
+      "table",
+      "chaise",
+      "ville",
+      "photo",
+      "ecole",
+      "eau",
+      "heure",
+      "annee",
+      "histoire",
+      "idee",
+      "chambre",
+      "cle",
+      "banque",
+      "boulangerie",
+      "pharmacie",
+      "soupe",
+      "viande",
+      "nuit",
+      "semaine",
+      "famille",
+      "soeur"
+    ],
+    "femun": [
+      "porte",
+      "fete"
+    ],
+    "masc": [
+      "pain",
+      "lait",
+      "fromage",
+      "cafe",
+      "the",
+      "jus",
+      "voyage",
+      "bureau",
+      "cadeau",
+      "moment",
+      "papier",
+      "patron",
+      "homme",
+      "garcon",
+      "chien",
+      "chat",
+      "lapin",
+      "cochon",
+      "musee",
+      "taxi",
+      "billet",
+      "restaurant",
+      "train",
+      "film",
+      "jour",
+      "matin",
+      "soir",
+      "pere",
+      "frere",
+      "fils",
+      "mari",
+      "metro",
+      "bus",
+      "avion",
+      "gateau",
+      "vin",
+      "poisson",
+      "poulet",
+      "telephone",
+      "ordinateur",
+      "sac",
+      "stylo",
+      "jardin",
+      "travail",
+      "probleme"
+    ],
+    "stem": [
+      "parl",
+      "habit",
+      "aim",
+      "mang",
+      "regard",
+      "cherch",
+      "travaill",
+      "ecout",
+      "arriv",
+      "ach",
+      "etudi",
+      "jou",
+      "march"
+    ],
+    "adje": [
+      "grand",
+      "petit",
+      "content",
+      "ouvert",
+      "joli",
+      "ferme",
+      "noir",
+      "vert",
+      "important",
+      "interessant",
+      "difficil"
+    ],
+    "aller": [
+      "vais",
+      "vas",
+      "va",
+      "allons",
+      "allez",
+      "vont"
+    ],
+    "etre": [
+      "suis",
+      "es",
+      "est",
+      "sommes",
+      "etes",
+      "sont"
+    ],
+    "avoir": [
+      "ai",
+      "as",
+      "a",
+      "avons",
+      "avez",
+      "ont"
+    ],
+    "move": [
+      "alle",
+      "allee",
+      "venu",
+      "venue",
+      "arrive",
+      "arrivee",
+      "parti",
+      "partie",
+      "reste",
+      "restee"
+    ]
+  },
+  "rules": [
+    {
+      "id": "fr:rule:article-gender",
+      "conceptId": "fr:concept:gender-two-classes",
+      "title": "le or la, un or une",
+      "explain": "Each noun has a fixed gender: le livre, la maison. Learn the noun together with its article.",
+      "examples": [
+        {
+          "wrong": "Le maison est grande.",
+          "right": "La maison est grande.",
+          "native": "The house is big."
+        },
+        {
+          "wrong": "La bureau est fermé.",
+          "right": "Le bureau est fermé.",
+          "native": "The office is closed."
+        },
+        {
+          "wrong": "J'ai un question.",
+          "right": "J'ai une question.",
+          "native": "I have a question."
+        },
+        {
+          "wrong": "La musée est ouvert.",
+          "right": "Le musée est ouvert.",
+          "native": "The museum is open."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "le>la|un>une|mon>ma|ce>cette|du>de la",
+          "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{fem}"
+        },
+        {
+          "pair": "un>une|mon>ma|ce>cette",
+          "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{femun}"
+        },
+        {
+          "pair": "la>le|une>un|ma>mon|cette>ce|de la>du",
+          "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{masc}"
+        },
+        {
+          "pair": "la>le|une>un",
+          "before": "(?:^|est|sur)",
+          "after": "livre (?!de\\b|sterling)\\w+"
+        }
+      ]
+    },
+    {
+      "id": "fr:rule:elision",
+      "conceptId": "fr:concept:elision",
+      "title": "Before a vowel: l', j', n', d'",
+      "explain": "Le, la, je, me, te, se, ce, ne, de, que lose their vowel before a, e, i, o, u and silent h: l'eau, j'aime, je m'appelle, l'homme.",
+      "examples": [
+        {
+          "wrong": "Je aime le café.",
+          "right": "J'aime le café.",
+          "native": "I like coffee."
+        },
+        {
+          "wrong": "Le homme est grand.",
+          "right": "L'homme est grand.",
+          "native": "The man is tall."
+        },
+        {
+          "wrong": "La école est fermée.",
+          "right": "L'école est fermée.",
+          "native": "The school is closed."
+        },
+        {
+          "wrong": "Je ne aime pas le thé.",
+          "right": "Je n'aime pas le thé.",
+          "native": "I do not like tea."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(l)(?:e|a) ([aeiou]\\w*|homme|hotel|histoire|heure|hopital)>\\1\\2"
+        },
+        {
+          "pair": "([jndmtsc]|qu)e ([aeiou]\\w*|habit\\w+)>\\1\\2"
+        }
+      ]
+    },
+    {
+      "id": "fr:rule:etre-avoir",
+      "conceptId": "fr:concept:etre-avoir-present",
+      "title": "être, avoir, aller, faire follow the subject",
+      "explain": "Être: suis, es, est, sommes, êtes, sont. Avoir: ai, as, a, avons, avez, ont. Aller: vais, vas, va, allons, allez, vont. Faire: fais, fais, fait, faisons, faites, font. In the order je, tu, il, nous, vous, ils.",
+      "examples": [
+        {
+          "wrong": "Je est à la maison.",
+          "right": "Je suis à la maison.",
+          "accept": [
+            "Je suis chez moi."
+          ],
+          "native": "I am at home."
+        },
+        {
+          "wrong": "Nous avez deux chats.",
+          "right": "Nous avons deux chats.",
+          "native": "We have two cats."
+        },
+        {
+          "wrong": "Elle suis à Paris.",
+          "right": "Elle est à Paris.",
+          "native": "She is in Paris."
+        },
+        {
+          "wrong": "Tu a raison.",
+          "right": "Tu as raison.",
+          "native": "You are right."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:{etre}|etre)>{etre}|(?:{avoir}|avoir)>{avoir}|(?:{aller}|aller)>{aller}|(?:fais|fait|faisons|faites|font|faire)>(?:fais|fait|faisons|faites|font)",
+          "before": "(?<!\\b(?:avec|pour|chez|sans|de|a|comme|sur) )(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
+        },
+        {
+          "pair": "je (?:as|a|avons|avez|ont|avoir)>jai"
+        }
+      ]
+    },
+    {
+      "id": "fr:rule:avoir-age",
+      "conceptId": "fr:concept:etre-avoir-present",
+      "title": "Age, hunger, thirst, fear: avoir",
+      "explain": "In French you \"have\" years and hunger: J'ai vingt ans, j'ai faim. Avoir besoin de (to need) and avoir raison (to be right) work the same way. Do not use être here.",
+      "examples": [
+        {
+          "wrong": "Je suis vingt ans.",
+          "right": "J'ai vingt ans.",
+          "native": "I am twenty."
+        },
+        {
+          "wrong": "Elle est faim.",
+          "right": "Elle a faim.",
+          "native": "She is hungry."
+        },
+        {
+          "wrong": "Ils sont faim.",
+          "right": "Ils ont faim.",
+          "native": "They are hungry."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "je suis>jai|{etre}>{avoir}",
+          "after": "(?:(?:\\w+ ){1,3}ans|faim|soif|sommeil|peur|raison|besoin)"
+        }
+      ]
+    },
+    {
+      "id": "fr:rule:verb-ending",
+      "conceptId": "fr:concept:er-verbs-one-sound",
+      "title": "-er verbs: the ending follows the subject",
+      "explain": "Je parle, tu parles, elle parle, nous parlons, vous parlez, ils parlent. Many forms sound the same but are spelled differently.",
+      "examples": [
+        {
+          "wrong": "Je parler français.",
+          "right": "Je parle français.",
+          "native": "I speak French."
+        },
+        {
+          "wrong": "Nous habite à Paris.",
+          "right": "Nous habitons à Paris.",
+          "native": "We live in Paris."
+        },
+        {
+          "wrong": "Tu parle trop vite.",
+          "right": "Tu parles trop vite.",
+          "native": "You speak too fast."
+        },
+        {
+          "wrong": "Ils parle ensemble.",
+          "right": "Ils parlent ensemble.",
+          "native": "They are talking together."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({stem})(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent)",
+          "before": "(?<!\\b(?:avec|pour|chez|sans|de|a|comme|sur|peut|veut|peux|veux|doit|va) )(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
+        },
+        {
+          "pair": "(j(?:habit|aim|arriv|ecout|etudi))(?:e|es|ons|ez|ent|er)>\\1e"
+        },
+        {
+          "pair": "(naim|nhabit)(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent)",
+          "before": "(?:je|tu|il|elle|on|nous|vous|ils|elles)"
+        }
+      ]
+    },
+    {
+      "id": "fr:rule:futur-proche",
+      "conceptId": "fr:concept:futur-proche",
+      "title": "Going to do: aller + infinitive",
+      "explain": "Je vais manger, nous allons parler. After vais, vas, va the verb stays in the infinitive, with no à.",
+      "examples": [
+        {
+          "wrong": "Je vais mange.",
+          "right": "Je vais manger.",
+          "native": "I am going to eat."
+        },
+        {
+          "wrong": "Nous allons parlons avec le patron.",
+          "right": "Nous allons parler avec le patron.",
+          "native": "We are going to talk to the boss."
+        },
+        {
+          "wrong": "Ils vont font un voyage.",
+          "right": "Ils vont faire un voyage.",
+          "native": "They are going to take a trip."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({stem})(?:e|es|ons|ez|ent)>\\1er|mange>manger|(?:fais|fait|faisons|font)>faire",
+          "before": "{aller}"
+        },
+        {
+          "pair": "a (?:({stem})er|faire)>(?:\\1er|faire)",
+          "before": "{aller}"
+        }
+      ]
+    },
+    {
+      "id": "fr:rule:passe-compose",
+      "conceptId": "fr:concept:passe-compose",
+      "title": "The past: avoir or être + participle",
+      "explain": "J'ai mangé, elle a parlé; but aller, venir, arriver take être: je suis allé. What follows is the participle, not the infinitive.",
+      "examples": [
+        {
+          "wrong": "J'ai manger une pomme.",
+          "right": "J'ai mangé une pomme.",
+          "native": "I ate an apple."
+        },
+        {
+          "wrong": "Je suis mangé une pomme.",
+          "right": "J'ai mangé une pomme.",
+          "native": "I ate an apple."
+        },
+        {
+          "wrong": "Nous avons habiter à Lyon.",
+          "right": "Nous avons habité à Lyon.",
+          "native": "We lived in Lyon."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(\\w{3,})er>\\1e(?:e|s|es)?|faire>fait|avoir>eu|voir>vu|prendre>pris|boire>bu",
+          "before": "(?:jai|(?:je|tu|il|elle|on|nous|vous|ils|elles) (?:ne )?(?:as|a|avons|avez|ont|suis|es|est|sommes|etes|sont))"
+        },
+        {
+          "pair": "jai>je suis|{avoir}>{etre}",
+          "after": "{move}"
+        },
+        {
+          "pair": "je suis>jai|{etre}>{avoir}",
+          "after": "(?:parle|travaille|dormi)"
+        },
+        {
+          "pair": "je suis>jai",
+          "after": "(?:mange|achete|lu|bu)"
+        },
+        {
+          "pair": "es>as|sommes>avons|etes>avez",
+          "before": "(?:tu|nous|vous)",
+          "after": "(?:mange|achete|lu|bu)"
+        }
+      ]
+    },
+    {
+      "id": "fr:rule:adjective-agreement",
+      "conceptId": "fr:concept:gender-feminine-endings",
+      "title": "The adjective matches the noun",
+      "explain": "With a feminine noun the adjective usually takes -e: le bureau est petit, la maison est petite. A few change more: beau, belle.",
+      "examples": [
+        {
+          "wrong": "La maison est grand.",
+          "right": "La maison est grande.",
+          "native": "The house is big."
+        },
+        {
+          "wrong": "La vache est blanc.",
+          "right": "La vache est blanche.",
+          "native": "The cow is white."
+        },
+        {
+          "wrong": "La vie est beau.",
+          "right": "La vie est belle.",
+          "native": "Life is beautiful."
+        },
+        {
+          "wrong": "Le chat est noire.",
+          "right": "Le chat est noir.",
+          "native": "The cat is black."
+        }
+      ],
+      "detect": [
+        {
+          "pair": "({adje})>\\1e|blanc>blanche|beau>belle|bon>bonne|nouveau>nouvelle|vieux>vieille",
+          "before": "^(?:la|une|ma|cette) \\w+ est(?: tres)?"
+        },
+        {
+          "pair": "({adje})e>\\1|blanche>blanc|belle>beau|bonne>bon|nouvelle>nouveau|vieille>vieux",
+          "before": "^(?:(?:le|un|ce) \\w+|mon {masc}) est(?: tres)?"
+        }
+      ]
+    },
+    {
+      "id": "fr:rule:numbers-et-un",
+      "conceptId": "fr:concept:numbers-to-sixty",
+      "title": "21, 31 … 61: with et",
+      "explain": "21, 31, 41, 51, 61 and 71 take et: vingt et un, soixante et onze. Other numbers do not: vingt-deux, trente-quatre, quatre-vingt-un.",
+      "examples": [
+        {
+          "wrong": "vingt-un",
+          "right": "vingt et un",
+          "accept": [
+            "vingt-et-un"
+          ],
+          "native": "21"
+        },
+        {
+          "wrong": "soixante-onze",
+          "right": "soixante et onze",
+          "accept": [
+            "soixante-et-onze"
+          ],
+          "native": "71"
+        },
+        {
+          "wrong": "trente et quatre",
+          "right": "trente-quatre",
+          "accept": [
+            "trente quatre"
+          ],
+          "native": "34"
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(vingt|trente|quarante|cinquante|soixante) (une?|onze)>\\1 et \\2"
+        },
+        {
+          "pair": "(vingt|trente|quarante|cinquante|soixante) et (deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|treize|seize)>\\1 \\2"
+        },
+        {
+          "pair": "(quatre vingts?) et (une?|onze)>\\1 \\2"
+        }
+      ]
+    }
+  ]
+}

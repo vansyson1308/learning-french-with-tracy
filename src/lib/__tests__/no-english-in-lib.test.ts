@@ -21,6 +21,10 @@ const ALLOWLIST = new Set([
   "privacy-policy.ts",
   // Deterministic test-only tutor mock; never imported by production code (tutor-seam import-graph test).
   "tutor/mock-provider.ts",
+  // P5f: instructions to a model, never shown to the learner; the answer comes back in the UI language.
+  "tutor/tasks.ts",
+  // The privacy policy of a build with AI help, in both languages (P5f).
+  "tutor/policy.ts",
 ]);
 
 const SENTENCE = /^[A-Z][a-z’']*(?: [a-z’'(),-]+){2,}|(?:[A-Za-z’']+ ){2}[A-Za-z’']+[.!?]/;

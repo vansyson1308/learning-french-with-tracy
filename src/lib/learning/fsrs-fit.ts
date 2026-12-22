@@ -10,6 +10,7 @@
  * grows in steps of FIT_STEP reviews, so asking again gives the same answer until there is something new to learn from. Pure: no clock, no store, no ts-fsrs. A test holds the forward
  * pass equal to ts-fsrs.
  */
+import { isRuleItemId } from "./card-key";
 import { D_MAX, D_MIN, FSRS_W, S_MAX, S_MIN } from "./fsrs-defaults";
 import type { ReviewLogEntry } from "./review-log";
 
@@ -79,7 +80,8 @@ const GRADES = { again: 1, hard: 2, good: 3, easy: 4 } as const;
 export function cardHistories(log: readonly ReviewLogEntry[], inTarget: (courseId: string) => boolean): Map<string, FitReview[]> {
   const cards = new Map<string, FitReview[] | null>();
   for (const e of [...log].sort((a, b) => a.at - b.at)) {
-    if (!e.mutation || !inTarget(e.courseId)) continue;
+    // P5e: the fit describes the memory of words; grammar rules keep the default schedule.
+    if (!e.mutation || !inTarget(e.courseId) || isRuleItemId(e.cardKey)) continue;
     const { grade, prevCard } = e.mutation;
     const seen = cards.get(e.cardKey);
     if (seen === null) continue;

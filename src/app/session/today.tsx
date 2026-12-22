@@ -92,7 +92,7 @@ export default function TodaySessionRoute() {
         const remainingBacklog = dueReviewQueue(definition.courseId, live?.cards).length;
         return {
           spread: remainingBacklog > BACKLOG_SHOWN_MAX || returning(useProgress.getState(), new Date()) !== null,
-          reviewsCompleted: plan.reviewCount,
+          reviewsCompleted: plan.reviewCount + (plan.ruleCount ?? 0),
           newWordsIntroduced: plan.newCount,
           firstAttemptAccuracy:
             firsts.length === 0

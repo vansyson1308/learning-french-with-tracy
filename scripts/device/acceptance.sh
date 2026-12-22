@@ -276,6 +276,14 @@ opus_playback() {
   record "opus playback events (app log)" INFO "${line:-no LFT_DIAG_OPUS line in logcat}"
 }
 
+# On the progress the RC3 backup brought (French, placed at unit 6): last, so that it changes nothing before a comparison.
+# A normal run takes about a minute; with its retry a hang costs at most eight.
+shadowing() {
+  adb shell pm grant "$PKG" android.permission.RECORD_AUDIO >/dev/null 2>&1
+  FLOW_TIMEOUT=240 flow "shadowing: one sentence said after the model" shadowing.yaml
+  crash_scan shadowing
+}
+
 backup_round_trip() {
   adb shell "rm -f /data/data/$PKG/cache/lingo-progress-*.json"
   flow "backup export" export.yaml
@@ -363,6 +371,7 @@ upgrade_from_rc3() {
     record "upgrade keeps learner data" FAIL "$(tail -3 "$OUT/logs/upgrade-compare.log" | tr '\n' ' ' | cut -c1-200)"
   fi
   crash_scan upgrade
+  shadowing
 }
 
 # ------------------------------------------------------------ the run ---

@@ -89,6 +89,8 @@ export const GENERATED_TARGETS = [
   "src/content/hanviet",
   // P5h: bridge links, word pairs of two courses and computed rules (scripts/lib/bridge.ts).
   "src/content/bridge",
+  // P5e: grammar rules with their mistake detectors (scripts/lib/grammar.ts).
+  "src/content/grammar",
   // P5c: written forms of the lexicon's words, for the learner's own texts (scripts/lib/forms.ts).
   "src/content/forms",
   "content/hanviet/REVIEW.md",
@@ -860,6 +862,7 @@ export function validateRegistry(): ValidationResult {
     }
   }
   if (!covered("content/bridge/") || !covered("src/content/bridge/")) errors.push("provenance gap: the language bridge has no registered source");
+  if (!covered("src/content/grammar/")) errors.push("provenance gap: the grammar rules have no registered source");
   if (!covered("assets/audio/")) errors.push("provenance gap: assets/audio/ uncovered");
   errors.push(...scopeErrors(registry.sources, registry.policy));
   errors.push(...lineageErrors(registry.sources));

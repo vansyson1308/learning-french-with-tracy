@@ -22,8 +22,8 @@ function v1Of(fixtureState: unknown): PersistedProgress {
 }
 
 describe("v1 → v2 migration: French moves to FSRS", () => {
-  test("PERSIST_VERSION is 15 (v8 and v10: legacy re-key; v9: primerPassed)", () => {
-    expect(PERSIST_VERSION).toBe(15);
+  test("PERSIST_VERSION is 16 (v8 and v10: legacy re-key; v9: primerPassed)", () => {
+    expect(PERSIST_VERSION).toBe(16);
   });
 
   test("rich user: srs → cards under stable ids, srsLegacy kept, due preserved", () => {

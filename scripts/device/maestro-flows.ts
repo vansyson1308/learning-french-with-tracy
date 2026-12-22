@@ -455,6 +455,38 @@ export function speechUnavailableFlow(): string {
 }
 
 /**
+ * "Nói theo" (P5d), on the progress of the RC3 backup: French, placed at unit 6, so the practice is open. One sentence
+ * heard and one recording. The emulator's microphone may give silence or nothing: both ways on are right here, and the
+ * screenshot shows which came. Hearing one's own voice is for a real phone.
+ */
+export function shadowingFlow(): string {
+  return [
+    ...header("Nói theo: hear, say, compare, on the seeded French progress."),
+    ...switchCourse("fr-en"),
+    `- stopApp`,
+    ...openLink("practice"),
+    ...waitId("practice-review-words"),
+    ...scrollTo("practice-shadowing"),
+    ...tapId("practice-shadowing"),
+    ...waitId("shadow-sentence"),
+    ...shot("shadowing"),
+    ...tapId("shadow-hear-model"),
+    ...scrollTo("shadow-record"),
+    ...tapId("shadow-record"),
+    ...waitId("shadow-(stop|failed)"),
+    ...tapId("shadow-stop"),
+    `    optional: true`,
+    ...waitId("shadow-(compare|failed)"),
+    ...shot("shadowing-compare"),
+    ...scrollTo("shadow-next"),
+    ...tapId("shadow-next"),
+    ...waitId("shadow-sentence"),
+    `- stopApp`,
+    ``,
+  ].join("\n");
+}
+
+/**
  * Exam mock: the timed reading part answered from the first mock form (a
  * fresh install has no prior mock), to the next part's intro.
  */
@@ -689,6 +721,7 @@ export function buildSuite(): { files: Record<string, string>; problems: string[
   const exam = examMockFlow();
   if (exam.unsupported.length) problems.push(`exam mock: not automatable — ${exam.unsupported.join(", ")}`);
   files["exam-mock.yaml"] = exam.yaml;
+  files["shadowing.yaml"] = shadowingFlow();
   files["export.yaml"] = exportFlow();
   files["profile.yaml"] = profileFlow();
   files["diagnostics-opus.yaml"] = opusDiagnosticsFlow();

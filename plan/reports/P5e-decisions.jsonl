@@ -1,0 +1,155 @@
+{"finding": "cjk:1", "id": "ja:rule:object-wo", "severity": "P0", "decision": "fixed", "note": "Example is now 映画に見ます. The detector needs an object noun before で, and テレビ is not among them."}
+{"finding": "cjk:2", "id": "ja:rule:aru-iru", "severity": "P0", "decision": "fixed", "note": "Example is now 部屋に子供があります. Possessed family (子供が二人あります) gets no tag.", "supersededBy": "recheck:1"}
+{"finding": "cjk:3", "id": "ja:rule:object-wo", "severity": "P1", "decision": "fixed", "note": "で and に each need a noun of food, drink, film or music before them. 日本語, ひらがな, ペン stay silent.", "supersededBy": "recheck:2"}
+{"finding": "cjk:4", "id": "ja:rule:adjective-forms", "severity": "P1", "decision": "fixed", "note": "有名 before 人, 店 or 所 gets no tag.", "supersededBy": "recheck:3"}
+{"finding": "cjk:5", "id": "ja:rule:adjective-forms", "severity": "P1", "decision": "fixed", "note": "の is looked at only before a noun, な before a noun or です."}
+{"finding": "cjk:6", "id": "ja:rule:no-between-nouns", "severity": "P1", "decision": "fixed", "note": "日本 and 会社 left the owners; 母国 and 父国 are out."}
+{"finding": "cjk:7", "id": "ja:rule:aru-iru", "severity": "P1", "decision": "fixed", "note": "Not after て."}
+{"finding": "cjk:8", "id": "ja:rule:place-de-ni", "severity": "P1", "decision": "fixed", "note": "Text names 住む with に, and 日本で住んでいます is now found."}
+{"finding": "cjk:9", "id": "ja:rule:past-ending", "severity": "P1", "decision": "fixed", "note": "Text says that 昨日から keeps the present. No tag for 昨日から or 昨日の.", "supersededBy": "recheck:4"}
+{"finding": "cjk:10", "id": "ja:rule:past-ending", "severity": "P2", "decision": "fixed", "note": "いです>かったです added."}
+{"finding": "cjk:11", "id": "ja:rule:time-ni", "severity": "P2", "decision": "fixed", "note": "Not before は or も."}
+{"finding": "cjk:12", "id": "ja:rule:time-ni", "severity": "P2", "decision": "fixed", "note": "で>に no longer looks at 帰り; also not at 出, for the same reason.", "supersededBy": "recheck:5"}
+{"finding": "cjk:13", "id": "ja:rule:object-wo", "severity": "P2", "decision": "fixed", "note": "Text rewritten as suggested."}
+{"finding": "cjk:14", "id": "ja:rule:no-between-nouns", "severity": "P2", "decision": "fixed", "note": "Example is now これは友達かばんです. 会社 compounds get no tag."}
+{"finding": "cjk:15", "id": "ja:rule:adjective-forms", "severity": "P2", "decision": "fixed", "note": "Added to the text, vi and en."}
+{"finding": "cjk:16", "id": "ja:rule:verb-last", "severity": "P2", "decision": "fixed", "note": "\"Trong câu bình thường\" added, for Korean too."}
+{"finding": "cjk:17", "id": "zh:rule:place-before-verb", "severity": "P0", "decision": "fixed", "note": "Replaced by 我吃饭在食堂. 工作 is out of the detector."}
+{"finding": "cjk:18", "id": "zh:rule:place-before-verb", "severity": "P0", "decision": "fixed", "note": "Replaced by 我买东西在超市. 休息 is out of the detector."}
+{"finding": "cjk:19", "id": "zh:rule:hen-adjective", "severity": "P1", "decision": "fixed", "note": "All three examples replaced: 你好吗？我是好, 他高很, 今天冷很. The text says that 是 before an adjective stresses. The concept card no longer says \"never\"."}
+{"finding": "cjk:20", "id": "zh:rule:hen-adjective", "severity": "P1", "decision": "fixed", "note": "Text says that 他高 sounds like a comparison. The suggested detector is not taken: 今天热 is a right sentence of the course, so the compiler refuses it.", "supersededBy": "recheck:8"}
+{"finding": "cjk:21", "id": "zh:rule:hen-adjective", "severity": "P2", "decision": "fixed", "note": "他是非常高 is found, 他不是高 is not."}
+{"finding": "cjk:22", "id": "zh:rule:er-liang", "severity": "P1", "decision": "fixed", "note": "Text: 10 to 99 take 二, 百 takes both, 千 and 万 mostly 两."}
+{"finding": "cjk:23", "id": "zh:rule:er-liang", "severity": "P2", "decision": "fixed", "note": "两>二 before 十 added."}
+{"finding": "cjk:24", "id": "zh:rule:ma-question", "severity": "P1", "decision": "fixed", "note": "Text and title speak of asking with the word, and show 你想吃点什么吗. No tag after 知道."}
+{"finding": "cjk:25", "id": "zh:rule:place-before-verb", "severity": "P1", "decision": "fixed", "note": "住 named in the text with 我住在河内."}
+{"finding": "cjk:26", "id": "zh:rule:bu-mei", "severity": "P1", "decision": "fixed", "note": "Only before 去, 来, 吃, 买, 看, 喝, 做, 见."}
+{"finding": "cjk:27", "id": "zh:rule:bu-mei", "severity": "P2", "decision": "declined", "note": "The reviewer asks for no change; the sentence is wrong for its Vietnamese prompt."}
+{"finding": "cjk:28", "id": "zh:rule:measure-word", "severity": "P1", "decision": "fixed", "note": "\"Tôi mua một cái áo\" / \"I buy a top\"."}
+{"finding": "cjk:29", "id": "zh:rule:measure-word", "severity": "P2", "decision": "fixed", "note": "Silent before 裙子."}
+{"finding": "cjk:30", "id": "zh:rule:measure-word", "severity": "P2", "decision": "fixed", "note": "Example 两件票, contrast \"hai tấm vé\", and 天, 年, 岁 named as going without."}
+{"finding": "cjk:31", "id": "zh:rule:bi-comparison", "severity": "P2", "decision": "fixed", "note": "比较 is not read as 比."}
+{"finding": "cjk:32", "id": "zh:rule:place-before-verb", "severity": "P2", "decision": "fixed", "note": "Silent when the first part is 几点, 几号 or a weekday."}
+{"finding": "cjk:33", "id": "zh:rule:you-zai", "severity": "P2", "decision": "fixed", "note": "晚上 and 早上 are no places."}
+{"finding": "cjk:34", "id": "ko:rule:object-eul-reul", "severity": "P0", "decision": "fixed", "note": "에>를 no longer looks at 버스 and 차, nor at 타요, 써요, 사요."}
+{"finding": "cjk:35", "id": "ko:rule:object-eul-reul", "severity": "P0", "decision": "fixed", "note": "Example is now 커피가 마셔요."}
+{"finding": "cjk:36", "id": "ko:rule:haeyo-forms", "severity": "P1", "decision": "fixed", "note": "Text speaks of the last vowel of the stem, vi and en."}
+{"finding": "cjk:37", "id": "ko:rule:an-before-haeyo", "severity": "P1", "decision": "fixed", "note": "Title and last sentence as suggested."}
+{"finding": "cjk:38", "id": "ko:rule:past-ending", "severity": "P1", "decision": "fixed", "note": "Text names 어제부터; no tag with 어제부터 or 지난주부터.", "supersededBy": "recheck:6"}
+{"finding": "cjk:39", "id": "ko:rule:past-ending", "severity": "P2", "decision": "fixed", "note": "아파요, 좋아요, 없어요 added."}
+{"finding": "cjk:40", "id": "ko:rule:particle-shape", "severity": "P2", "decision": "fixed", "note": "Silent after verb stems (먹, 읽, 있, 없 and others).", "supersededBy": "recheck:7"}
+{"finding": "cjk:41", "id": "ko:rule:native-sino-numbers", "severity": "P2", "decision": "fixed", "note": "이 is read only as 두, and not before 병, 잔, 권. 분 needs 시 before it, or 후, 늦, 걸 after it."}
+{"finding": "cjk:42", "id": "ko:rule:e-eseo", "severity": "P2", "decision": "fixed", "note": "일찍, 일요일, 사람, 자주 are excluded."}
+{"finding": "cjk:43", "id": "ko:rule:copula-shape", "severity": "P2", "decision": "fixed", "note": "예요>에요 after 아니, and one sentence in the text."}
+{"finding": "cjk:44", "id": "ko-vi:um-l2-e3", "severity": "P0", "decision": "declined", "note": "Not on this branch: the coordinator is fixing the generator and the pack elsewhere."}
+{"finding": "eu:1", "id": "en:rule:do-does", "severity": "P0", "decision": "fixed", "note": "\"yesterday\" added to all three sentences."}
+{"finding": "eu:2", "id": "en:rule:no-be-with-verb", "severity": "P0", "decision": "fixed", "note": "Example is now \"I am eat rice every day.\""}
+{"finding": "eu:3", "id": "en:rule:very-much", "severity": "P0", "decision": "fixed", "note": "Accepted in the three examples, and in en-vi:uc-l2-e7, where the course itself refused \"I very much like it.\""}
+{"finding": "eu:4", "id": "en:rule:no-be-with-verb", "severity": "P1", "decision": "fixed", "note": "Title says \"base verb\"; the text says that a verb with -ing takes am, is, are."}
+{"finding": "eu:5", "id": "en:rule:be-needed", "severity": "P1", "decision": "fixed", "note": "Text covers verbs with -ing."}
+{"finding": "eu:6", "id": "en:rule:article-a-an", "severity": "P1", "decision": "fixed", "note": "Text rewritten: usually not alone, a or an for any one, none with the, my, this."}
+{"finding": "eu:7", "id": "en:rule:time-in-on-at", "severity": "P1", "decision": "fixed", "note": "\"but at night\" added."}
+{"finding": "eu:8", "id": "en:rule:plural-after-number", "severity": "P1", "decision": "fixed", "note": "Only a list of nouns, so go, cost and leave get no tag."}
+{"finding": "eu:9", "id": "en:rule:adjective-first", "severity": "P1", "decision": "fixed", "note": "Not after am, is, are, do, does, how and similar words."}
+{"finding": "eu:10", "id": "en:rule:adjective-first", "severity": "P2", "decision": "fixed", "note": "Text says when the adjective stands before the noun and when alone."}
+{"finding": "eu:11", "id": "en:rule:third-person-s", "severity": "P2", "decision": "fixed", "note": "\"ordinary present verb\"."}
+{"finding": "eu:12", "id": "en:rule:do-does", "severity": "P2", "decision": "fixed", "note": "Accepted."}
+{"finding": "eu:13", "id": "en:rule:do-does", "severity": "P2", "decision": "fixed", "note": "Rewritten: \"Với động từ thường, trước not phải có do, does hoặc did.\""}
+{"finding": "eu:14", "id": "en:rule:very-much", "severity": "P2", "decision": "fixed", "note": "\"thường đứng sau thứ được thích\"; the text says \"một mình very\"."}
+{"finding": "eu:15", "id": "en:rule:plural-after-number", "severity": "P2", "decision": "fixed", "note": "\"ba người con\", and an egg \"every morning\"."}
+{"finding": "eu:16", "id": "en:rule:be-needed", "severity": "P2", "decision": "fixed", "note": "Now \"This house is very big.\" / \"Ngôi nhà này rất to.\""}
+{"finding": "eu:17", "id": "de:rule:kein", "severity": "P0", "decision": "fixed", "note": "Example is now \"Ich habe nicht Hund.\" The detector still reads \"nicht ein\" where the accepted answer has kein; there the plain negative was asked for."}
+{"finding": "eu:18", "id": "de:rule:modal-verb-last", "severity": "P0", "decision": "fixed", "note": "Example is now \"Wir müssen kaufen Brot.\" A time word after the verb gets no tag.", "supersededBy": "recheck:10"}
+{"finding": "eu:19", "id": "de:rule:verb-second", "severity": "P1", "decision": "fixed", "note": "\"In a statement the verb is second\"."}
+{"finding": "eu:20", "id": "de:rule:kein", "severity": "P1", "decision": "fixed", "note": "Title rewritten as suggested."}
+{"finding": "eu:21", "id": "de:rule:kein", "severity": "P1", "decision": "fixed", "note": "Text names der and mein with nicht.", "supersededBy": "recheck:9"}
+{"finding": "eu:22", "id": "de:rule:article-gender", "severity": "P1", "decision": "fixed", "note": "den>der at the start belongs to the accusative rule, whose text now speaks of the subject."}
+{"finding": "eu:23", "id": "de:rule:accusative", "severity": "P1", "decision": "fixed", "note": "Silent after prepositions; der>den needs a masculine noun."}
+{"finding": "eu:24", "id": "de:rule:accusative", "severity": "P1", "decision": "fixed", "note": "Silent after in, an, auf and other prepositions."}
+{"finding": "eu:25", "id": "de:rule:sein-needed", "severity": "P1", "decision": "fixed", "note": "With a participle the missing verb belongs to the Perfekt rule."}
+{"finding": "eu:26", "id": "de:rule:from-in-to", "severity": "P1", "decision": "fixed", "note": "Example is now \"Ich komme in Vietnam.\"; the text says \"quê ở đâu\".", "supersededBy": "recheck:11"}
+{"finding": "eu:27", "id": "de:rule:from-in-to", "severity": "P2", "decision": "fixed", "note": "Example is now \"Ich wohne an Köln.\""}
+{"finding": "eu:28", "id": "de:rule:from-in-to", "severity": "P2", "decision": "fixed", "note": "\"phần lớn các nước\" / \"most countries\"."}
+{"finding": "eu:29", "id": "de:rule:plural-after-number", "severity": "P2", "decision": "fixed", "note": "zwei Zimmer named."}
+{"finding": "eu:30", "id": "de:rule:accusative", "severity": "P2", "decision": "fixed", "note": "\"tân ngữ trực tiếp (đối cách)\"."}
+{"finding": "eu:31", "id": "de:rule:perfekt", "severity": "P2", "decision": "fixed", "note": "Accepted."}
+{"finding": "eu:32", "id": "de:rule:article-gender", "severity": "P2", "decision": "fixed", "note": "\"Ngôi nhà đó to.\", \"Con chó đó nhỏ.\""}
+{"finding": "eu:33", "id": "es:rule:hay", "severity": "P0", "decision": "fixed", "note": "Example is now \"Está un banco cerca.\" The detector still reads tiene>hay where the prompt says that something is there."}
+{"finding": "eu:34", "id": "es:rule:hay", "severity": "P0", "decision": "fixed", "note": "Example is now \"Están dos hoteles aquí.\""}
+{"finding": "eu:35", "id": "es:rule:ser-estar", "severity": "P0", "decision": "fixed", "note": "Replaced by \"Soy bien, gracias.\""}
+{"finding": "eu:36", "id": "es:rule:ser-estar", "severity": "P0", "decision": "fixed", "note": "Vietnamese is now \"Tôi đến từ Việt Nam.\"; the three sentences are accepted, also in es-vi:ub-l0-e8, where the course refused them."}
+{"finding": "eu:37", "id": "es:rule:ir-a-infinitive", "severity": "P1", "decision": "fixed", "note": "Title and text now cover the place one goes to."}
+{"finding": "eu:38", "id": "es:rule:article-gender", "severity": "P1", "decision": "fixed", "note": "Both contractions are out of the rule."}
+{"finding": "eu:39", "id": "es:rule:plural-after-number", "severity": "P1", "decision": "fixed", "note": "Silent after \"las\" + number.", "supersededBy": "recheck:12"}
+{"finding": "eu:40", "id": "es:rule:hay", "severity": "P1", "decision": "fixed", "note": "\"Tener cần một chủ thể có thứ đó.\""}
+{"finding": "eu:41", "id": "es:rule:adjective-agreement", "severity": "P1", "decision": "fixed", "note": "Silent right after tener.", "supersededBy": "recheck:14"}
+{"finding": "eu:42", "id": "es:rule:plural-after-number", "severity": "P1", "decision": "fixed", "note": "Accepted with Yo in all first-person examples."}
+{"finding": "eu:43", "id": "es:rule:gustar", "severity": "P2", "decision": "fixed", "note": "\"một thứ hay một việc\", with \"me gusta bailar\"."}
+{"finding": "eu:44", "id": "es:rule:tener-age", "severity": "P2", "decision": "fixed", "note": "\"Khi một người thấy nóng, lạnh\"."}
+{"finding": "eu:45", "id": "es:rule:ser-estar", "severity": "P2", "decision": "fixed", "note": "\"vị trí của người, vật\"."}
+{"finding": "eu:46", "id": "es:rule:adjective-agreement", "severity": "P2", "decision": "fixed", "note": "grande, grandes added."}
+{"finding": "eu:47", "id": "es:rule:article-gender", "severity": "P2", "decision": "fixed", "note": "\"el hoặc la, un hoặc una\"."}
+{"finding": "eu:48", "id": "es:rule:article-gender", "severity": "P2", "decision": "fixed", "note": "Accepted; Vietnamese \"Đó chính là vấn đề.\""}
+{"finding": "eu:49", "id": "es:rule:verb-person", "severity": "P2", "decision": "fixed", "note": "vosotros habláis added."}
+{"finding": "eu:50", "id": "es:rule:adjective-agreement", "severity": "P2", "decision": "fixed", "note": "Written as sentences."}
+{"finding": "eu:51", "id": "it:rule:avere-age", "severity": "P0", "decision": "fixed", "note": "Example is now \"Io sono vent'anni.\""}
+{"finding": "eu:52", "id": "it:rule:ce-ci-sono", "severity": "P0", "decision": "fixed", "note": "Examples are now \"Ci sono un bar qui vicino.\" and \"C'è due chiavi qui.\" ha>c'è stays for prompts that say something is there."}
+{"finding": "eu:53", "id": "it:rule:avere-age", "severity": "P0", "decision": "fixed", "note": "All mixes accepted. In the course only \"Io ho vent'anni.\" was refused (it-vi:ub-l0-e11); added."}
+{"finding": "eu:54", "id": "it:rule:passato-prossimo", "severity": "P1", "decision": "fixed", "note": "Text names andare, arrivare, venire, partire."}
+{"finding": "eu:55", "id": "it:rule:plural-after-number", "severity": "P1", "decision": "fixed", "note": "Text: feminine -a; due problemi."}
+{"finding": "eu:56", "id": "it:rule:plural-after-number", "severity": "P1", "decision": "fixed", "note": "Silent after alle, dalle, le + number. sei counts as a number only after ho, hai, ha, ci sono and the like.", "supersededBy": "recheck:13"}
+{"finding": "eu:57", "id": "it:rule:ce-ci-sono", "severity": "P1", "decision": "fixed", "note": "\"Avere cần một chủ thể có thứ đó.\""}
+{"finding": "eu:58", "id": "it:rule:adjective-agreement", "severity": "P1", "decision": "fixed", "note": "Silent right after avere.", "supersededBy": "recheck:15"}
+{"finding": "eu:59", "id": "it:rule:passato-prossimo", "severity": "P1", "decision": "fixed", "note": "Accepted."}
+{"finding": "eu:60", "id": "it:rule:un-uno-una", "severity": "P2", "decision": "fixed", "note": "Only un and uno are read; una amica stays silent."}
+{"finding": "eu:61", "id": "it:rule:mi-piace", "severity": "P2", "decision": "fixed", "note": "Accepted."}
+{"finding": "eu:62", "id": "it:rule:article-gender", "severity": "P2", "decision": "fixed", "note": "\"và vài âm khác\"."}
+{"finding": "eu:63", "id": "it:rule:passato-prossimo", "severity": "P2", "decision": "fixed", "note": "\"mì Ý\"."}
+{"finding": "eu:64", "id": "it:rule:adjective-agreement", "severity": "P2", "decision": "fixed", "note": "Written as sentences."}
+{"finding": "eu:65", "id": "fr:rule:numbers-et-un", "severity": "P0", "decision": "fixed", "note": "Accepted. The French courses themselves already accept both forms."}
+{"finding": "eu:66", "id": "fr:rule:numbers-et-un", "severity": "P1", "decision": "fixed", "note": "\"trente quatre\" accepted: the rule is about et."}
+{"finding": "eu:67", "id": "fr:rule:etre-avoir", "severity": "P1", "decision": "fixed", "note": "Title and text now give the forms of aller and faire."}
+{"finding": "eu:68", "id": "fr:rule:elision", "severity": "P1", "decision": "fixed", "note": "me, te, se, ce added, with je m'appelle."}
+{"finding": "eu:69", "id": "fr:rule:etre-avoir", "severity": "P1", "decision": "fixed", "note": "Accepted."}
+{"finding": "eu:70", "id": "fr:rule:avoir-age", "severity": "P2", "decision": "fixed", "note": "avoir besoin de and avoir raison named."}
+{"finding": "eu:71", "id": "fr:rule:adjective-agreement", "severity": "P2", "decision": "fixed", "note": "Written as sentences."}
+{"finding": "recheck:1", "id": "ja:rule:aru-iru", "severity": "P1", "decision": "fixed", "note": "Speaks only when a physical place stands before に and a listed person or animal follows; owners, うち and kin stay silent."}
+{"finding": "recheck:2", "id": "ja:rule:object-wo", "severity": "P1", "decision": "fixed", "note": "で is gone from the object rule altogether; パンで食べます is silent too."}
+{"finding": "recheck:3", "id": "ja:rule:adjective-forms", "severity": "P2", "decision": "fixed", "note": "有名 before a noun gets no tag; な is asked for only after eight listed adjectives."}
+{"finding": "recheck:4", "id": "ja:rule:past-ending", "severity": "P1", "decision": "fixed", "note": "Speaks only for one plain clause that begins with 昨日 and so on; より, と, まで, ほど, a た clause and a weekday stay silent."}
+{"finding": "recheck:5", "id": "ja:rule:time-ni", "severity": "P2", "decision": "fixed", "note": "で > に only after a clock time or a weekday."}
+{"finding": "recheck:6", "id": "ko:rule:past-ending", "severity": "P1", "decision": "fixed", "note": "Speaks only when listed nouns with a particle stand between 어제 and the verb, so 보다, 까지 and 만난 or 산 stay silent."}
+{"finding": "recheck:7", "id": "ko:rule:particle-shape", "severity": "P1", "decision": "fixed", "note": "는 > 은, 가 > 이 and 과 > 와 only after listed nouns; 좋는, 작는 and 신는 stay silent."}
+{"finding": "recheck:8", "id": "zh:rule:hen-adjective", "severity": "P1", "decision": "fixed", "note": "Added after 我, 他, 她, 我们, 他们 at the start with six adjectives of people; 0 false tags. 今天, nouns, 好 and 你 stay silent. 他高 and 我忙 are named."}
+{"finding": "recheck:9", "id": "de:rule:kein", "severity": "P1", "decision": "fixed", "note": "Text and title say usually, and name der, mein and names for nicht. Detector only after haben, brauchen, möchten, kaufen, es gibt with a listed noun at the end."}
+{"finding": "recheck:10", "id": "de:rule:modal-verb-last", "severity": "P1", "decision": "fixed", "note": "Only a listed object may follow the verb; every time or place phrase stays silent."}
+{"finding": "recheck:11", "id": "de:rule:from-in-to", "severity": "P2", "decision": "fixed", "note": "von is out of the pair; in > nach too (Ich fahre in Berlin)."}
+{"finding": "recheck:12", "id": "es:rule:plural-after-number", "severity": "P1", "decision": "fixed", "note": "Only listed nouns; no verb can match."}
+{"finding": "recheck:13", "id": "it:rule:plural-after-number", "severity": "P1", "decision": "fixed", "note": "Only listed nouns; not after alle, delle, le, ore."}
+{"finding": "recheck:14", "id": "es:rule:adjective-agreement", "severity": "P1", "decision": "fixed", "note": "The subject must stand at the start and be followed by ser or estar; hace and tener cannot match."}
+{"finding": "recheck:15", "id": "it:rule:adjective-agreement", "severity": "P1", "decision": "fixed", "note": "The subject must be followed by è or sono; times of day stay silent."}
+{"finding": "recheck:16", "id": "it:rule:un-uno-una", "severity": "P1", "decision": "fixed", "note": "Closed noun lists for un, uno, una, un'; nouns for both genders are in none of them."}
+{"finding": "recheck:17", "id": "en:rule:be-needed", "severity": "P1", "decision": "fixed", "note": "are is asked for before a closed list of adjectives that are no verbs."}
+{"finding": "recheck:18", "id": "en:rule:no-be-with-verb", "severity": "P2", "decision": "fixed", "note": "like only with food or drink after I am; open is out."}
+{"finding": "recheck:19", "id": "en:rule:past-verb", "severity": "P1", "decision": "fixed", "note": "The verb must be a listed one directly after its subject."}
+{"finding": "recheck:20", "id": "en:rule:past-verb", "severity": "P2", "decision": "fixed", "note": "last night, week, month, year only."}
+{"finding": "recheck:21", "id": "en:rule:do-does", "severity": "P2", "decision": "fixed", "note": "not > do not and wrong forms only after do or before a listed verb; do itself is never changed before a noun."}
+{"finding": "recheck:22", "id": "en:rule:plural-after-number", "severity": "P2", "decision": "fixed", "note": "No noun may follow the counted noun."}
+{"finding": "recheck:23", "id": "ja:rule:time-ni", "severity": "P1", "decision": "fixed", "note": "に goes only before a listed verb of going, eating, working; する, なる, 変える stay silent."}
+{"finding": "recheck:24", "id": "ja:rule:place-de-ni", "severity": "P2", "decision": "fixed", "note": "が stays only for 工場 and other workplaces with 働きます; を only for 働きます, 遊びます or a second を."}
+{"finding": "recheck:25", "id": "ja:rule:adjective-forms", "severity": "P2", "decision": "fixed", "note": "Silent before か."}
+{"finding": "recheck:26", "id": "ja:rule:aru-iru", "severity": "P2", "decision": "fixed", "note": "Text changed."}
+{"finding": "recheck:27", "id": "zh:rule:place-before-verb", "severity": "P2", "decision": "fixed", "note": "开会 and 上班 left the verb list; the subject must be one person."}
+{"finding": "recheck:28", "id": "zh:rule:you-zai", "severity": "P2", "decision": "fixed", "note": "是 > 在 is gone."}
+{"finding": "recheck:29", "id": "zh:rule:measure-word", "severity": "P2", "decision": "fixed", "note": "A closed noun list for each measure word, without 船; 双 > 只 only for 猫 and 狗."}
+{"finding": "recheck:30", "id": "es:rule:ser-estar", "severity": "P2", "decision": "fixed", "note": "cerrada and abierta are out; es > está only after places and people, never after an event."}
+{"finding": "recheck:31", "id": "es:rule:gustar", "severity": "P2", "decision": "fixed", "note": "A noun with its article or an infinitive must follow."}
+{"finding": "recheck:32", "id": "it:rule:mi-piace", "severity": "P1", "decision": "fixed", "note": "One thing at the end of the sentence, or an infinitive; piaccio and piaci at the end stay silent."}
+{"finding": "recheck:33", "id": "it:rule:article-gender", "severity": "P1", "decision": "fixed", "note": "Những người bạn đó đang ở đây."}
+{"finding": "recheck:34", "id": "fr:rule:numbers-et-un", "severity": "P2", "decision": "fixed", "note": "21, 31, 41, 51, 61, 71 named."}
+{"finding": "recheck:35", "id": "es:rule:hay", "severity": "P2", "decision": "fixed", "note": "Both accepted in the examples."}
+{"finding": "recheck:36", "id": "es:rule:ir-a-infinitive", "severity": "P2", "decision": "fixed", "note": "a + el = al added."}
+{"finding": "recheck:37", "id": "en:rule:third-person-s", "severity": "P2", "decision": "fixed", "note": "Text changed as proposed."}
+{"finding": "recheck:38", "id": "en:rule:very-much", "severity": "P2", "decision": "fixed", "note": "Text changed as proposed."}
+{"finding": "recheck:39", "id": "it-vi:uo-l3-e1", "severity": "P1", "decision": "fixed", "note": "Done by class: 21 written answers and 6 spoken items of it-vi now accept io or noi wherever they accept the sentence without it."}
+{"finding": "recheck:40", "id": "es-vi:ub-l0-e8", "severity": "P2", "decision": "fixed", "note": "Done by class: 5 written answers of es-vi now accept yo in every first-person variant."}

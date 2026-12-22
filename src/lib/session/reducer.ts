@@ -71,7 +71,8 @@ export type SessionAction =
   | { type: "skip"; declaredUnknown?: true }
   | { type: "matchComplete"; wrongAttempts: number }
   | { type: "teachContinue" }
-  | { type: "continue" }
+  /** `repair` (P5e): the sentence to write again before anything else; taken after a wrong answer only. */
+  | { type: "continue"; repair?: ExerciseStep }
   | { type: "undoCurrent" };
 
 export function emptySessionState(): SessionMachineState {
@@ -135,10 +136,13 @@ export function skipAllowed(kind: SessionKind, exerciseType: Exercise["type"]): 
   return kind === "placement" || DEVICE_DEPENDENT_TYPES.has(exerciseType);
 }
 
-function advance(state: SessionMachineState, requeueCurrent: boolean): SessionMachineState {
+/** P5e: after this many wrong tries at one repair the session goes on; the rule stays open and comes back another day. */
+export const REPAIR_TRIES = 3;
+
+function advance(state: SessionMachineState, requeueCurrent: boolean, next?: SessionStep): SessionMachineState {
   const step = state.queue[state.index];
-  const queue = requeueCurrent && step ? [...state.queue, step] : state.queue;
   const index = state.index + 1;
+  const queue = [...state.queue.slice(0, index), ...(next ? [next] : []), ...state.queue.slice(index), ...(requeueCurrent && step ? [step] : [])];
   return {
     ...state,
     queue,
@@ -194,6 +198,10 @@ export function sessionReducer(
       if (!step || step.type !== "exercise" || state.status !== "idle") return state;
       const correct = checkAnswer(step.exercise, state.answer, state.courseId);
       const attempt = state.attempts[step.stepId] ?? 0;
+      // P5e: a repair is not in the plan: no first result, no progress, no mistake.
+      if (step.rule?.kind === "repair") {
+        return { ...state, status: correct ? "correct" : "wrong", attempts: { ...state.attempts, [step.stepId]: attempt + 1 } };
+      }
       // P4b: a reading-notation answer (kana / pinyin for a target-script key)
       // is accepted as practice but yields no first-attempt evidence.
       const readingOnly = correct && readingOnlyAnswer(step.exercise, state.answer, state.courseId);
@@ -282,13 +290,17 @@ export function sessionReducer(
     case "continue": {
       const step = currentStep(state);
       if (!step || step.type !== "exercise" || state.status === "idle") return state;
+      if (step.rule?.kind === "repair") {
+        const again = state.status === "wrong" && (state.attempts[step.stepId] ?? 0) < REPAIR_TRIES;
+        return advance(state, false, again ? step : undefined);
+      }
       const requeue = state.status === "wrong" && state.retryPolicy !== "none";
       // Without a retry, a wrong step is still DONE — progress must reach 1.
       const completedCount =
         state.status === "wrong" && !requeue
           ? state.completedCount + 1
           : state.completedCount;
-      return advance({ ...state, completedCount }, requeue);
+      return advance({ ...state, completedCount }, requeue, requeue ? action.repair : undefined);
     }
 
     case "undoCurrent": {

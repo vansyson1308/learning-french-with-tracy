@@ -1,0 +1,1109 @@
+{
+  "version": 1,
+  "language": "ja",
+  "unit": "char",
+  "classes": {
+    "obj": [
+      "パン",
+      "水",
+      "コーヒー",
+      "卵",
+      "肉",
+      "映画",
+      "音楽",
+      "朝ご飯",
+      "ご飯",
+      "昼ご飯",
+      "晩ご飯",
+      "お茶",
+      "野菜",
+      "果物",
+      "本",
+      "テレビ",
+      "お酒",
+      "ビール",
+      "ラーメン",
+      "お弁当",
+      "牛乳",
+      "薬",
+      "新聞",
+      "手紙",
+      "写真"
+    ],
+    "thingobj": [
+      "パン",
+      "水",
+      "コーヒー",
+      "卵",
+      "肉",
+      "映画",
+      "音楽",
+      "お茶",
+      "本",
+      "テレビ",
+      "お酒",
+      "ビール",
+      "ラーメン",
+      "牛乳",
+      "新聞"
+    ],
+    "near": [
+      "父",
+      "母",
+      "兄",
+      "姉",
+      "弟",
+      "妹",
+      "妻",
+      "夫",
+      "両親"
+    ],
+    "animate": [
+      "子供",
+      "犬",
+      "猫",
+      "鳥",
+      "男の人",
+      "女の人",
+      "先生",
+      "学生",
+      "友達",
+      "社員",
+      "店員"
+    ],
+    "pron": [
+      "わたし",
+      "私",
+      "かれ",
+      "かのじょ",
+      "ナムさん"
+    ],
+    "place": [
+      "工場",
+      "会社",
+      "学校",
+      "駅",
+      "スーパー",
+      "部屋",
+      "家",
+      "うち",
+      "銀行",
+      "病院",
+      "公園",
+      "日本",
+      "食堂",
+      "寮",
+      "レストラン",
+      "店",
+      "コンビニ",
+      "図書館",
+      "ベトナム",
+      "東京",
+      "大阪",
+      "郵便局",
+      "交番"
+    ],
+    "spot": [
+      "部屋",
+      "公園",
+      "ここ",
+      "そこ",
+      "あそこ",
+      "学校",
+      "会社",
+      "駅",
+      "寮",
+      "食堂",
+      "図書館",
+      "上",
+      "中",
+      "下",
+      "前",
+      "隣",
+      "後ろ"
+    ],
+    "still": [
+      "本",
+      "机",
+      "いす",
+      "椅子",
+      "ベッド",
+      "かばん",
+      "傘",
+      "時計",
+      "電話",
+      "駅",
+      "銀行",
+      "郵便局",
+      "コンビニ",
+      "トイレ",
+      "スーパー",
+      "病院",
+      "食堂",
+      "会社",
+      "学校",
+      "部屋",
+      "お金",
+      "財布",
+      "冷蔵庫",
+      "店",
+      "荷物",
+      "切符",
+      "窓",
+      "箱",
+      "ポスト",
+      "辞書",
+      "地図"
+    ],
+    "event": [
+      "熱",
+      "会議",
+      "試験",
+      "約束",
+      "予約",
+      "質問"
+    ],
+    "na": [
+      "静か",
+      "元気",
+      "親切",
+      "きれい",
+      "便利",
+      "にぎやか",
+      "大切",
+      "上手"
+    ],
+    "iadj": [
+      "赤い",
+      "青い",
+      "白い",
+      "黒い",
+      "大きい",
+      "小さい",
+      "高い",
+      "安い",
+      "新しい",
+      "古い",
+      "重い",
+      "軽い",
+      "長い",
+      "短い",
+      "寒い",
+      "暑い",
+      "広い",
+      "狭い",
+      "忙しい",
+      "おいしい",
+      "若い",
+      "やさしい",
+      "明るい",
+      "難しい",
+      "楽しい"
+    ],
+    "own": [
+      "わたし",
+      "私",
+      "かれ",
+      "かのじょ",
+      "友達",
+      "父",
+      "母",
+      "兄",
+      "姉",
+      "弟",
+      "妹",
+      "先生",
+      "ナムさん"
+    ],
+    "thing": [
+      "名前",
+      "かばん",
+      "本",
+      "時計",
+      "部屋",
+      "家族",
+      "電話",
+      "財布",
+      "車",
+      "傘",
+      "くつ",
+      "靴",
+      "仕事",
+      "趣味",
+      "誕生日",
+      "友達",
+      "友だち"
+    ],
+    "item": [
+      "名前",
+      "かばん",
+      "本",
+      "時計",
+      "部屋",
+      "電話",
+      "財布",
+      "車",
+      "傘",
+      "くつ",
+      "靴",
+      "仕事",
+      "趣味",
+      "誕生日",
+      "国"
+    ]
+  },
+  "rules": [
+    {
+      "id": "ja:rule:object-wo",
+      "concept": "ja:concept:particle-o",
+      "title": {
+        "vi": "Tân ngữ đi với を",
+        "en": "The object takes を"
+      },
+      "explain": {
+        "vi": "Vật bị tác động đứng trước を: パンを食べます, 水を飲みます. に và で chỉ nơi chốn, thời gian hay phương tiện. Riêng 好きです và わかります đi với が.",
+        "en": "What the action is done to takes を: パンを食べます, 水を飲みます. に and で mark place, time or means. 好きです and わかります take が."
+      },
+      "contrast": {
+        "vi": "Tôi ăn bánh mì.",
+        "target": "わたしはパンを食べます。",
+        "note": {
+          "vi": "Tiếng Việt biết tân ngữ nhờ vị trí. Tiếng Nhật đánh dấu tân ngữ bằng を."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "パンが食べます。",
+          "right": "パンを食べます。",
+          "accept": [
+            "わたしはパンを食べます。"
+          ],
+          "tiles": [
+            "パン",
+            "を",
+            "食べます"
+          ],
+          "native": {
+            "vi": "Tôi ăn bánh mì.",
+            "en": "I eat bread."
+          }
+        },
+        {
+          "wrong": "水に飲みます。",
+          "right": "水を飲みます。",
+          "accept": [
+            "わたしは水を飲みます。"
+          ],
+          "tiles": [
+            "水",
+            "を",
+            "飲みます"
+          ],
+          "native": {
+            "vi": "Tôi uống nước.",
+            "en": "I drink water."
+          }
+        },
+        {
+          "wrong": "映画に見ます。",
+          "right": "映画を見ます。",
+          "accept": [
+            "わたしは映画を見ます。"
+          ],
+          "tiles": [
+            "映画",
+            "を",
+            "見ます"
+          ],
+          "native": {
+            "vi": "Tôi xem phim.",
+            "en": "I watch a film."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:が|の|へ)>を",
+          "before": "{obj}",
+          "after": "(?:食べ|飲み|買い|見|読み|聞き|作り)(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "に>を",
+          "before": "{thingobj}",
+          "after": "(?:食べ|飲み|見|読み|聞き)(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "[がにの]>を",
+          "before": "(?:日本語|英語|漢字)",
+          "after": "勉強し(?:ます|まし|ませ)"
+        }
+      ]
+    },
+    {
+      "id": "ja:rule:place-de-ni",
+      "concept": "ja:concept:particles-ni-de-he",
+      "title": {
+        "vi": "Ở đâu: で cho hành động, に cho sự có mặt",
+        "en": "Where: で for actions, に for being there"
+      },
+      "explain": {
+        "vi": "工場で働きます: làm gì ở đâu thì dùng で. 部屋にいます, ここにあります: có mặt ở đâu thì dùng に. Riêng 住む đi với に: 日本に住んでいます.",
+        "en": "工場で働きます: で for where an action happens. 部屋にいます, ここにあります: に for where someone or something is. 住む takes に too: 日本に住んでいます."
+      },
+      "contrast": {
+        "vi": "Tôi làm việc ở nhà máy. Tôi ở trong phòng.",
+        "target": "工場で働きます。部屋にいます。",
+        "note": {
+          "vi": "Tiếng Việt dùng \"ở\" cho cả hai. Tiếng Nhật tách で và に."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "工場に働きます。",
+          "right": "工場で働きます。",
+          "accept": [
+            "わたしは工場で働きます。"
+          ],
+          "tiles": [
+            "工場",
+            "で",
+            "働きます"
+          ],
+          "native": {
+            "vi": "Tôi làm việc ở nhà máy.",
+            "en": "I work in a factory."
+          }
+        },
+        {
+          "wrong": "食堂に食べます。",
+          "right": "食堂で食べます。",
+          "accept": [
+            "わたしは食堂で食べます。"
+          ],
+          "tiles": [
+            "食堂",
+            "で",
+            "食べます"
+          ],
+          "native": {
+            "vi": "Tôi ăn ở nhà ăn.",
+            "en": "I eat in the canteen."
+          }
+        },
+        {
+          "wrong": "部屋でいます。",
+          "right": "部屋にいます。",
+          "accept": [
+            "わたしは部屋にいます。"
+          ],
+          "tiles": [
+            "部屋",
+            "に",
+            "います"
+          ],
+          "native": {
+            "vi": "Tôi ở trong phòng.",
+            "en": "I am in the room."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "[にへ]>で",
+          "before": "{place}(?:の食堂)?",
+          "after": "(?:{obj}を)?(?:働き|食べ|飲み|勉強し|遊び|買い物をし)(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "[にへ]>で",
+          "before": "{place}",
+          "after": "日本語を勉強し(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "を>で",
+          "before": "{place}",
+          "after": "(?:働き|遊び)(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "を>で",
+          "before": "{place}",
+          "after": "{obj}を(?:食べ|飲み|買い|作り)(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "が>で",
+          "before": "(?:工場|会社|銀行|スーパー|病院|レストラン|食堂)",
+          "after": "働き(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "(?:で|を|へ)>に",
+          "before": "(?:{place}|ここ|そこ|あそこ|どこ|上|下|中|隣|前)",
+          "after": "(?:(?:{animate}|人)が(?:.{1,2}[人匹])?)?い(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "(?:で|を|へ)>に",
+          "before": "(?:{place}|ここ|そこ|あそこ|上|下|中|隣|前)",
+          "after": "(?:{still})があり(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "(?:で|を|へ)>に",
+          "before": "(?:{still})は(?:{place}|ここ|そこ|あそこ|どこ|\\S{0,3}(?:上|下|中|隣|前))",
+          "after": "あり(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "(?:で|を|へ)>に",
+          "before": "{place}",
+          "after": "住[んみ]"
+        }
+      ]
+    },
+    {
+      "id": "ja:rule:go-he-ni",
+      "concept": "ja:concept:particles-ni-de-he",
+      "title": {
+        "vi": "Đi đến đâu: へ hoặc に",
+        "en": "Going somewhere: へ or に"
+      },
+      "explain": {
+        "vi": "Với 行きます, 来ます, 帰ります, nơi đến đi với へ hoặc に: 会社へ行きます. で chỉ phương tiện: バスで行きます.",
+        "en": "With 行きます, 来ます, 帰ります the destination takes へ or に: 会社へ行きます. で marks the means: バスで行きます."
+      },
+      "contrast": {
+        "vi": "Tôi đi công ty.",
+        "target": "会社へ行きます。",
+        "note": {
+          "vi": "Tiếng Việt nối thẳng \"đi\" với nơi đến. Tiếng Nhật cần へ hoặc に sau nơi đến."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "会社を行きます。",
+          "right": "会社へ行きます。",
+          "accept": [
+            "会社に行きます。",
+            "わたしは会社へ行きます。"
+          ],
+          "tiles": [
+            "会社",
+            "へ",
+            "行きます"
+          ],
+          "native": {
+            "vi": "Tôi đi đến công ty.",
+            "en": "I go to the company."
+          }
+        },
+        {
+          "wrong": "日本で来ました。",
+          "right": "日本へ来ました。",
+          "accept": [
+            "日本に来ました。",
+            "わたしは日本へ来ました。"
+          ],
+          "tiles": [
+            "日本",
+            "へ",
+            "来ました"
+          ],
+          "native": {
+            "vi": "Tôi đã đến Nhật.",
+            "en": "I came to Japan."
+          }
+        },
+        {
+          "wrong": "うちを帰ります。",
+          "right": "うちへ帰ります。",
+          "accept": [
+            "うちに帰ります。",
+            "わたしはうちへ帰ります。"
+          ],
+          "tiles": [
+            "うち",
+            "へ",
+            "帰ります"
+          ],
+          "native": {
+            "vi": "Tôi về nhà.",
+            "en": "I go home."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "(?:を|で)>(?:へ|に)",
+          "before": "{place}",
+          "after": "(?:行き|来|帰り)(?:ます|まし|ませ)"
+        },
+        {
+          "pair": ">(?:へ|に)",
+          "before": "{place}",
+          "after": "(?:行き|来|帰り)(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "が>(?:へ|に)",
+          "before": "(?:駅|病院|公園|部屋|スーパー|図書館|郵便局|コンビニ|食堂|日本|ベトナム)",
+          "after": "(?:行き|帰り)(?:ます|まし|ませ)"
+        }
+      ]
+    },
+    {
+      "id": "ja:rule:time-ni",
+      "concept": "ja:concept:time-dates",
+      "title": {
+        "vi": "Giờ, thứ, ngày: に",
+        "en": "Clock times and dates: に"
+      },
+      "explain": {
+        "vi": "Sau giờ, thứ, ngày tháng có số dùng に: 7時に起きます, 月曜日に行きます. 今日, 明日, 毎日 không cần trợ từ.",
+        "en": "After a clock time, a weekday or a numbered date use に: 7時に起きます, 月曜日に行きます. 今日, 明日, 毎日 need no particle."
+      },
+      "examples": [
+        {
+          "wrong": "7時で起きます。",
+          "right": "7時に起きます。",
+          "accept": [
+            "わたしは7時に起きます。",
+            "七時に起きます。"
+          ],
+          "tiles": [
+            "7時",
+            "に",
+            "起きます"
+          ],
+          "native": {
+            "vi": "Tôi dậy lúc bảy giờ.",
+            "en": "I get up at seven."
+          }
+        },
+        {
+          "wrong": "月曜日で会社へ行きます。",
+          "right": "月曜日に会社へ行きます。",
+          "accept": [
+            "月曜日に会社に行きます。",
+            "会社へ月曜日に行きます。"
+          ],
+          "tiles": [
+            "月曜日",
+            "に",
+            "会社",
+            "へ",
+            "行きます"
+          ],
+          "native": {
+            "vi": "Thứ Hai tôi đi đến công ty.",
+            "en": "On Monday I go to the company."
+          }
+        },
+        {
+          "wrong": "明日に会社へ行きます。",
+          "right": "明日会社へ行きます。",
+          "accept": [
+            "明日、会社に行きます。",
+            "会社へ明日行きます。",
+            "明日は会社へ行きます。"
+          ],
+          "tiles": [
+            "明日",
+            "会社",
+            "へ",
+            "行きます"
+          ],
+          "native": {
+            "vi": "Ngày mai tôi đi đến công ty.",
+            "en": "Tomorrow I go to the company."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "[をへ]>に",
+          "before": "(?:時|時半|曜日|\\d分)",
+          "after": "[^、]{0,12}(?:起き|寝|行き|来|帰り|働き|始まり|出し)(?:ます|まし|ませ|て)"
+        },
+        {
+          "pair": "が>に",
+          "before": "(?:時|時半|曜日|\\d分)",
+          "after": "[^、]{0,8}(?:起き|寝|行き|帰り|働き|出し)(?:ます|まし|ませ|て)"
+        },
+        {
+          "pair": "で>に",
+          "before": "(?:時|時半|曜日)",
+          "after": "[^、]{0,8}(?:起き|寝|行き|始まり)(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "に>",
+          "before": "(?:今日|明日|昨日|毎日|毎朝|毎晩)",
+          "after": "(?!は|も|し|な|の|変|決|延)[^、]{0,10}(?:起き|寝|行き|来|帰り|働き|食べ|飲み|見|勉強し)(?:ます|まし|ませ)"
+        }
+      ]
+    },
+    {
+      "id": "ja:rule:aru-iru",
+      "concept": "ja:concept:aru-iru",
+      "title": {
+        "vi": "あります cho đồ vật, います cho người và động vật",
+        "en": "あります for things, います for people and animals"
+      },
+      "explain": {
+        "vi": "机の上に本があります. 部屋に猫がいます. Hãy nhìn vào thứ đang có mặt, không nhìn vào nơi chốn.",
+        "en": "机の上に本があります. 部屋に猫がいます. Look at what is there, not at the place."
+      },
+      "contrast": {
+        "vi": "Ở đây có con chó. Ở đây có nhà ga.",
+        "target": "ここに犬がいます。ここに駅があります。",
+        "note": {
+          "vi": "Tiếng Việt dùng \"có\" cho mọi thứ. Tiếng Nhật tách người, động vật với đồ vật."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "部屋に子供があります。",
+          "right": "部屋に子供がいます。",
+          "accept": [
+            "子供が部屋にいます。"
+          ],
+          "tiles": [
+            "部屋",
+            "に",
+            "子供",
+            "が",
+            "います"
+          ],
+          "native": {
+            "vi": "Trong phòng có một đứa trẻ.",
+            "en": "There is a child in the room."
+          }
+        },
+        {
+          "wrong": "ここに犬があります。",
+          "right": "ここに犬がいます。",
+          "accept": [
+            "犬がここにいます。"
+          ],
+          "tiles": [
+            "ここ",
+            "に",
+            "犬",
+            "が",
+            "います"
+          ],
+          "native": {
+            "vi": "Ở đây có con chó.",
+            "en": "There is a dog here."
+          }
+        },
+        {
+          "wrong": "ここに駅がいます。",
+          "right": "ここに駅があります。",
+          "accept": [
+            "駅がここにあります。"
+          ],
+          "tiles": [
+            "ここ",
+            "に",
+            "駅",
+            "が",
+            "あります"
+          ],
+          "native": {
+            "vi": "Ở đây có nhà ga.",
+            "en": "There is a station here."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "あり>い",
+          "before": "{spot}には?(?:{animate}|人)が(?:.{1,3}[人匹])?",
+          "after": "(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "あり>い",
+          "before": "^(?:{animate})[はが](?:.{0,4})(?:{spot}|どこ)に",
+          "after": "(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "あり>い",
+          "before": "(?:^|は)(?:犬|猫)が(?:.{1,2}匹)?",
+          "after": "(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "あり>い",
+          "before": "^(?:{near})は(?:{place}|{spot}|どこ)に",
+          "after": "(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "あり>い",
+          "before": "^(?:学生|社員|先生)は何人",
+          "after": "(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "あり>い",
+          "before": "{spot}に(?:(?:二|三|四|五)人|.{2,4}さんが)",
+          "after": "(?:ます|まし|ませ)"
+        },
+        {
+          "pair": "い>あり",
+          "before": "(?:^|[にはの]|{spot})(?:{still}|{event})[がは](?:.{0,5}(?:{spot}|どこ|{place})に)?(?:.{1,2}[つ本冊枚個])?",
+          "after": "(?:ます|まし|ませ)"
+        }
+      ]
+    },
+    {
+      "id": "ja:rule:no-between-nouns",
+      "concept": "ja:concept:particles-no-to-mo",
+      "title": {
+        "vi": "Danh từ + の + danh từ",
+        "en": "Noun + の + noun"
+      },
+      "explain": {
+        "vi": "Người sở hữu đứng trước, nối bằng の: わたしの名前, 会社の電話. Danh từ chính luôn ở sau.",
+        "en": "The owner comes first, joined with の: わたしの名前, 会社の電話. The main noun is always last."
+      },
+      "contrast": {
+        "vi": "tên tôi, cặp của tôi",
+        "target": "わたしの名前、わたしのかばん",
+        "note": {
+          "vi": "Tiếng Việt đặt người sở hữu ở sau. Tiếng Nhật đặt trước và thêm の."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "これはわたしかばんです。",
+          "right": "これはわたしのかばんです。",
+          "accept": [
+            "これは私のかばんです。"
+          ],
+          "tiles": [
+            "これ",
+            "は",
+            "わたし",
+            "の",
+            "かばん",
+            "です"
+          ],
+          "native": {
+            "vi": "Đây là cặp của tôi.",
+            "en": "This is my bag."
+          }
+        },
+        {
+          "wrong": "名前のわたしはミンです。",
+          "right": "わたしの名前はミンです。",
+          "accept": [
+            "私の名前はミンです。"
+          ],
+          "tiles": [
+            "わたし",
+            "の",
+            "名前",
+            "は",
+            "ミン",
+            "です"
+          ],
+          "native": {
+            "vi": "Tên tôi là Minh.",
+            "en": "My name is Minh."
+          }
+        },
+        {
+          "wrong": "これは友達かばんです。",
+          "right": "これは友達のかばんです。",
+          "tiles": [
+            "これ",
+            "は",
+            "友達",
+            "の",
+            "かばん",
+            "です"
+          ],
+          "native": {
+            "vi": "Đây là cặp của bạn tôi.",
+            "en": "This is my friend's bag."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": ">の",
+          "before": "(?:これ|それ|あれ|人)は(?:{own})",
+          "after": "(?:{thing})です"
+        },
+        {
+          "pair": ">の",
+          "before": "^{pron}",
+          "after": "(?:名前|かばん|仕事|趣味|誕生日|部屋|電話)は"
+        },
+        {
+          "pair": ">の",
+          "before": "{pron}",
+          "after": "国"
+        },
+        {
+          "pair": "({item})の?({pron})>\\2の\\1"
+        }
+      ]
+    },
+    {
+      "id": "ja:rule:adjective-forms",
+      "concept": "ja:concept:adjectives",
+      "title": {
+        "vi": "Tính từ い và tính từ な",
+        "en": "い adjectives and な adjectives"
+      },
+      "explain": {
+        "vi": "Tính từ い tự đổi đuôi: 寒い, 寒かったです, 高くないです. Tính từ な cần な trước danh từ: 静かな部屋. Sau tính từ い không thêm の hay な: 赤いかばん.",
+        "en": "い adjectives change their own ending: 寒い, 寒かったです, 高くないです. な adjectives need な before a noun: 静かな部屋. Add no の or な after an い adjective: 赤いかばん."
+      },
+      "examples": [
+        {
+          "wrong": "昨日は寒いでした。",
+          "right": "昨日は寒かったです。",
+          "accept": [
+            "昨日、寒かったです。"
+          ],
+          "tiles": [
+            "昨日",
+            "は",
+            "寒かったです"
+          ],
+          "native": {
+            "vi": "Hôm qua trời lạnh.",
+            "en": "It was cold yesterday."
+          }
+        },
+        {
+          "wrong": "静か部屋です。",
+          "right": "静かな部屋です。",
+          "tiles": [
+            "静か",
+            "な",
+            "部屋",
+            "です"
+          ],
+          "native": {
+            "vi": "Đó là căn phòng yên tĩnh.",
+            "en": "It is a quiet room."
+          }
+        },
+        {
+          "wrong": "この部屋は広いじゃありません。",
+          "right": "この部屋は広くないです。",
+          "accept": [
+            "この部屋は広くありません。"
+          ],
+          "tiles": [
+            "この",
+            "部屋",
+            "は",
+            "広くないです"
+          ],
+          "native": {
+            "vi": "Căn phòng này không rộng.",
+            "en": "This room is not large."
+          }
+        },
+        {
+          "wrong": "赤いのかばんです。",
+          "right": "赤いかばんです。",
+          "tiles": [
+            "赤い",
+            "かばん",
+            "です"
+          ],
+          "native": {
+            "vi": "Đó là cái cặp màu đỏ.",
+            "en": "It is a red bag."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "いでした>かったです"
+        },
+        {
+          "pair": "いじゃ(?:ありません|ないです)>く(?:ないです|ありません)",
+          "after": "(?!か)"
+        },
+        {
+          "pair": ">な",
+          "before": "{na}",
+          "after": "(?:部屋|人|町|所|店|仕事|レストラン)"
+        },
+        {
+          "pair": "[のい]>な",
+          "before": "(?:{na}|有名|暇)",
+          "after": "(?:部屋|人|町|所|店|仕事|レストラン)"
+        },
+        {
+          "pair": "[のな]>",
+          "before": "{iadj}",
+          "after": "(?:{thing}|部屋|人|町|箱|店|自転車)"
+        },
+        {
+          "pair": "な>",
+          "before": "{iadj}",
+          "after": "です"
+        }
+      ]
+    },
+    {
+      "id": "ja:rule:verb-last",
+      "concept": "ja:concept:sov-subject",
+      "title": {
+        "vi": "Động từ đứng cuối câu",
+        "en": "The verb comes last"
+      },
+      "explain": {
+        "vi": "Tiếng Nhật nói \"tôi bánh mì ăn\": わたしはパンを食べます. Trong câu bình thường, tân ngữ và nơi chốn đứng trước động từ.",
+        "en": "Japanese says \"I bread eat\": わたしはパンを食べます. In a plain sentence the object and the place come before the verb."
+      },
+      "contrast": {
+        "vi": "Tôi ăn bánh mì.",
+        "target": "わたしはパンを食べます。",
+        "note": {
+          "vi": "Tiếng Việt đặt động từ trước tân ngữ. Tiếng Nhật đặt động từ ở cuối."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "わたしは食べますパンを。",
+          "right": "わたしはパンを食べます。",
+          "accept": [
+            "パンを食べます。"
+          ],
+          "tiles": [
+            "わたし",
+            "は",
+            "パン",
+            "を",
+            "食べます"
+          ],
+          "native": {
+            "vi": "Tôi ăn bánh mì.",
+            "en": "I eat bread."
+          }
+        },
+        {
+          "wrong": "わたしは飲みます水を。",
+          "right": "わたしは水を飲みます。",
+          "accept": [
+            "水を飲みます。"
+          ],
+          "tiles": [
+            "わたし",
+            "は",
+            "水",
+            "を",
+            "飲みます"
+          ],
+          "native": {
+            "vi": "Tôi uống nước.",
+            "en": "I drink water."
+          }
+        },
+        {
+          "wrong": "行きます会社へ。",
+          "right": "会社へ行きます。",
+          "accept": [
+            "会社に行きます。",
+            "わたしは会社へ行きます。"
+          ],
+          "tiles": [
+            "会社",
+            "へ",
+            "行きます"
+          ],
+          "native": {
+            "vi": "Tôi đi đến công ty.",
+            "en": "I go to the company."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "((?:食べ|飲み|買い|見|読み|書き|聞き|作り|勉強し|行き|来|帰り|働き)(?:ます|ました|ません))(\\S{1,9}[をへにで])>\\2\\1",
+          "after": "$"
+        }
+      ]
+    },
+    {
+      "id": "ja:rule:past-ending",
+      "concept": "ja:concept:masu-form",
+      "title": {
+        "vi": "Việc đã qua: ました, でした",
+        "en": "The past: ました, でした"
+      },
+      "explain": {
+        "vi": "Việc xảy ra 昨日 hay 先週 thì động từ ở quá khứ: 昨日、テレビを見ました. Phủ định là ませんでした. 昨日から (từ hôm qua đến giờ) vẫn dùng hiện tại.",
+        "en": "Something that happened 昨日 or 先週 takes the past: 昨日、テレビを見ました. The negative is ませんでした. 昨日から (since yesterday) keeps the present."
+      },
+      "contrast": {
+        "vi": "Hôm qua tôi xem tivi.",
+        "target": "昨日、テレビを見ました。",
+        "note": {
+          "vi": "Tiếng Việt chỉ cần \"hôm qua\". Tiếng Nhật vẫn phải đổi đuôi động từ."
+        }
+      },
+      "examples": [
+        {
+          "wrong": "昨日、テレビを見ます。",
+          "right": "昨日、テレビを見ました。",
+          "accept": [
+            "昨日テレビを見ました。",
+            "テレビを昨日見ました。",
+            "昨日はテレビを見ました。"
+          ],
+          "tiles": [
+            "昨日",
+            "テレビ",
+            "を",
+            "見ました"
+          ],
+          "native": {
+            "vi": "Hôm qua tôi xem tivi.",
+            "en": "I watched television yesterday."
+          }
+        },
+        {
+          "wrong": "昨日、会社へ行きません。",
+          "right": "昨日、会社へ行きませんでした。",
+          "accept": [
+            "昨日、会社に行きませんでした。",
+            "会社へ昨日行きませんでした。",
+            "昨日は会社へ行きませんでした。"
+          ],
+          "tiles": [
+            "昨日",
+            "会社",
+            "へ",
+            "行きませんでした"
+          ],
+          "native": {
+            "vi": "Hôm qua tôi không đi đến công ty.",
+            "en": "I did not go to the company yesterday."
+          }
+        },
+        {
+          "wrong": "昨日は休みです。",
+          "right": "昨日は休みでした。",
+          "tiles": [
+            "昨日",
+            "は",
+            "休み",
+            "でした"
+          ],
+          "native": {
+            "vi": "Hôm qua là ngày nghỉ.",
+            "en": "Yesterday was a day off."
+          }
+        }
+      ],
+      "detect": [
+        {
+          "pair": "いです>かったです|ます>ました|ません>ませんでした|です>でした",
+          "before": "^(?:.{0,6}[はを、へに])?(?:昨日|先週|先月|昨夜)(?!から|の|より|と|まで|ほど|に|くらい|で)(?!.*[ただ].)(?!.*(?:曜日|[一二三四五六七八九十\\d]日)).*",
+          "after": "$"
+        }
+      ]
+    }
+  ]
+}
