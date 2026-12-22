@@ -461,7 +461,7 @@
       "pos": "same",
       "word": "move",
       "enId": "en:w:move",
-      "sense": "di chuyển; chuyển (nhà)",
+      "sense": "di chuyển",
       "note": "mover là làm di chuyển; chuyển nhà là mudarse."
     },
     "es:w:importante": {
@@ -548,12 +548,12 @@
       "note": "idear là động từ \"nghĩ ra\"; danh từ ý tưởng cũng viết là idea."
     },
     "es:w:formar": {
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "word": "form",
       "enId": "en:w:form",
-      "sense": "mẫu đơn, biểu mẫu",
-      "note": "formar là tạo thành, đào tạo; mẫu đơn (form) là formulario."
+      "sense": "mẫu đơn; (động từ) tạo thành",
+      "note": "formar là tạo thành (to form), đào tạo; mẫu đơn (a form) là formulario."
     },
     "es:w:idea": {
       "match": "same",
@@ -590,8 +590,8 @@
       "pos": "same",
       "word": "save",
       "enId": "en:w:save",
-      "sense": "tiết kiệm; lưu",
-      "note": "salvar là cứu; tiết kiệm tiền là ahorrar, lưu tệp là guardar."
+      "sense": "cứu; tiết kiệm; lưu",
+      "note": "salvar là cứu như save a life; tiết kiệm tiền là ahorrar, lưu tệp là guardar."
     },
     "es:w:posible": {
       "match": "same",
@@ -608,19 +608,19 @@
       "sense": "kế hoạch; (động từ) lên kế hoạch"
     },
     "es:w:forma": {
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "word": "form",
       "enId": "en:w:form",
-      "sense": "mẫu đơn, biểu mẫu",
-      "note": "forma là hình dạng, cách; mẫu đơn (form) là formulario."
+      "sense": "mẫu đơn; hình dạng, hình thức",
+      "note": "forma là hình dạng, cách làm; mẫu đơn (form) là formulario."
     },
     "es:w:orden": {
       "match": "shifted",
       "pos": "different",
       "word": "order",
       "enId": "en:w:order",
-      "sense": "gọi món, đặt hàng; (danh từ) đơn hàng",
+      "sense": "mệnh lệnh; thứ tự; gọi món",
       "note": "orden là mệnh lệnh hoặc thứ tự; gọi món (order) là pedir."
     },
     "es:w:prometer": {
@@ -742,12 +742,12 @@
       "sense": "thứ hai; (danh từ) giây"
     },
     "es:w:nueva": {
-      "match": "shifted",
-      "pos": "same",
-      "word": "news",
-      "enId": "en:w:news",
-      "sense": "tin tức",
-      "note": "nueva thường gặp là \"mới\" (giống cái); tin tức (news) là noticias."
+      "match": "same",
+      "pos": "different",
+      "word": "new",
+      "enId": "en:w:new",
+      "sense": "mới",
+      "note": "nueva là dạng giống cái của nuevo: mới; tin tức (news) là noticias."
     },
     "es:w:companero": {
       "match": "false",
@@ -811,12 +811,12 @@
       "note": "decisión là danh từ \"quyết định\"; động từ decide là decidir."
     },
     "es:w:justo": {
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "word": "just",
       "enId": "en:w:just",
-      "sense": "chỉ; vừa mới",
-      "note": "justo là công bằng, vừa đúng; just nghĩa \"chỉ\" là solo."
+      "sense": "vừa đúng, vừa mới; chỉ",
+      "note": "justo là công bằng, vừa đúng, đúng lúc; just nghĩa \"chỉ\" là solo."
     },
     "es:w:personarse": {
       "match": "false",
@@ -850,14 +850,6 @@
       "sense": "hủy",
       "note": "cárcel là nhà tù; hủy (cancel) là cancelar."
     },
-    "es:w:testigo": {
-      "match": "false",
-      "pos": "same",
-      "word": "test",
-      "enId": "en:w:test",
-      "sense": "bài kiểm tra",
-      "note": "testigo là nhân chứng; bài kiểm tra (test) là prueba, examen."
-    },
     "es:w:pena": {
       "match": "false",
       "pos": "same",
@@ -867,12 +859,12 @@
       "note": "pena là nỗi buồn hoặc hình phạt; cái bút (pen) là bolígrafo."
     },
     "es:w:resto": {
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "word": "rest",
       "enId": "en:w:rest",
-      "sense": "sự nghỉ ngơi; nghỉ ngơi",
-      "note": "resto là phần còn lại; nghỉ ngơi (rest) là descanso, descansar."
+      "sense": "phần còn lại; nghỉ ngơi",
+      "note": "resto chỉ là phần còn lại (the rest); nghỉ ngơi (rest) là descanso, descansar."
     },
     "es:w:marido": {
       "match": "shifted",
@@ -1087,14 +1079,6 @@
       "sense": "việc bán",
       "note": "sala là phòng, phòng khách; việc bán (sale) là venta."
     },
-    "es:w:reina": {
-      "match": "false",
-      "pos": "different",
-      "word": "rain",
-      "enId": "en:w:rain",
-      "sense": "mưa",
-      "note": "reina là nữ hoàng, nghe giống rain; mưa (rain) là lluvia, llover."
-    },
     "es:w:banco": {
       "match": "shifted",
       "pos": "same",
@@ -1109,14 +1093,6 @@
       "word": "English",
       "enId": "en:w:english",
       "sense": "tiếng Anh; thuộc nước Anh"
-    },
-    "es:w:costa": {
-      "match": "false",
-      "pos": "different",
-      "word": "cost",
-      "enId": "en:w:cost",
-      "sense": "có giá; giá",
-      "note": "costa là bờ biển; có giá (cost) là costar, chi phí là costo, coste."
     },
     "es:w:teatro": {
       "match": "shifted",
@@ -1163,7 +1139,7 @@
       "word": "party",
       "enId": "en:w:party",
       "sense": "bữa tiệc",
-      "note": "partido là trận đấu hoặc đảng chính trị; bữa tiệc (party) là fiesta."
+      "note": "partido là trận đấu; nghĩa đảng chính trị thì giống party; bữa tiệc là fiesta."
     },
     "es:w:internet": {
       "match": "same",
@@ -1274,12 +1250,12 @@
       "note": "campaña là chiến dịch; công ty (company) là compañía, empresa."
     },
     "es:w:cheque": {
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "word": "check",
       "enId": "en:w:check",
-      "sense": "kiểm tra; hóa đơn (ở nhà hàng)",
-      "note": "cheque là tấm séc; kiểm tra (check) là revisar, comprobar."
+      "sense": "kiểm tra; hóa đơn; tấm séc",
+      "note": "cheque chỉ là tấm séc; kiểm tra (check) là revisar, comprobar."
     },
     "es:w:yo": {
       "match": "false",
@@ -1288,22 +1264,6 @@
       "enId": "en:w:you",
       "sense": "bạn, các bạn",
       "note": "yo là tôi; bạn (you) là tú hoặc usted."
-    },
-    "es:w:tu": {
-      "match": "false",
-      "pos": "different",
-      "word": "two",
-      "enId": "en:w:two",
-      "sense": "hai",
-      "note": "tú là bạn, chỉ nghe giống two; số hai (two) là dos."
-    },
-    "es:w:si": {
-      "match": "false",
-      "pos": "different",
-      "word": "see",
-      "enId": "en:w:see",
-      "sense": "nhìn thấy, gặp",
-      "note": "sí là vâng, có, chỉ nghe giống see; nhìn thấy (see) là ver."
     },
     "es:w:no": {
       "match": "shifted",
@@ -1793,6 +1753,10 @@
     "es:w:segundo": [
       "en:w:second",
       "it:w:secondo"
+    ],
+    "es:w:nueva": [
+      "de:w:neu",
+      "en:w:new"
     ],
     "es:w:informacion": [
       "de:w:information",

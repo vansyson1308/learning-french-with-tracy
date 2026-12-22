@@ -110,7 +110,7 @@ export function bridgeFileErrors(file: BridgeFile, lexemes: readonly BridgeLexem
 export const READING_EXCEPTIONS: ReadonlySet<string> = new Set(
   (
     "長trưởng 长trưởng 時thời 时thời 行hành 強cưỡng 楽nhạc 樂nhạc 乐nhạc 住trụ 所sở 予dự 絡lạc 寧ninh 主chủ 美mỹ 警cảnh 女nữ 計kế 寄ký " +
-    "幸hạnh 使sử 少thiếu 年niên 檢kiểm 检kiểm 複phức 台đài 子tử 希hy 兴hứng 易dị 思tứ 别biệt 惯quán 址chỉ 要yêu 输du"
+    "幸hạnh 使sử 少thiếu 年niên 檢kiểm 检kiểm 複phức 台đài 子tử 希hy 兴hứng 易dị 思tứ 别biệt 惯quán 址chỉ 要yêu 输du 帽mạo 署thự"
   ).split(" ")
 );
 
@@ -133,6 +133,7 @@ export function validateBridge(): string[] {
   const english = new Set(bridgeLexemes("en").map((l) => l.id));
   const unihan = loadUnihanReadings();
   const errors: string[] = [];
+  const files: BridgeFile[] = [];
   for (const lang of langs) {
     const raw = readFileSync(safeResolve(rel(lang)), "utf8").replace(/\r\n/g, "\n");
     const parsed = (isHan(lang) ? HanFile : EnglishFile).safeParse(JSON.parse(raw));
@@ -145,6 +146,37 @@ export function validateBridge(): string[] {
     if (file.language !== lang) errors.push(`bridge (${lang}): the file says language ${file.language}`);
     if (renderBridgeFile(file) !== raw) errors.push(`bridge (${lang}): ${rel(lang)} is not canonical JSON`);
     errors.push(...bridgeFileErrors(file, bridgeLexemes(lang), english, unihan));
+    files.push(file);
+  }
+  errors.push(...unlikeDecisions(files, unihan));
+  return errors;
+}
+
+/** Same characters, different words of the learner's: each was read and is meant. `<id> <id>`, sorted. */
+export const UNLIKE_ON_PURPOSE: ReadonlySet<string> = new Set([
+  "ja:w:goshujin ko:w:jipju-in", // the husband of somebody else; the owner of the house
+  "ko:w:chulgu zh:w:chukou", // only in Chinese does the word also mean export
+  "ko:w:gyotongkadeu zh:w:jiaotong", // the card for the bus; traffic
+]);
+
+/** Two courses that decide differently for the same characters (`same`, `shifted`, `false` or none). */
+export function unlikeDecisions(files: readonly BridgeFile[], unihan: UnihanReadings): string[] {
+  const seen = new Map<string, { id: string; lang: string; decision: string }[]>();
+  const errors: string[] = [];
+  for (const file of files) {
+    for (const e of file.entries as (HanEntry | EnglishEntry)[]) {
+      // Without a Hán-Việt reading the word is native (出口 read でぐち): its sound leads nowhere, so it is not compared.
+      if (!("chars" in e) || e.chars === undefined || e.chars.length < 2 || e.reading === undefined) continue;
+      const key = [...e.chars].map((c) => canonicalChar(c, unihan)).join("");
+      const mine = { id: e.id, lang: file.language, decision: e.status === "link" ? e.match : "none" };
+      for (const other of seen.get(key) ?? []) {
+        const pair = [other.id, mine.id].sort().join(" ");
+        if (other.lang !== mine.lang && other.decision !== mine.decision && !UNLIKE_ON_PURPOSE.has(pair)) {
+          errors.push(`bridge: ${other.id} is ${other.decision} but ${mine.id} is ${mine.decision}, for the same characters ${e.chars}`);
+        }
+      }
+      seen.set(key, [...(seen.get(key) ?? []), mine]);
+    }
   }
   return errors;
 }

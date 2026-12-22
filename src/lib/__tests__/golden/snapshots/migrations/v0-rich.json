@@ -55,10 +55,11 @@
         "assessmentByTarget",
         "dailyNewWords",
         "readingAid",
-        "primerPassed"
+        "primerPassed",
+        "keepWarm"
       ]
     },
-    "persistVersion": 10
+    "persistVersion": 11
   },
   "fromVersion": 0,
   "invariants": [],
@@ -146,6 +147,7 @@
     "dailyXpDay": "2026-01-10",
     "hearts": 3,
     "heartsUpdatedAt": 1767000000000,
+    "keepWarm": true,
     "lastActiveDay": "2026-01-10",
     "onboardingDone": true,
     "primerPassed": {},
@@ -246,6 +248,7 @@
       "dailyXpDay": "2026-01-10",
       "hearts": 3,
       "heartsUpdatedAt": 1767000000000,
+      "keepWarm": true,
       "lastActiveDay": "2026-01-10",
       "onboardingDone": true,
       "primerPassed": {},
@@ -255,5 +258,5 @@
       "uiLanguage": "system"
     }
   },
-  "toVersion": 10
+  "toVersion": 11
 }

@@ -60,7 +60,7 @@
 {"id": "es:w:todavia", "enId": "en:w:today", "match": "false", "pos": "same", "enSense": "hôm nay", "note": "todavía là vẫn, vẫn chưa; hôm nay (today) là hoy.", "rule": null}
 {"id": "es:w:pagar", "enId": "en:w:pay", "match": "same", "pos": "same", "enSense": "trả tiền", "rule": null}
 {"id": "es:w:partir", "enId": "en:w:part", "match": "shifted", "pos": "different", "enSense": "phần, bộ phận", "note": "partir là động từ: chia, cắt, hoặc khởi hành; phần (part) là parte.", "rule": null}
-{"id": "es:w:mover", "enId": "en:w:move", "match": "same", "pos": "same", "enSense": "di chuyển; chuyển (nhà)", "note": "mover là làm di chuyển; chuyển nhà là mudarse.", "rule": "-ar/-er/-ir ~ ∅/-e"}
+{"id": "es:w:mover", "enId": "en:w:move", "match": "same", "pos": "same", "enSense": "di chuyển", "note": "mover là làm di chuyển; chuyển nhà là mudarse.", "rule": "-ar/-er/-ir ~ ∅/-e"}
 {"id": "es:w:importante", "enId": "en:w:important", "match": "same", "pos": "same", "enSense": "quan trọng", "rule": "-nte ~ -nt"}
 {"id": "es:w:papar", "enId": "en:w:paper", "match": "false", "pos": "different", "enSense": "giấy", "note": "papar là húp, nuốt chửng (từ hiếm); giấy (paper) là papel.", "rule": null}
 {"id": "es:w:tocar", "enId": "en:w:touch", "match": "shifted", "pos": "same", "enSense": "chạm vào", "note": "tocar là chạm, còn là chơi nhạc cụ: tocar la guitarra.", "rule": null}
@@ -72,16 +72,16 @@
 {"id": "es:w:numero", "enId": "en:w:number", "match": "same", "pos": "same", "enSense": "số", "rule": "-ro ~ -er"}
 {"id": "es:w:historia", "enId": "en:w:story", "match": "shifted", "pos": "same", "enSense": "câu chuyện", "note": "historia là câu chuyện, và cả lịch sử.", "rule": "-ia ~ -y"}
 {"id": "es:w:idear", "enId": "en:w:idea", "match": "same", "pos": "different", "enSense": "ý tưởng, ý kiến", "note": "idear là động từ \"nghĩ ra\"; danh từ ý tưởng cũng viết là idea.", "rule": null}
-{"id": "es:w:formar", "enId": "en:w:form", "match": "false", "pos": "different", "enSense": "mẫu đơn, biểu mẫu", "note": "formar là tạo thành, đào tạo; mẫu đơn (form) là formulario.", "rule": null}
+{"id": "es:w:formar", "enId": "en:w:form", "match": "shifted", "pos": "different", "enSense": "mẫu đơn; (động từ) tạo thành", "note": "formar là tạo thành (to form), đào tạo; mẫu đơn (a form) là formulario.", "rule": null}
 {"id": "es:w:idea", "enId": "en:w:idea", "match": "same", "pos": "same", "enSense": "ý tưởng, ý kiến", "rule": null}
 {"id": "es:w:beber", "enId": "en:w:beer", "match": "false", "pos": "different", "enSense": "bia", "note": "beber là uống, uống gì cũng được; bia (beer) là cerveza.", "rule": null}
 {"id": "es:w:armar", "enId": "en:w:arm", "match": "false", "pos": "different", "enSense": "cánh tay", "note": "armar là lắp ráp hoặc trang bị; cánh tay (arm) là brazo.", "rule": null}
 {"id": "es:w:telefono", "enId": "en:w:phone", "match": "same", "pos": "same", "enSense": "điện thoại", "rule": "f ~ ph"}
-{"id": "es:w:salvar", "enId": "en:w:save", "match": "shifted", "pos": "same", "enSense": "tiết kiệm; lưu", "note": "salvar là cứu; tiết kiệm tiền là ahorrar, lưu tệp là guardar.", "rule": null}
+{"id": "es:w:salvar", "enId": "en:w:save", "match": "shifted", "pos": "same", "enSense": "cứu; tiết kiệm; lưu", "note": "salvar là cứu như save a life; tiết kiệm tiền là ahorrar, lưu tệp là guardar.", "rule": null}
 {"id": "es:w:posible", "enId": "en:w:possible", "match": "same", "pos": "same", "enSense": "có thể", "rule": null}
 {"id": "es:w:plan", "enId": "en:w:plan", "match": "same", "pos": "same", "enSense": "kế hoạch; (động từ) lên kế hoạch", "rule": null}
-{"id": "es:w:forma", "enId": "en:w:form", "match": "false", "pos": "same", "enSense": "mẫu đơn, biểu mẫu", "note": "forma là hình dạng, cách; mẫu đơn (form) là formulario.", "rule": null}
-{"id": "es:w:orden", "enId": "en:w:order", "match": "shifted", "pos": "different", "enSense": "gọi món, đặt hàng; (danh từ) đơn hàng", "note": "orden là mệnh lệnh hoặc thứ tự; gọi món (order) là pedir.", "rule": null}
+{"id": "es:w:forma", "enId": "en:w:form", "match": "shifted", "pos": "same", "enSense": "mẫu đơn; hình dạng, hình thức", "note": "forma là hình dạng, cách làm; mẫu đơn (form) là formulario.", "rule": null}
+{"id": "es:w:orden", "enId": "en:w:order", "match": "shifted", "pos": "different", "enSense": "mệnh lệnh; thứ tự; gọi món", "note": "orden là mệnh lệnh hoặc thứ tự; gọi món (order) là pedir.", "rule": null}
 {"id": "es:w:prometer", "enId": "en:w:promise", "match": "same", "pos": "same", "enSense": "hứa", "rule": null}
 {"id": "es:w:foto", "enId": "en:w:photo", "match": "same", "pos": "same", "enSense": "ảnh", "rule": "f ~ ph"}
 {"id": "es:w:decidir", "enId": "en:w:decide", "match": "same", "pos": "same", "enSense": "quyết định", "rule": "-ar/-er/-ir ~ ∅/-e"}
@@ -98,7 +98,7 @@
 {"id": "es:w:visto", "enId": "en:w:visit", "match": "false", "pos": "different", "enSense": "thăm", "note": "visto là đã thấy, đã xem; thăm (visit) là visitar.", "rule": null}
 {"id": "es:w:incluso", "enId": "en:w:include", "match": "false", "pos": "different", "enSense": "bao gồm", "note": "incluso là thậm chí, kể cả; bao gồm (include) là incluir.", "rule": null}
 {"id": "es:w:segundo", "enId": "en:w:second", "match": "same", "pos": "same", "enSense": "thứ hai; (danh từ) giây", "rule": null}
-{"id": "es:w:nueva", "enId": "en:w:news", "match": "shifted", "pos": "same", "enSense": "tin tức", "note": "nueva thường gặp là \"mới\" (giống cái); tin tức (news) là noticias.", "rule": null}
+{"id": "es:w:nueva", "enId": "en:w:new", "match": "same", "pos": "different", "enSense": "mới", "note": "nueva là dạng giống cái của nuevo: mới; tin tức (news) là noticias.", "rule": null}
 {"id": "es:w:companero", "enId": "en:w:company", "match": "false", "pos": "same", "enSense": "công ty", "note": "compañero là bạn cùng lớp, cùng làm; công ty (company) là compañía, empresa.", "rule": null}
 {"id": "es:w:marchar", "enId": "en:w:march", "match": "false", "pos": "different", "enSense": "tháng Ba", "note": "marchar là đi, chạy tốt; tháng Ba (March) là marzo.", "rule": null}
 {"id": "es:w:informacion", "enId": "en:w:information", "match": "same", "pos": "same", "enSense": "thông tin", "rule": "-ción ~ -tion"}
@@ -107,14 +107,13 @@
 {"id": "es:w:atencion", "enId": "en:w:attention", "match": "same", "pos": "same", "enSense": "sự chú ý", "rule": "-ción ~ -tion"}
 {"id": "es:w:papel", "enId": "en:w:paper", "match": "shifted", "pos": "same", "enSense": "giấy", "note": "papel là giấy, còn là vai diễn trong phim, kịch.", "rule": null}
 {"id": "es:w:decision", "enId": "en:w:decide", "match": "same", "pos": "different", "enSense": "quyết định", "note": "decisión là danh từ \"quyết định\"; động từ decide là decidir.", "rule": null}
-{"id": "es:w:justo", "enId": "en:w:just", "match": "false", "pos": "different", "enSense": "chỉ; vừa mới", "note": "justo là công bằng, vừa đúng; just nghĩa \"chỉ\" là solo.", "rule": null}
+{"id": "es:w:justo", "enId": "en:w:just", "match": "shifted", "pos": "different", "enSense": "vừa đúng, vừa mới; chỉ", "note": "justo là công bằng, vừa đúng, đúng lúc; just nghĩa \"chỉ\" là solo.", "rule": null}
 {"id": "es:w:personarse", "enId": "en:w:person", "match": "false", "pos": "different", "enSense": "người", "note": "personarse là có mặt, trình diện; người (person) là persona.", "rule": null}
 {"id": "es:w:pasado", "enId": "en:w:past", "match": "shifted", "pos": "different", "enSense": "quá (giờ); qua", "note": "pasado là đã qua, trước: el año pasado (năm ngoái); giờ quá dùng y: la una y diez.", "rule": null}
 {"id": "es:w:saltar", "enId": "en:w:salt", "match": "false", "pos": "different", "enSense": "muối", "note": "saltar là nhảy; muối (salt) là sal.", "rule": null}
 {"id": "es:w:carcel", "enId": "en:w:cancel", "match": "false", "pos": "different", "enSense": "hủy", "note": "cárcel là nhà tù; hủy (cancel) là cancelar.", "rule": null}
-{"id": "es:w:testigo", "enId": "en:w:test", "match": "false", "pos": "same", "enSense": "bài kiểm tra", "note": "testigo là nhân chứng; bài kiểm tra (test) là prueba, examen.", "rule": null}
 {"id": "es:w:pena", "enId": "en:w:pen", "match": "false", "pos": "same", "enSense": "bút mực, bút", "note": "pena là nỗi buồn hoặc hình phạt; cái bút (pen) là bolígrafo.", "rule": null}
-{"id": "es:w:resto", "enId": "en:w:rest", "match": "false", "pos": "same", "enSense": "sự nghỉ ngơi; nghỉ ngơi", "note": "resto là phần còn lại; nghỉ ngơi (rest) là descanso, descansar.", "rule": null}
+{"id": "es:w:resto", "enId": "en:w:rest", "match": "shifted", "pos": "same", "enSense": "phần còn lại; nghỉ ngơi", "note": "resto chỉ là phần còn lại (the rest); nghỉ ngơi (rest) là descanso, descansar.", "rule": null}
 {"id": "es:w:marido", "enId": "en:w:married", "match": "shifted", "pos": "different", "enSense": "đã kết hôn", "note": "marido là danh từ \"người chồng\"; đã kết hôn (married) là casado.", "rule": null}
 {"id": "es:w:juicio", "enId": "en:w:juice", "match": "false", "pos": "same", "enSense": "nước ép", "note": "juicio là phán đoán hoặc phiên tòa; nước ép (juice) là jugo, zumo.", "rule": null}
 {"id": "es:w:miembro", "enId": "en:w:member", "match": "same", "pos": "same", "enSense": "thành viên", "rule": "-ro ~ -er"}
@@ -143,16 +142,14 @@
 {"id": "es:w:diferencia", "enId": "en:w:different", "match": "same", "pos": "different", "enSense": "khác", "note": "diferencia là danh từ \"sự khác biệt\"; tính từ different là diferente.", "rule": null}
 {"id": "es:w:vista", "enId": "en:w:visit", "match": "false", "pos": "different", "enSense": "thăm", "note": "vista là thị lực hoặc quang cảnh; chuyến thăm (visit) là visita.", "rule": null}
 {"id": "es:w:sala", "enId": "en:w:sale", "match": "false", "pos": "same", "enSense": "việc bán", "note": "sala là phòng, phòng khách; việc bán (sale) là venta.", "rule": null}
-{"id": "es:w:reina", "enId": "en:w:rain", "match": "false", "pos": "different", "enSense": "mưa", "note": "reina là nữ hoàng, nghe giống rain; mưa (rain) là lluvia, llover.", "rule": null}
 {"id": "es:w:banco", "enId": "en:w:bank", "match": "shifted", "pos": "same", "enSense": "ngân hàng", "note": "banco là ngân hàng, còn là ghế dài ở công viên.", "rule": null}
 {"id": "es:w:ingles", "enId": "en:w:english", "match": "same", "pos": "same", "enSense": "tiếng Anh; thuộc nước Anh", "rule": null}
-{"id": "es:w:costa", "enId": "en:w:cost", "match": "false", "pos": "different", "enSense": "có giá; giá", "note": "costa là bờ biển; có giá (cost) là costar, chi phí là costo, coste.", "rule": null}
 {"id": "es:w:teatro", "enId": "en:w:movie-theater", "match": "shifted", "pos": "same", "enSense": "rạp chiếu phim", "note": "teatro là nhà hát; rạp chiếu phim (movie theater) là cine.", "rule": null}
 {"id": "es:w:lengua", "enId": "en:w:language", "match": "shifted", "pos": "same", "enSense": "ngôn ngữ", "note": "lengua là ngôn ngữ, còn là cái lưỡi.", "rule": null}
 {"id": "es:w:enojado", "enId": "en:w:enjoy", "match": "false", "pos": "different", "enSense": "thích, tận hưởng", "note": "enojado là tức giận; thích, tận hưởng (enjoy) là disfrutar.", "rule": null}
 {"id": "es:w:tema", "enId": "en:w:team", "match": "false", "pos": "same", "enSense": "nhóm, đội", "note": "tema là chủ đề; đội, nhóm (team) là equipo.", "rule": null}
 {"id": "es:w:tv", "enId": "en:w:tv", "match": "same", "pos": "same", "enSense": "ti vi", "rule": null}
-{"id": "es:w:partido", "enId": "en:w:party", "match": "false", "pos": "same", "enSense": "bữa tiệc", "note": "partido là trận đấu hoặc đảng chính trị; bữa tiệc (party) là fiesta.", "rule": null}
+{"id": "es:w:partido", "enId": "en:w:party", "match": "false", "pos": "same", "enSense": "bữa tiệc", "note": "partido là trận đấu; nghĩa đảng chính trị thì giống party; bữa tiệc là fiesta.", "rule": null}
 {"id": "es:w:internet", "enId": "en:w:internet", "match": "same", "pos": "same", "enSense": "mạng internet", "rule": null}
 {"id": "es:w:lago", "enId": "en:w:lake", "match": "same", "pos": "same", "enSense": "hồ", "rule": null}
 {"id": "es:w:truco", "enId": "en:w:truck", "match": "false", "pos": "same", "enSense": "xe tải", "note": "truco là mẹo, trò lừa; xe tải (truck) là camión.", "rule": null}
@@ -167,10 +164,8 @@
 {"id": "es:w:billete", "enId": "en:w:bill", "match": "false", "pos": "same", "enSense": "hóa đơn (phải trả)", "note": "billete là vé, hoặc tờ tiền giấy; hóa đơn (bill) là cuenta, factura.", "rule": null}
 {"id": "es:w:largo", "enId": "en:w:large", "match": "false", "pos": "same", "enSense": "lớn, rộng", "note": "largo là dài; lớn, rộng (large) là grande.", "rule": null}
 {"id": "es:w:campana", "enId": "en:w:company", "match": "false", "pos": "same", "enSense": "công ty", "note": "campaña là chiến dịch; công ty (company) là compañía, empresa.", "rule": null}
-{"id": "es:w:cheque", "enId": "en:w:check", "match": "false", "pos": "different", "enSense": "kiểm tra; hóa đơn (ở nhà hàng)", "note": "cheque là tấm séc; kiểm tra (check) là revisar, comprobar.", "rule": null}
+{"id": "es:w:cheque", "enId": "en:w:check", "match": "shifted", "pos": "different", "enSense": "kiểm tra; hóa đơn; tấm séc", "note": "cheque chỉ là tấm séc; kiểm tra (check) là revisar, comprobar.", "rule": null}
 {"id": "es:w:yo", "enId": "en:w:you", "match": "false", "pos": "same", "enSense": "bạn, các bạn", "note": "yo là tôi; bạn (you) là tú hoặc usted.", "rule": null}
-{"id": "es:w:tu", "enId": "en:w:two", "match": "false", "pos": "different", "enSense": "hai", "note": "tú là bạn, chỉ nghe giống two; số hai (two) là dos.", "rule": null}
-{"id": "es:w:si", "enId": "en:w:see", "match": "false", "pos": "different", "enSense": "nhìn thấy, gặp", "note": "sí là vâng, có, chỉ nghe giống see; nhìn thấy (see) là ver.", "rule": null}
 {"id": "es:w:no", "enId": "en:w:no", "match": "shifted", "pos": "different", "enSense": "không", "note": "no vừa là \"không\" để trả lời, vừa đứng trước động từ như not: no quiero.", "rule": null}
 {"id": "es:w:como", "enId": "en:w:come", "match": "false", "pos": "different", "enSense": "đến", "note": "cómo là như thế nào; đến (come) là venir.", "rule": null}
 {"id": "es:w:uno", "enId": "en:w:one", "match": "same", "pos": "same", "enSense": "một", "rule": null}

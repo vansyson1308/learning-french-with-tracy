@@ -280,10 +280,13 @@
     {
       "id": "it:w:scusi",
       "status": "link",
-      "match": "same",
+      "match": "shifted",
       "pos": "same",
       "sense": {
         "vi": "xin lỗi (khi hỏi, khi đi qua)"
+      },
+      "note": {
+        "vi": "scusi dùng với người lạ (lịch sự), cả khi hỏi nhờ lẫn khi nhận lỗi."
       },
       "enId": "en:w:excuse-me"
     },
@@ -580,19 +583,6 @@
       "enId": "en:w:address"
     },
     {
-      "id": "it:w:mai",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "của tôi"
-      },
-      "note": {
-        "vi": "mai đọc giống my nhưng nghĩa là \"không bao giờ\"; \"của tôi\" là mio, mia."
-      },
-      "enId": "en:w:my"
-    },
-    {
       "id": "it:w:zero",
       "status": "link",
       "match": "same",
@@ -624,19 +614,6 @@
         "vi": "quattro là số bốn, không phải một phần tư (quarter)."
       },
       "enId": "en:w:quarter"
-    },
-    {
-      "id": "it:w:sei",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "nói"
-      },
-      "note": {
-        "vi": "sei đọc gần giống say nhưng nghĩa là số sáu; \"nói\" là dire."
-      },
-      "enId": "en:w:say"
     },
     {
       "id": "it:w:mille",
@@ -754,19 +731,6 @@
       "enId": "en:w:difficult"
     },
     {
-      "id": "it:w:chiuso",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "chọn"
-      },
-      "note": {
-        "vi": "chiuso là đóng cửa, hay thấy trên biển ở cửa hàng, không phải chọn (choose)."
-      },
-      "enId": "en:w:choose"
-    },
-    {
       "id": "it:w:giusto",
       "status": "link",
       "match": "false",
@@ -851,7 +815,7 @@
         "vi": "việc bán; đợt giảm giá"
       },
       "note": {
-        "vi": "sale là muối; sự giảm giá là sconto."
+        "vi": "sale là muối; đợt giảm giá (sale) là saldi."
       },
       "enId": "en:w:sale"
     },
@@ -1013,7 +977,7 @@
         "vi": "bài kiểm tra"
       },
       "note": {
-        "vi": "testa là cái đầu; kỳ thi là esame."
+        "vi": "testa là cái đầu; bài kiểm tra (test) là test, verifica."
       },
       "enId": "en:w:test"
     },
@@ -1753,7 +1717,7 @@
         "vi": "gửi"
       },
       "note": {
-        "vi": "scendere nghe gần giống send nhưng là đi xuống; gửi là mandare."
+        "vi": "scendere trông gần giống send nhưng là đi xuống; gửi là mandare."
       },
       "enId": "en:w:send"
     },
@@ -1890,10 +1854,10 @@
       "match": "false",
       "pos": "different",
       "sense": {
-        "vi": "rẽ, quay"
+        "vi": "rẽ, quay; lượt"
       },
       "note": {
-        "vi": "turno là ca làm việc; rẽ là girare."
+        "vi": "turno ở đây là ca làm việc, còn là lượt (my turn); rẽ (turn) là girare."
       },
       "enId": "en:w:turn"
     },

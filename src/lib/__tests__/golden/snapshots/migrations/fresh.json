@@ -26,10 +26,11 @@
         "assessmentByTarget",
         "dailyNewWords",
         "readingAid",
-        "primerPassed"
+        "primerPassed",
+        "keepWarm"
       ]
     },
-    "persistVersion": 10
+    "persistVersion": 11
   },
   "fromVersion": 0,
   "invariants": [],
@@ -42,6 +43,7 @@
     "dailyNewWords": 5,
     "dailyXp": 0,
     "dailyXpDay": null,
+    "keepWarm": true,
     "lastActiveDay": null,
     "onboardingDone": false,
     "primerPassed": {},
@@ -66,6 +68,7 @@
       "dailyNewWords": 5,
       "dailyXp": 0,
       "dailyXpDay": null,
+      "keepWarm": true,
       "lastActiveDay": null,
       "onboardingDone": false,
       "primerPassed": {},
@@ -75,5 +78,5 @@
       "uiLanguage": "system"
     }
   },
-  "toVersion": 10
+  "toVersion": 11
 }

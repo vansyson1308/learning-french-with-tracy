@@ -7,11 +7,11 @@
  * the assets).
  */
 export const LEXICON_DB_ASSETS: Record<string, { name: string; contentHash: string; asset: number }> = {
-  "de": { name: "de-lexicon-v3-1151654113acceb4.db", contentHash: "1151654113acceb4", asset: require("../../../assets/lexicon/de-lexicon-v3-1151654113acceb4.db") },
-  "de-en": { name: "de-en-lexicon-v3-c8515df28bdf3c65.db", contentHash: "c8515df28bdf3c65", asset: require("../../../assets/lexicon/de-en-lexicon-v3-c8515df28bdf3c65.db") },
+  "de": { name: "de-lexicon-v3-e6005bd47764396d.db", contentHash: "e6005bd47764396d", asset: require("../../../assets/lexicon/de-lexicon-v3-e6005bd47764396d.db") },
+  "de-en": { name: "de-en-lexicon-v3-89e422f5d0e35462.db", contentHash: "89e422f5d0e35462", asset: require("../../../assets/lexicon/de-en-lexicon-v3-89e422f5d0e35462.db") },
   "en": { name: "en-lexicon-v3-bd5b9205e7ceace3.db", contentHash: "bd5b9205e7ceace3", asset: require("../../../assets/lexicon/en-lexicon-v3-bd5b9205e7ceace3.db") },
-  "es": { name: "es-lexicon-v3-5fde8895e73ea664.db", contentHash: "5fde8895e73ea664", asset: require("../../../assets/lexicon/es-lexicon-v3-5fde8895e73ea664.db") },
-  "es-en": { name: "es-en-lexicon-v3-331e4292c6bb6e25.db", contentHash: "331e4292c6bb6e25", asset: require("../../../assets/lexicon/es-en-lexicon-v3-331e4292c6bb6e25.db") },
+  "es": { name: "es-lexicon-v3-a971e19f3e6cb31c.db", contentHash: "a971e19f3e6cb31c", asset: require("../../../assets/lexicon/es-lexicon-v3-a971e19f3e6cb31c.db") },
+  "es-en": { name: "es-en-lexicon-v3-022d50e94512d6fd.db", contentHash: "022d50e94512d6fd", asset: require("../../../assets/lexicon/es-en-lexicon-v3-022d50e94512d6fd.db") },
   "fr": { name: "fr-lexicon-v3-4fd93ff6c545b579.db", contentHash: "4fd93ff6c545b579", asset: require("../../../assets/lexicon/fr-lexicon-v3-4fd93ff6c545b579.db") },
   "fr-vi": { name: "fr-vi-lexicon-v3-677e62c810756413.db", contentHash: "677e62c810756413", asset: require("../../../assets/lexicon/fr-vi-lexicon-v3-677e62c810756413.db") },
   "it": { name: "it-lexicon-v3-039b57df3447c90f.db", contentHash: "039b57df3447c90f", asset: require("../../../assets/lexicon/it-lexicon-v3-039b57df3447c90f.db") },

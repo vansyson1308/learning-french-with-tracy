@@ -686,7 +686,7 @@
       "match": "same",
       "pos": "same",
       "sense": {
-        "vi": "di chuyển; chuyển (nhà)"
+        "vi": "di chuyển"
       },
       "note": {
         "vi": "mover là làm di chuyển; chuyển nhà là mudarse."
@@ -824,13 +824,13 @@
     {
       "id": "es:w:formar",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "mẫu đơn, biểu mẫu"
+        "vi": "mẫu đơn; (động từ) tạo thành"
       },
       "note": {
-        "vi": "formar là tạo thành, đào tạo; mẫu đơn (form) là formulario."
+        "vi": "formar là tạo thành (to form), đào tạo; mẫu đơn (a form) là formulario."
       },
       "enId": "en:w:form"
     },
@@ -886,10 +886,10 @@
       "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "tiết kiệm; lưu"
+        "vi": "cứu; tiết kiệm; lưu"
       },
       "note": {
-        "vi": "salvar là cứu; tiết kiệm tiền là ahorrar, lưu tệp là guardar."
+        "vi": "salvar là cứu như save a life; tiết kiệm tiền là ahorrar, lưu tệp là guardar."
       },
       "enId": "en:w:save"
     },
@@ -916,13 +916,13 @@
     {
       "id": "es:w:forma",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "mẫu đơn, biểu mẫu"
+        "vi": "mẫu đơn; hình dạng, hình thức"
       },
       "note": {
-        "vi": "forma là hình dạng, cách; mẫu đơn (form) là formulario."
+        "vi": "forma là hình dạng, cách làm; mẫu đơn (form) là formulario."
       },
       "enId": "en:w:form"
     },
@@ -932,7 +932,7 @@
       "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "gọi món, đặt hàng; (danh từ) đơn hàng"
+        "vi": "mệnh lệnh; thứ tự; gọi món"
       },
       "note": {
         "vi": "orden là mệnh lệnh hoặc thứ tự; gọi món (order) là pedir."
@@ -1120,15 +1120,15 @@
     {
       "id": "es:w:nueva",
       "status": "link",
-      "match": "shifted",
-      "pos": "same",
+      "match": "same",
+      "pos": "different",
       "sense": {
-        "vi": "tin tức"
+        "vi": "mới"
       },
       "note": {
-        "vi": "nueva thường gặp là \"mới\" (giống cái); tin tức (news) là noticias."
+        "vi": "nueva là dạng giống cái của nuevo: mới; tin tức (news) là noticias."
       },
-      "enId": "en:w:news"
+      "enId": "en:w:new"
     },
     {
       "id": "es:w:companero",
@@ -1228,13 +1228,13 @@
     {
       "id": "es:w:justo",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "chỉ; vừa mới"
+        "vi": "vừa đúng, vừa mới; chỉ"
       },
       "note": {
-        "vi": "justo là công bằng, vừa đúng; just nghĩa \"chỉ\" là solo."
+        "vi": "justo là công bằng, vừa đúng, đúng lúc; just nghĩa \"chỉ\" là solo."
       },
       "enId": "en:w:just"
     },
@@ -1291,19 +1291,6 @@
       "enId": "en:w:cancel"
     },
     {
-      "id": "es:w:testigo",
-      "status": "link",
-      "match": "false",
-      "pos": "same",
-      "sense": {
-        "vi": "bài kiểm tra"
-      },
-      "note": {
-        "vi": "testigo là nhân chứng; bài kiểm tra (test) là prueba, examen."
-      },
-      "enId": "en:w:test"
-    },
-    {
       "id": "es:w:pena",
       "status": "link",
       "match": "false",
@@ -1319,13 +1306,13 @@
     {
       "id": "es:w:resto",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "sự nghỉ ngơi; nghỉ ngơi"
+        "vi": "phần còn lại; nghỉ ngơi"
       },
       "note": {
-        "vi": "resto là phần còn lại; nghỉ ngơi (rest) là descanso, descansar."
+        "vi": "resto chỉ là phần còn lại (the rest); nghỉ ngơi (rest) là descanso, descansar."
       },
       "enId": "en:w:rest"
     },
@@ -1661,19 +1648,6 @@
       "enId": "en:w:sale"
     },
     {
-      "id": "es:w:reina",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "mưa"
-      },
-      "note": {
-        "vi": "reina là nữ hoàng, nghe giống rain; mưa (rain) là lluvia, llover."
-      },
-      "enId": "en:w:rain"
-    },
-    {
       "id": "es:w:banco",
       "status": "link",
       "match": "shifted",
@@ -1695,19 +1669,6 @@
         "vi": "tiếng Anh; thuộc nước Anh"
       },
       "enId": "en:w:english"
-    },
-    {
-      "id": "es:w:costa",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "có giá; giá"
-      },
-      "note": {
-        "vi": "costa là bờ biển; có giá (cost) là costar, chi phí là costo, coste."
-      },
-      "enId": "en:w:cost"
     },
     {
       "id": "es:w:teatro",
@@ -1780,7 +1741,7 @@
         "vi": "bữa tiệc"
       },
       "note": {
-        "vi": "partido là trận đấu hoặc đảng chính trị; bữa tiệc (party) là fiesta."
+        "vi": "partido là trận đấu; nghĩa đảng chính trị thì giống party; bữa tiệc là fiesta."
       },
       "enId": "en:w:party"
     },
@@ -1957,13 +1918,13 @@
     {
       "id": "es:w:cheque",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "kiểm tra; hóa đơn (ở nhà hàng)"
+        "vi": "kiểm tra; hóa đơn; tấm séc"
       },
       "note": {
-        "vi": "cheque là tấm séc; kiểm tra (check) là revisar, comprobar."
+        "vi": "cheque chỉ là tấm séc; kiểm tra (check) là revisar, comprobar."
       },
       "enId": "en:w:check"
     },
@@ -1979,32 +1940,6 @@
         "vi": "yo là tôi; bạn (you) là tú hoặc usted."
       },
       "enId": "en:w:you"
-    },
-    {
-      "id": "es:w:tu",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "hai"
-      },
-      "note": {
-        "vi": "tú là bạn, chỉ nghe giống two; số hai (two) là dos."
-      },
-      "enId": "en:w:two"
-    },
-    {
-      "id": "es:w:si",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "nhìn thấy, gặp"
-      },
-      "note": {
-        "vi": "sí là vâng, có, chỉ nghe giống see; nhìn thấy (see) là ver."
-      },
-      "enId": "en:w:see"
     },
     {
       "id": "es:w:no",

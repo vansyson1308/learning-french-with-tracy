@@ -33,7 +33,7 @@
 {"id": "zh:w:tamen-they", "word": "她们", "chars": "她们", "reading": "tha môn", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:zanmen", "word": "咱们", "chars": "咱们", "reading": null, "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:dajia", "word": "大家", "chars": "大家", "reading": "đại gia", "status": "link", "match": "false", "pos": "different", "viWord": "đại gia", "viSense": "người rất giàu", "note": "大家 là mọi người, không phải người giàu có."}
-{"id": "zh:w:ziji", "word": "自己", "chars": "自己", "reading": "tự kỷ", "status": "link", "match": "false", "pos": "different", "viWord": "tự kỷ", "viSense": "rối loạn phát triển, ngại giao tiếp", "note": "自己 là tự mình, bản thân; không liên quan đến bệnh tự kỷ."}
+{"id": "zh:w:ziji", "word": "自己", "chars": "自己", "reading": "tự kỷ", "status": "link", "match": "false", "pos": "different", "viWord": "tự kỷ", "viSense": "rối loạn phát triển, khó giao tiếp", "note": "自己 là tự mình, bản thân; không liên quan đến bệnh tự kỷ."}
 {"id": "zh:w:bieren", "word": "别人", "chars": "别人", "reading": "biệt nhân", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:zhege", "word": "这个", "chars": "这个", "reading": "giá cá", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:nage", "word": "那个", "chars": "那个", "reading": "na cá", "status": "none", "why": "no Vietnamese word"}
@@ -63,7 +63,7 @@
 {"id": "zh:w:nvpengyou", "word": "女朋友", "chars": "女朋友", "reading": "nữ bằng hữu", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:tongxue", "word": "同学", "chars": "同学", "reading": "đồng học", "status": "link", "match": "same", "pos": "same", "viWord": "đồng học", "viSense": "bạn học cùng trường, cùng lớp"}
 {"id": "zh:w:tongshi", "word": "同事", "chars": "同事", "reading": "đồng sự", "status": "link", "match": "same", "pos": "same", "viWord": "đồng sự", "viSense": "người cùng làm việc"}
-{"id": "zh:w:xiansheng", "word": "先生", "chars": "先生", "reading": "tiên sinh", "status": "link", "match": "false", "pos": "same", "viWord": "tiên sinh", "viSense": "thầy, người học cao thời xưa", "note": "先生 đi sau họ là ông, anh (王先生); cũng có khi là chồng. Không phải thầy đồ."}
+{"id": "zh:w:xiansheng", "word": "先生", "chars": "先生", "reading": "tiên sinh", "status": "link", "match": "shifted", "pos": "same", "viWord": "tiên sinh", "viSense": "lối gọi cũ, kính trọng: ông, ngài, thầy", "note": "先生 đi sau họ là ông, anh, dùng hằng ngày (王先生); cũng có khi là chồng. Tiên sinh nghe cổ hơn."}
 {"id": "zh:w:xiaojie", "word": "小姐", "chars": "小姐", "reading": "tiểu thư", "status": "link", "match": "shifted", "pos": "same", "viWord": "tiểu thư", "viSense": "con gái nhà giàu sang", "note": "小姐 đi sau họ chỉ là cô, như cô Lý; không có ý con nhà giàu."}
 {"id": "zh:w:mingzi", "word": "名字", "chars": "名字", "reading": "danh tự", "status": "none", "why": "archaic: the living word danh từ is another compound"}
 {"id": "zh:w:guojia", "word": "国家", "chars": "国家", "reading": "quốc gia", "status": "link", "match": "same", "pos": "same", "viWord": "quốc gia", "viSense": "đất nước, nhà nước"}
@@ -71,14 +71,14 @@
 {"id": "zh:w:yuenan", "word": "越南", "chars": "越南", "reading": "việt nam", "status": "link", "match": "same", "pos": "same", "viWord": "Việt Nam", "viSense": "tên nước Việt Nam"}
 {"id": "zh:w:zhongguoren", "word": "中国人", "chars": "中国人", "reading": "trung quốc nhân", "status": "none", "why": "no Vietnamese word: only Trung Quốc is alive; Vietnamese says người Trung Quốc"}
 {"id": "zh:w:yuenanren", "word": "越南人", "chars": "越南人", "reading": "việt nam nhân", "status": "none", "why": "no Vietnamese word: only Việt Nam is alive; Vietnamese says người Việt Nam"}
-{"id": "zh:w:waiguoren", "word": "外国人", "chars": "外国人", "reading": "ngoại quốc nhân", "status": "none", "why": "no Vietnamese word: only ngoại quốc is alive; Vietnamese says người ngoại quốc"}
+{"id": "zh:w:waiguoren", "word": "外国人", "chars": "外国人", "reading": "ngoại quốc nhân", "status": "link", "viWord": "ngoại quốc", "match": "shifted", "viSense": "nước ngoài", "note": "外国人 là người ngoại quốc; riêng \"ngoại quốc\" là 外国.", "pos": "same"}
 {"id": "zh:w:waiguo", "word": "外国", "chars": "外国", "reading": "ngoại quốc", "status": "link", "match": "same", "pos": "same", "viWord": "ngoại quốc", "viSense": "nước ngoài"}
 {"id": "zh:w:hanyu", "word": "汉语", "chars": "汉语", "reading": "hán ngữ", "status": "link", "match": "same", "pos": "same", "viWord": "Hán ngữ", "viSense": "tiếng Hán, tiếng Trung"}
 {"id": "zh:w:zhongwen", "word": "中文", "chars": "中文", "reading": "trung văn", "status": "link", "match": "same", "pos": "same", "viWord": "Trung văn", "viSense": "tiếng Trung, chữ Trung"}
 {"id": "zh:w:yuenanyu", "word": "越南语", "chars": "越南语", "reading": "việt nam ngữ", "status": "none", "why": "no Vietnamese word: Vietnamese says Việt ngữ or tiếng Việt"}
 {"id": "zh:w:laoshi", "word": "老师", "chars": "老师", "reading": "lão sư", "status": "none", "why": "no Vietnamese word: known only from translated novels and dramas"}
 {"id": "zh:w:xuesheng", "word": "学生", "chars": "学生", "reading": "học sinh", "status": "link", "match": "shifted", "pos": "same", "viWord": "học sinh", "viSense": "người học ở trường phổ thông", "note": "学生 rộng hơn: gồm cả học sinh phổ thông lẫn sinh viên đại học."}
-{"id": "zh:w:daxuesheng", "word": "大学生", "chars": "大学生", "reading": "đại học sinh", "status": "none", "why": "no Vietnamese word: đại học and học sinh are alive only as separate words"}
+{"id": "zh:w:daxuesheng", "word": "大学生", "chars": "大学生", "reading": "đại học sinh", "status": "link", "viWord": "đại học", "match": "shifted", "viSense": "bậc học sau trung học phổ thông", "note": "大学生 là sinh viên: 大学 là đại học, 生 là người học như trong 学生.", "pos": "same"}
 {"id": "zh:w:yisheng", "word": "医生", "chars": "医生", "reading": "y sinh", "status": "none", "why": "archaic: today y sinh is only short for biomedical (kỹ thuật y sinh)"}
 {"id": "zh:w:gongren", "word": "工人", "chars": "工人", "reading": "công nhân", "status": "link", "match": "same", "pos": "same", "viWord": "công nhân", "viSense": "người lao động ở nhà máy"}
 {"id": "zh:w:siji", "word": "司机", "chars": "司机", "reading": "tư cơ", "status": "none", "why": "no Vietnamese word"}
@@ -118,7 +118,7 @@
 {"id": "zh:w:mifan", "word": "米饭", "chars": "米饭", "reading": "mễ phạn", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:miantiao", "word": "面条", "chars": "面条", "reading": "miến điều", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:mianbao", "word": "面包", "chars": "面包", "reading": "miến bao", "status": "none", "why": "no Vietnamese word"}
-{"id": "zh:w:baozi", "word": "包子", "chars": "包子", "reading": "bao tử", "status": "link", "match": "false", "pos": "same", "viWord": "bao tử", "viSense": "dạ dày (cách nói miền Nam)", "note": "包子 là bánh bao, không phải dạ dày."}
+{"id": "zh:w:baozi", "word": "包子", "chars": "包子", "reading": "bao tử", "status": "none", "why": "origin of bao tử not confirmed"}
 {"id": "zh:w:jiaozi", "word": "饺子", "chars": "饺子", "reading": "giảo tử", "status": "none", "why": "no Vietnamese word: sủi cảo comes from another compound, 水饺"}
 {"id": "zh:w:jidan", "word": "鸡蛋", "chars": "鸡蛋", "reading": "kê đản", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:shuiguo", "word": "水果", "chars": "水果", "reading": "thuỷ quả", "status": "none", "why": "no Vietnamese word"}
@@ -232,13 +232,13 @@
 {"id": "zh:w:zuobian", "word": "左边", "chars": "左边", "reading": "tả biên", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:youbian", "word": "右边", "chars": "右边", "reading": "hữu biên", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:pangbian", "word": "旁边", "chars": "旁边", "reading": "bàng biên", "status": "none", "why": "no Vietnamese word"}
-{"id": "zh:w:zhongjian", "word": "中间", "chars": "中间", "reading": "trung gian", "status": "link", "match": "false", "pos": "same", "viWord": "trung gian", "viSense": "người hoặc khâu đứng giữa hai bên", "note": "中间 là vị trí ở giữa, không phải người trung gian."}
+{"id": "zh:w:zhongjian", "word": "中间", "chars": "中间", "reading": "trung gian", "status": "link", "match": "shifted", "pos": "same", "viWord": "trung gian", "viSense": "ở khoảng giữa hai bên; người đứng giữa", "note": "中间 là vị trí ở giữa, như giữa hai cái ghế; trung gian hay nói về khâu hoặc người đứng giữa hai bên."}
 {"id": "zh:w:duimian", "word": "对面", "chars": "对面", "reading": "đối diện", "status": "link", "match": "same", "pos": "different", "viWord": "đối diện", "viSense": "quay mặt vào nhau, ở trước mặt", "note": "对面 là danh từ chỉ nơi chốn: 在公司对面 là ở phía đối diện công ty."}
 {"id": "zh:w:qiche", "word": "汽车", "chars": "汽车", "reading": "khí xa", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:chuzuche", "word": "出租车", "chars": "出租车", "reading": "xuất tô xa", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:gongjiaoche", "word": "公交车", "chars": "公交车", "reading": "công giao xa", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:ditie", "word": "地铁", "chars": "地铁", "reading": "địa thiết", "status": "none", "why": "no Vietnamese word"}
-{"id": "zh:w:huoche", "word": "火车", "chars": "火车", "reading": "hoả xa", "status": "none", "why": "archaic: only older people know it"}
+{"id": "zh:w:huoche", "word": "火车", "chars": "火车", "reading": "hoả xa", "status": "link", "viWord": "hoả xa", "match": "same", "pos": "same", "viSense": "tàu hoả (cách nói cũ)"}
 {"id": "zh:w:feiji", "word": "飞机", "chars": "飞机", "reading": "phi cơ", "status": "link", "match": "same", "pos": "same", "viWord": "phi cơ", "viSense": "máy bay (văn viết)"}
 {"id": "zh:w:zixingche", "word": "自行车", "chars": "自行车", "reading": "tự hành xa", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:huzhao", "word": "护照", "chars": "护照", "reading": "hộ chiếu", "status": "link", "match": "same", "pos": "same", "viWord": "hộ chiếu", "viSense": "giấy tờ để ra nước ngoài"}
@@ -254,7 +254,7 @@
 {"id": "zh:w:juede", "word": "觉得", "chars": "觉得", "reading": "giác đắc", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:xihuan", "word": "喜欢", "chars": "喜欢", "reading": "hỉ hoan", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:xuexi", "word": "学习", "chars": "学习", "reading": "học tập", "status": "link", "match": "same", "pos": "same", "viWord": "học tập", "viSense": "học và rèn luyện"}
-{"id": "zh:w:gongzuo", "word": "工作", "chars": "工作", "reading": "công tác", "status": "link", "match": "shifted", "pos": "same", "viWord": "công tác", "viSense": "việc được giao; đi làm việc xa", "note": "工作 là làm việc, việc làm hằng ngày; không phải đi công tác."}
+{"id": "zh:w:gongzuo", "word": "工作", "chars": "工作", "reading": "công tác", "status": "link", "match": "shifted", "pos": "same", "viWord": "công tác", "viSense": "làm việc ở cơ quan; đi việc xa", "note": "工作 là làm việc, việc làm nói chung; tiếng Việt hay dùng công tác cho việc cơ quan, đi công tác."}
 {"id": "zh:w:dadianhua", "word": "打电话", "chars": "打电话", "reading": "đả điện thoại", "status": "none", "why": "no Vietnamese word: only điện thoại is alive"}
 {"id": "zh:w:shangban", "word": "上班", "chars": "上班", "reading": "thượng ban", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:xiaban", "word": "下班", "chars": "下班", "reading": "hạ ban", "status": "none", "why": "no Vietnamese word"}
@@ -278,7 +278,7 @@
 {"id": "zh:w:shengbing", "word": "生病", "chars": "生病", "reading": "sinh bệnh", "status": "link", "match": "same", "pos": "same", "viWord": "sinh bệnh", "viSense": "mắc bệnh, đổ bệnh"}
 {"id": "zh:w:kanbing", "word": "看病", "chars": "看病", "reading": "khán bệnh", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:qingjia", "word": "请假", "chars": "请假", "reading": "thỉnh giá", "status": "none", "why": "no Vietnamese word"}
-{"id": "zh:w:keyi", "word": "可以", "chars": "可以", "reading": "khả dĩ", "status": "link", "match": "shifted", "pos": "different", "viWord": "khả dĩ", "viSense": "tạm chấp nhận được", "note": "可以 là có thể, được phép, đứng trước động từ; khả dĩ là tạm chấp nhận được."}
+{"id": "zh:w:keyi", "word": "可以", "chars": "可以", "reading": "khả dĩ", "status": "link", "match": "shifted", "pos": "different", "viWord": "khả dĩ", "viSense": "có thể; tạm chấp nhận được", "note": "可以 là có thể, được phép, dùng hằng ngày; khả dĩ là văn viết, hay chỉ mức tạm chấp nhận được."}
 {"id": "zh:w:yinggai", "word": "应该", "chars": "应该", "reading": "ưng cai", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:xuyao", "word": "需要", "chars": "需要", "reading": "nhu yếu", "status": "link", "match": "shifted", "pos": "different", "viWord": "nhu yếu phẩm", "viSense": "đồ cần thiết hằng ngày", "note": "需要 là động từ cần; tiếng Việt chỉ còn gặp nhu yếu trong nhu yếu phẩm."}
 {"id": "zh:w:xiwang", "word": "希望", "chars": "希望", "reading": "hy vọng", "status": "link", "match": "same", "pos": "same", "viWord": "hy vọng", "viSense": "mong điều tốt sẽ đến"}
@@ -316,7 +316,7 @@
 {"id": "zh:w:wenti", "word": "问题", "chars": "问题", "reading": "vấn đề", "status": "link", "match": "shifted", "pos": "same", "viWord": "vấn đề", "viSense": "điều cần giải quyết", "note": "问题 vừa là vấn đề, vừa là câu hỏi: 有问题请问我."}
 {"id": "zh:w:shiqing", "word": "事情", "chars": "事情", "reading": "sự tình", "status": "link", "match": "shifted", "pos": "same", "viWord": "sự tình", "viSense": "đầu đuôi một chuyện", "note": "事情 là việc, công việc thường ngày; sự tình là đầu đuôi một chuyện."}
 {"id": "zh:w:shoutao", "word": "手套", "chars": "手套", "reading": "thủ sáo", "status": "none", "why": "no Vietnamese word"}
-{"id": "zh:w:anquanmao", "word": "安全帽", "chars": "安全帽", "reading": "an toàn mạo", "status": "none", "why": "no Vietnamese word: only an toàn is alive"}
+{"id": "zh:w:anquanmao", "word": "安全帽", "chars": "安全帽", "reading": "an toàn mạo", "status": "link", "match": "shifted", "pos": "same", "viWord": "an toàn", "viSense": "không có nguy hiểm", "note": "安全 là an toàn, 帽 là mũ: 安全帽 là mũ bảo hộ."}
 {"id": "zh:w:xiaoxin", "word": "小心", "chars": "小心", "reading": "tiểu tâm", "status": "none", "why": "archaic"}
 {"id": "zh:w:zhuyi", "word": "注意", "chars": "注意", "reading": "chú ý", "status": "link", "match": "same", "pos": "same", "viWord": "chú ý", "viSense": "để tâm vào, cẩn thận"}
 {"id": "zh:w:jiaban", "word": "加班", "chars": "加班", "reading": "gia ban", "status": "none", "why": "no Vietnamese word"}
@@ -432,9 +432,9 @@
 {"id": "zh:w:zhuyuan", "word": "住院", "chars": "住院", "reading": "trú viện", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:anjing", "word": "安静", "chars": "安静", "reading": "an tĩnh", "status": "link", "match": "same", "pos": "same", "viWord": "yên tĩnh", "viSense": "không có tiếng ồn"}
 {"id": "zh:w:reqing", "word": "热情", "chars": "热情", "reading": "nhiệt tình", "status": "link", "match": "same", "pos": "same", "viWord": "nhiệt tình", "viSense": "sốt sắng, cởi mở với người khác"}
-{"id": "zh:w:zuoye", "word": "作业", "chars": "作业", "reading": "tác nghiệp", "status": "link", "match": "false", "pos": "different", "viWord": "tác nghiệp", "viSense": "làm việc chuyên môn tại chỗ", "note": "作业 ở trường là bài tập về nhà; tác nghiệp là đi làm việc chuyên môn."}
+{"id": "zh:w:zuoye", "word": "作业", "chars": "作业", "reading": "tác nghiệp", "status": "link", "match": "shifted", "pos": "different", "viWord": "tác nghiệp", "viSense": "làm việc chuyên môn tại chỗ", "note": "作业 ở trường là bài tập về nhà; ở nhà máy, 作业 là thao tác, công việc, gần với tác nghiệp."}
 {"id": "zh:w:lianxi", "word": "练习", "chars": "练习", "reading": "luyện tập", "status": "link", "match": "same", "pos": "same", "viWord": "luyện tập", "viSense": "làm nhiều lần cho giỏi"}
-{"id": "zh:w:putonghua", "word": "普通话", "chars": "普通话", "reading": "phổ thông thoại", "status": "none", "why": "no Vietnamese word: only phổ thông is alive; Vietnamese says tiếng phổ thông"}
+{"id": "zh:w:putonghua", "word": "普通话", "chars": "普通话", "reading": "phổ thông thoại", "status": "link", "viWord": "phổ thông", "match": "shifted", "viSense": "bình thường, dành cho mọi người", "note": "普通话 là tiếng phổ thông: 普通 là phổ thông, 话 là tiếng nói.", "pos": "same"}
 {"id": "zh:w:juzi", "word": "句子", "chars": "句子", "reading": "cú tử", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:yinhangka", "word": "银行卡", "chars": "银行卡", "reading": null, "status": "none", "why": "mixed: ngân hàng plus a borrowed word for card"}
 {"id": "zh:w:dagong", "word": "打工", "chars": "打工", "reading": "đả công", "status": "none", "why": "no Vietnamese word"}
@@ -461,7 +461,7 @@
 {"id": "zh:w:miehuoqi", "word": "灭火器", "chars": "灭火器", "reading": "diệt hoả khí", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:dianti", "word": "电梯", "chars": "电梯", "reading": "điện thê", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:louti", "word": "楼梯", "chars": "楼梯", "reading": "lâu thê", "status": "none", "why": "no Vietnamese word"}
-{"id": "zh:w:chukou", "word": "出口", "chars": "出口", "reading": "xuất khẩu", "status": "link", "match": "false", "pos": "different", "viWord": "xuất khẩu", "viSense": "bán hàng ra nước ngoài", "note": "出口 trên biển báo là lối ra, không phải bán hàng ra nước ngoài."}
+{"id": "zh:w:chukou", "word": "出口", "chars": "出口", "reading": "xuất khẩu", "status": "link", "match": "shifted", "pos": "different", "viWord": "xuất khẩu", "viSense": "bán hàng ra nước ngoài", "note": "出口 trên biển báo là lối ra; khi nói về hàng hoá, 出口 đúng là xuất khẩu."}
 {"id": "zh:w:rukou", "word": "入口", "chars": "入口", "reading": "nhập khẩu", "status": "link", "match": "false", "pos": "different", "viWord": "nhập khẩu", "viSense": "mua hàng từ nước ngoài về", "note": "入口 trên biển báo là lối vào, không phải mua hàng về."}
 {"id": "zh:w:kouzhao", "word": "口罩", "chars": "口罩", "reading": "khẩu tráo", "status": "none", "why": "no Vietnamese word: Vietnamese uses another compound, khẩu trang"}
 {"id": "zh:w:gongzuofu", "word": "工作服", "chars": "工作服", "reading": "công tác phục", "status": "none", "why": "no Vietnamese word"}
@@ -544,7 +544,7 @@
 {"id": "zh:w:ganxie", "word": "感谢", "chars": "感谢", "reading": "cảm tạ", "status": "link", "match": "same", "pos": "same", "viWord": "cảm tạ", "viSense": "cảm ơn (trang trọng)"}
 {"id": "zh:w:jiaqi", "word": "假期", "chars": "假期", "reading": "giá kỳ", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:zenmeban", "word": "怎么办", "chars": "怎么办", "reading": "chẩm ma biện", "status": "none", "why": "no Vietnamese word"}
-{"id": "zh:w:tongzhi", "word": "通知", "chars": "通知", "reading": "thông tri", "status": "none", "why": "archaic: survives only as the name of an official paper"}
+{"id": "zh:w:tongzhi", "word": "通知", "chars": "通知", "reading": "thông tri", "status": "link", "viWord": "thông tri", "match": "shifted", "pos": "different", "viSense": "văn bản cấp trên báo cho cấp dưới", "note": "通知 là thông báo nói chung, báo cho ai biết; thông tri là tên một loại văn bản của cơ quan."}
 {"id": "zh:w:biru", "word": "比如", "chars": "比如", "reading": "tỉ như", "status": "link", "match": "same", "pos": "same", "viWord": "tỉ như", "viSense": "ví dụ như"}
 {"id": "zh:w:kaixin", "word": "开心", "chars": "开心", "reading": "khai tâm", "status": "none", "why": "archaic"}
 {"id": "zh:w:shoudao", "word": "收到", "chars": "收到", "reading": "thu đáo", "status": "none", "why": "no Vietnamese word"}
@@ -552,7 +552,7 @@
 {"id": "zh:w:xiangfa", "word": "想法", "chars": "想法", "reading": "tưởng pháp", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:buxing", "word": "不行", "chars": "不行", "reading": "bất hành", "status": "none", "why": "no Vietnamese word"}
 {"id": "zh:w:daochu", "word": "到处", "chars": "到处", "reading": "đáo xứ", "status": "none", "why": "no Vietnamese word"}
-{"id": "zh:w:manyi", "word": "满意", "chars": "满意", "reading": "mãn ý", "status": "link", "match": "same", "pos": "same", "viWord": "mãn ý", "viSense": "vừa ý, hài lòng"}
+{"id": "zh:w:manyi", "word": "满意", "chars": "满意", "reading": "mãn ý", "status": "link", "match": "same", "pos": "same", "viWord": "mãn ý", "viSense": "vừa ý, hài lòng (ít dùng)"}
 {"id": "zh:w:xinqing", "word": "心情", "chars": "心情", "reading": "tâm tình", "status": "link", "match": "shifted", "pos": "different", "viWord": "tâm tình", "viSense": "thổ lộ chuyện trong lòng", "note": "心情 là tâm trạng vui hay buồn; tâm tình thường là thổ lộ chuyện trong lòng."}
 {"id": "zh:w:daying", "word": "答应", "chars": "答应", "reading": "đáp ứng", "status": "link", "match": "false", "pos": "same", "viWord": "đáp ứng", "viSense": "làm đúng điều được đòi hỏi", "note": "答应 là nhận lời, đồng ý; chưa nói là đã làm được điều người ta đòi hỏi."}
 {"id": "zh:w:weidao", "word": "味道", "chars": "味道", "reading": "vị đạo", "status": "none", "why": "no Vietnamese word"}

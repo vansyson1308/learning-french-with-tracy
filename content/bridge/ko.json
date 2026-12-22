@@ -1059,16 +1059,8 @@
       "id": "ko:w:siksa",
       "chars": "食事",
       "reading": "thực sự",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "đúng là thật, quả thật"
-      },
-      "note": {
-        "vi": "식사 là bữa ăn; không liên quan đến \"thực sự\"."
-      },
-      "word": "thực sự"
+      "status": "none",
+      "why": "no Vietnamese word: the living thực sự (really) is another compound, 實事"
     },
     {
       "id": "ko:w:menyu",
@@ -1452,7 +1444,7 @@
       "chars": "時間",
       "reading": "thời gian",
       "status": "link",
-      "match": "shifted",
+      "match": "same",
       "pos": "same",
       "sense": {
         "vi": "khoảng dài của giờ, ngày, tháng"
@@ -1640,8 +1632,16 @@
       "id": "ko:w:hwajangsil",
       "chars": "化粧室",
       "reading": "hoá trang thất",
-      "status": "none",
-      "why": "no Vietnamese word (only the part 化粧, hoá trang, is living and it misleads)"
+      "status": "link",
+      "match": "false",
+      "pos": "different",
+      "sense": {
+        "vi": "trang điểm, cải trang để diễn"
+      },
+      "note": {
+        "vi": "화장실 là nhà vệ sinh; 화장 là trang điểm, gần với hoá trang, nhưng cả từ không nói về trang điểm."
+      },
+      "word": "hoá trang"
     },
     {
       "id": "ko:w:bueok",
@@ -1894,8 +1894,13 @@
       "id": "ko:w:jido",
       "chars": "地圖",
       "reading": "địa đồ",
-      "status": "none",
-      "why": "archaic (today Vietnamese says bản đồ)"
+      "status": "link",
+      "match": "same",
+      "pos": "same",
+      "sense": {
+        "vi": "bản đồ (cách nói cũ)"
+      },
+      "word": "địa đồ"
     },
     {
       "id": "ko:w:yeogwon",
@@ -2634,13 +2639,13 @@
       "chars": "必要",
       "reading": "tất yếu",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "chắc chắn phải xảy ra"
+        "vi": "chắc chắn phải xảy ra; không thể thiếu"
       },
       "note": {
-        "vi": "필요하다 là cần, cần có; không phải \"chắc chắn sẽ xảy ra\"."
+        "vi": "필요하다 là cần, cần có, dùng hằng ngày; tất yếu nay thường nói điều chắc chắn phải xảy ra."
       },
       "word": "tất yếu"
     },
@@ -2834,15 +2839,31 @@
       "id": "ko:w:anjeonmo",
       "chars": "安全帽",
       "reading": "an toàn mạo",
-      "status": "none",
-      "why": "no Vietnamese word (only the part 安全, an toàn, is living)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "không có nguy hiểm"
+      },
+      "note": {
+        "vi": "안전 là an toàn, 모 là mũ: 안전모 là mũ bảo hộ."
+      },
+      "word": "an toàn"
     },
     {
       "id": "ko:w:anjeonhwa",
       "chars": "安全靴",
       "reading": "an toàn ngoa",
-      "status": "none",
-      "why": "no Vietnamese word (only the part 安全, an toàn, is living)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "không có nguy hiểm"
+      },
+      "note": {
+        "vi": "안전 là an toàn, 화 là giày: 안전화 là giày bảo hộ."
+      },
+      "word": "an toàn"
     },
     {
       "id": "ko:w:janggap",
@@ -2923,10 +2944,10 @@
       "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "đưa ra và đưa vào hàng, tiền"
+        "vi": "đưa ra đưa vào; ra vào một nước"
       },
       "note": {
-        "vi": "출입 là việc người ra vào một nơi; xuất nhập chủ yếu nói về hàng hoá, tiền bạc."
+        "vi": "출입 là việc người ra vào một nơi bất kỳ; xuất nhập hay gặp trong \"xuất nhập khẩu\", \"xuất nhập cảnh\"."
       },
       "word": "xuất nhập"
     },
@@ -2934,8 +2955,16 @@
       "id": "ko:w:bisanggu",
       "chars": "非常口",
       "reading": "phi thường khẩu",
-      "status": "none",
-      "why": "no Vietnamese word (the part 非常 means emergency here, not phi thường)"
+      "status": "link",
+      "match": "false",
+      "pos": "different",
+      "sense": {
+        "vi": "khác thường, xuất chúng"
+      },
+      "note": {
+        "vi": "비상구 là lối thoát hiểm; 비상 là tình huống khẩn cấp, không phải phi thường."
+      },
+      "word": "phi thường"
     },
     {
       "id": "ko:w:sohwagi",
@@ -3561,13 +3590,13 @@
       "chars": "文字",
       "reading": "văn tự",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "sense": {
         "vi": "chữ viết; giấy tờ mua bán thời xưa"
       },
       "note": {
-        "vi": "문자 ở đây là tin nhắn điện thoại; không phải giấy tờ."
+        "vi": "문자 vốn là chữ viết, như văn tự; trong đời thường 문자 là tin nhắn điện thoại."
       },
       "word": "văn tự"
     },
@@ -3657,10 +3686,13 @@
       "chars": "問題",
       "reading": "vấn đề",
       "status": "link",
-      "match": "same",
+      "match": "shifted",
       "pos": "same",
       "sense": {
         "vi": "điều cần xem xét, giải quyết"
+      },
+      "note": {
+        "vi": "문제 vừa là vấn đề, vừa là câu hỏi, bài tập trong đề thi."
       },
       "word": "vấn đề"
     },
@@ -3748,8 +3780,16 @@
       "id": "ko:w:baekhwajeom",
       "chars": "百貨店",
       "reading": "bách hoá điếm",
-      "status": "none",
-      "why": "no Vietnamese word (only the part 百貨, bách hoá, is living)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "hàng tiêu dùng đủ loại"
+      },
+      "note": {
+        "vi": "백화 là bách hoá, 점 là cửa hàng: 백화점 là trung tâm thương mại nhiều quầy hàng."
+      },
+      "word": "bách hoá"
     },
     {
       "id": "ko:w:daehakgyo",
@@ -3786,7 +3826,7 @@
       "match": "false",
       "pos": "same",
       "sense": {
-        "vi": "trường nghề sau trung học phổ thông"
+        "vi": "bậc học dưới đại học, sau phổ thông"
       },
       "note": {
         "vi": "고등학생 là học sinh cấp ba; không phải sinh viên cao đẳng."
@@ -4269,7 +4309,7 @@
     {
       "id": "ko:w:jangnyeon",
       "chars": "昨年",
-      "reading": "tác niên",
+      "reading": "tạc niên",
       "status": "none",
       "why": "no Vietnamese word"
     },
@@ -4627,8 +4667,16 @@
       "id": "ko:w:gyeongchalseo",
       "chars": "警察署",
       "reading": "cảnh sát thự",
-      "status": "none",
-      "why": "no Vietnamese word (only the part 警察, cảnh sát, is living)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "lực lượng giữ trật tự, bắt tội phạm"
+      },
+      "note": {
+        "vi": "경찰 là cảnh sát, 서 là sở: 경찰서 là đồn cảnh sát."
+      },
+      "word": "cảnh sát"
     },
     {
       "id": "ko:w:daesagwan",
@@ -4778,7 +4826,7 @@
       "match": "same",
       "pos": "same",
       "sense": {
-        "vi": "nạn cháy, hoả hoạn"
+        "vi": "nạn cháy, hoả hoạn (cách nói cũ)"
       },
       "word": "hoả tai"
     },
@@ -4807,8 +4855,16 @@
       "id": "ko:w:bohogu",
       "chars": "保護具",
       "reading": "bảo hộ cụ",
-      "status": "none",
-      "why": "no Vietnamese word (only the part 保護, bảo hộ, is living)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "che chở, giữ cho an toàn"
+      },
+      "note": {
+        "vi": "보호 là bảo hộ, 구 là đồ dùng: 보호구 là đồ bảo hộ."
+      },
+      "word": "bảo hộ"
     },
     {
       "id": "ko:w:gwimagae",
@@ -5077,8 +5133,16 @@
       "id": "ko:w:sohwaje",
       "chars": "消化劑",
       "reading": "tiêu hoá tễ",
-      "status": "none",
-      "why": "no Vietnamese word (only the part 消化, tiêu hoá, is living)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "biến thức ăn thành chất nuôi cơ thể"
+      },
+      "note": {
+        "vi": "소화 là tiêu hoá, 제 là thuốc: 소화제 là thuốc tiêu hoá."
+      },
+      "word": "tiêu hoá"
     },
     {
       "id": "ko:w:jintongje",
@@ -5299,8 +5363,16 @@
       "id": "ko:w:jeon-gi",
       "chars": "電氣",
       "reading": "điện khí",
-      "status": "none",
-      "why": "no Vietnamese word (only inside điện khí hoá; điện khí alone now means power from gas)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "different",
+      "sense": {
+        "vi": "đưa điện vào sản xuất và đời sống"
+      },
+      "note": {
+        "vi": "전기 là điện dùng hằng ngày; tiếng Việt còn từ này trong \"điện khí hoá\"."
+      },
+      "word": "điện khí hoá"
     },
     {
       "id": "ko:w:gaseu",
@@ -5698,8 +5770,16 @@
       "id": "ko:w:yumyeonghada",
       "chars": "有名",
       "reading": "hữu danh",
-      "status": "none",
-      "why": "archaic (lives only in the idiom hữu danh vô thực)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "có tiếng nhưng không có thực chất"
+      },
+      "note": {
+        "vi": "유명하다 là nổi tiếng, thường là lời khen, không có ý \"vô thực\"."
+      },
+      "word": "hữu danh vô thực"
     },
     {
       "id": "ko:w:ttokttokada",
@@ -5750,10 +5830,13 @@
       "chars": "異常",
       "reading": "dị thường",
       "status": "link",
-      "match": "same",
+      "match": "shifted",
       "pos": "same",
       "sense": {
         "vi": "lạ, khác hẳn bình thường"
+      },
+      "note": {
+        "vi": "이상하다 là lạ, có gì không ổn, dùng hằng ngày; dị thường mạnh hơn, là khác hẳn bình thường."
       },
       "word": "dị thường"
     },

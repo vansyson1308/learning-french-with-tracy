@@ -4,7 +4,6 @@
 {"id": "de:w:brot", "enId": "en:w:bread", "match": "same", "pos": "same", "enSense": "bánh mì", "rule": "t ~ d"}
 {"id": "de:w:wasser", "enId": "en:w:water", "match": "same", "pos": "same", "enSense": "nước", "rule": "s, ss, ß ~ t"}
 {"id": "de:w:milch", "enId": "en:w:milk", "match": "same", "pos": "same", "enSense": "sữa", "rule": "ch ~ k"}
-{"id": "de:w:essen", "enId": "en:w:eat", "match": "same", "pos": "same", "enSense": "ăn", "rule": "s, ss, ß ~ t"}
 {"id": "de:w:trinken", "enId": "en:w:drink", "match": "same", "pos": "same", "enSense": "uống; đồ uống", "rule": "t ~ d"}
 {"id": "de:w:morgen", "enId": "en:w:morning", "match": "same", "pos": "same", "enSense": "buổi sáng", "rule": null}
 {"id": "de:w:nacht", "enId": "en:w:night", "match": "same", "pos": "same", "enSense": "đêm", "rule": "ch ~ gh"}
@@ -16,7 +15,6 @@
 {"id": "de:w:name", "enId": "en:w:name", "match": "same", "pos": "same", "enSense": "tên", "rule": null}
 {"id": "de:w:kaffee", "enId": "en:w:coffee", "match": "same", "pos": "same", "enSense": "cà phê", "rule": "k ~ c"}
 {"id": "de:w:reis", "enId": "en:w:rice", "match": "same", "pos": "same", "enSense": "cơm, gạo", "rule": null}
-{"id": "de:w:ei", "enId": "en:w:eye", "match": "false", "pos": "same", "enSense": "mắt", "note": "das Ei đọc giống eye nhưng là quả trứng; mắt là das Auge.", "rule": null}
 {"id": "de:w:fisch", "enId": "en:w:fish", "match": "same", "pos": "same", "enSense": "cá", "rule": "sch ~ sh"}
 {"id": "de:w:zucker", "enId": "en:w:sugar", "match": "same", "pos": "same", "enSense": "đường", "rule": null}
 {"id": "de:w:katze", "enId": "en:w:cat", "match": "same", "pos": "same", "enSense": "con mèo", "rule": "z, tz ~ t"}
@@ -66,7 +64,7 @@
 {"id": "de:w:spielen", "enId": "en:w:spell", "match": "false", "pos": "same", "enSense": "đánh vần", "note": "spielen là chơi, không phải đánh vần (spell).", "rule": null}
 {"id": "de:w:haus", "enId": "en:w:house", "match": "same", "pos": "same", "enSense": "ngôi nhà", "rule": "au ~ ou"}
 {"id": "de:w:problem", "enId": "en:w:problem", "match": "same", "pos": "same", "enSense": "vấn đề", "rule": null}
-{"id": "de:w:ordnung", "enId": "en:w:order", "match": "shifted", "pos": "different", "enSense": "gọi món, đặt hàng; đơn hàng", "note": "die Ordnung là trật tự, in Ordnung là ổn; gọi món là bestellen.", "rule": null}
+{"id": "de:w:ordnung", "enId": "en:w:order", "match": "shifted", "pos": "different", "enSense": "trật tự, thứ tự; gọi món", "note": "die Ordnung là trật tự, in Ordnung là ổn; gọi món là bestellen.", "rule": null}
 {"id": "de:w:fallen", "enId": "en:w:fall", "match": "same", "pos": "same", "enSense": "ngã, rơi; (danh từ) mùa thu", "rule": "-en ~ (không đuôi)"}
 {"id": "de:w:welt", "enId": "en:w:world", "match": "same", "pos": "same", "enSense": "thế giới", "rule": null}
 {"id": "de:w:fuhlen", "enId": "en:w:feel", "match": "same", "pos": "same", "enSense": "cảm thấy", "rule": "-en ~ (không đuôi)"}
@@ -76,7 +74,6 @@
 {"id": "de:w:alle", "enId": "en:w:all", "match": "false", "pos": "different", "enSense": "tất cả", "note": "Der Kaffee ist alle là cà phê đã hết, không phải tất cả (all).", "rule": null}
 {"id": "de:w:moment", "enId": "en:w:moment", "match": "same", "pos": "same", "enSense": "lát, khoảnh khắc", "rule": null}
 {"id": "de:w:familie", "enId": "en:w:family", "match": "same", "pos": "same", "enSense": "gia đình", "rule": null}
-{"id": "de:w:viel", "enId": "en:w:feel", "match": "false", "pos": "different", "enSense": "cảm thấy", "note": "viel đọc giống feel nhưng là nhiều; cảm thấy là fühlen.", "rule": null}
 {"id": "de:w:weit", "enId": "en:w:wait", "match": "false", "pos": "different", "enSense": "chờ, đợi", "note": "weit là xa, rộng, không phải chờ (wait); chờ là warten.", "rule": null}
 {"id": "de:w:sohn", "enId": "en:w:son", "match": "same", "pos": "same", "enSense": "con trai", "rule": null}
 {"id": "de:w:nah", "enId": "en:w:near", "match": "same", "pos": "same", "enSense": "gần", "rule": null}
@@ -140,10 +137,8 @@
 {"id": "de:w:offnen", "enId": "en:w:open", "match": "same", "pos": "same", "enSense": "mở; (tính từ) đang mở", "rule": "pf, f ~ p"}
 {"id": "de:w:fliegen", "enId": "en:w:fly", "match": "same", "pos": "same", "enSense": "bay", "rule": "g ~ y"}
 {"id": "de:w:million", "enId": "en:w:million", "match": "same", "pos": "same", "enSense": "một triệu", "rule": null}
-{"id": "de:w:ruhen", "enId": "en:w:run", "match": "false", "pos": "same", "enSense": "chạy", "note": "ruhen là nghỉ ngơi, không phải chạy (run).", "rule": null}
 {"id": "de:w:hoch", "enId": "en:w:high", "match": "same", "pos": "same", "enSense": "cao", "rule": "ch ~ gh"}
 {"id": "de:w:herausfinden", "enId": "en:w:find", "match": "shifted", "pos": "same", "enSense": "tìm thấy", "note": "herausfinden là tìm ra sự thật, thông tin; tìm thấy đồ vật là finden.", "rule": null}
-{"id": "de:w:su", "enId": "en:w:sweet", "match": "same", "pos": "same", "enSense": "ngọt", "rule": "s, ss, ß ~ t"}
 {"id": "de:w:foto", "enId": "en:w:photo", "match": "same", "pos": "same", "enSense": "ảnh", "rule": "f ~ ph"}
 {"id": "de:w:plan", "enId": "en:w:plan", "match": "same", "pos": "same", "enSense": "kế hoạch; (động từ) lên kế hoạch", "rule": null}
 {"id": "de:w:tanzen", "enId": "en:w:dance", "match": "same", "pos": "same", "enSense": "nhảy múa", "rule": "t ~ d"}
@@ -161,7 +156,7 @@
 {"id": "de:w:wahl", "enId": "en:w:wall", "match": "false", "pos": "same", "enSense": "bức tường", "note": "die Wahl là sự lựa chọn, cuộc bầu cử, không phải bức tường (wall).", "rule": null}
 {"id": "de:w:onkel", "enId": "en:w:uncle", "match": "same", "pos": "same", "enSense": "chú, cậu, bác trai", "rule": "k ~ c"}
 {"id": "de:w:hart", "enId": "en:w:hard", "match": "shifted", "pos": "same", "enSense": "khó; chăm chỉ; cứng", "note": "hart là cứng, vất vả; khó (hard) thường là schwer.", "rule": "t ~ d"}
-{"id": "de:w:rest", "enId": "en:w:rest", "match": "shifted", "pos": "same", "enSense": "sự nghỉ ngơi; nghỉ ngơi", "note": "der Rest chỉ là phần còn lại, không phải sự nghỉ ngơi.", "rule": null}
+{"id": "de:w:rest", "enId": "en:w:rest", "match": "shifted", "pos": "same", "enSense": "phần còn lại; nghỉ ngơi", "note": "der Rest chỉ là phần còn lại (the rest), không phải sự nghỉ ngơi.", "rule": null}
 {"id": "de:w:antwort", "enId": "en:w:answer", "match": "same", "pos": "same", "enSense": "câu trả lời; (động từ) trả lời", "rule": null}
 {"id": "de:w:arm", "enId": "en:w:arm", "match": "same", "pos": "same", "enSense": "cánh tay", "rule": null}
 {"id": "de:w:team", "enId": "en:w:team", "match": "same", "pos": "same", "enSense": "nhóm, đội", "rule": null}
@@ -203,17 +198,16 @@
 {"id": "de:w:sprache", "enId": "en:w:speak", "match": "shifted", "pos": "different", "enSense": "nói", "note": "die Sprache là danh từ: ngôn ngữ; nói (speak) là sprechen.", "rule": "ch ~ k"}
 {"id": "de:w:raum", "enId": "en:w:room", "match": "shifted", "pos": "same", "enSense": "phòng", "note": "der Raum là phòng, nhưng còn là không gian; phòng ở là Zimmer.", "rule": null}
 {"id": "de:w:blau", "enId": "en:w:blue", "match": "same", "pos": "same", "enSense": "xanh dương", "rule": null}
-{"id": "de:w:stand", "enId": "en:w:stand", "match": "shifted", "pos": "different", "enSense": "đứng", "note": "der Stand là quầy hàng, tình trạng; đứng (stand) là stehen.", "rule": null}
+{"id": "de:w:stand", "enId": "en:w:stand", "match": "shifted", "pos": "different", "enSense": "đứng; (danh từ) quầy hàng", "note": "der Stand là quầy hàng, còn là tình trạng; động từ đứng (stand) là stehen.", "rule": null}
 {"id": "de:w:sommer", "enId": "en:w:summer", "match": "same", "pos": "same", "enSense": "mùa hè", "rule": null}
 {"id": "de:w:lauf", "enId": "en:w:laugh", "match": "false", "pos": "different", "enSense": "cười thành tiếng", "note": "der Lauf là cuộc chạy, không phải cười (laugh).", "rule": null}
 {"id": "de:w:papier", "enId": "en:w:paper", "match": "same", "pos": "same", "enSense": "giấy", "rule": null}
 {"id": "de:w:dieb", "enId": "en:w:thief", "match": "same", "pos": "same", "enSense": "tên trộm", "rule": "d ~ th"}
 {"id": "de:w:song", "enId": "en:w:song", "match": "shifted", "pos": "same", "enSense": "bài hát", "note": "der Song là bài nhạc pop; bài hát nói chung là Lied.", "rule": null}
-{"id": "de:w:kuchen", "enId": "en:w:cake", "match": "same", "pos": "same", "enSense": "bánh ngọt", "note": "der Kuchen là bánh ngọt; nhà bếp (kitchen) là die Küche.", "rule": "ch ~ k"}
+{"id": "de:w:kuchen", "enId": "en:w:kitchen", "match": "false", "pos": "same", "enSense": "nhà bếp", "note": "der Kuchen là bánh ngọt; nhà bếp (kitchen) là die Küche.", "rule": "ch ~ k"}
 {"id": "de:w:freitag", "enId": "en:w:friday", "match": "same", "pos": "same", "enSense": "thứ Sáu", "rule": "-tag ~ -day"}
 {"id": "de:w:schild", "enId": "en:w:child", "match": "false", "pos": "same", "enSense": "đứa trẻ, con", "note": "das Schild là tấm biển, không phải đứa trẻ (child); đứa trẻ là Kind.", "rule": null}
 {"id": "de:w:schuler", "enId": "en:w:school", "match": "shifted", "pos": "same", "enSense": "trường học", "note": "der Schüler là học sinh; trường học (school) là die Schule.", "rule": null}
-{"id": "de:w:brust", "enId": "en:w:brush", "match": "false", "pos": "different", "enSense": "chải, đánh (răng)", "note": "die Brust là ngực, không phải chải (brush).", "rule": null}
 {"id": "de:w:offizier", "enId": "en:w:office", "match": "false", "pos": "same", "enSense": "văn phòng", "note": "der Offizier là sĩ quan quân đội, không phải văn phòng (office).", "rule": null}
 {"id": "de:w:sonntag", "enId": "en:w:sunday", "match": "same", "pos": "same", "enSense": "Chủ nhật", "rule": "-tag ~ -day"}
 {"id": "de:w:theater", "enId": "en:w:movie-theater", "match": "shifted", "pos": "same", "enSense": "rạp chiếu phim", "note": "das Theater là nhà hát kịch; rạp chiếu phim là Kino.", "rule": null}
@@ -233,7 +227,7 @@
 {"id": "de:w:leiter", "enId": "en:w:letter", "match": "false", "pos": "same", "enSense": "chữ cái; bức thư", "note": "die Leiter là cái thang, không phải bức thư, chữ cái (letter).", "rule": null}
 {"id": "de:w:internet", "enId": "en:w:internet", "match": "same", "pos": "same", "enSense": "mạng internet", "rule": null}
 {"id": "de:w:grun", "enId": "en:w:green", "match": "same", "pos": "same", "enSense": "xanh lá cây", "rule": null}
-{"id": "de:w:kreuz", "enId": "en:w:cross", "match": "shifted", "pos": "different", "enSense": "băng qua", "note": "das Kreuz là dấu chữ thập, thánh giá; băng qua (cross) là überqueren.", "rule": null}
+{"id": "de:w:kreuz", "enId": "en:w:cross", "match": "shifted", "pos": "different", "enSense": "dấu chữ thập; băng qua", "note": "das Kreuz là dấu chữ thập, thánh giá; băng qua (cross) là überqueren.", "rule": null}
 {"id": "de:w:meistens", "enId": "en:w:most", "match": "shifted", "pos": "different", "enSense": "hầu hết, nhiều nhất", "note": "meistens là thường, phần lớn thời gian; hầu hết là die meisten.", "rule": "ei ~ o"}
 {"id": "de:w:regnen", "enId": "en:w:rain", "match": "same", "pos": "same", "enSense": "mưa", "rule": "g ~ y"}
 {"id": "de:w:revier", "enId": "en:w:river", "match": "false", "pos": "same", "enSense": "sông", "note": "das Revier là khu vực, đồn cảnh sát, không phải sông (river).", "rule": null}
@@ -245,14 +239,13 @@
 {"id": "de:w:glocke", "enId": "en:w:clock", "match": "false", "pos": "same", "enSense": "đồng hồ (treo, để bàn)", "note": "die Glocke là cái chuông, không phải đồng hồ (clock); đồng hồ là Uhr.", "rule": null}
 {"id": "de:w:wir", "enId": "en:w:we", "match": "same", "pos": "same", "enSense": "chúng tôi, chúng ta", "rule": null}
 {"id": "de:w:sie", "enId": "en:w:she", "match": "shifted", "pos": "same", "enSense": "cô ấy, chị ấy, bà ấy", "note": "sie là cô ấy, nhưng còn thay cho đồ vật giống cái và có nghĩa là họ.", "rule": null}
-{"id": "de:w:der", "enId": "en:w:the", "match": "shifted", "pos": "same", "enSense": "(mạo từ xác định)", "note": "der chỉ đi với danh từ giống đực; the đi với mọi danh từ.", "rule": "d ~ th"}
+{"id": "de:w:der", "enId": "en:w:the", "match": "shifted", "pos": "same", "enSense": "(mạo từ xác định)", "note": "der đi với danh từ giống đực làm chủ ngữ; the đi với mọi danh từ.", "rule": "d ~ th"}
 {"id": "de:w:das", "enId": "en:w:that", "match": "shifted", "pos": "same", "enSense": "kia, đó; rằng", "note": "das dùng cho cả cái này và cái đó, không chỉ vật ở xa như that.", "rule": "d ~ th"}
 {"id": "de:w:und", "enId": "en:w:and", "match": "same", "pos": "same", "enSense": "và", "rule": null}
 {"id": "de:w:sie-pronoun", "enId": "en:w:she", "match": "false", "pos": "same", "enSense": "cô ấy, chị ấy, bà ấy", "note": "Sie viết hoa là ngài, ông, bà (người đang nghe); cô ấy (she) là sie.", "rule": null}
 {"id": "de:w:in", "enId": "en:w:in", "match": "same", "pos": "same", "enSense": "trong, ở", "rule": null}
 {"id": "de:w:dass", "enId": "en:w:that", "match": "shifted", "pos": "different", "enSense": "kia, đó; rằng", "note": "dass chỉ là rằng, để nối hai vế câu; cái đó là das.", "rule": "d ~ th"}
 {"id": "de:w:was", "enId": "en:w:what", "match": "same", "pos": "same", "enSense": "gì, cái gì", "note": "was là cái gì; đừng nhầm với was trong tiếng Anh.", "rule": "s, ss, ß ~ t"}
-{"id": "de:w:zu", "enId": "en:w:to", "match": "same", "pos": "same", "enSense": "đến, tới", "rule": "z, tz ~ t"}
 {"id": "de:w:wenn", "enId": "en:w:when", "match": "shifted", "pos": "same", "enSense": "khi nào; khi", "note": "wenn là mỗi khi hoặc nếu; để hỏi khi nào phải dùng wann.", "rule": null}
 {"id": "de:w:nein", "enId": "en:w:nine", "match": "false", "pos": "different", "enSense": "chín", "note": "nein đọc giống nine nhưng là không; số chín là neun.", "rule": null}
 {"id": "de:w:wie", "enId": "en:w:we", "match": "false", "pos": "different", "enSense": "chúng tôi, chúng ta", "note": "wie là như, thế nào, không phải chúng tôi (we); chúng tôi là wir.", "rule": null}
@@ -261,7 +254,7 @@
 {"id": "de:w:an", "enId": "en:w:an", "match": "false", "pos": "different", "enSense": "một (trước âm nguyên âm)", "note": "an là ở, trên, vào (ngày), không phải mạo từ an của tiếng Anh.", "rule": null}
 {"id": "de:w:vor", "enId": "en:w:for", "match": "false", "pos": "same", "enSense": "cho; trong (bao lâu)", "note": "vor là trước, không phải cho (for); cho là für.", "rule": null}
 {"id": "de:w:als", "enId": "en:w:as", "match": "shifted", "pos": "same", "enSense": "với vai trò là; như", "note": "als là khi (việc đã qua) hoặc hơn; chỉ đôi khi có nghĩa với vai trò là (as).", "rule": null}
-{"id": "de:w:mein", "enId": "en:w:mine", "match": "shifted", "pos": "different", "enSense": "của tôi (đứng một mình)", "note": "mein đứng trước danh từ như my: mein Buch; mine là meiner.", "rule": "ei ~ i"}
+{"id": "de:w:mein", "enId": "en:w:mine", "match": "shifted", "pos": "different", "enSense": "của tôi (đứng một mình)", "note": "mein đứng trước danh từ như my: mein Buch; mine là meiner, meine, meins.", "rule": "ei ~ i"}
 {"id": "de:w:all", "enId": "en:w:all", "match": "same", "pos": "same", "enSense": "tất cả", "rule": null}
 {"id": "de:w:ihr", "enId": "en:w:her", "match": "shifted", "pos": "same", "enSense": "cô ấy; của cô ấy", "note": "ihr là của cô ấy, nhưng còn là của họ (their).", "rule": null}
 {"id": "de:w:bei", "enId": "en:w:by", "match": "shifted", "pos": "same", "enSense": "bằng; bên cạnh", "note": "bei là ở gần, ở nhà ai; đi bằng xe (by) là mit.", "rule": "ei ~ i"}
@@ -289,7 +282,6 @@
 {"id": "de:w:buch", "enId": "en:w:book", "match": "same", "pos": "same", "enSense": "quyển sách; (động từ) đặt chỗ", "rule": "ch ~ k"}
 {"id": "de:w:platz", "enId": "en:w:place", "match": "shifted", "pos": "same", "enSense": "nơi, chỗ", "note": "der Platz là chỗ ngồi, quảng trường; nơi chốn nói chung là Ort.", "rule": "z ~ c"}
 {"id": "de:w:boss", "enId": "en:w:boss", "match": "same", "pos": "same", "enSense": "sếp", "rule": null}
-{"id": "de:w:schiff", "enId": "en:w:shift", "match": "false", "pos": "same", "enSense": "ca làm việc", "note": "das Schiff là con tàu, không phải ca làm việc (shift).", "rule": null}
 {"id": "de:w:kleid", "enId": "en:w:clothes", "match": "shifted", "pos": "same", "enSense": "quần áo", "note": "das Kleid chỉ là váy liền; quần áo (clothes) là Kleidung.", "rule": "k ~ c"}
 {"id": "de:w:kirche", "enId": "en:w:kitchen", "match": "false", "pos": "same", "enSense": "nhà bếp", "note": "die Kirche là nhà thờ, không phải nhà bếp (kitchen); nhà bếp là Küche.", "rule": null}
 {"id": "de:w:rot", "enId": "en:w:red", "match": "same", "pos": "same", "enSense": "đỏ", "rule": "t ~ d"}
@@ -326,7 +318,7 @@
 {"id": "de:w:allein", "enId": "en:w:alone", "match": "same", "pos": "same", "enSense": "một mình", "rule": "ei ~ o"}
 {"id": "de:w:ander", "enId": "en:w:another", "match": "shifted", "pos": "same", "enSense": "một … khác, thêm một", "note": "ein anderer Kaffee là loại cà phê khác; thêm một ly nữa là noch ein Kaffee.", "rule": null}
 {"id": "de:w:ankommen", "enId": "en:w:come", "match": "shifted", "pos": "same", "enSense": "đến", "note": "ankommen là đến nơi; đến, tới nói chung là kommen.", "rule": "k ~ c"}
-{"id": "de:w:ankreuzen", "enId": "en:w:cross", "match": "false", "pos": "same", "enSense": "băng qua", "note": "ankreuzen là đánh dấu x vào ô, không phải băng qua (cross).", "rule": null}
+{"id": "de:w:ankreuzen", "enId": "en:w:cross", "match": "false", "pos": "same", "enSense": "băng qua", "note": "ankreuzen là đánh dấu chéo (a cross) vào ô, không phải băng qua (to cross).", "rule": null}
 {"id": "de:w:antworten", "enId": "en:w:answer", "match": "same", "pos": "different", "enSense": "câu trả lời; (động từ) trả lời", "note": "antworten là động từ trả lời; câu trả lời là die Antwort.", "rule": null}
 {"id": "de:w:apartment", "enId": "en:w:apartment", "match": "shifted", "pos": "same", "enSense": "căn hộ", "note": "das Apartment thường là căn hộ nhỏ; căn hộ nói chung là Wohnung.", "rule": null}
 {"id": "de:w:ausfullen", "enId": "en:w:fill", "match": "shifted", "pos": "same", "enSense": "đổ đầy; điền (fill out)", "note": "ausfüllen là điền vào mẫu đơn; đổ đầy là füllen.", "rule": "-en ~ (không đuôi)"}
@@ -344,7 +336,6 @@
 {"id": "de:w:durst", "enId": "en:w:thirsty", "match": "same", "pos": "different", "enSense": "khát", "note": "der Durst là danh từ: Ich habe Durst là tôi khát.", "rule": "d ~ th"}
 {"id": "de:w:fahrer", "enId": "en:w:father", "match": "false", "pos": "same", "enSense": "bố", "note": "der Fahrer là tài xế, không phải bố (father); bố là Vater.", "rule": null}
 {"id": "de:w:familienname", "enId": "en:w:name", "match": "shifted", "pos": "same", "enSense": "tên", "note": "der Familienname chỉ là họ; tên nói chung là Name.", "rule": null}
-{"id": "de:w:feiern", "enId": "en:w:fire", "match": "false", "pos": "different", "enSense": "lửa, đám cháy", "note": "feiern là ăn mừng, không phải lửa (fire); lửa là Feuer.", "rule": null}
 {"id": "de:w:fehlen", "enId": "en:w:feel", "match": "false", "pos": "same", "enSense": "cảm thấy", "note": "fehlen là thiếu, vắng mặt; cảm thấy (feel) là fühlen.", "rule": null}
 {"id": "de:w:fieber", "enId": "en:w:fever", "match": "same", "pos": "same", "enSense": "sốt", "rule": "b ~ v, f"}
 {"id": "de:w:abfliegen", "enId": "en:w:fly", "match": "shifted", "pos": "same", "enSense": "bay", "note": "abfliegen là cất cánh, bay đi; bay nói chung là fliegen.", "rule": "g ~ y"}
@@ -360,7 +351,6 @@
 {"id": "de:w:hobby", "enId": "en:w:hobby", "match": "same", "pos": "same", "enSense": "sở thích", "rule": null}
 {"id": "de:w:hunger", "enId": "en:w:hungry", "match": "same", "pos": "different", "enSense": "đói", "note": "der Hunger là danh từ: Ich habe Hunger là tôi đói.", "rule": null}
 {"id": "de:w:information", "enId": "en:w:information", "match": "same", "pos": "same", "enSense": "thông tin", "rule": null}
-{"id": "de:w:ja", "enId": "en:w:yes", "match": "same", "pos": "same", "enSense": "vâng, có", "rule": "j ~ y"}
 {"id": "de:w:kalt", "enId": "en:w:cold", "match": "same", "pos": "same", "enSense": "lạnh; (danh từ) cảm lạnh", "rule": "t ~ d"}
 {"id": "de:w:kasse", "enId": "en:w:cashier", "match": "shifted", "pos": "same", "enSense": "quầy thu ngân; thu ngân", "note": "die Kasse là quầy thu ngân, không phải người thu ngân hay tiền mặt (cash).", "rule": null}
 {"id": "de:w:kennenlernen", "enId": "en:w:learn", "match": "false", "pos": "same", "enSense": "học", "note": "kennenlernen là làm quen với ai; học (learn) là lernen.", "rule": null}
@@ -384,7 +374,7 @@
 {"id": "de:w:nachst", "enId": "en:w:next", "match": "same", "pos": "same", "enSense": "tiếp theo, sau", "rule": "chs ~ x"}
 {"id": "de:w:ohne", "enId": "en:w:one", "match": "false", "pos": "different", "enSense": "một", "note": "ohne Zucker là không có đường, không phải một (one).", "rule": null}
 {"id": "de:w:praktikum", "enId": "en:w:practice", "match": "shifted", "pos": "different", "enSense": "luyện tập", "note": "das Praktikum là kỳ thực tập ở nơi làm việc; luyện tập là üben.", "rule": null}
-{"id": "de:w:praxis", "enId": "en:w:practice", "match": "false", "pos": "different", "enSense": "luyện tập", "note": "die Praxis là phòng khám của bác sĩ, không phải luyện tập (practice).", "rule": null}
+{"id": "de:w:praxis", "enId": "en:w:practice", "match": "shifted", "pos": "different", "enSense": "luyện tập; phòng khám (của bác sĩ)", "note": "die Praxis ở đây là phòng khám của bác sĩ; luyện tập (practice) là üben.", "rule": null}
 {"id": "de:w:preis", "enId": "en:w:price", "match": "same", "pos": "same", "enSense": "giá", "rule": null}
 {"id": "de:w:rechts", "enId": "en:w:right", "match": "shifted", "pos": "different", "enSense": "bên phải; đúng", "note": "rechts chỉ là bên phải; đúng là richtig.", "rule": "ch ~ gh"}
 {"id": "de:w:regen", "enId": "en:w:rain", "match": "same", "pos": "different", "enSense": "mưa", "note": "der Regen là danh từ: mưa; động từ là regnen.", "rule": "g ~ y"}
@@ -404,10 +394,9 @@
 {"id": "de:w:student", "enId": "en:w:student", "match": "shifted", "pos": "same", "enSense": "học sinh, sinh viên", "note": "der Student chỉ là sinh viên đại học; học sinh là Schüler.", "rule": null}
 {"id": "de:w:telefonieren", "enId": "en:w:phone", "match": "shifted", "pos": "different", "enSense": "điện thoại", "note": "telefonieren là động từ: nói chuyện điện thoại; cái điện thoại là Telefon.", "rule": "f ~ ph"}
 {"id": "de:w:test", "enId": "en:w:test", "match": "same", "pos": "same", "enSense": "bài kiểm tra", "rule": null}
-{"id": "de:w:text", "enId": "en:w:text", "match": "shifted", "pos": "different", "enSense": "nhắn tin", "note": "der Text là văn bản, bài đọc; nhắn tin (text) là eine Nachricht schicken.", "rule": null}
+{"id": "de:w:text", "enId": "en:w:text", "match": "shifted", "pos": "different", "enSense": "văn bản; nhắn tin", "note": "der Text là văn bản, bài đọc; nhắn tin (text) là eine Nachricht schicken.", "rule": null}
 {"id": "de:w:toilette", "enId": "en:w:toilet", "match": "shifted", "pos": "same", "enSense": "bồn cầu", "note": "die Toilette là cả nhà vệ sinh; toilet ở Mỹ thường chỉ là bồn cầu.", "rule": "-e ~ (không đuôi)"}
 {"id": "de:w:tomate", "enId": "en:w:tomato", "match": "same", "pos": "same", "enSense": "quả cà chua", "rule": null}
-{"id": "de:w:treppe", "enId": "en:w:trip", "match": "false", "pos": "same", "enSense": "chuyến đi", "note": "die Treppe là cầu thang, không phải chuyến đi (trip); chuyến đi là Reise.", "rule": null}
 {"id": "de:w:ubernachten", "enId": "en:w:night", "match": "shifted", "pos": "different", "enSense": "đêm", "note": "übernachten là động từ: ngủ lại qua đêm; đêm là Nacht.", "rule": "ch ~ gh"}
 {"id": "de:w:vorname", "enId": "en:w:name", "match": "shifted", "pos": "same", "enSense": "tên", "note": "der Vorname chỉ là tên gọi, không gồm họ.", "rule": null}
 {"id": "de:w:warm", "enId": "en:w:warm", "match": "same", "pos": "same", "enSense": "ấm", "rule": null}
@@ -429,7 +418,6 @@
 {"id": "de:w:dezember", "enId": "en:w:december", "match": "same", "pos": "same", "enSense": "tháng Mười Hai", "rule": "z ~ c"}
 {"id": "de:w:suppe", "enId": "en:w:soup", "match": "same", "pos": "same", "enSense": "súp, canh", "rule": "-e ~ (không đuôi)"}
 {"id": "de:w:teller", "enId": "en:w:tell", "match": "false", "pos": "different", "enSense": "kể, bảo", "note": "der Teller là cái đĩa, không phải kể, bảo (tell).", "rule": null}
-{"id": "de:w:gabel", "enId": "en:w:table", "match": "false", "pos": "same", "enSense": "cái bàn", "note": "die Gabel là cái nĩa, không phải cái bàn (table); cái bàn là Tisch.", "rule": null}
 {"id": "de:w:nudel", "enId": "en:w:noodle", "match": "same", "pos": "same", "enSense": "mì, phở, bún", "rule": null}
 {"id": "de:w:park", "enId": "en:w:park", "match": "same", "pos": "same", "enSense": "công viên; (động từ) đỗ xe", "rule": null}
 {"id": "de:w:markt", "enId": "en:w:market", "match": "same", "pos": "same", "enSense": "chợ", "rule": null}
@@ -442,5 +430,4 @@
 {"id": "de:w:tor", "enId": "en:w:door", "match": "shifted", "pos": "same", "enSense": "cửa ra vào", "note": "das Tor là cổng lớn, khung thành; cửa nhà, cửa phòng là Tür.", "rule": "t ~ d"}
 {"id": "de:w:weg-adverb", "enId": "en:w:away", "match": "same", "pos": "same", "enSense": "xa, đi xa", "note": "weg viết thường là đi mất, đi xa; con đường là der Weg.", "rule": "g ~ y"}
 {"id": "de:w:pass", "enId": "en:w:passport", "match": "same", "pos": "same", "enSense": "hộ chiếu", "rule": null}
-{"id": "de:w:wolke", "enId": "en:w:walk", "match": "false", "pos": "different", "enSense": "đi bộ", "note": "die Wolke là đám mây, không phải đi bộ (walk).", "rule": null}
 {"id": "_read", "lines": 1288}

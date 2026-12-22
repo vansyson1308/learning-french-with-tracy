@@ -187,11 +187,12 @@
       "note": "come là \"như, thế nào\"; \"đến\" là venire."
     },
     "it:w:scusi": {
-      "match": "same",
+      "match": "shifted",
       "pos": "same",
       "word": "excuse me",
       "enId": "en:w:excuse-me",
-      "sense": "xin lỗi (khi hỏi, khi đi qua)"
+      "sense": "xin lỗi (khi hỏi, khi đi qua)",
+      "note": "scusi dùng với người lạ (lịch sự), cả khi hỏi nhờ lẫn khi nhận lỗi."
     },
     "it:w:scusa": {
       "match": "shifted",
@@ -393,14 +394,6 @@
       "sense": "địa chỉ",
       "note": "adesso là \"bây giờ\"; địa chỉ là indirizzo."
     },
-    "it:w:mai": {
-      "match": "false",
-      "pos": "different",
-      "word": "my",
-      "enId": "en:w:my",
-      "sense": "của tôi",
-      "note": "mai đọc giống my nhưng nghĩa là \"không bao giờ\"; \"của tôi\" là mio, mia."
-    },
     "it:w:zero": {
       "match": "same",
       "pos": "same",
@@ -422,14 +415,6 @@
       "enId": "en:w:quarter",
       "sense": "một phần tư; mười lăm phút",
       "note": "quattro là số bốn, không phải một phần tư (quarter)."
-    },
-    "it:w:sei": {
-      "match": "false",
-      "pos": "different",
-      "word": "say",
-      "enId": "en:w:say",
-      "sense": "nói",
-      "note": "sei đọc gần giống say nhưng nghĩa là số sáu; \"nói\" là dire."
     },
     "it:w:mille": {
       "match": "false",
@@ -506,14 +491,6 @@
       "enId": "en:w:difficult",
       "sense": "khó"
     },
-    "it:w:chiuso": {
-      "match": "false",
-      "pos": "different",
-      "word": "choose",
-      "enId": "en:w:choose",
-      "sense": "chọn",
-      "note": "chiuso là đóng cửa, hay thấy trên biển ở cửa hàng, không phải chọn (choose)."
-    },
     "it:w:giusto": {
       "match": "false",
       "pos": "different",
@@ -571,7 +548,7 @@
       "word": "sale",
       "enId": "en:w:sale",
       "sense": "việc bán; đợt giảm giá",
-      "note": "sale là muối; sự giảm giá là sconto."
+      "note": "sale là muối; đợt giảm giá (sale) là saldi."
     },
     "it:w:banana": {
       "match": "same",
@@ -680,7 +657,7 @@
       "word": "test",
       "enId": "en:w:test",
       "sense": "bài kiểm tra",
-      "note": "testa là cái đầu; kỳ thi là esame."
+      "note": "testa là cái đầu; bài kiểm tra (test) là test, verifica."
     },
     "it:w:naso": {
       "match": "same",
@@ -1176,7 +1153,7 @@
       "word": "send",
       "enId": "en:w:send",
       "sense": "gửi",
-      "note": "scendere nghe gần giống send nhưng là đi xuống; gửi là mandare."
+      "note": "scendere trông gần giống send nhưng là đi xuống; gửi là mandare."
     },
     "it:w:piacere": {
       "match": "false",
@@ -1262,8 +1239,8 @@
       "pos": "different",
       "word": "turn",
       "enId": "en:w:turn",
-      "sense": "rẽ, quay",
-      "note": "turno là ca làm việc; rẽ là girare."
+      "sense": "rẽ, quay; lượt",
+      "note": "turno ở đây là ca làm việc, còn là lượt (my turn); rẽ (turn) là girare."
     },
     "it:w:banco": {
       "match": "false",
@@ -1467,9 +1444,6 @@
     "it:w:in": [
       "de:w:in",
       "en:w:in"
-    ],
-    "it:w:scusi": [
-      "en:w:excuse-me"
     ],
     "it:w:persona": [
       "en:w:person",

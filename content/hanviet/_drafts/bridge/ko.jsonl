@@ -146,7 +146,7 @@
 {"id": "ko:w:achim", "word": "아침", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:jeomsim", "word": "점심", "chars": "點心", "reading": "điểm tâm", "status": "link", "match": "false", "pos": "same", "viWord": "điểm tâm", "viSense": "bữa ăn sáng, ăn lót dạ", "note": "점심 là bữa trưa hoặc buổi trưa; không phải bữa sáng."}
 {"id": "ko:w:jeonyeok", "word": "저녁", "chars": null, "reading": null, "status": "none", "why": "native word"}
-{"id": "ko:w:siksa", "word": "식사", "chars": "食事", "reading": "thực sự", "status": "link", "match": "false", "pos": "different", "viWord": "thực sự", "viSense": "đúng là thật, quả thật", "note": "식사 là bữa ăn; không liên quan đến \"thực sự\"."}
+{"id": "ko:w:siksa", "word": "식사", "chars": "食事", "reading": "thực sự", "status": "none", "why": "no Vietnamese word: the living thực sự (really) is another compound, 實事"}
 {"id": "ko:w:menyu", "word": "메뉴", "chars": null, "reading": null, "status": "none", "why": "loanword"}
 {"id": "ko:w:gage", "word": "가게", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:pyeonuijeom", "word": "편의점", "chars": "便宜店", "reading": "tiện nghi điếm", "status": "none", "why": "no Vietnamese word"}
@@ -202,7 +202,7 @@
 {"id": "ko:w:ojeon", "word": "오전", "chars": "午前", "reading": "ngọ tiền", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:ohu", "word": "오후", "chars": "午後", "reading": "ngọ hậu", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:saebyeok", "word": "새벽", "chars": null, "reading": null, "status": "none", "why": "native word"}
-{"id": "ko:w:sigan", "word": "시간", "chars": "時間", "reading": "thời gian", "status": "link", "match": "shifted", "pos": "same", "viWord": "thời gian", "viSense": "khoảng dài của giờ, ngày, tháng", "note": "시간 là thời gian, và còn là \"tiếng\" khi đếm giờ: 두 시간 là hai tiếng."}
+{"id": "ko:w:sigan", "word": "시간", "chars": "時間", "reading": "thời gian", "status": "link", "match": "same", "pos": "same", "viWord": "thời gian", "viSense": "khoảng dài của giờ, ngày, tháng", "note": "시간 là thời gian, và còn là \"tiếng\" khi đếm giờ: 두 시간 là hai tiếng."}
 {"id": "ko:w:da-eum", "word": "다음", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:cheo-eum", "word": "처음", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:akka", "word": "아까", "chars": null, "reading": null, "status": "none", "why": "native word"}
@@ -234,7 +234,7 @@
 {"id": "ko:w:bada", "word": "바다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:namu", "word": "나무", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:gisuksa", "word": "기숙사", "chars": "寄宿舍", "reading": "ký túc xá", "status": "link", "match": "same", "pos": "same", "viWord": "ký túc xá", "viSense": "chỗ ở tập thể của trường, nhà máy"}
-{"id": "ko:w:hwajangsil", "word": "화장실", "chars": "化粧室", "reading": "hoá trang thất", "status": "none", "why": "no Vietnamese word (only the part 化粧, hoá trang, is living and it misleads)"}
+{"id": "ko:w:hwajangsil", "word": "화장실", "chars": "化粧室", "reading": "hoá trang thất", "status": "link", "viWord": "hoá trang", "match": "false", "pos": "different", "viSense": "trang điểm, cải trang để diễn", "note": "화장실 là nhà vệ sinh; 화장 là trang điểm, gần với hoá trang, nhưng cả từ không nói về trang điểm."}
 {"id": "ko:w:bueok", "word": "부엌", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:changmun", "word": "창문", "chars": "窓門", "reading": "song môn", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:chimdae", "word": "침대", "chars": "寢臺", "reading": "tẩm đài", "status": "none", "why": "no Vietnamese word"}
@@ -266,7 +266,7 @@
 {"id": "ko:w:ipgu", "word": "입구", "chars": "入口", "reading": "nhập khẩu", "status": "link", "match": "false", "pos": "different", "viWord": "nhập khẩu", "viSense": "mua hàng từ nước ngoài về", "note": "입구 là lối vào; không liên quan đến mua hàng từ nước ngoài."}
 {"id": "ko:w:gonghang", "word": "공항", "chars": "空港", "reading": "không cảng", "status": "none", "why": "archaic"}
 {"id": "ko:w:hotel", "word": "호텔", "chars": null, "reading": null, "status": "none", "why": "loanword"}
-{"id": "ko:w:jido", "word": "지도", "chars": "地圖", "reading": "địa đồ", "status": "none", "why": "archaic (today Vietnamese says bản đồ)"}
+{"id": "ko:w:jido", "word": "지도", "chars": "地圖", "reading": "địa đồ", "status": "link", "viWord": "địa đồ", "match": "same", "pos": "same", "viSense": "bản đồ (cách nói cũ)"}
 {"id": "ko:w:yeogwon", "word": "여권", "chars": "旅券", "reading": "lữ khoán", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:beoseu", "word": "버스", "chars": null, "reading": null, "status": "none", "why": "loanword"}
 {"id": "ko:w:jihacheol", "word": "지하철", "chars": "地下鐵", "reading": "địa hạ thiết", "status": "none", "why": "no Vietnamese word"}
@@ -391,7 +391,7 @@
 {"id": "ko:w:maepda", "word": "맵다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:jjada", "word": "짜다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:dalda", "word": "달다", "chars": null, "reading": null, "status": "none", "why": "native word"}
-{"id": "ko:w:piryohada", "word": "필요하다", "chars": "必要", "reading": "tất yếu", "status": "link", "match": "false", "pos": "same", "viWord": "tất yếu", "viSense": "chắc chắn phải xảy ra", "note": "필요하다 là cần, cần có; không phải \"chắc chắn sẽ xảy ra\"."}
+{"id": "ko:w:piryohada", "word": "필요하다", "chars": "必要", "reading": "tất yếu", "status": "link", "match": "shifted", "pos": "same", "viWord": "tất yếu", "viSense": "chắc chắn phải xảy ra; không thể thiếu", "note": "필요하다 là cần, cần có, dùng hằng ngày; tất yếu nay thường nói điều chắc chắn phải xảy ra."}
 {"id": "ko:w:gippeuda", "word": "기쁘다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:seulpeuda", "word": "슬프다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:haengbokada", "word": "행복하다", "chars": "幸福", "reading": "hạnh phúc", "status": "link", "match": "same", "pos": "same", "viWord": "hạnh phúc", "viSense": "vui sướng, mãn nguyện trong lòng"}
@@ -419,8 +419,8 @@
 {"id": "ko:w:jageop", "word": "작업", "chars": "作業", "reading": "tác nghiệp", "status": "link", "match": "shifted", "pos": "different", "viWord": "tác nghiệp", "viSense": "làm việc chuyên môn tại hiện trường", "note": "작업 là danh từ, chỉ công việc sản xuất; tác nghiệp hay nói về phóng viên, bộ đội."}
 {"id": "ko:w:gigye", "word": "기계", "chars": "機械", "reading": "cơ giới", "status": "link", "match": "shifted", "pos": "same", "viWord": "cơ giới", "viSense": "xe và máy có động cơ", "note": "기계 là máy móc nói chung; cơ giới chủ yếu gặp trong \"xe cơ giới\", \"cơ giới hoá\"."}
 {"id": "ko:w:anjeon", "word": "안전", "chars": "安全", "reading": "an toàn", "status": "link", "match": "same", "pos": "different", "viWord": "an toàn", "viSense": "không có nguy hiểm", "note": "안전 là danh từ \"sự an toàn\"; tính từ là 안전하다."}
-{"id": "ko:w:anjeonmo", "word": "안전모", "chars": "安全帽", "reading": "an toàn mạo", "status": "none", "why": "no Vietnamese word (only the part 安全, an toàn, is living)"}
-{"id": "ko:w:anjeonhwa", "word": "안전화", "chars": "安全靴", "reading": "an toàn ngoa", "status": "none", "why": "no Vietnamese word (only the part 安全, an toàn, is living)"}
+{"id": "ko:w:anjeonmo", "word": "안전모", "chars": "安全帽", "reading": "an toàn mạo", "status": "link", "viWord": "an toàn", "match": "shifted", "viSense": "không có nguy hiểm", "note": "안전 là an toàn, 모 là mũ: 안전모 là mũ bảo hộ.", "pos": "same"}
+{"id": "ko:w:anjeonhwa", "word": "안전화", "chars": "安全靴", "reading": "an toàn ngoa", "status": "link", "viWord": "an toàn", "match": "shifted", "viSense": "không có nguy hiểm", "note": "안전 là an toàn, 화 là giày: 안전화 là giày bảo hộ.", "pos": "same"}
 {"id": "ko:w:janggap", "word": "장갑", "chars": "掌匣", "reading": "chưởng hạp", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:jageopbok", "word": "작업복", "chars": "作業服", "reading": "tác nghiệp phục", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:maseukeu", "word": "마스크", "chars": null, "reading": null, "status": "none", "why": "loanword"}
@@ -428,8 +428,8 @@
 {"id": "ko:w:juui", "word": "주의", "chars": "注意", "reading": "chú ý", "status": "link", "match": "same", "pos": "different", "viWord": "chú ý", "viSense": "để tâm vào, cẩn thận", "note": "주의 là danh từ \"sự chú ý\"; động từ là 주의하다."}
 {"id": "ko:w:geumji", "word": "금지", "chars": "禁止", "reading": "cấm chỉ", "status": "link", "match": "same", "pos": "different", "viWord": "cấm chỉ", "viSense": "cấm hẳn, không cho làm", "note": "금지 là danh từ \"sự cấm\": 주차 금지 là cấm đỗ xe."}
 {"id": "ko:w:geumyeon", "word": "금연", "chars": "禁煙", "reading": "cấm yên", "status": "none", "why": "no Vietnamese word"}
-{"id": "ko:w:churip", "word": "출입", "chars": "出入", "reading": "xuất nhập", "status": "link", "match": "shifted", "pos": "different", "viWord": "xuất nhập", "viSense": "đưa ra và đưa vào hàng, tiền", "note": "출입 là việc người ra vào một nơi; xuất nhập chủ yếu nói về hàng hoá, tiền bạc."}
-{"id": "ko:w:bisanggu", "word": "비상구", "chars": "非常口", "reading": "phi thường khẩu", "status": "none", "why": "no Vietnamese word (the part 非常 means emergency here, not phi thường)"}
+{"id": "ko:w:churip", "word": "출입", "chars": "出入", "reading": "xuất nhập", "status": "link", "match": "shifted", "pos": "different", "viWord": "xuất nhập", "viSense": "đưa ra đưa vào; ra vào một nước", "note": "출입 là việc người ra vào một nơi bất kỳ; xuất nhập hay gặp trong \"xuất nhập khẩu\", \"xuất nhập cảnh\"."}
+{"id": "ko:w:bisanggu", "word": "비상구", "chars": "非常口", "reading": "phi thường khẩu", "status": "link", "viWord": "phi thường", "match": "false", "pos": "different", "viSense": "khác thường, xuất chúng", "note": "비상구 là lối thoát hiểm; 비상 là tình huống khẩn cấp, không phải phi thường."}
 {"id": "ko:w:sohwagi", "word": "소화기", "chars": "消火器", "reading": "tiêu hoả khí", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:bullyang", "word": "불량", "chars": "不良", "reading": "bất lương", "status": "link", "match": "false", "pos": "different", "viWord": "bất lương", "viSense": "gian ác, không lương thiện", "note": "불량 là hàng lỗi, hàng hỏng; không nói về người gian ác."}
 {"id": "ko:w:jepum", "word": "제품", "chars": "製品", "reading": "chế phẩm", "status": "link", "match": "shifted", "pos": "same", "viWord": "chế phẩm", "viSense": "chất làm ra bằng cách chế biến", "note": "제품 là sản phẩm, hàng làm ra nói chung; chế phẩm hẹp hơn, hay chỉ thuốc, hoá chất."}
@@ -509,7 +509,7 @@
 {"id": "ko:w:gang-aji", "word": "강아지", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:haendeupon", "word": "핸드폰", "chars": null, "reading": null, "status": "none", "why": "loanword"}
 {"id": "ko:w:jeonhwa", "word": "전화", "chars": "電話", "reading": "điện thoại", "status": "link", "match": "same", "pos": "same", "viWord": "điện thoại", "viSense": "máy để gọi, nói chuyện từ xa"}
-{"id": "ko:w:munja", "word": "문자", "chars": "文字", "reading": "văn tự", "status": "link", "match": "false", "pos": "same", "viWord": "văn tự", "viSense": "chữ viết; giấy tờ mua bán thời xưa", "note": "문자 ở đây là tin nhắn điện thoại; không phải giấy tờ."}
+{"id": "ko:w:munja", "word": "문자", "chars": "文字", "reading": "văn tự", "status": "link", "match": "shifted", "pos": "same", "viWord": "văn tự", "viSense": "chữ viết; giấy tờ mua bán thời xưa", "note": "문자 vốn là chữ viết, như văn tự; trong đời thường 문자 là tin nhắn điện thoại."}
 {"id": "ko:w:keompyuteo", "word": "컴퓨터", "chars": null, "reading": null, "status": "none", "why": "loanword"}
 {"id": "ko:w:inteonet", "word": "인터넷", "chars": null, "reading": null, "status": "none", "why": "loanword"}
 {"id": "ko:w:bimilbeonho", "word": "비밀번호", "chars": "祕密番號", "reading": "bí mật phiên hiệu", "status": "link", "match": "shifted", "pos": "same", "viWord": "bí mật", "viSense": "điều giấu kín, không cho ai biết", "note": "비밀번호 là mật khẩu, mã số bí mật: 비밀 là bí mật, 번호 là số."}
@@ -520,7 +520,7 @@
 {"id": "ko:w:gohyang", "word": "고향", "chars": "故鄕", "reading": "cố hương", "status": "link", "match": "same", "pos": "same", "viWord": "cố hương", "viSense": "quê cũ, nơi mình sinh ra"}
 {"id": "ko:w:bogo-sipeoyo", "word": "보고 싶어요", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:saenghwal", "word": "생활", "chars": "生活", "reading": "sinh hoạt", "status": "link", "match": "shifted", "pos": "same", "viWord": "sinh hoạt", "viSense": "ăn ở, hoạt động hằng ngày; họp nhóm", "note": "생활 là cuộc sống nói chung; sinh hoạt hẹp hơn, là việc ăn ở hằng ngày, họp nhóm."}
-{"id": "ko:w:munje", "word": "문제", "chars": "問題", "reading": "vấn đề", "status": "link", "match": "same", "pos": "same", "viWord": "vấn đề", "viSense": "điều cần xem xét, giải quyết"}
+{"id": "ko:w:munje", "word": "문제", "chars": "問題", "reading": "vấn đề", "status": "link", "match": "shifted", "pos": "same", "viWord": "vấn đề", "viSense": "điều cần xem xét, giải quyết", "note": "문제 vừa là vấn đề, vừa là câu hỏi, bài tập trong đề thi."}
 {"id": "ko:w:malsseum", "word": "말씀", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:sori", "word": "소리", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:saenggak", "word": "생각", "chars": null, "reading": null, "status": "none", "why": "native word"}
@@ -535,10 +535,10 @@
 {"id": "ko:w:hoe-uisil", "word": "회의실", "chars": "會議室", "reading": "hội nghị thất", "status": "none", "why": "no Vietnamese word (only the part 會議, hội nghị, is living)"}
 {"id": "ko:w:yeonghwagwan", "word": "영화관", "chars": "映畫館", "reading": "ánh hoạ quán", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:doseogwan", "word": "도서관", "chars": "圖書館", "reading": "đồ thư quán", "status": "none", "why": "archaic"}
-{"id": "ko:w:baekhwajeom", "word": "백화점", "chars": "百貨店", "reading": "bách hoá điếm", "status": "none", "why": "no Vietnamese word (only the part 百貨, bách hoá, is living)"}
+{"id": "ko:w:baekhwajeom", "word": "백화점", "chars": "百貨店", "reading": "bách hoá điếm", "status": "link", "viWord": "bách hoá", "match": "shifted", "viSense": "hàng tiêu dùng đủ loại", "note": "백화 là bách hoá, 점 là cửa hàng: 백화점 là trung tâm thương mại nhiều quầy hàng.", "pos": "same"}
 {"id": "ko:w:daehakgyo", "word": "대학교", "chars": "大學校", "reading": "đại học hiệu", "status": "link", "match": "same", "pos": "same", "viWord": "đại học", "viSense": "bậc học sau trung học phổ thông"}
 {"id": "ko:w:daehaksaeng", "word": "대학생", "chars": "大學生", "reading": "đại học sinh", "status": "link", "match": "shifted", "pos": "same", "viWord": "đại học", "viSense": "bậc học sau trung học phổ thông", "note": "대학생 là sinh viên: 대학 là đại học, 생 là người học như trong 학생."}
-{"id": "ko:w:godeunghaksaeng", "word": "고등학생", "chars": "高等學生", "reading": "cao đẳng học sinh", "status": "link", "match": "false", "pos": "same", "viWord": "cao đẳng", "viSense": "trường nghề sau trung học phổ thông", "note": "고등학생 là học sinh cấp ba; không phải sinh viên cao đẳng."}
+{"id": "ko:w:godeunghaksaeng", "word": "고등학생", "chars": "高等學生", "reading": "cao đẳng học sinh", "status": "link", "match": "false", "pos": "same", "viWord": "cao đẳng", "viSense": "bậc học dưới đại học, sau phổ thông", "note": "고등학생 là học sinh cấp ba; không phải sinh viên cao đẳng."}
 {"id": "ko:w:sutgarak", "word": "숟가락", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:jeotgarak", "word": "젓가락", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:geureut", "word": "그릇", "chars": null, "reading": null, "status": "none", "why": "native word"}
@@ -612,7 +612,7 @@
 {"id": "ko:w:joyonghi", "word": "조용히", "chars": null, "reading": null, "status": "none", "why": "native word today (nativised from 從容)"}
 {"id": "ko:w:ije", "word": "이제", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:naenyeon", "word": "내년", "chars": "來年", "reading": "lai niên", "status": "none", "why": "no Vietnamese word"}
-{"id": "ko:w:jangnyeon", "word": "작년", "chars": "昨年", "reading": "tác niên", "status": "none", "why": "no Vietnamese word"}
+{"id": "ko:w:jangnyeon", "word": "작년", "chars": "昨年", "reading": "tạc niên", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:olhae", "word": "올해", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:da-eum-dal", "word": "다음 달", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:jinandal", "word": "지난달", "chars": null, "reading": null, "status": "none", "why": "native word"}
@@ -664,7 +664,7 @@
 {"id": "ko:w:sonyeon", "word": "소년", "chars": "少年", "reading": "thiếu niên", "status": "link", "match": "shifted", "pos": "same", "viWord": "thiếu niên", "viSense": "trẻ khoảng 10 đến 15 tuổi", "note": "소년 chỉ nói về con trai, là cậu bé; thiếu niên gồm cả trai lẫn gái."}
 {"id": "ko:w:sonyeo", "word": "소녀", "chars": "少女", "reading": "thiếu nữ", "status": "link", "match": "shifted", "pos": "same", "viWord": "thiếu nữ", "viSense": "con gái đến tuổi dậy thì, còn trẻ", "note": "소녀 gồm cả bé gái còn nhỏ tuổi; thiếu nữ là con gái đã lớn."}
 {"id": "ko:w:bangmulgwan", "word": "박물관", "chars": "博物館", "reading": "bác vật quán", "status": "none", "why": "no Vietnamese word"}
-{"id": "ko:w:gyeongchalseo", "word": "경찰서", "chars": "警察署", "reading": "cảnh sát thự", "status": "none", "why": "no Vietnamese word (only the part 警察, cảnh sát, is living)"}
+{"id": "ko:w:gyeongchalseo", "word": "경찰서", "chars": "警察署", "reading": "cảnh sát thự", "status": "link", "viWord": "cảnh sát", "match": "shifted", "viSense": "lực lượng giữ trật tự, bắt tội phạm", "note": "경찰 là cảnh sát, 서 là sở: 경찰서 là đồn cảnh sát.", "pos": "same"}
 {"id": "ko:w:daesagwan", "word": "대사관", "chars": "大使館", "reading": "đại sứ quán", "status": "link", "match": "same", "pos": "same", "viWord": "đại sứ quán", "viSense": "cơ quan ngoại giao ở nước khác"}
 {"id": "ko:w:churipguk-samuso", "word": "출입국 사무소", "chars": "出入國事務所", "reading": "xuất nhập quốc sự vụ sở", "status": "none", "why": "no Vietnamese word (Vietnamese says xuất nhập cảnh)"}
 {"id": "ko:w:sicheong", "word": "시청", "chars": "市廳", "reading": "thị sảnh", "status": "none", "why": "archaic"}
@@ -682,11 +682,11 @@
 {"id": "ko:w:gyeolgeun", "word": "결근", "chars": "缺勤", "reading": "khuyết cần", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:jotoe", "word": "조퇴", "chars": "早退", "reading": "tảo thoái", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:sago", "word": "사고", "chars": "事故", "reading": "sự cố", "status": "link", "match": "shifted", "pos": "same", "viWord": "sự cố", "viSense": "trục trặc bất ngờ, máy móc hỏng", "note": "사고 là tai nạn, thường nặng, có thể có người bị thương; sự cố nhẹ hơn."}
-{"id": "ko:w:hwajae", "word": "화재", "chars": "火災", "reading": "hoả tai", "status": "link", "match": "same", "pos": "same", "viWord": "hoả tai", "viSense": "nạn cháy, hoả hoạn"}
+{"id": "ko:w:hwajae", "word": "화재", "chars": "火災", "reading": "hoả tai", "status": "link", "match": "same", "pos": "same", "viWord": "hoả tai", "viSense": "nạn cháy, hoả hoạn (cách nói cũ)"}
 {"id": "ko:w:daepi", "word": "대피", "chars": "待避", "reading": "đãi tị", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:gugeupcha", "word": "구급차", "chars": "救急車", "reading": "cứu cấp xa", "status": "none", "why": "no Vietnamese word (Vietnamese has the reverse, cấp cứu)"}
 {"id": "ko:w:eunggeupsil", "word": "응급실", "chars": "應急室", "reading": "ứng cấp thất", "status": "none", "why": "no Vietnamese word"}
-{"id": "ko:w:bohogu", "word": "보호구", "chars": "保護具", "reading": "bảo hộ cụ", "status": "none", "why": "no Vietnamese word (only the part 保護, bảo hộ, is living)"}
+{"id": "ko:w:bohogu", "word": "보호구", "chars": "保護具", "reading": "bảo hộ cụ", "status": "link", "viWord": "bảo hộ", "match": "shifted", "viSense": "che chở, giữ cho an toàn", "note": "보호 là bảo hộ, 구 là đồ dùng: 보호구 là đồ bảo hộ.", "pos": "same"}
 {"id": "ko:w:gwimagae", "word": "귀마개", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:boan-gyeong", "word": "보안경", "chars": "保眼鏡", "reading": "bảo nhãn kính", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:jigecha", "word": "지게차", "chars": "車", "reading": "xa", "status": "none", "why": "mixed (native 지게 + 車); no Vietnamese word"}
@@ -719,7 +719,7 @@
 {"id": "ko:w:jeungsang", "word": "증상", "chars": "症狀", "reading": "chứng trạng", "status": "none", "why": "archaic (today Vietnamese says triệu chứng)"}
 {"id": "ko:w:chigwa", "word": "치과", "chars": "齒科", "reading": "xỉ khoa", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:naegwa", "word": "내과", "chars": "內科", "reading": "nội khoa", "status": "link", "match": "same", "pos": "same", "viWord": "nội khoa", "viSense": "ngành chữa bệnh không cần mổ"}
-{"id": "ko:w:sohwaje", "word": "소화제", "chars": "消化劑", "reading": "tiêu hoá tễ", "status": "none", "why": "no Vietnamese word (only the part 消化, tiêu hoá, is living)"}
+{"id": "ko:w:sohwaje", "word": "소화제", "chars": "消化劑", "reading": "tiêu hoá tễ", "status": "link", "viWord": "tiêu hoá", "match": "shifted", "viSense": "biến thức ăn thành chất nuôi cơ thể", "note": "소화 là tiêu hoá, 제 là thuốc: 소화제 là thuốc tiêu hoá.", "pos": "same"}
 {"id": "ko:w:jintongje", "word": "진통제", "chars": "鎭痛劑", "reading": "trấn thống tễ", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:sangcheo", "word": "상처", "chars": "傷處", "reading": "thương xứ", "status": "none", "why": "no Vietnamese word"}
 {"id": "ko:w:samgyeopsal", "word": "삼겹살", "chars": "三", "reading": "tam", "status": "none", "why": "mixed (三 + native 겹살); no Vietnamese word"}
@@ -747,7 +747,7 @@
 {"id": "ko:w:binu", "word": "비누", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:chitsol", "word": "칫솔", "chars": "齒", "reading": "xỉ", "status": "none", "why": "mixed (齒 + native 솔); no Vietnamese word"}
 {"id": "ko:w:hyuji", "word": "휴지", "chars": "休紙", "reading": "hưu chỉ", "status": "none", "why": "no Vietnamese word"}
-{"id": "ko:w:jeon-gi", "word": "전기", "chars": "電氣", "reading": "điện khí", "status": "none", "why": "no Vietnamese word (only inside điện khí hoá; điện khí alone now means power from gas)"}
+{"id": "ko:w:jeon-gi", "word": "전기", "chars": "電氣", "reading": "điện khí", "status": "link", "match": "shifted", "pos": "different", "viWord": "điện khí hoá", "viSense": "đưa điện vào sản xuất và đời sống", "note": "전기 là điện dùng hằng ngày; tiếng Việt còn từ này trong \"điện khí hoá\"."}
 {"id": "ko:w:gaseu", "word": "가스", "chars": null, "reading": null, "status": "none", "why": "loanword"}
 {"id": "ko:w:gwallibi", "word": "관리비", "chars": "管理費", "reading": "quản lý phí", "status": "link", "match": "same", "pos": "same", "viWord": "phí quản lý", "viSense": "tiền trả cho việc quản lý"}
 {"id": "ko:w:jipju-in", "word": "집주인", "chars": "主人", "reading": "chủ nhân", "status": "link", "match": "shifted", "pos": "same", "viWord": "chủ nhân", "viSense": "người chủ, người sở hữu", "note": "집 là nhà, 주인 là chủ: 집주인 là chủ nhà cho thuê."}
@@ -804,7 +804,7 @@
 {"id": "ko:w:museopda", "word": "무섭다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:bureopda", "word": "부럽다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:chinhada", "word": "친하다", "chars": "親", "reading": "thân", "status": "link", "match": "same", "pos": "same", "viWord": "thân", "viSense": "gần gũi, quý mến nhau"}
-{"id": "ko:w:yumyeonghada", "word": "유명하다", "chars": "有名", "reading": "hữu danh", "status": "none", "why": "archaic (lives only in the idiom hữu danh vô thực)"}
+{"id": "ko:w:yumyeonghada", "word": "유명하다", "chars": "有名", "reading": "hữu danh", "status": "link", "viWord": "hữu danh vô thực", "match": "shifted", "pos": "same", "viSense": "có tiếng nhưng không có thực chất", "note": "유명하다 là nổi tiếng, thường là lời khen, không có ý \"vô thực\"."}
 {"id": "ko:w:ttokttokada", "word": "똑똑하다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:chakada", "word": "착하다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:dukkeopda", "word": "두껍다", "chars": null, "reading": null, "status": "none", "why": "native word"}
@@ -812,7 +812,7 @@
 {"id": "ko:w:mikkeureopda", "word": "미끄럽다", "chars": null, "reading": null, "status": "none", "why": "native word"}
 {"id": "ko:w:anjeonhada", "word": "안전하다", "chars": "安全", "reading": "an toàn", "status": "link", "match": "same", "pos": "same", "viWord": "an toàn", "viSense": "không có nguy hiểm"}
 {"id": "ko:w:geupada", "word": "급하다", "chars": "急", "reading": "cấp", "status": "none", "why": "no Vietnamese word on its own (only inside khẩn cấp, cấp bách)"}
-{"id": "ko:w:isanghada", "word": "이상하다", "chars": "異常", "reading": "dị thường", "status": "link", "match": "same", "pos": "same", "viWord": "dị thường", "viSense": "lạ, khác hẳn bình thường"}
+{"id": "ko:w:isanghada", "word": "이상하다", "chars": "異常", "reading": "dị thường", "status": "link", "match": "shifted", "pos": "same", "viWord": "dị thường", "viSense": "lạ, khác hẳn bình thường", "note": "이상하다 là lạ, có gì không ổn, dùng hằng ngày; dị thường mạnh hơn, là khác hẳn bình thường."}
 {"id": "ko:w:gandanhada", "word": "간단하다", "chars": "簡單", "reading": "giản đơn", "status": "link", "match": "same", "pos": "same", "viWord": "giản đơn", "viSense": "dễ, không rắc rối"}
 {"id": "ko:w:bokjapada", "word": "복잡하다", "chars": "複雜", "reading": "phức tạp", "status": "link", "match": "shifted", "pos": "same", "viWord": "phức tạp", "viSense": "rắc rối, khó hiểu, khó giải quyết", "note": "복잡하다 là phức tạp, và còn tả nơi đông đúc, chật người như tàu điện."}
 {"id": "ko:w:biseutada", "word": "비슷하다", "chars": null, "reading": null, "status": "none", "why": "native word"}

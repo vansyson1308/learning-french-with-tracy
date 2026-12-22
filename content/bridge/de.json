@@ -67,16 +67,6 @@
       "enId": "en:w:milk"
     },
     {
-      "id": "de:w:essen",
-      "status": "link",
-      "match": "same",
-      "pos": "same",
-      "sense": {
-        "vi": "ăn"
-      },
-      "enId": "en:w:eat"
-    },
-    {
       "id": "de:w:trinken",
       "status": "link",
       "match": "same",
@@ -188,19 +178,6 @@
         "vi": "cơm, gạo"
       },
       "enId": "en:w:rice"
-    },
-    {
-      "id": "de:w:ei",
-      "status": "link",
-      "match": "false",
-      "pos": "same",
-      "sense": {
-        "vi": "mắt"
-      },
-      "note": {
-        "vi": "das Ei đọc giống eye nhưng là quả trứng; mắt là das Auge."
-      },
-      "enId": "en:w:eye"
     },
     {
       "id": "de:w:fisch",
@@ -752,7 +729,7 @@
       "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "gọi món, đặt hàng; đơn hàng"
+        "vi": "trật tự, thứ tự; gọi món"
       },
       "note": {
         "vi": "die Ordnung là trật tự, in Ordnung là ổn; gọi món là bestellen."
@@ -857,19 +834,6 @@
         "vi": "gia đình"
       },
       "enId": "en:w:family"
-    },
-    {
-      "id": "de:w:viel",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "cảm thấy"
-      },
-      "note": {
-        "vi": "viel đọc giống feel nhưng là nhiều; cảm thấy là fühlen."
-      },
-      "enId": "en:w:feel"
     },
     {
       "id": "de:w:weit",
@@ -1580,19 +1544,6 @@
       "enId": "en:w:million"
     },
     {
-      "id": "de:w:ruhen",
-      "status": "link",
-      "match": "false",
-      "pos": "same",
-      "sense": {
-        "vi": "chạy"
-      },
-      "note": {
-        "vi": "ruhen là nghỉ ngơi, không phải chạy (run)."
-      },
-      "enId": "en:w:run"
-    },
-    {
       "id": "de:w:hoch",
       "status": "link",
       "match": "same",
@@ -1614,16 +1565,6 @@
         "vi": "herausfinden là tìm ra sự thật, thông tin; tìm thấy đồ vật là finden."
       },
       "enId": "en:w:find"
-    },
-    {
-      "id": "de:w:su",
-      "status": "link",
-      "match": "same",
-      "pos": "same",
-      "sense": {
-        "vi": "ngọt"
-      },
-      "enId": "en:w:sweet"
     },
     {
       "id": "de:w:foto",
@@ -1825,10 +1766,10 @@
       "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "sự nghỉ ngơi; nghỉ ngơi"
+        "vi": "phần còn lại; nghỉ ngơi"
       },
       "note": {
-        "vi": "der Rest chỉ là phần còn lại, không phải sự nghỉ ngơi."
+        "vi": "der Rest chỉ là phần còn lại (the rest), không phải sự nghỉ ngơi."
       },
       "enId": "en:w:rest"
     },
@@ -2314,10 +2255,10 @@
       "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "đứng"
+        "vi": "đứng; (danh từ) quầy hàng"
       },
       "note": {
-        "vi": "der Stand là quầy hàng, tình trạng; đứng (stand) là stehen."
+        "vi": "der Stand là quầy hàng, còn là tình trạng; động từ đứng (stand) là stehen."
       },
       "enId": "en:w:stand"
     },
@@ -2380,15 +2321,15 @@
     {
       "id": "de:w:kuchen",
       "status": "link",
-      "match": "same",
+      "match": "false",
       "pos": "same",
       "sense": {
-        "vi": "bánh ngọt"
+        "vi": "nhà bếp"
       },
       "note": {
         "vi": "der Kuchen là bánh ngọt; nhà bếp (kitchen) là die Küche."
       },
-      "enId": "en:w:cake"
+      "enId": "en:w:kitchen"
     },
     {
       "id": "de:w:freitag",
@@ -2425,19 +2366,6 @@
         "vi": "der Schüler là học sinh; trường học (school) là die Schule."
       },
       "enId": "en:w:school"
-    },
-    {
-      "id": "de:w:brust",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "chải, đánh (răng)"
-      },
-      "note": {
-        "vi": "die Brust là ngực, không phải chải (brush)."
-      },
-      "enId": "en:w:brush"
     },
     {
       "id": "de:w:offizier",
@@ -2665,7 +2593,7 @@
       "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "băng qua"
+        "vi": "dấu chữ thập; băng qua"
       },
       "note": {
         "vi": "das Kreuz là dấu chữ thập, thánh giá; băng qua (cross) là überqueren."
@@ -2809,7 +2737,7 @@
         "vi": "(mạo từ xác định)"
       },
       "note": {
-        "vi": "der chỉ đi với danh từ giống đực; the đi với mọi danh từ."
+        "vi": "der đi với danh từ giống đực làm chủ ngữ; the đi với mọi danh từ."
       },
       "enId": "en:w:the"
     },
@@ -2884,16 +2812,6 @@
         "vi": "was là cái gì; đừng nhầm với was trong tiếng Anh."
       },
       "enId": "en:w:what"
-    },
-    {
-      "id": "de:w:zu",
-      "status": "link",
-      "match": "same",
-      "pos": "same",
-      "sense": {
-        "vi": "đến, tới"
-      },
-      "enId": "en:w:to"
     },
     {
       "id": "de:w:wenn",
@@ -3002,7 +2920,7 @@
         "vi": "của tôi (đứng một mình)"
       },
       "note": {
-        "vi": "mein đứng trước danh từ như my: mein Buch; mine là meiner."
+        "vi": "mein đứng trước danh từ như my: mein Buch; mine là meiner, meine, meins."
       },
       "enId": "en:w:mine"
     },
@@ -3320,19 +3238,6 @@
         "vi": "sếp"
       },
       "enId": "en:w:boss"
-    },
-    {
-      "id": "de:w:schiff",
-      "status": "link",
-      "match": "false",
-      "pos": "same",
-      "sense": {
-        "vi": "ca làm việc"
-      },
-      "note": {
-        "vi": "das Schiff là con tàu, không phải ca làm việc (shift)."
-      },
-      "enId": "en:w:shift"
     },
     {
       "id": "de:w:kleid",
@@ -3727,7 +3632,7 @@
         "vi": "băng qua"
       },
       "note": {
-        "vi": "ankreuzen là đánh dấu x vào ô, không phải băng qua (cross)."
+        "vi": "ankreuzen là đánh dấu chéo (a cross) vào ô, không phải băng qua (to cross)."
       },
       "enId": "en:w:cross"
     },
@@ -3935,19 +3840,6 @@
       "enId": "en:w:name"
     },
     {
-      "id": "de:w:feiern",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "lửa, đám cháy"
-      },
-      "note": {
-        "vi": "feiern là ăn mừng, không phải lửa (fire); lửa là Feuer."
-      },
-      "enId": "en:w:fire"
-    },
-    {
       "id": "de:w:fehlen",
       "status": "link",
       "match": "false",
@@ -4123,16 +4015,6 @@
         "vi": "thông tin"
       },
       "enId": "en:w:information"
-    },
-    {
-      "id": "de:w:ja",
-      "status": "link",
-      "match": "same",
-      "pos": "same",
-      "sense": {
-        "vi": "vâng, có"
-      },
-      "enId": "en:w:yes"
     },
     {
       "id": "de:w:kalt",
@@ -4412,13 +4294,13 @@
     {
       "id": "de:w:praxis",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "luyện tập"
+        "vi": "luyện tập; phòng khám (của bác sĩ)"
       },
       "note": {
-        "vi": "die Praxis là phòng khám của bác sĩ, không phải luyện tập (practice)."
+        "vi": "die Praxis ở đây là phòng khám của bác sĩ; luyện tập (practice) là üben."
       },
       "enId": "en:w:practice"
     },
@@ -4654,7 +4536,7 @@
       "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "nhắn tin"
+        "vi": "văn bản; nhắn tin"
       },
       "note": {
         "vi": "der Text là văn bản, bài đọc; nhắn tin (text) là eine Nachricht schicken."
@@ -4683,19 +4565,6 @@
         "vi": "quả cà chua"
       },
       "enId": "en:w:tomato"
-    },
-    {
-      "id": "de:w:treppe",
-      "status": "link",
-      "match": "false",
-      "pos": "same",
-      "sense": {
-        "vi": "chuyến đi"
-      },
-      "note": {
-        "vi": "die Treppe là cầu thang, không phải chuyến đi (trip); chuyến đi là Reise."
-      },
-      "enId": "en:w:trip"
     },
     {
       "id": "de:w:ubernachten",
@@ -4923,19 +4792,6 @@
       "enId": "en:w:tell"
     },
     {
-      "id": "de:w:gabel",
-      "status": "link",
-      "match": "false",
-      "pos": "same",
-      "sense": {
-        "vi": "cái bàn"
-      },
-      "note": {
-        "vi": "die Gabel là cái nĩa, không phải cái bàn (table); cái bàn là Tisch."
-      },
-      "enId": "en:w:table"
-    },
-    {
       "id": "de:w:nudel",
       "status": "link",
       "match": "same",
@@ -5072,19 +4928,6 @@
         "vi": "hộ chiếu"
       },
       "enId": "en:w:passport"
-    },
-    {
-      "id": "de:w:wolke",
-      "status": "link",
-      "match": "false",
-      "pos": "different",
-      "sense": {
-        "vi": "đi bộ"
-      },
-      "note": {
-        "vi": "die Wolke là đám mây, không phải đi bộ (walk)."
-      },
-      "enId": "en:w:walk"
     }
   ]
 }
