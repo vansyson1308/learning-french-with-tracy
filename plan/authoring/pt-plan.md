@@ -22,7 +22,7 @@ D-12 (`plan/prompts/QC-2026-10-31.md`) makes pt-PT the text model only if two cl
 
 **What would reopen this:** two pt-PT speakers whose whole lineage is on the allowlist and who run on an allowed engine. The lexicon already carries Portugal's forms, so a later switch is a change of model text, not a new course.
 
-**Migration, to do at promote time, not now.** `pt-en` progress is keyed by surfaces. Every one of its 60 words is a `pt:w:*` lexeme with the pack's own surface, so no `legacySurfaces` entry is needed; `content/pt/lexicon/legacy-unmapped.json` is empty. The re-key needs a persistence step that names `pt` (see the comment at `V10_REKEYED_TARGETS` in `src/lib/persistence/migrations.ts`: the v10 list if no device build has v10 yet, otherwise the next version), with an RC3-style `pt-en` fixture.
+**Migration, to do at promote time, not now.** `pt-en` progress is keyed by surfaces. Every one of its 56 words is a `pt:w:*` lexeme with the pack's own surface, so no `legacySurfaces` entry is needed and no `legacy-unmapped.json` either. The re-key needs a persistence step that names `pt` (see the comment at `V10_REKEYED_TARGETS` in `src/lib/persistence/migrations.ts`: the v10 list if no device build has v10 yet, otherwise the next version), with an RC3-style `pt-en` fixture.
 
 ## Superseded decision (2026-10-30): pt-PT as the production model
 

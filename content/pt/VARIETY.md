@@ -19,10 +19,10 @@ A row with a lexeme is shown as a note on the teach card of the Brazilian word (
 | o banheiro | a casa de banho | `pt:w:casa-de-banho` → `pt:w:banheiro` |
 | o suco | o sumo | `pt:w:sumo` → `pt:w:suco` |
 | a geladeira | o frigorífico | `pt:w:frigorifico` → `pt:w:geladeira` |
-| o sorvete | o gelado | `pt:w:gelado` → `pt:w:sorvete` |
 | a xícara | a chávena | `pt:w:chavena` → `pt:w:xicara` |
 | o ponto de ônibus | a paragem | `pt:w:paragem` → `pt:w:ponto-de-onibus` |
 | o açougue | o talho | `pt:w:talho` → `pt:w:acougue` |
+| o sorvete | o gelado | none: *gelado* is also the everyday word for ice-cold, which the course uses; typed answers accept it |
 | o esporte | o desporto | `pt:w:desporto` → `pt:w:esporte` |
 
 `o sumo` is the one word the inherited `pt-en` pack teaches in Portugal's form. That pack keeps its bytes; `pt-vi` teaches *o suco*.
