@@ -128,7 +128,8 @@ HTTP 200; no page refused. "Read" means the full text was read on that date.
 - Speaking is face to face in the exam. The app plays the examiner with
   recorded lines, uses 4 word cards where the exam has 6, gives one subject
   where the exam lets the candidate choose between two, and does not mark
-  pronunciation, grammar or politeness. The three parts weigh the same, because
+  pronunciation, grammar or politeness. In the flower shop the learner pays by
+  card; in the exam the candidate pays with picture coins and notes. The three parts weigh the same, because
   13 of the 25 official points are given across the parts.
 - Each speaking part is shared out over its turns: a turn answered at the first
   try earns its share, a turn understood only after the examiner has rephrased

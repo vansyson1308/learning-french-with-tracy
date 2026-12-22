@@ -336,7 +336,7 @@ itself.
      listening and reading answer is ticked. Which one a session uses is not
      published.
   2. **The questions are in Vietnamese or English**; in the exam they are in French.
-  3. **225 words of the track are beyond the 126 the course teaches.** Their
+  3. **229 words of the track are beyond the 126 the course teaches.** Their
      meaning appears after the answer. Finishing the course is not enough for
      the format.
   4. **The message is not marked on the five official criteria.** The app

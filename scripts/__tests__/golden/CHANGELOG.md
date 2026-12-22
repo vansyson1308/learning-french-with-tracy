@@ -2174,3 +2174,13 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — P5k: audio sizes with the ear lab
 
 - compile: changed  content/reports/audio-size.json
+
+## 2026-12-22 — P5k: audit of the DELF A1 track, graders and glosses
+
+- compile: changed  src/content/exam/fr-exam-tracks.json
+- compile: changed  src/content/exam/fr-vi-exam-tracks.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-listening.json
+- compile: changed  src/content/reception/fr-reading.json
+- compile: changed  src/content/reception/fr-vi-reading.json

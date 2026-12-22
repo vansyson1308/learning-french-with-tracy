@@ -101,7 +101,11 @@ bouche | miệng | mouth
 bouteille | chai | bottle
 caisses | quầy thu ngân | tills
 centre | trung tâm | centre
-chambre | phòng ngủ | bedroom
+chambre | phòng, phòng ngủ | room, bedroom
+livre/livres | sách | book
+sans | không có | without
+avant | trước | before
+jaune/jaunes | màu vàng | yellow
 chaque | mỗi | each
 chaussures | giày | shoes
 chemise | áo sơ mi | shirt
