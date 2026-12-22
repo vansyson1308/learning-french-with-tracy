@@ -162,7 +162,7 @@ describe("plain text", () => {
     expect(r.parts.length).toBeGreaterThan(2);
     const back = r.parts.flatMap((_, i) => {
       const part = r.read(i);
-      if (part.kind !== "text") throw new Error(part.reason);
+      if (part.kind !== "text") throw new Error(JSON.stringify(part));
       expect(part.sentences.join("").length).toBeLessThanOrEqual(OWN_TEXT_LIMITS.textChars);
       return part.sentences;
     });
@@ -180,6 +180,29 @@ describe("plain text", () => {
     expect(sizeProblem("a.epub", OWN_TEXT_LIMITS.bookBytes + 1)).toBe("bookTooLarge");
     expect(sizeProblem("a.srt", OWN_TEXT_LIMITS.fileBytes + 1)).toBe("fileTooLarge");
     expect(sizeProblem("a.srt", undefined)).toBeNull();
+  });
+
+  test("a file that is one paragraph, or one of open style marks, takes linear time", () => {
+    const quickest = (work: () => void) =>
+      Math.min(
+        ...[1, 2, 3].map(() => {
+          const at = performance.now();
+          work();
+          return performance.now() - at;
+        })
+      );
+    const cases: [string, (n: number) => void][] = [
+      ["wrapped lines", (n) => void paragraphsOfText(("palabra ".repeat(9) + "\n").repeat(n * 800))],
+      ["style marks", (n) => void subtitleLines(`00:01 --> 00:02\n${"{\\".repeat(n * 2000)}`)],
+      ["short style marks", (n) => void subtitleLines(`00:01 --> 00:02\n${`${"{\\".repeat(900)}\n`.repeat(n * 5)}`)],
+      ["cues that go on", (n) => void subtitleLines("00:01 --> 00:02\nhola a\n\n00:02 --> 00:03\ntodos los\n\n".repeat(n * 300))],
+    ];
+    for (const [name, work] of cases) {
+      const quarter = quickest(() => work(16));
+      const whole = quickest(() => work(64));
+      // Four times the text: 4 when linear, 16 when quadratic. What takes no time at all proves nothing.
+      expect([name, whole < 250 || whole / quarter < 9]).toEqual([name, true]);
+    }
   });
 
   test("titles", () => {
@@ -200,6 +223,23 @@ describe("subtitles", () => {
     const r = importFile(utf8(vtt), "x.vtt", "latin");
     expect(r.kind === "text" && r.source).toBe("subtitles");
     expect(text(r)).toEqual(["Buenos días", "La la"]);
+  });
+
+  test("vtt: rolling captions, as video sites write them, say each line once", () => {
+    const cue = (a: string, b: string, lines: string) => `00:00:0${a} --> 00:00:0${b}\n${lines}\n\n`;
+    const rolling =
+      "WEBVTT\nKind: captions\n\n" +
+      cue("0.000", "2.000", " \nhola<00:00:00.5><c> a</c><c> todos</c>") +
+      cue("2.000", "2.010", "hola a todos\n ") +
+      cue("2.010", "4.000", "hola a todos\nbienvenidos<00:00:03><c> al</c><c> canal</c>") +
+      cue("4.000", "4.010", "bienvenidos al canal\n ") +
+      cue("4.010", "6.000", "bienvenidos al canal\nHoy<c> vamos</c>");
+    expect(subtitleLines(rolling)).toEqual(["hola a todos bienvenidos al canal", "Hoy vamos"]);
+    const growing = cue("0.000", "1.000", "Hoy vamos") + cue("1.000", "2.000", "Hoy vamos a cocinar") + cue("2.000", "3.000", "Hoy vamos a cocinar arroz.");
+    expect(subtitleLines(growing)).toEqual(["Hoy vamos a cocinar arroz."]);
+    // Not rolling: what a speaker says again later, and a longer answer after a full stop, stay.
+    const plainTalk = cue("0.000", "1.000", "Sí.") + cue("1.000", "2.000", "Sí. Vamos.") + cue("2.000", "3.000", "Sí.");
+    expect(subtitleLines(plainTalk)).toEqual(["Sí.", "Sí. Vamos.", "Sí."]);
   });
 
   test("Japanese cues join without a space; pasted subtitles are recognised", () => {
@@ -286,6 +326,11 @@ describe("epub", () => {
     const r = parts(importFile(epubOf({ chapters: [{ title: "Foto", body: "<img src='a.png'/>" }, { title: "Bomba", body: "<p>a</p>".repeat(700_000) }, { title: "Largo", body: "<p>Hola a todos los amigos de aquí.</p>".repeat(9000) }] }), "x.epub", "latin"));
     expect(reason(r.read(0))).toBe("empty");
     expect(reason(r.read(1))).toBe("bookTooLarge");
-    expect(reason(r.read(2))).toBe("textTooLong");
+    // A chapter above the cap is offered in parts like a long plain text, and the parts are the whole chapter.
+    const long = r.read(2);
+    if (long.kind !== "parts") throw new Error(JSON.stringify(long));
+    const pieces = long.parts.map((_, i) => text({ source: "epub", title: "", ...long.read(i) } as ImportResult));
+    expect(pieces.length).toBeGreaterThan(1);
+    expect(pieces.flat()).toEqual(Array<string>(9000).fill("Hola a todos los amigos de aquí."));
   });
 });

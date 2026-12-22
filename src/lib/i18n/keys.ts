@@ -325,7 +325,6 @@ export type MessageKey =
   | "ownText.problem.encrypted"
   | "ownText.problem.fileTooLarge"
   | "ownText.problem.storageFull"
-  | "ownText.problem.textTooLong"
   | "ownText.problem.tooManyTexts"
   | "ownText.problem.totalTooLarge"
   | "ownText.problem.unreadable"
@@ -734,4 +733,4 @@ export type MessageKey =
   | "weekdayFull.5"
   | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 732;
+export const MESSAGE_KEY_COUNT = 731;

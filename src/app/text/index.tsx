@@ -54,7 +54,6 @@ export default function OwnTextsScreen() {
       t(`ownText.problem.${reason}` as MessageKey, {
         mb,
         texts: OWN_TEXT_LIMITS.texts,
-        chars: OWN_TEXT_LIMITS.textChars.toLocaleString(lang),
         total: OWN_TEXT_LIMITS.totalChars.toLocaleString(lang),
       })
     );
@@ -95,8 +94,10 @@ export default function OwnTextsScreen() {
   const addPart = (from: Parts, i: number) => {
     setProblem(null);
     const part = from.read(i);
+    const title = `${from.title} – ${partTitle(from, i)}`;
     if (part.kind === "problem") fail(part.reason);
-    else void add({ title: `${from.title} – ${partTitle(from, i)}`, source: from.source, sentences: part.sentences });
+    else if (part.kind === "parts") setMode({ kind: "parts", from: { ...part, title, language: from.language } });
+    else void add({ title, source: from.source, sentences: part.sentences });
   };
   /** What the book says of itself; a missing or general tag ("und") says nothing. */
   const bookLanguage = (from: Parts) => {
