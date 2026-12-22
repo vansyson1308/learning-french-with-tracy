@@ -1765,3 +1765,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — memory: merge of the bridge after its review
 
 - no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — stories: merge of the memory and bridge branches
+
+- no golden changed (manifest and snapshots identical)

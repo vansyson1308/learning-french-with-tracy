@@ -1,6 +1,6 @@
 # Privacy policy
 
-Version 1.3 — effective 2026-11-05
+Version 1.4 — effective 2026-12-22
 
 ## In short
 
@@ -10,11 +10,11 @@ The one exception to "nothing leaves the device" is speaking practice: the app a
 
 ## What stays on your device
 
-Learning progress: which lessons you finished, points and streaks, spaced-repetition scheduling for words you have met, the results of the level checks you take, your placement result, and settings such as theme, app language and daily goal. This is stored on your device in the app's private storage — a local database for your spaced-repetition cards and review history, and a settings store for everything else — and is not sent anywhere by the app.
+Learning progress: which lessons you finished, points and streaks, spaced-repetition scheduling for words you have met, the results of the level checks you take, your placement result, and settings such as theme, app language and daily goal. In stories the app also notes the parts you read or listened to, the words you looked up and your answers to the questions inside a story (at most the latest 500 notes), to choose which words to review. If you ask for a review schedule fitted to your memory, it is worked out from your own reviews on the device and kept there. This is stored on your device in the app's private storage — a local database for your spaced-repetition cards and review history, and a settings store for everything else — and is not sent anywhere by the app.
 
 Device backups: on iPhone, a backup of your phone (iCloud or a computer) can include the app's private storage under Apple's own backup terms; on Android the app opts out of automatic app-data backup, so your progress is copied off the phone only when you export a backup yourself. When you import a backup, and once when the app first moves your history into the local database, the app keeps a safety copy of your previous progress as a file in its own documents folder on the device.
 
-The dictionaries bundled with the app (word data, pronunciation, examples) are read-only content; using them records nothing about you.
+The dictionaries bundled with the app (word data, pronunciation, examples) are read-only content; apart from the words you look up inside a story, using them records nothing about you.
 
 Nothing you write in writing practice is stored beyond checking your answer and showing you feedback; it is not kept in progress data.
 
@@ -68,7 +68,7 @@ The support contact for this app is published on its store listing.
 
 # Chính sách quyền riêng tư
 
-Phiên bản 1.3 — hiệu lực từ 2026-11-05
+Phiên bản 1.4 — hiệu lực từ 2026-12-22
 
 ## Tóm tắt
 
@@ -78,11 +78,11 @@ Ngoại lệ duy nhất của “không có gì rời khỏi thiết bị” là
 
 ## Những gì ở lại trên thiết bị của bạn
 
-Tiến độ học: bài học bạn đã hoàn thành, điểm và chuỗi ngày, lịch ôn tập ngắt quãng cho các từ bạn đã gặp, kết quả các bài kiểm tra trình độ bạn làm, kết quả kiểm tra đầu vào, và các cài đặt như giao diện, ngôn ngữ hiển thị và mục tiêu hằng ngày. Dữ liệu này được lưu trên thiết bị của bạn trong bộ nhớ riêng của ứng dụng — một cơ sở dữ liệu cục bộ cho thẻ ôn tập ngắt quãng và lịch sử ôn tập, và một kho cài đặt cho mọi thứ còn lại — và không được ứng dụng gửi đi đâu cả.
+Tiến độ học: bài học bạn đã hoàn thành, điểm và chuỗi ngày, lịch ôn tập ngắt quãng cho các từ bạn đã gặp, kết quả các bài kiểm tra trình độ bạn làm, kết quả kiểm tra đầu vào, và các cài đặt như giao diện, ngôn ngữ hiển thị và mục tiêu hằng ngày. Khi bạn đọc truyện, ứng dụng còn ghi lại phần bạn đã đọc hoặc nghe, những từ bạn tra và câu trả lời của bạn cho các câu hỏi trong truyện (nhiều nhất là 500 ghi chép gần nhất), để chọn từ cần ôn. Nếu bạn yêu cầu một lịch ôn khớp với trí nhớ của mình, lịch đó được tính từ chính các lần ôn của bạn ngay trên thiết bị và được giữ ở đó. Dữ liệu này được lưu trên thiết bị của bạn trong bộ nhớ riêng của ứng dụng — một cơ sở dữ liệu cục bộ cho thẻ ôn tập ngắt quãng và lịch sử ôn tập, và một kho cài đặt cho mọi thứ còn lại — và không được ứng dụng gửi đi đâu cả.
 
 Sao lưu thiết bị: trên iPhone, bản sao lưu điện thoại (iCloud hoặc máy tính) có thể bao gồm bộ nhớ riêng của ứng dụng theo điều khoản sao lưu của Apple; trên Android, ứng dụng không tham gia sao lưu dữ liệu ứng dụng tự động, nên tiến độ của bạn chỉ được sao chép ra khỏi điện thoại khi chính bạn xuất bản sao lưu. Khi bạn nhập một bản sao lưu, và một lần duy nhất khi ứng dụng chuyển lịch sử của bạn vào cơ sở dữ liệu cục bộ, ứng dụng giữ một bản sao an toàn của tiến độ trước đó dưới dạng tệp trong thư mục tài liệu riêng của nó trên thiết bị.
 
-Các từ điển đi kèm ứng dụng (dữ liệu từ, cách phát âm, ví dụ) là nội dung chỉ đọc; việc dùng chúng không ghi lại gì về bạn.
+Các từ điển đi kèm ứng dụng (dữ liệu từ, cách phát âm, ví dụ) là nội dung chỉ đọc; ngoài những từ bạn tra trong truyện, việc dùng chúng không ghi lại gì về bạn.
 
 Những gì bạn viết trong phần luyện viết không được lưu ngoài việc kiểm tra câu trả lời và hiển thị nhận xét; chúng không được giữ trong dữ liệu tiến độ.
 

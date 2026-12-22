@@ -35,8 +35,6 @@ Reading time (estimate, not measured with people): at most 1.3 in all stories of
 
 A scripted browser run of a web export (390 × 844, Spanish story with bundled audio, not committed): the voice waited after 2.9 s for a sentence of 2.6 s, and again after 47.3 s for sentences of 44.7 s; the question scrolled into view; the encounters and one review were stored; no page error. The same flow with the device voice and with no voice runs in jest (`integration-tests/story-recall.test.tsx`).
 
-**Red on the base branch as well:** three tests of `integration-tests/today-tab.test.tsx` ("5 new words" is now "10"). Since P5a the Today tab counts the daily new words too, and the test still expects the old number. Not changed here.
-
 ## Left for the owner
 
 A look at the question card on a real phone, with a screen reader and with large text.
