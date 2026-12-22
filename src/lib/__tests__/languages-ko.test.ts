@@ -267,3 +267,43 @@ describe("P4e review: a writing slot takes particles, adverbs and amounts", () =
     expect(write("침대가 책상 있어요.", ["침대 있어요"])).toBe("does_not_meet_rubric");
   });
 });
+
+describe("P4e review: typed answers that say the same thing", () => {
+  const same = (typed: string, key: string) =>
+    course.normalizeLenient(typed) === course.normalizeLenient(key) ||
+    course.normalizeLenientAlternate!(typed) === course.normalizeLenientAlternate!(key) ||
+    course.alignAnswerToKey!(course.normalizeLenient(typed), course.normalizeLenient(key)) === course.normalizeLenient(key);
+  test.each([
+    ["오늘 6시에 퇴근해요", "오늘 여섯 시에 퇴근해요."],
+    ["5,000원이에요", "오천 원이에요."],
+    ["200만 원이에요", "이백만 원이에요."],
+    ["전화번호는 010 1234 5678이에요", "전화번호는 010-1234-5678이에요."],
+    ["이건 제 여권이에요", "이것은 제 여권이에요."],
+    ["이거는 제 여권이에요", "이것은 제 여권이에요."],
+    ["이게 뭐예요", "이것이 뭐예요?"],
+    ["이거예요", "이것이에요."],
+    ["어제는 재밌었어요", "어제는 재미있었어요."],
+    ["영화를 보았어요", "영화를 봤어요."],
+    ["한국어를 배우어요", "한국어를 배워요."],
+    ["친구한테 전화해요", "친구에게 전화해요."],
+    ["TV를 안 봐요", "텔레비전을 안 봐요."],
+    ["나는 학생이에요", "저는 학생이에요."],
+    ["전 학생이에요", "저는 학생이에요."],
+    ["저 학생이에요", "저는 학생이에요."],
+    ["오늘 나는 바빠요", "오늘 저는 바빠요."],
+    ["저의 방은 깨끗해요", "제 방은 깨끗해요."],
+    ["내 방은 깨끗해요", "제 방은 깨끗해요."],
+    ["휴대전화가 없어요", "핸드폰이 없어요."],
+  ])("%s = %s", (typed, key) => expect(same(typed, key)).toBe(true));
+  test.each([
+    ["저를 학생이에요", "저는 학생이에요."],
+    ["물이 마셔요", "물을 마셔요."],
+    ["학생예요", "학생이에요."],
+    ["일곱 시에 가요", "여섯 시에 가요."],
+    ["여섯 시에 갔어요", "여섯 시에 가요."],
+    ["저 사람은 의사예요", "그 사람은 의사예요."],
+    ["15000원이에요", "천오백 원이에요."],
+    ["저는 가요", "저도 가요."],
+    ["텔레비전를 안 봐요", "텔레비전을 안 봐요."],
+  ])("%s is not %s", (typed, key) => expect(same(typed, key)).toBe(false));
+});

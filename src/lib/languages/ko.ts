@@ -232,14 +232,72 @@ export function normalizeLenientKorean(text: string): string {
 }
 
 /**
+ * The commonest ways to write the same appliance word (a recogniser writes TV; three everyday words for a mobile phone).
+ * A particle that follows changes with the word's last sound: TV를 → 텔레비전을.
+ */
+const SAME_WORD: readonly [RegExp, string][] = [
+  [/(?:(?<![a-z])tv(?![a-z])|티비|티브이)(를|는|가|와|랑)?/g, "텔레비전"],
+  [/휴대폰|휴대전화(를|는|가|와|랑)?/g, "핸드폰"],
+];
+const AFTER_CONSONANT: Readonly<Record<string, string>> = { 를: "을", 는: "은", 가: "이", 와: "과", 랑: "이랑" };
+function foldSameWords(text: string): string {
+  return SAME_WORD.reduce((out, [forms, word]) => out.replace(forms, (_m, particle?: string) => word + (particle ? AFTER_CONSONANT[particle] : "")), text);
+}
+
+/**
  * Spoken form: the lenient one, with digits folded (foldKoreanDigits), a sentence mark read as a space (볼까요?일곱),
  * 에요 written 예요 (one sound: 8시에요 = 여덟 시예요, 월요일이예요 = 월요일이에요) and a half hour in minutes (세 시 반 =
  * 3시 30분).
  */
 export function foldSpokenKorean(text: string): string {
-  return normalizeLenientKorean(foldKoreanDigits(widthFold(text)).replace(/[.,!?;:…]/g, " "))
+  return foldSameWords(normalizeLenientKorean(foldKoreanDigits(widthFold(text)).replace(/[.,!?;:…]/g, " ")))
     .replace(/에요/g, "예요")
     .replace(/시 ?반(?=$| |[은이에예입])/g, "시 삼십 분");
+}
+
+/** Vowel contractions a verb form may leave open: 보아요 → 봐요, 배우었 → 배웠, 마시어 → 마셔, 되어 → 돼, 하여 → 해. */
+const OPEN_VOWELS: Readonly<Record<string, string>> = { "ㅗㅏ": "ㅘ", "ㅜㅓ": "ㅝ", "ㅣㅓ": "ㅕ", "ㅚㅓ": "ㅙ" };
+function contractVowels(text: string): string {
+  return text.replace(/하여(?=[요ㅆ]|$)/g, "해").replace(/하였/g, "했").replace(/([가-힣])([아어았었])/g, (m, stem: string, ending: string) => {
+    const a = stem.charCodeAt(0) - SYLLABLE_BASE;
+    const b = ending.charCodeAt(0) - SYLLABLE_BASE;
+    if (a % 28 !== 0) return m;
+    const vowel = OPEN_VOWELS[JUNG[Math.floor((a % 588) / 28)]! + JUNG[Math.floor((b % 588) / 28)]!];
+    return vowel === undefined ? m : String.fromCharCode(SYLLABLE_BASE + (Math.floor(a / 588) * 21 + JUNG.indexOf(vowel)) * 28 + (b % 28));
+  });
+}
+
+/**
+ * P4e review: the form under which two typed answers are the same answer. Spacing; numbers in digits or in words (6시 =
+ * 여섯 시, 5,000원 = 오천 원) and as people write phones, times and dates; the spoken contractions (이건 = 이거는 = 이것은,
+ * 이게 = 이것이, 이걸 = 이것을; 재밌다 = 재미있다; 보아요 = 봐요); 한테 = 에게; TV = 텔레비전. Never a particle, an ending or a
+ * speech level: those are the lesson.
+ */
+export function foldTypedKorean(text: string): string {
+  let out = normalizeLenientKorean(foldKoreanDigits(widthFold(text)).replace(/[.,!?;:…]/g, " "));
+  out = foldSameWords(spellKoreanDigitRuns(koreanNativeCounters(out)))
+    .replace(/(^| )([이그저])(?:건|거는)(?= |$)/g, "$1$2것은")
+    .replace(/(^| )([이그저])(?:게|거가)(?= |$)/g, "$1$2것이")
+    .replace(/(^| )([이그저])(?:걸|거를)(?= |$)/g, "$1$2것을")
+    .replace(/(^| )([이그저])거(예요|도|입니다|입니까)/g, (_m, pre: string, d: string, rest: string) => `${pre}${d}것${rest === "예요" ? "이에요" : rest}`)
+    .replace(/재밌/g, "재미있")
+    .replace(/한테/g, "에게");
+  return contractVowels(out).replace(/ /g, "");
+}
+
+/** The words a Vietnamese "tôi" / "của tôi" is said with beside the taught 저는 / 제. */
+const FIRST_PERSON: Readonly<Record<string, ReadonlySet<string>>> = {
+  저는: new Set(["나는", "난", "전", "저"]),
+  제: new Set(["저의", "내", "나의"]),
+};
+
+/** An answer with another first-person word where the key has 저는 / 제, word for word; the key when nothing else differs. */
+function alignKoreanAnswer(answer: string, key: string): string {
+  const keyWords = key.split(" ");
+  const words = answer.split(" ");
+  if (!keyWords.some((w) => w in FIRST_PERSON)) return answer;
+  const aligned = words.map((w, i) => (FIRST_PERSON[keyWords[i] ?? ""]?.has(w) ? keyWords[i]! : w)).join(" ");
+  return foldTypedKorean(aligned) === foldTypedKorean(key) ? key : answer;
 }
 
 /** Strict form: width, case, NFC, punctuation; uncomposed jamo and spacing count. */
@@ -386,7 +444,8 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
     numberToWords: koreanSinoNumber,
     spellDigits: spellKoreanDigits,
     normalizeLenient: normalizeLenientKorean,
-    normalizeLenientAlternate: (text) => normalizeLenientKorean(text).replace(/ /g, ""),
+    normalizeLenientAlternate: foldTypedKorean,
+    alignAnswerToKey: alignKoreanAnswer,
     normalizeStrict: normalizeStrictKorean,
     foldSpoken: foldSpokenKorean,
     tokenize: (folded) => {
