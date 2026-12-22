@@ -4,13 +4,14 @@
  * speech service, a pause does not end the recording, and it works for a language the recogniser does not know.
  *
  * The microphone opens only after a tap, and the permission is asked at that tap (on the web even looking up the
- * permission would ask, so nothing is looked up before). There is one file at a time. It is deleted when a new
- * recording starts, when the sentence changes, when the app goes to the background and when the screen closes; the sweep
- * at the start of the app takes what a killed app left.
+ * permission would ask, so nothing is looked up before), and closes with the screen, also in a browser, where releasing
+ * the recorder does nothing. There is one file at a time. It is deleted when a new recording starts, when the sentence
+ * changes, when the app goes to the background and when the screen closes; the sweep at the start of the app takes what a
+ * killed app left.
  */
 import { AudioQuality, IOSOutputFormat, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, type RecordingOptions } from "expo-audio";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { AppState } from "react-native";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { AppState, Platform } from "react-native";
 
 import { restorePlaybackAudioMode, stopSpeechPlayback } from "../audio";
 import { deleteRecording, sweepSpeechCache } from "../speech/speech-cache";
@@ -44,8 +45,6 @@ export type VoiceRecorder = {
   elapsedMs: number;
   start: () => void;
   stop: () => void;
-  /** Ends an attempt and deletes its file. */
-  discard: () => void;
 };
 
 export function useVoiceRecorder(onReady: (uri: string) => void): VoiceRecorder {
@@ -65,13 +64,29 @@ export function useVoiceRecorder(onReady: (uri: string) => void): VoiceRecorder 
     setState(next);
   };
 
+  /** Where the recording is; null also when the recorder was already released with the screen. */
+  const file = () => {
+    try {
+      return recorder.uri;
+    } catch {
+      return null;
+    }
+  };
+
   /** Ends a recording nobody will hear. */
   const abandon = () => {
-    free.current = recorder
-      .stop()
-      .catch(() => {})
-      .then(() => deleteOne(recorder.uri))
-      .then(restorePlaybackAudioMode);
+    const uri = file();
+    const end = async () => {
+      try {
+        await recorder.stop();
+      } catch {
+        // Nothing was running, or the recorder was released and has stopped by that.
+      }
+      deleteOne(uri);
+      deleteOne(file());
+      await restorePlaybackAudioMode();
+    };
+    free.current = end();
     return free.current;
   };
 
@@ -98,7 +113,11 @@ export function useVoiceRecorder(onReady: (uri: string) => void): VoiceRecorder 
       await free.current;
       await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: true });
       await recorder.prepareToRecordAsync();
-      if (!current()) return void abandon();
+      if (!current()) {
+        // In a browser only a recorder that has run lets go of the microphone.
+        if (Platform.OS === "web") recorder.record();
+        return void abandon();
+      }
       recorder.record();
       setElapsedMs(0);
       become({ ...IDLE, phase: "recording", startedAt: Date.now() });
@@ -112,32 +131,40 @@ export function useVoiceRecorder(onReady: (uri: string) => void): VoiceRecorder 
     const { phase, attempt, startedAt } = now.current;
     if (phase !== "recording") return;
     become({ ...now.current, phase: "stopping" });
-    let uri: string | null = null;
-    try {
-      await recorder.stop();
-      uri = recorder.uri;
-    } catch {
-      failed.current = true;
-    }
-    // The player must not start while the phone is still set to record: it would be very quiet on an iPhone.
-    await restorePlaybackAudioMode();
+    const end = async () => {
+      let made: string | null = null;
+      try {
+        await recorder.stop();
+        made = recorder.uri;
+      } catch {
+        failed.current = true;
+      }
+      // The player must not start while the phone is still set to record: it would be very quiet on an iPhone.
+      await restorePlaybackAudioMode();
+      return made;
+    };
+    const ending = end();
+    free.current = ending;
+    const uri = await ending;
     if (now.current.attempt !== attempt) return deleteOne(uri);
-    const problem = Date.now() - startedAt < RECORDING_MIN_MS ? "short" : failed.current || !uri ? "failed" : null;
-    if (problem) {
+    const short = Date.now() - startedAt < RECORDING_MIN_MS;
+    if (short || failed.current || !uri) {
       deleteOne(uri);
-      return become({ ...IDLE, problem });
+      return become({ ...IDLE, problem: short ? "short" : "failed" });
     }
     become({ ...IDLE, uri });
-    onReady(uri!);
+    onReady(uri);
   };
 
-  const background = useEffectEvent(() => {
-    // Not while the permission is asked: its dialog also sends the app to the background.
-    if (now.current.phase === "recording") discard();
+  const away = useEffectEvent((background: boolean) => {
+    const { phase, uri } = now.current;
+    // Not while the permission is asked: its dialog also takes the app away. A finished recording survives a glance at
+    // the notifications ("inactive"), not the background.
+    if (phase === "recording" || (background && (phase === "stopping" || uri))) discard();
   });
   useEffect(() => {
     const sub = AppState.addEventListener("change", (next) => {
-      if (next !== "active") background();
+      if (next !== "active") away(next === "background");
     });
     return () => sub.remove();
   }, []);
@@ -157,13 +184,14 @@ export function useVoiceRecorder(onReady: (uri: string) => void): VoiceRecorder 
     const { phase, uri } = now.current;
     now.current.attempt += 1;
     deleteOne(uri);
-    // The recorder is released with the screen; the file of an unfinished recording is taken by the sweep.
+    if (phase === "recording") void abandon();
+    else if (phase !== "idle") void restorePlaybackAudioMode();
     sweepSpeechCache();
-    if (phase !== "idle") void restorePlaybackAudioMode();
   });
-  useEffect(() => () => leave(), []);
+  // A layout effect ends before the recorder is released, so that it can still be stopped.
+  useLayoutEffect(() => () => leave(), []);
 
-  return { phase: state.phase, uri: state.uri, problem: state.problem, elapsedMs, start: () => void start(), stop: () => void stop(), discard };
+  return { phase: state.phase, uri: state.uri, problem: state.problem, elapsedMs, start: () => void start(), stop: () => void stop() };
 }
 
 /** In a browser the recording is a blob in memory, not a file. */

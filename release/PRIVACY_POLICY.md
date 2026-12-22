@@ -30,7 +30,7 @@ Before a spoken check that could use network-backed recognition, the app tells y
 
 What the app keeps: the recognized text is used only to check your answer and is held in memory for the current session; it is not written to your progress data or to backups. In practice mode, when your device supports it, a recording of your attempt is saved in a temporary cache folder so you can listen to yourself; it is deleted when you move on and the whole folder is swept at the end of the session. Scored checks never keep a recording.
 
-In "Shadowing", where you say a sentence after a model, no speech recognition runs: your device only records you, so that you can hear yourself after the model. There is one such recording at a time, in the app's temporary cache folder. It is deleted when you record again, go on or close the screen, and at the latest the next time the app starts. The app does not judge it, turn it into text or send it anywhere.
+In "Shadowing", where you say a sentence after a model, no speech recognition runs: your device only records you, so that you can hear yourself after the model. There is one such recording at a time, in the app's temporary cache folder. It is deleted when you record again, go on, close the screen or leave the app, and at the latest the next time the app starts. The app does not judge it, turn it into text or send it anywhere.
 
 You can withdraw microphone or speech-recognition permission at any time in your device's settings. Every lesson, reading, listening and writing feature keeps working without them; only the speaking parts are then skipped.
 
@@ -102,7 +102,7 @@ Trước một bài kiểm tra nói có thể dùng nhận dạng qua mạng, �
 
 Những gì ứng dụng giữ lại: văn bản được nhận dạng chỉ dùng để kiểm tra câu trả lời và được giữ trong bộ nhớ tạm cho phiên hiện tại; nó không được ghi vào dữ liệu tiến độ hay bản sao lưu. Ở chế độ luyện tập, khi thiết bị hỗ trợ, bản ghi âm lượt thử của bạn được lưu trong một thư mục bộ nhớ đệm tạm thời để bạn nghe lại chính mình; nó bị xóa khi bạn chuyển bước và cả thư mục được dọn sạch khi kết thúc phiên. Các bài kiểm tra có chấm điểm không bao giờ giữ bản ghi âm.
 
-Trong phần “Nói theo”, khi bạn nói lại một câu theo mẫu, ứng dụng không dùng nhận dạng giọng nói: thiết bị chỉ ghi âm để bạn nghe lại giọng mình sau câu mẫu. Mỗi lúc chỉ có một bản ghi như vậy, trong thư mục bộ nhớ đệm tạm thời của ứng dụng. Nó bị xóa khi bạn nói lại, sang câu khác hoặc đóng màn hình, và chậm nhất là lần mở ứng dụng kế tiếp. Ứng dụng không chấm bản ghi này, không chuyển nó thành văn bản và không gửi nó đi đâu.
+Trong phần “Nói theo”, khi bạn nói lại một câu theo mẫu, ứng dụng không dùng nhận dạng giọng nói: thiết bị chỉ ghi âm để bạn nghe lại giọng mình sau câu mẫu. Mỗi lúc chỉ có một bản ghi như vậy, trong thư mục bộ nhớ đệm tạm thời của ứng dụng. Nó bị xóa khi bạn nói lại, sang câu khác, đóng màn hình hoặc rời ứng dụng, và chậm nhất là lần mở ứng dụng kế tiếp. Ứng dụng không chấm bản ghi này, không chuyển nó thành văn bản và không gửi nó đi đâu.
 
 Bạn có thể thu hồi quyền micrô hoặc nhận dạng giọng nói bất cứ lúc nào trong cài đặt của thiết bị. Mọi tính năng bài học, đọc, nghe và viết vẫn hoạt động mà không cần các quyền đó; chỉ các phần nói sẽ được bỏ qua.
 

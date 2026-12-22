@@ -501,7 +501,8 @@ itself.
 - It is listening and then repeating, not speaking along with the voice.
 - The research we have (E36 in `plan/research/EVIDENCE.md`) finds that shadowing helps fluency, rhythm and being understood, with weak study designs, and is unclear about single sounds. The app promises no effect and measures none.
 - Nothing was tried on a phone: recording, the loudness of the own voice after the model, the permission dialog and Bluetooth headsets are open (`plan/OWNER-FINAL-CHECKLIST.md`). The Maestro flow has not run yet.
-- The model voices are the course's own: computer voices in the sentence clips, and the device's voice in Korean. Their melody is not always that of a person.
-- French sentences with a clip exist in units 1 to 5 only (38); after that new ones come from stories read to the end. Portuguese and the basic packs do not have it.
+- The model voices are the course's own: computer voices in the sentence clips, and the device's voice in Korean and in part of French. Their melody is not always that of a person.
+- French sentences with a clip exist in units 1 to 5 only (38). From unit 6 on the device's voice reads the sentences of units without any clip (units 6, 7, 8 and 10); without an offline French voice only the 38 and those of stories read to the end remain. The other bundled French clips have no translation, so they are not used. Portuguese and the basic packs do not have it.
 - With only a few sentences (6 is the least), some can come back on the next day; the set as a whole always differs.
-- A recording ends by itself after 20 seconds, and is thrown away when the app goes to the background.
+- A recording ends by itself after 20 seconds, and is thrown away when the app goes to the background. So is a finished one.
+- Units the placement check let the learner skip count as understood, as they do in Today. Some of their sentences may be new.

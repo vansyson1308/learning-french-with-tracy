@@ -6,13 +6,15 @@ import { join } from "path";
 import { courseBundle } from "../course-bundle";
 import { allCourseProfiles } from "../course-profile";
 import { addDays, dayString } from "../dates";
-import { fitsShadowing, listenFor, MIN_SENTENCES, PER_SESSION, shadowPool, shadowSession, type LearnerSoFar, type ShadowSentence } from "../shadowing/sentences";
+import { fitsShadowing, listenFor, MIN_SENTENCES, PER_SESSION, playable, shadowPool, shadowSession, type LearnerSoFar, type ShadowSentence } from "../shadowing/sentences";
+import { useProgress } from "../store";
 import { storyHasAudio, storyList } from "../stories/content";
 
 const COURSES = allCourseProfiles().filter((p) => p.capabilities.fsrs).map((p) => p.id);
 const units = (courseId: string) => courseBundle(courseId)!.pack.sections.flatMap((s) => s.units);
 const finished = (courseId: string, count: number): LearnerSoFar => ({
   completedLessons: Object.fromEntries(units(courseId).slice(0, count).flatMap((u) => u.lessons.map((l) => [l.id, true as const]))),
+  placementFloor: 0,
   mistakes: [],
   cards: {},
   encounters: [],
@@ -21,7 +23,7 @@ const days = (n: number, from = new Date(2026, 11, 22)) => Array.from({ length: 
 const keys = (s: readonly ShadowSentence[]) => s.map((x) => x.key).sort();
 
 describe("the pool", () => {
-  test("every course with a review schedule has enough after a unit or two, all with a clip; only Korean uses the device voice", () => {
+  test("every course with a review schedule has enough after a unit or two, all with a clip but in Korean", () => {
     for (const id of COURSES) {
       const pool = shadowPool(id, finished(id, 2));
       expect({ id, enough: pool.length >= MIN_SENTENCES }).toEqual({ id, enough: true });
@@ -43,12 +45,53 @@ describe("the pool", () => {
     expect(shadowPool("es-vi", { ...all, completedLessons: rest })).toEqual([]);
   });
 
-  test("a sentence among the mistakes waits", () => {
-    const all = finished("ja-vi", 1);
-    const before = shadowPool("ja-vi", all);
-    const wrong = units("ja-vi")[0]!.lessons.flatMap((l) => l.exercises).map((e) => ({ exerciseId: e.id }));
-    expect(before.length).toBeGreaterThan(0);
-    expect(shadowPool("ja-vi", { ...all, mistakes: wrong })).toEqual([]);
+  test("a sentence among the mistakes waits, unless too few would remain", () => {
+    const wrong = (count: number) => units("ja-vi").slice(0, count).flatMap((u) => u.lessons.flatMap((l) => l.exercises)).map((e) => ({ exerciseId: e.id }));
+    const all = finished("ja-vi", 3);
+    const later = shadowPool("ja-vi", { ...all, mistakes: wrong(1) });
+    const first = keys(shadowPool("ja-vi", finished("ja-vi", 1)));
+    expect(first.length).toBeGreaterThan(0);
+    expect(keys(later).filter((k) => first.includes(k))).toEqual([]);
+    expect(later.length).toBeGreaterThanOrEqual(MIN_SENTENCES);
+    expect(shadowPool("ja-vi", { ...all, mistakes: wrong(3) }).length).toBe(MIN_SENTENCES);
+    expect(shadowPool("ko-vi", { ...finished("ko-vi", 3), mistakes: units("ko-vi")[2]!.lessons.flatMap((l) => l.exercises).map((e) => ({ exerciseId: e.id })) }).length).toBeLessThan(shadowPool("ko-vi", finished("ko-vi", 3)).length);
+  });
+
+  test("what the card says is true: from any starting point, two finished units open it, also without a device voice", () => {
+    for (const id of COURSES) {
+      const lessons = units(id).flatMap((u, unit) => u.lessons.map((l) => ({ id: l.id, unit })));
+      for (let floor = 0; floor < lessons.length; floor++) {
+        const at = lessons[floor]!.unit;
+        const completedLessons = Object.fromEntries(lessons.filter((l, i) => i >= floor && l.unit < at + 2).map((l) => [l.id, true as const]));
+        const pool = playable(shadowPool(id, { ...finished(id, 0), completedLessons, placementFloor: floor }), false);
+        expect({ id, floor, open: pool.length >= MIN_SENTENCES, clips: id === "ko-vi" || pool.every((s) => s.source !== null) }).toEqual({ id, floor, open: true, clips: true });
+      }
+    }
+  });
+
+  test("a placement clears whole units only, and nothing without one", () => {
+    const [first, second] = units("fr-vi");
+    const none = finished("fr-vi", 0);
+    expect(shadowPool("fr-vi", none)).toEqual([]);
+    const one = first!.lessons.length;
+    expect(keys(shadowPool("fr-vi", { ...none, placementFloor: one }))).toEqual(keys(shadowPool("fr-vi", finished("fr-vi", 1))));
+    expect(keys(shadowPool("fr-vi", { ...none, placementFloor: one + second!.lessons.length - 1 }))).toEqual(keys(shadowPool("fr-vi", finished("fr-vi", 1))));
+  });
+
+  test("only French units without a clip lend sentences to the device voice; without one the clips remain", () => {
+    for (const id of COURSES) {
+      const pool = shadowPool(id, finished(id, 99));
+      const spoken = pool.filter((s) => s.source === null);
+      expect({ id, spoken: spoken.length > 0 }).toEqual({ id, spoken: /^(fr|ko)-/.test(id) });
+      if (!id.startsWith("fr-")) continue;
+      expect(spoken.length).toBeGreaterThan(30);
+      expect(spoken.map((s) => s.text)).toContain("L'homme est grand.");
+      expect(spoken.filter((s) => /___|['’] /.test(s.text))).toEqual([]);
+      expect(playable(pool, true)).toEqual(pool);
+      expect(playable(pool, false)).toEqual(pool.filter((s) => s.source !== null));
+      // Too few clips and no voice: the screen asks for the voice instead of showing nothing.
+      expect(playable(spoken, false)).toEqual(spoken);
+    }
   });
 
   test("a story gives its sentences once it was read and all their words are known", () => {
@@ -139,7 +182,16 @@ describe("not evidence", () => {
   });
 
   const OWN = [...readdirSync("src/lib/shadowing").map((f) => join("src/lib/shadowing", f)), "src/app/shadowing.tsx"];
-  const WRITES = /submitEvidence|recordEncounters|completePractice|completeLesson|recordMistake|recordAnswer|addXp|useProgress\.setState|AsyncStorage/;
+  // Every action of the store, read from the store itself, so that a new one is refused too. course() only reads.
+  const ACTIONS = Object.entries(useProgress.getState()).flatMap(([name, value]) => (typeof value === "function" && name !== "course" ? [name] : []));
+  const WRITES = new RegExp(`\\b(${[...ACTIONS, "useProgress\\.setState", "resetLearnerMemory", "runLearnerBootstrap", "AsyncStorage"].join("|")})\\b`);
+
+  test("the guard knows the writers of the store", () => {
+    expect(ACTIONS.length).toBeGreaterThan(20);
+    for (const name of ["completeLesson", "submitEvidence", "recordWord", "recordPracticeSession", "addMistake", "recordEncounters"]) expect(ACTIONS).toContain(name);
+    const controller = read("src/lib/session/controller.ts");
+    expect(WRITES.test(controller)).toBe(true);
+  });
 
   test("the screen and its modules import no recogniser, grader, assessment or session, and write nothing to the store", () => {
     for (const file of OWN) {

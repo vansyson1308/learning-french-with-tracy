@@ -455,23 +455,14 @@ export function speechUnavailableFlow(): string {
 }
 
 /**
- * "Nói theo" (P5d): the rest of the first unit, then the card in Practice, one sentence heard and one recording. The
- * emulator's microphone may give silence or nothing: both ways on are right here, and the screenshot shows which came.
- * Hearing one's own voice is for a real phone. lesson-es-vi.yaml has to run before.
+ * "Nói theo" (P5d), on the progress of the RC3 backup: French, placed at unit 6, so the practice is open. One sentence
+ * heard and one recording. The emulator's microphone may give silence or nothing: both ways on are right here, and the
+ * screenshot shows which came. Hearing one's own voice is for a real phone.
  */
-export function shadowingFlow(): { yaml: string; unsupported: string[] } {
-  const unsupported: string[] = [];
-  const [, ...rest] = ALL_COURSE_BUNDLES.find((b) => b.id === WALK_COURSE)!.pack.sections[0].units[0].lessons;
-  const lines = [
-    ...header(`Nói theo: the rest of the first unit, then hear, say, compare (${WALK_COURSE}).`),
-    ...switchCourse(WALK_COURSE),
-    ...rest.flatMap((lesson) => [
-      `- stopApp`,
-      ...openLink(`lesson/${encodeURIComponent(lesson.id)}`),
-      ...waitId("session-(continue|check)"),
-      ...answerSteps(lessonSteps(lesson), WALK_COURSE, unsupported),
-      ...waitId("session-summary", 15000),
-    ]),
+export function shadowingFlow(): string {
+  return [
+    ...header("Nói theo: hear, say, compare, on the seeded French progress."),
+    ...switchCourse("fr-en"),
     `- stopApp`,
     ...openLink("practice"),
     ...waitId("practice-review-words"),
@@ -483,7 +474,6 @@ export function shadowingFlow(): { yaml: string; unsupported: string[] } {
     ...scrollTo("shadow-record"),
     ...tapId("shadow-record"),
     ...waitId("shadow-(stop|failed)"),
-    ...shot("shadowing-recording"),
     ...tapId("shadow-stop"),
     `    optional: true`,
     ...waitId("shadow-(compare|failed)"),
@@ -493,8 +483,7 @@ export function shadowingFlow(): { yaml: string; unsupported: string[] } {
     ...waitId("shadow-sentence"),
     `- stopApp`,
     ``,
-  ];
-  return { yaml: lines.join("\n"), unsupported };
+  ].join("\n");
 }
 
 /**
@@ -732,9 +721,7 @@ export function buildSuite(): { files: Record<string, string>; problems: string[
   const exam = examMockFlow();
   if (exam.unsupported.length) problems.push(`exam mock: not automatable — ${exam.unsupported.join(", ")}`);
   files["exam-mock.yaml"] = exam.yaml;
-  const shadowing = shadowingFlow();
-  if (shadowing.unsupported.length) problems.push(`shadowing: not automatable — ${shadowing.unsupported.join(", ")}`);
-  files["shadowing.yaml"] = shadowing.yaml;
+  files["shadowing.yaml"] = shadowingFlow();
   files["export.yaml"] = exportFlow();
   files["profile.yaml"] = profileFlow();
   files["diagnostics-opus.yaml"] = opusDiagnosticsFlow();

@@ -10,6 +10,7 @@ import { readdirSync, readFileSync, statSync } from "fs";
 import path from "path";
 
 import { audioServiceStarts, maxPiid, sessionPlays } from "../device/audio-evidence";
+import { MIN_SENTENCES, playable, shadowPool } from "../../src/lib/shadowing/sentences";
 import { learnerSummary, rawWordCounts, seedRc3Envelope } from "../device/backup-tools";
 import { stageImport } from "../../src/lib/persistence/backup-core";
 import { APP_ID, asciiFold, buildSuite, literal, PICKER_LABELS, TODAY_REVIEW_MAX, todayReviewAnswers } from "../device/maestro-flows";
@@ -125,14 +126,19 @@ describe("maestro suite", () => {
     expect(readFileSync(".github/workflows/device-acceptance.yml", "utf8")).toMatch(/LFT_ACCEPTANCE_DIAGNOSTICS: "1"[\s\S]*check-diagnostics-export\.ts \/tmp\/apk-x --present[\s\S]*OPUS_DIAGNOSTICS: "1"/);
   });
 
-  test("the shadowing flow finishes the first unit, then records one sentence; it runs after the lessons, never before a Today flow", () => {
+  test("the shadowing flow runs last on the seeded RC3 progress, where the practice is open, with its own short time limit", () => {
     const yaml = files["shadowing.yaml"];
-    expect(yaml.match(/id: "session-summary"/g)).toHaveLength(3);
     expect(yaml.indexOf('id: "practice-shadowing"')).toBeLessThan(yaml.indexOf('id: "shadow-record"'));
     expect(yaml).toContain('id: "shadow-(compare|failed)"');
+    const staged = stageImport(JSON.stringify(seedRc3Envelope()), new Date());
+    if (!staged.ok) throw new Error("the seed did not stage");
+    const course = staged.state.courses!["fr-en"]!;
+    const placementFloor = staged.state.assessmentByTarget!.fr!.placementFloor;
+    const pool = shadowPool("fr-en", { completedLessons: course.completedLessons, mistakes: course.mistakes, cards: {}, encounters: [], placementFloor });
+    expect(playable(pool, false).length).toBeGreaterThanOrEqual(MIN_SENTENCES);
     const script = readFileSync("scripts/device/acceptance.sh", "utf8");
-    expect(script).toContain("crash_scan lessons\n    shadowing; crash_scan shadowing ;;");
-    expect(script).toContain("offline; shadowing; performance");
+    expect(script).toContain("FLOW_TIMEOUT=240 flow \"shadowing");
+    expect(script).toContain("  crash_scan upgrade\n  shadowing\n}");
   });
 
   test("the checkpoint flow asserts a full first-try score", () => {

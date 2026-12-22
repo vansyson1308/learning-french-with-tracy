@@ -9,7 +9,7 @@ import { deleteRecording, sweepSpeechCache } from "../src/lib/speech/speech-cach
 import { useProgress } from "../src/lib/store";
 
 const mockCalls: string[] = [];
-const mockAudio = { granted: true, prepareFails: false, stopFails: false, files: 0, finish: (() => {}) as () => void };
+const mockAudio = { granted: true, prepareFails: false, stopFails: false, files: 0, finish: (() => {}) as () => void, prepare: Promise.resolve() };
 
 jest.mock("expo-audio", () => {
   const React = jest.requireActual("react");
@@ -36,11 +36,13 @@ jest.mock("expo-audio", () => {
         },
       }))[0],
     useAudioPlayerStatus: () => ({ didJustFinish: false, playing: false, currentTime: 0, duration: 1, isLoaded: true }),
-    useAudioRecorder: () =>
-      React.useState(() => ({
+    useAudioRecorder: () => {
+      React.useEffect(() => () => void mockCalls.push("release"), []);
+      return React.useState(() => ({
         uri: null as string | null,
         async prepareToRecordAsync() {
           if (mockAudio.prepareFails) throw new Error("no microphone");
+          await mockAudio.prepare;
           mockCalls.push("prepare");
         },
         record() {
@@ -52,7 +54,8 @@ jest.mock("expo-audio", () => {
           if (mockAudio.stopFails) throw new Error("stop failed");
           mockCalls.push("stop");
         },
-      }))[0],
+      }))[0];
+    },
   };
 });
 jest.mock("../src/lib/speech/speech-cache", () => ({ ...jest.requireActual("../src/lib/speech/speech-cache"), deleteRecording: jest.fn(), sweepSpeechCache: jest.fn(() => 0) }));
@@ -62,7 +65,7 @@ let appState: ((next: string) => void)[] = [];
 beforeEach(() => {
   jest.clearAllMocks();
   mockCalls.length = 0;
-  Object.assign(mockAudio, { granted: true, prepareFails: false, stopFails: false, files: 0 });
+  Object.assign(mockAudio, { granted: true, prepareFails: false, stopFails: false, files: 0, prepare: Promise.resolve() });
   appState = [];
   jest.spyOn(AppState, "addEventListener").mockImplementation(((_: string, handler: (next: string) => void) => {
     appState.push(handler);
@@ -72,7 +75,7 @@ beforeEach(() => {
 afterEach(() => jest.restoreAllMocks());
 
 const units = (courseId: string) => courseBundle(courseId)!.pack.sections.flatMap((s) => s.units);
-function open(courseId: string, unitsDone: number, url = "/shadowing") {
+function open(courseId: string, unitsDone: number, url = "/shadowing", placementFloor = 0) {
   const completedLessons = Object.fromEntries(units(courseId).slice(0, unitsDone).flatMap((u) => u.lessons.map((l) => [l.id, true as const])));
   useProgress.setState({
     activeCourseId: courseId,
@@ -85,6 +88,7 @@ function open(courseId: string, unitsDone: number, url = "/shadowing") {
     encounters: [],
     learnerReady: true,
     trials: {},
+    assessmentByTarget: { [courseId.split("-")[0]!]: { checkpointAttempts: [], placement: null, placementFloor } },
   });
   renderRouter("./src/app", { initialUrl: url });
 }
@@ -119,6 +123,9 @@ test("hear, say, hear both in turn; nothing is asked, recorded or stored before 
   expect(mockCalls[0]).toBe("pause");
   expect(mockCalls.filter((c) => c !== "pause")).toEqual(["ask", "mode record", "prepare", "record"]);
   expect(screen.getByTestId("shadow-hear-model")).toBeDisabled();
+  // The clock changes every second: a screen reader must not read it into the recording.
+  expect(screen.getByTestId("shadow-clock").props.accessibilityLiveRegion).toBeUndefined();
+  expect(screen.queryByTestId("shadow-status")).toBeNull();
   expect(screen.getByTestId("shadow-next")).toBeDisabled();
 
   await pass(1500);
@@ -164,6 +171,43 @@ test("one file at a time: deleted at the next attempt, at the next sentence and 
   screen.unmount();
   expect(deleteRecording).toHaveBeenCalledWith("file:///cache/Audio/recording-3.m4a");
   expect(sweepSpeechCache).toHaveBeenCalled();
+});
+
+test("closing the screen while it records stops the recorder and deletes the file", async () => {
+  open("es-vi", 6);
+  await screen.findByTestId("shadow-progress");
+  await press("shadow-record");
+  await screen.findByTestId("shadow-stop");
+  mockCalls.length = 0;
+  screen.unmount();
+  await act(async () => {});
+  // Stopped before the recorder is released: afterwards it could not be, and a browser would go on recording.
+  expect(mockCalls.filter((c) => ["stop", "release", "mode play"].includes(c))).toEqual(["stop", "release", "mode play"]);
+  expect(deleteRecording).toHaveBeenCalledWith("file:///cache/Audio/recording-1.m4a");
+});
+
+test("closing the screen before the microphone is ready leaves nothing running", async () => {
+  open("es-vi", 6);
+  await screen.findByTestId("shadow-progress");
+  let ready = () => {};
+  mockAudio.prepare = new Promise<void>((resolve) => (ready = resolve));
+  await press("shadow-record");
+  screen.unmount();
+  await act(async () => ready());
+  expect(mockCalls.at(-1)).toBe("mode play");
+  expect(mockCalls).not.toContain("record");
+});
+
+test("a finished recording goes with the background, not with a glance at the notifications", async () => {
+  open("es-vi", 6);
+  await screen.findByTestId("shadow-progress");
+  await record();
+  await screen.findByTestId("shadow-compare");
+  await act(async () => appState.forEach((h) => h("inactive")));
+  expect(screen.getByTestId("shadow-compare")).toBeTruthy();
+  await act(async () => appState.forEach((h) => h("background")));
+  expect(deleteRecording).toHaveBeenCalledWith("file:///cache/Audio/recording-1.m4a");
+  expect(screen.queryByTestId("shadow-compare")).toBeNull();
 });
 
 test("the start of the app sweeps what a killed app left", async () => {
@@ -255,10 +299,37 @@ test("Korean speaks with the device voice; without one the screen says how to ge
   jest.mocked(Speech.getAvailableVoicesAsync).mockResolvedValue([]);
 });
 
+test("French: placed at unit 6 it is open at once; later units use the device voice, and without one the clips remain", async () => {
+  const floor = units("fr-vi").slice(0, 5).flatMap((u) => u.lessons).length;
+  open("fr-vi", 0, "/practice", floor);
+  expect(await screen.findByTestId("practice-shadowing")).toBeEnabled();
+  screen.unmount();
+
+  open("fr-vi", 10);
+  for (let i = 0; i < 8; i++) {
+    expect(await screen.findByTestId("shadow-hear-model")).toBeTruthy();
+    expect(screen.queryByTestId("shadow-no-voice")).toBeNull();
+    await press("shadow-next");
+  }
+  screen.unmount();
+
+  jest.mocked(Speech.getAvailableVoicesAsync).mockResolvedValue([{ identifier: "fr-fr-x-local", name: "fr-local", language: "fr-FR", quality: "Default" }] as never);
+  jest.mocked(Speech.speak).mockClear();
+  open("fr-vi", 10);
+  for (let i = 0; i < 8; i++) {
+    await screen.findByTestId("shadow-progress");
+    await press("shadow-hear-model");
+    await press("shadow-next");
+  }
+  expect(jest.mocked(Speech.speak).mock.calls.length).toBeGreaterThan(0);
+  expect(jest.mocked(Speech.speak).mock.calls[0]![1]).toMatchObject({ language: "fr-FR", voice: "fr-fr-x-local" });
+  jest.mocked(Speech.getAvailableVoicesAsync).mockResolvedValue([]);
+});
+
 test("Practice offers it once a unit or two are done, and not in a basic pack", async () => {
   open("es-vi", 0, "/practice");
   expect(await screen.findByTestId("practice-shadowing")).toBeDisabled();
-  expect(screen.getByText("Mở ra khi bạn học xong một, hai chương đầu.")).toBeTruthy();
+  expect(screen.getByText("Mở ra khi bạn học xong một hoặc hai chương.")).toBeTruthy();
   screen.unmount();
   open("es-vi", 1, "/practice");
   await press((await screen.findByTestId("practice-shadowing")).props.testID);

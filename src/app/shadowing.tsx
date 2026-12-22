@@ -16,7 +16,8 @@ import { courseProfile } from "@/lib/course-profile";
 import { dayString } from "@/lib/dates";
 import { useT } from "@/lib/i18n";
 import { exitScreen } from "@/lib/navigation";
-import { listenFor, shadowPool, shadowSession, type ShadowSentence } from "@/lib/shadowing/sentences";
+import { shadowLearner } from "@/lib/shadowing/learner";
+import { listenFor, playable, shadowPool, shadowSession, type ShadowSentence } from "@/lib/shadowing/sentences";
 import { useTurns, type Turn } from "@/lib/shadowing/use-turns";
 import { useVoiceRecorder } from "@/lib/shadowing/use-voice-recorder";
 import type { DeviceVoice } from "@/lib/stories/read-along";
@@ -30,16 +31,18 @@ const clock = (ms: number) => `0:${String(Math.floor(ms / 1000)).padStart(2, "0"
 export default function ShadowingScreen() {
   const styles = useStyles();
   const { t } = useT();
-  // The sentences are chosen once: midnight or a change elsewhere does not swap them under the learner.
-  const [{ courseId, sentences }] = useState(() => {
+  const [{ courseId, pool }] = useState(() => {
     const state = useProgress.getState();
-    const course = state.course();
-    const pool = shadowPool(state.activeCourseId, { completedLessons: course.completedLessons, mistakes: course.mistakes, cards: course.cards, encounters: state.encounters });
-    return { courseId: state.activeCourseId, sentences: shadowSession(pool, dayString(new Date())) };
+    return { courseId: state.activeCourseId, pool: shadowPool(state.activeCourseId, shadowLearner(state)) };
   });
+  const needsVoice = pool.some((s) => s.source === null);
+  const voice = useDeviceVoice(courseProfile(courseId).ttsLocale, needsVoice);
+  // Chosen once, when it is clear what this device can say: midnight or a new voice does not swap them under the learner.
+  const [chosen, setChosen] = useState<ShadowSentence[] | null>(null);
+  if (!chosen && (!needsVoice || voice !== undefined)) setChosen(shadowSession(playable(pool, !!voice), dayString(new Date())));
+  const sentences = chosen ?? [];
   const [index, setIndex] = useState(0);
   const sentence = sentences[index];
-  const voice = useDeviceVoice(courseProfile(courseId).ttsLocale, sentences.some((s) => s.source === null));
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -55,7 +58,7 @@ export default function ShadowingScreen() {
         </Text>
         {sentence ? (
           <Step key={sentence.key} courseId={courseId} sentence={sentence} index={index} voice={voice} last={index === sentences.length - 1} onNext={() => setIndex(index + 1)} />
-        ) : sentences.length === 0 ? (
+        ) : !chosen ? null : sentences.length === 0 ? (
           <Text style={styles.text} testID="shadow-none">
             {t("shadow.none")}
           </Text>
@@ -114,9 +117,16 @@ function Step(props: { courseId: string; sentence: ShadowSentence; index: number
         <NoVoice courseId={courseId} />
       )}
 
-      <Text style={styles.status} accessibilityLiveRegion="polite" testID="shadow-status">
-        {recording ? t("speak.recording", { elapsed: clock(recorder.elapsedMs) }) : turns.playing === "model" ? t("shadow.playingModel") : turns.playing === "own" ? t("shadow.playingOwn") : ""}
-      </Text>
+      {/* The clock is no live region: a screen reader would speak every second into the recording. */}
+      {recording ? (
+        <Text style={styles.status} testID="shadow-clock">
+          {t("speak.recording", { elapsed: clock(recorder.elapsedMs) })}
+        </Text>
+      ) : (
+        <Text style={styles.status} accessibilityLiveRegion="polite" testID="shadow-status">
+          {turns.playing === "model" ? t("shadow.playingModel") : turns.playing === "own" ? t("shadow.playingOwn") : ""}
+        </Text>
+      )}
 
       <View style={styles.mic}>
         <Pressable

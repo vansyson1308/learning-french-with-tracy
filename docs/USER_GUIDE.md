@@ -140,7 +140,7 @@ Speaking exercises come in two kinds: **repeat after the model** (you hear a mod
 
 ### Shadowing
 
-Practice → **Shadowing** is for saying sentences after a model, as often as you like. It opens once you have finished the first unit or two, in the courses with a review schedule.
+Practice → **Shadowing** is for saying sentences after a model, as often as you like. It opens once you have finished one or two units, in the courses with a review schedule; if the starting-point check placed you further on, it is open at once or after that.
 
 1. Tap **Hear the model**. A short line above the sentence says what to listen for: the rhythm, the pauses or the melody of the whole sentence.
 2. Tap the microphone, say the sentence, tap again to stop. The app then plays the model and your recording, one after the other. **Hear both again** repeats this.
@@ -148,9 +148,9 @@ Practice → **Shadowing** is for saying sentences after a model, as often as yo
 
 There is no score. We measured whether the app could judge single sounds and it would have been wrong too often, so it does not try. This practice gives no XP and does not change your reviews or your level estimate.
 
-A session has up to eight sentences that you have already met: from units you finished and from stories you read to the end. Tomorrow brings another set. In the Korean course your device's own voice reads the model.
+A session has up to eight sentences that you have already met: from units you finished or were placed past, and from stories you read to the end. Tomorrow brings another set. In the Korean course your device's own voice reads the model. In French it reads sentences from unit 6 on, if your device has an offline French voice; without one you get the sentences with a recorded clip.
 
-No speech recognition runs here. The recording stays on your device and is deleted when you record again, go on or close the screen. If you do not allow the microphone, or the device cannot record, you can still hear the model and say the sentence; you just cannot hear yourself.
+No speech recognition runs here. The recording stays on your device and is deleted when you record again, go on, close the screen or leave the app. If you do not allow the microphone, or the device cannot record, you can still hear the model and say the sentence; you just cannot hear yourself.
 
 ## 16. Microphone permission
 

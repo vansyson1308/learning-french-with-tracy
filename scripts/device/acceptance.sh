@@ -276,12 +276,12 @@ opus_playback() {
   record "opus playback events (app log)" INFO "${line:-no LFT_DIAG_OPUS line in logcat}"
 }
 
-# After the lessons and "today": it finishes the walk course's first unit, and the words of those lessons would come up
-# in a later Today flow.
+# On the progress the RC3 backup brought (French, placed at unit 6): last, so that it changes nothing before a comparison.
+# A normal run takes about a minute; with its retry a hang costs at most eight.
 shadowing() {
   adb shell pm grant "$PKG" android.permission.RECORD_AUDIO >/dev/null 2>&1
-  # Three lessons in one flow take longer than the ten minutes of the others.
-  FLOW_TIMEOUT=1200 flow "shadowing: the rest of unit 1, one sentence said after the model" shadowing.yaml
+  FLOW_TIMEOUT=240 flow "shadowing: one sentence said after the model" shadowing.yaml
+  crash_scan shadowing
 }
 
 backup_round_trip() {
@@ -371,6 +371,7 @@ upgrade_from_rc3() {
     record "upgrade keeps learner data" FAIL "$(tail -3 "$OUT/logs/upgrade-compare.log" | tr '\n' ' ' | cut -c1-200)"
   fi
   crash_scan upgrade
+  shadowing
 }
 
 # ------------------------------------------------------------ the run ---
@@ -379,14 +380,13 @@ upgrade_from_rc3() {
 case "$SHARD" in
   all)
     walk_vi; lessons; opus_playback; flow "profile" profile.yaml; crash_scan walk
-    backup_round_trip; offline; shadowing; performance; walk_en; upgrade_from_rc3 ;;
+    backup_round_trip; offline; performance; walk_en; upgrade_from_rc3 ;;
   core)
     walk_vi; flow "profile" profile.yaml; crash_scan walk
     offline; performance; walk_en ;;
   lessons)
     # crash_scan also counts ExoPlayer/MediaPlayer/AudioTrack errors: an Opus decoder error fails here too.
-    lessons; opus_playback; crash_scan lessons
-    shadowing; crash_scan shadowing ;;
+    lessons; opus_playback; crash_scan lessons ;;
   backup-upgrade)
     # Learner data worth carrying across: a finished lesson, reviewed cards
     # and the checkpoint's score.

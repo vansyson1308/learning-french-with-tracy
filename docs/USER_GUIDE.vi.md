@@ -140,7 +140,7 @@ Bài nói có hai dạng: **nhắc lại theo mẫu** (bạn nghe một đoạn 
 
 ### Nói theo
 
-Luyện tập → **Nói theo** là chỗ nói lại câu theo mẫu, bao nhiêu lần tùy bạn. Phần này mở ra khi bạn học xong một, hai chương đầu, ở các khóa có lịch ôn.
+Luyện tập → **Nói theo** là chỗ nói lại câu theo mẫu, bao nhiêu lần tùy bạn. Phần này mở ra khi bạn học xong một hoặc hai chương, ở các khóa có lịch ôn; nếu bài kiểm tra điểm bắt đầu xếp bạn vào chương sau, phần này mở ngay hoặc sau khi học thêm chừng đó.
 
 1. Chạm **Nghe câu mẫu**. Dòng chữ ngắn phía trên câu gợi ý nên để ý điều gì: nhịp, chỗ ngắt hay giọng lên xuống của cả câu.
 2. Chạm nút micrô, nói câu đó, rồi chạm lần nữa để dừng. Ứng dụng phát câu mẫu rồi đến bản ghi của bạn. **Nghe lại cả hai** để so thêm lần nữa.
@@ -148,9 +148,9 @@ Luyện tập → **Nói theo** là chỗ nói lại câu theo mẫu, bao nhiêu
 
 Phần này không chấm điểm. Chúng tôi đã đo thử xem ứng dụng có chấm được từng âm không: nó sẽ sai quá thường xuyên, nên ứng dụng không chấm. Phần này không cho XP, không làm thay đổi lịch ôn hay ước tính trình độ của bạn.
 
-Mỗi lượt có nhiều nhất tám câu bạn đã gặp: từ các chương đã học xong và các truyện đã đọc hết. Ngày mai là một bộ câu khác. Ở khóa tiếng Hàn, câu mẫu do giọng của thiết bị đọc.
+Mỗi lượt có nhiều nhất tám câu bạn đã gặp: từ các chương đã học xong hoặc được xếp qua, và các truyện đã đọc hết. Ngày mai là một bộ câu khác. Ở khóa tiếng Hàn, câu mẫu do giọng của thiết bị đọc. Ở tiếng Pháp, giọng của thiết bị đọc các câu từ chương 6 trở đi, nếu máy có giọng tiếng Pháp ngoại tuyến; nếu không, bạn chỉ gặp các câu có sẵn âm thanh.
 
-Ở đây không có nhận dạng giọng nói. Bản ghi chỉ ở trên thiết bị và bị xóa khi bạn nói lại, sang câu khác hoặc đóng màn hình. Nếu bạn không cho dùng micrô, hoặc thiết bị không ghi âm được, bạn vẫn nghe câu mẫu và nói theo được, chỉ không nghe lại được giọng mình.
+Ở đây không có nhận dạng giọng nói. Bản ghi chỉ ở trên thiết bị và bị xóa khi bạn nói lại, sang câu khác, đóng màn hình hoặc rời ứng dụng. Nếu bạn không cho dùng micrô, hoặc thiết bị không ghi âm được, bạn vẫn nghe câu mẫu và nói theo được, chỉ không nghe lại được giọng mình.
 
 ## 16. Quyền micrô
 

@@ -21,6 +21,7 @@ import { BACKLOG_SHOWN_MAX } from "@/lib/learning/memory-view";
 import { dueInDaysAt } from "@/lib/srs";
 import { returning } from "@/lib/streak";
 import { srsEntryFor, wordStatFor } from "@/lib/learning/word-progress";
+import { shadowLearner } from "@/lib/shadowing/learner";
 import { MIN_SENTENCES, shadowingOffered, shadowPool } from "@/lib/shadowing/sentences";
 import { dueListeningReviewCount, dueSpeakingReviewCounts } from "@/lib/session/sources";
 import { dailyQuests, dueSrsWords, memoryWeightsFor, useProgress, type Quest } from "@/lib/store";
@@ -57,13 +58,7 @@ export default function PracticeScreen() {
     ? dueSpeakingReviewCounts(activeCourseId, courseProgress.cards)
     : { sessionable: 0, total: 0 };
   const quests = dailyQuests(progress);
-  const shadowReady =
-    shadowPool(activeCourseId, {
-      completedLessons: courseProgress.completedLessons,
-      mistakes: courseProgress.mistakes,
-      cards: courseProgress.cards,
-      encounters: progress.encounters,
-    }).length >= MIN_SENTENCES;
+  const shadowReady = shadowPool(activeCourseId, shadowLearner(progress)).length >= MIN_SENTENCES;
 
   const hasLexicon = caps.lexicon;
 
