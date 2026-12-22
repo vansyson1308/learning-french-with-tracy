@@ -1590,3 +1590,11 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      lexicon-db:ko:ko-lexicon-v3-a57be6c9dc92ce0d.db
 - compile: missing  lexicon-db:ko-en:ko-en-lexicon-v3-35f4fac7dbfb88d0.db
 - compile: missing  lexicon-db:ko:ko-lexicon-v3-bfee78548e9183f0.db
+
+## 2026-12-22 — ko: recheck of fixes, list B
+
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/stories/ko-stories.json

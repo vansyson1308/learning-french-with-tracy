@@ -286,6 +286,7 @@ export function foldTypedKorean(text: string): string {
     .replace(/([이그저])(?:걸|거를)/g, "$1것을")
     .replace(/([이그저])거(예요|도|입니다|입니까)/g, (_m, d: string, rest: string) => `${d}것${rest === "예요" ? "이에요" : rest}`)
     .replace(/재밌/g, "재미있")
+    .replace(/거같/g, "것같")
     .replace(/한테/g, "에게");
   return contractVowels(out);
 }
