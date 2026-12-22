@@ -195,6 +195,97 @@
       "need",
       "enjoy"
     ],
+    "plur": [
+      "cat",
+      "dog",
+      "nurse",
+      "worker",
+      "teacher",
+      "student",
+      "doctor",
+      "driver",
+      "waiter",
+      "engineer",
+      "farmer",
+      "bag",
+      "book",
+      "table",
+      "phone",
+      "car",
+      "bike",
+      "key",
+      "ticket",
+      "bus",
+      "room",
+      "house",
+      "bed",
+      "chair",
+      "hat",
+      "shirt",
+      "sister",
+      "brother",
+      "friend",
+      "son",
+      "daughter",
+      "question",
+      "job",
+      "map",
+      "umbrella",
+      "egg",
+      "apple",
+      "computer",
+      "uniform",
+      "appointment",
+      "manager",
+      "shop",
+      "hotel",
+      "dollar",
+      "euro",
+      "cent",
+      "year",
+      "month",
+      "week",
+      "day",
+      "hour",
+      "minute",
+      "night",
+      "coffee",
+      "tea",
+      "bottle",
+      "cup",
+      "box",
+      "dish",
+      "sandwich",
+      "lesson",
+      "word",
+      "language",
+      "picture",
+      "photo",
+      "shoe",
+      "window",
+      "door",
+      "meal",
+      "cake",
+      "banana",
+      "orange",
+      "tomato",
+      "potato",
+      "letter",
+      "email",
+      "message",
+      "meeting",
+      "floor",
+      "street",
+      "school",
+      "neighbour",
+      "neighbor",
+      "boy",
+      "girl",
+      "parent",
+      "colleague",
+      "customer",
+      "guest"
+    ],
     "poss": [
       "my",
       "your",
@@ -214,8 +305,8 @@
         "en": "He, she, it: the verb takes -s"
       },
       "explain": {
-        "vi": "Với he, she, it hay một người, một vật, động từ ở hiện tại thêm -s: she works, he goes, it has. Với I, you, we, they thì không thêm.",
-        "en": "With he, she, it or one person or thing, the present verb takes -s: she works, he goes, it has. With I, you, we, they it does not."
+        "vi": "Với he, she, it hay một người, một vật, động từ thường ở hiện tại thêm -s: she works, he goes, it has. Với I, you, we, they thì không thêm.",
+        "en": "With he, she, it or one person or thing, an ordinary present verb takes -s: she works, he goes, it has. With I, you, we, they it does not."
       },
       "contrast": {
         "vi": "Cô ấy làm việc. Tôi làm việc.",
@@ -237,7 +328,7 @@
           "wrong": "He have two children.",
           "right": "He has two children.",
           "native": {
-            "vi": "Anh ấy có hai con.",
+            "vi": "Anh ấy có hai người con.",
             "en": "He has two children."
           }
         },
@@ -284,8 +375,8 @@
         "en": "Negatives and questions: do, does, did"
       },
       "explain": {
-        "vi": "Động từ thường không đi thẳng với not. Dùng do not, does not, did not. Sau do, does, did, động từ giữ dạng gốc: she does not work, did you go?",
-        "en": "An ordinary verb does not go straight with not. Use do not, does not, did not. After do, does, did the verb stays in its base form: she does not work, did you go?"
+        "vi": "Với động từ thường, trước not phải có do, does hoặc did. Sau do, does, did, động từ giữ dạng gốc: she does not work, did you go?",
+        "en": "An ordinary verb needs do, does or did before not. After do, does, did the verb stays in its base form: she does not work, did you go?"
       },
       "contrast": {
         "vi": "Tôi không thích cà phê.",
@@ -314,17 +405,20 @@
         {
           "wrong": "He no have a car.",
           "right": "He does not have a car.",
+          "accept": [
+            "He has no car."
+          ],
           "native": {
             "vi": "Anh ấy không có ô tô.",
             "en": "He does not have a car."
           }
         },
         {
-          "wrong": "Did you went to work?",
-          "right": "Did you go to work?",
+          "wrong": "Did you went to work yesterday?",
+          "right": "Did you go to work yesterday?",
           "native": {
-            "vi": "Bạn có đi làm không?",
-            "en": "Did you go to work?"
+            "vi": "Hôm qua bạn có đi làm không?",
+            "en": "Did you go to work yesterday?"
           }
         }
       ],
@@ -352,8 +446,8 @@
         "en": "Use am, is, are"
       },
       "explain": {
-        "vi": "Câu nói ai đó là gì, thế nào hay ở đâu cần am, is, are: I am tired, she is a nurse, they are at home. Chọn dạng theo chủ ngữ.",
-        "en": "A sentence that says what, how or where someone is needs am, is, are: I am tired, she is a nurse, they are at home. The form follows the subject."
+        "vi": "Câu nói ai đó là gì, thế nào hay ở đâu cần am, is, are: I am tired, she is a nurse, they are at home. Động từ có đuôi -ing cũng vậy: she is working. Chọn dạng theo chủ ngữ.",
+        "en": "A sentence that says what, how or where someone is needs am, is, are: I am tired, she is a nurse, they are at home. A verb with -ing needs it too: she is working. The form follows the subject."
       },
       "contrast": {
         "vi": "Tôi mệt.",
@@ -372,11 +466,11 @@
           }
         },
         {
-          "wrong": "The house big.",
-          "right": "The house is big.",
+          "wrong": "This house very big.",
+          "right": "This house is very big.",
           "native": {
-            "vi": "Ngôi nhà to.",
-            "en": "The house is big."
+            "vi": "Ngôi nhà này rất to.",
+            "en": "This house is very big."
           }
         },
         {
@@ -420,20 +514,23 @@
       "id": "en:rule:no-be-with-verb",
       "concept": "en:concept:be",
       "title": {
-        "vi": "Không ghép am, is, are với động từ thường",
-        "en": "No am, is, are before an ordinary verb"
+        "vi": "Không ghép am, is, are với động từ dạng gốc",
+        "en": "No am, is, are before a base verb"
       },
       "explain": {
-        "vi": "I work, không phải I am work. Phủ định cũng vậy: I do not want, không phải I am not want.",
-        "en": "I work, not I am work. The negative too: I do not want, not I am not want."
+        "vi": "I work, không phải I am work. Phủ định cũng vậy: I do not want, không phải I am not want. Động từ có đuôi -ing thì cần am, is, are: I am working now.",
+        "en": "I work, not I am work. The negative too: I do not want, not I am not want. A verb with -ing does take am, is, are: I am working now."
       },
       "examples": [
         {
-          "wrong": "I am live in Hanoi.",
-          "right": "I live in Hanoi.",
+          "wrong": "I am eat rice every day.",
+          "right": "I eat rice every day.",
+          "accept": [
+            "Every day I eat rice."
+          ],
           "native": {
-            "vi": "Tôi sống ở Hà Nội.",
-            "en": "I live in Hanoi."
+            "vi": "Tôi ăn cơm mỗi ngày.",
+            "en": "I eat rice every day."
           }
         },
         {
@@ -477,8 +574,8 @@
         "en": "One person or thing: a or an"
       },
       "explain": {
-        "vi": "Danh từ số ít đếm được cần a hoặc an: a book, a nurse. Dùng an trước âm nguyên âm: an egg, an hour.",
-        "en": "A singular noun you can count needs a or an: a book, a nurse. Use an before a vowel sound: an egg, an hour."
+        "vi": "Danh từ số ít đếm được thường không đứng một mình. Khi nói tới một người, một vật bất kỳ, dùng a hoặc an: a book, a nurse. Dùng an trước âm nguyên âm: an egg, an hour. Đã có the, my, this thì không thêm a.",
+        "en": "A singular noun you can count usually does not stand alone. For any one person or thing use a or an: a book, a nurse. Use an before a vowel sound: an egg, an hour. With the, my, this there is no a."
       },
       "contrast": {
         "vi": "Tôi là y tá.",
@@ -505,11 +602,14 @@
           }
         },
         {
-          "wrong": "I eat a egg.",
-          "right": "I eat an egg.",
+          "wrong": "I eat a egg every morning.",
+          "right": "I eat an egg every morning.",
+          "accept": [
+            "Every morning I eat an egg."
+          ],
           "native": {
-            "vi": "Tôi ăn một quả trứng.",
-            "en": "I eat an egg."
+            "vi": "Sáng nào tôi cũng ăn một quả trứng.",
+            "en": "I eat an egg every morning."
           }
         },
         {
@@ -571,14 +671,14 @@
           "wrong": "She has three child.",
           "right": "She has three children.",
           "native": {
-            "vi": "Cô ấy có ba con.",
+            "vi": "Cô ấy có ba người con.",
             "en": "She has three children."
           }
         }
       ],
       "detect": [
         {
-          "pair": "(?:child|childs|childrens)>children|(?:man|mans)>men|(?:woman|womans)>women|(?:person|persons)>people|(\\w+)y>\\1ies|(\\w+)>\\2e?s",
+          "pair": "(?:child|childs|childrens)>children|(?:man|mans)>men|(?:woman|womans)>women|(?:person|persons)>people|(bab|famil|cit|countr|part|lad)y>\\1ies|({plur})>\\2e?s",
           "before": "(?:{many}|\\d+)(?: {adj})?"
         }
       ]
@@ -591,8 +691,8 @@
         "en": "The adjective comes before the noun"
       },
       "explain": {
-        "vi": "Nói a red car, không nói a car red. Tính từ đứng ngay trước danh từ và không thêm -s.",
-        "en": "Say a red car, not a car red. The adjective stands right before the noun and never takes -s."
+        "vi": "Khi đi cùng danh từ, tính từ đứng trước và không thêm -s: a red car, không nói a car red. Sau am, is, are thì tính từ đứng một mình: the car is red.",
+        "en": "Next to a noun the adjective comes first and takes no -s: a red car, not a car red. After am, is, are it stands alone: the car is red."
       },
       "contrast": {
         "vi": "một chiếc xe đỏ",
@@ -629,7 +729,7 @@
       ],
       "detect": [
         {
-          "pair": "(\\w+) ({adj})>\\2 \\1"
+          "pair": "(?!(?:am|is|are|was|were|be|do|does|did|how|very|so|too|not) )(\\w+) ({adj})>\\2 \\1"
         }
       ]
     },
@@ -641,14 +741,14 @@
         "en": "Like something very much"
       },
       "explain": {
-        "vi": "Very không đứng trước động từ. Nói I like it very much hoặc I really like it. Very chỉ đứng trước tính từ: very good.",
-        "en": "Very does not stand before a verb. Say I like it very much or I really like it. Very goes before adjectives: very good."
+        "vi": "Một mình very không đứng trước động từ. Nói I like it very much hoặc I really like it. Very đứng trước tính từ: very good.",
+        "en": "Very alone does not stand before a verb. Say I like it very much or I really like it. Very goes before adjectives: very good."
       },
       "contrast": {
         "vi": "Tôi rất thích trà.",
         "target": "I like tea very much.",
         "note": {
-          "vi": "\"Rất\" đứng trước \"thích\", nhưng very much đứng ở cuối câu."
+          "vi": "\"Rất\" đứng trước \"thích\", nhưng very much thường đứng sau thứ được thích."
         }
       },
       "examples": [
@@ -656,6 +756,7 @@
           "wrong": "I very like tea.",
           "right": "I like tea very much.",
           "accept": [
+            "I very much like tea.",
             "I really like tea.",
             "I like tea a lot."
           ],
@@ -668,6 +769,7 @@
           "wrong": "She very likes music.",
           "right": "She likes music very much.",
           "accept": [
+            "She very much likes music.",
             "She really likes music.",
             "She likes music a lot."
           ],
@@ -680,6 +782,7 @@
           "wrong": "We very love this song.",
           "right": "We love this song very much.",
           "accept": [
+            "We very much love this song.",
             "We really love this song.",
             "We love this song a lot."
           ],
@@ -706,8 +809,8 @@
         "en": "Time words: at, on, in"
       },
       "explain": {
-        "vi": "At với giờ: at seven o'clock. On với ngày và thứ: on Monday. In với buổi, tháng, năm: in the morning, in May.",
-        "en": "At with clock times: at seven o'clock. On with days: on Monday. In with parts of the day, months, years: in the morning, in May."
+        "vi": "At với giờ: at seven o'clock. On với ngày và thứ: on Monday. In với buổi, tháng, năm: in the morning, in May; nhưng at night.",
+        "en": "At with clock times: at seven o'clock. On with days: on Monday. In with parts of the day, months, years: in the morning, in May; but at night."
       },
       "examples": [
         {

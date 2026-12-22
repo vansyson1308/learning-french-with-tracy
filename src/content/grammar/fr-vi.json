@@ -220,7 +220,7 @@
         {
           "wrong": "Le maison est grande.",
           "right": "La maison est grande.",
-          "native": "Ngôi nhà to."
+          "native": "Ngôi nhà đó to."
         },
         {
           "wrong": "La bureau est fermé.",
@@ -253,7 +253,7 @@
       "id": "fr:rule:elision",
       "conceptId": "fr:concept:elision",
       "title": "Trước nguyên âm: l', j', n', d'",
-      "explain": "Le, la, je, ne, de, que mất nguyên âm cuối trước a, e, i, o, u và h câm: l'eau, j'aime, l'homme.",
+      "explain": "Le, la, je, me, te, se, ce, ne, de, que mất nguyên âm cuối trước a, e, i, o, u và h câm: l'eau, j'aime, je m'appelle, l'homme.",
       "examples": [
         {
           "wrong": "Je aime le café.",
@@ -263,7 +263,7 @@
         {
           "wrong": "Le homme est grand.",
           "right": "L'homme est grand.",
-          "native": "Người đàn ông cao."
+          "native": "Người đàn ông đó cao."
         },
         {
           "wrong": "La école est fermée.",
@@ -288,8 +288,8 @@
     {
       "id": "fr:rule:etre-avoir",
       "conceptId": "fr:concept:etre-avoir-present",
-      "title": "être và avoir theo chủ ngữ",
-      "explain": "Être: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont.",
+      "title": "être, avoir, aller, faire theo chủ ngữ",
+      "explain": "Être: suis, es, est, sommes, êtes, sont. Avoir: ai, as, a, avons, avez, ont. Aller: vais, vas, va, allons, allez, vont. Faire: fais, fais, fait, faisons, faites, font. Thứ tự: je, tu, il, nous, vous, ils.",
       "contrast": {
         "native": "Tôi ở nhà. Cô ấy ở nhà.",
         "target": "Je suis à la maison. Elle est à la maison.",
@@ -299,6 +299,9 @@
         {
           "wrong": "Je est à la maison.",
           "right": "Je suis à la maison.",
+          "accept": [
+            "Je suis chez moi."
+          ],
           "native": "Tôi ở nhà."
         },
         {
@@ -331,7 +334,7 @@
       "id": "fr:rule:avoir-age",
       "conceptId": "fr:concept:etre-avoir-present",
       "title": "Tuổi, đói, khát, sợ: avoir",
-      "explain": "Người Pháp \"có\" tuổi, \"có\" cơn đói: J'ai vingt ans, j'ai faim. Không dùng être ở đây.",
+      "explain": "Người Pháp \"có\" tuổi, \"có\" cơn đói: J'ai vingt ans, j'ai faim. Avoir besoin de (cần) và avoir raison (đúng) cũng vậy. Không dùng être ở đây.",
       "examples": [
         {
           "wrong": "Je suis vingt ans.",
@@ -486,22 +489,22 @@
         {
           "wrong": "La maison est grand.",
           "right": "La maison est grande.",
-          "native": "Ngôi nhà to."
+          "native": "Ngôi nhà đó to."
         },
         {
           "wrong": "La vache est blanc.",
           "right": "La vache est blanche.",
-          "native": "Con bò màu trắng."
+          "native": "Con bò đó có màu trắng."
         },
         {
           "wrong": "La vie est beau.",
           "right": "La vie est belle.",
-          "native": "Cuộc đời tươi đẹp."
+          "native": "Cuộc sống thật đẹp."
         },
         {
           "wrong": "Le chat est noire.",
           "right": "Le chat est noir.",
-          "native": "Con mèo màu đen."
+          "native": "Con mèo đó có màu đen."
         }
       ],
       "detect": [
@@ -524,16 +527,25 @@
         {
           "wrong": "vingt-un",
           "right": "vingt et un",
+          "accept": [
+            "vingt-et-un"
+          ],
           "native": "21"
         },
         {
           "wrong": "soixante-onze",
           "right": "soixante et onze",
+          "accept": [
+            "soixante-et-onze"
+          ],
           "native": "71"
         },
         {
           "wrong": "trente et quatre",
           "right": "trente-quatre",
+          "accept": [
+            "trente quatre"
+          ],
           "native": "34"
         }
       ],

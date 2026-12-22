@@ -27,7 +27,7 @@ const EXPLAIN_MAX = 260;
 const MAX_LENGTH_GAP = 7;
 
 const native = (max: number) => z.strictObject({ vi: z.string().min(1).max(max), en: z.string().min(1).max(max) });
-const Detector = z.strictObject({ pair: z.string().includes(">"), before: z.string().min(1).optional(), after: z.string().min(1).optional() });
+const Detector = z.strictObject({ pair: z.string().includes(">"), before: z.string().min(1).optional(), after: z.string().min(1).optional(), silentOn: z.string().min(1).optional() });
 const Example = z.strictObject({
   wrong: z.string().min(1),
   right: z.string().min(1),

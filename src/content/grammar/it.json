@@ -9,7 +9,6 @@
       "tre",
       "quattro",
       "cinque",
-      "sei",
       "sette",
       "otto",
       "nove",
@@ -173,7 +172,7 @@
       "id": "it:rule:article-gender",
       "conceptId": "it:concept:definite-articles",
       "title": "il, lo, la, l': chọn đúng mạo từ",
-      "explain": "Giống đực: il libro, lo zaino (trước z, s + phụ âm), l'amico. Giống cái: la casa, l'amica. Số nhiều: i, gli, le.",
+      "explain": "Giống đực: il libro, lo zaino (trước z, s + phụ âm và vài âm khác), l'amico. Giống cái: la casa, l'amica. Số nhiều: i, gli, le.",
       "contrast": {
         "native": "ngôi nhà, quyển sách",
         "target": "la casa, il libro",
@@ -183,17 +182,17 @@
         {
           "wrong": "Il casa è grande.",
           "right": "La casa è grande.",
-          "native": "Ngôi nhà to."
+          "native": "Ngôi nhà đó to."
         },
         {
           "wrong": "Il zaino è nuovo.",
           "right": "Lo zaino è nuovo.",
-          "native": "Ba lô mới."
+          "native": "Cái ba lô đó mới."
         },
         {
           "wrong": "La acqua è fredda.",
           "right": "L'acqua è fredda.",
-          "native": "Nước lạnh."
+          "native": "Nước này lạnh."
         },
         {
           "wrong": "I amici sono qui.",
@@ -255,7 +254,7 @@
           "after": "(?:{noun}|zaino|studente|amico|albergo|appuntamento|ospedale)"
         },
         {
-          "pair": "(?:un|uno|una) ([aeiou]\\w+)>un\\1"
+          "pair": "(?:un|uno) ([aeiou]\\w+)>un\\1"
         },
         {
           "pair": "un([aeiou]\\w+)>un \\1"
@@ -266,14 +265,15 @@
       "id": "it:rule:avere-age",
       "conceptId": "it:concept:essere-avere",
       "title": "Tuổi, đói, khát, buồn ngủ: avere",
-      "explain": "Người Ý \"có\" tuổi, \"có\" cơn đói: Ho venti anni, ho fame, ho sonno. Không dùng essere ở đây.",
+      "explain": "Người Ý \"có\" tuổi, \"có\" cơn đói: Ho vent'anni, ho fame, ho sonno. Không dùng essere ở đây.",
       "examples": [
         {
-          "wrong": "Sono venti anni.",
-          "right": "Ho venti anni.",
+          "wrong": "Io sono vent'anni.",
+          "right": "Io ho vent'anni.",
           "accept": [
             "Ho vent'anni.",
-            "Io ho venti anni."
+            "Io ho venti anni.",
+            "Ho venti anni."
           ],
           "native": "Tôi hai mươi tuổi."
         },
@@ -286,11 +286,12 @@
           "native": "Tôi đói."
         },
         {
-          "wrong": "Lui è trenta anni.",
-          "right": "Lui ha trenta anni.",
+          "wrong": "Lui è trent'anni.",
+          "right": "Lui ha trent'anni.",
           "accept": [
-            "Ha trenta anni.",
-            "Lui ha trent'anni."
+            "Ha trent'anni.",
+            "Lui ha trenta anni.",
+            "Ha trenta anni."
           ],
           "native": "Anh ấy ba mươi tuổi."
         }
@@ -306,7 +307,7 @@
       "id": "it:rule:ce-ci-sono",
       "conceptId": "it:concept:c-e-ci-sono",
       "title": "Có cái gì ở đâu: c'è, ci sono",
-      "explain": "C'è với một thứ, ci sono với nhiều thứ: C'è un bar, ci sono due letti. Avere chỉ dùng khi ai đó sở hữu.",
+      "explain": "C'è với một thứ, ci sono với nhiều thứ: C'è un bar, ci sono due letti. Avere cần một chủ thể có thứ đó: Ho un gatto.",
       "contrast": {
         "native": "Ở đây có một quán bar.",
         "target": "Qui c'è un bar.",
@@ -314,7 +315,7 @@
       },
       "examples": [
         {
-          "wrong": "Ha un bar qui vicino.",
+          "wrong": "Ci sono un bar qui vicino.",
           "right": "C'è un bar qui vicino.",
           "accept": [
             "Qui vicino c'è un bar."
@@ -327,7 +328,7 @@
           "native": "Có hai cái giường."
         },
         {
-          "wrong": "Ha due chiavi qui.",
+          "wrong": "C'è due chiavi qui.",
           "right": "Ci sono due chiavi qui.",
           "accept": [
             "Qui ci sono due chiavi."
@@ -391,7 +392,8 @@
       "detect": [
         {
           "pair": "({stem})(?:o|i|a|e|iamo|ate|ete|ite|ano|ono|are|ere|ire|isco|isci|isce|iscono)>\\1(?:o|i|a|e|iamo|ate|ete|ite|ano|ono|are|ere|ire|isco|isci|isce|iscono)",
-          "before": "(?:io|tu|lui|lei|noi|voi|loro|marco|anna|paolo|(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane))(?: non)?"
+          "before": "(?:io|tu|lui|lei|noi|voi|loro|marco|anna|paolo|(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane))(?: non)?",
+          "silentOn": "\\w[òéèì]$"
         },
         {
           "pair": "(?:{essere}|essere)>{essere}|(?:{avere}|avere)>{avere}",
@@ -430,7 +432,8 @@
           "wrong": "Non mi piaccio il caffè.",
           "right": "Non mi piace il caffè.",
           "accept": [
-            "A me non piace il caffè."
+            "A me non piace il caffè.",
+            "Il caffè non mi piace."
           ],
           "native": "Tôi không thích cà phê."
         }
@@ -464,28 +467,28 @@
         {
           "wrong": "La casa è piccolo.",
           "right": "La casa è piccola.",
-          "native": "Ngôi nhà nhỏ."
+          "native": "Ngôi nhà đó nhỏ."
         },
         {
           "wrong": "Le scarpe sono nero.",
           "right": "Le scarpe sono nere.",
-          "native": "Đôi giày màu đen."
+          "native": "Đôi giày đó có màu đen."
         },
         {
           "wrong": "I ragazzi sono alto.",
           "right": "I ragazzi sono alti.",
-          "native": "Các cậu bé cao."
+          "native": "Các cậu bé đó cao."
         },
         {
           "wrong": "La macchina è nuovo.",
           "right": "La macchina è nuova.",
-          "native": "Chiếc ô tô mới."
+          "native": "Chiếc ô tô đó mới."
         }
       ],
       "detect": [
         {
           "pair": "({adjo}h?)(?:o|a|i|e)>\\1(?:o|a|i|e)|(vecch)(?:io|ia|i|ie)>\\2(?:io|ia|i|ie)|(grand|gentil|verd)(?:o|a|i|e)>\\3(?:e|i)",
-          "before": "^(?!.*\\b(?:io|tu|sei|siamo|siete|mi)\\b).*\\b(?:il|lo|la|i|gli|le|un|uno|una|mio|mia|{num}|l\\w+|un\\w+)(?: .*)?"
+          "before": "^(?!.*\\b{avere}(?: molt[oa])?$)(?!.*\\b(?:io|tu|sei|siamo|siete|mi)\\b).*\\b(?:il|lo|la|i|gli|le|un|uno|una|mio|mia|{num}|l\\w+|un\\w+)(?: .*)?"
         }
       ]
     },
@@ -493,7 +496,7 @@
       "id": "it:rule:plural-after-number",
       "conceptId": "it:concept:plurals",
       "title": "Hai cái trở lên: danh từ ở số nhiều",
-      "explain": "Đuôi -o và -e thành -i, đuôi -a thành -e: due libri, due chiavi, due case. Từ mượn như film không đổi.",
+      "explain": "Đuôi -o và -e thành -i, danh từ giống cái đuôi -a thành -e: due libri, due chiavi, due case. Giống đực đuôi -a thành -i: due problemi. Từ mượn như film không đổi.",
       "contrast": {
         "native": "Tôi có hai quyển sách.",
         "target": "Ho due libri.",
@@ -525,7 +528,7 @@
       "detect": [
         {
           "pair": "(\\w+)[oe]>\\1i|(\\w+)a>\\2e|(\\w+)io>\\3i|(\\w+)a>\\4i",
-          "before": "(?:{num}|\\d+)"
+          "before": "(?:(?<!\\b(?:alle|dalle|le) )(?:{num}|\\d+)|(?:ho|hai|ha|abbiamo|avete|hanno|ci sono|vorrei) sei)"
         }
       ]
     },
@@ -533,13 +536,15 @@
       "id": "it:rule:passato-prossimo",
       "conceptId": "it:concept:passato-prossimo",
       "title": "Quá khứ: avere hoặc essere + phân từ",
-      "explain": "Ho mangiato, ho dormito; nhưng động từ di chuyển đi với essere: sono andato, sono arrivata. Sau đó là phân từ, không phải nguyên thể.",
+      "explain": "Ho mangiato, ho dormito; nhưng andare, arrivare, venire, partire đi với essere: sono andato, sono arrivata. Sau đó là phân từ, không phải nguyên thể.",
       "examples": [
         {
           "wrong": "Ho andato a Roma.",
           "right": "Sono andato a Roma.",
           "accept": [
-            "Sono andata a Roma."
+            "Sono andata a Roma.",
+            "Io sono andato a Roma.",
+            "Io sono andata a Roma."
           ],
           "native": "Tôi đã đi Roma."
         },
@@ -557,7 +562,7 @@
           "accept": [
             "Noi abbiamo mangiato la pasta."
           ],
-          "native": "Chúng tôi đã ăn mì."
+          "native": "Chúng tôi đã ăn mì Ý."
         }
       ],
       "detect": [

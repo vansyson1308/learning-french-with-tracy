@@ -194,7 +194,7 @@
     {
       "id": "es:rule:article-gender",
       "conceptId": "es:concept:gender-two-classes",
-      "title": "el hay la, un hay una",
+      "title": "el hoặc la, un hoặc una",
       "explain": "Mỗi danh từ có giống cố định: el libro, la casa. Phần lớn từ có đuôi -o đi với el, đuôi -a đi với la, nhưng có ngoại lệ: la mano, el problema.",
       "contrast": {
         "native": "ngôi nhà, quyển sách",
@@ -205,7 +205,7 @@
         {
           "wrong": "El casa es grande.",
           "right": "La casa es grande.",
-          "native": "Ngôi nhà to."
+          "native": "Ngôi nhà đó to."
         },
         {
           "wrong": "Tengo una perro.",
@@ -218,12 +218,15 @@
         {
           "wrong": "El mano es pequeña.",
           "right": "La mano es pequeña.",
-          "native": "Bàn tay nhỏ."
+          "native": "Bàn tay đó nhỏ."
         },
         {
           "wrong": "Es la problema.",
           "right": "Es el problema.",
-          "native": "Đó là vấn đề."
+          "accept": [
+            "Ese es el problema."
+          ],
+          "native": "Đó chính là vấn đề."
         }
       ],
       "detect": [
@@ -232,7 +235,7 @@
           "after": "{noun}s?"
         },
         {
-          "pair": "de el>del|a el>al|del>de la|de la>del|al>a la|a la>al",
+          "pair": "del>de la|de la>del|al>a la|a la>al",
           "after": "{noun}"
         }
       ]
@@ -241,7 +244,7 @@
       "id": "es:rule:adjective-agreement",
       "conceptId": "es:concept:plural-agreement",
       "title": "Tính từ theo giống và số của danh từ",
-      "explain": "Tính từ đổi đuôi theo danh từ: el libro rojo, la mesa roja, los libros rojos, las mesas rojas.",
+      "explain": "Tính từ đổi đuôi theo danh từ: el libro rojo, la mesa roja, los libros rojos, las mesas rojas. Tính từ đuôi -e như grande đổi theo số: grande, grandes.",
       "contrast": {
         "native": "ngôi nhà nhỏ, quyển sách nhỏ",
         "target": "la casa pequeña, el libro pequeño",
@@ -251,12 +254,12 @@
         {
           "wrong": "La casa es pequeño.",
           "right": "La casa es pequeña.",
-          "native": "Ngôi nhà nhỏ."
+          "native": "Ngôi nhà đó nhỏ."
         },
         {
           "wrong": "Los libros son rojo.",
           "right": "Los libros son rojos.",
-          "native": "Những quyển sách màu đỏ."
+          "native": "Những quyển sách đó có màu đỏ."
         },
         {
           "wrong": "La tienda está abierto.",
@@ -266,13 +269,16 @@
         {
           "wrong": "Tengo dos perros negro.",
           "right": "Tengo dos perros negros.",
+          "accept": [
+            "Yo tengo dos perros negros."
+          ],
           "native": "Tôi có hai con chó đen."
         }
       ],
       "detect": [
         {
           "pair": "({adjo})[oa]s?>\\1[oa]s?|(grande)>\\2s|(grande)s>\\3",
-          "before": "^(?!.*\\b(?:soy|estoy|eres|estas|somos|estamos|me)\\b).*\\b(?:el|la|los|las|un|una|unos|unas|mi|mis|su|{num}|ella)(?: .*)?"
+          "before": "^(?!.*\\b{tener}(?: much[oa])?$)(?!.*\\b(?:soy|estoy|eres|estas|somos|estamos|me)\\b).*\\b(?:el|la|los|las|un|una|unos|unas|mi|mis|su|{num}|ella)(?: .*)?"
         }
       ]
     },
@@ -290,6 +296,9 @@
         {
           "wrong": "Tengo dos hermano.",
           "right": "Tengo dos hermanos.",
+          "accept": [
+            "Yo tengo dos hermanos."
+          ],
           "native": "Tôi có hai anh em trai."
         },
         {
@@ -309,7 +318,7 @@
       "detect": [
         {
           "pair": "(\\w+)>\\1e?s",
-          "before": "(?:{num}|\\d+)"
+          "before": "(?<!\\blas )(?:{num}|\\d+)"
         }
       ]
     },
@@ -317,7 +326,7 @@
       "id": "es:rule:ser-estar",
       "conceptId": "es:concept:ser-estar",
       "title": "ser: là ai, là gì; estar: ở đâu, đang thế nào",
-      "explain": "Estar cho nơi chốn và trạng thái: Estoy en casa, está cerrada. Ser cho nguồn gốc, nghề nghiệp: Soy de Vietnam, soy profesora.",
+      "explain": "Estar cho vị trí của người, vật và cho trạng thái: Estoy en casa, está cerrada. Ser cho nguồn gốc, nghề nghiệp: Soy de Vietnam, soy profesora.",
       "contrast": {
         "native": "Tôi ở nhà. Tôi là y tá.",
         "target": "Estoy en casa. Soy enfermera.",
@@ -336,9 +345,12 @@
           "wrong": "Estoy de Vietnam.",
           "right": "Soy de Vietnam.",
           "accept": [
-            "Yo soy de Vietnam."
+            "Yo soy de Vietnam.",
+            "Soy vietnamita.",
+            "Yo soy vietnamita.",
+            "Vengo de Vietnam."
           ],
-          "native": "Tôi là người Việt Nam."
+          "native": "Tôi đến từ Việt Nam."
         },
         {
           "wrong": "El museo es cerca.",
@@ -346,9 +358,12 @@
           "native": "Bảo tàng ở gần đây."
         },
         {
-          "wrong": "La puerta es cerrada.",
-          "right": "La puerta está cerrada.",
-          "native": "Cửa đang đóng."
+          "wrong": "Soy bien, gracias.",
+          "right": "Estoy bien, gracias.",
+          "accept": [
+            "Yo estoy bien, gracias."
+          ],
+          "native": "Tôi khỏe, cảm ơn."
         }
       ],
       "detect": [
@@ -366,7 +381,7 @@
       "id": "es:rule:tener-age",
       "conceptId": "es:concept:hay-tener",
       "title": "Tuổi, đói, khát, nóng, lạnh: tener",
-      "explain": "Người Tây Ban Nha \"có\" tuổi, \"có\" cơn đói: Tengo veinte años, tengo hambre. Không dùng ser hay estar ở đây.",
+      "explain": "Người Tây Ban Nha \"có\" tuổi, \"có\" cơn đói: Tengo veinte años, tengo hambre. Khi một người thấy nóng, lạnh cũng vậy: tengo frío, không dùng ser hay estar.",
       "examples": [
         {
           "wrong": "Soy veinte años.",
@@ -409,7 +424,7 @@
       "id": "es:rule:hay",
       "conceptId": "es:concept:hay-tener",
       "title": "Có cái gì ở đâu: hay",
-      "explain": "Hay nói có một thứ gì đó tồn tại: Hay un banco aquí. Tener chỉ dùng khi ai đó sở hữu: Tengo un gato.",
+      "explain": "Hay nói có một thứ gì đó tồn tại: Hay un banco aquí. Tener cần một chủ thể có thứ đó: Tengo un gato.",
       "contrast": {
         "native": "Ở đây có một khách sạn.",
         "target": "Aquí hay un hotel.",
@@ -417,17 +432,17 @@
       },
       "examples": [
         {
-          "wrong": "Tiene un banco cerca.",
+          "wrong": "Está un banco cerca.",
           "right": "Hay un banco cerca.",
           "native": "Có một ngân hàng ở gần đây."
         },
         {
-          "wrong": "Aquí tiene un hotel.",
-          "right": "Aquí hay un hotel.",
+          "wrong": "Están dos hoteles aquí.",
+          "right": "Hay dos hoteles aquí.",
           "accept": [
-            "Hay un hotel aquí."
+            "Aquí hay dos hoteles."
           ],
-          "native": "Ở đây có một khách sạn."
+          "native": "Ở đây có hai khách sạn."
         },
         {
           "wrong": "Está un museo en la plaza.",
@@ -450,7 +465,7 @@
       "id": "es:rule:verb-person",
       "conceptId": "es:concept:regular-present",
       "title": "Đuôi động từ theo chủ ngữ",
-      "explain": "Yo hablo, tú hablas, ella habla, nosotros hablamos, ellos hablan. Không để động từ ở nguyên thể sau chủ ngữ.",
+      "explain": "Yo hablo, tú hablas, ella habla, nosotros hablamos, vosotros habláis, ellos hablan. Không để động từ ở nguyên thể sau chủ ngữ.",
       "contrast": {
         "native": "Tôi sống, cô ấy sống.",
         "target": "Yo vivo, ella vive.",
@@ -490,7 +505,8 @@
       "detect": [
         {
           "pair": "({stem})(?:o|as|a|amos|an|es|e|emos|en|imos|ar|er|ir)>\\1(?:o|as|a|amos|an|es|e|emos|en|imos|ar|er|ir)",
-          "before": "(?:yo|tu|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes|(?:mi|tu|el|la) (?:padre|madre|hermano|hermana|hijo|hija|amigo|amiga|abuelo|abuela|nino|nina|hombre|mujer|gato|perro|bebe)|ana|maria|marcos|lucia|pablo)(?: no)?"
+          "before": "(?:yo|tu|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes|(?:mi|tu|el|la) (?:padre|madre|hermano|hermana|hijo|hija|amigo|amiga|abuelo|abuela|nino|nina|hombre|mujer|gato|perro|bebe)|ana|maria|marcos|lucia|pablo)(?: no)?",
+          "silentOn": "[óéí]$"
         },
         {
           "pair": "(?:{tener}|tener)>{tener}|(?:{ir}|ir)>{ir}|(?:{sersg}|ser)>{sersg}|(?:{estar}|estar)>{estar}",
@@ -502,7 +518,7 @@
       "id": "es:rule:gustar",
       "conceptId": "es:concept:gustar",
       "title": "Thích: me gusta, me gustan",
-      "explain": "Me gusta với một thứ: Me gusta el té. Me gustan với nhiều thứ: Me gustan los gatos. Không nói yo gusto.",
+      "explain": "Me gusta với một thứ hay một việc: Me gusta el té, me gusta bailar. Me gustan với nhiều thứ: Me gustan los gatos. Không nói yo gusto.",
       "contrast": {
         "native": "Tôi thích cà phê.",
         "target": "Me gusta el café.",
@@ -557,8 +573,8 @@
     {
       "id": "es:rule:ir-a-infinitive",
       "conceptId": "es:concept:ir-a-future",
-      "title": "Sắp làm gì: ir + a + nguyên thể",
-      "explain": "Voy a comer, vamos a trabajar. Đừng bỏ a, và động từ sau a giữ nguyên thể.",
+      "title": "Đi đâu, sắp làm gì: ir + a",
+      "explain": "Sau ir, nơi đến và việc sắp làm đều cần a: Voy a la playa, voy a comer. Động từ sau a giữ nguyên thể.",
       "contrast": {
         "native": "Tôi sẽ ăn.",
         "target": "Voy a comer.",

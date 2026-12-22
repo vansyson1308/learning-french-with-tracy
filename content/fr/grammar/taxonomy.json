@@ -228,7 +228,7 @@
           "wrong": "Le maison est grande.",
           "right": "La maison est grande.",
           "native": {
-            "vi": "Ngôi nhà to.",
+            "vi": "Ngôi nhà đó to.",
             "en": "The house is big."
           }
         },
@@ -276,8 +276,8 @@
         "en": "Before a vowel: l', j', n', d'"
       },
       "explain": {
-        "vi": "Le, la, je, ne, de, que mất nguyên âm cuối trước a, e, i, o, u và h câm: l'eau, j'aime, l'homme.",
-        "en": "Le, la, je, ne, de, que lose their vowel before a, e, i, o, u and silent h: l'eau, j'aime, l'homme."
+        "vi": "Le, la, je, me, te, se, ce, ne, de, que mất nguyên âm cuối trước a, e, i, o, u và h câm: l'eau, j'aime, je m'appelle, l'homme.",
+        "en": "Le, la, je, me, te, se, ce, ne, de, que lose their vowel before a, e, i, o, u and silent h: l'eau, j'aime, je m'appelle, l'homme."
       },
       "examples": [
         {
@@ -292,7 +292,7 @@
           "wrong": "Le homme est grand.",
           "right": "L'homme est grand.",
           "native": {
-            "vi": "Người đàn ông cao.",
+            "vi": "Người đàn ông đó cao.",
             "en": "The man is tall."
           }
         },
@@ -326,12 +326,12 @@
       "id": "fr:rule:etre-avoir",
       "concept": "fr:concept:etre-avoir-present",
       "title": {
-        "vi": "être và avoir theo chủ ngữ",
-        "en": "être and avoir follow the subject"
+        "vi": "être, avoir, aller, faire theo chủ ngữ",
+        "en": "être, avoir, aller, faire follow the subject"
       },
       "explain": {
-        "vi": "Être: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont.",
-        "en": "Être: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont."
+        "vi": "Être: suis, es, est, sommes, êtes, sont. Avoir: ai, as, a, avons, avez, ont. Aller: vais, vas, va, allons, allez, vont. Faire: fais, fais, fait, faisons, faites, font. Thứ tự: je, tu, il, nous, vous, ils.",
+        "en": "Être: suis, es, est, sommes, êtes, sont. Avoir: ai, as, a, avons, avez, ont. Aller: vais, vas, va, allons, allez, vont. Faire: fais, fais, fait, faisons, faites, font. In the order je, tu, il, nous, vous, ils."
       },
       "contrast": {
         "vi": "Tôi ở nhà. Cô ấy ở nhà.",
@@ -344,6 +344,9 @@
         {
           "wrong": "Je est à la maison.",
           "right": "Je suis à la maison.",
+          "accept": [
+            "Je suis chez moi."
+          ],
           "native": {
             "vi": "Tôi ở nhà.",
             "en": "I am at home."
@@ -392,8 +395,8 @@
         "en": "Age, hunger, thirst, fear: avoir"
       },
       "explain": {
-        "vi": "Người Pháp \"có\" tuổi, \"có\" cơn đói: J'ai vingt ans, j'ai faim. Không dùng être ở đây.",
-        "en": "In French you \"have\" years and hunger: J'ai vingt ans, j'ai faim. Do not use être here."
+        "vi": "Người Pháp \"có\" tuổi, \"có\" cơn đói: J'ai vingt ans, j'ai faim. Avoir besoin de (cần) và avoir raison (đúng) cũng vậy. Không dùng être ở đây.",
+        "en": "In French you \"have\" years and hunger: J'ai vingt ans, j'ai faim. Avoir besoin de (to need) and avoir raison (to be right) work the same way. Do not use être here."
       },
       "examples": [
         {
@@ -617,7 +620,7 @@
           "wrong": "La maison est grand.",
           "right": "La maison est grande.",
           "native": {
-            "vi": "Ngôi nhà to.",
+            "vi": "Ngôi nhà đó to.",
             "en": "The house is big."
           }
         },
@@ -625,7 +628,7 @@
           "wrong": "La vache est blanc.",
           "right": "La vache est blanche.",
           "native": {
-            "vi": "Con bò màu trắng.",
+            "vi": "Con bò đó có màu trắng.",
             "en": "The cow is white."
           }
         },
@@ -633,7 +636,7 @@
           "wrong": "La vie est beau.",
           "right": "La vie est belle.",
           "native": {
-            "vi": "Cuộc đời tươi đẹp.",
+            "vi": "Cuộc sống thật đẹp.",
             "en": "Life is beautiful."
           }
         },
@@ -641,7 +644,7 @@
           "wrong": "Le chat est noire.",
           "right": "Le chat est noir.",
           "native": {
-            "vi": "Con mèo màu đen.",
+            "vi": "Con mèo đó có màu đen.",
             "en": "The cat is black."
           }
         }
@@ -672,6 +675,9 @@
         {
           "wrong": "vingt-un",
           "right": "vingt et un",
+          "accept": [
+            "vingt-et-un"
+          ],
           "native": {
             "vi": "21",
             "en": "21"
@@ -680,6 +686,9 @@
         {
           "wrong": "soixante-onze",
           "right": "soixante et onze",
+          "accept": [
+            "soixante-et-onze"
+          ],
           "native": {
             "vi": "71",
             "en": "71"
@@ -688,6 +697,9 @@
         {
           "wrong": "trente et quatre",
           "right": "trente-quatre",
+          "accept": [
+            "trente quatre"
+          ],
           "native": {
             "vi": "34",
             "en": "34"

@@ -44,19 +44,27 @@
       "공원"
     ],
     "act": [
-      "일",
       "공부",
       "먹",
       "만나",
-      "사",
       "봐",
       "운동",
       "쉬",
       "요리",
-      "읽",
-      "자"
+      "읽"
     ],
     "sino": [
+      "일",
+      "삼",
+      "사",
+      "오",
+      "육",
+      "칠",
+      "팔",
+      "구",
+      "십"
+    ],
+    "sinoall": [
       "일",
       "이",
       "삼",
@@ -175,8 +183,12 @@
       ],
       "detect": [
         {
-          "pair": "를>을|는>은|가>이|와>과",
+          "pair": "를>을|가>이|와>과",
           "before": "{hangul-closed}"
+        },
+        {
+          "pair": "는>은",
+          "before": "(?![먹읽있없앉받입찾듣닫만많같]$){hangul-closed}"
         },
         {
           "pair": "을>를|은>는|이>가|과>와",
@@ -192,8 +204,8 @@
         "en": "이에요 or 예요"
       },
       "explain": {
-        "vi": "Danh từ có phụ âm cuối + 이에요: 학생이에요. Danh từ kết thúc bằng nguyên âm + 예요: 의사예요.",
-        "en": "A noun with a final consonant takes 이에요: 학생이에요. A noun ending in a vowel takes 예요: 의사예요."
+        "vi": "Danh từ có phụ âm cuối + 이에요: 학생이에요. Danh từ kết thúc bằng nguyên âm + 예요: 의사예요. Riêng 아니에요 viết với 에요.",
+        "en": "A noun with a final consonant takes 이에요: 학생이에요. A noun ending in a vowel takes 예요: 의사예요. 아니에요 is written with 에요."
       },
       "examples": [
         {
@@ -239,6 +251,10 @@
         {
           "pair": "이에요>예요",
           "before": "{hangul-open}"
+        },
+        {
+          "pair": "예요>에요",
+          "before": "아니"
         }
       ]
     },
@@ -339,14 +355,14 @@
           }
         },
         {
-          "wrong": "친구가 만나요.",
-          "right": "친구를 만나요.",
+          "wrong": "커피가 마셔요.",
+          "right": "커피를 마셔요.",
           "accept": [
-            "저는 친구를 만나요."
+            "저는 커피를 마셔요."
           ],
           "native": {
-            "vi": "Tôi gặp bạn.",
-            "en": "I meet a friend."
+            "vi": "Tôi uống cà phê.",
+            "en": "I drink coffee."
           }
         },
         {
@@ -363,14 +379,24 @@
       ],
       "detect": [
         {
-          "pair": "(?:이|에)>을",
-          "before": "(?:밥|빵|물|책|음악|김밥|텔레비전|옷|동생|영화|선생님)",
+          "pair": "이>을",
+          "before": "(?:밥|빵|물|책|음악|김밥|텔레비전|옷|동생|선생님)",
           "after": "(?:{tv})(?!고싶)"
         },
         {
-          "pair": "(?:가|에)>를",
+          "pair": "가>를",
           "before": "(?:친구|커피|영화|과자|김치|고기|한국어|차|버스|주스)",
           "after": "(?:{tv})(?!고싶)"
+        },
+        {
+          "pair": "에>을",
+          "before": "(?:밥|빵|물|책|음악|김밥|텔레비전|옷|동생|선생님)",
+          "after": "(?!타|써|쓰|사){tv}(?!고싶)"
+        },
+        {
+          "pair": "에>를",
+          "before": "(?:친구|커피|영화|과자|김치|고기|한국어|주스)",
+          "after": "(?!타|써|쓰|사){tv}(?!고싶)"
         }
       ]
     },
@@ -431,7 +457,7 @@
         {
           "pair": "에>에서",
           "before": "{place}",
-          "after": "(?:\\S{0,6}[을를])?(?:{act})"
+          "after": "(?:\\S{0,6}[을를])?(?:{act}|일(?!찍|요일)|사(?!람|이)|자(?!주|전거))"
         },
         {
           "pair": "에서>에",
@@ -448,8 +474,8 @@
         "en": "The verb comes last"
       },
       "explain": {
-        "vi": "Tiếng Hàn nói \"tôi cơm ăn\": 저는 밥을 먹어요. Tân ngữ và nơi chốn đứng trước động từ.",
-        "en": "Korean says \"I rice eat\": 저는 밥을 먹어요. The object and the place come before the verb."
+        "vi": "Tiếng Hàn nói \"tôi cơm ăn\": 저는 밥을 먹어요. Trong câu bình thường, tân ngữ và nơi chốn đứng trước động từ.",
+        "en": "Korean says \"I rice eat\": 저는 밥을 먹어요. In a plain sentence the object and the place come before the verb."
       },
       "contrast": {
         "vi": "Tôi ăn cơm.",
@@ -508,8 +534,8 @@
         "en": "아요/어요: forms often missed"
       },
       "explain": {
-        "vi": "하다 thành 해요. Gốc có ㅏ, ㅗ đi với 아요, còn lại đi với 어요. 춥다 thành 추워요, 듣다 thành 들어요, 쓰다 thành 써요.",
-        "en": "하다 becomes 해요. Stems with ㅏ or ㅗ take 아요, others take 어요. 춥다 becomes 추워요, 듣다 becomes 들어요, 쓰다 becomes 써요."
+        "vi": "하다 thành 해요. Nguyên âm cuối của gốc là ㅏ, ㅗ thì đi với 아요 (작아요), còn lại đi với 어요 (먹어요, 만들어요). 춥다 thành 추워요, 듣다 thành 들어요, 쓰다 thành 써요.",
+        "en": "하다 becomes 해요. If the last vowel of the stem is ㅏ or ㅗ it takes 아요 (작아요), otherwise 어요 (먹어요, 만들어요). 춥다 becomes 추워요, 듣다 becomes 들어요, 쓰다 becomes 써요."
       },
       "examples": [
         {
@@ -616,12 +642,25 @@
           "after": "(?:시(?![간작])|개(?!월)|명|살|마리|잔|병|권)"
         },
         {
+          "pair": "이>두",
+          "after": "(?:시(?![간작])|개(?!월)|명|살)"
+        },
+        {
           "pair": "하나>한|둘>두|셋>세|넷>네|스물>스무",
           "after": "(?:{cnt})"
         },
         {
-          "pair": "(?:{nat}|하나)>(?:{sino})",
-          "after": "(?:분|원|월|일)"
+          "pair": "(?:{nat}|하나)>(?:{sinoall})",
+          "after": "(?:원|월|일)"
+        },
+        {
+          "pair": "(?:{nat}|하나)>(?:{sinoall})",
+          "before": "시",
+          "after": "분"
+        },
+        {
+          "pair": "(?:{nat}|하나)>(?:{sinoall})",
+          "after": "분(?:후|늦|걸)"
         }
       ]
     },
@@ -629,12 +668,12 @@
       "id": "ko:rule:an-before-haeyo",
       "concept": "ko:concept:negation-an-mot",
       "title": {
-        "vi": "Động từ 하다: 공부 안 해요",
-        "en": "하다 verbs: 공부 안 해요"
+        "vi": "공부하다, 일하다: 공부 안 해요",
+        "en": "공부하다, 일하다: 공부 안 해요"
       },
       "explain": {
-        "vi": "Với động từ danh từ + 하다, 안 đứng ngay trước 해요: 공부 안 해요, 일 안 해요. Các động từ khác: 안 가요, 안 먹어요.",
-        "en": "With noun + 하다 verbs 안 stands right before 해요: 공부 안 해요, 일 안 해요. Other verbs: 안 가요, 안 먹어요."
+        "vi": "Với động từ danh từ + 하다, 안 đứng ngay trước 해요: 공부 안 해요, 일 안 해요. 좋아해요, 피곤해요 và động từ khác: 안 좋아해요, 안 피곤해요, 안 가요.",
+        "en": "With noun + 하다 verbs 안 stands right before 해요: 공부 안 해요, 일 안 해요. 좋아해요, 피곤해요 and other verbs: 안 좋아해요, 안 피곤해요, 안 가요."
       },
       "contrast": {
         "vi": "Tôi không học.",
@@ -699,8 +738,8 @@
         "en": "The past: 았어요, 었어요"
       },
       "explain": {
-        "vi": "Với 어제, động từ phải ở quá khứ: 어제 친구를 만났어요, 어제 병원에 갔어요.",
-        "en": "With 어제 the verb must be in the past: 어제 친구를 만났어요, 어제 병원에 갔어요."
+        "vi": "Việc xảy ra 어제 thì động từ ở quá khứ: 어제 친구를 만났어요, 어제 병원에 갔어요. Với 어제부터 (từ hôm qua đến giờ) vẫn nói 아파요.",
+        "en": "Something that happened 어제 takes the past: 어제 친구를 만났어요, 어제 병원에 갔어요. With 어제부터 (since yesterday) you still say 아파요."
       },
       "contrast": {
         "vi": "Hôm qua tôi gặp bạn.",
@@ -748,8 +787,8 @@
       ],
       "detect": [
         {
-          "pair": "가요>갔어요|만나요>만났어요|먹어요>먹었어요|해요>했어요|봐요>봤어요|와요>왔어요|마셔요>마셨어요|사요>샀어요|읽어요>읽었어요|있어요>있었어요|추워요>추웠어요|쉬어요>쉬었어요|바빠요>바빴어요|피곤해요>피곤했어요",
-          "before": ".*(?:어제|지난주).*",
+          "pair": "아파요>아팠어요|좋아요>좋았어요|없어요>없었어요|가요>갔어요|만나요>만났어요|먹어요>먹었어요|해요>했어요|봐요>봤어요|와요>왔어요|마셔요>마셨어요|사요>샀어요|읽어요>읽었어요|있어요>있었어요|추워요>추웠어요|쉬어요>쉬었어요|바빠요>바빴어요|피곤해요>피곤했어요",
+          "before": ".*(?:어제|지난주)(?!부터).*",
           "after": "$"
         }
       ]

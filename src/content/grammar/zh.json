@@ -69,10 +69,8 @@
       "可爱"
     ],
     "verb": [
-      "工作",
       "上班",
       "吃饭",
-      "休息",
       "加班",
       "学习",
       "睡觉",
@@ -248,7 +246,8 @@
         },
         {
           "pair": "不>没(?:有)?",
-          "before": ".*昨天.*"
+          "before": ".*昨天.*",
+          "after": "(?:去|来|吃|买|看|喝|做|见)"
         },
         {
           "pair": "没>不",
@@ -263,19 +262,38 @@
     {
       "id": "zh:rule:hen-adjective",
       "conceptId": "zh:concept:hen-adjective",
-      "title": "Tính từ: dùng 很, không dùng 是",
-      "explain": "Nói 他很高, 今天很冷. Giữa chủ ngữ và tính từ không có 是. 很 ở đây thường không cần dịch là \"rất\".",
+      "title": "Tính từ: 他很高, 今天很冷",
+      "explain": "Khi tả, tính từ thường cần 很 đứng trước: 他很高. Chỉ nói 他高 thì nghe như đang so sánh. Không cần 是: 今天是冷 là nhấn mạnh, \"đúng là lạnh\". 很 ở đây thường không cần dịch là \"rất\".",
       "examples": [
         {
-          "wrong": "他是高。",
+          "wrong": "你好吗？我是好。",
+          "right": "你好吗？我很好。",
+          "native": "Bạn khỏe không? Tôi khỏe.",
+          "tiles": {
+            "tokens": [
+              "你好吗",
+              "我",
+              "很",
+              "好",
+              "是"
+            ],
+            "answer": [
+              "你好吗",
+              "我",
+              "很",
+              "好"
+            ]
+          }
+        },
+        {
+          "wrong": "他高很。",
           "right": "他很高。",
-          "native": "Anh ấy cao.",
+          "native": "Anh ấy cao lắm.",
           "tiles": {
             "tokens": [
               "他",
               "很",
-              "高",
-              "是"
+              "高"
             ],
             "answer": [
               "他",
@@ -285,38 +303,19 @@
           }
         },
         {
-          "wrong": "今天是冷。",
+          "wrong": "今天冷很。",
           "right": "今天很冷。",
-          "native": "Hôm nay lạnh.",
+          "native": "Hôm nay lạnh lắm.",
           "tiles": {
             "tokens": [
               "今天",
               "很",
-              "冷",
-              "是"
+              "冷"
             ],
             "answer": [
               "今天",
               "很",
               "冷"
-            ]
-          }
-        },
-        {
-          "wrong": "我是忙。",
-          "right": "我很忙。",
-          "native": "Tôi bận.",
-          "tiles": {
-            "tokens": [
-              "我",
-              "很",
-              "忙",
-              "是"
-            ],
-            "answer": [
-              "我",
-              "很",
-              "忙"
             ]
           }
         }
@@ -328,8 +327,12 @@
         },
         {
           "pair": "是>",
-          "before": "(?:非常|特别)?",
-          "after": "{adj}$"
+          "before": "(?<!不)(?<!比.{1,5})",
+          "after": "(?:非常|特别|真)?{adj}$"
+        },
+        {
+          "pair": "({adj})很>很\\1",
+          "after": "$"
         }
       ]
     },
@@ -337,9 +340,9 @@
       "id": "zh:rule:measure-word",
       "conceptId": "zh:concept:measure-words",
       "title": "Số + lượng từ + danh từ",
-      "explain": "Giữa số và danh từ phải có lượng từ, và mỗi loại vật có từ riêng: 三本书, 一件衣服, 两张票, 一双鞋.",
+      "explain": "Giữa số và danh từ thường phải có lượng từ, và mỗi loại vật có từ riêng: 三本书, 一件衣服, 两张票, 一双鞋. 天, 年, 岁 không cần lượng từ: 三天.",
       "contrast": {
-        "native": "ba quyển sách, hai cái vé",
+        "native": "ba quyển sách, hai tấm vé",
         "target": "三本书，两张票",
         "note": "Tiếng Việt cũng có lượng từ, nhưng cách chia loại khác: \"cái\" không phải lúc nào cũng là 个."
       },
@@ -368,7 +371,7 @@
         {
           "wrong": "我买一个衣服。",
           "right": "我买一件衣服。",
-          "native": "Tôi mua một bộ quần áo.",
+          "native": "Tôi mua một cái áo.",
           "tiles": {
             "tokens": [
               "我",
@@ -388,7 +391,7 @@
           }
         },
         {
-          "wrong": "我要两本票。",
+          "wrong": "我要两件票。",
           "right": "我要两张票。",
           "native": "Tôi cần hai vé.",
           "tiles": {
@@ -398,7 +401,7 @@
               "两",
               "张",
               "票",
-              "本"
+              "件"
             ],
             "answer": [
               "我",
@@ -419,7 +422,7 @@
         {
           "pair": "(?:本|张|件|条|辆|杯|瓶|口)>(?:{mw})|双>(?:本|张|只|件|条|辆)|只>(?:本|张|件|辆)",
           "before": "(?:{num}|这|那)",
-          "after": "(?!\\S{0,3}狗)"
+          "after": "(?!\\S{0,3}(?:狗|裙子))"
         },
         {
           "pair": "个>(?:{mw})",
@@ -432,7 +435,7 @@
       "id": "zh:rule:er-liang",
       "conceptId": "zh:concept:liang-er",
       "title": "Hai cái: 两, không phải 二",
-      "explain": "Trước lượng từ dùng 两: 两个人, 两本书. Khi đếm số và trong số lớn hơn mười dùng 二: 二, 十二, 二十.",
+      "explain": "Trước lượng từ dùng 两: 两个人, 两本书. Khi đếm số và trong số từ 10 đến 99 dùng 二: 二, 十二, 二十. Với 百 nói được cả hai; với 千, 万 thường dùng 两.",
       "contrast": {
         "native": "hai người, mười hai",
         "target": "两个人，十二",
@@ -514,6 +517,10 @@
         {
           "pair": "两>二",
           "before": "十"
+        },
+        {
+          "pair": "两>二",
+          "after": "十"
         }
       ]
     },
@@ -610,7 +617,7 @@
       "id": "zh:rule:place-before-verb",
       "conceptId": "zh:concept:time-place-order",
       "title": "Nơi chốn và thời gian đứng trước động từ",
-      "explain": "Thứ tự là: ai, khi nào, ở đâu, làm gì. 我在工厂工作, 我明天去超市.",
+      "explain": "Thứ tự là: ai, khi nào, ở đâu, làm gì. 我在工厂工作, 我明天去超市. Riêng 住 thì nơi chốn thường đứng sau: 我住在河内.",
       "contrast": {
         "native": "Tôi làm việc ở nhà máy.",
         "target": "我在工厂工作。",
@@ -618,21 +625,21 @@
       },
       "examples": [
         {
-          "wrong": "我工作在工厂。",
-          "right": "我在工厂工作。",
-          "native": "Tôi làm việc ở nhà máy.",
+          "wrong": "我吃饭在食堂。",
+          "right": "我在食堂吃饭。",
+          "native": "Tôi ăn ở nhà ăn.",
           "tiles": {
             "tokens": [
               "我",
               "在",
-              "工厂",
-              "工作"
+              "食堂",
+              "吃饭"
             ],
             "answer": [
               "我",
               "在",
-              "工厂",
-              "工作"
+              "食堂",
+              "吃饭"
             ]
           }
         },
@@ -667,21 +674,23 @@
           }
         },
         {
-          "wrong": "我休息在家。",
-          "right": "我在家休息。",
-          "native": "Tôi nghỉ ở nhà.",
+          "wrong": "我买东西在超市。",
+          "right": "我在超市买东西。",
+          "native": "Tôi mua đồ ở siêu thị.",
           "tiles": {
             "tokens": [
               "我",
               "在",
-              "家",
-              "休息"
+              "超市",
+              "买",
+              "东西"
             ],
             "answer": [
               "我",
               "在",
-              "家",
-              "休息"
+              "超市",
+              "买",
+              "东西"
             ]
           }
         }
@@ -692,7 +701,7 @@
           "after": "$"
         },
         {
-          "pair": "(\\S{2,9}?)({time})>\\2\\1",
+          "pair": "(?!几点|几号|星期)(\\S{2,9}?)({time})>\\2\\1",
           "before": "(?:^|(?:{who}|我妈妈|我爸爸|我哥哥|我姐姐|我朋友|经理))",
           "after": "$"
         }
@@ -701,8 +710,8 @@
     {
       "id": "zh:rule:ma-question",
       "conceptId": "zh:concept:questions-ma",
-      "title": "Đã có từ để hỏi thì không thêm 吗",
-      "explain": "吗 biến câu kể thành câu hỏi có/không: 你是学生吗? Khi đã có 什么, 谁, 哪儿, 几 thì bỏ 吗.",
+      "title": "Hỏi bằng 什么, 哪儿, 几 thì không thêm 吗",
+      "explain": "吗 biến câu kể thành câu hỏi có/không: 你是学生吗? Khi hỏi bằng 什么, 谁, 哪儿, 几 thì bỏ 吗. 你想吃点什么吗? là câu khác: bạn có muốn ăn gì không?",
       "examples": [
         {
           "wrong": "这是什么吗？",
@@ -768,7 +777,7 @@
       "detect": [
         {
           "pair": "吗>",
-          "before": ".*(?:是什么|是谁|在哪儿|在哪里|几点|几个|几号|多少钱|星期几)",
+          "before": "^(?!.*知道).*(?:是什么|是谁|在哪儿|在哪里|几点|几个|几号|多少钱|星期几)",
           "after": "$"
         }
       ]
@@ -849,7 +858,7 @@
       "detect": [
         {
           "pair": "(?:有|是)>在",
-          "after": "(?:哪儿|哪里|.*{place}$)"
+          "after": "(?:哪儿|哪里|(?!.*(?:晚上|早上)$).*{place}$)"
         },
         {
           "pair": "在>有",
@@ -943,7 +952,7 @@
           "after": "{adj}$"
         },
         {
-          "pair": "(?:很)?({adj})(比\\S{1,5})>\\2\\1",
+          "pair": "(?:很)?({adj})(比(?!较)\\S{1,5})>\\2\\1",
           "after": "$"
         }
       ]

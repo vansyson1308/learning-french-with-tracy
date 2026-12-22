@@ -194,7 +194,7 @@
       "id": "es:rule:article-gender",
       "concept": "es:concept:gender-two-classes",
       "title": {
-        "vi": "el hay la, un hay una",
+        "vi": "el hoặc la, un hoặc una",
         "en": "el or la, un or una"
       },
       "explain": {
@@ -213,7 +213,7 @@
           "wrong": "El casa es grande.",
           "right": "La casa es grande.",
           "native": {
-            "vi": "Ngôi nhà to.",
+            "vi": "Ngôi nhà đó to.",
             "en": "The house is big."
           }
         },
@@ -232,16 +232,19 @@
           "wrong": "El mano es pequeña.",
           "right": "La mano es pequeña.",
           "native": {
-            "vi": "Bàn tay nhỏ.",
+            "vi": "Bàn tay đó nhỏ.",
             "en": "The hand is small."
           }
         },
         {
           "wrong": "Es la problema.",
           "right": "Es el problema.",
+          "accept": [
+            "Ese es el problema."
+          ],
           "native": {
-            "vi": "Đó là vấn đề.",
-            "en": "It is the problem."
+            "vi": "Đó chính là vấn đề.",
+            "en": "That is the problem."
           }
         }
       ],
@@ -251,7 +254,7 @@
           "after": "{noun}s?"
         },
         {
-          "pair": "de el>del|a el>al|del>de la|de la>del|al>a la|a la>al",
+          "pair": "del>de la|de la>del|al>a la|a la>al",
           "after": "{noun}"
         }
       ]
@@ -264,8 +267,8 @@
         "en": "The adjective matches the noun"
       },
       "explain": {
-        "vi": "Tính từ đổi đuôi theo danh từ: el libro rojo, la mesa roja, los libros rojos, las mesas rojas.",
-        "en": "The adjective changes with the noun: el libro rojo, la mesa roja, los libros rojos, las mesas rojas."
+        "vi": "Tính từ đổi đuôi theo danh từ: el libro rojo, la mesa roja, los libros rojos, las mesas rojas. Tính từ đuôi -e như grande đổi theo số: grande, grandes.",
+        "en": "The adjective changes with the noun: el libro rojo, la mesa roja, los libros rojos, las mesas rojas. Adjectives in -e such as grande change for number: grande, grandes."
       },
       "contrast": {
         "vi": "ngôi nhà nhỏ, quyển sách nhỏ",
@@ -279,7 +282,7 @@
           "wrong": "La casa es pequeño.",
           "right": "La casa es pequeña.",
           "native": {
-            "vi": "Ngôi nhà nhỏ.",
+            "vi": "Ngôi nhà đó nhỏ.",
             "en": "The house is small."
           }
         },
@@ -287,7 +290,7 @@
           "wrong": "Los libros son rojo.",
           "right": "Los libros son rojos.",
           "native": {
-            "vi": "Những quyển sách màu đỏ.",
+            "vi": "Những quyển sách đó có màu đỏ.",
             "en": "The books are red."
           }
         },
@@ -302,6 +305,9 @@
         {
           "wrong": "Tengo dos perros negro.",
           "right": "Tengo dos perros negros.",
+          "accept": [
+            "Yo tengo dos perros negros."
+          ],
           "native": {
             "vi": "Tôi có hai con chó đen.",
             "en": "I have two black dogs."
@@ -311,7 +317,7 @@
       "detect": [
         {
           "pair": "({adjo})[oa]s?>\\1[oa]s?|(grande)>\\2s|(grande)s>\\3",
-          "before": "^(?!.*\\b(?:soy|estoy|eres|estas|somos|estamos|me)\\b).*\\b(?:el|la|los|las|un|una|unos|unas|mi|mis|su|{num}|ella)(?: .*)?"
+          "before": "^(?!.*\\b{tener}(?: much[oa])?$)(?!.*\\b(?:soy|estoy|eres|estas|somos|estamos|me)\\b).*\\b(?:el|la|los|las|un|una|unos|unas|mi|mis|su|{num}|ella)(?: .*)?"
         }
       ]
     },
@@ -337,6 +343,9 @@
         {
           "wrong": "Tengo dos hermano.",
           "right": "Tengo dos hermanos.",
+          "accept": [
+            "Yo tengo dos hermanos."
+          ],
           "native": {
             "vi": "Tôi có hai anh em trai.",
             "en": "I have two brothers."
@@ -365,7 +374,7 @@
       "detect": [
         {
           "pair": "(\\w+)>\\1e?s",
-          "before": "(?:{num}|\\d+)"
+          "before": "(?<!\\blas )(?:{num}|\\d+)"
         }
       ]
     },
@@ -377,8 +386,8 @@
         "en": "ser: who or what; estar: where, in what state"
       },
       "explain": {
-        "vi": "Estar cho nơi chốn và trạng thái: Estoy en casa, está cerrada. Ser cho nguồn gốc, nghề nghiệp: Soy de Vietnam, soy profesora.",
-        "en": "Estar for places and states: Estoy en casa, está cerrada. Ser for where you are from and your job: Soy de Vietnam, soy profesora."
+        "vi": "Estar cho vị trí của người, vật và cho trạng thái: Estoy en casa, está cerrada. Ser cho nguồn gốc, nghề nghiệp: Soy de Vietnam, soy profesora.",
+        "en": "Estar for where a person or thing is and for states: Estoy en casa, está cerrada. Ser for where you are from and your job: Soy de Vietnam, soy profesora."
       },
       "contrast": {
         "vi": "Tôi ở nhà. Tôi là y tá.",
@@ -403,10 +412,13 @@
           "wrong": "Estoy de Vietnam.",
           "right": "Soy de Vietnam.",
           "accept": [
-            "Yo soy de Vietnam."
+            "Yo soy de Vietnam.",
+            "Soy vietnamita.",
+            "Yo soy vietnamita.",
+            "Vengo de Vietnam."
           ],
           "native": {
-            "vi": "Tôi là người Việt Nam.",
+            "vi": "Tôi đến từ Việt Nam.",
             "en": "I am from Vietnam."
           }
         },
@@ -419,11 +431,14 @@
           }
         },
         {
-          "wrong": "La puerta es cerrada.",
-          "right": "La puerta está cerrada.",
+          "wrong": "Soy bien, gracias.",
+          "right": "Estoy bien, gracias.",
+          "accept": [
+            "Yo estoy bien, gracias."
+          ],
           "native": {
-            "vi": "Cửa đang đóng.",
-            "en": "The door is closed."
+            "vi": "Tôi khỏe, cảm ơn.",
+            "en": "I am fine, thank you."
           }
         }
       ],
@@ -446,8 +461,8 @@
         "en": "Age, hunger, thirst, heat, cold: tener"
       },
       "explain": {
-        "vi": "Người Tây Ban Nha \"có\" tuổi, \"có\" cơn đói: Tengo veinte años, tengo hambre. Không dùng ser hay estar ở đây.",
-        "en": "In Spanish you \"have\" years and hunger: Tengo veinte años, tengo hambre. Do not use ser or estar here."
+        "vi": "Người Tây Ban Nha \"có\" tuổi, \"có\" cơn đói: Tengo veinte años, tengo hambre. Khi một người thấy nóng, lạnh cũng vậy: tengo frío, không dùng ser hay estar.",
+        "en": "In Spanish you \"have\" years and hunger: Tengo veinte años, tengo hambre. A person who feels hot or cold too: tengo frío, not ser or estar."
       },
       "examples": [
         {
@@ -504,8 +519,8 @@
         "en": "There is, there are: hay"
       },
       "explain": {
-        "vi": "Hay nói có một thứ gì đó tồn tại: Hay un banco aquí. Tener chỉ dùng khi ai đó sở hữu: Tengo un gato.",
-        "en": "Hay says that something exists somewhere: Hay un banco aquí. Tener is only for what someone owns: Tengo un gato."
+        "vi": "Hay nói có một thứ gì đó tồn tại: Hay un banco aquí. Tener cần một chủ thể có thứ đó: Tengo un gato.",
+        "en": "Hay says that something exists somewhere: Hay un banco aquí. Tener needs someone who has the thing: Tengo un gato."
       },
       "contrast": {
         "vi": "Ở đây có một khách sạn.",
@@ -516,7 +531,7 @@
       },
       "examples": [
         {
-          "wrong": "Tiene un banco cerca.",
+          "wrong": "Está un banco cerca.",
           "right": "Hay un banco cerca.",
           "native": {
             "vi": "Có một ngân hàng ở gần đây.",
@@ -524,14 +539,14 @@
           }
         },
         {
-          "wrong": "Aquí tiene un hotel.",
-          "right": "Aquí hay un hotel.",
+          "wrong": "Están dos hoteles aquí.",
+          "right": "Hay dos hoteles aquí.",
           "accept": [
-            "Hay un hotel aquí."
+            "Aquí hay dos hoteles."
           ],
           "native": {
-            "vi": "Ở đây có một khách sạn.",
-            "en": "There is a hotel here."
+            "vi": "Ở đây có hai khách sạn.",
+            "en": "There are two hotels here."
           }
         },
         {
@@ -562,8 +577,8 @@
         "en": "The verb ending follows the subject"
       },
       "explain": {
-        "vi": "Yo hablo, tú hablas, ella habla, nosotros hablamos, ellos hablan. Không để động từ ở nguyên thể sau chủ ngữ.",
-        "en": "Yo hablo, tú hablas, ella habla, nosotros hablamos, ellos hablan. Do not leave the verb in the infinitive after a subject."
+        "vi": "Yo hablo, tú hablas, ella habla, nosotros hablamos, vosotros habláis, ellos hablan. Không để động từ ở nguyên thể sau chủ ngữ.",
+        "en": "Yo hablo, tú hablas, ella habla, nosotros hablamos, vosotros habláis, ellos hablan. Do not leave the verb in the infinitive after a subject."
       },
       "contrast": {
         "vi": "Tôi sống, cô ấy sống.",
@@ -618,7 +633,8 @@
       "detect": [
         {
           "pair": "({stem})(?:o|as|a|amos|an|es|e|emos|en|imos|ar|er|ir)>\\1(?:o|as|a|amos|an|es|e|emos|en|imos|ar|er|ir)",
-          "before": "(?:yo|tu|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes|(?:mi|tu|el|la) (?:padre|madre|hermano|hermana|hijo|hija|amigo|amiga|abuelo|abuela|nino|nina|hombre|mujer|gato|perro|bebe)|ana|maria|marcos|lucia|pablo)(?: no)?"
+          "before": "(?:yo|tu|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes|(?:mi|tu|el|la) (?:padre|madre|hermano|hermana|hijo|hija|amigo|amiga|abuelo|abuela|nino|nina|hombre|mujer|gato|perro|bebe)|ana|maria|marcos|lucia|pablo)(?: no)?",
+          "silentOn": "[óéí]$"
         },
         {
           "pair": "(?:{tener}|tener)>{tener}|(?:{ir}|ir)>{ir}|(?:{sersg}|ser)>{sersg}|(?:{estar}|estar)>{estar}",
@@ -634,8 +650,8 @@
         "en": "To like: me gusta, me gustan"
       },
       "explain": {
-        "vi": "Me gusta với một thứ: Me gusta el té. Me gustan với nhiều thứ: Me gustan los gatos. Không nói yo gusto.",
-        "en": "Me gusta for one thing: Me gusta el té. Me gustan for several: Me gustan los gatos. Do not say yo gusto."
+        "vi": "Me gusta với một thứ hay một việc: Me gusta el té, me gusta bailar. Me gustan với nhiều thứ: Me gustan los gatos. Không nói yo gusto.",
+        "en": "Me gusta for one thing or one activity: Me gusta el té, me gusta bailar. Me gustan for several: Me gustan los gatos. Do not say yo gusto."
       },
       "contrast": {
         "vi": "Tôi thích cà phê.",
@@ -703,12 +719,12 @@
       "id": "es:rule:ir-a-infinitive",
       "concept": "es:concept:ir-a-future",
       "title": {
-        "vi": "Sắp làm gì: ir + a + nguyên thể",
-        "en": "Going to do: ir + a + infinitive"
+        "vi": "Đi đâu, sắp làm gì: ir + a",
+        "en": "Going somewhere, going to do: ir + a"
       },
       "explain": {
-        "vi": "Voy a comer, vamos a trabajar. Đừng bỏ a, và động từ sau a giữ nguyên thể.",
-        "en": "Voy a comer, vamos a trabajar. Do not drop a, and the verb after a stays in the infinitive."
+        "vi": "Sau ir, nơi đến và việc sắp làm đều cần a: Voy a la playa, voy a comer. Động từ sau a giữ nguyên thể.",
+        "en": "After ir, the place you go to and what you are going to do both take a: Voy a la playa, voy a comer. The verb after a stays in the infinitive."
       },
       "contrast": {
         "vi": "Tôi sẽ ăn.",

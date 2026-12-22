@@ -248,7 +248,7 @@
       "id": "fr:rule:elision",
       "conceptId": "fr:concept:elision",
       "title": "Before a vowel: l', j', n', d'",
-      "explain": "Le, la, je, ne, de, que lose their vowel before a, e, i, o, u and silent h: l'eau, j'aime, l'homme.",
+      "explain": "Le, la, je, me, te, se, ce, ne, de, que lose their vowel before a, e, i, o, u and silent h: l'eau, j'aime, je m'appelle, l'homme.",
       "examples": [
         {
           "wrong": "Je aime le café.",
@@ -283,12 +283,15 @@
     {
       "id": "fr:rule:etre-avoir",
       "conceptId": "fr:concept:etre-avoir-present",
-      "title": "être and avoir follow the subject",
-      "explain": "Être: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont.",
+      "title": "être, avoir, aller, faire follow the subject",
+      "explain": "Être: suis, es, est, sommes, êtes, sont. Avoir: ai, as, a, avons, avez, ont. Aller: vais, vas, va, allons, allez, vont. Faire: fais, fais, fait, faisons, faites, font. In the order je, tu, il, nous, vous, ils.",
       "examples": [
         {
           "wrong": "Je est à la maison.",
           "right": "Je suis à la maison.",
+          "accept": [
+            "Je suis chez moi."
+          ],
           "native": "I am at home."
         },
         {
@@ -321,7 +324,7 @@
       "id": "fr:rule:avoir-age",
       "conceptId": "fr:concept:etre-avoir-present",
       "title": "Age, hunger, thirst, fear: avoir",
-      "explain": "In French you \"have\" years and hunger: J'ai vingt ans, j'ai faim. Do not use être here.",
+      "explain": "In French you \"have\" years and hunger: J'ai vingt ans, j'ai faim. Avoir besoin de (to need) and avoir raison (to be right) work the same way. Do not use être here.",
       "examples": [
         {
           "wrong": "Je suis vingt ans.",
@@ -504,16 +507,25 @@
         {
           "wrong": "vingt-un",
           "right": "vingt et un",
+          "accept": [
+            "vingt-et-un"
+          ],
           "native": "21"
         },
         {
           "wrong": "soixante-onze",
           "right": "soixante et onze",
+          "accept": [
+            "soixante-et-onze"
+          ],
           "native": "71"
         },
         {
           "wrong": "trente et quatre",
           "right": "trente-quatre",
+          "accept": [
+            "trente quatre"
+          ],
           "native": "34"
         }
       ],

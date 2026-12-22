@@ -20,6 +20,11 @@ export type RuleDetector = {
   /** What must stand directly before / after, in the folded answer. "^" and "$" are the sentence edges. */
   before?: string;
   after?: string;
+  /**
+   * `word` only: the detector is silent when a word that just one of the two texts has matches this, read with its accents
+   * ("hablé" beside "hablo" is another tense, not another person).
+   */
+  silentOn?: string;
 };
 
 export type RuleSetSource = {
@@ -30,7 +35,7 @@ export type RuleSetSource = {
 };
 
 /** `reach`: the most units the two sides can have together (a pattern of words has one more than its spaces per side). */
-type CompiledDetector = { ruleId: string; pair: RegExp; reach: number; before?: RegExp; after?: RegExp };
+type CompiledDetector = { ruleId: string; pair: RegExp; reach: number; before?: RegExp; after?: RegExp; silentOn?: RegExp };
 /** `known` remembers which detectors read a "wrong>right" text (the same few recur when a whole course is checked). */
 export type RuleSet = {
   unit: "word" | "char";
@@ -41,6 +46,8 @@ export type RuleSet = {
 };
 
 export type RuleTag = { ruleId: string; wrong: string; right: string };
+/** `key`: the accepted answer the tag was read from. */
+export type AnswerTag = RuleTag & { key: string };
 
 /** Longest corrected stretch (order rules move several words). */
 const MAX_SPAN = { word: 7, char: 14 } as const;
@@ -81,6 +88,7 @@ export function compileRuleSet(source: RuleSetSource): RuleSet {
       reach: word && !/\.|\\s|\\S/.test(d.pair) ? (d.pair.match(/ /g)?.length ?? 0) + 2 : Infinity,
       ...(d.before === undefined ? {} : { before: new RegExp(`${word ? "(?:^|\\s)" : ""}(?:${expand(d.before)})$`, "u") }),
       ...(d.after === undefined ? {} : { after: new RegExp(`^(?:${expand(d.after)})${word ? "(?:\\s|$)" : ""}`, "u") }),
+      ...(d.silentOn === undefined ? {} : { silentOn: new RegExp(d.silentOn, "u") }),
     }))
   );
   const alphabet = word ? null : alphabetOf(source.rules.flatMap((r) => r.detect.map((d) => expand(d.pair))));
@@ -239,24 +247,37 @@ export function tagsAgainst(set: RuleSet, answer: readonly string[], key: readon
   return first && second ? [first, second] : [];
 }
 
+const accentedWords = (text: string) => new Set(text.toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? []);
+
+/** The rule set for one pair of texts: without the detectors that an accent in only one of them silences. */
+function audible(set: RuleSet, answer: string, key: string): RuleSet {
+  if (!set.detectors.some((d) => d.silentOn)) return set;
+  const [a, k] = [accentedWords(answer), accentedWords(key)];
+  const only = [...[...a].filter((w) => !k.has(w)), ...[...k].filter((w) => !a.has(w))];
+  const detectors = set.detectors.filter((d) => !d.silentOn || !only.some((w) => d.silentOn!.test(w)));
+  return detectors.length === set.detectors.length ? set : { ...set, detectors, known: new Map() };
+}
+
 /**
- * The rules a wrong answer breaks, at most two, from the closest accepted key that explains it. An answer equal to a key
- * under the folded form has none, whatever the caller says about it.
+ * The rules a wrong answer breaks, at most two: read from the first key, the one on screen, when it explains the answer,
+ * else from the closest accepted key that does. An answer equal to a key under the folded form has none, whatever the
+ * caller says about it.
  */
-export function detectRules(set: RuleSet, answer: string, keys: readonly string[], rules: LanguageRules): RuleTag[] {
+export function detectRules(set: RuleSet, answer: string, keys: readonly string[], rules: LanguageRules): AnswerTag[] {
   const a = grammarUnits(answer, set.unit, rules);
   if (a.length === 0) return [];
-  const folded = keys.map((k) => grammarUnits(k, set.unit, rules)).filter((k) => k.length > 0);
+  const folded = keys.map((text) => ({ text, k: grammarUnits(text, set.unit, rules) })).filter(({ k }) => k.length > 0);
   const same = a.join(" ");
-  if (folded.some((k) => k.join(" ") === same)) return [];
+  if (folded.some(({ k }) => k.join(" ") === same)) return [];
   const distance = (k: readonly string[]) => {
     const p = commonPrefix(a, k);
     return Math.max(a.length, k.length) - p - Math.min(commonSuffix(a, k), Math.min(a.length, k.length) - p);
   };
-  const closest = folded.map((k, i) => ({ k, i, d: distance(k) })).sort((x, y) => x.d - y.d || x.i - y.i).slice(0, MAX_KEYS);
-  for (const { k } of closest) {
-    const tags = tagsAgainst(set, a, k);
-    if (tags.length > 0) return tags.filter((t, i) => tags.findIndex((o) => o.ruleId === t.ruleId) === i);
+  const [shown, ...others] = folded.map((f, i) => ({ ...f, i, d: distance(f.k) }));
+  const closest = others.sort((x, y) => x.d - y.d || x.i - y.i).slice(0, MAX_KEYS - 1);
+  for (const { k, text } of shown ? [shown, ...closest] : []) {
+    const tags = tagsAgainst(audible(set, answer, text), a, k);
+    if (tags.length > 0) return tags.filter((t, i) => tags.findIndex((o) => o.ruleId === t.ruleId) === i).map((t) => ({ ...t, key: text }));
   }
   return [];
 }
