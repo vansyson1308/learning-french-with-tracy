@@ -35,7 +35,7 @@ const oneLine = (text: string) => text.normalize("NFC").replace(/\s+/g, " ").tri
 export const ownWordId = (lang: string, lemma: string) => `${OWN_WORD_PREFIX}${lang}:${tokenKey(oneLine(lemma)).replace(/[\s|:]+/g, "-")}`;
 
 /** Null when the learner typed no word or no meaning. */
-export function newOwnWord(args: { lang: string; lemma: string; gloss: string; form?: string; textId?: string; sentence?: string; now: number }): OwnWord | null {
+export function newOwnWord(args: { lang: string; lemma: string; gloss: string; form?: string; textId?: string; sentence?: string; now?: number }): OwnWord | null {
   const lemma = oneLine(args.lemma).slice(0, MAX_LEMMA_CHARS).trim();
   const gloss = oneLine(args.gloss).slice(0, MAX_GLOSS_CHARS).trim();
   if (!/\p{L}/u.test(lemma) || gloss === "") return null;
@@ -46,7 +46,7 @@ export function newOwnWord(args: { lang: string; lemma: string; gloss: string; f
     lemma,
     gloss,
     ...(form !== undefined && form !== tokenKey(lemma) ? { form } : {}),
-    addedAt: args.now,
+    addedAt: args.now ?? Date.now(),
     ...(args.textId !== undefined ? { textId: args.textId } : {}),
     ...(args.sentence !== undefined ? { sentence: args.sentence } : {}),
   };
@@ -55,7 +55,7 @@ export function newOwnWord(args: { lang: string; lemma: string; gloss: string; f
 export const ownWordForms = (w: OwnWord) => ({ id: w.id, keys: w.form === undefined ? [w.lemma] : [w.lemma, w.form] });
 
 /** Words to ask now: never asked, or due; the longest waiting first. */
-export function dueOwnWords(words: readonly OwnWord[], now: number): OwnWord[] {
+export function dueOwnWords(words: readonly OwnWord[], now = Date.now()): OwnWord[] {
   const due = (w: OwnWord) => w.card?.due ?? w.addedAt;
   return words.filter((w) => due(w) <= now).sort((a, b) => due(a) - due(b) || a.addedAt - b.addedAt);
 }

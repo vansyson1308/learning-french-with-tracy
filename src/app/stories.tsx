@@ -16,12 +16,14 @@ import { hasCapability } from "@/lib/course-profile";
 import { useT } from "@/lib/i18n";
 import { exitScreen } from "@/lib/navigation";
 import { storyLevel, storyList, type CompiledStory } from "@/lib/stories/content";
+import { ownTextsOffered } from "@/lib/own-text/course-text";
 import { nextStory, unknownLexemes } from "@/lib/stories/selection";
 import { useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 
 export default function StoriesScreen() {
   const styles = useStyles();
+  const colors = useThemeColors();
   const { t } = useT();
   const courseId = useProgress((s) => s.activeCourseId);
   const cards = useProgress((s) => s.courses[s.activeCourseId]?.cards);
@@ -46,6 +48,18 @@ export default function StoriesScreen() {
         {stories.map((story) => (
           <StoryCard key={story.id} story={story} unknown={unknownLexemes(story, cards).length} testID={`stories-item-${story.id}`} />
         ))}
+        {ownTextsOffered(courseId) ? (
+          <>
+            <Text style={styles.section}>{t("ownText.title")}</Text>
+            <Pressable onPress={() => router.push("/text")} accessibilityRole="button" style={({ pressed }) => [styles.card, pressed && styles.pressed]} testID="stories-own-texts">
+              <Ionicons name="document-text-outline" size={26} color={colors.sky} />
+              <View style={styles.cardBody}>
+                <Text style={styles.cardTitle}>{t("ownText.entryTitle")}</Text>
+                <Text style={styles.cardBlurb}>{t("ownText.entryBody")}</Text>
+              </View>
+            </Pressable>
+          </>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
