@@ -16,6 +16,7 @@ import { hasCapability } from "@/lib/course-profile";
 import { useT } from "@/lib/i18n";
 import { exitScreen } from "@/lib/navigation";
 import { storyLevel, storyList, type CompiledStory } from "@/lib/stories/content";
+import { storiesReadLately } from "@/lib/stories/encounters";
 import { nextStory, unknownLexemes } from "@/lib/stories/selection";
 import { useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
@@ -25,9 +26,11 @@ export default function StoriesScreen() {
   const { t } = useT();
   const courseId = useProgress((s) => s.activeCourseId);
   const cards = useProgress((s) => s.courses[s.activeCourseId]?.cards);
+  const encounters = useProgress((s) => s.encounters);
   if (!hasCapability(courseId, "stories")) return <Redirect href="/" />;
   const stories = storyList(courseId);
-  const pick = nextStory(stories, cards);
+  const now = new Date().getTime();
+  const pick = nextStory(stories, cards, now, storiesReadLately(encounters, courseId, now));
 
   return (
     <SafeAreaView style={styles.safe} testID="stories-screen">

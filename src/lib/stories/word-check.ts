@@ -37,6 +37,22 @@ export function storyCheckLexemes(story: Pick<CompiledStory, "newLexemes" | "lex
   return out;
 }
 
+/** The story's words by lexeme, and the pool for wrong options: the syllabus words plus the story's own. */
+export function storyWords(
+  story: Pick<CompiledStory, "lexemes">,
+  lookup: (lexemeId: string) => LexemeMeta | undefined,
+  syllabus: readonly Word[]
+): { words: Map<string, Word>; pool: Word[] } {
+  const words = new Map<string, Word>();
+  for (const id of story.lexemes) {
+    const meta = lookup(id);
+    if (meta?.gloss) words.set(id, dailyWordFromMeta(meta));
+  }
+  const bySurface = new Map(syllabus.map((w) => [w.target, w]));
+  for (const w of words.values()) if (!bySurface.has(w.target)) bySurface.set(w.target, w);
+  return { words, pool: [...bySurface.values()] };
+}
+
 export function composeStoryWordCheck(args: {
   courseId: string;
   story: CompiledStory;
@@ -52,14 +68,7 @@ export function composeStoryWordCheck(args: {
   day: string;
 }): SessionStep[] {
   const rng = seededRng(hashSeed(`${args.story.id}|${args.day}`));
-  const words = new Map<string, Word>();
-  for (const id of args.story.lexemes) {
-    const meta = args.lookup(id);
-    if (meta?.gloss) words.set(id, dailyWordFromMeta(meta));
-  }
-  const bySurface = new Map(args.pool.map((w) => [w.target, w]));
-  for (const w of words.values()) if (!bySurface.has(w.target)) bySurface.set(w.target, w);
-  const pool = [...bySurface.values()];
+  const { words, pool } = storyWords(args.story, args.lookup, args.pool);
   const listenClips = args.listenClips ?? {};
   const nativeCode = courseProfile(args.courseId).nativeCode;
 

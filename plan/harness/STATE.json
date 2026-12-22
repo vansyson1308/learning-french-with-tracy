@@ -3,13 +3,12 @@
   "goal": "v1.0 candidate: 9 courses from Vietnamese at A1, the P5 features and the four evidence-based breakthroughs of plan/11-BREAKTHROUGHS.md; then the A2 level (v1.1).",
   "updated": "2026-12-22",
   "current": {
-    "id": "P5a",
-    "branch": "phase-5/fsrs-visible",
+    "id": "P5i",
+    "branch": "phase-5/story-retrieval",
     "next": [
-      "P5h: PR #70 from phase-5/language-bridge: merge when every check is green, confirm main",
-      "P5a: the pull request from phase-5/fsrs-visible: wait for every check, merge after #70, confirm main",
+      "P5h (#70) and P5a (#71): merge in this order when every check is green, confirm main",
+      "P5i: the pull request from phase-5/story-retrieval: wait for every check, merge after #71, confirm main",
       "P5g: the pull request from phase-5/ear-source; after the merge dispatch human-speech-source.yml: probe ko (pinMatches must be true), then extract ko; zh only when licenceSettled; en is not expected to pass its gate",
-      "P5i: phase-5/story-retrieval (plan/reports/P5i.md): gates full and web, PR",
       "P5c: phase-5/importer (in work, stacked on P5i). P5j: phase-5/self-trial (built, under review, stacked on P5c). P5e: phase-5/grammar-mistakes (in work, stacked on P5j). P3d-pt: phase-4/pt-vi (first review findings are being fixed; plan/authoring/pt-plan.md)",
       "Then P5f, P5d, P6a and release/V1_ACCEPTANCE.md"
     ]
@@ -46,7 +45,7 @@
       "id": "P5a",
       "title": "FSRS made visible",
       "prompt": "plan/prompts/P5a-fsrs-visible.md",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "P5i",

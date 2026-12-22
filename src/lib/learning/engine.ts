@@ -86,6 +86,7 @@ function baseLogEntry(
     toleranceUsed: ev.toleranceUsed,
     latencyMs: ev.latencyMs,
     attemptIndex: ev.attemptIndex,
+    ...(ev.chosen !== undefined ? { chosen: ev.chosen } : {}),
   };
 }
 

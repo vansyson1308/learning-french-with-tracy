@@ -19,6 +19,7 @@ import { loadOtherCourses, useOtherCourses } from "@/lib/bridge/other-courses";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { useCourseContent } from "@/lib/content";
 import { storyList } from "@/lib/stories/content";
+import { storiesReadLately } from "@/lib/stories/encounters";
 import { todayStorySuggestion } from "@/lib/stories/selection";
 import {
   TODAY_PRESETS,
@@ -66,12 +67,14 @@ export default function TodayScreen() {
   // or lesson progress change, deterministic within a day for equal state.
   const assessmentByTarget = useProgress((s) => s.assessmentByTarget);
   const dailyNewWords = useProgress((s) => s.dailyNewWords);
+  const encounters = useProgress((s) => s.encounters);
+  const reviewLog = useProgress((s) => s.reviewLog);
   const others = useOtherCourses((s) => s.forCourse);
   const planWith = useCallback(
-    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays }, pack, { preset, speak }),
+    (speak: boolean) => todayPlanOf({ activeCourseId, courses: { [activeCourseId]: course }, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog }, pack, { preset, speak }),
     // `others`: the plan reads the words held in other courses once they are loaded.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, others]
+    [activeCourseId, pack, course, preset, assessmentByTarget, dailyNewWords, lastActiveDay, activeDays, encounters, reviewLog, others]
   );
   const plan = useMemo(() => planWith(speakEnabled), [planWith, speakEnabled]);
   // The toggle appears only when speaking would actually be in the plan.
@@ -82,7 +85,10 @@ export default function TodayScreen() {
   }
 
   const caughtUp = plan.steps.length === 0;
-  const storySuggestion = hasCapability(activeCourseId, "stories") ? todayStorySuggestion(storyList(activeCourseId), course?.cards) : null;
+  const now = new Date().getTime();
+  const storySuggestion = hasCapability(activeCourseId, "stories")
+    ? todayStorySuggestion(storyList(activeCourseId), course?.cards, now, storiesReadLately(encounters, activeCourseId, now))
+    : null;
   const storyPick = storySuggestion?.kind === "story" ? storySuggestion.pick : null;
 
   return (

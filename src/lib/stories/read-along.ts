@@ -129,8 +129,8 @@ export const initialReadAlong: ReadAlongState = { ...initialStoryPlayback, utter
 
 export type ReadAlongCommand = { kind: "speak"; index: number; utterance: number } | { kind: "stop" };
 
-export function readAlongReducer(count: number) {
-  const playback = storyPlaybackReducer(count);
+export function readAlongReducer(count: number, stops?: ReadonlySet<number>) {
+  const playback = storyPlaybackReducer(count, stops);
   return (state: ReadAlongState, event: ReadAlongEvent): ReadAlongState => {
     if (count <= 0) return state;
     switch (event.type) {

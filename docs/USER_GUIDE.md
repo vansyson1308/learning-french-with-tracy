@@ -106,6 +106,10 @@ The app schedules review with a spaced-repetition algorithm (FSRS). Every word, 
 
 **A schedule fitted to you.** The default schedule comes from the review histories of many people. Once you have 400 reviews made at least a day after the one before, Profile → **Fit to my memory** works out a schedule from your own history, on your device, in about two seconds. The app keeps it only if it predicts your latest reviews, set aside as a check, clearly better than the default, and it never moves far from the default. Reviews already planned keep their dates. If the default stays, you can ask again after some more reviews. **Back to the default schedule** undoes it: words the default schedule would ask sooner move to that earlier day. Each language has its own.
 
+**Other sentences.** A word you are learning keeps the sentence you learned it with. Once the app estimates that you remember it for three weeks or more, the panel after an answer changes to other sentences from the stories, and only those in which you know every other word of the course's list. Names and small words outside that list may appear.
+
+**Two words mixed up.** If you choose the same wrong word twice and the two words look alike (German *Wein* and *Bein*), one more question in Today puts them side by side. It is practice and does not change any review date.
+
 ## 12. Today
 
 The **Today** tab builds one session from what your memory needs: reviews that are due first (most at risk first), then new material from your current unit, then mixed practice, then a short matching finale. Choose a **Session length** — 5, 10 or 15 minutes — and tap **Start today's session**. On a device that can record, a **Can't speak now** switch appears above the button: turn it on and speaking reviews are left out of that session and stay due.
@@ -114,7 +118,7 @@ The **Today** tab builds one session from what your memory needs: reviews that a
 
 In French, `es-vi`, `de-vi`, `it-vi` and `en-vi`, Today also brings **new words a day** from the course's word list — only from units you have reached, in the order the course teaches them. Set how many under Profile → Learning → **New words a day** (0–15, default 5; 0 turns it off).
 
-Below the session, **Story for today** suggests a short graded story (see *Read & listen* in section 20). It only suggests a story with at most 10 words that are new to you. Until one exists, the card says how many more words to learn first.
+Below the session, **Story for today** suggests a short graded story (see *Read & listen* in section 20). It only suggests a story with at most 10 words that are new to you. Until one exists, the card says how many more words to learn first. If you looked up a word in a story although you know it well, Today asks it first from the next day on, at most three such words. Looking a word up is not counted as a mistake.
 
 **A guess before a new word.** In the courses for Vietnamese speakers, some new words look like a word you already have: through Hán-Việt in Korean, Japanese and Chinese, or through English in German, Spanish, Italian and French. Before such a word is taught, Today may show it in a sentence and ask you to guess the meaning. The card then says whether the likeness holds, is only near, or is a trap. A guess gives no points and is not remembered; the word is taught next as usual. **I don't know yet** is always a fine answer.
 
@@ -165,7 +169,11 @@ In the reader:
 - **Tap a word** for its meaning; the story's new words are underlined. **Learn this word** adds any other word to the word check at the end.
 - **Tap a sentence number** for its translation.
 - **I've read it** opens three questions about the story (feedback only — nothing is scored or stored).
-- **Check the new words** runs a short check: each new word is shown once, then asked once. Only this check updates your review schedule; reading itself never does.
+- **Check the new words** runs a short check: each new word is shown once, then asked once. This check and the questions inside the text (below) update your review schedule; reading, listening and looking words up never do.
+
+**Questions inside a story.** If a word of the story is due for review and you probably still know it, a small card after its sentence asks what the word means. Your answer counts as a review of that word. You can skip the card and read on: then nothing is recorded. The voice stops at the end of that sentence, never inside it; **Keep listening** goes on. There is at most one question in eight sentences and five in a story, none on your first reading of a hard story, and none about a word whose meaning you have already opened. A due word you have probably forgotten is not asked: its meaning stands under the sentence, and the word stays due. **Stop asking in stories** on the card, or Profile → **Ask about words in stories**, turns both off.
+
+Among stories at your level the easier ones come first; within the same level, the one with more words due for review. A story you read in the last seven days waits behind the others.
 
 ## 21. Checkpoints
 

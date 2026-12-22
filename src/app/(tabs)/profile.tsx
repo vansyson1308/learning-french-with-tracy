@@ -290,6 +290,17 @@ export default function ProfileScreen() {
           </View>
         ) : null}
 
+        {hasCapability(activeCourseId, "stories") && hasCapability(activeCourseId, "fsrs") ? (
+          <View style={styles.settingsCard} testID="story-recall-card">
+            <View style={styles.settingsHeader}>
+              <Ionicons name="book-outline" size={22} color={colors.indigo} />
+              <Text style={[styles.settingsTitle, { flex: 1 }]}>{t("profile.storyRecall")}</Text>
+              <Switch value={progress.storyRecall} onValueChange={progress.setStoryRecall} accessibilityLabel={t("profile.storyRecall")} testID="story-recall-switch" />
+            </View>
+            <Text style={styles.settingsHint}>{t("profile.storyRecallHint")}</Text>
+          </View>
+        ) : null}
+
         {courseHasReadingAid(activeCourseId) ? (
           <View style={styles.settingsCard} testID="reading-aid-card">
             <View style={styles.settingsHeader}>

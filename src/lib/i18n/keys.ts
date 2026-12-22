@@ -279,6 +279,7 @@ export type MessageKey =
   | "onboarding.welcome"
   | "panel.articleNote"
   | "panel.conjugationNote"
+  | "panel.contrast"
   | "panel.detailsLabel"
   | "panel.dictionaryForm"
   | "panel.frequency"
@@ -452,6 +453,8 @@ export type MessageKey =
   | "profile.stat.todayXp"
   | "profile.stat.wordsLearned"
   | "profile.stat.xp"
+  | "profile.storyRecall"
+  | "profile.storyRecallHint"
   | "profile.streakDays"
   | "profile.streakEmpty"
   | "profile.switch"
@@ -518,6 +521,9 @@ export type MessageKey =
   | "speech.outcome.noSpeech"
   | "speech.outcome.permissionDenied"
   | "stories.allKnown"
+  | "stories.askMeaning"
+  | "stories.askOff"
+  | "stories.askSkip"
   | "stories.checkWords"
   | "stories.correct"
   | "stories.deviceVoice"
@@ -541,6 +547,7 @@ export type MessageKey =
   | "stories.questionsTitle"
   | "stories.read"
   | "stories.recommended"
+  | "stories.resume"
   | "stories.score"
   | "stories.tapHint"
   | "stories.todayBody"
@@ -659,4 +666,4 @@ export type MessageKey =
   | "weekdayFull.5"
   | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 657;
+export const MESSAGE_KEY_COUNT = 664;

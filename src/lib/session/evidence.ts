@@ -18,6 +18,7 @@
 
 import { hasCapability } from "../course-profile";
 import { behaviorFor } from "../exercise-registry";
+import { chosenWord } from "../learning/confusions";
 import type { ReviewEvidence, SrsRole } from "../learning/evidence";
 import { itemIdForCourse } from "../learning/engine";
 import { isCuratedItemId, itemIdFor } from "../learning/ids";
@@ -139,11 +140,14 @@ export function buildCheckEvidence(args: {
    * logged as practice, never an assessment.
    */
   readingOnly?: boolean;
+  /** P5i: the answer itself, to note which wrong word was chosen. */
+  answer?: unknown;
 }): ReviewEvidence | null {
   const { definition, step } = args;
   const plan = evidencePlanFor(definition, step);
   if (!plan) return null;
   const exercise = step.exercise;
+  const chosen = args.correct ? undefined : chosenWord(definition.courseId, plan.itemId, exercise, args.answer);
   return {
     cardKey: { itemId: plan.itemId, skill: plan.skill ?? "recognize" },
     sessionId: args.sessionId,
@@ -157,6 +161,7 @@ export function buildCheckEvidence(args: {
     toleranceUsed: false,
     latencyMs: args.latencyMs,
     attemptIndex: args.attemptIndex,
+    ...(chosen !== undefined ? { chosen } : {}),
   };
 }
 

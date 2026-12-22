@@ -18,6 +18,7 @@ import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
 import { FSRS_W } from "./learning/fsrs-defaults";
 import { cardHistories, type FitResult } from "./learning/fsrs-fit";
 import { isMemoryFit, memoryFitOf, replan, runFit, type MemoryFit, type MemoryFits } from "./learning/memory-fit";
+import { appendEncounters, STORY_RECALL_DEFAULT, type Encounter } from "./stories/encounters";
 import type { PrimerPassedRecord } from "./learning/primer-progress";
 import type { ReadingAidSettings } from "./learning/reading-aid";
 import { applyEvidence } from "./learning/engine";
@@ -121,6 +122,10 @@ type ProgressState = {
   keepWarm: boolean;
   /** P5a (v12): the review schedule fitted to the learner, per TARGET language; absent key = the default schedule. */
   memoryFits: MemoryFits;
+  /** P5i (v13): words met in stories, latest last; exposure, never the review log (stories/encounters.ts). */
+  encounters: Encounter[];
+  /** P5i (v13): a story may stop to ask for a due word. */
+  storyRecall: boolean;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -201,6 +206,9 @@ type ProgressState = {
    */
   markPrimerPassed: (courseId: string) => void;
   setKeepWarm: (on: boolean) => void;
+  setStoryRecall: (on: boolean) => void;
+  /** P5i: add to the story encounters. Touches no card and no review log. */
+  recordEncounters: (added: readonly Encounter[]) => void;
   /**
    * P5a: fit the schedule of a course's language to the whole stored review history. Only ever called from the Profile
    * screen, and it rejects, changing nothing, when
@@ -345,6 +353,8 @@ export const useProgress = create<ProgressState>()(
       primerPassed: {},
       keepWarm: KEEP_WARM_DEFAULT,
       memoryFits: {},
+      encounters: [],
+      storyRecall: STORY_RECALL_DEFAULT,
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -598,6 +608,10 @@ export const useProgress = create<ProgressState>()(
       setReadingAid: (courseId, on) => set((s) => ({ readingAid: { ...s.readingAid, [courseId]: on } })),
       markPrimerPassed: (courseId) => set((s) => ({ primerPassed: { ...s.primerPassed, [courseId]: true } })),
       setKeepWarm: (on) => set({ keepWarm: on }),
+      setStoryRecall: (on) => set({ storyRecall: on }),
+      recordEncounters: (added) => {
+        if (added.length > 0) set((s) => ({ encounters: appendEncounters(s.encounters ?? [], added) }));
+      },
       fitMemory: async (courseId) => {
         const target = targetCodeOfCourse(courseId);
         const before = get().reviewLog;

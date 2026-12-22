@@ -42,6 +42,9 @@
  *   v12 P5a: `memoryFits` arrives — the review schedule fitted to the
  *       learner, per target language (absent = the default schedule). Every
  *       existing learner starts with none; no card and no date moves.
+ *   v13 P5i: `encounters` (words met in stories, apart from the review log)
+ *       and `storyRecall` (questions inside a story, on by default) arrive.
+ *       Every existing learner starts with no encounters.
  *   v5  P2b: assessment becomes PER TARGET LANGUAGE (`assessmentByTarget`,
  *       decision D-4; attempts and placement record their courseId).
  *   v4  P1d: assessment becomes PER COURSE (`assessmentByCourse`, the v3
@@ -70,13 +73,14 @@ import { normalizeMemoryFits, type MemoryFits } from "../learning/memory-fit";
 import { normalizePrimerPassed, type PrimerPassedRecord } from "../learning/primer-progress";
 import { normalizeReadingAid, type ReadingAidSettings } from "../learning/reading-aid";
 import { estimateFsrsCardFromSm2 } from "../learning/sm2-migration";
+import { normalizeEncounters, normalizeStoryRecall, type Encounter } from "../stories/encounters";
 import type { SrsEntry } from "../srs";
 import {
   emptyAssessmentState,
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 12;
+export const PERSIST_VERSION = 13;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -156,6 +160,9 @@ export type PersistedProgress = {
   keepWarm?: boolean;
   /** v12 (P5a). */
   memoryFits?: MemoryFits;
+  /** v13 (P5i). */
+  encounters?: Encounter[];
+  storyRecall?: boolean;
 } & Record<string, unknown>;
 
 /** Route ids that practice sessions historically wrote into completedLessons. */
@@ -568,6 +575,11 @@ function migrateV11toV12(persisted: PersistedProgress): PersistedProgress {
   return { ...persisted, memoryFits: normalizeMemoryFits(persisted.memoryFits) };
 }
 
+/** v12 → v13 (P5i): add `encounters` and `storyRecall` (valid values already present are kept). Idempotent. */
+function migrateV12toV13(persisted: PersistedProgress): PersistedProgress {
+  return { ...persisted, encounters: normalizeEncounters(persisted.encounters), storyRecall: normalizeStoryRecall(persisted.storyRecall) };
+}
+
 /** Run every step from `fromVersion` up to `toVersion` (default: latest). */
 export function migrateProgress(
   persisted: unknown,
@@ -623,6 +635,10 @@ export function migrateProgress(
   if (fromVersion < 12 && toVersion >= 12) {
     checkFailureSeam(12);
     state = migrateV11toV12(state as PersistedProgress);
+  }
+  if (fromVersion < 13 && toVersion >= 13) {
+    checkFailureSeam(13);
+    state = migrateV12toV13(state as PersistedProgress);
   }
   return state as PersistedProgress;
 }
