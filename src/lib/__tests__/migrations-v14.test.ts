@@ -12,7 +12,7 @@ import { newOwnWord, type OwnWord } from "../own-text/own-words";
 import { normalizeOwnData, type OwnText } from "../own-text/stored";
 import { createEnvelope, stageImport } from "../persistence/backup-core";
 import { __setLearnerStoreForTests, learnerDataFromBlob, learnerStore } from "../persistence/learner";
-import { JsonLearnerStore } from "../persistence/learner-json";
+import { JsonLearnerStore, LEARNER_OWN_JSON_KEY } from "../persistence/learner-json";
 import { SqlLearnerStore } from "../persistence/learner-sql";
 import type { LearnerData, LearnerStore } from "../persistence/learner-types";
 import { __setMigrationFailureForTests, migrateProgress, PERSIST_VERSION } from "../persistence/migrations";
@@ -124,6 +124,43 @@ describe.each(STORES)("%s store", (_, open) => {
   });
 });
 
+describe("one damaged own-text record costs neither the cards nor the other texts", () => {
+  test("sqlite: it stays in the list, where it can be deleted; everything else is read and exported", async () => {
+    const db = new Database(":memory:");
+    const store = new SqlLearnerStore(bunSqliteExecutor(db));
+    await store.init();
+    await store.replaceAll(withOwn());
+    const whole = await store.exportAll();
+    db.run(`UPDATE own_texts SET sentences_json = '["Hola' WHERE id = 'a'`);
+    db.run(`INSERT INTO own_words (id, doc_json) VALUES ('user:es:x', '{"id"')`);
+    expect(await store.exportAll()).toEqual({ ...whole, own: { texts: [text("b", 2)], words: [word] } });
+    expect(Object.keys(whole.cards).length).toBeGreaterThan(0);
+    expect(await store.ownText("a")).toBeNull();
+    expect((await store.ownTexts()).map((t) => t.id)).toEqual(["b", "a"]);
+    expect(await store.ownWords()).toEqual([word]);
+    await store.deleteOwnText("a");
+    expect((await store.ownTexts()).map((t) => t.id)).toEqual(["b"]);
+  });
+
+  test("json: a cut document and a broken entry are set aside, and go when a text is deleted", async () => {
+    const kv = new Map<string, string>();
+    const store = new JsonLearnerStore({ getItem: async (k) => kv.get(k) ?? null, setItem: async (k, v) => void kv.set(k, v) });
+    await store.replaceAll(withOwn());
+    const { own: _, ...cardsAndLog } = await store.exportAll();
+    kv.set(LEARNER_OWN_JSON_KEY, '{"texts":[{"id"');
+    expect(await store.exportAll()).toEqual(cardsAndLog);
+    expect(await store.ownTexts()).toEqual([]);
+    await store.putOwnText(text("a", 1));
+    expect(JSON.parse(kv.get(LEARNER_OWN_JSON_KEY)!)).toEqual({ texts: [text("a", 1)], words: [], damaged: ['{"texts":[{"id"'] });
+    kv.set(LEARNER_OWN_JSON_KEY, JSON.stringify({ texts: [text("a", 1), { ...text("b", 2), sentences: 5 }], words: [word] }));
+    await store.setOwnTextPlace("a", 2);
+    expect(JSON.parse(kv.get(LEARNER_OWN_JSON_KEY)!).damaged).toEqual([{ ...text("b", 2), sentences: 5 }]);
+    expect((await store.exportAll()).own).toEqual({ texts: [{ ...text("a", 1), readTo: 2 }], words: [word] });
+    await store.deleteOwnText("a");
+    expect(JSON.parse(kv.get(LEARNER_OWN_JSON_KEY)!)).toEqual({ texts: [], words: [word] });
+  });
+});
+
 describe("a backup through the real export and import", () => {
   beforeEach(async () => {
     memFiles.clear();
@@ -151,6 +188,19 @@ describe("a backup through the real export and import", () => {
     expect(await (await learnerStore()).ownText("a")).toEqual(text("a", 1));
     expect(ownLibrary().texts.map((t) => t.id)).toEqual(["a"]);
     expect(ownLibrary().words).toEqual([word]);
+  });
+
+  test("with a damaged own document the backup still has every card, and an import works", async () => {
+    const before = await (await learnerStore()).exportAll();
+    expect(Object.keys(before.cards).length).toBeGreaterThan(0);
+    memoryStorage.set(LEARNER_OWN_JSON_KEY, '{"texts":[{"id"');
+    expect(await exportProgress(NOW)).toEqual({ ok: true });
+    const raw = [...memFiles.entries()].find(([k]) => k.includes("lingo-progress-"))![1];
+    const staged = prepareImport(raw, NOW);
+    if (!staged.ok) throw new Error(JSON.stringify(staged.reason));
+    expect(staged.learner).toEqual(before);
+    expect(await commitImport(staged.state, staged.learner, NOW)).toEqual({ ok: true });
+    expect((await (await learnerStore()).exportAll()).cards).toEqual(before.cards);
   });
 
   test("an import that fails leaves the texts of before", async () => {

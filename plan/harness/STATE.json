@@ -3,14 +3,15 @@
   "goal": "v1.0 candidate: 9 courses from Vietnamese at A1, the P5 features and the four evidence-based breakthroughs of plan/11-BREAKTHROUGHS.md; then the A2 level (v1.1).",
   "updated": "2026-12-22",
   "current": {
-    "id": "P5i",
-    "branch": "phase-5/story-retrieval",
+    "id": "P5e",
+    "branch": "phase-5/grammar-mistakes",
     "next": [
-      "P5h (#70) and P5a (#71): merge in this order when every check is green, confirm main",
-      "P5i: the pull request from phase-5/story-retrieval: wait for every check, merge after #71, confirm main",
-      "P5g: the pull request from phase-5/ear-source; after the merge dispatch human-speech-source.yml: probe ko (pinMatches must be true), then extract ko; zh only when licenceSettled; en is not expected to pass its gate",
-      "P5c: phase-5/importer (in work, stacked on P5i). P5j: phase-5/self-trial (built, under review, stacked on P5c). P5e: phase-5/grammar-mistakes (in work, stacked on P5j). P3d-pt: phase-4/pt-vi (first review findings are being fixed; plan/authoring/pt-plan.md)",
-      "Then P5f, P5d, P6a and release/V1_ACCEPTANCE.md"
+      "P5c and P5j share one pull request from phase-5/self-trial (it also carries fix/german-story-links, a Korean answer-key fix and fix/kokoro-torch): wait for every check, merge, confirm main",
+      "P5e: phase-5/grammar-mistakes, review findings are being fixed (plan/reports/P5e-findings-*.jsonl), then PR",
+      "P5g: phase-5/ear-lab, refuter findings are being fixed; then audio.yml layer=ear for en, zh, ja one at a time (concurrency group audio: a third waiting run cancels the second); ko: extract run of human-speech-source.yml on main, then scripts/ear-import.ts",
+      "P3d-pt: phase-4/pt-vi, audit 1.7 % graded, 0.7 % language, 13 % of the fixes: fix, let a fresh reader read ALL fixes, audio, stories, exam track, promotion",
+      "P5k: phase-5/fr-delf in work. P5f: phase-5/tutor in work (on-device model rejected by its benchmark, bring-your-own-key behind a flag that is off)",
+      "P5d: phone scoring rejected unless plan/reports/P5d.md says otherwise; build shadowing. Then P6a and release/V1_ACCEPTANCE.md (branch phase-6/v1-acceptance, scripts/v1-acceptance.ts)"
     ]
   },
   "queue": [
@@ -51,7 +52,7 @@
       "id": "P5i",
       "title": "Truyện là ôn tập: retrieval inside stories, typed encounters",
       "prompt": "plan/prompts/P5i-story-retrieval.md",
-      "status": "in_progress",
+      "status": "done",
       "after": [
         "P5a"
       ]
@@ -60,7 +61,7 @@
       "id": "P5c",
       "title": "Own-text importer",
       "prompt": "plan/prompts/P5c-own-text-importer.md",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "P5e",
@@ -72,7 +73,7 @@
       "id": "P5j",
       "title": "App tự chứng minh: on-device self-trials",
       "prompt": "plan/prompts/P5j-self-trial.md",
-      "status": "in_progress",
+      "status": "done",
       "after": [
         "P5g",
         "P5h",
@@ -80,10 +81,16 @@
       ]
     },
     {
+      "id": "P5k",
+      "title": "DELF A1 track for French",
+      "prompt": "plan/prompts/P5k-fr-delf-a1.md",
+      "status": "in_progress"
+    },
+    {
       "id": "P5f",
       "title": "Constrained LLM, opt-in",
       "prompt": "plan/prompts/P5f-constrained-llm.md",
-      "status": "todo",
+      "status": "in_progress",
       "after": [
         "P5e"
       ]
@@ -120,7 +127,8 @@
         "P5h",
         "P5i",
         "P5j",
-        "P6a"
+        "P6a",
+        "P5k"
       ]
     }
   ],

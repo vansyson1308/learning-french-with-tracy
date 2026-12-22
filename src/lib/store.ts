@@ -50,7 +50,7 @@ import { streakAfterToday, streakStatus } from "./streak";
 import { EAR_DEFAULT, normalizeEar, recordDiagnosis, recordProbe, recordSession, type EarState, type ProbeKind } from "./ear/progress";
 import type { TrainingState } from "./ear/training";
 import type { EarContrast } from "./ear/types";
-import { answerIn, joinIn, normalizeTrials, startIn, stopIn, takeBackIn, type EligibleWord, type TrialId, type Trials } from "./trial/trial";
+import { answerIn, joinIn, normalizeTrials, runningTrial, startIn, stopIn, takeBackIn, type EligibleWord, type TrialId, type Trials } from "./trial/trial";
 
 export const XP_PER_LESSON = 15;
 export const XP_PERFECT_BONUS = 5;
@@ -370,6 +370,9 @@ function withoutLearnerData(courses: Record<string, CourseProgress>): Record<str
   return out;
 }
 
+/** P5j: the trials just before the answer that ended one, so that undoing that answer brings the trial back. Not stored. */
+let beforeTrialEnd: { at: number; trials: Trials } | null = null;
+
 export const useProgress = create<ProgressState>()(
   persist(
     (set, get) => ({
@@ -585,20 +588,19 @@ export const useProgress = create<ProgressState>()(
             logAppends: entry ? [entry] : [],
             logRemovals: [],
           });
-          return {
-            courses: { ...state.courses, [courseId]: out.course },
-            reviewLog: out.reviewLog,
-            trials: answerIn(state.trials, {
-              itemId: ev.cardKey.itemId,
-              skill: ev.cardKey.skill,
-              at: entry?.at ?? Date.now(),
-              correct: ev.correct,
-              assessment: out.mutated && ev.srsRole === "assessment",
-              helped: ev.hinted || ev.assisted,
-              attemptIndex: ev.attemptIndex,
-              inStory: ev.source === "story",
-            }),
-          };
+          const at = entry?.at ?? Date.now();
+          const trials = answerIn(state.trials, {
+            itemId: ev.cardKey.itemId,
+            skill: ev.cardKey.skill,
+            at,
+            correct: ev.correct,
+            assessment: out.mutated && ev.srsRole === "assessment",
+            helped: ev.hinted || ev.assisted,
+            attemptIndex: ev.attemptIndex,
+            inStory: ev.source === "story",
+          });
+          if (runningTrial(state.trials) && !runningTrial(trials)) beforeTrialEnd = { at, trials: state.trials };
+          return { courses: { ...state.courses, [courseId]: out.course }, reviewLog: out.reviewLog, trials };
         });
         return mutated;
       },
@@ -636,7 +638,8 @@ export const useProgress = create<ProgressState>()(
             ...state.reviewLog.slice(0, idx),
             ...state.reviewLog.slice(idx + 1),
           ],
-          trials: takeBackIn(state.trials, parseCardKey(entry.cardKey)?.itemId ?? "", entry.at),
+          // The answer that ended a trial: the trial goes on as it was before it.
+          trials: beforeTrialEnd?.at === entry.at ? beforeTrialEnd.trials : takeBackIn(state.trials, parseCardKey(entry.cardKey)?.itemId ?? "", entry.at),
         });
         recordLearnerDelta({
           cardUpserts: [{ courseId, cardKey: entry.cardKey, card: restored }],

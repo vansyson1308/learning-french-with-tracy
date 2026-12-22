@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test } from "bun:test";
 
 import { bridgeFor } from "../bridge/content";
 import { loadCourse } from "../course-bundle";
-import { syllabusWords } from "../learning/daily-words";
+import { dailyWordEntries, syllabusWords } from "../learning/daily-words";
 import type { ReviewEvidence } from "../learning/evidence";
 import { surfaceFor } from "../learning/ids";
 import type { FsrsCardState } from "../learning/scheduler";
@@ -12,6 +12,7 @@ import { useProgress } from "../store";
 import { storyList } from "../stories/content";
 import { sentenceChoice, sentenceFor } from "../stories/other-sentence";
 import { planStoryRecall } from "../stories/recall";
+import { trialsOf } from "../trial/available";
 import { endTrial, enrol, startTrial, type Trial } from "../trial/trial";
 
 const COURSE = "zh-vi";
@@ -60,7 +61,7 @@ describe("a question inside a story", () => {
   const cards = Object.fromEntries(story.lexemes.map((id) => [`${id}|recognize`, card(10)]));
   const plan = (trial?: Trial) => planStoryRecall({ courseId: COURSE, story, cards, encounters: [], now: NOW, enabled: true, trial });
 
-  test("arm 0 is not asked, joins with the others, and is never asked later", () => {
+  test("arm 0 is not asked and joins with the others; until its outcome no word of the trial is asked again", () => {
     const usual = plan();
     expect(usual.asks.length).toBeGreaterThan(1);
     expect(plan(endTrial(startTrial("storyRecall", NOW), NOW))).toEqual(usual);
@@ -73,7 +74,7 @@ describe("a question inside a story", () => {
       const left = p.trialWords!.filter((w) => w.arm === 0).map((w) => w.itemId);
       if (left.length > 0) split += 1;
       const later = plan(enrol(trial, p.trialWords!, NOW));
-      for (const id of left) expect(later.asks.map((a) => a.lexeme)).not.toContain(id);
+      for (const w of p.trialWords!) expect(later.asks.map((a) => a.lexeme)).not.toContain(w.itemId);
     }
     expect(split).toBeGreaterThan(0);
   });
@@ -90,11 +91,27 @@ describe("another sentence", () => {
       const trial = enrol(startTrial("otherSentence", NOW), [{ itemId, length: 2, arm }], NOW);
       expect(sentenceFor(args(itemId, trial))!.target === "own").toBe(arm === 0);
     }
+    // The tried way never falls back to the known sentence, whatever the number of answers.
+    const tried = enrol(startTrial("otherSentence", NOW), [{ itemId, length: 2, arm: 1 }], NOW);
+    for (let n = 0; n < 6; n++) expect(sentenceFor({ ...args(itemId, tried), reviewLog: Array(n).fill({ cardKey: `${itemId}|recognize`, courseId: COURSE }) as never })!.target).not.toBe("own");
     const fresh = sentenceChoice(args(itemId, startTrial("otherSentence", NOW)));
     expect(fresh.trialWord?.itemId).toBe(itemId);
     expect(fresh.sentence!.target === "own").toBe(fresh.trialWord!.arm === 0);
     expect(sentenceChoice(args(itemId)).trialWord).toBeUndefined();
     expect(sentenceChoice({ ...args("zh:w:none", startTrial("otherSentence", NOW)) })).toEqual({ sentence: own });
+  });
+});
+
+describe("what a course offers", () => {
+  test("only comparisons with enough words, counted for this learner", async () => {
+    expect(trialsOf(COURSE)).toEqual(["predict", "storyRecall", "otherSentence"]);
+    const known = Object.fromEntries(dailyWordEntries(COURSE).map((e) => [`${e.id}|recognize`, card(10)]));
+    expect(trialsOf(COURSE, known)).not.toContain("predict");
+    await loadCourse("fr-vi");
+    expect(trialsOf("fr-vi")).toEqual([]);
+    await loadCourse("de-vi");
+    // The guesses of the European courses need words of an English course.
+    expect(trialsOf("de-vi")).toEqual(["storyRecall", "otherSentence"]);
   });
 });
 
@@ -109,9 +126,21 @@ describe("the store", () => {
 
   test("a review of the word is its outcome, and undo takes it back", () => {
     expect(useProgress.getState().submitEvidence(ev(), COURSE)).toBe(true);
-    expect(word()).toMatchObject({ right: true, days: 9 });
+    expect(word()!.right).toBe(true);
+    expect(word()!.answeredAt).toBe(useProgress.getState().reviewLog[0]!.at);
     expect(useProgress.getState().undoLastReview(COURSE)).toBe(true);
     expect(word()!.right).toBeUndefined();
+  });
+
+  test("undoing the answer that ended a trial brings the trial back", () => {
+    const words = Object.fromEntries(([0, 1] as const).flatMap((arm) => Array.from({ length: arm === 0 ? 60 : 59 }, (_, i) => [`zh:w:${arm}${i}`, { arm, at: 0, group: "g", right: arm === 1, answeredAt: 8 * DAY }])));
+    const running = useProgress.getState().trials.predict!;
+    const before = { predict: { ...running, words: { ...words, ...running.words } } };
+    useProgress.setState({ trials: before });
+    useProgress.getState().submitEvidence(ev(), COURSE);
+    expect(useProgress.getState().trials.predict!.result?.counts[1]).toEqual({ right: 60, total: 60 });
+    useProgress.getState().undoLastReview(COURSE);
+    expect(useProgress.getState().trials).toEqual(before);
   });
 
   test("an answer inside a story, a retry and a hint are not", () => {

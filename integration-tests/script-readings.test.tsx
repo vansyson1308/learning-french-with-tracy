@@ -5,6 +5,7 @@
  * Romanization under hangul, and — for a Vietnamese-native course only —
  * the Hán-Việt reading of a Sino-Vietnamese word as a secondary line.
  */
+import { Ionicons } from "@expo/vector-icons";
 import { render, screen } from "@testing-library/react-native";
 import React from "react";
 
@@ -116,6 +117,8 @@ function renderStep(courseId: string, exercise: Exercise, targetLanguage: string
 
 describe("Latin course renders as before (fr-en)", () => {
   beforeEach(() => useProgress.setState({ activeCourseId: "fr-en", readingAid: {} }));
+  // The snapshots were taken in this order: the first without its icon (the font was not there yet), the others with it.
+  afterEach(() => Ionicons.loadFont());
 
   for (const type of ["select", "match", "fillBlank", "wordBank", "typeAnswer"] as const) {
     test(`${type} snapshot is unchanged and carries no reading layer`, () => {

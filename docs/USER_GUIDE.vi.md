@@ -124,7 +124,7 @@ Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn
 
 **Từ đã tra trong truyện.** Nếu trong truyện bạn tra một từ vốn đã nhớ lâu, từ ngày hôm sau phiên Hôm nay hỏi từ đó trước, nhiều nhất ba từ như vậy. Tra nghĩa không bị tính là sai.
 
-**Thử nghiệm của bạn.** Trong Hồ sơ, bạn có thể so hai cách học trên chính các từ của mình: đoán nghĩa trước khi học, được hỏi từ ngay trong truyện, hoặc gặp từ trong câu mới. Khi bạn bấm bắt đầu, app chia ngẫu nhiên các từ thành hai nhóm; mỗi nhóm học một cách, và cả hai cách đều tốt. Một từ chỉ được tính khi bạn trả lời lại nó sau ít nhất 7 ngày, nên cần vài tuần mới có kết quả. App chỉ kết luận khi chênh lệch đủ rõ, và có thể không kết luận được gì. Kết quả nằm trên máy; nếu bạn chia sẻ, tệp chỉ có số lượng. Bạn có thể dừng bất cứ lúc nào.
+**Thử nghiệm của bạn.** Trong Hồ sơ, bạn có thể so hai cách học trên chính các từ của mình: đoán trước khi học, ôn từ ngay trong truyện, hoặc gặp từ trong câu mới. App chỉ mời những so sánh mà khoá có đủ từ. Khi bạn bấm bắt đầu, app chia ngẫu nhiên các từ thành hai nhóm; mỗi nhóm học một cách, và cả hai cách đều tốt. Một từ chỉ được tính khi bạn trả lời lại nó sau ít nhất 7 ngày, nên thường cần vài tháng, dài nhất là một năm. App chỉ thấy được chênh lệch lớn, nên nhiều khi không kết luận được gì. Kết quả nằm trên máy; nếu bạn chia sẻ, tệp chỉ có số lượng. Bạn có thể dừng bất cứ lúc nào.
 
 ## 13. Ôn tập
 
@@ -185,6 +185,20 @@ Trong màn hình đọc:
 **Câu hỏi ngay trong truyện.** Nếu một từ trong truyện đến hạn ôn và có lẽ bạn còn nhớ, một thẻ nhỏ sau câu đó hỏi từ ấy nghĩa là gì. Câu trả lời được tính là một lần ôn từ đó. Bạn có thể bỏ qua thẻ và đọc tiếp; khi đó app không ghi gì. Giọng đọc dừng ở cuối câu đó, không bao giờ dừng giữa câu; chạm **Nghe tiếp** để nghe tiếp. Cứ tám câu có nhiều nhất một câu hỏi, cả truyện nhiều nhất năm; lần đầu đọc một truyện khó thì không có câu hỏi nào, và app không hỏi từ mà bạn vừa mở nghĩa. Từ đến hạn mà có lẽ bạn đã quên thì không bị hỏi: nghĩa của từ hiện ngay dưới câu, và từ vẫn đến hạn ôn. **Không hỏi trong truyện nữa** trên thẻ, hoặc Hồ sơ → **Hỏi từ trong truyện**, tắt cả hai.
 
 Trong các truyện vừa sức, truyện dễ hơn được đưa lên trước; cùng độ khó thì truyện có nhiều từ đến hạn ôn hơn đứng trước. Truyện bạn đọc trong bảy ngày qua xếp sau các truyện khác.
+
+### Bài đọc của bạn
+
+Luyện tập → **Đọc & nghe** → **Đọc bài của riêng bạn** mở những bài do chính bạn đưa vào, trong mọi khóa có truyện. Bạn dán văn bản, hoặc mở tệp `.txt`, `.srt`, `.vtt` hay `.epub`. Sách hoặc văn bản rất dài được thêm từng chương hay từng phần. Sách có khóa bản quyền (DRM) thì không mở được.
+
+- **Bạn biết bao nhiêu:** một dòng như *Bạn biết khoảng 82% số từ trong bài.* Con số này đếm những từ đã có trong lịch ôn của bạn, không tính số và các từ ngữ pháp nhỏ. Tên riêng và từ ngoài khóa có thể làm con số thấp hơn. Đây là ước tính cho bài này, không phải trình độ của bạn.
+- **Chạm vào một từ** để xem nghĩa. Từ gạch chân là từ chưa học; từ nền xám là từ đang học. Nếu một dạng có thể thuộc về hai từ, bạn thấy cả hai. Đọc và chạm không bao giờ thêm từ vào lịch ôn.
+- **App tìm từ theo mặt chữ nên có thể nhận nhầm.** Khi câu cho thấy có thể là từ khác (*la comida* là món ăn, không phải một dạng của *comer*), app báo là chưa chắc và bạn có thể tự ghi nghĩa.
+- **Từ chưa học** liệt kê các từ bạn chưa biết, từ gặp nhiều nhất trong bài đứng trước. Chọn tối đa tám từ rồi chạm **Học**: mỗi từ được giới thiệu một lần, hỏi một lần, sau đó trở lại trong các lần ôn.
+- **Từ app không có:** bạn tự ghi nghĩa rồi lưu. Các từ này được ôn ở **Bài đọc của bạn** → **Từ bạn tự thêm**. Chúng không tính vào số từ của khóa học hay phần ước lượng trình độ.
+- **Nghe** dùng giọng đọc ngoại tuyến của điện thoại, như với truyện chưa có âm thanh đi kèm.
+- **Trang sau** đánh dấu là đã đọc trang đó và giữ chỗ cho bạn. Biểu tượng thùng rác xóa một bài hoặc một từ; những từ của khóa học mà bạn đã học từ bài vẫn còn.
+
+Bài đọc nằm trên thiết bị của bạn và có trong các bản sao lưu bạn tạo. Giới hạn: 50 bài, mỗi bài 200.000 ký tự, tệp tối đa 5 MB, sách tối đa 30 MB. Nếu tệp có vài ký tự bị hỏng, app báo cho bạn biết và hiện � ở chỗ đó. Nếu chữ hiện sai, hãy lưu lại tệp ở dạng UTF-8.
 
 ## 21. Bài kiểm tra
 

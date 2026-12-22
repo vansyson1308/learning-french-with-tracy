@@ -123,7 +123,6 @@ export default function PracticeScreen() {
           <Text style={styles.cardSubtitle}>
             {dueCount === 0 ? t("practice.noWordsDue") : spread ? t("practice.wordsDueMany") : t("practice.wordsDue", { n: dueCount })}
           </Text>
-          {caps.fsrs ? <ReviewOutlook courseId={activeCourseId} cards={courseProgress.cards} spread={spread} /> : null}
           <DuoButton
             label={t("practice.reviewWords")}
             testID="practice-review-words"
@@ -131,6 +130,8 @@ export default function PracticeScreen() {
             disabled={dueCount === 0}
             onPress={() => router.push("/lesson/srs")}
           />
+          {/* Below the button: on a phone the chart would push it off the first screen. */}
+          {caps.fsrs ? <ReviewOutlook courseId={activeCourseId} cards={courseProgress.cards} spread={spread} /> : null}
         </View>
 
         {caps.stories ? (

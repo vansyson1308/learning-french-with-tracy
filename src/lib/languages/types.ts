@@ -204,6 +204,15 @@ export type LanguageRules = {
    * words are not contractions: "l'homme" is two words and is split at its apostrophe.
    */
   contractionBase?(token: string): string | undefined;
+  /** P5c: frequent words a lexicon may lack, so that text without spaces is not cut inside them (ja こと, never こ + と). */
+  unlistedWords?: readonly string[];
+  /**
+   * P5c: words that stand before a noun, lower case, elided ones with their apostrophe. After one of `clear` a form
+   * that is only a verb in our lexicon is a noun we do not have ("un bus" is no form of boire). After one of `unclear`
+   * the verb stays possible, never certain: the word can be an object ("il la mange") or the form a participle ("the
+   * closed door").
+   */
+  beforeNoun?: { clear: readonly string[]; unclear: readonly string[] };
   /** P5c: nouns are written with a capital, so a capital marks a noun and not a name (German). */
   nounsCapitalised?: true;
   /** Lenient comparison form: case, punctuation and (where safe) diacritics folded. */

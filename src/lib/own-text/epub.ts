@@ -3,7 +3,7 @@
  * long book never has to be unpacked whole. A book under DRM is refused with its own reason; the obfuscation of
  * embedded fonts, which the format allows, is not DRM.
  */
-import { decodeText } from "./decode";
+import { decodePage } from "./decode";
 import { localName, paragraphsOf, scanMarkup } from "./markup";
 import { readZipEntry, zipEntries, ZipError, type ZipEntry } from "./zip";
 
@@ -50,7 +50,7 @@ export function openBook(bytes: Uint8Array): Book {
   const textOf = (path: string): string => {
     const entry = entries.get(path) ?? [...entries.values()].find((e) => e.name.toLowerCase() === path.toLowerCase());
     if (entry === undefined) throw new BookError("damaged");
-    const decoded = decodeText(readZipEntry(bytes, entry, MAX_PAGE_BYTES));
+    const decoded = decodePage(readZipEntry(bytes, entry, MAX_PAGE_BYTES));
     if (!decoded.ok) throw new BookError("damaged");
     return decoded.text;
   };

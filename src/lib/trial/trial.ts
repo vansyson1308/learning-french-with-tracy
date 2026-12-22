@@ -8,7 +8,10 @@
  *
  * The outcome is fixed in advance: the first answer without help on the word's card, given at least OUTCOME_DAYS after
  * the word entered the trial, and never one given inside a story. The app's schedule is not changed for a trial, so an
- * arm whose words are remembered better may also be asked later; `days` keeps how much later.
+ * arm whose words are remembered better may also be asked later; the median days keep how much later.
+ *
+ * Questions inside stories are themselves reviews. For a fair comparison both arms get one review of the word first (in
+ * the story, or in Today: `waits`), and the days count from it; until the outcome no arm is asked in a story again.
  */
 import { hashSeed } from "../review-builder";
 
@@ -20,9 +23,16 @@ export type TrialId = (typeof TRIAL_IDS)[number];
 export type Arm = 0 | 1;
 
 export const OUTCOME_DAYS = 7;
+/** A trial that has decided nothing by then ends. */
+export const TRIAL_DAYS_MAX = 365;
 const DAY = 86_400_000;
 
-export type TrialWord = { arm: Arm; at: number; group: string; right?: boolean; days?: number };
+/**
+ * `at`: from when the days count. `waits`: the word still needs its review before they do. `answeredAt` with `right`: the
+ * outcome.
+ */
+export type TrialWord = { arm: Arm; at: number; group: string; waits?: true; right?: boolean; answeredAt?: number };
+const daysOf = (w: Pick<TrialWord, "at" | "answeredAt">): number => Math.floor((w.answeredAt! - w.at) / DAY);
 /** What stays of a trial once it has ended: counts, no words. */
 export type TrialResult = { counts: Counts; medianDays: [number | null, number | null] };
 export type Trial = {
@@ -37,8 +47,8 @@ export type Trial = {
 /** The latest trial of each kind; at most one of them is running. */
 export type Trials = Partial<Record<TrialId, Trial>>;
 
-/** `arm`: the one the learner has already been shown, when the word joins after the fact. */
-export type EligibleWord = { itemId: string; partOfSpeech?: string; length: number; arm?: Arm };
+/** `arm`: the one the learner has already been shown, when the word joins after the fact. `waits`: see TrialWord. */
+export type EligibleWord = { itemId: string; partOfSpeech?: string; length: number; arm?: Arm; waits?: true };
 /** Words that may join one trial; answers of the first weeks decide it, so there is no use in more. */
 export const TRIAL_WORDS_MAX = 1200;
 
@@ -64,7 +74,7 @@ export function enrol(trial: Trial, words: readonly EligibleWord[], now: number)
   for (const word of words) {
     if (next.words[word.itemId] !== undefined || Object.keys(next.words).length >= TRIAL_WORDS_MAX) continue;
     const group = groupOf(word);
-    next = { ...next, words: { ...next.words, [word.itemId]: { arm: word.arm ?? nextArm(next, group), at: now, group } } };
+    next = { ...next, words: { ...next.words, [word.itemId]: { arm: word.arm ?? nextArm(next, group), at: now, group, ...(word.waits ? { waits: true as const } : {}) } } };
   }
   return next;
 }
@@ -75,6 +85,10 @@ export function usesTriedWay(trial: Trial | undefined, id: TrialId, itemId: stri
   return word === undefined ? byDefault && trial?.ordinaryFromNow !== true : word.arm === 1;
 }
 
+/** Between joining and its outcome a word of the story trial is not asked in a story again, whatever its arm. */
+export const awaitsOutcome = (trial: Trial | undefined, itemId: string): boolean =>
+  trial !== undefined && trial.endedAt === undefined && trial.words[itemId] !== undefined && trial.words[itemId].right === undefined;
+
 export type TrialAnswer = { itemId: string; skill: string; at: number; correct: boolean; assessment: boolean; helped: boolean; attemptIndex: number; inStory: boolean };
 
 /** Notes the outcome of a word, once. Every other answer leaves the trial as it is. */
@@ -83,17 +97,20 @@ export function noteAnswer(trial: Trial | undefined, answer: TrialAnswer): Trial
   const word = trial.words[answer.itemId];
   if (word === undefined || word.right !== undefined) return trial;
   if (answer.skill !== "recognize" || !answer.assessment || answer.helped || answer.attemptIndex !== 0 || answer.inStory) return trial;
-  const days = Math.floor((answer.at - word.at) / DAY);
-  if (days < OUTCOME_DAYS) return trial;
-  return { ...trial, words: { ...trial.words, [answer.itemId]: { ...word, right: answer.correct, days } } };
+  const { waits, ...started } = word;
+  if (!waits && Math.floor((answer.at - word.at) / DAY) < OUTCOME_DAYS) return trial;
+  const next: TrialWord = waits ? { ...started, at: answer.at } : { ...word, right: answer.correct, answeredAt: answer.at };
+  return { ...trial, words: { ...trial.words, [answer.itemId]: next } };
 }
 
-/** Takes back the outcome an undone answer gave. */
+/** Takes back what an undone answer gave: the outcome, or the start of the days. */
 export function takeBack(trial: Trial | undefined, itemId: string, at: number): Trial | undefined {
   const word = trial?.words[itemId];
-  if (trial === undefined || trial.endedAt !== undefined || word?.days === undefined || Math.floor((at - word.at) / DAY) !== word.days) return trial;
-  const { right: _right, days: _days, ...rest } = word;
-  return { ...trial, words: { ...trial.words, [itemId]: rest } };
+  if (trial === undefined || trial.endedAt !== undefined || word === undefined) return trial;
+  const { right: _right, answeredAt, ...rest } = word;
+  const starts = trial.id === "storyRecall" && answeredAt === undefined && word.at === at;
+  if (answeredAt !== at && !starts) return trial;
+  return { ...trial, words: { ...trial.words, [itemId]: starts ? { ...rest, waits: true } : rest } };
 }
 
 export function countsOf(trial: Trial): Counts {
@@ -111,7 +128,7 @@ export function countsOf(trial: Trial): Counts {
 export function medianDays(trial: Trial): [number | null, number | null] {
   if (trial.result) return trial.result.medianDays;
   const of = (arm: Arm) => {
-    const days = Object.values(trial.words).filter((w) => w.arm === arm && w.days !== undefined).map((w) => w.days!).sort((a, b) => a - b);
+    const days = Object.values(trial.words).filter((w) => w.arm === arm && w.answeredAt !== undefined).map(daysOf).sort((a, b) => a - b);
     return days.length === 0 ? null : days[Math.floor(days.length / 2)]!;
   };
   return [of(0), of(1)];
@@ -150,13 +167,15 @@ export function joinIn(trials: Trials, id: TrialId, words: readonly EligibleWord
   return next === trial ? trials : { ...trials, [id]: next };
 }
 
-/** One answer. The trial ends by itself at the first look that decides it, or when both arms are full. */
+/** One answer. The trial ends by itself at the first look that decides it, when both arms are full, or after a year. */
 export function answerIn(trials: Trials, answer: TrialAnswer): Trials {
   const trial = runningTrial(trials);
   const next = noteAnswer(trial, answer);
-  if (trial === undefined || next === undefined || next === trial) return trials;
+  if (trial === undefined || next === undefined) return trials;
+  const late = answer.at - trial.startedAt > TRIAL_DAYS_MAX * DAY;
+  if (next === trial && !late) return trials;
   const { state } = verdict(countsOf(next));
-  return { ...trials, [trial.id]: state === "decided" || state === "none" ? endTrial(next, answer.at) : next };
+  return { ...trials, [trial.id]: late || state === "decided" || state === "none" ? endTrial(next, answer.at) : next };
 }
 
 export function takeBackIn(trials: Trials, itemId: string, at: number): Trials {
@@ -196,6 +215,6 @@ export function isTrial(value: unknown): value is Trial {
   if (t.ordinaryFromNow !== undefined && typeof t.ordinaryFromNow !== "boolean") return false;
   if (!t.words || typeof t.words !== "object" || Array.isArray(t.words)) return false;
   return Object.values(t.words).every(
-    (w) => w && typeof w === "object" && (w.arm === 0 || w.arm === 1) && Number.isFinite(w.at) && typeof w.group === "string" && (w.right === undefined) === (w.days === undefined) && (w.right === undefined || (typeof w.right === "boolean" && Number.isInteger(w.days) && w.days! >= OUTCOME_DAYS))
+    (w) => w && typeof w === "object" && (w.arm === 0 || w.arm === 1) && Number.isFinite(w.at) && typeof w.group === "string" && (w.waits === undefined || w.waits === true) && (w.right === undefined) === (w.answeredAt === undefined) && (w.right === undefined || (typeof w.right === "boolean" && Number.isFinite(w.answeredAt) && daysOf(w) >= OUTCOME_DAYS))
   );
 }
