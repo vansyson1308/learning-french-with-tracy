@@ -1775,3 +1775,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  content/reports/de/stories-coverage.json
 - compile: changed  src/content/concepts/ko-concepts.json
 - compile: changed  src/content/stories/de-stories.json
+
+## 2026-12-22 — ko: 나이 is a noun, not 나 + 이; 14 wrong accepted answers removed
+
+- compile: changed  src/content/packs/ko-vi.json

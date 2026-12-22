@@ -21,4 +21,16 @@ describe("ko-vi review answers", () => {
       expect(off).toEqual([]);
     }, 60_000);
   }
+
+  // 나이 (age) was once read as 나 + 이, which made 나가 (review of the grammar rules, 2026-12-22)
+  test("no accepted answer holds a pronoun form Korean does not have", () => {
+    const strings: string[] = [];
+    const walk = (v: unknown): void => {
+      if (typeof v === "string") strings.push(v);
+      else if (v !== null && typeof v === "object") Object.values(v).forEach(walk);
+    };
+    walk(JSON.parse(readFileSync("content/courses/ko-vi.json", "utf8")));
+    expect(strings.length).toBeGreaterThan(10_000);
+    expect(strings.filter((s) => s.split(/[\s.?!,]+/u).some((w) => ["나가", "저가", "누구가"].includes(w)))).toEqual([]);
+  });
 });
