@@ -6,6 +6,8 @@ import { isKoreanPredicateForm } from "../../src/lib/languages/ko-reading";
 import type { LanguageForms } from "../../src/lib/own-text/forms";
 import { FORMS_LOADERS } from "../../src/content/forms/loaders";
 import { compileForms, FORMS_ARTIFACT_ROOT } from "../lib/forms";
+import { germanPluralForms, germanPluralNote } from "../lib/languages/de-morph";
+import { spanishForms, spanishPlural } from "../lib/languages/es-morph";
 import { koreanStems } from "../lib/languages/ko-stems";
 import { readJson } from "../lib/pipeline";
 
@@ -45,6 +47,22 @@ describe("written forms", () => {
       ["it", "uomo", "uomini"],
       ["ja", "yomu", "読みました"],
     ] as const) expect([lang, form, has(lang, id, form)]).toEqual([lang, form, true]);
+  });
+
+  test("Spanish plurals and feminines keep the stress where it was", () => {
+    for (const [word, plural] of [["casa", "casas"], ["lápiz", "lápices"], ["autobús", "autobuses"], ["jardín", "jardines"], ["país", "países"], ["joven", "jóvenes"], ["examen", "exámenes"], ["crimen", "crímenes"], ["tren", "trenes"], ["mes", "meses"], ["lunes", null], ["ley", "leyes"], ["menú", "menús"], ["internet", null]] as const) {
+      expect([word, spanishPlural(word)]).toEqual([word, plural]);
+    }
+    expect(spanishForms("bueno", "adjective").sort()).toEqual(["buen", "buena", "buenas", "buenos"]);
+    expect(spanishForms("mejor", "adjective")).toEqual(["mejores"]);
+    expect(spanishForms("inglés", "adjective").sort()).toEqual(["inglesa", "inglesas", "ingleses"]);
+  });
+
+  test("German plurals the list leaves out: umlauts and foreign words", () => {
+    expect(germanPluralForms("Maus", germanPluralNote("Maus")!)).toEqual(["Mäuse", "Mäusen"]);
+    expect(germanPluralForms("Wort", germanPluralNote("Wort")!)).toEqual(["Wörter", "Wörtern"]);
+    expect(germanPluralForms("Thema", germanPluralNote("Thema")!)).toEqual(["Themen"]);
+    expect(germanPluralNote("Lampe")).toBeUndefined();
   });
 
   test("the forms of all languages together stay small", () => {

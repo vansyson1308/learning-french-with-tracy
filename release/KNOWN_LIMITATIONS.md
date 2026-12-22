@@ -469,9 +469,10 @@ itself.
 - Nothing was tried on a phone or an emulator: the system picker, the device voice, the speed on a slow phone and the reader with large text are open (`plan/OWNER-FINAL-CHECKLIST.md`).
 - The share of known words is an estimate about one text. It counts a word as known when it has a recognition card, whatever happened outside the app, and an ambiguous form as known when one of its words is.
 - The word lists are small, 777 to 1,288 words, and 126 for French. Most words of an ordinary French text are therefore "not in the app's dictionary", and the share of known words is low.
-- Forms come from the kaikki data and, for Korean, from rules. The rules read 97.8 % of the listed Korean forms; the rest belong to one rare verb. Words joined in a way the data does not list (long German compounds, rare endings) count as unknown words outside the dictionary.
+- Verb forms come from the kaikki data; plurals and feminines come from authored lists and spelling rules, and Korean forms from rules, which read 97.8 % of the forms kaikki lists. In the course's own stories the reader finds 98 to 100 % of the words that are linked there. Those stories were written with the course's words, so a text from outside does worse. German compounds and superlatives, German nouns in -in, and most pronouns joined to a Spanish or Italian imperative or gerund count as words outside the dictionary.
 - In Japanese and Chinese, words we do not have are cut by the device's own segmenter where it has one, and otherwise character by character. The tapped piece can be shorter or longer than the real word; the learner can correct it before saving.
 - Offered in the courses with a review schedule (all `-vi` courses and `fr-en`), not in the basic packs and not in Portuguese.
+- The app does not use grammar to choose between two words with the same form (Spanish *hermana*: sister, or a form of *hermanar*). It shows both, and "Pick the first …" leaves such words out unless another form settles it.
 - Expressions of several words are read word by word.
 - Names are recognised only by a capital letter that never appears in lower case, so a name at the start of a sentence can look like an unknown word. Chinese, Japanese and Korean names are not recognised.
 - "This text does not look like …" needs at least 30 words and is only a hint. Closely related languages can pass it.

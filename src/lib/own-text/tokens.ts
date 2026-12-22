@@ -8,7 +8,7 @@
  * lexicon (the story segmenter), with Intl.Segmenter only for the stretches no entry covers.
  */
 import { keyDictionary, lookaheadMatch } from "../languages/cjk";
-import { isKoreanAuxiliary, koreanUnit } from "../languages/ko-reading";
+import { AFTER_NOUN, isKoreanAuxiliary, koreanUnit } from "../languages/ko-reading";
 import type { LanguageRules } from "../languages/types";
 import type { LexemeMeta } from "../learning/lexicon-index";
 
@@ -151,15 +151,25 @@ function spacedReader(index: Index, unitPattern: RegExp, resolve: (unit: string,
 const isCapital = (text: string) => /^\p{Lu}/u.test(text);
 
 function latinResolver(index: Index, rules: LanguageRules, endings: readonly (readonly [RegExp, string])[]) {
-  const whole = (key: string): Omit<TextToken, "text"> | null => {
-    const direct = lookUp(key, index);
-    if (direct !== null) return direct;
+  const byEnding = (key: string, fits: (id: string, head: string) => boolean): Omit<TextToken, "text"> | null => {
+    // The longest word wins: "Reisen" is Reise + n, not Reis + en.
+    let best: { head: string; ids: string[] } | null = null;
     for (const [re, to] of endings) {
       if (!re.test(key)) continue;
-      const ids = (index.heads.get(key.replace(re, to)) ?? []).filter((id) => INFLECTING.has(index.pos.get(id) ?? ""));
-      if (ids.length > 0) return { kind: "word", ids };
+      const head = key.replace(re, to);
+      if (best !== null && head.length <= best.head.length) continue;
+      const ids = (index.heads.get(head) ?? []).filter((id) => INFLECTING.has(index.pos.get(id) ?? "") && fits(id, head));
+      if (ids.length > 0) best = { head, ids };
     }
-    return null;
+    return best === null ? null : { kind: "word", ids: best.ids };
+  };
+  const whole = (key: string): Omit<TextToken, "text"> | null => {
+    const direct = lookUp(key, index);
+    if (direct === null) return byEnding(key, () => true);
+    // A verb form can hide a noun or adjective that only adds an ending: "Reisen" (reisen, die Reise), "meine".
+    if (direct.kind !== "word" || direct.ids!.some((id) => index.pos.get(id) !== "verb")) return direct;
+    const more = byEnding(key, (id, head) => key.startsWith(head) || index.pos.get(id) !== "noun");
+    return more === null ? direct : { kind: "word", ids: [...new Set([...direct.ids!, ...more.ids!])] };
   };
   /** German writes nouns with a capital, so inside a sentence the case tells "Essen" from "essen". */
   const byCase = (found: Omit<TextToken, "text">, text: string, start: boolean): Omit<TextToken, "text"> => {
@@ -201,6 +211,8 @@ function koreanResolver(index: Index, stems: Record<string, string>) {
   const nouns = new Map<string, string[]>();
   for (const [form, ids] of index.heads) {
     const nominal = ids.filter((id) => !["verb", "adjective", "expression", "interjection", "other", "conjunction"].includes(index.pos.get(id) ?? ""));
+    // Counters (시, 층, 살) take particles too; the particles themselves are no nouns.
+    if (!AFTER_NOUN.test(form)) nominal.push(...ids.filter((id) => index.pos.get(id) === "other"));
     if (nominal.length > 0 && !form.includes(" ")) nouns.set(form, nominal);
   }
   const words = { nouns, predicates: Object.entries(stems).filter(([id]) => index.pos.has(id)) };

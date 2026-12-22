@@ -25,7 +25,7 @@ import { newOwnWord } from "@/lib/own-text/own-words";
 import { WORDS_PER_SESSION } from "@/lib/own-text/review";
 import type { OwnText } from "@/lib/own-text/stored";
 import { useTextWords } from "@/lib/own-text/use-text-words";
-import { knownShare, unknownWords, wordKeyOf, type TextWords } from "@/lib/own-text/words";
+import { knownShare, unknownWords, wordKeyOf, wordsToLearn, type TextWords } from "@/lib/own-text/words";
 import { readAlongMode } from "@/lib/stories/read-along";
 import { recordExposure, recordLookUp } from "@/lib/stories/record";
 import { useDeviceReadAlong, useDeviceVoice } from "@/lib/stories/use-device-read-along";
@@ -68,13 +68,8 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
   const marks = useMemo(() => marksOf(words.words, standing), [words, standing]);
   const share = useMemo(() => knownShare(words.words, standing.known), [words, standing]);
   const missing = useMemo(() => unknownWords(words.words, standing.known), [words, standing]);
-  const toLearn = useMemo(() => {
-    const rows = missing.flatMap((w) => (w.kind === "word" ? w.ids.map((id) => ({ id, count: w.count })) : []));
-    return [...new Map(rows.map((r) => [r.id, r])).values()].flatMap((r) => {
-      const meta = lexemeMetaFor(courseId, r.id);
-      return meta?.gloss ? [{ ...r, meta }] : [];
-    });
-  }, [missing, courseId]);
+  const toLearn = useMemo(() => wordsToLearn(missing).flatMap((row) => lexemeMetaFor(courseId, row.id)?.gloss ? [{ ...row, meta: lexemeMetaFor(courseId, row.id)! }] : []), [missing, courseId]);
+  const first5 = toLearn.filter((w) => w.maybe === undefined).slice(0, 5);
   const outside = missing.filter((w) => w.kind === "outside").length;
 
   const count = text.sentences.length;
@@ -224,15 +219,15 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
           ) : (
             <View style={styles.list}>
               <Text style={styles.muted}>{toLearn.length === 0 ? t("ownText.wordsNone") : t("ownText.wordsIntro", { max: WORDS_PER_SESSION })}</Text>
-              {toLearn.length > 0 && picked.length === 0 ? (
+              {first5.length > 0 && picked.length === 0 ? (
                 <DuoButton
-                  label={t("ownText.pickFirst", { n: Math.min(5, toLearn.length) })}
+                  label={t("ownText.pickFirst", { n: first5.length })}
                   variant="white"
-                  onPress={() => setPicked(toLearn.slice(0, 5).map((w) => w.id))}
+                  onPress={() => setPicked(first5.map((w) => w.id))}
                   testID="own-text-pick-first"
                 />
               ) : null}
-              {toLearn.slice(0, LIST_MAX).map(({ id, count: times, meta }) => (
+              {toLearn.slice(0, LIST_MAX).map(({ id, count: times, maybe, meta }) => (
                 <Pressable
                   key={id}
                   onPress={() => togglePick(id)}
@@ -244,6 +239,7 @@ function OwnTextReader({ courseId, text, words }: { courseId: string; text: OwnT
                   <View style={styles.wordMain}>
                     <Text style={styles.wordText}>{meta.surface}</Text>
                     <Text style={styles.muted}>{meta.gloss}</Text>
+                    {maybe !== undefined ? <Text style={styles.muted}>{t("ownText.maybe", { form: maybe })}</Text> : null}
                   </View>
                   <Text style={styles.muted}>{t("ownText.count", { n: times })}</Text>
                 </Pressable>

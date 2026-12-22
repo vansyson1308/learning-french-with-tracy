@@ -1781,3 +1781,14 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      src/content/forms/ko.json
 - compile: new      src/content/forms/loaders.ts
 - compile: new      src/content/forms/zh.json
+
+## 2026-12-22 — P5c: src/content/forms de, es, it gain plurals, feminines and joined pronouns; every other output, French included, is byte-identical
+
+- compile: changed  src/content/forms/de.json
+- compile: changed  src/content/forms/es.json
+- compile: changed  src/content/forms/it.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json

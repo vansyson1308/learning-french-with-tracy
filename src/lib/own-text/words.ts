@@ -118,3 +118,26 @@ export function knownShare(words: readonly TextWord[], known: ReadonlySet<string
 export function unknownWords(words: readonly TextWord[], known: ReadonlySet<string>): TextWord[] {
   return words.filter((w) => !isKnown(w, known)).sort((a, b) => b.count - a.count || a.sentence - b.sentence);
 }
+
+export type WordToLearn = {
+  id: string;
+  /** Times in the text. */
+  count: number;
+  /** Set when every form met can also be another word: one such form. The learner decides, never the app. */
+  maybe?: string;
+};
+
+/** The course words behind unknown forms, each once, in the order of the forms. */
+export function wordsToLearn(unknown: readonly TextWord[]): WordToLearn[] {
+  const rows = new Map<string, WordToLearn>();
+  for (const w of unknown) {
+    if (w.kind !== "word") continue;
+    for (const id of w.ids) {
+      const row = rows.get(id) ?? { id, count: 0, maybe: w.text };
+      row.count += w.count;
+      if (w.ids.length === 1) delete row.maybe;
+      rows.set(id, row);
+    }
+  }
+  return [...rows.values()].sort((a, b) => b.count - a.count);
+}

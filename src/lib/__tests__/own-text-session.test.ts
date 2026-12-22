@@ -5,7 +5,8 @@ import { allLexemeMeta, lexemeMetaFor } from "../learning/lexicon-index";
 import { courseTextReader, encounterIdOf, marksOf, ownTextsOffered, pageOf, piecesOf, wordMarks } from "../own-text/course-text";
 import { newOwnWord } from "../own-text/own-words";
 import { composeOwnWords, composeTextWords, WORDS_PER_SESSION } from "../own-text/review";
-import { readWords } from "../own-text/words";
+import { storyList } from "../stories/content";
+import { readWords, unknownWords, wordsToLearn } from "../own-text/words";
 
 import { ALL_COURSE_BUNDLES } from "../../content/course-bundles";
 import { registerCourseBundle } from "../course-bundle";
@@ -31,6 +32,36 @@ describe("an own text in a course", () => {
     // A card for speaking says nothing about recognising it in a text.
     expect(marks.get("es:w:pan")).toBe("unknown");
     expect(piecesOf(words.sentences[0]!)[0]).toEqual(["La"]);
+  });
+
+  test("words to learn: counted over their forms; one met only in an ambiguous form says so", async () => {
+    const words = (await readWords(["Mi hermana come.", "Las hermanas comen, mi hermana y yo.", "Fui a casa."], await courseTextReader("es-vi", [])))!;
+    const rows = wordsToLearn(unknownWords(words.words, new Set()));
+    const row = (id: string) => rows.find((r) => r.id === id);
+    expect(rows[0]).toMatchObject({ id: "es:w:hermana", count: 3 });
+    expect(row("es:w:comer")).toEqual({ id: "es:w:comer", count: 2 });
+    expect(row("es:w:hermanar")).toMatchObject({ maybe: "hermana" });
+    expect(row("es:w:ir")).toEqual({ id: "es:w:ir", count: 1, maybe: "Fui" });
+  });
+
+  test.each(["en-vi", "es-vi", "de-vi", "it-vi", "fr-vi", "ja-vi", "zh-vi", "ko-vi"])("%s: finds the words of the course's stories, whose words were checked", async (courseId) => {
+    const reader = await courseTextReader(courseId, []);
+    let all = 0;
+    let found = 0;
+    for (const { text, pieces } of storyList(courseId).flatMap((s) => s.sentences)) {
+      let end = 0;
+      const tokens = reader.tokenize(text).map((t) => ({ ids: t.ids, from: end, to: (end += t.text.length) }));
+      let at = 0;
+      for (const [piece, id] of pieces) {
+        const from = at;
+        at += piece.length;
+        if (id === undefined) continue;
+        all += 1;
+        if (tokens.some((t) => t.from < at && t.to > from && t.ids?.includes(id))) found += 1;
+      }
+    }
+    expect(all).toBeGreaterThan(800);
+    expect(found / all).toBeGreaterThan(0.98);
   });
 
   test("pages", () => {

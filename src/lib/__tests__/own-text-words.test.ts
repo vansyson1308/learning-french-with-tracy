@@ -47,6 +47,10 @@ describe("words of a sentence", () => {
     ["ja", "昨日、友達と図書館で本を読みました。", "昨日>kinou 友達>tomodachi と>to 図書館>toshokan で>de 本>hon を>wo 読みました>yomu"],
     ["zh", "昨天我和朋友去了图书馆看书。", "昨天>zuotian 我>wo 和>he 朋友>pengyou 去>qu 了>le 图书馆>tushuguan 看>kan 书>shu"],
     ["ko", "어제 친구와 도서관에서 책을 읽었어요.", "어제>eoje 친구와>chin-gu 도서관에서>doseogwan 책을>chaek 읽었어요>ikda"],
+    // "hermanas", "Reisen" and "meine" are verb forms too, but not only.
+    ["es", "Mis hermanas quieren levantarse con las jóvenes muchas veces.", "Mis>· hermanas>hermana/hermanar quieren>querer levantarse>levantar con>· las>· jóvenes>joven muchas>mucho veces>vez"],
+    ["de", "Meine Mäuse mögen lange Reisen.", "Meine>meinen/mein Mäuse>maus mögen>mogen lange>lange Reisen>reise"],
+    ["ko", "일곱 시에 삼 층에 가요.", "일곱>ilgop 시에>si 삼>sam 층에>cheung 가요>gada"],
     ["ko", "고양이는 추운 날씨를 싫어하니까 밖에 안 나가요.", "고양이는>goyang-i 추운>chupda 날씨를>nalssi 싫어하니까>sireohada 밖에>bak 안>an 나가요>nagada"],
   ];
   test.each(cases)("%s: %s", (lang, sentence, expected) => expect(show(lang, sentence)).toBe(expected));

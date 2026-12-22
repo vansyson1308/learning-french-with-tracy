@@ -300,6 +300,7 @@ export type MessageKey =
   | "ownText.knownNote"
   | "ownText.learnPicked"
   | "ownText.lemmaLabel"
+  | "ownText.maybe"
   | "ownText.nameLabel"
   | "ownText.nextPage"
   | "ownText.notFound"
@@ -733,4 +734,4 @@ export type MessageKey =
   | "weekdayFull.5"
   | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 731;
+export const MESSAGE_KEY_COUNT = 732;
