@@ -45,7 +45,14 @@ Still open: Japanese nouns of two kana inside a longer stretch of kana (ねこ�
 
 ## Gates
 
-@@gates@@
+On `fb2f8156`, in the cloud session, 2026-12-22:
+
+- `gates.sh full`: green (types, lint, i18n, goldens, unit, integration, content drift, audio baseline, identity). The run before it failed in one integration snapshot, through a first attempt at the icon font fix that was taken back.
+- `gates.sh web`: green (release export, no diagnostics, entry budget, browser smoke, user-guide walk).
+
+The commit after it changes only the wording of the privacy policy and documents; types, lint, i18n, goldens and the unit tests were run again on it.
+
+No phone and no emulator.
 
 Tests: words and forms for en, fr, es, de, it, ja, zh and ko, and Portuguese through its plugin only; hostile files (UTF-16, Windows-1258, a 5 MB file, zip bombs, scripts in XHTML, tags in subtitles, empty text, text in another language); backup round trip and the v13 fixture; the screens through the real router (`integration-tests/own-text.test.tsx`).
 
