@@ -60,7 +60,7 @@ The last column is a machine that measures the bar and copies the five nearest p
 
 ## Languages left out
 
-Kokoro and Parler are the allowlisted voices. fr has 2 women and 1 man, de 2 and 1, es 1 and 2, it 1 and 1, pt 1 and 2 (and no course for Vietnamese speakers). The rule was two women and two men.
+Kokoro and Parler are the allowlisted voices. fr has 2 women and 1 man, de 2 and 1, es 1 and 2, it 1 and 1, pt 1 and 2. The rule was two women and two men.
 
 ## Decisions that differ from the prompt
 

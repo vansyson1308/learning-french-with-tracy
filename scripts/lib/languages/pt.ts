@@ -13,6 +13,7 @@ import { readJson, safeResolve } from "../pipeline";
 import { genericPlugin } from "./generic";
 import { collectTargetText } from "./it-gates";
 import { FREE_TEXT_FILES, loadPortuguesePlurals, portugueseCourseErrors, scenarioRegisterErrors, targetTextErrors } from "./pt-gates";
+import { portugueseForms } from "./pt-morph";
 import type { ArticleRules, BuildLanguagePlugin, MorphVerb, ParadigmSpec } from "./types";
 
 export const PT_ARTICLES: ArticleRules = {
@@ -91,6 +92,7 @@ export const pt: BuildLanguagePlugin = genericPlugin(
     functionWords: PT_FUNCTION_WORDS,
     numberWords: portugueseNumber,
     targetLanguageName: "Portuguese",
+    writtenForms: ({ lemma, partOfSpeech, rows }) => [...rows.map((r) => r.mot), ...portugueseForms(lemma, partOfSpeech)],
     // Plural and agreement endings; any other stem change goes in a story's tokenMap.
     storyHyphens: true,
     storyEndings: [

@@ -45,7 +45,7 @@ describe("an own text in a course", () => {
     expect(row("es:w:ir")).toEqual({ id: "es:w:ir", count: 1, maybe: "Fui" });
   });
 
-  test.each(["en-vi", "es-vi", "de-vi", "it-vi", "fr-vi", "ja-vi", "zh-vi", "ko-vi"])("%s: finds the words of the course's stories, whose words were checked", async (courseId) => {
+  test.each(["en-vi", "es-vi", "de-vi", "it-vi", "fr-vi", "ja-vi", "zh-vi", "ko-vi", "pt-vi"])("%s: finds the words of the course's stories, whose words were checked", async (courseId) => {
     const reader = await courseTextReader(courseId, []);
     let all = 0;
     let found = 0;
