@@ -96,7 +96,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:galo` | o galo | con gà trống | the rooster | O galo canta cedo. | Con gà trống gáy sớm. |
 | NOT-IN-POOL | `pt:w:guia` | o guia | người hướng dẫn, sách hướng dẫn | the guide | O guia fala inglês. | Hướng dẫn viên nói tiếng Anh. |
 | NOT-IN-POOL | `pt:w:bebe` | o bebê | em bé | baby | O bebê dorme muito. | Em bé ngủ nhiều. |
-| NOT-IN-POOL | `pt:w:amiga` | a amiga | bạn gái (bạn bè) | friend (female) | Minha amiga estuda medicina. | Bạn tôi học ngành y. |
+| NOT-IN-POOL | `pt:w:amiga` | a amiga | bạn (nữ) | friend (female) | Minha amiga estuda medicina. | Bạn tôi học ngành y. |
 | NOT-IN-POOL | `pt:w:vizinha` | a vizinha | hàng xóm (nữ) | neighbor (female) | A vizinha faz bolos. | Bà hàng xóm làm bánh ngọt. |
 | NOT-IN-POOL | `pt:w:sobrenome` | o sobrenome | họ (trong tên) | last name | Meu sobrenome é Nguyen. | Họ của tôi là Nguyễn. |
 | NOT-IN-POOL | `pt:w:brasil` | o Brasil | Brazil | Brazil | O Brasil tem praias lindas. | Brazil có những bãi biển rất đẹp. |
@@ -143,7 +143,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:cardapio` | o cardápio | thực đơn | menu | O cardápio, por favor. | Cho tôi xem thực đơn ạ. |
 | NOT-IN-POOL | `pt:w:sede` | a sede | cơn khát | thirst | As crianças estão com sede. | Bọn trẻ đang khát. |
 | NOT-IN-POOL | `pt:w:fogao` | o fogão | bếp nấu | stove | O fogão é novo. | Cái bếp còn mới. |
-| NOT-IN-POOL | `pt:w:chuveiro` | o chuveiro | vòi sen | shower | O chuveiro está quente. | Vòi sen nóng. |
+| NOT-IN-POOL | `pt:w:chuveiro` | o chuveiro | vòi sen | shower | O chuveiro está quente. | Nước ở vòi sen đang nóng. |
 | NOT-IN-POOL | `pt:w:sabonete` | o sabonete | xà phòng | soap | O sabonete está no banheiro. | Xà phòng ở trong nhà tắm. |
 | NOT-IN-POOL | `pt:w:aluguel` | o aluguel | tiền thuê nhà | rent | O aluguel é muito caro. | Tiền thuê nhà rất đắt. |
 | NOT-IN-POOL | `pt:w:sandalia` | a sandália | dép xăng đan | sandal | No verão eu uso sandálias. | Mùa hè tôi đi xăng đan. |
@@ -162,7 +162,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:farmacia` | a farmácia | hiệu thuốc | pharmacy | Tem uma farmácia aqui perto? | Gần đây có hiệu thuốc không? |
 | NOT-IN-POOL | `pt:w:padaria` | a padaria | tiệm bánh mì | bakery | Eu tomo café na padaria. | Tôi ăn sáng ở tiệm bánh. |
 | NOT-IN-POOL | `pt:w:acougue` | o açougue | cửa hàng thịt | butcher's shop | O açougue fica ao lado do mercado. | Cửa hàng thịt ở cạnh chợ. |
-| NOT-IN-POOL | `pt:w:supermercado` | o supermercado | siêu thị | supermarket | O supermercado é barato. | Siêu thị thì rẻ. |
+| NOT-IN-POOL | `pt:w:supermercado` | o supermercado | siêu thị | supermarket | O supermercado é barato. | Đồ ở siêu thị này rẻ. |
 | NOT-IN-POOL | `pt:w:feira` | a feira | chợ phiên | street market | A feira é na quarta-feira. | Chợ phiên họp vào thứ Tư. |
 | NOT-IN-POOL | `pt:w:metro` | o metrô | tàu điện ngầm | subway | Vou ao centro de metrô. | Tôi đi tàu điện ngầm vào trung tâm. |
 | NOT-IN-POOL | `pt:w:ponto-de-onibus` | o ponto de ônibus | trạm xe buýt | bus stop | O ponto de ônibus fica na esquina. | Trạm xe buýt ở góc phố. |
@@ -213,7 +213,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:sobrinha` | a sobrinha | cháu gái (con của anh chị em) | niece | Minha sobrinha tem dois anos. | Cháu gái tôi hai tuổi. |
 | NOT-IN-POOL | `pt:w:velhice` | a velhice | tuổi già | old age | Ela quer uma velhice tranquila. | Bà ấy muốn tuổi già yên bình. |
 | NOT-IN-POOL | `pt:w:quadra` | a quadra | sân thể thao, dãy phố | court, block | A quadra fica atrás da escola. | Sân thể thao ở sau trường. |
-| NOT-IN-POOL | `pt:w:areia` | a areia | cát | sand | A areia está quente. | Cát nóng. |
+| NOT-IN-POOL | `pt:w:areia` | a areia | cát | sand | A areia está quente. | Cát đang nóng. |
 | NOT-IN-POOL | `pt:w:borboleta` | a borboleta | con bướm | butterfly | Uma borboleta entrou na sala. | Một con bướm bay vào phòng. |
 | NOT-IN-POOL | `pt:w:camarao` | o camarão | con tôm | shrimp | O prato tem camarão. | Món này có tôm. |
 | NOT-IN-POOL | `pt:w:farinha` | a farinha | bột | flour | Falta farinha para o bolo. | Thiếu bột để làm bánh. |
@@ -300,7 +300,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 |---|---|---|---|---|---|---|
 | NOT-IN-POOL | `pt:w:dele` | dele | của anh ấy | his | O carro dele é azul. | Xe của anh ấy màu xanh dương. |
 | NOT-IN-POOL | `pt:w:dela` | dela | của cô ấy | her | O marido dela é médico. | Chồng cô ấy là bác sĩ. |
-| NOT-IN-POOL | `pt:w:do` | do | của, từ (de + o) | of the, from the (masculine) | Eu sou do Vietnã. | Tôi đến từ Việt Nam. |
+| NOT-IN-POOL | `pt:w:do` | do | của, từ (de + o) | of the, from the (masculine) | Eu sou do Vietnã. | Tôi là người Việt Nam. |
 | NOT-IN-POOL | `pt:w:da` | da | của, từ (de + a) | of the, from the (feminine) | A porta da casa é verde. | Cửa nhà màu xanh lá. |
 | NOT-IN-POOL | `pt:w:dos` | dos | của các (de + os) | of the (masculine plural) | O quarto dos meninos é pequeno. | Phòng của các cậu bé thì nhỏ. |
 | NOT-IN-POOL | `pt:w:das` | das | của các (de + as) | of the (feminine plural) | O preço das frutas subiu. | Giá trái cây đã tăng. |
@@ -337,7 +337,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:pior` | pior | tệ hơn, tệ nhất | worse, worst | O trânsito está pior hoje. | Hôm nay giao thông tệ hơn. |
 | NOT-IN-POOL | `pt:w:comprido` | comprido | dài | long | Ela tem cabelo comprido. | Cô ấy có tóc dài. |
 | NOT-IN-POOL | `pt:w:gratis` | grátis | miễn phí | free of charge | A entrada é grátis. | Vào cửa miễn phí. |
-| NOT-IN-POOL | `pt:w:tranquilo` | tranquilo | yên tĩnh, bình tĩnh | quiet, calm | O bairro é tranquilo. | Khu phố yên tĩnh. |
+| NOT-IN-POOL | `pt:w:tranquilo` | tranquilo | yên tĩnh, bình tĩnh | quiet, calm | O bairro é tranquilo. | Khu phố này yên tĩnh. |
 | NOT-IN-POOL | `pt:w:salgado` | salgado | mặn | salty | A sopa está salgada. | Súp bị mặn. |
 | NOT-IN-POOL | `pt:w:alegre` | alegre | vui vẻ | cheerful | Ela é uma criança alegre. | Cô bé là đứa trẻ vui vẻ. |
 | NOT-IN-POOL | `pt:w:gelado` | gelado | lạnh buốt, ướp lạnh | ice-cold | Quero uma água gelada. | Tôi muốn nước lạnh. |

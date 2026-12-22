@@ -44,7 +44,7 @@ CLIPS += [
     clip("ui_oi", "dialogue", [("A", "Oi, Mai! Tudo bem?"), ("B", "Tudo bem, e você?"), ("A", "Estou cansado hoje.")], [DI], 2),
     clip("ui_triste", "dialogue", [("B", "Por que você está triste?"), ("A", "Meu cachorro está doente.")], [DI], 2),
     clip("ui_cafe", "dialogue", [("B", "Boa tarde! Um café e um pão de queijo, por favor."), ("A", "Claro. São doze reais.")], [DI, NUM], 3),
-    clip("ui_mesa", "dialogue", [("A", "Tem uma mesa para dois?"), ("B", "Claro que sim. Perto da janela, está bem?"), ("A", "Está bem, obrigado.")], [DI], 3),
+    clip("ui_mesa", "dialogue", [("A", "Tem uma mesa para dois?"), ("B", "Claro que sim. Perto da janela, pode ser?"), ("A", "Pode ser, obrigado.")], [DI], 3),
     clip("ui_praia", "dialogue", [("A", "Vamos à praia amanhã?"), ("B", "Amanhã não. Vai chover muito."), ("A", "Então vamos ao cinema.")], [DI], 3),
     clip("ui_frio", "dialogue", [("B", "Está frio em Curitiba?"), ("A", "Sim, muito frio. Leve um casaco.")], [DI], 2),
     clip("ui_horas", "dialogue", [("B", "Desculpe, que horas são?"), ("A", "São três e meia.")], [DI, NUM], 1),

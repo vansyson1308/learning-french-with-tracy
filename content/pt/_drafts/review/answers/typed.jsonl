@@ -126,10 +126,6 @@
 {"id": "pt-vi:ua-l0-e13", "key": "A casa tem um quarto.", "say": "A casa tem uma quarto", "expect": false}
 {"id": "pt-vi:ua-l0-e13", "key": "A casa tem um quarto.", "say": "O casa tem um quarto", "expect": false}
 {"id": "pt-vi:ua-l0-e13", "key": "A casa tem um quarto.", "say": "A casa tem dois quartos", "expect": false}
-{"id": "pt-vi:ua-l1-e9", "key": "Os amigos bebem café.", "say": "Os amigos bebem café", "expect": true}
-{"id": "pt-vi:ua-l1-e9", "key": "Os amigos bebem café.", "say": "Os amigos tomam café", "expect": true}
-{"id": "pt-vi:ua-l1-e9", "key": "Os amigos bebem café.", "say": "Os amigos bebe café", "expect": false}
-{"id": "pt-vi:ua-l1-e9", "key": "Os amigos bebem café.", "say": "O amigo bebe café", "expect": false}
 {"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "As crianças estão na escola", "expect": true}
 {"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "A criança está na escola", "expect": false}
 {"id": "pt-vi:ua-l2-e11", "key": "As crianças estão na escola.", "say": "As crianças estão no escola", "expect": false}
@@ -431,11 +427,6 @@
 {"id": "pt-vi:uo-l2-e10", "key": "Ele é um cantor famoso.", "say": "Ele é um famoso cantor", "expect": true}
 {"id": "pt-vi:uo-l2-e10", "key": "Ele é um cantor famoso.", "say": "Ela é uma cantora famosa", "expect": false}
 {"id": "pt-vi:uo-l2-e10", "key": "Ele é um cantor famoso.", "say": "Ele está um cantor famoso", "expect": false}
-{"id": "pt-vi:uo-l3-e9", "key": "O livro é interessante.", "say": "O livro é interessante", "expect": true}
-{"id": "pt-vi:uo-l3-e9", "key": "O livro é interessante.", "say": "Este livro é interessante", "expect": true}
-{"id": "pt-vi:uo-l3-e9", "key": "O livro é interessante.", "say": "A livro é interessante", "expect": false}
-{"id": "pt-vi:uo-l3-e9", "key": "O livro é interessante.", "say": "O livro não é interessante", "expect": false}
-{"id": "pt-vi:uo-l3-e9", "key": "O livro é interessante.", "say": "O livro é importante", "expect": false}
 {"id": "pt-vi:uo-l3-e10", "key": "A prova é muito fácil.", "say": "A prova é muito fácil", "expect": true}
 {"id": "pt-vi:uo-l3-e10", "key": "A prova é muito fácil.", "say": "O teste é muito fácil", "expect": true}
 {"id": "pt-vi:uo-l3-e10", "key": "A prova é muito fácil.", "say": "A prova é difícil", "expect": false}
@@ -544,11 +535,6 @@
 {"id": "pt-vi:ur-l2-e10", "key": "A padaria fica ao lado do cinema.", "say": "A padaria fica atrás do cinema", "expect": false}
 {"id": "pt-vi:ur-l2-e10", "key": "A padaria fica ao lado do cinema.", "say": "A padaria fica ao lado da cinema", "expect": false}
 {"id": "pt-vi:ur-l2-e10", "key": "A padaria fica ao lado do cinema.", "say": "O cinema fica ao lado da padaria", "expect": false}
-{"id": "pt-vi:ur-l3-e9", "key": "Meu corpo está cansado.", "say": "O meu corpo está cansado", "expect": true}
-{"id": "pt-vi:ur-l3-e9", "key": "Meu corpo está cansado.", "say": "Meu corpo está cansado", "expect": true}
-{"id": "pt-vi:ur-l3-e9", "key": "Meu corpo está cansado.", "say": "Estou com o corpo cansado", "expect": true}
-{"id": "pt-vi:ur-l3-e9", "key": "Meu corpo está cansado.", "say": "Meu corpo é cansada", "expect": false}
-{"id": "pt-vi:ur-l3-e9", "key": "Meu corpo está cansado.", "say": "Meu corpo não está cansado", "expect": false}
 {"id": "pt-vi:ur-l3-e10", "key": "Seu cabelo está bonito.", "say": "O seu cabelo está bonito", "expect": true}
 {"id": "pt-vi:ur-l3-e10", "key": "Seu cabelo está bonito.", "say": "Seu cabelo é bonito", "expect": true}
 {"id": "pt-vi:ur-l3-e10", "key": "Seu cabelo está bonito.", "say": "Teu cabelo é lindo", "expect": true}

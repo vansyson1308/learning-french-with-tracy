@@ -47,7 +47,7 @@ y Eu quero dois pães. | Tôi muốn hai cái bánh mì. | (Dois/2) (pães/pãez
 """)
 lesson("ut-l1", "feijoada limao abacaxi sal oleo faca garfo colher", """
 f Quero uma [feijoada], por favor. | Cho tôi một phần feijoada. | faca, garfo, colher
-f Um suco de [limão], por favor. | Cho một ly nước chanh ép. | sal, óleo, garfo
+f Um suco de [limão], por favor. | Cho tôi một ly nước chanh ạ. | sal, óleo, garfo
 s Trên bàn thiếu một cái dĩa. | Falta um garfo na mesa. | Falta um copo na mesa.; Falta uma faca na mesa.; Tem um garfo na mesa.
 w Falta sal na sopa. | Súp thiếu muối. | óleo no
 y A conta, por favor. | Tính tiền giúp tôi. | (Você/) (pode/poderia) (me/) (trazer/dar) a conta(, por favor/)?; (Me/) traz a conta(, por favor/); (Pode/Poderia) fechar a conta(, por favor/)?; Fecha a conta(, por favor/); (Eu/) (quero/queria/gostaria de) pagar (a conta/)(, por favor/); (Eu/) (quero/queria) a conta(, por favor/); (Eu/) gostaria da conta(, por favor/); A conta(, se faz favor/)
@@ -66,7 +66,7 @@ lesson("ut-l3", "vender mercado feira supermercado acougue meia sandalia chapeu 
 f A [feira] é na quarta-feira. | Chợ phiên họp vào thứ Tư. | meia, sandália, terça
 f O [açougue] fica ao lado do mercado. | Cửa hàng thịt ở cạnh chợ. | guarda-chuva, chapéu, feira
 s Bạn muốn biết giá. | Quanto custa? | Quantos anos?; Onde fica?; Que horas são?
-w Quero um quilo de tomate. | Tôi muốn một ký cà chua. | uma tomada
+w Quero um quilo de tomate. | Tôi muốn một cân cà chua. | uma tomada
 y Eles vendem sapatos. | Họ bán giày. | (Eles/Elas) (vendem/estão vendendo/tão vendendo) (sapatos/sapato/calçados)
 IX feira
 """)

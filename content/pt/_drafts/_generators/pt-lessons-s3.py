@@ -18,8 +18,8 @@ LC uf_olhe | Bạn phải nhìn cái gì? | bản đồ | cái bảng; bộ phim
 LC uf_tarde | Cụm từ này nói về lúc nào? | vào buổi chiều | vào buổi sáng; vào buổi tối; ngày mai
 D uf_escute
 D uf_tarde | a tarde
-f Você [ouve] o trem? | Bạn có nghe thấy tiếng tàu không? | olha, come, lê
-f Eu [vejo] um filme hoje. | Hôm nay tôi xem một bộ phim. | ouço, bebo, falo
+f Você está [ouvindo] o trem? | Bạn có nghe thấy tiếng tàu không? | olhando, comendo, lendo
+f Eu [vejo] um filme todo sábado. | Thứ Bảy nào tôi cũng xem một bộ phim. | ouço, bebo, falo
 """)
 lesson("uf-l2", "hoje ontem agora tempo momento", """
 LC uf_hoje | Người nói muốn nói gì? | Hôm nay tôi không có thời gian. | Hôm nay tôi có nhiều thời gian.; Hôm qua tôi không có thời gian.; Hôm nay tôi không đi làm.
@@ -67,7 +67,7 @@ y A que horas a loja abre? | Cửa hàng mở cửa lúc mấy giờ? | (A que/Q
 """)
 lesson("ug-l3", "data janeiro fevereiro marco abril maio junho", """
 RC ug_curso | Khóa học bắt đầu khi nào? | ngày 3 tháng Ba | ngày 30 tháng Sáu; ngày 3 tháng Năm; ngày 13 tháng Ba
-RC ug_curso | Khóa học có giờ vào những ngày nào? | thứ Ba và thứ Năm | thứ Hai và thứ Tư; thứ Ba và thứ Sáu; thứ Bảy
+RC ug_curso | Lớp học vào những ngày nào? | thứ Ba và thứ Năm | thứ Hai và thứ Tư; thứ Ba và thứ Sáu; thứ Bảy
 RC ug_curso | Mỗi tháng học phí bao nhiêu? | 90 real | 19 real; 30 real; 900 real
 f Meu aniversário é [em] abril. | Sinh nhật tôi vào tháng Tư. | no, na, às
 y Qual é a data da viagem? | Ngày đi là ngày nào? | Qual (é/) (a data/o dia) da (viagem/partida)?; (Em que dia/Que dia/Quando) é a (viagem/partida)?; A (viagem/partida) é (quando/que dia/em que dia)?
@@ -84,10 +84,10 @@ f O metrô é [rápido]. | Tàu điện ngầm chạy nhanh. | rápida, lento, a
 lesson("uh-l1", "caixa papel pesado leve letra", """
 LC uh_loja | Bao lâu nữa cửa hàng đóng cửa? | 10 phút | 2 phút; 12 phút; 20 phút
 LC uh_loja | Bạn trả tiền ở đâu? | ở quầy tính tiền | ở lối vào; ở tầng hai; ở quầy lễ tân
-LC uh_oferta | Một ký chuối giá bao nhiêu? | 4 real | 6 real; 14 real; 10 real
-LC uh_oferta | Loại quả nào giá sáu real một ký? | cam | chuối; táo; xoài
+LC uh_oferta | Một cân chuối giá bao nhiêu? | 4 real | 6 real; 14 real; 10 real
+LC uh_oferta | Loại quả nào giá sáu real một cân? | cam | chuối; táo; xoài
 LC uh_mala | Cái va li này thế nào? | nhẹ | nặng; mới; đắt
-f A bolsa está [pesada]. | Cái túi nặng. | pesado, leve, pesadas
+f A bolsa está [pesada]. | Cái túi này nặng. | pesado, leve, pesadas
 """)
 lesson("uh-l2", "escola aula aluno aluna estudante pagina exercicio quadro caderno caneta lapis", """
 LC uh_pagina | Bạn mở sách trang mấy? | trang 15 | trang 5; trang 50; trang 16
@@ -104,7 +104,7 @@ LC uh_prova | Bài kiểm tra bắt đầu lúc mấy giờ? | 9 giờ sáng | 9
 LC uh_exercicio | Bạn phải làm gì? | nghe câu hỏi rồi nhắc lại câu | đọc câu hỏi rồi viết câu; nghe câu hỏi rồi trả lời; viết câu hỏi vào vở
 D uh_exercicio
 f O aluno faz uma [pergunta]. | Học sinh đặt một câu hỏi. | resposta, prova, frase
-y Eu leio o texto em casa. | Tôi đọc bài đọc ở nhà. | Eu leio este texto em casa.; Leio o texto na minha casa.
+y Eu leio o texto em casa. | Tôi đọc bài ở nhà. | Eu leio este texto em casa.; Leio o texto na minha casa.
 v @dicionario | vở giấy
 """)
 # ---- unit i: short dialogues

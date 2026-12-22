@@ -55,7 +55,7 @@ s Bạn muốn biết một người từ đâu đến. | De onde você é? | Co
 f Eu [me] chamo Hoa. | Tôi tên là Hoa. | te, meu, se
 w O Vietnã fica na Ásia. | Việt Nam nằm ở châu Á. | está em
 c brazil-portugal
-y O Brasil é um país grande. | Brazil là một đất nước lớn. | O Brasil é (um/) (grande país/país muito grande/país enorme)
+y O Brasil é um país grande. | Brazil là một đất nước lớn. | O Brasil é um (grande país/país muito grande/país enorme)
 """)
 lesson("ul-l1", "tenho-vinte-anos vietnamita brasileiro portugues apartamento bairro predio casado solteiro sozinho", """
 SP l_rep_live
@@ -91,7 +91,7 @@ lesson("um-l0", "numero quanto meio metade quilo duzia legume cenoura cebola", "
 SP m_children
 SP m_kilo
 f Quero uma [dúzia] de ovos. | Tôi muốn một tá trứng. | metade, meia, quilo
-f Quero [meio] quilo de carne. | Tôi muốn nửa ký thịt. | meia, metade, médio
+f Quero [meio] quilo de carne. | Tôi muốn nửa cân thịt. | meia, metade, médio
 w Eu como só a metade. | Tôi chỉ ăn một nửa. | meio o
 y Qual é o número da casa? | Số nhà là bao nhiêu? | Qual (é/) o número da (sua/tua/) casa?; Que número é a (sua/) casa?; O número da (sua/) casa é qual?
 x @cenoura | Đây là bánh hành tây.; Cái bánh không có cà rốt.; Tôi muốn mua cà rốt.
@@ -128,10 +128,10 @@ v @brincar | chạy mèo | Cậu bé chơi với chó
 lesson("un-l0", "alto baixo gordo magro jovem velho bonito feio lindo simpatico gentil inteligente", """
 SP n_mother
 f Meu irmão é [alto]. | Anh trai tôi cao. | alta, altos, baixo
-f A casa é [velha]. | Ngôi nhà cũ. | velho, nova, velhas
+f A casa é [velha]. | Ngôi nhà này cũ rồi. | velho, nova, velhas
 w Você é muito gentil. | Bạn rất tử tế. | está feio
 y Sua filha é inteligente. | Con gái bạn thông minh. | (A/) (sua/tua) filha é (muito/) (inteligente/esperta)
-x @magro | Con chó béo.; Con mèo gầy.; Con chó già.
+x @magro | Con chó này béo.; Con mèo này gầy.; Con chó này già.
 """)
 lesson("un-l1", "grande pequeno novo cor branco preto vermelho azul verde amarelo cinza marrom", """
 SP n_rep_grande
@@ -154,7 +154,7 @@ y O elevador não funciona. | Thang máy không hoạt động. | O elevador nã
 """)
 lesson("un-l3", "limpo sujo cheio vazio claro escuro curto comprido melhor pior laranja rosa", """
 SP n_room
-f O chão está [sujo]. | Sàn nhà bẩn. | suja, limpo, cheio
+f O chão está [sujo]. | Sàn nhà đang bẩn. | suja, limpo, cheio
 f O ônibus está [cheio]. | Xe buýt đông khách. | vazio, cheia, limpo
 f Este é o [melhor] restaurante. | Đây là nhà hàng tốt nhất. | bom, pior, ótimo
 w Ela tem cabelo comprido. | Cô ấy có mái tóc dài. | curto é

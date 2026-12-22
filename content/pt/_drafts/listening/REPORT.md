@@ -268,7 +268,7 @@ Records: 234 · schema-valid: 234 · failed: 0 · validator errors after merge: 
 - reception: pt.clip.ui_oi: generated asset 61141767a026b7570ea0.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ui_triste: generated asset fc505ac3d7e23ebb9c57.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ui_cafe: generated asset 0c200e18ad1be7b0354e.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- reception: pt.clip.ui_mesa: generated asset 28e5523b9cd0c5ba773d.mp3 missing — run the reception-audio generate workflow (P7 §26)
+- reception: pt.clip.ui_mesa: generated asset e02cf0b5d154c8455454.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ui_praia: generated asset 1fb33a186d9b20fa91be.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ui_frio: generated asset ed88dae11e34683746ec.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ui_horas: generated asset 48d54d46549658ff316c.mp3 missing — run the reception-audio generate workflow (P7 §26)

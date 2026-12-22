@@ -19,22 +19,22 @@ lesson("ua-l1", "os as um uma amigo amiga muito pouco este esta", """
 c plurals
 f As [lojas] estão abertas. | Các cửa hàng đang mở cửa. | loja, lojões, lojes {as}
 f Os [hotéis] são caros. | Các khách sạn đắt tiền. | hotels, hotel, hoteles {os}
-f Os [aviões] saem às nove. | Các máy bay cất cánh lúc chín giờ. | aviãos, avião, aviães {os}
+f Os [aviões] são grandes. | Những chiếc máy bay này to. | aviãos, avião, aviães {os}
 f [Os] ovos estão na cozinha. | Trứng ở trong bếp. | O, As, A {os}
-f Eu tenho [uma] amiga em Recife. | Tôi có một người bạn gái ở Recife. | um, o, os {uma}
-y Os amigos bebem café. | Những người bạn uống cà phê. {os}
+f Eu tenho [uma] amiga em Recife. | Tôi có một cô bạn ở Recife. | um, o, os {uma}
+y Os meninos bebem leite. | Các cậu bé uống sữa. | Os (meninos/garotos) (bebem/tomam) leite {os}
 w Esta flor é amarela. | Bông hoa này màu vàng. | Este amarelo
 f [Este] ônibus vai ao centro? | Xe buýt này có vào trung tâm không? | Esta, Uma, Os
 w Temos pouco tempo. | Chúng tôi có ít thời gian. | tem muito
 """)
 lesson("ua-l2", "de em do da no na ao a-preposition pelo pela para com", """
 c contractions
-f Eu sou [do] Vietnã. | Tôi đến từ Việt Nam. | da, de, no {do}
+f Eu sou [do] Vietnã. | Tôi là người Việt Nam. | da, de, no {do}
 f O livro está [no] carro. | Quyển sách ở trong xe hơi. | na, do, em {no}
 f Vamos [ao] mercado? | Chúng ta đi chợ nhé? | à, do, em {ao}
 f Ela vai [à] praia no domingo. | Chủ nhật cô ấy đi biển. | ao, da, em {a-preposition}
 f O ônibus passa [pelo] centro. | Xe buýt đi qua trung tâm. | pela, por, em {pelo}
-f A porta [da] casa é verde. | Cửa của ngôi nhà màu xanh lá cây. | do, dos, na {da}
+f A porta [da] casa é verde. | Cửa nhà màu xanh lá cây. | do, dos, na {da}
 w Eu moro em São Paulo com minha família. | Tôi sống ở São Paulo với gia đình. | na do | Eu moro com minha família em São Paulo. {em,com}
 y As crianças estão na escola. | Bọn trẻ ở trường. | As crianças estão no colégio. {na}
 v @para | tôi | (Món/) quà này (dành/) cho bạn
@@ -60,10 +60,10 @@ c ser-estar-ter
 k ser pre:1s | Eu ___ professora. | Tôi là cô giáo.
 k estar pre:3s | Ele ___ em casa. | Anh ấy đang ở nhà.
 k ter pre:1p | Nós ___ dois filhos. | Chúng tôi có hai con.
-k ser pre:3p | Eles ___ do Brasil. | Họ đến từ Brazil.
+k ser pre:3p | Eles ___ do Brasil. | Họ là người Brazil.
 f Ela [está] cansada hoje. | Hôm nay cô ấy mệt. | é, tem, são
 f [Quem] é ele? | Anh ấy là ai? | Onde, Quando, Qual
-w Nós somos do Vietnã. | Chúng tôi đến từ Việt Nam. | estamos eles
+w Nós somos do Vietnã. | Chúng tôi là người Việt Nam. | estamos eles
 y Eu estou em casa. | Tôi đang ở nhà. | Eu estou na minha casa.
 x @haver | Có một khách sạn ở xa đây.; Khách sạn này ở gần đây.; Gần đây không có khách sạn.
 f Vocês [têm] tempo? | Các bạn có thời gian không? | são, estão, tenho
@@ -88,7 +88,7 @@ f Eu gosto [de] café. | Tôi thích cà phê. | em, com, a
 f Ela [gosta] de nadar. | Cô ấy thích bơi. | gosto, gostam, gostar
 c key-irregulars
 k ir pre:1s | Eu ___ à farmácia. | Tôi đi đến hiệu thuốc.
-k poder pre:1s | ___ entrar? | Tôi vào được không?
+k poder pre:1s | Com licença, ___ entrar? | Xin phép, tôi vào được không ạ?
 k querer pre:3p | As crianças ___ sorvete. | Bọn trẻ muốn ăn kem.
 f O que você [faz] no sábado? | Bạn làm gì vào thứ Bảy? | faço, vai, fazem
 w Você pode me ajudar? | Bạn giúp tôi được không? | posso quero
@@ -152,7 +152,7 @@ w Cada bilhete custa dez reais. | Mỗi vé giá mười real. | outra uma
 y Eu trabalho todo dia. | Ngày nào tôi cũng làm việc. | Eu trabalho todos os dias; (Eu/) trabalho diariamente
 x @vida | Nhà trong thành phố đắt đỏ.; Cuộc sống ở nông thôn đắt đỏ.; Cuộc sống ở thành phố rẻ.
 m foto ideia noticia livraria parente
-v @parte | cuối khó | Phần đầu dễ
+v @parte | cuối khó | Phần đầu thì dễ
 """)
 # ---- unit d: numbers
 lesson("ud-l0", "zero dois duas tres quatro cinco seis sete oito nove dez onze doze treze", """
@@ -210,7 +210,7 @@ h mau | a mão; o avião; caro
 h a lã | lá; a maçã; a loja
 h lá | a lã; já; cá
 f Este casaco é de [lã]. | Cái áo khoác này bằng len. | lá, mão, mau {la-noun}
-f [Lá] no Vietnã faz calor. | Ở Việt Nam trời nóng. | Lã, Mão, Mau {la}
+f [Lá] no Vietnã faz calor. | Bên Việt Nam trời nóng. | Lã, Mão, Mau {la}
 f Lave as [mãos], filho. | Rửa tay đi con. | maus, mães, lãs
 h o mundo | mudo; o minuto; o mês
 h mudo | o mundo; muito; mau
@@ -230,7 +230,7 @@ f [Aquela] senhora é minha vizinha. | Bà kia là hàng xóm của tôi. | Aque
 w Você tem alguma pergunta? | Bạn có câu hỏi nào không? | algum nenhuma
 y Aquele homem é meu tio. | Người đàn ông kia là chú của tôi. | Aquele senhor é (o/) meu tio
 x @algum | Bạn có thời gian vào thứ Bảy không?; Kế hoạch của bạn là gì?; Bạn có kế hoạch nào cho Chủ nhật không?
-f Não tenho [nenhum] problema. | Tôi không có vấn đề nào. | algum, nenhuma, todo
+f Não tenho [nenhum] problema. | Tôi không có vấn đề gì. | algum, nenhuma, todo
 """)
 lesson("ue-l2", "sobre entre por contra tanto mesmo", """
 h Boa noite! | Boa tarde!; Bom dia!; Boa sorte!
@@ -252,7 +252,7 @@ f Meu [avô] acorda cedo. | Ông tôi dậy sớm. | avó, avós, ave
 h o avô | a avó; o ovo; a vó
 m carro caro aquele algum nenhum
 y Você mora no meu coração. | Bạn sống trong trái tim tôi. | Você (mora/vive) dentro do meu coração; (No/Dentro do) meu coração (você mora/mora você/você vive)
-w O café é para você e para mim. | Cà phê là cho bạn và cho tôi. | esta meu | O café é para mim e para você; O café é para (você e mim/mim e você)
+w O café é para você e para mim. | Cà phê này cho bạn và tôi. | esta meu | O café é para mim e para você; O café é para (você e mim/mim e você)
 x O pai e a mãe estão no Japão. | Bố và mẹ đang ở Nhật Bản. | Bố là người Nhật Bản.; Bố hay mẹ đang ở Nhật Bản?; Bố và mẹ đến từ Nhật Bản.
 m mundo mau sobre contra sem
 """)

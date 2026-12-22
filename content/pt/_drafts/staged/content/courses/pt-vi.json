@@ -168,9 +168,9 @@
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:u0-l0-e3",
-                  "sentence": "Eu sou a ___.",
-                  "translation": "Tôi là cô bé.",
-                  "audioTarget": "Eu sou a menina.",
+                  "sentence": "Eu e a ___.",
+                  "translation": "Tôi và cô bé.",
+                  "audioTarget": "Eu e a menina.",
                   "options": [
                     "menina",
                     "mulher",
@@ -494,7 +494,7 @@
                   "audioTarget": "A maçã é vermelha.",
                   "options": [
                     {
-                      "text": "Quả táo ngon."
+                      "text": "Quả táo này ngon."
                     },
                     {
                       "text": "Bánh mì màu đỏ."
@@ -688,7 +688,7 @@
                     },
                     {
                       "target": "a criança",
-                      "native": "trẻ em"
+                      "native": "đứa trẻ, trẻ em"
                     },
                     {
                       "target": "a vizinha",
@@ -963,14 +963,14 @@
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:u0-l3-e6",
-                  "sentence": "Nosso ___ tem um menino.",
-                  "translation": "Nhóm chúng tôi có một cậu bé.",
-                  "audioTarget": "Nosso grupo tem um menino.",
+                  "sentence": "Nosso ___ fala inglês.",
+                  "translation": "Nhóm chúng tôi nói tiếng Anh.",
+                  "audioTarget": "Nosso grupo fala inglês.",
                   "options": [
                     "grupo",
                     "água",
                     "pão",
-                    "inglês"
+                    "menino"
                   ],
                   "correct": 0
                 },
@@ -1015,7 +1015,7 @@
                   "pairs": [
                     {
                       "target": "a criança",
-                      "native": "trẻ em"
+                      "native": "đứa trẻ, trẻ em"
                     },
                     {
                       "target": "o bebê",
@@ -1424,9 +1424,9 @@
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:u1-l1-e5",
-                  "sentence": "Uma água, por ___.",
-                  "translation": "Cho tôi một chai nước ạ.",
-                  "audioTarget": "Uma água, por favor.",
+                  "sentence": "Um pão, por ___.",
+                  "translation": "Cho tôi một cái bánh mì ạ.",
+                  "audioTarget": "Um pão, por favor.",
                   "options": [
                     "favor",
                     "nada",
@@ -1478,7 +1478,7 @@
                   "type": "wordBank",
                   "id": "pt-vi:u1-l1-e8",
                   "direction": "nativeToTarget",
-                  "prompt": "Vâng, làm ơn.",
+                  "prompt": "Vâng, cho tôi xin ạ.",
                   "audioTarget": "Sim, por favor.",
                   "tokens": [
                     "por",
@@ -5386,7 +5386,7 @@
                   "type": "fillBlank",
                   "id": "pt-vi:u4-l1-e5",
                   "sentence": "A ___ está pesada.",
-                  "translation": "Va li nặng.",
+                  "translation": "Cái va li này nặng.",
                   "audioTarget": "A mala está pesada.",
                   "options": [
                     "mala",
@@ -6170,12 +6170,12 @@
             },
             {
               "target": "o amigo",
-              "native": "bạn, bạn trai (bạn bè)",
+              "native": "bạn (nam)",
               "emoji": "🧑‍🤝‍🧑"
             },
             {
               "target": "a amiga",
-              "native": "bạn gái (bạn bè)",
+              "native": "bạn (nữ)",
               "emoji": "👭"
             },
             {
@@ -6698,20 +6698,24 @@
                   "type": "select",
                   "id": "pt-vi:ua-l1-e1",
                   "mode": "targetToNative",
-                  "prompt": "muito",
-                  "audioTarget": "muito",
+                  "prompt": "o amigo",
+                  "audioTarget": "o amigo",
                   "options": [
                     {
-                      "text": "nhiều, rất"
+                      "text": "bạn (nam)",
+                      "emoji": "🧑‍🤝‍🧑"
                     },
                     {
-                      "text": "mạo từ xác định (giống đực, số nhiều)"
+                      "text": "phòng, phòng ngủ",
+                      "emoji": "🛏️"
                     },
                     {
-                      "text": "một (giống đực)"
+                      "text": "vấn đề",
+                      "emoji": "⚠️"
                     },
                     {
-                      "text": "ít"
+                      "text": "ngày",
+                      "emoji": "📆"
                     }
                   ],
                   "correct": 0
@@ -6730,7 +6734,7 @@
                     },
                     {
                       "target": "o amigo",
-                      "native": "bạn, bạn trai (bạn bè)"
+                      "native": "bạn (nam)"
                     },
                     {
                       "target": "muito",
@@ -6773,9 +6777,9 @@
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:ua-l1-e5",
-                  "sentence": "Os ___ saem às nove.",
-                  "translation": "Các máy bay cất cánh lúc chín giờ.",
-                  "audioTarget": "Os aviões saem às nove.",
+                  "sentence": "Os ___ são grandes.",
+                  "translation": "Những chiếc máy bay này to.",
+                  "audioTarget": "Os aviões são grandes.",
                   "options": [
                     "aviãos",
                     "avião",
@@ -6799,8 +6803,30 @@
                   "correct": 0
                 },
                 {
-                  "type": "match",
+                  "type": "select",
                   "id": "pt-vi:ua-l1-e7",
+                  "mode": "nativeToTarget",
+                  "prompt": "nhiều, rất",
+                  "audioTarget": "muito",
+                  "options": [
+                    {
+                      "text": "as"
+                    },
+                    {
+                      "text": "muito"
+                    },
+                    {
+                      "text": "um"
+                    },
+                    {
+                      "text": "pouco"
+                    }
+                  ],
+                  "correct": 1
+                },
+                {
+                  "type": "match",
+                  "id": "pt-vi:ua-l1-e8",
                   "pairs": [
                     {
                       "target": "as",
@@ -6812,7 +6838,7 @@
                     },
                     {
                       "target": "a amiga",
-                      "native": "bạn gái (bạn bè)"
+                      "native": "bạn (nữ)"
                     },
                     {
                       "target": "pouco",
@@ -6826,9 +6852,9 @@
                 },
                 {
                   "type": "fillBlank",
-                  "id": "pt-vi:ua-l1-e8",
+                  "id": "pt-vi:ua-l1-e9",
                   "sentence": "Eu tenho ___ amiga em Recife.",
-                  "translation": "Tôi có một người bạn gái ở Recife.",
+                  "translation": "Tôi có một cô bạn ở Recife.",
                   "audioTarget": "Eu tenho uma amiga em Recife.",
                   "options": [
                     "um",
@@ -6840,32 +6866,32 @@
                 },
                 {
                   "type": "typeAnswer",
-                  "id": "pt-vi:ua-l1-e9",
+                  "id": "pt-vi:ua-l1-e10",
                   "mode": "produceTarget",
-                  "prompt": "Những người bạn uống cà phê.",
-                  "audioTarget": "Os amigos bebem café.",
-                  "answer": "Os amigos bebem café.",
+                  "prompt": "Các cậu bé uống sữa.",
+                  "audioTarget": "Os meninos bebem leite.",
+                  "answer": "Os meninos bebem leite.",
                   "alternatives": [
-                    "As amigas bebem café",
-                    "Os amigos tomam café",
-                    "Os amigos estão bebendo café",
-                    "As amigas tomam café",
-                    "As amigas estão bebendo café",
-                    "Os amigos estão tomando café",
-                    "Os amigos tão bebendo café",
-                    "Os amigos estão a beber café",
-                    "As amigas estão tomando café",
-                    "As amigas tão bebendo café",
-                    "As amigas estão a beber café",
-                    "Os amigos tão tomando café",
-                    "Os amigos estão a tomar café",
-                    "As amigas tão tomando café",
-                    "As amigas estão a tomar café"
+                    "Os meninos tomam leite",
+                    "Os garotos bebem leite",
+                    "Os garotos tomam leite",
+                    "Os meninos estão bebendo leite",
+                    "Os meninos estão tomando leite",
+                    "Os garotos estão bebendo leite",
+                    "Os garotos estão tomando leite",
+                    "Os meninos tão bebendo leite",
+                    "Os meninos tão tomando leite",
+                    "Os garotos tão bebendo leite",
+                    "Os garotos tão tomando leite",
+                    "Os meninos estão a beber leite",
+                    "Os meninos estão a tomar leite",
+                    "Os garotos estão a beber leite",
+                    "Os garotos estão a tomar leite"
                   ]
                 },
                 {
                   "type": "wordBank",
-                  "id": "pt-vi:ua-l1-e10",
+                  "id": "pt-vi:ua-l1-e11",
                   "direction": "nativeToTarget",
                   "prompt": "Bông hoa này màu vàng.",
                   "audioTarget": "Esta flor é amarela.",
@@ -6886,7 +6912,7 @@
                 },
                 {
                   "type": "fillBlank",
-                  "id": "pt-vi:ua-l1-e11",
+                  "id": "pt-vi:ua-l1-e12",
                   "sentence": "___ ônibus vai ao centro?",
                   "translation": "Xe buýt này có vào trung tâm không?",
                   "audioTarget": "Este ônibus vai ao centro?",
@@ -6900,7 +6926,7 @@
                 },
                 {
                   "type": "wordBank",
-                  "id": "pt-vi:ua-l1-e12",
+                  "id": "pt-vi:ua-l1-e13",
                   "direction": "nativeToTarget",
                   "prompt": "Chúng tôi có ít thời gian.",
                   "audioTarget": "Temos pouco tempo.",
@@ -6960,6 +6986,9 @@
                 },
                 {
                   "exercise": "pt-vi:ua-l1-e12"
+                },
+                {
+                  "exercise": "pt-vi:ua-l1-e13"
                 }
               ]
             },
@@ -6978,6 +7007,9 @@
                   "audioTarget": "de",
                   "options": [
                     {
+                      "text": "của, từ"
+                    },
+                    {
                       "text": "ở trong (em + o)"
                     },
                     {
@@ -6985,12 +7017,9 @@
                     },
                     {
                       "text": "qua, bởi (por + o)"
-                    },
-                    {
-                      "text": "của, từ"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -7000,10 +7029,10 @@
                   "audioTarget": "em",
                   "options": [
                     {
-                      "text": "ở, trong"
+                      "text": "của, từ"
                     },
                     {
-                      "text": "của, từ (de + a)"
+                      "text": "ở, trong"
                     },
                     {
                       "text": "ở trong (em + o)"
@@ -7012,7 +7041,7 @@
                       "text": "đến, tới (a + o)"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -7040,15 +7069,15 @@
                   "type": "fillBlank",
                   "id": "pt-vi:ua-l2-e3",
                   "sentence": "Eu sou ___ Vietnã.",
-                  "translation": "Tôi đến từ Việt Nam.",
+                  "translation": "Tôi là người Việt Nam.",
                   "audioTarget": "Eu sou do Vietnã.",
                   "options": [
                     "da",
-                    "do",
                     "de",
+                    "do",
                     "no"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -7059,10 +7088,10 @@
                   "options": [
                     "na",
                     "do",
-                    "no",
-                    "em"
+                    "em",
+                    "no"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -7071,12 +7100,12 @@
                   "translation": "Chúng ta đi chợ nhé?",
                   "audioTarget": "Vamos ao mercado?",
                   "options": [
+                    "ao",
                     "à",
                     "do",
-                    "em",
-                    "ao"
+                    "em"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -7085,12 +7114,12 @@
                   "translation": "Chủ nhật cô ấy đi biển.",
                   "audioTarget": "Ela vai à praia no domingo.",
                   "options": [
-                    "à",
                     "ao",
+                    "à",
                     "da",
                     "em"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -7122,25 +7151,25 @@
                   "audioTarget": "O ônibus passa pelo centro.",
                   "options": [
                     "pela",
-                    "pelo",
                     "por",
+                    "pelo",
                     "em"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:ua-l2-e9",
                   "sentence": "A porta ___ casa é verde.",
-                  "translation": "Cửa của ngôi nhà màu xanh lá cây.",
+                  "translation": "Cửa nhà màu xanh lá cây.",
                   "audioTarget": "A porta da casa é verde.",
                   "options": [
                     "do",
                     "dos",
-                    "da",
-                    "na"
+                    "na",
+                    "da"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "wordBank",
@@ -7382,16 +7411,16 @@
                       "text": "của bạn (giống đực)"
                     },
                     {
-                      "text": "của tôi (giống đực)"
+                      "text": "của chúng tôi (giống đực)"
                     },
                     {
-                      "text": "của chúng tôi (giống đực)"
+                      "text": "của tôi (giống đực)"
                     },
                     {
                       "text": "này (giống cái)"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -7401,19 +7430,19 @@
                   "audioTarget": "minha",
                   "options": [
                     {
-                      "text": "của bạn (giống đực)"
+                      "text": "của bạn (giống cái)"
                     },
                     {
                       "text": "của chúng tôi (giống đực)"
                     },
                     {
-                      "text": "của tôi (giống cái)"
+                      "text": "này (giống cái)"
                     },
                     {
-                      "text": "này (giống cái)"
+                      "text": "của tôi (giống cái)"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -7445,11 +7474,11 @@
                   "audioTarget": "Qual é o seu nome?",
                   "options": [
                     "sua",
-                    "seu",
                     "minha",
+                    "seu",
                     "nossa"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -7460,10 +7489,10 @@
                   "options": [
                     "carro",
                     "quarto",
-                    "casa",
-                    "amigo"
+                    "amigo",
+                    "casa"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -7472,12 +7501,12 @@
                   "translation": "Phòng của các cậu bé nhỏ.",
                   "audioTarget": "O quarto dos meninos é pequeno.",
                   "options": [
+                    "dos",
                     "das",
                     "do",
-                    "da",
-                    "dos"
+                    "da"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -7486,12 +7515,12 @@
                   "translation": "Giá trái cây đã tăng.",
                   "audioTarget": "O preço das frutas subiu.",
                   "options": [
-                    "das",
                     "dos",
+                    "das",
                     "da",
                     "do"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "fillBlank",
@@ -7501,11 +7530,11 @@
                   "audioTarget": "Tem muita gente nas ruas.",
                   "options": [
                     "nos",
-                    "nas",
                     "no",
+                    "nas",
                     "na"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "wordBank",
@@ -7664,13 +7693,13 @@
                       "text": "Phố của họ yên tĩnh."
                     },
                     {
-                      "text": "Phố của chúng tôi yên tĩnh."
+                      "text": "Phố của chúng tôi ồn ào."
                     },
                     {
-                      "text": "Phố của chúng tôi ồn ào."
+                      "text": "Phố của chúng tôi yên tĩnh."
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -7680,6 +7709,9 @@
                   "audioTarget": "nossa",
                   "options": [
                     {
+                      "text": "nossa"
+                    },
+                    {
                       "text": "minha"
                     },
                     {
@@ -7687,12 +7719,9 @@
                     },
                     {
                       "text": "numa"
-                    },
-                    {
-                      "text": "nossa"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -7701,12 +7730,12 @@
                   "translation": "Các khách sạn hết chỗ rồi.",
                   "audioTarget": "Não tem vaga nos hotéis.",
                   "options": [
-                    "nos",
                     "nas",
+                    "nos",
                     "no",
                     "na"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -7817,19 +7846,19 @@
                   "audioTarget": "elas",
                   "options": [
                     {
-                      "text": "chúng tôi, chúng ta"
-                    },
-                    {
-                      "text": "các bạn"
-                    },
-                    {
-                      "text": "ai"
-                    },
-                    {
                       "text": "họ (toàn nữ)"
+                    },
+                    {
+                      "text": "anh ấy"
+                    },
+                    {
+                      "text": "cô ấy"
+                    },
+                    {
+                      "text": "chúng tôi, chúng ta"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -7839,19 +7868,19 @@
                   "audioTarget": "ser",
                   "options": [
                     {
-                      "text": "là (bản chất, lâu dài)"
-                    },
-                    {
-                      "text": "đang, ở (tạm thời)"
-                    },
-                    {
                       "text": "có"
                     },
                     {
+                      "text": "là (bản chất, lâu dài)"
+                    },
+                    {
                       "text": "nấu ăn"
+                    },
+                    {
+                      "text": "chuẩn bị"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -7909,7 +7938,7 @@
                   "type": "conjugationCloze",
                   "id": "pt-vi:ub-l0-e6",
                   "sentence": "Eles ___ do Brasil.",
-                  "translation": "Họ đến từ Brazil.",
+                  "translation": "Họ là người Brazil.",
                   "verb": "ser",
                   "cell": "pre:3p",
                   "answer": "são",
@@ -7944,12 +7973,12 @@
                   "translation": "Hôm nay cô ấy mệt.",
                   "audioTarget": "Ela está cansada hoje.",
                   "options": [
+                    "está",
                     "é",
                     "tem",
-                    "são",
-                    "está"
+                    "são"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -7958,18 +7987,18 @@
                   "translation": "Anh ấy là ai?",
                   "audioTarget": "Quem é ele?",
                   "options": [
-                    "Quem",
                     "Onde",
+                    "Quem",
                     "Quando",
                     "Qual"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "wordBank",
                   "id": "pt-vi:ub-l0-e10",
                   "direction": "nativeToTarget",
-                  "prompt": "Chúng tôi đến từ Việt Nam.",
+                  "prompt": "Chúng tôi là người Việt Nam.",
                   "audioTarget": "Nós somos do Vietnã.",
                   "tokens": [
                     "somos",
@@ -8025,16 +8054,16 @@
                       "text": "Có một khách sạn ở xa đây."
                     },
                     {
-                      "text": "Gần đây có một khách sạn."
+                      "text": "Khách sạn này ở gần đây."
                     },
                     {
-                      "text": "Khách sạn này ở gần đây."
+                      "text": "Gần đây có một khách sạn."
                     },
                     {
                       "text": "Gần đây không có khách sạn."
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -8045,10 +8074,10 @@
                   "options": [
                     "são",
                     "estão",
-                    "têm",
-                    "tenho"
+                    "tenho",
+                    "têm"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -8140,36 +8169,10 @@
                   "audioTarget": "falar",
                   "options": [
                     {
-                      "text": "nói",
-                      "emoji": "🗣️"
-                    },
-                    {
-                      "text": "làm việc",
-                      "emoji": "💼"
-                    },
-                    {
-                      "text": "học (tự học, học ngành)",
-                      "emoji": "📚"
-                    },
-                    {
-                      "text": "mở",
-                      "emoji": "📂"
-                    }
-                  ],
-                  "correct": 0
-                },
-                {
-                  "type": "select",
-                  "id": "pt-vi:ub-l1-e1",
-                  "mode": "targetToNative",
-                  "prompt": "morar",
-                  "audioTarget": "morar",
-                  "options": [
-                    {
                       "text": "học (tự học, học ngành)"
                     },
                     {
-                      "text": "sống ở"
+                      "text": "nói"
                     },
                     {
                       "text": "mở"
@@ -8179,6 +8182,32 @@
                     }
                   ],
                   "correct": 1
+                },
+                {
+                  "type": "select",
+                  "id": "pt-vi:ub-l1-e1",
+                  "mode": "targetToNative",
+                  "prompt": "morar",
+                  "audioTarget": "morar",
+                  "options": [
+                    {
+                      "text": "nói",
+                      "emoji": "🗣️"
+                    },
+                    {
+                      "text": "làm việc",
+                      "emoji": "💼"
+                    },
+                    {
+                      "text": "sống ở",
+                      "emoji": "🏘️"
+                    },
+                    {
+                      "text": "học (tự học, học ngành)",
+                      "emoji": "📚"
+                    }
+                  ],
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -8282,11 +8311,11 @@
                   "audioTarget": "A gente estuda à tarde.",
                   "options": [
                     "estudamos",
-                    "estuda",
                     "estudo",
+                    "estuda",
                     "estudam"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "wordBank",
@@ -8348,13 +8377,13 @@
                       "text": "Ông tôi sống ở thành phố."
                     },
                     {
-                      "text": "Ông tôi sống ở quê."
+                      "text": "Bà tôi sống ở nông thôn."
                     },
                     {
-                      "text": "Bà tôi sống ở nông thôn."
+                      "text": "Ông tôi sống ở nông thôn."
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -8363,12 +8392,12 @@
                   "translation": "Đóng cửa giúp tôi với.",
                   "audioTarget": "Feche a porta, por favor.",
                   "options": [
+                    "Feche",
                     "Abra",
                     "Leia",
-                    "Escreva",
-                    "Feche"
+                    "Escreva"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -8462,29 +8491,7 @@
                   "audioTarget": "precisar",
                   "options": [
                     {
-                      "text": "muốn"
-                    },
-                    {
-                      "text": "có thể, được phép"
-                    },
-                    {
-                      "text": "đi"
-                    },
-                    {
                       "text": "cần"
-                    }
-                  ],
-                  "correct": 3
-                },
-                {
-                  "type": "select",
-                  "id": "pt-vi:ub-l2-e1",
-                  "mode": "targetToNative",
-                  "prompt": "entender",
-                  "audioTarget": "entender",
-                  "options": [
-                    {
-                      "text": "hiểu"
                     },
                     {
                       "text": "có thể, được phép"
@@ -8497,6 +8504,28 @@
                     }
                   ],
                   "correct": 0
+                },
+                {
+                  "type": "select",
+                  "id": "pt-vi:ub-l2-e1",
+                  "mode": "targetToNative",
+                  "prompt": "entender",
+                  "audioTarget": "entender",
+                  "options": [
+                    {
+                      "text": "đi"
+                    },
+                    {
+                      "text": "hiểu"
+                    },
+                    {
+                      "text": "thích"
+                    },
+                    {
+                      "text": "làm"
+                    }
+                  ],
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -8529,10 +8558,10 @@
                   "options": [
                     "em",
                     "com",
-                    "de",
-                    "a"
+                    "a",
+                    "de"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -8541,12 +8570,12 @@
                   "translation": "Cô ấy thích bơi.",
                   "audioTarget": "Ela gosta de nadar.",
                   "options": [
+                    "gosta",
                     "gosto",
                     "gostam",
-                    "gostar",
-                    "gosta"
+                    "gostar"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "conjugationCloze",
@@ -8561,8 +8590,8 @@
                 {
                   "type": "conjugationCloze",
                   "id": "pt-vi:ub-l2-e6",
-                  "sentence": "___ entrar?",
-                  "translation": "Tôi vào được không?",
+                  "sentence": "Com licença, ___ entrar?",
+                  "translation": "Xin phép, tôi vào được không ạ?",
                   "verb": "poder",
                   "cell": "pre:1s",
                   "answer": "posso",
@@ -8607,12 +8636,12 @@
                   "translation": "Bạn làm gì vào thứ Bảy?",
                   "audioTarget": "O que você faz no sábado?",
                   "options": [
-                    "faz",
                     "faço",
+                    "faz",
                     "vai",
                     "fazem"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "wordBank",
@@ -8689,16 +8718,16 @@
                       "text": "Bạn có thể nghỉ ngơi."
                     },
                     {
-                      "text": "Bạn nên nghỉ ngơi."
+                      "text": "Tôi nên nghỉ ngơi."
                     },
                     {
-                      "text": "Tôi nên nghỉ ngơi."
+                      "text": "Bạn nên nghỉ ngơi."
                     },
                     {
                       "text": "Bạn không cần nghỉ ngơi."
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "wordBank",
@@ -8758,10 +8787,10 @@
                   "options": [
                     "conhece",
                     "sabem",
-                    "sabe",
-                    "sei"
+                    "sei",
+                    "sabe"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -8864,19 +8893,19 @@
                   "audioTarget": "dizer",
                   "options": [
                     {
-                      "text": "tìm thấy, gặp"
+                      "text": "cho, đưa"
                     },
                     {
-                      "text": "suy nghĩ"
-                    },
-                    {
-                      "text": "nói (điều gì)"
+                      "text": "cho rằng, thấy, tìm thấy"
                     },
                     {
                       "text": "chờ, hy vọng"
+                    },
+                    {
+                      "text": "nói (điều gì)"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -8886,7 +8915,7 @@
                   "audioTarget": "dar",
                   "options": [
                     {
-                      "text": "nói (điều gì)"
+                      "text": "cho, đưa"
                     },
                     {
                       "text": "cho rằng, thấy, tìm thấy"
@@ -8895,10 +8924,10 @@
                       "text": "chờ, hy vọng"
                     },
                     {
-                      "text": "cho, đưa"
+                      "text": "giúp"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -8934,11 +8963,11 @@
                   "audioTarget": "Ontem eu trabalhei muito.",
                   "options": [
                     "trabalho",
-                    "trabalhei",
                     "trabalhou",
+                    "trabalhei",
                     "trabalhar"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -8949,10 +8978,10 @@
                   "options": [
                     "compro",
                     "compra",
-                    "comprou",
-                    "comprei"
+                    "comprei",
+                    "comprou"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "conjugationCloze",
@@ -9004,19 +9033,19 @@
                   "audioTarget": "achar",
                   "options": [
                     {
-                      "text": "cho rằng, thấy, tìm thấy"
-                    },
-                    {
-                      "text": "cho, đưa"
-                    },
-                    {
                       "text": "chờ, hy vọng"
                     },
                     {
+                      "text": "cho rằng, thấy, tìm thấy"
+                    },
+                    {
                       "text": "giúp"
+                    },
+                    {
+                      "text": "hiểu"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -9026,19 +9055,19 @@
                   "audioTarget": "encontrar",
                   "options": [
                     {
-                      "text": "pensar"
+                      "text": "dizer"
+                    },
+                    {
+                      "text": "dar"
                     },
                     {
                       "text": "encontrar"
                     },
                     {
-                      "text": "esperar"
-                    },
-                    {
-                      "text": "ajudar"
+                      "text": "pensar"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "conjugationCloze",
@@ -9134,12 +9163,12 @@
                   "translation": "Cái bánh này là cho tôi.",
                   "audioTarget": "Este bolo é para mim.",
                   "options": [
+                    "mim",
                     "me",
                     "eu",
-                    "meu",
-                    "mim"
+                    "meu"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -9170,12 +9199,12 @@
                   "translation": "Bạn có muốn đi với tôi không?",
                   "audioTarget": "Você quer ir comigo?",
                   "options": [
-                    "comigo",
                     "mim",
+                    "comigo",
                     "eu",
                     "me"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -9214,16 +9243,16 @@
                       "text": "Ai cũng ở nhà."
                     },
                     {
-                      "text": "Không có ai ở nhà."
+                      "text": "Có ai đó ở nhà."
                     },
                     {
-                      "text": "Có ai đó ở nhà."
+                      "text": "Không có ai ở nhà."
                     },
                     {
                       "text": "Không ai ở trường."
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 }
               ],
               "flow": [
@@ -9372,23 +9401,23 @@
                   "audioTarget": "o computador",
                   "options": [
                     {
-                      "text": "xe taxi",
-                      "emoji": "🚕"
-                    },
-                    {
                       "text": "mạng internet",
                       "emoji": "🌐"
                     },
                     {
-                      "text": "máy tính",
-                      "emoji": "💻"
-                    },
-                    {
                       "text": "âm nhạc, bài hát",
                       "emoji": "🎵"
+                    },
+                    {
+                      "text": "rạp chiếu phim",
+                      "emoji": "🎬"
+                    },
+                    {
+                      "text": "máy tính",
+                      "emoji": "💻"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -9398,8 +9427,8 @@
                   "audioTarget": "o cinema",
                   "options": [
                     {
-                      "text": "mạng internet",
-                      "emoji": "🌐"
+                      "text": "rạp chiếu phim",
+                      "emoji": "🎬"
                     },
                     {
                       "text": "máy tính",
@@ -9410,11 +9439,11 @@
                       "emoji": "🎵"
                     },
                     {
-                      "text": "rạp chiếu phim",
-                      "emoji": "🎬"
+                      "text": "nhà hàng",
+                      "emoji": "🍴"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -9451,10 +9480,10 @@
                   "options": [
                     "bar",
                     "cinema",
-                    "táxi",
-                    "telefone"
+                    "telefone",
+                    "táxi"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -9463,12 +9492,12 @@
                   "translation": "Điện thoại của khách sạn bị hỏng.",
                   "audioTarget": "O telefone do hotel não funciona.",
                   "options": [
+                    "telefone",
                     "táxi",
                     "bar",
-                    "cinema",
-                    "telefone"
+                    "cinema"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "wordBank",
@@ -9522,10 +9551,10 @@
                   "audioTarget": "essa",
                   "options": [
                     {
-                      "text": "essa"
+                      "text": "nossa"
                     },
                     {
-                      "text": "nosso"
+                      "text": "essa"
                     },
                     {
                       "text": "sua"
@@ -9534,7 +9563,7 @@
                       "text": "minha"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -9593,12 +9622,12 @@
                   "translation": "Cái mũ đó bao nhiêu tiền?",
                   "audioTarget": "Quanto custa esse chapéu?",
                   "options": [
-                    "esse",
                     "essa",
+                    "esse",
                     "isso",
                     "esses"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -9611,16 +9640,16 @@
                       "text": "Hôm nay quán bar đóng cửa."
                     },
                     {
-                      "text": "Hôm nay quán có nhạc."
+                      "text": "Hôm nay nhà hàng có nhạc."
                     },
                     {
-                      "text": "Hôm nay nhà hàng có nhạc."
+                      "text": "Hôm nay quán có nhạc."
                     },
                     {
                       "text": "Quán bar không có nhạc."
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "wordBank",
@@ -9722,19 +9751,19 @@
                   "audioTarget": "o documento",
                   "options": [
                     {
-                      "text": "hiệu sách"
-                    },
-                    {
                       "text": "họ hàng"
                     },
                     {
-                      "text": "giấy tờ"
+                      "text": "bức thư"
                     },
                     {
-                      "text": "bức thư"
+                      "text": "điện thoại"
+                    },
+                    {
+                      "text": "giấy tờ"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -9744,7 +9773,7 @@
                   "audioTarget": "a carta",
                   "options": [
                     {
-                      "text": "họ hàng"
+                      "text": "bức thư"
                     },
                     {
                       "text": "giấy tờ"
@@ -9753,10 +9782,10 @@
                       "text": "điện thoại"
                     },
                     {
-                      "text": "bức thư"
+                      "text": "quán bar, quán nhậu"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -9795,16 +9824,16 @@
                       "text": "bức thư"
                     },
                     {
-                      "text": "hiệu sách"
+                      "text": "giấy tờ"
                     },
                     {
-                      "text": "giấy tờ"
+                      "text": "hiệu sách"
                     },
                     {
                       "text": "rạp chiếu phim"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -9815,10 +9844,10 @@
                   "options": [
                     "Empurre",
                     "Abra",
-                    "Puxe",
-                    "Feche"
+                    "Feche",
+                    "Puxe"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -9828,6 +9857,9 @@
                   "audioTarget": "Eu empurro a porta.",
                   "options": [
                     {
+                      "text": "Eu empurro a porta."
+                    },
+                    {
                       "text": "Eu puxo a porta."
                     },
                     {
@@ -9835,12 +9867,9 @@
                     },
                     {
                       "text": "Eu espero na porta."
-                    },
-                    {
-                      "text": "Eu empurro a porta."
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -9850,19 +9879,19 @@
                   "audioTarget": "sem",
                   "options": [
                     {
+                      "text": "dele"
+                    },
+                    {
                       "text": "sem"
                     },
                     {
+                      "text": "dela"
+                    },
+                    {
                       "text": "nos"
-                    },
-                    {
-                      "text": "das"
-                    },
-                    {
-                      "text": "numa"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -9893,12 +9922,12 @@
                   "translation": "Tôi đã mua quyển sách này ở hiệu sách.",
                   "audioTarget": "Comprei este livro na livraria.",
                   "options": [
-                    "livraria",
                     "biblioteca",
+                    "livraria",
                     "carta",
                     "porta"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "wordBank",
@@ -9947,16 +9976,16 @@
                       "text": "Vợ anh ấy là bác sĩ."
                     },
                     {
-                      "text": "Chồng cô ấy là bác sĩ."
+                      "text": "Anh trai cô ấy là bác sĩ."
                     },
                     {
-                      "text": "Anh trai cô ấy là bác sĩ."
+                      "text": "Chồng cô ấy là bác sĩ."
                     },
                     {
                       "text": "Chồng cô ấy là giáo viên."
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 }
               ],
               "flow": [
@@ -10020,16 +10049,16 @@
                       "text": "đó (giống cái)"
                     },
                     {
-                      "text": "khác (giống cái)"
+                      "text": "của chúng tôi (giống cái)"
                     },
                     {
-                      "text": "của chúng tôi (giống cái)"
+                      "text": "khác (giống cái)"
                     },
                     {
                       "text": "của bạn (giống cái)"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -10039,19 +10068,19 @@
                   "audioTarget": "a foto",
                   "options": [
                     {
-                      "text": "thông tin"
-                    },
-                    {
                       "text": "câu chuyện, lịch sử"
                     },
                     {
-                      "text": "tấm ảnh"
+                      "text": "tin tức"
                     },
                     {
-                      "text": "tin tức"
+                      "text": "bức thư"
+                    },
+                    {
+                      "text": "tấm ảnh"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -10119,11 +10148,11 @@
                   "audioTarget": "A foto é da minha família.",
                   "options": [
                     "O",
-                    "A",
                     "Os",
+                    "A",
                     "Um"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -10156,10 +10185,10 @@
                   "options": [
                     "um",
                     "o",
-                    "uma",
-                    "os"
+                    "os",
+                    "uma"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -10168,12 +10197,12 @@
                   "translation": "Bạn có cỡ khác không?",
                   "audioTarget": "Você tem outro tamanho?",
                   "options": [
+                    "outro",
                     "outra",
                     "outros",
-                    "outras",
-                    "outro"
+                    "outras"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "wordBank",
@@ -10240,10 +10269,10 @@
                   "audioTarget": "A notícia é boa.",
                   "options": [
                     {
-                      "text": "Đó là tin tốt."
+                      "text": "Tin tức mới."
                     },
                     {
-                      "text": "Tin tức mới."
+                      "text": "Đó là tin tốt."
                     },
                     {
                       "text": "Ý tưởng hay."
@@ -10252,7 +10281,7 @@
                       "text": "Thông tin sai."
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 }
               ],
               "flow": [
@@ -10319,32 +10348,10 @@
                   "audioTarget": "a coisa",
                   "options": [
                     {
-                      "text": "sự giúp đỡ"
-                    },
-                    {
-                      "text": "tiếng ồn"
-                    },
-                    {
-                      "text": "lý do, lẽ phải"
-                    },
-                    {
                       "text": "đồ vật, điều"
-                    }
-                  ],
-                  "correct": 3
-                },
-                {
-                  "type": "select",
-                  "id": "pt-vi:uc-l3-e1",
-                  "mode": "targetToNative",
-                  "prompt": "a vida",
-                  "audioTarget": "a vida",
-                  "options": [
+                    },
                     {
                       "text": "cuộc sống"
-                    },
-                    {
-                      "text": "đồ vật, điều"
                     },
                     {
                       "text": "phần"
@@ -10354,6 +10361,28 @@
                     }
                   ],
                   "correct": 0
+                },
+                {
+                  "type": "select",
+                  "id": "pt-vi:uc-l3-e1",
+                  "mode": "targetToNative",
+                  "prompt": "a vida",
+                  "audioTarget": "a vida",
+                  "options": [
+                    {
+                      "text": "phần"
+                    },
+                    {
+                      "text": "cuộc sống"
+                    },
+                    {
+                      "text": "sự giúp đỡ"
+                    },
+                    {
+                      "text": "tiếng ồn"
+                    }
+                  ],
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -10388,12 +10417,12 @@
                   "translation": "Ngoài đường ồn quá.",
                   "audioTarget": "Tem muito barulho na rua.",
                   "options": [
+                    "barulho",
                     "ajuda",
                     "vida",
-                    "parte",
-                    "barulho"
+                    "parte"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -10402,12 +10431,12 @@
                   "translation": "Bạn nói đúng.",
                   "audioTarget": "Você tem razão.",
                   "options": [
-                    "razão",
                     "ajuda",
+                    "razão",
                     "vida",
                     "coisa"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "fillBlank",
@@ -10417,11 +10446,11 @@
                   "audioTarget": "Qual é o seu telefone?",
                   "options": [
                     "Quem",
-                    "Qual",
                     "Onde",
+                    "Qual",
                     "Quando"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "wordBank",
@@ -10520,13 +10549,13 @@
                       "text": "Cuộc sống ở nông thôn đắt đỏ."
                     },
                     {
-                      "text": "Cuộc sống ở thành phố đắt đỏ."
+                      "text": "Cuộc sống ở thành phố rẻ."
                     },
                     {
-                      "text": "Cuộc sống ở thành phố rẻ."
+                      "text": "Cuộc sống ở thành phố đắt đỏ."
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -10573,13 +10602,6 @@
                     "đầu",
                     "thì",
                     "dễ"
-                  ],
-                  "alternatives": [
-                    [
-                      "Phần",
-                      "đầu",
-                      "dễ"
-                    ]
                   ]
                 }
               ]
@@ -10669,19 +10691,23 @@
                   "audioTarget": "zero",
                   "options": [
                     {
-                      "text": "hai (giống cái)"
+                      "text": "không (số 0)",
+                      "emoji": "0️⃣"
                     },
                     {
-                      "text": "ba"
+                      "text": "ba",
+                      "emoji": "3️⃣"
                     },
                     {
-                      "text": "bốn"
+                      "text": "bốn",
+                      "emoji": "4️⃣"
                     },
                     {
-                      "text": "không (số 0)"
+                      "text": "năm (số 5)",
+                      "emoji": "5️⃣"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -10691,19 +10717,23 @@
                   "audioTarget": "quatro",
                   "options": [
                     {
-                      "text": "bốn"
+                      "text": "không (số 0)",
+                      "emoji": "0️⃣"
                     },
                     {
-                      "text": "hai (giống cái)"
+                      "text": "bốn",
+                      "emoji": "4️⃣"
                     },
                     {
-                      "text": "ba"
+                      "text": "hai (giống đực)",
+                      "emoji": "2️⃣"
                     },
                     {
-                      "text": "năm (số 5)"
+                      "text": "ba",
+                      "emoji": "3️⃣"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -10739,11 +10769,11 @@
                   "audioTarget": "A semana tem sete dias.",
                   "options": [
                     "seis",
-                    "sete",
                     "oito",
+                    "sete",
                     "dez"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -10754,10 +10784,10 @@
                   "options": [
                     "dois",
                     "onze",
-                    "doze",
-                    "dez"
+                    "dez",
+                    "doze"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -10766,12 +10796,12 @@
                   "translation": "Cho tôi hai cốc bia ạ.",
                   "audioTarget": "Duas cervejas, por favor.",
                   "options": [
+                    "Duas",
                     "Dois",
                     "Doze",
-                    "Dez",
-                    "Duas"
+                    "Dez"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -10807,23 +10837,23 @@
                   "audioTarget": "cinco",
                   "options": [
                     {
-                      "text": "không (số 0)",
-                      "emoji": "0️⃣"
-                    },
-                    {
-                      "text": "năm (số 5)",
-                      "emoji": "5️⃣"
-                    },
-                    {
                       "text": "hai (giống đực)",
                       "emoji": "2️⃣"
                     },
                     {
                       "text": "ba",
                       "emoji": "3️⃣"
+                    },
+                    {
+                      "text": "năm (số 5)",
+                      "emoji": "5️⃣"
+                    },
+                    {
+                      "text": "bốn",
+                      "emoji": "4️⃣"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -10833,19 +10863,19 @@
                   "audioTarget": "seis",
                   "options": [
                     {
-                      "text": "dois"
+                      "text": "duas"
                     },
                     {
                       "text": "três"
                     },
                     {
-                      "text": "seis"
+                      "text": "quatro"
                     },
                     {
-                      "text": "quatro"
+                      "text": "seis"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -10854,12 +10884,12 @@
                   "translation": "Ngôi nhà có ba phòng ngủ.",
                   "audioTarget": "A casa tem três quartos.",
                   "options": [
-                    "três",
                     "treze",
+                    "três",
                     "dois",
                     "seis"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "wordBank",
@@ -10937,16 +10967,16 @@
                       "text": "Tôi làm việc tám ngày một tháng."
                     },
                     {
-                      "text": "Tôi làm tám tiếng một ngày."
+                      "text": "Mỗi ngày tôi làm việc chín tiếng."
                     },
                     {
-                      "text": "Mỗi ngày tôi làm việc chín tiếng."
+                      "text": "Tôi làm tám tiếng một ngày."
                     },
                     {
                       "text": "Tôi làm việc lúc tám giờ."
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -10984,13 +11014,13 @@
                       "text": "São seis horas."
                     },
                     {
-                      "text": "São três horas."
+                      "text": "São dez horas."
                     },
                     {
-                      "text": "São dez horas."
+                      "text": "São três horas."
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 }
               ],
               "flow": [
@@ -11063,19 +11093,19 @@
                   "audioTarget": "quatorze",
                   "options": [
                     {
-                      "text": "mười bảy"
+                      "text": "mười lăm"
+                    },
+                    {
+                      "text": "mười sáu"
                     },
                     {
                       "text": "mười bốn"
                     },
                     {
-                      "text": "mười tám"
-                    },
-                    {
-                      "text": "mười chín"
+                      "text": "mười bảy"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -11085,19 +11115,19 @@
                   "audioTarget": "quinze",
                   "options": [
                     {
-                      "text": "mười bốn"
-                    },
-                    {
                       "text": "mười sáu"
                     },
                     {
-                      "text": "mười lăm"
+                      "text": "mười bảy"
                     },
                     {
-                      "text": "mười bảy"
+                      "text": "mười tám"
+                    },
+                    {
+                      "text": "mười lăm"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -11132,12 +11162,12 @@
                   "translation": "hai mươi mốt",
                   "audioTarget": "vinte e um",
                   "options": [
+                    "e",
                     "é",
                     "ou",
-                    "de",
-                    "e"
+                    "de"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -11146,12 +11176,12 @@
                   "translation": "ba mươi lăm",
                   "audioTarget": "trinta e cinco",
                   "options": [
-                    "cinco",
                     "quinze",
+                    "cinco",
                     "cinquenta",
                     "quatro"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "fillBlank",
@@ -11161,11 +11191,11 @@
                   "audioTarget": "Uma hora tem sessenta minutos.",
                   "options": [
                     "setenta",
-                    "sessenta",
                     "dezesseis",
+                    "sessenta",
                     "seis"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -11176,10 +11206,10 @@
                   "options": [
                     "dezessete",
                     "sessenta",
-                    "setenta",
-                    "sete"
+                    "sete",
+                    "setenta"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -11215,7 +11245,7 @@
                   "audioTarget": "dezoito",
                   "options": [
                     {
-                      "text": "quinze"
+                      "text": "dezoito"
                     },
                     {
                       "text": "dezesseis"
@@ -11224,10 +11254,10 @@
                       "text": "dezessete"
                     },
                     {
-                      "text": "dezoito"
+                      "text": "dezenove"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -11237,19 +11267,19 @@
                   "audioTarget": "dezenove",
                   "options": [
                     {
+                      "text": "quatorze"
+                    },
+                    {
                       "text": "dezenove"
                     },
                     {
+                      "text": "quinze"
+                    },
+                    {
                       "text": "dezesseis"
-                    },
-                    {
-                      "text": "dezessete"
-                    },
-                    {
-                      "text": "dezoito"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "wordBank",
@@ -11326,6 +11356,9 @@
                   "audioTarget": "dezesseis",
                   "options": [
                     {
+                      "text": "dezesseis"
+                    },
+                    {
                       "text": "sessenta"
                     },
                     {
@@ -11333,12 +11366,9 @@
                     },
                     {
                       "text": "seis"
-                    },
-                    {
-                      "text": "dezesseis"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -11370,10 +11400,10 @@
                   "audioTarget": "O quarto custa cem reais.",
                   "options": [
                     {
-                      "text": "Căn phòng giá một trăm real."
+                      "text": "Căn phòng giá mười real."
                     },
                     {
-                      "text": "Căn phòng giá mười real."
+                      "text": "Căn phòng giá một trăm real."
                     },
                     {
                       "text": "Căn phòng giá một nghìn real."
@@ -11382,7 +11412,7 @@
                       "text": "Căn phòng giá sáu mươi real."
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 }
               ]
             },
@@ -11402,19 +11432,19 @@
                   "audioTarget": "o mês",
                   "options": [
                     {
-                      "text": "năm"
+                      "text": "tuần"
+                    },
+                    {
+                      "text": "đồng real (tiền Brazil)"
                     },
                     {
                       "text": "tháng"
                     },
                     {
-                      "text": "tuần"
-                    },
-                    {
-                      "text": "đồng real (tiền Brazil)"
+                      "text": "lý do, lẽ phải"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -11424,19 +11454,19 @@
                   "audioTarget": "quantos",
                   "options": [
                     {
-                      "text": "một nghìn"
-                    },
-                    {
                       "text": "một trăm"
                     },
                     {
-                      "text": "bao nhiêu (số nhiều, giống đực)"
+                      "text": "chín mươi"
                     },
                     {
-                      "text": "chín mươi"
+                      "text": "tám mươi"
+                    },
+                    {
+                      "text": "bao nhiêu (số nhiều, giống đực)"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -11468,11 +11498,11 @@
                   "audioTarget": "Quantos anos você tem?",
                   "options": [
                     "dias",
-                    "anos",
                     "meses",
+                    "anos",
                     "reais"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -11483,10 +11513,10 @@
                   "options": [
                     "Quantos",
                     "Qual",
-                    "Quantas",
-                    "Quanto"
+                    "Quanto",
+                    "Quantas"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -11495,12 +11525,12 @@
                   "translation": "Cà phê giá sáu real.",
                   "audioTarget": "O café custa seis reais.",
                   "options": [
+                    "reais",
                     "real",
                     "anos",
-                    "horas",
-                    "reais"
+                    "horas"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "wordBank",
@@ -11616,10 +11646,10 @@
                   "audioTarget": "Quanto custam os ovos?",
                   "options": [
                     {
-                      "text": "Trứng bao nhiêu tiền?"
+                      "text": "Có bao nhiêu quả trứng?"
                     },
                     {
-                      "text": "Có bao nhiêu quả trứng?"
+                      "text": "Trứng bao nhiêu tiền?"
                     },
                     {
                       "text": "Trứng ở đâu?"
@@ -11628,7 +11658,7 @@
                       "text": "Bạn có trứng không?"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "wordBank",
@@ -11722,19 +11752,19 @@
                   "audioTarget": "o minuto",
                   "options": [
                     {
-                      "text": "nửa đêm"
+                      "text": "giờ, tiếng đồng hồ"
+                    },
+                    {
+                      "text": "mười hai giờ trưa"
                     },
                     {
                       "text": "phút"
                     },
                     {
-                      "text": "thứ Hai"
-                    },
-                    {
-                      "text": "thứ Ba"
+                      "text": "nửa đêm"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -11744,19 +11774,19 @@
                   "audioTarget": "o meio-dia",
                   "options": [
                     {
-                      "text": "giờ, tiếng đồng hồ"
-                    },
-                    {
                       "text": "phút"
                     },
                     {
-                      "text": "mười hai giờ trưa"
+                      "text": "nửa đêm"
                     },
                     {
-                      "text": "nửa đêm"
+                      "text": "thứ Hai"
+                    },
+                    {
+                      "text": "mười hai giờ trưa"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -11787,12 +11817,12 @@
                   "translation": "Ba giờ rồi.",
                   "audioTarget": "São três horas.",
                   "options": [
+                    "São",
                     "É",
                     "Está",
-                    "Tem",
-                    "São"
+                    "Tem"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -11801,12 +11831,12 @@
                   "translation": "Một giờ rồi.",
                   "audioTarget": "É uma hora.",
                   "options": [
-                    "É",
                     "São",
+                    "É",
                     "Está",
                     "Tem"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "fillBlank",
@@ -11816,11 +11846,11 @@
                   "audioTarget": "A aula começa às sete.",
                   "options": [
                     "as",
-                    "às",
                     "à",
+                    "às",
                     "no"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -11831,10 +11861,10 @@
                   "options": [
                     "na",
                     "em",
-                    "no",
-                    "às"
+                    "às",
+                    "no"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -11866,7 +11896,7 @@
                   "audioTarget": "a meia-noite",
                   "options": [
                     {
-                      "text": "phút"
+                      "text": "nửa đêm"
                     },
                     {
                       "text": "mười hai giờ trưa"
@@ -11875,10 +11905,10 @@
                       "text": "thứ Hai"
                     },
                     {
-                      "text": "nửa đêm"
+                      "text": "thứ Ba"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -11888,19 +11918,19 @@
                   "audioTarget": "a terça-feira",
                   "options": [
                     {
+                      "text": "a hora"
+                    },
+                    {
                       "text": "a terça-feira"
                     },
                     {
+                      "text": "o minuto"
+                    },
+                    {
                       "text": "o meio-dia"
-                    },
-                    {
-                      "text": "a meia-noite"
-                    },
-                    {
-                      "text": "a segunda-feira"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "wordBank",
@@ -12010,6 +12040,9 @@
                   "audioTarget": "A aula começa na segunda-feira.",
                   "options": [
                     {
+                      "text": "Lớp học bắt đầu vào thứ Hai."
+                    },
+                    {
                       "text": "Lớp học bắt đầu vào thứ Ba."
                     },
                     {
@@ -12017,12 +12050,9 @@
                     },
                     {
                       "text": "Thứ Hai không có lớp học."
-                    },
-                    {
-                      "text": "Lớp học bắt đầu vào thứ Hai."
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -12053,12 +12083,12 @@
                   "translation": "Tôi sống ở đây từ tháng Một.",
                   "audioTarget": "Moro aqui desde janeiro.",
                   "options": [
-                    "desde",
                     "até",
+                    "desde",
                     "em",
                     "sem"
                   ],
-                  "correct": 0
+                  "correct": 1
                 }
               ],
               "flow": [
@@ -12187,19 +12217,19 @@
                       "emoji": "🫀"
                     },
                     {
-                      "text": "thế giới",
-                      "emoji": "🗺️"
-                    },
-                    {
                       "text": "xe hơi",
                       "emoji": "🚗"
+                    },
+                    {
+                      "text": "thế giới",
+                      "emoji": "🗺️"
                     },
                     {
                       "text": "ngôi nhà",
                       "emoji": "🏠"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -12215,13 +12245,13 @@
                       "text": "mới"
                     },
                     {
-                      "text": "xấu tính, ác"
+                      "text": "tốt, ngon"
                     },
                     {
-                      "text": "tốt, ngon"
+                      "text": "xấu tính, ác"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -12231,6 +12261,9 @@
                   "audioTarget": "a mão",
                   "options": [
                     {
+                      "text": "a mão"
+                    },
+                    {
                       "text": "mau"
                     },
                     {
@@ -12238,12 +12271,9 @@
                     },
                     {
                       "text": "a mãe"
-                    },
-                    {
-                      "text": "a mão"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -12253,10 +12283,10 @@
                   "audioTarget": "mau",
                   "options": [
                     {
-                      "text": "mau"
+                      "text": "a mão"
                     },
                     {
-                      "text": "a mão"
+                      "text": "mau"
                     },
                     {
                       "text": "o avião"
@@ -12265,7 +12295,7 @@
                       "text": "caro"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -12278,16 +12308,16 @@
                       "text": "lá"
                     },
                     {
-                      "text": "a lã"
+                      "text": "a maçã"
                     },
                     {
-                      "text": "a maçã"
+                      "text": "a lã"
                     },
                     {
                       "text": "a loja"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -12303,13 +12333,13 @@
                       "text": "já"
                     },
                     {
-                      "text": "lá"
+                      "text": "cá"
                     },
                     {
-                      "text": "cá"
+                      "text": "lá"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -12318,26 +12348,26 @@
                   "translation": "Cái áo khoác này bằng len.",
                   "audioTarget": "Este casaco é de lã.",
                   "options": [
+                    "lã",
                     "lá",
                     "mão",
-                    "mau",
-                    "lã"
+                    "mau"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:ue-l0-e7",
                   "sentence": "___ no Vietnã faz calor.",
-                  "translation": "Ở Việt Nam trời nóng.",
+                  "translation": "Bên Việt Nam trời nóng.",
                   "audioTarget": "Lá no Vietnã faz calor.",
                   "options": [
-                    "Lá",
                     "Lã",
+                    "Lá",
                     "Mão",
                     "Mau"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "fillBlank",
@@ -12347,11 +12377,11 @@
                   "audioTarget": "Lave as mãos, filho.",
                   "options": [
                     "maus",
-                    "mãos",
                     "mães",
+                    "mãos",
                     "lãs"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -12367,13 +12397,13 @@
                       "text": "o minuto"
                     },
                     {
-                      "text": "o mundo"
+                      "text": "o mês"
                     },
                     {
-                      "text": "o mês"
+                      "text": "o mundo"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -12383,6 +12413,9 @@
                   "audioTarget": "mudo",
                   "options": [
                     {
+                      "text": "mudo"
+                    },
+                    {
                       "text": "o mundo"
                     },
                     {
@@ -12390,12 +12423,9 @@
                     },
                     {
                       "text": "mau"
-                    },
-                    {
-                      "text": "mudo"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -12405,10 +12435,10 @@
                   "audioTarget": "sim",
                   "options": [
                     {
-                      "text": "sim"
+                      "text": "si"
                     },
                     {
-                      "text": "si"
+                      "text": "sim"
                     },
                     {
                       "text": "sem"
@@ -12417,7 +12447,7 @@
                       "text": "seis"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -12430,16 +12460,16 @@
                       "text": "a mão"
                     },
                     {
-                      "text": "o pão"
+                      "text": "pouco"
                     },
                     {
-                      "text": "pouco"
+                      "text": "o pão"
                     },
                     {
                       "text": "o pai"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "typeAnswer",
@@ -12548,23 +12578,19 @@
                   "audioTarget": "o carro",
                   "options": [
                     {
-                      "text": "thế giới",
-                      "emoji": "🗺️"
+                      "text": "len"
                     },
                     {
-                      "text": "len",
-                      "emoji": "🧶"
+                      "text": "bàn tay"
                     },
                     {
-                      "text": "xe hơi",
-                      "emoji": "🚗"
+                      "text": "Chủ nhật"
                     },
                     {
-                      "text": "bàn tay",
-                      "emoji": "✋"
+                      "text": "xe hơi"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -12574,6 +12600,9 @@
                   "audioTarget": "caro",
                   "options": [
                     {
+                      "text": "đắt"
+                    },
+                    {
                       "text": "xấu tính, ác"
                     },
                     {
@@ -12581,12 +12610,9 @@
                     },
                     {
                       "text": "kia (giống đực)"
-                    },
-                    {
-                      "text": "đắt"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -12624,13 +12650,13 @@
                       "text": "a carta"
                     },
                     {
-                      "text": "o carro"
+                      "text": "o quarto"
                     },
                     {
-                      "text": "o quarto"
+                      "text": "o carro"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -12640,6 +12666,9 @@
                   "audioTarget": "caro",
                   "options": [
                     {
+                      "text": "caro"
+                    },
+                    {
                       "text": "o carro"
                     },
                     {
@@ -12647,12 +12676,9 @@
                     },
                     {
                       "text": "claro"
-                    },
-                    {
-                      "text": "caro"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "select",
@@ -12662,10 +12688,10 @@
                   "audioTarget": "a filha",
                   "options": [
                     {
-                      "text": "a filha"
+                      "text": "a fila"
                     },
                     {
-                      "text": "a fila"
+                      "text": "a filha"
                     },
                     {
                       "text": "a família"
@@ -12674,7 +12700,7 @@
                       "text": "a folha"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -12687,16 +12713,16 @@
                       "text": "o vidro"
                     },
                     {
-                      "text": "o vinho"
+                      "text": "vinte"
                     },
                     {
-                      "text": "vinte"
+                      "text": "o vinho"
                     },
                     {
                       "text": "a vizinha"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -12729,10 +12755,10 @@
                   "options": [
                     "carro",
                     "cara",
-                    "caro",
-                    "carta"
+                    "carta",
+                    "caro"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -12741,12 +12767,12 @@
                   "translation": "Bà kia là hàng xóm của tôi.",
                   "audioTarget": "Aquela senhora é minha vizinha.",
                   "options": [
+                    "Aquela",
                     "Aquele",
                     "Esse",
-                    "Este",
-                    "Aquela"
+                    "Este"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "wordBank",
@@ -12797,10 +12823,10 @@
                   "audioTarget": "Você tem algum plano para sábado?",
                   "options": [
                     {
-                      "text": "Thứ Bảy bạn có kế hoạch gì không?"
+                      "text": "Bạn có thời gian vào thứ Bảy không?"
                     },
                     {
-                      "text": "Bạn có thời gian vào thứ Bảy không?"
+                      "text": "Thứ Bảy bạn có kế hoạch gì không?"
                     },
                     {
                       "text": "Kế hoạch của bạn là gì?"
@@ -12809,21 +12835,21 @@
                       "text": "Bạn có kế hoạch nào cho Chủ nhật không?"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:ue-l1-e13",
                   "sentence": "Não tenho ___ problema.",
-                  "translation": "Tôi không có vấn đề nào.",
+                  "translation": "Tôi không có vấn đề gì.",
                   "audioTarget": "Não tenho nenhum problema.",
                   "options": [
                     "algum",
-                    "nenhum",
                     "nenhuma",
+                    "nenhum",
                     "todo"
                   ],
-                  "correct": 1
+                  "correct": 2
                 }
               ],
               "flow": [
@@ -12889,19 +12915,19 @@
                   "audioTarget": "sobre",
                   "options": [
                     {
-                      "text": "chống, đấu với"
+                      "text": "giữa"
+                    },
+                    {
+                      "text": "vì, qua, mỗi"
                     },
                     {
                       "text": "về, trên"
                     },
                     {
-                      "text": "từ, kể từ"
-                    },
-                    {
-                      "text": "đến, cho đến"
+                      "text": "chống, đấu với"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "select",
@@ -12911,19 +12937,19 @@
                   "audioTarget": "entre",
                   "options": [
                     {
-                      "text": "về, trên"
-                    },
-                    {
                       "text": "vì, qua, mỗi"
                     },
                     {
-                      "text": "giữa"
+                      "text": "chống, đấu với"
                     },
                     {
-                      "text": "chống, đấu với"
+                      "text": "từ, kể từ"
+                    },
+                    {
+                      "text": "giữa"
                     }
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "match",
@@ -12955,10 +12981,10 @@
                   "audioTarget": "Boa noite!",
                   "options": [
                     {
-                      "text": "Boa noite!"
+                      "text": "Boa tarde!"
                     },
                     {
-                      "text": "Boa tarde!"
+                      "text": "Boa noite!"
                     },
                     {
                       "text": "Bom dia!"
@@ -12967,7 +12993,7 @@
                       "text": "Boa sorte!"
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "select",
@@ -12980,16 +13006,16 @@
                       "text": "a saudade"
                     },
                     {
-                      "text": "a cidade"
+                      "text": "o cinema"
                     },
                     {
-                      "text": "o cinema"
+                      "text": "a cidade"
                     },
                     {
                       "text": "a verdade"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -13000,10 +13026,10 @@
                   "options": [
                     "sobre",
                     "contra",
-                    "entre",
-                    "com"
+                    "com",
+                    "entre"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "fillBlank",
@@ -13012,12 +13038,12 @@
                   "translation": "Brazil đấu với Nhật Bản.",
                   "audioTarget": "O Brasil joga contra o Japão.",
                   "options": [
+                    "contra",
                     "sem",
                     "sobre",
-                    "desde",
-                    "contra"
+                    "desde"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -13123,10 +13149,10 @@
                   "audioTarget": "Moramos no mesmo prédio.",
                   "options": [
                     {
-                      "text": "Chúng tôi sống cùng một tòa nhà."
+                      "text": "Chúng tôi sống ở tòa nhà khác."
                     },
                     {
-                      "text": "Chúng tôi sống ở tòa nhà khác."
+                      "text": "Chúng tôi sống cùng một tòa nhà."
                     },
                     {
                       "text": "Họ sống ở cùng một tòa nhà."
@@ -13135,7 +13161,7 @@
                       "text": "Chúng tôi làm việc ở cùng một tòa nhà."
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "typeAnswer",
@@ -13197,23 +13223,19 @@
                   "audioTarget": "o coração",
                   "options": [
                     {
-                      "text": "thế giới",
-                      "emoji": "🗺️"
+                      "text": "len"
                     },
                     {
-                      "text": "trái tim",
-                      "emoji": "🫀"
+                      "text": "bàn tay"
                     },
                     {
-                      "text": "len",
-                      "emoji": "🧶"
+                      "text": "trái tim"
                     },
                     {
-                      "text": "bàn tay",
-                      "emoji": "✋"
+                      "text": "Chủ nhật"
                     }
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "match",
@@ -13244,12 +13266,12 @@
                   "translation": "Anh ấy là bác sĩ.",
                   "audioTarget": "Ele é médico.",
                   "options": [
+                    "é",
                     "e",
                     "está",
-                    "tem",
-                    "é"
+                    "tem"
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "fillBlank",
@@ -13258,12 +13280,12 @@
                   "translation": "Bạn ở đây à?",
                   "audioTarget": "Você está aqui?",
                   "options": [
-                    "está",
                     "esta",
+                    "está",
                     "é",
                     "este"
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "fillBlank",
@@ -13273,11 +13295,11 @@
                   "audioTarget": "Minha avó tem setenta anos.",
                   "options": [
                     "avô",
-                    "avó",
                     "avós",
+                    "avó",
                     "ave"
                   ],
-                  "correct": 1
+                  "correct": 2
                 },
                 {
                   "type": "fillBlank",
@@ -13288,10 +13310,10 @@
                   "options": [
                     "avó",
                     "avós",
-                    "avô",
-                    "ave"
+                    "ave",
+                    "avô"
                   ],
-                  "correct": 2
+                  "correct": 3
                 },
                 {
                   "type": "select",
@@ -13301,6 +13323,9 @@
                   "audioTarget": "o avô",
                   "options": [
                     {
+                      "text": "o avô"
+                    },
+                    {
                       "text": "a avó"
                     },
                     {
@@ -13308,12 +13333,9 @@
                     },
                     {
                       "text": "a vó"
-                    },
-                    {
-                      "text": "o avô"
                     }
                   ],
-                  "correct": 3
+                  "correct": 0
                 },
                 {
                   "type": "match",
@@ -13390,7 +13412,7 @@
                   "type": "wordBank",
                   "id": "pt-vi:ue-l3-e9",
                   "direction": "nativeToTarget",
-                  "prompt": "Cà phê là cho bạn và cho tôi.",
+                  "prompt": "Cà phê này cho bạn và tôi.",
                   "audioTarget": "O café é para você e para mim.",
                   "tokens": [
                     "é",
@@ -13453,10 +13475,10 @@
                   "audioTarget": "O pai e a mãe estão no Japão.",
                   "options": [
                     {
-                      "text": "Bố và mẹ đang ở Nhật Bản."
+                      "text": "Bố là người Nhật Bản."
                     },
                     {
-                      "text": "Bố là người Nhật Bản."
+                      "text": "Bố và mẹ đang ở Nhật Bản."
                     },
                     {
                       "text": "Bố hay mẹ đang ở Nhật Bản?"
@@ -13465,7 +13487,7 @@
                       "text": "Bố và mẹ đến từ Nhật Bản."
                     }
                   ],
-                  "correct": 0
+                  "correct": 1
                 },
                 {
                   "type": "match",
@@ -13929,23 +13951,23 @@
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:uf-l1-e8",
-                  "sentence": "Você ___ o trem?",
+                  "sentence": "Você está ___ o trem?",
                   "translation": "Bạn có nghe thấy tiếng tàu không?",
-                  "audioTarget": "Você ouve o trem?",
+                  "audioTarget": "Você está ouvindo o trem?",
                   "options": [
-                    "olha",
-                    "come",
-                    "lê",
-                    "ouve"
+                    "olhando",
+                    "comendo",
+                    "lendo",
+                    "ouvindo"
                   ],
                   "correct": 3
                 },
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:uf-l1-e9",
-                  "sentence": "Eu ___ um filme hoje.",
-                  "translation": "Hôm nay tôi xem một bộ phim.",
-                  "audioTarget": "Eu vejo um filme hoje.",
+                  "sentence": "Eu ___ um filme todo sábado.",
+                  "translation": "Thứ Bảy nào tôi cũng xem một bộ phim.",
+                  "audioTarget": "Eu vejo um filme todo sábado.",
                   "options": [
                     "vejo",
                     "ouço",
@@ -15204,7 +15226,7 @@
                   "type": "readingComprehension",
                   "id": "pt-vi:ug-l3-e4",
                   "readingId": "pt.read.ug_curso",
-                  "question": "Khóa học có giờ vào những ngày nào?",
+                  "question": "Lớp học vào những ngày nào?",
                   "options": [
                     {
                       "text": "thứ Hai và thứ Tư"
@@ -15715,7 +15737,7 @@
                   "type": "listeningComprehension",
                   "id": "pt-vi:uh-l1-e5",
                   "clipId": "pt.clip.uh_oferta",
-                  "question": "Một ký chuối giá bao nhiêu?",
+                  "question": "Một cân chuối giá bao nhiêu?",
                   "options": [
                     {
                       "text": "6 real"
@@ -15758,7 +15780,7 @@
                   "type": "listeningComprehension",
                   "id": "pt-vi:uh-l1-e7",
                   "clipId": "pt.clip.uh_oferta",
-                  "question": "Loại quả nào giá sáu real một ký?",
+                  "question": "Loại quả nào giá sáu real một cân?",
                   "options": [
                     {
                       "text": "cam"
@@ -15800,7 +15822,7 @@
                   "type": "fillBlank",
                   "id": "pt-vi:uh-l1-e9",
                   "sentence": "A bolsa está ___.",
-                  "translation": "Cái túi nặng.",
+                  "translation": "Cái túi này nặng.",
                   "audioTarget": "A bolsa está pesada.",
                   "options": [
                     "pesado",
@@ -16398,7 +16420,7 @@
                   "type": "typeAnswer",
                   "id": "pt-vi:uh-l3-e11",
                   "mode": "produceTarget",
-                  "prompt": "Tôi đọc bài đọc ở nhà.",
+                  "prompt": "Tôi đọc bài ở nhà.",
                   "audioTarget": "Eu leio o texto em casa.",
                   "answer": "Eu leio o texto em casa.",
                   "alternatives": [
@@ -16904,20 +16926,20 @@
                   "type": "select",
                   "id": "pt-vi:ui-l1-e0",
                   "mode": "targetToNative",
-                  "prompt": "então",
-                  "audioTarget": "então",
+                  "prompt": "está bem",
+                  "audioTarget": "está bem",
                   "options": [
                     {
-                      "text": "tất nhiên rồi"
-                    },
-                    {
-                      "text": "vậy thì"
+                      "text": "bạn khỏe không"
                     },
                     {
                       "text": "được, đồng ý"
                     },
                     {
-                      "text": "ốm"
+                      "text": "mọi thứ ổn"
+                    },
+                    {
+                      "text": "thỉnh thoảng"
                     }
                   ],
                   "correct": 1
@@ -16926,24 +16948,20 @@
                   "type": "select",
                   "id": "pt-vi:ui-l1-e1",
                   "mode": "targetToNative",
-                  "prompt": "claro que sim",
-                  "audioTarget": "claro que sim",
+                  "prompt": "então",
+                  "audioTarget": "então",
                   "options": [
                     {
-                      "text": "được, đồng ý",
-                      "emoji": "🆗"
+                      "text": "tất nhiên rồi"
                     },
                     {
-                      "text": "còn bạn",
-                      "emoji": "↩️"
+                      "text": "được, đồng ý"
                     },
                     {
-                      "text": "tất nhiên rồi",
-                      "emoji": "💯"
+                      "text": "vậy thì"
                     },
                     {
-                      "text": "bạn khỏe không",
-                      "emoji": "🤝"
+                      "text": "ốm"
                     }
                   ],
                   "correct": 2
@@ -20404,10 +20422,7 @@
                   "alternatives": [
                     "O Brasil é um grande país",
                     "O Brasil é um país muito grande",
-                    "O Brasil é um país enorme",
-                    "O Brasil é grande país",
-                    "O Brasil é país muito grande",
-                    "O Brasil é país enorme"
+                    "O Brasil é um país enorme"
                   ]
                 },
                 {
@@ -21558,7 +21573,7 @@
                       "text": "rau củ"
                     },
                     {
-                      "text": "ki-lô-gam, cân"
+                      "text": "cân, ki-lô-gam"
                     },
                     {
                       "text": "một tá (12)"
@@ -21580,7 +21595,7 @@
                     },
                     {
                       "target": "o quilo",
-                      "native": "ki-lô-gam, cân"
+                      "native": "cân, ki-lô-gam"
                     },
                     {
                       "target": "o legume",
@@ -21741,7 +21756,7 @@
                   "type": "fillBlank",
                   "id": "pt-vi:um-l0-e8",
                   "sentence": "Quero ___ quilo de carne.",
-                  "translation": "Tôi muốn nửa ký thịt.",
+                  "translation": "Tôi muốn nửa cân thịt.",
                   "audioTarget": "Quero meio quilo de carne.",
                   "options": [
                     "meia",
@@ -23024,7 +23039,7 @@
                   "type": "fillBlank",
                   "id": "pt-vi:un-l0-e6",
                   "sentence": "A casa é ___.",
-                  "translation": "Ngôi nhà cũ.",
+                  "translation": "Ngôi nhà này cũ rồi.",
                   "audioTarget": "A casa é velha.",
                   "options": [
                     "velho",
@@ -23176,16 +23191,16 @@
                   "audioTarget": "O cachorro está magro.",
                   "options": [
                     {
-                      "text": "Con chó béo."
+                      "text": "Con chó này béo."
                     },
                     {
-                      "text": "Con mèo gầy."
+                      "text": "Con mèo này gầy."
                     },
                     {
-                      "text": "Con chó già."
+                      "text": "Con chó này già."
                     },
                     {
-                      "text": "Con chó gầy."
+                      "text": "Con chó này gầy."
                     }
                   ],
                   "correct": 3
@@ -24110,7 +24125,7 @@
                   "type": "fillBlank",
                   "id": "pt-vi:un-l3-e4",
                   "sentence": "O chão está ___.",
-                  "translation": "Sàn nhà bẩn.",
+                  "translation": "Sàn nhà đang bẩn.",
                   "audioTarget": "O chão está sujo.",
                   "options": [
                     "sujo",
@@ -24498,7 +24513,7 @@
                   "type": "typeAnswer",
                   "id": "pt-vi:uo-l0-e5",
                   "mode": "produceTarget",
-                  "prompt": "Họ của tôi là Nguyen.",
+                  "prompt": "Họ của tôi là Nguyễn.",
                   "audioTarget": "Meu sobrenome é Nguyen.",
                   "answer": "Meu sobrenome é Nguyen.",
                   "alternatives": [
@@ -24632,7 +24647,7 @@
                   "type": "fillBlank",
                   "id": "pt-vi:uo-l0-e11",
                   "sentence": "A resposta está ___.",
-                  "translation": "Câu trả lời đúng.",
+                  "translation": "Câu trả lời này đúng.",
                   "audioTarget": "A resposta está certa.",
                   "options": [
                     "certo",
@@ -25604,12 +25619,39 @@
                   "type": "typeAnswer",
                   "id": "pt-vi:uo-l3-e9",
                   "mode": "produceTarget",
-                  "prompt": "Quyển sách thú vị.",
-                  "audioTarget": "O livro é interessante.",
-                  "answer": "O livro é interessante.",
+                  "prompt": "Quyển sách này thú vị lắm.",
+                  "audioTarget": "Este livro é muito interessante.",
+                  "answer": "Este livro é muito interessante.",
                   "alternatives": [
-                    "Este livro é interessante.",
-                    "Esse livro é interessante"
+                    "O livro é muito interessante",
+                    "O livro é bem interessante",
+                    "O livro é interessante",
+                    "O livro é muito legal",
+                    "O livro é interessantíssimo",
+                    "O livro está muito interessante",
+                    "O livro está bem interessante",
+                    "O livro está interessante",
+                    "O livro está muito legal",
+                    "O livro está interessantíssimo",
+                    "Este livro é bem interessante",
+                    "Este livro é interessante",
+                    "Este livro é muito legal",
+                    "Este livro é interessantíssimo",
+                    "Este livro está muito interessante",
+                    "Este livro está bem interessante",
+                    "Este livro está interessante",
+                    "Este livro está muito legal",
+                    "Este livro está interessantíssimo",
+                    "Esse livro é muito interessante",
+                    "Esse livro é bem interessante",
+                    "Esse livro é interessante",
+                    "Esse livro é muito legal",
+                    "Esse livro é interessantíssimo",
+                    "Esse livro está muito interessante",
+                    "Esse livro está bem interessante",
+                    "Esse livro está interessante",
+                    "Esse livro está muito legal",
+                    "Esse livro está interessantíssimo"
                   ]
                 },
                 {
@@ -25784,16 +25826,16 @@
                   "audioTarget": "Esta rua é perigosa à noite.",
                   "options": [
                     {
-                      "text": "Con đường này nguy hiểm vào buổi sáng."
+                      "text": "Phố này buổi sáng nguy hiểm."
                     },
                     {
                       "text": "Phố này ban đêm nguy hiểm."
                     },
                     {
-                      "text": "Con đường này an toàn vào ban đêm."
+                      "text": "Phố này ban đêm an toàn."
                     },
                     {
-                      "text": "Con đường này tối vào ban đêm."
+                      "text": "Phố này ban đêm tối lắm."
                     }
                   ],
                   "correct": 1
@@ -26696,7 +26738,7 @@
                   "id": "pt-vi:up-l2-e4",
                   "writingTaskId": "pt.write.p_like",
                   "writingMode": "guided",
-                  "instruction": "Hãy viết hai câu: bạn thích bóng đá, nhưng không thích chạy.",
+                  "instruction": "Hãy viết một hoặc hai câu: bạn thích bóng đá, nhưng không thích chạy.",
                   "rubric": {
                     "requiredSlots": [
                       {
@@ -26872,7 +26914,7 @@
                   "type": "wordBank",
                   "id": "pt-vi:up-l2-e11",
                   "direction": "nativeToTarget",
-                  "prompt": "Món đậu ngon.",
+                  "prompt": "Món đậu này ngon.",
                   "audioTarget": "O feijão está gostoso.",
                   "tokens": [
                     "O",
@@ -27049,7 +27091,7 @@
                     },
                     {
                       "target": "lhe",
-                      "native": "cho ông, cho bà, cho anh ấy"
+                      "native": "cho ông, cho bà (lịch sự), cho anh ấy"
                     },
                     {
                       "target": "dentro",
@@ -27242,9 +27284,9 @@
                 {
                   "type": "fillBlank",
                   "id": "pt-vi:up-l3-e10",
-                  "sentence": "Eu ___ dou o endereço.",
-                  "translation": "Tôi cho ông ấy địa chỉ.",
-                  "audioTarget": "Eu lhe dou o endereço.",
+                  "sentence": "Eu ___ envio o endereço hoje, senhor.",
+                  "translation": "Hôm nay tôi gửi địa chỉ cho ông ạ.",
+                  "audioTarget": "Eu lhe envio o endereço hoje, senhor.",
                   "options": [
                     "ele",
                     "seu",
@@ -30455,17 +30497,98 @@
                   "type": "typeAnswer",
                   "id": "pt-vi:ur-l3-e9",
                   "mode": "produceTarget",
-                  "prompt": "Cơ thể tôi mệt mỏi.",
-                  "audioTarget": "Meu corpo está cansado.",
-                  "answer": "Meu corpo está cansado.",
+                  "prompt": "Tôi bị đau nhức người.",
+                  "audioTarget": "Estou com dor no corpo.",
+                  "answer": "Estou com dor no corpo.",
                   "alternatives": [
-                    "Estou com o corpo cansado.",
-                    "O meu corpo está cansado",
-                    "Eu estou com o corpo cansado",
-                    "Meu corpo tá cansado",
-                    "Tô com o corpo cansado",
-                    "O meu corpo tá cansado",
-                    "Eu tô com o corpo cansado"
+                    "Eu estou com dor no corpo",
+                    "Eu estou com dores no corpo",
+                    "Eu tenho dor no corpo",
+                    "Eu tenho dores no corpo",
+                    "Eu sinto dor no corpo",
+                    "Eu sinto dores no corpo",
+                    "Eu estou sentindo dor no corpo",
+                    "Eu estou sentindo dores no corpo",
+                    "estou com dores no corpo",
+                    "tenho dor no corpo",
+                    "tenho dores no corpo",
+                    "sinto dor no corpo",
+                    "sinto dores no corpo",
+                    "estou sentindo dor no corpo",
+                    "estou sentindo dores no corpo",
+                    "Eu estou com o corpo doendo",
+                    "Eu estou com o corpo dolorido",
+                    "Eu estou com meu corpo doendo",
+                    "Eu estou com meu corpo dolorido",
+                    "Eu estou com corpo doendo",
+                    "Eu estou com corpo dolorido",
+                    "Eu tenho o corpo doendo",
+                    "Eu tenho o corpo dolorido",
+                    "Eu tenho meu corpo doendo",
+                    "Eu tenho meu corpo dolorido",
+                    "Eu tenho corpo doendo",
+                    "Eu tenho corpo dolorido",
+                    "estou com o corpo doendo",
+                    "estou com o corpo dolorido",
+                    "estou com meu corpo doendo",
+                    "estou com meu corpo dolorido",
+                    "estou com corpo doendo",
+                    "estou com corpo dolorido",
+                    "tenho o corpo doendo",
+                    "tenho o corpo dolorido",
+                    "tenho meu corpo doendo",
+                    "tenho meu corpo dolorido",
+                    "tenho corpo doendo",
+                    "tenho corpo dolorido",
+                    "O meu corpo dói",
+                    "O meu corpo está doendo",
+                    "O meu corpo está dolorido",
+                    "O meu corpo tá doendo",
+                    "meu corpo dói",
+                    "meu corpo está doendo",
+                    "meu corpo está dolorido",
+                    "meu corpo tá doendo",
+                    "Estou com dor no corpo todo",
+                    "Tenho dor no corpo todo",
+                    "Estou todo dolorido",
+                    "Estou toda dolorida",
+                    "Eu estou com dor no corpo todo",
+                    "Eu tenho dor no corpo todo",
+                    "Eu estou todo dolorido",
+                    "Eu estou toda dolorida",
+                    "Tô com dor no corpo",
+                    "Tô com dor no corpo todo",
+                    "Tô todo dolorido",
+                    "Tô toda dolorida",
+                    "Eu tô com dor no corpo",
+                    "Eu tô com dores no corpo",
+                    "No corpo eu tenho dores",
+                    "Eu tô com o corpo doendo",
+                    "Eu tô com o corpo dolorido",
+                    "Eu tô com meu corpo doendo",
+                    "Eu tô com meu corpo dolorido",
+                    "O meu corpo tá dolorido",
+                    "Eu tô com dor no corpo todo",
+                    "Eu tô todo dolorido",
+                    "Eu tô toda dolorida",
+                    "No corpo eu estou com dores",
+                    "No corpo tenho dores",
+                    "Tô com o corpo doendo",
+                    "Tô com o corpo dolorido",
+                    "Eu estou com o meu corpo doendo",
+                    "Eu estou com o meu corpo dolorido",
+                    "O meu corpo está a doer",
+                    "Meu corpo tá dolorido",
+                    "Tô com dores no corpo",
+                    "Tô com meu corpo doendo",
+                    "Tô com meu corpo dolorido",
+                    "No corpo estou com dores",
+                    "Estou com o meu corpo doendo",
+                    "Estou com o meu corpo dolorido",
+                    "Meu corpo está a doer",
+                    "No corpo eu tô com dores",
+                    "Eu tô com o meu corpo doendo",
+                    "Eu tô com o meu corpo dolorido"
                   ]
                 },
                 {
@@ -31847,7 +31970,7 @@
                   "type": "fillBlank",
                   "id": "pt-vi:ut-l1-e4",
                   "sentence": "Um suco de ___, por favor.",
-                  "translation": "Cho một ly nước chanh ép.",
+                  "translation": "Cho tôi một ly nước chanh ạ.",
                   "audioTarget": "Um suco de limão, por favor.",
                   "options": [
                     "sal",
@@ -32627,7 +32750,7 @@
                   "type": "wordBank",
                   "id": "pt-vi:ut-l3-e10",
                   "direction": "nativeToTarget",
-                  "prompt": "Tôi muốn một ký cà chua.",
+                  "prompt": "Tôi muốn một cân cà chua.",
                   "audioTarget": "Quero um quilo de tomate.",
                   "tokens": [
                     "de",

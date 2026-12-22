@@ -29,7 +29,7 @@ TASKS = [
     writing("p_ask", "simple_description", SENT, ("Hãy viết câu hỏi: hiệu thuốc ở đâu?", "Write the question: where is the pharmacy?"),
             [slot("ask", "hỏi hiệu thuốc ở đâu", "ask where the pharmacy is", forms("onde", "fica|é|está|tem|há|encontro|eu encontro|posso encontrar|que fica|é que fica", "a farmácia|uma farmácia|aqui uma farmácia|aqui a farmácia|a farmácia mais próxima") + forms("a farmácia|uma farmácia", "fica onde|é onde") + ["tem uma farmácia aqui", "tem uma farmácia por aqui", "tem uma farmácia perto", "tem farmácia", "tem alguma farmácia", "há uma farmácia", "há alguma farmácia", "cadê a farmácia", "onde a farmácia fica", "onde a farmácia é", "onde a farmácia está"])],
             "Onde fica a farmácia?", (), (3, 20)),
-    writing("p_like", "simple_description", SENT, ("Hãy viết hai câu: bạn thích bóng đá, nhưng không thích chạy.", "Write two sentences: you like football but you do not like running."),
+    writing("p_like", "simple_description", SENT, ("Hãy viết một hoặc hai câu: bạn thích bóng đá, nhưng không thích chạy.", "Write one or two sentences: you like football but you do not like running."),
             [slot("like", "bạn thích bóng đá", "you like football", forms("gosto|gosto muito|gosto bastante", "de futebol|do futebol|de jogar futebol|de ver futebol") + forms("adoro|amo", "futebol|o futebol|jogar futebol|ver futebol")),
              slot("dislike", "bạn không thích chạy", "you do not like running", forms("não|nunca", "gosto|gosto muito", "de correr|da corrida|de corrida") + ["odeio correr", "detesto correr", "mas não de correr", "de correr não"])],
             "Eu gosto de futebol, mas não gosto de correr.", (), (6, 35)),

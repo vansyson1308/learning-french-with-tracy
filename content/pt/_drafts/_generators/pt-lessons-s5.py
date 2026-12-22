@@ -8,10 +8,10 @@ from pt_lesson_lib import finish, lesson  # noqa: E402
 lesson("uo-l0", "idade sobrenome celular certo errado igual diferente", """
 w Meu nome é Lan. | Tên tôi là Lan. | sou chama
 WR o_name
-y Meu sobrenome é Nguyen. | Họ của tôi là Nguyen. | Meu apelido é Nguyen.
+y Meu sobrenome é Nguyen. | Họ của tôi là Nguyễn. | Meu apelido é Nguyen.
 f Qual é a [idade] dela? | Cô ấy bao nhiêu tuổi? | nome, sobrenome, ano
 WR o_age
-f A resposta está [certa]. | Câu trả lời đúng. | certo, errada, igual
+f A resposta está [certa]. | Câu trả lời này đúng. | certo, errada, igual
 y Eu tenho trinta e um anos. | Tôi ba mươi mốt tuổi. | Tenho 31 anos.; Eu tenho 31 anos.
 """)
 lesson("uo-l1", "endereco aluguel chuveiro fogao toalha sabonete luz lixo importante", """
@@ -35,10 +35,10 @@ WR o_all
 f O que [aconteceu]? | Chuyện gì đã xảy ra? | acontecem, aconteci, acontecer
 f O Rio é [tão] bonito! | Rio đẹp quá! | mal, só, também
 w Tem muita gente na praia. | Trên bãi biển có nhiều người. | muito nas
-y O livro é interessante. | Quyển sách thú vị. | Este livro é interessante.
+y Este livro é muito interessante. | Quyển sách này thú vị lắm. | (O/Este/Esse) livro (é/está) (muito interessante/bem interessante/interessante/muito legal/interessantíssimo)
 y A prova é muito fácil. | Bài kiểm tra dễ lắm. | (A/Esta/Essa) prova (é/está/foi/estava) (muito fácil/bem fácil/fácil/fácil demais/bastante fácil); (O/Este/Esse) (teste/exame) (é/está/foi/estava) (muito fácil/bem fácil/fácil)
 n tao: bastante dificil facil
-x @perigoso | Con đường này nguy hiểm vào buổi sáng.; Con đường này an toàn vào ban đêm.; Con đường này tối vào ban đêm.
+x @perigoso | Phố này buổi sáng nguy hiểm.; Phố này ban đêm an toàn.; Phố này ban đêm tối lắm.
 """)
 # ---- unit p: simple sentences
 lesson("up-l0", "e mal depressa devagar assim quando como receber guardar", """
@@ -64,7 +64,7 @@ WR p_like
 f Eu [também] gosto de música. | Tôi cũng thích âm nhạc. | mais, menos, demais
 f A sopa está [salgada]. | Súp bị mặn. | salgado, doce, fresca
 f Quero [mais] arroz. | Tôi muốn thêm cơm. | mas, menos, demais
-w O feijão está gostoso. | Món đậu ngon. | gostosa são
+w O feijão está gostoso. | Món đậu này ngon. | gostosa são
 y O jantar está ótimo! | Bữa tối tuyệt vời! | O jantar (está/é/foi/estava) (ótimo/excelente/maravilhoso/uma delícia/delicioso/muito bom)!; Que jantar (ótimo/maravilhoso/excelente/delicioso)!
 y Você trabalha demais! | Bạn làm việc quá nhiều! | Você está trabalhando demais!; Você trabalha muito!
 """)
@@ -75,7 +75,7 @@ f O elevador não [funciona] hoje. | Hôm nay thang máy không chạy. | funcio
 w Vamos juntos à festa? | Chúng mình cùng đi dự tiệc nhé? | junto na | Vamos à festa juntos?
 s Bạn bận, không nói chuyện được. | Desculpe, estou ocupado. | Desculpe, estou pronto.; Desculpe, estou livre.; Desculpe, estou feliz.
 y A chave está dentro da bolsa. | Chìa khóa ở trong túi xách. | A chave está na bolsa.; A chave está na bolsa.; As chaves estão na bolsa.; As chaves estão dentro da bolsa.
-f Eu [lhe] dou o endereço. | Tôi cho ông ấy địa chỉ. | ele, seu, o
+f Eu [lhe] envio o endereço hoje, senhor. | Hôm nay tôi gửi địa chỉ cho ông ạ. | ele, seu, o
 """)
 # ---- unit q: messages
 lesson("uq-l0", "ligar enviar convidar presente parque praia igreja", """
@@ -142,7 +142,7 @@ WR r_clinic
 f A loja [aceita] cartão. | Cửa hàng nhận thẻ. | aceito, assina, paga
 f Ela tem [olhos] castanhos. | Cô ấy có đôi mắt nâu. | cabelo, rosto, olho
 w Meu avô lê o jornal. | Ông tôi đọc báo. | leio uma
-y Meu corpo está cansado. | Cơ thể tôi mệt mỏi. | Estou com o corpo cansado.
+y Estou com dor no corpo. | Tôi bị đau nhức người. | (Eu/) (estou com/tenho/sinto/estou sentindo) (dor/dores) no corpo; (Eu/) (estou com/tenho) (o/meu/) corpo (doendo/dolorido); (O/) meu corpo (dói/está doendo/está dolorido/tá doendo); Estou com dor no corpo todo; Tenho dor no corpo todo; Estou todo dolorido; Estou toda dolorida
 y Seu cabelo está bonito. | Tóc bạn đẹp. | O seu cabelo é bonito.
 s Bạn gọi người phục vụ trong nhà hàng. | Garçom, por favor! | Vendedor, por favor!; Cliente, por favor!; Jornal, por favor!
 """)

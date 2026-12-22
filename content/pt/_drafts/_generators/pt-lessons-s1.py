@@ -6,7 +6,7 @@ from pt_lesson_lib import finish, lesson  # noqa: E402
 
 # ---- unit 1: first words
 lesson("u0-l0", "homem mulher menino menina eu", """
-f Eu sou a [menina]. | Tôi là cô bé. | mulher, homem, menino
+f Eu e a [menina]. | Tôi và cô bé. | mulher, homem, menino
 w O homem e a mulher. | Người đàn ông và người phụ nữ. | um menina
 y o menino | cậu bé (kèm mạo từ) | um menino; (o/um) garoto
 h a mulher | o homem; o menino; a menina
@@ -19,7 +19,7 @@ f A menina [bebe] água. | Cô bé uống nước. | come, é, tem
 f O menino [come] uma maçã. | Cậu bé ăn một quả táo. | bebe, está, fala
 w A mulher come pão. | Người phụ nữ ăn bánh mì. | bebe água
 y O homem bebe leite. | Người đàn ông uống sữa.
-x @maca | Quả táo ngon.; Bánh mì màu đỏ.; Cô bé ăn táo.
+x @maca | Quả táo này ngon.; Bánh mì màu đỏ.; Cô bé ăn táo.
 """)
 lesson("u0-l2", "voce rapaz moca crianca bebe vizinha", """
 f [Você] come pão? | Bạn có ăn bánh mì không? | Eu, O menino, A maçã
@@ -34,7 +34,7 @@ lesson("u0-l3", "senhor senhora ingles grupo nacionalidade", """
 x @senhora | Bà có nói tiếng Việt không ạ?; Ông có nói tiếng Anh không ạ?; Bà có uống nước không ạ?
 f A senhora fala [inglês]? | Bà có nói tiếng Anh không ạ? | leite, grupo, maçã
 w Eu falo inglês. | Tôi nói tiếng Anh. | bebo fala
-f Nosso [grupo] tem um menino. | Nhóm chúng tôi có một cậu bé. | água, pão, inglês
+f Nosso [grupo] fala inglês. | Nhóm chúng tôi nói tiếng Anh. | água, pão, menino
 s Bạn hỏi quốc tịch của một người. | Qual é a sua nacionalidade? | Qual é a sua maçã?; Você bebe água?; O senhor come pão?
 y A criança come uma maçã. | Đứa trẻ ăn một quả táo.
 m crianca bebe rapaz moca vizinha
@@ -52,9 +52,9 @@ lesson("u1-l1", "obrigado obrigada de-nada por-favor sim nao", """
 c politeness
 s Bạn là nữ. Bạn cảm ơn người bán hàng. | Obrigada! | Obrigado!; Por favor!; Sim!
 s Người ta cảm ơn bạn. Bạn đáp lại. | De nada. | Por favor.; Desculpe.; Bom dia.
-f Uma água, por [favor]. | Cho tôi một chai nước ạ. | nada, noite, sim
+f Um pão, por [favor]. | Cho tôi một cái bánh mì ạ. | nada, noite, sim
 w Não, obrigado. | Không, cảm ơn. (nam nói) | sim obrigada
-w Sim, por favor. | Vâng, làm ơn. | não nada | Por favor, sim
+w Sim, por favor. | Vâng, cho tôi xin ạ. | não nada | Por favor, sim
 y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor.; Uma água, por favor.; Eu quero água, por favor.; Um pouco de água, por favor.
 f Eu [não] falo inglês. | Tôi không nói tiếng Anh. | sim, de, oi
 """)
@@ -168,7 +168,7 @@ a trem cidade caminho
 lesson("u4-l1", "aviao aeroporto voo passagem passaporte mala viagem atraso", """
 s Bạn muốn biết giá vé máy bay. | Quanto custa a passagem? | Onde fica a passagem?; Quanto custa a mala?; Onde fica o aeroporto?
 f O [avião] sai às nove. | Máy bay cất cánh lúc chín giờ. | passaporte, atraso, sinal
-f A [mala] está pesada. | Va li nặng. | rua, passagem, cidade
+f A [mala] está pesada. | Cái va li này nặng. | rua, passagem, cidade
 w O aeroporto fica longe. | Sân bay ở xa. | voo na
 x @atraso | Tàu chạy lúc mười giờ.; Tàu đến sớm mười phút.; Chuyến bay chậm mười phút.
 y Eu tenho um passaporte. | Tôi có một quyển hộ chiếu. | Eu tenho passaporte.
