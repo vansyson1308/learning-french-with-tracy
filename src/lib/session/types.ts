@@ -69,6 +69,8 @@ export type ExerciseStep = {
   trial?: { id: TrialId; word: EligibleWord };
   /** A track above its course's level: words the course has not taught, to tap for their meaning (QC 2026-11-01 §2.5). */
   glossary?: { surface: string; gloss: string }[];
+  /** P5k: show the glossary only once the item is answered. */
+  glossaryAfterAnswer?: true;
   /** Exam message parts (QC 2026-10-29 §1.5): score the first answer in points with this rubric spec. */
   writingPoints?: WritingPointsSpec;
   rule?: RuleStep;

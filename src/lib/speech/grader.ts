@@ -146,6 +146,26 @@ function framedMatch(heard: string, variant: { normalized: string }, frame: Fram
   return false;
 }
 
+/** Whether the whole answer is a yes and a refusal ("Yes, but I can't come, sorry"), LanguageRules.agreement. */
+function yesThenRefusal(transcript: string, rules: LanguageRules): boolean {
+  const agreement = rules.agreement;
+  if (agreement === undefined) return false;
+  const text = compact(normalizeSpoken(transcript, rules));
+  const forms = (list: readonly string[]) => list.map((f) => compact(authored(rules)(f))).filter((f) => f.length > 0);
+  const words = forms(agreement.words), but = forms(agreement.but), around = forms(agreement.around), days = forms(agreement.days), refusals = forms(agreement.refusals), excuses = forms(agreement.excuses);
+  // What was said up to a place: 1 = a yes, 2 = a "but", 4 = the refusal.
+  const seen = new Set<string>();
+  const walk = (at: number, said: number): boolean => {
+    if (at === text.length) return (said & 5) === 5;
+    if (seen.has(`${at} ${said}`)) return false;
+    seen.add(`${at} ${said}`);
+    const go = (list: readonly string[], then: number) => list.some((f) => text.startsWith(f, at) && walk(at + f.length, said | then));
+    if (go(words, 1) || go(around, 0)) return true;
+    return (said & 1) === 1 && (go(but, 2) || go(refusals, 4) || ((said & 2) === 2 && (go(days, 0) || go(excuses, 4))));
+  };
+  return walk(0, 0);
+}
+
 /**
  * Every slot realized as a contiguous token run (or, P4b, a run of the reading) that is not inside a negated span
  * (QC 2026-11-05 §1.2, languages/negation.ts): 不是 does not realize 是, "I don't like" does not realize "like".
@@ -171,9 +191,11 @@ function conceptsSatisfied(
     const holds = negationAwareMatcher(rules, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules));
     if (refused.some((form) => holds(tokens(authored(rules)(form))))) return false;
   }
+  const hollow = !negationRequired && yesThenRefusal(transcript, rules) ? new Set(rules.agreement!.words.map((w) => authored(rules)(w))) : null;
   return slots.every((slot) =>
     slot.some((form) => {
       const normalized = authored(rules)(form);
+      if (hollow?.has(normalized)) return false;
       if (matchTokens(tokens(normalized))) return true;
       const reading = matchReading === null ? null : readingOf(normalized, rules);
       return reading !== null && matchReading!(tokens(reading));

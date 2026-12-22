@@ -271,6 +271,7 @@
         "speaking": true,
         "writing": true,
         "conversation": true,
+        "exam": true,
         "stories": true
       },
       "artifacts": {
@@ -290,6 +291,7 @@
         "speech": "src/content/speech/fr-speech-items.json",
         "writing": "src/content/writing/fr-writing.json",
         "scenarios": "src/content/interaction/fr-scenarios.json",
+        "examTracks": "src/content/exam/fr-exam-tracks.json",
         "dailyWords": "src/content/lexicon/fr-daily.json",
         "grammar": "src/content/grammar/fr.json",
         "stories": "src/content/stories/fr-stories.json",
@@ -322,6 +324,7 @@
         "speaking": true,
         "writing": true,
         "conversation": true,
+        "exam": true,
         "stories": true
       },
       "artifacts": {
@@ -341,6 +344,7 @@
         "speech": "src/content/speech/fr-vi-speech-items.json",
         "writing": "src/content/writing/fr-vi-writing.json",
         "scenarios": "src/content/interaction/fr-vi-scenarios.json",
+        "examTracks": "src/content/exam/fr-vi-exam-tracks.json",
         "dailyWords": "src/content/lexicon/fr-daily.json",
         "bridge": "src/content/bridge/fr.json",
         "grammar": "src/content/grammar/fr-vi.json",
@@ -595,7 +599,8 @@
         "writing": true,
         "conversation": true,
         "exam": true,
-        "stories": true
+        "stories": true,
+        "ear": true
       },
       "artifacts": {
         "ids": "src/content/ids/ko.json",
@@ -619,7 +624,9 @@
         "bridge": "src/content/bridge/ko.json",
         "grammar": "src/content/grammar/ko.json",
         "stories": "src/content/stories/ko-stories.json",
-        "storyAssets": "src/content/stories/ko-story-assets.ts"
+        "storyAssets": "src/content/stories/ko-story-assets.ts",
+        "ear": "src/content/ear/ko-ear.json",
+        "earAssets": "src/content/ear/ko-ear-assets.ts"
       },
       "beta": true,
       "deviceVoiceScoredListening": true

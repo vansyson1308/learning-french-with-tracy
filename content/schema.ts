@@ -2518,6 +2518,8 @@ export const examTrackSchema = (lang: string) =>
      * own design and the description says so. Absent on tracks modelled on a full sample.
      */
     formatFidelity: z.enum(["full", "partial"]).optional(),
+    /** P5k: item glossaries appear only once the item is answered (DELF: no dictionary); absent = from the start. */
+    glossaryAfterAnswer: z.literal(true).optional(),
     title: nativeText(),
     /** One or two sentences for the Practice card, in place of the usual line: what a learner must know before opening the track. */
     cardNote: nativeText().optional(),

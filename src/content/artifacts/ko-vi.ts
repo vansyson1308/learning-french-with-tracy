@@ -21,6 +21,8 @@ import bridge from "../bridge/ko.json";
 import grammar from "../grammar/ko.json";
 import stories from "../stories/ko-stories.json";
 import { STORY_SENTENCE_ASSETS as storyAssets } from "../stories/ko-story-assets";
+import ear from "../ear/ko-ear.json";
+import { EAR_CLIP_ASSETS as earAssets } from "../ear/ko-ear-assets";
 import type { CourseArtifacts } from "../../lib/content-registry";
 
-export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, grammar, stories, storyAssets };
+export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, bridge, grammar, stories, storyAssets, ear, earAssets };

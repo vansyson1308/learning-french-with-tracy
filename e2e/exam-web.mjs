@@ -4,7 +4,9 @@
  * no speech recognizer and no bundled Spanish clips yet, so the walk
  * covers what must work offline: onboarding offers es-vi (not the
  * standalone es-en), the exam overview, an untimed writing practice that
- * records a result, and a timed mock section with a visible clock.
+ * records a result, and a timed mock section with a visible clock. P5k adds
+ * the DELF A1 track of fr-vi: writing with its model answers, meanings after
+ * the answer, and the start of the mock.
  *
  *   EXPO_PUBLIC_UI_LANG=vi bunx expo export --platform web --output-dir dist-vi --clear
  *   UI_LANG=vi node e2e/exam-web.mjs dist-vi
@@ -135,6 +137,80 @@ try {
   check("mock: the clock counts down", clock2 !== clock1);
   const options = await byId("option-card").count();
   check("mock: a reading item offers three options", options === 3, `${options}`);
+
+  // 6. P5k: the DELF A1 track of fr-vi, in a fresh profile.
+  const delf = JSON.parse(readFileSync("src/content/exam/fr-vi-exam-tracks.json", "utf8")).tracks[0];
+  const context = await browser.newContext();
+  const fr = await context.newPage();
+  fr.setDefaultTimeout(20000);
+  fr.on("pageerror", (e) => {
+    if (!/Minified React error #418/.test(String(e))) pageErrors.push(`fr-vi: ${e}`);
+  });
+  const frId = (id) => fr.getByTestId(id);
+  await fr.goto(BASE, { waitUntil: "networkidle" });
+  await frId("onboarding-course-fr-vi").click();
+  await frId("onboarding-start").click();
+  await fr.locator('[data-testid^="learn-section-"]').first().waitFor();
+  await fr.goto(`${BASE}/practice`, { waitUntil: "networkidle" });
+  await frId(`practice-exam-${delf.id}`).waitFor();
+  await frId("practice-open-exam").click();
+  await frId("exam-overview").waitFor();
+  check("fr-vi: the DELF A1 overview shows the estimate disclaimer", (await frId("exam-overview").innerText()).includes(delf.readiness.disclaimer.slice(0, 40)));
+
+  // The model answers of the four writing tasks earn the full 25 points.
+  const writing = delf.items.filter((i) => i.sectionId === "writing").map((i) => i.exercise);
+  const forms = writing.filter((e) => e.type === "simpleForm");
+  const messages = writing.filter((e) => e.type === "guidedWriting");
+  await frId("exam-practice-writing").click();
+  for (let step = 0; step < writing.length; step++) {
+    await frId("session-check").waitFor();
+    if ((await fr.locator('[data-testid^="form-field-"]').count()) > 0) {
+      const own = [];
+      for (const f of forms) {
+        const shown = await Promise.all(f.fields.map((x) => frId(`form-field-${x.id}`).count()));
+        if (shown.every((n) => n === 1)) own.push(f);
+      }
+      const values = own[0].modelAnswers[0].split(" | ");
+      for (const [i, field] of own[0].fields.entries()) await frId(`form-field-${field.id}`).fill(values[i]);
+    } else {
+      const text = await fr.locator("body").innerText();
+      const task = messages.find((m) => text.includes(m.modelAnswers[0].split(" ")[1])) ?? messages[0];
+      await frId("writing-input").first().fill(task.modelAnswers[0]);
+    }
+    await frId("session-check").click();
+    await frId("session-continue").click();
+  }
+  await frId("exam-results").waitFor();
+  const delfWriting = (await frId("exam-section-score-writing").innerText()).trim();
+  check("fr-vi: the model answers of the writing part earn 25/25", /25\s*\/\s*25/.test(delfWriting), delfWriting.replace(/\s+/g, " "));
+  await frId("exam-results-done").click();
+
+  // Reading practice: the meaning of words beyond the course appears only after the answer.
+  await fr.goto(`${BASE}/exam/${delf.id}`, { waitUntil: "networkidle" });
+  await frId("exam-practice-reading").click();
+  await frId("session-check").waitFor();
+  const before = await frId("word-gloss").count();
+  await frId("option-card").first().click();
+  await frId("session-check").click();
+  await frId("session-continue").waitFor();
+  const after = await frId("word-gloss").count();
+  check("fr-vi: the word meanings appear only after the answer", before === 0 && after === 1, `${before} → ${after}`);
+
+  // The mock starts with listening. Whether it plays depends on the recordings and the browser; the clock does not.
+  await fr.goto(`${BASE}/exam/${delf.id}`, { waitUntil: "networkidle" });
+  await frId("exam-start-mock").click();
+  await frId("exam-mock-intro-listening").waitFor();
+  await frId("exam-mock-start-section").click();
+  await frId("session-countdown").or(frId("exam-listening-no-voice")).first().waitFor();
+  if ((await frId("session-countdown").count()) > 0) {
+    const clock = (await frId("session-countdown").innerText()).trim();
+    check("fr-vi: the mock's listening clock starts at 20 minutes", clock.startsWith("20:") || clock.startsWith("19:"), clock);
+  } else {
+    await frId("exam-listening-skip").click();
+    await frId("exam-mock-intro-reading").waitFor();
+    check("fr-vi: the mock goes on to reading when no recording can play", true);
+  }
+  await context.close();
 
   check("no uncaught page errors during the flow", pageErrors.length === 0, pageErrors.slice(0, 2).join(" | "));
   check("walk ran in the Vietnamese UI", UI_LANG === "vi", UI_LANG);

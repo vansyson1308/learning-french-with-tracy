@@ -198,7 +198,7 @@ test("sentences read by people: letters on the buttons, a place to listen at, an
   const compared: string[] = [];
   for (let i = 0; i < 4; i++) {
     const asked = heard();
-    expect(screen.getByText("Ở chỗ đánh dấu, bạn nghe âm nào?")).toBeTruthy();
+    expect(screen.getByText("Nghe âm tiết ở chỗ đánh dấu: đó là âm nào?")).toBeTruthy();
     expect(screen.getByTestId("ear-place")).toHaveTextContent(/^Chú ý phần (đầu|giữa|cuối) câu\.$/);
     expect([labelOf(0), labelOf(1)].map((l) => l.replace(/^.*: /, "")).sort()).toEqual(["PLAIN, âm thường", "TENSE, âm căng"]);
     expect(screen.queryByText(new RegExp(asked.word))).toBeNull();

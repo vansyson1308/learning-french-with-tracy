@@ -92,6 +92,8 @@ export type CompiledExamTrack = {
   name: string;
   level: string;
   formatFidelity?: "full" | "partial";
+  /** P5k: glossaries appear only once the item is answered. */
+  glossaryAfterAnswer?: true;
   title: string;
   /** Shown on the Practice card in place of the usual line. */
   cardNote?: string;
@@ -182,7 +184,7 @@ export function buildExamSectionSession(args: {
     ...(section?.tasks.find((t) => t.id === item.taskId)?.pointsPerTurn === true ? { pointsPerTurn: true as const } : {}),
     // The exam player enforces the part's play count in mock and practice alike.
     ...(section?.skill === "listening" && playsForTask(section, item.taskId) !== undefined ? { maxPlays: playsForTask(section, item.taskId) } : {}),
-    ...(item.glossary ? { glossary: item.glossary } : {}),
+    ...(item.glossary ? { glossary: item.glossary, ...(args.track.glossaryAfterAnswer ? { glossaryAfterAnswer: true as const } : {}) } : {}),
     // A lettered shared pool keeps its order (the letters ARE the answer
     // sheet), so do richtig / falsch and a / b; every other scored option
     // set is reshuffled per sitting.

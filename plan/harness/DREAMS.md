@@ -2,6 +2,18 @@
 
 Written by the `dream` skill after each merged milestone. Newest first. Keep the last 5 entries in full; fold older ones into the table.
 
+## 2026-12-22 · after P5e, P5d and P5f
+Eighteen ideas from three dreamers; four went to a refuter. **Nothing goes into v1.0.** What it uncovered was worth the round: "yes" with a refusal behind it passed as accepting an invitation in seven languages (fixed, `LanguageRules.agreement`). Also seen: the recall percentage on the memory card, labelled "ước tính", is off by 7.7 points on average in a simulation; a margin beside it is a v1.1 seed.
+
+| Idea | Verdict | By what |
+|---|---|---|
+| Vâng hay No: one rule for answering a negative question in nine languages | killed as a rule | Speakers do not follow one: 52 % in a Mandarin study (Li 2016), German *ja* preferred where the rule says *nein* (Claus 2017), and the ko and zh stories of this app contradict it. Left: never answer with a bare yes or no, add the clause; teach *doch* and *si*. |
+| Kiểm kê sau bão: how much is left after a long break | smaller, v1.1 | An optional check of 20 random words: 14 of 20 recognised means about 170 to 285 of 340. A narrower interval would be wrong most of the time (22 % coverage). |
+| Nhầm tiếng: telling the learner a word came from another course | killed for now | Typed items are 9 to 22 % of the exercises, none asks for but / aber / ma, and 21 % of the pairs with one meaning cannot be told apart. |
+| Được phép quên: stop asking for a word or a unit | smaller, v1.1 | A reversible "Ngừng hỏi". It saves nothing for a learner with a backlog, so it promises no minutes. |
+
+Not judged yet: Nói bồi trước đã, Nghe sao ghi vậy, La là lá, Cửa khẩu, Nói chen, Thử trước khi ký, Bỏ tiếng Việt ra ngoài, Mượn tiếng ba ngày, Chuyền mâm, Một điểm dừng ba đoàn khách, Hôm nay tôi nặng tai, Cái loa nói sai, Mang đi hỏi người, Một năm không thấy lỗi này.
+
 ## 2026-12-22 · after P5h, P5a, P5i and P5j
 Eighteen ideas from three dreamers; four went to a refuter who ran the real store, plan and scheduler.
 

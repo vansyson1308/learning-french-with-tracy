@@ -408,6 +408,14 @@ export const en: LanguageRules = latinRules(
   { code: "en", ttsLocale: "en-US", recognitionLocale: "en-US" },
   {
     negation: NEGATION,
+    agreement: {
+      words: ["yes", "yes please", "yeah", "okay", "ok", "sure", "fine", "all right", "alright", "of course", "great", "good", "thanks", "thank you", "i would love to", "i would like to"],
+      but: ["but"],
+      around: ["i am sorry", "sorry", "unfortunately", "really", "i am afraid"],
+      days: ["then", "today", "tomorrow", "that day"],
+      refusals: ["i can't", "i cannot", "i can't come", "i cannot come", "i can't go", "i cannot go", "i can't make it", "i cannot make it", "i won't come", "i will not come", "i don't want to", "i do not want to", "i don't want to go", "i don't want to come", "i don't have time", "i do not have time", "i have no time", "i am not free", "i am not able to come", "i am not available", "i am not coming", "it is impossible", "that is impossible", "not possible", "i really can't", "i do not think i can", "i don't think i can", "i do not think i can come", "i don't think i can come", "i am afraid not", "i couldn't come", "i could not come"],
+      excuses: ["i am busy", "i am very busy", "i am really busy", "i have to work", "i must work", "i have got to work", "i am working", "i have other plans", "i have plans", "that does not work for me", "it does not work for me", "not", "i am sick", "i am not hungry", "i already ate"],
+    },
     repair: REPAIR_PHRASES.en,
     numberToWords: englishNumber,
     spellDigits: spellEnglishDigits,

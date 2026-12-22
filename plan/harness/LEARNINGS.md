@@ -31,5 +31,8 @@ One line each, newest first, at most 120 lines. The `dream` skill merges duplica
 - 2026-11-05 · Review agents append findings per unit. A pass kept only in memory was lost once.
 - 2026-11-03 · Scale: the engine holds at 12,000 words and 300 units after nine fixes (`plan/10-LADDER-A1-C2.md` §8). Watch for O(n²) and `localeCompare` on Han, kana and Hangul.
 - 2026-10-28 · Bot commits get no checks by themselves: `bot-commit.sh` dispatches them; push a commit of your own after a bot commit on a feature branch.
+- 2026-12-22: Parler goes on with made-up words after some lines (3 of 72 new French clips), with a normal speaking rate for the whole clip. `qa` now fails a new clip with three or more words beyond its text; `reuse_run` makes those again. Read the recogniser's text of every new clip once by eye all the same.
 - 2026-12-22: a test that normalises before it compares cannot see what the normalising destroys (gustó = gusto). The check must decide with the function the app calls, not with a faster copy of a part of it.
 - 2026-12-22: gates.sh has no LanguageTool step, so a new accepted answer can turn only CI red. After a change to es, de, it, pt or fr text: unzip the pinned LanguageTool in the scratchpad, start its server on 8081 and run `bun scripts/languagetool.ts --course <id> --server http://localhost:8081`.
+- 2026-12-22: read the bot review threads before `merge`: five of seven P2 findings on PRs #69–#74 were real and had gone unanswered.
+- 2026-12-22: probe every graded turn with "yes" plus a refusal, a bare yes and a bare no, in every language. 26 checkpoint turns took "はい、食べません" for an acceptance, and no reviewer of a single language had tried it.

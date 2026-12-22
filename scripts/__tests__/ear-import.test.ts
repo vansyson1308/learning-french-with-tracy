@@ -170,6 +170,14 @@ test("what is held out is new in every contrast: voices and words are shared, a 
   for (const contrast of ["ko.s-ss", "ko.eo-o"]) expect(new Set(kept.filter((c) => c.contrast === contrast && c.heldOut === "voice").map((c) => c.sex)).size).toBe(2);
 });
 
+test("a training sentence that says a held-out word is left out", () => {
+  const clip = (word: string, voice: string, sentence: string, heldOut?: "word"): EarClipDoc => ({
+    key: `ko-${voice}-${word}`, contrast: "ko.s-ss", category: "s", word, foil: { category: "ss", word: "x", real: false }, voice, sex: "f", heldOut, sentence, heardAt: { from: 0, to: 0.4 }, durationSec: 2, bytes: 1,
+  });
+  const { clips } = holdOutForAll([clip("사람", "v001", "그 사람 왔어요", "word"), clip("시간", "v002", "시간 있는 사람 있어요"), clip("소리", "v002", "소리가 커요")]);
+  expect(clips.map((c) => c.word)).toEqual(["사람", "소리"]);
+});
+
 test("a recording with two words of one contrast is asked about once, for the rarer category; another contrast keeps it", () => {
   const clip = (key: string, contrast: string, category: string, word: string) => ({ key, contrast, category, word });
   const clips = [

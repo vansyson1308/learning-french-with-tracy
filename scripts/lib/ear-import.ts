@@ -70,7 +70,8 @@ type Heldable = Pick<EarClipDoc, "contrast" | "category" | "word" | "voice" | "s
 /**
  * The held-out part of every probe, new in the whole language: per sex as few voices as give each contrast one that says
  * all its categories, and a fifth of the words of every category. A held-out voice or word is held out everywhere. A
- * training clip whose sentence is in a probe is left out: whoever remembers the sentence would not need to hear it.
+ * training clip whose sentence is in a probe is left out: whoever remembers the sentence would not need to hear it. So is
+ * one whose sentence says a held-out word: that word would no longer be new.
  */
 export function holdOutForAll<C extends Heldable>(clips: readonly C[]): { clips: C[]; dropped: number } {
   const contrasts = [...new Set(clips.map((c) => c.contrast))].sort();
@@ -96,7 +97,8 @@ export function holdOutForAll<C extends Heldable>(clips: readonly C[]): { clips:
   const words = new Set(contrasts.flatMap((id) => holdOut(of(id).map((c) => ({ ...c, speaker: c.voice }) as unknown as Candidate)).words));
   const marked = clips.map(({ heldOut: _, ...c }) => ({ ...c, ...(voices.has(c.voice) ? { heldOut: "voice" } : words.has(c.word) ? { heldOut: "word" } : {}) }) as C);
   const inProbe = new Set(marked.flatMap((c) => (c.heldOut && c.sentence ? [c.sentence] : [])));
-  const kept = marked.filter((c) => c.heldOut !== undefined || c.sentence === undefined || !inProbe.has(c.sentence));
+  const saysHeldOut = (sentence: string) => sentence.split(/\s+/u).some((w) => words.has(w));
+  const kept = marked.filter((c) => c.heldOut !== undefined || c.sentence === undefined || !(inProbe.has(c.sentence) || saysHeldOut(c.sentence)));
   return { clips: kept, dropped: marked.length - kept.length };
 }
 

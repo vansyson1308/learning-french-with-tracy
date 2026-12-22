@@ -20,7 +20,15 @@
     "fr.read.pl_message_court",
     "fr.read.cp3_texte_nora",
     "fr.read.a1cap_note_magasin",
-    "fr.read.a1cap_invitation"
+    "fr.read.a1cap_invitation",
+    "fr.read.delf_a_l1",
+    "fr.read.delf_a_l2",
+    "fr.read.delf_a_l3",
+    "fr.read.delf_a_l4",
+    "fr.read.delf_b_l1",
+    "fr.read.delf_b_l2",
+    "fr.read.delf_b_l3",
+    "fr.read.delf_b_l4"
   ],
   "byId": {
     "fr.read.ug_horaires_musee": {
@@ -688,6 +696,985 @@
       "sourceRef": "original-project",
       "authoringSpec": {
         "informationUnits": 3,
+        "inferenceDemand": "locate"
+      }
+    },
+    "fr.read.delf_a_l1": {
+      "id": "fr.read.delf_a_l1",
+      "kind": "message",
+      "title": "Mon chat",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Bonjour Monsieur Tran,"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je ne suis pas là la semaine prochaine. Pouvez-vous donner à manger à mon chat, s'il vous plaît ? Sa nourriture est dans la cuisine, à côté du frigo. Il mange deux fois par jour, le matin et le soir. Les clés sont dans votre boîte aux lettres. Attention : fermez bien la fenêtre, Minou aime sortir !"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je rentre dimanche. Merci beaucoup !"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sylvie Girard, votre voisine"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.reading.short_messages"
+      ],
+      "lexemeRefs": [
+        "fr:w:chat",
+        "fr:w:bonjour",
+        "fr:w:monsieur",
+        "fr:w:etre",
+        "fr:w:semaine",
+        "fr:w:manger",
+        "fr:w:jour",
+        "fr:w:matin",
+        "fr:w:soir",
+        "fr:w:attention",
+        "fr:w:fermer",
+        "fr:w:aimer",
+        "fr:w:dimanche",
+        "fr:w:merci"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "prochaine",
+          "gloss": "next"
+        },
+        {
+          "surface": "pouvez-vous",
+          "gloss": "can you"
+        },
+        {
+          "surface": "donner",
+          "gloss": "to give"
+        },
+        {
+          "surface": "nourriture",
+          "gloss": "food"
+        },
+        {
+          "surface": "cuisine",
+          "gloss": "kitchen, cooking"
+        },
+        {
+          "surface": "à côté du",
+          "gloss": "next to"
+        },
+        {
+          "surface": "frigo",
+          "gloss": "fridge"
+        },
+        {
+          "surface": "fois",
+          "gloss": "time (once, twice)"
+        },
+        {
+          "surface": "clés",
+          "gloss": "key"
+        },
+        {
+          "surface": "boîte aux lettres",
+          "gloss": "letterbox"
+        },
+        {
+          "surface": "fenêtre",
+          "gloss": "window"
+        },
+        {
+          "surface": "sortir",
+          "gloss": "to go out"
+        },
+        {
+          "surface": "rentre",
+          "gloss": "to come back"
+        },
+        {
+          "surface": "voisine",
+          "gloss": "neighbour"
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      }
+    },
+    "fr.read.delf_a_l2": {
+      "id": "fr.read.delf_a_l2",
+      "kind": "directions",
+      "title": "Pour venir chez moi",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Salut Minh !"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pour venir chez moi, prends le bus 12 et descends à l'arrêt « Mairie ». Va tout droit dans la rue des Fleurs, jusqu'au parc. Au parc, tourne à gauche. Mon immeuble est en face de l'école, entre la boulangerie et la banque. La porte est verte. Si tu ne trouves pas, appelle-moi !"
+        },
+        {
+          "kind": "paragraph",
+          "text": "À samedi, Karim"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "fr:w:salut",
+        "fr:w:prendre",
+        "fr:w:aller",
+        "fr:w:rue",
+        "fr:w:gauche",
+        "fr:w:etre",
+        "fr:w:porte",
+        "fr:w:samedi"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "venir",
+          "gloss": "to come"
+        },
+        {
+          "surface": "descends",
+          "gloss": "get off"
+        },
+        {
+          "surface": "arrêt",
+          "gloss": "stop"
+        },
+        {
+          "surface": "mairie",
+          "gloss": "town hall"
+        },
+        {
+          "surface": "tout droit",
+          "gloss": "straight on"
+        },
+        {
+          "surface": "jusqu'au",
+          "gloss": "as far as"
+        },
+        {
+          "surface": "parc",
+          "gloss": "park"
+        },
+        {
+          "surface": "tourne",
+          "gloss": "turn"
+        },
+        {
+          "surface": "immeuble",
+          "gloss": "building"
+        },
+        {
+          "surface": "en face de",
+          "gloss": "opposite"
+        },
+        {
+          "surface": "école",
+          "gloss": "school"
+        },
+        {
+          "surface": "entre",
+          "gloss": "between"
+        },
+        {
+          "surface": "boulangerie",
+          "gloss": "bakery"
+        },
+        {
+          "surface": "verte",
+          "gloss": "green"
+        },
+        {
+          "surface": "si",
+          "gloss": "if"
+        },
+        {
+          "surface": "trouves",
+          "gloss": "find"
+        },
+        {
+          "surface": "appelle-moi",
+          "gloss": "call me"
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      }
+    },
+    "fr.read.delf_a_l3": {
+      "id": "fr.read.delf_a_l3",
+      "kind": "notice",
+      "title": "Fête de la rue des Lilas — samedi 14 juin",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "9 h 30 : petit déjeuner dans la cour de l'école. Café et croissants gratuits."
+        },
+        {
+          "kind": "paragraph",
+          "text": "11 h : course à pied pour les enfants. Départ devant la mairie."
+        },
+        {
+          "kind": "paragraph",
+          "text": "12 h 30 : grand repas. Apportez un plat de votre pays !"
+        },
+        {
+          "kind": "paragraph",
+          "text": "15 h : match de football, parents contre enfants."
+        },
+        {
+          "kind": "paragraph",
+          "text": "De 17 h à 19 h : vente de livres et de vêtements. Prix : de 1 € à 5 €."
+        },
+        {
+          "kind": "paragraph",
+          "text": "21 h : concert sur la place. S'il pleut, le concert a lieu dans l'école."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "fr:w:rue",
+        "fr:w:samedi",
+        "fr:w:cafe",
+        "fr:w:depart",
+        "fr:w:prix",
+        "fr:w:place"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "petit déjeuner",
+          "gloss": "breakfast"
+        },
+        {
+          "surface": "cour",
+          "gloss": "courtyard"
+        },
+        {
+          "surface": "école",
+          "gloss": "school"
+        },
+        {
+          "surface": "croissants",
+          "gloss": "croissants"
+        },
+        {
+          "surface": "gratuits",
+          "gloss": "free"
+        },
+        {
+          "surface": "course à pied",
+          "gloss": "running race"
+        },
+        {
+          "surface": "enfants",
+          "gloss": "children"
+        },
+        {
+          "surface": "devant",
+          "gloss": "in front of"
+        },
+        {
+          "surface": "mairie",
+          "gloss": "town hall"
+        },
+        {
+          "surface": "repas",
+          "gloss": "meal"
+        },
+        {
+          "surface": "apportez",
+          "gloss": "to bring"
+        },
+        {
+          "surface": "plat",
+          "gloss": "dish"
+        },
+        {
+          "surface": "pays",
+          "gloss": "country"
+        },
+        {
+          "surface": "match",
+          "gloss": "match"
+        },
+        {
+          "surface": "football",
+          "gloss": "football"
+        },
+        {
+          "surface": "parents",
+          "gloss": "parents"
+        },
+        {
+          "surface": "contre",
+          "gloss": "against"
+        },
+        {
+          "surface": "vente",
+          "gloss": "sale"
+        },
+        {
+          "surface": "vêtements",
+          "gloss": "clothes"
+        },
+        {
+          "surface": "concert",
+          "gloss": "concert"
+        },
+        {
+          "surface": "s'il pleut",
+          "gloss": "if it rains"
+        },
+        {
+          "surface": "a lieu",
+          "gloss": "takes place"
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      }
+    },
+    "fr.read.delf_a_l4": {
+      "id": "fr.read.delf_a_l4",
+      "kind": "info",
+      "title": "Des livres dans un bus",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Près de Vannes, les petits villages n'ont pas de bibliothèque. Mais ils ont un bus jaune, avec deux mille livres ! Le bus passe dans chaque village une fois par semaine."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Les enfants aiment beaucoup les bandes dessinées. Les adultes prennent surtout des romans et des livres de cuisine. C'est gratuit : il faut seulement une carte."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Martine conduit le bus depuis dix ans. « J'aime mon travail, dit-elle. Je connais tout le monde et je bois souvent un café avec les gens. »"
+        },
+        {
+          "kind": "paragraph",
+          "text": "En juillet et en août, le bus va aussi à la plage, avec des journaux et des jeux."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "fr:w:avoir",
+        "fr:w:bibliotheque",
+        "fr:w:semaine",
+        "fr:w:aimer",
+        "fr:w:prendre",
+        "fr:w:etre",
+        "fr:w:carte",
+        "fr:w:boire",
+        "fr:w:cafe",
+        "fr:w:aller",
+        "fr:w:plage"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "villages",
+          "gloss": "village"
+        },
+        {
+          "surface": "mille",
+          "gloss": "thousand"
+        },
+        {
+          "surface": "passe",
+          "gloss": "to come by, to move on"
+        },
+        {
+          "surface": "chaque",
+          "gloss": "each"
+        },
+        {
+          "surface": "village",
+          "gloss": "village"
+        },
+        {
+          "surface": "fois",
+          "gloss": "time (once, twice)"
+        },
+        {
+          "surface": "enfants",
+          "gloss": "children"
+        },
+        {
+          "surface": "bandes dessinées",
+          "gloss": "comic books"
+        },
+        {
+          "surface": "adultes",
+          "gloss": "adults"
+        },
+        {
+          "surface": "surtout",
+          "gloss": "mostly"
+        },
+        {
+          "surface": "romans",
+          "gloss": "novels"
+        },
+        {
+          "surface": "cuisine",
+          "gloss": "kitchen, cooking"
+        },
+        {
+          "surface": "gratuit",
+          "gloss": "free"
+        },
+        {
+          "surface": "il faut",
+          "gloss": "is needed"
+        },
+        {
+          "surface": "seulement",
+          "gloss": "only"
+        },
+        {
+          "surface": "conduit",
+          "gloss": "drives"
+        },
+        {
+          "surface": "depuis",
+          "gloss": "since, for"
+        },
+        {
+          "surface": "ans",
+          "gloss": "years"
+        },
+        {
+          "surface": "travail",
+          "gloss": "work"
+        },
+        {
+          "surface": "dit",
+          "gloss": "says"
+        },
+        {
+          "surface": "connais",
+          "gloss": "know"
+        },
+        {
+          "surface": "tout le monde",
+          "gloss": "everyone"
+        },
+        {
+          "surface": "souvent",
+          "gloss": "often"
+        },
+        {
+          "surface": "gens",
+          "gloss": "people"
+        },
+        {
+          "surface": "juillet",
+          "gloss": "July"
+        },
+        {
+          "surface": "août",
+          "gloss": "August"
+        },
+        {
+          "surface": "journaux",
+          "gloss": "newspapers"
+        },
+        {
+          "surface": "jeux",
+          "gloss": "games"
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      }
+    },
+    "fr.read.delf_b_l1": {
+      "id": "fr.read.delf_b_l1",
+      "kind": "message",
+      "title": "Visite de vendredi",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Bonjour à tous,"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Vendredi, nous visitons le musée de la Mer. Nous avons rendez-vous à 8 h 45 devant l'école, pas dans la classe. Le bus part à 9 h : attention à l'heure ! Apportez votre déjeuner et une bouteille d'eau. Dans le musée, on ne peut pas prendre de photos."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Si vous êtes malades, écrivez-moi jeudi soir."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Isabelle Morel, professeure de français"
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.reading.short_messages"
+      ],
+      "lexemeRefs": [
+        "fr:w:bonjour",
+        "fr:w:musee",
+        "fr:w:avoir",
+        "fr:w:attention",
+        "fr:w:heure",
+        "fr:w:eau",
+        "fr:w:prendre",
+        "fr:w:etre",
+        "fr:w:soir"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "vendredi",
+          "gloss": "Friday"
+        },
+        {
+          "surface": "tous",
+          "gloss": "all"
+        },
+        {
+          "surface": "visitons",
+          "gloss": "visit"
+        },
+        {
+          "surface": "rendez-vous",
+          "gloss": "appointment, meeting time"
+        },
+        {
+          "surface": "devant",
+          "gloss": "in front of"
+        },
+        {
+          "surface": "école",
+          "gloss": "school"
+        },
+        {
+          "surface": "classe",
+          "gloss": "class"
+        },
+        {
+          "surface": "apportez",
+          "gloss": "to bring"
+        },
+        {
+          "surface": "déjeuner",
+          "gloss": "lunch"
+        },
+        {
+          "surface": "bouteille",
+          "gloss": "bottle"
+        },
+        {
+          "surface": "peut",
+          "gloss": "can"
+        },
+        {
+          "surface": "photos",
+          "gloss": "photos"
+        },
+        {
+          "surface": "si",
+          "gloss": "if"
+        },
+        {
+          "surface": "malades",
+          "gloss": "ill"
+        },
+        {
+          "surface": "écrivez",
+          "gloss": "to write"
+        },
+        {
+          "surface": "jeudi",
+          "gloss": "Thursday"
+        },
+        {
+          "surface": "professeure",
+          "gloss": "teacher"
+        },
+        {
+          "surface": "français",
+          "gloss": "French"
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      }
+    },
+    "fr.read.delf_b_l2": {
+      "id": "fr.read.delf_b_l2",
+      "kind": "directions",
+      "title": "Parc des Quatre Saisons",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Entrée : avenue de la Gare."
+        },
+        {
+          "kind": "paragraph",
+          "text": "À droite de l'entrée : les toilettes et les vélos à louer (4 € l'heure)."
+        },
+        {
+          "kind": "paragraph",
+          "text": "À gauche de l'entrée : les jeux pour les enfants de 2 à 10 ans."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Au centre du parc : le lac. Baignade interdite."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Derrière le lac : le café, ouvert de 10 h à 18 h."
+        },
+        {
+          "kind": "paragraph",
+          "text": "À côté du café : le parc à chiens. Dans les autres parties du parc, les chiens sont interdits."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "fr:w:entree",
+        "fr:w:gare",
+        "fr:w:droite",
+        "fr:w:heure",
+        "fr:w:gauche",
+        "fr:w:cafe",
+        "fr:w:ouvert",
+        "fr:w:chien",
+        "fr:w:etre"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "parc",
+          "gloss": "park"
+        },
+        {
+          "surface": "avenue",
+          "gloss": "avenue"
+        },
+        {
+          "surface": "toilettes",
+          "gloss": "toilets"
+        },
+        {
+          "surface": "vélos",
+          "gloss": "bike"
+        },
+        {
+          "surface": "louer",
+          "gloss": "to rent"
+        },
+        {
+          "surface": "jeux",
+          "gloss": "games"
+        },
+        {
+          "surface": "enfants",
+          "gloss": "children"
+        },
+        {
+          "surface": "ans",
+          "gloss": "years"
+        },
+        {
+          "surface": "centre",
+          "gloss": "centre"
+        },
+        {
+          "surface": "lac",
+          "gloss": "lake"
+        },
+        {
+          "surface": "baignade interdite",
+          "gloss": "no swimming"
+        },
+        {
+          "surface": "derrière",
+          "gloss": "behind"
+        },
+        {
+          "surface": "à côté du",
+          "gloss": "next to"
+        },
+        {
+          "surface": "parc à chiens",
+          "gloss": "dog park"
+        },
+        {
+          "surface": "autres",
+          "gloss": "other"
+        },
+        {
+          "surface": "parties",
+          "gloss": "part"
+        },
+        {
+          "surface": "interdits",
+          "gloss": "not allowed"
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      }
+    },
+    "fr.read.delf_b_l3": {
+      "id": "fr.read.delf_b_l3",
+      "kind": "notice",
+      "title": "Rue de la Paix : les magasins en août",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Boulangerie Dupuis : fermée du 1er au 20 août. Réouverture le 21 août à 7 h."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pharmacie du Centre : du lundi au samedi, de 9 h à 19 h. Le dimanche, de 9 h à midi."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Salon de coiffure Jean : l'après-midi, sans rendez-vous. Fermé le lundi."
+        },
+        {
+          "kind": "paragraph",
+          "text": "La Poste : en août, ouverte seulement le matin."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Marché : le mercredi et le samedi, de 7 h à 13 h, place de l'Église."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.reading.notices_info"
+      ],
+      "lexemeRefs": [
+        "fr:w:rue",
+        "fr:w:magasin",
+        "fr:w:samedi",
+        "fr:w:dimanche",
+        "fr:w:fermer",
+        "fr:w:matin",
+        "fr:w:place"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "août",
+          "gloss": "August"
+        },
+        {
+          "surface": "boulangerie",
+          "gloss": "bakery"
+        },
+        {
+          "surface": "réouverture",
+          "gloss": "reopening"
+        },
+        {
+          "surface": "pharmacie",
+          "gloss": "pharmacy"
+        },
+        {
+          "surface": "lundi",
+          "gloss": "Monday"
+        },
+        {
+          "surface": "midi",
+          "gloss": "midday"
+        },
+        {
+          "surface": "salon de coiffure",
+          "gloss": "hairdresser's"
+        },
+        {
+          "surface": "l'après-midi",
+          "gloss": "afternoon"
+        },
+        {
+          "surface": "rendez-vous",
+          "gloss": "appointment, meeting time"
+        },
+        {
+          "surface": "poste",
+          "gloss": "post office"
+        },
+        {
+          "surface": "seulement",
+          "gloss": "only"
+        },
+        {
+          "surface": "mercredi",
+          "gloss": "Wednesday"
+        },
+        {
+          "surface": "église",
+          "gloss": "church"
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
+        "inferenceDemand": "locate"
+      }
+    },
+    "fr.read.delf_b_l4": {
+      "id": "fr.read.delf_b_l4",
+      "kind": "info",
+      "title": "Un jardin sur le toit",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "À Marseille, vingt familles ont un jardin sur le toit de leur immeuble. Elles ont des tomates, des salades, des fleurs, et même des poules !"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le dimanche matin, tout le monde travaille dans le jardin. Après, on mange ensemble à une grande table."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Monsieur Haddad a 72 ans. Il donne des conseils aux jeunes. « J'habite seul, dit-il, mais ici j'ai beaucoup d'amis. »"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Vous voulez voir le jardin ? La visite est possible le premier samedi du mois. Elle coûte trois euros, avec un thé à la menthe."
+        }
+      ],
+      "objectiveRefs": [
+        "fr.obj.reading.short_texts"
+      ],
+      "lexemeRefs": [
+        "fr:w:avoir",
+        "fr:w:poule",
+        "fr:w:dimanche",
+        "fr:w:matin",
+        "fr:w:travailler",
+        "fr:w:manger",
+        "fr:w:table",
+        "fr:w:monsieur",
+        "fr:w:habiter",
+        "fr:w:vouloir",
+        "fr:w:etre",
+        "fr:w:samedi",
+        "fr:w:mois",
+        "fr:w:couter",
+        "fr:w:the"
+      ],
+      "supportGlossary": [
+        {
+          "surface": "jardin",
+          "gloss": "garden"
+        },
+        {
+          "surface": "toit",
+          "gloss": "roof"
+        },
+        {
+          "surface": "familles",
+          "gloss": "family"
+        },
+        {
+          "surface": "immeuble",
+          "gloss": "building"
+        },
+        {
+          "surface": "tomates",
+          "gloss": "tomatoes"
+        },
+        {
+          "surface": "salades",
+          "gloss": "lettuces"
+        },
+        {
+          "surface": "fleurs",
+          "gloss": "flowers"
+        },
+        {
+          "surface": "même",
+          "gloss": "even"
+        },
+        {
+          "surface": "tout le monde",
+          "gloss": "everyone"
+        },
+        {
+          "surface": "ensemble",
+          "gloss": "together"
+        },
+        {
+          "surface": "ans",
+          "gloss": "years"
+        },
+        {
+          "surface": "conseils",
+          "gloss": "advice"
+        },
+        {
+          "surface": "jeunes",
+          "gloss": "young people"
+        },
+        {
+          "surface": "seul",
+          "gloss": "alone"
+        },
+        {
+          "surface": "dit",
+          "gloss": "says"
+        },
+        {
+          "surface": "ici",
+          "gloss": "here"
+        },
+        {
+          "surface": "amis",
+          "gloss": "friends"
+        },
+        {
+          "surface": "voir",
+          "gloss": "to see"
+        },
+        {
+          "surface": "visite",
+          "gloss": "visit"
+        },
+        {
+          "surface": "possible",
+          "gloss": "possible"
+        },
+        {
+          "surface": "premier",
+          "gloss": "first"
+        },
+        {
+          "surface": "menthe",
+          "gloss": "mint"
+        }
+      ],
+      "sourceRef": "original-project",
+      "authoringSpec": {
+        "informationUnits": 5,
         "inferenceDemand": "locate"
       }
     }

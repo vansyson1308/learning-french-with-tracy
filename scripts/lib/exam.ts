@@ -102,7 +102,7 @@ function containsWords(text: string, phrase: string): boolean {
   return run.length > 0 && ` ${words(text)} `.includes(` ${run} `);
 }
 
-/** A scored item's gloss must not hand over the keyed answer: neither its surface nor its translation may be in the correct option. */
+/** A gloss shown before the answer must not hand over the keyed answer: neither its surface nor its translation may be in the correct option. */
 function glossLeaks(glossary: readonly { surface: string; gloss: Record<string, string> }[], correct: string): string[] {
   return glossary.flatMap((g) => [
     ...(containsWords(correct, g.surface) ? [`glossary surface "${g.surface}" is in the correct option ("${correct}")`] : []),
@@ -229,7 +229,7 @@ export function validateExamTrackData(input: { track: ExamTrack; lang: string; p
     if (!TYPES_BY_SKILL[skill].includes(e.type)) err(`${item.id}: ${e.type} cannot assess ${skill}`);
     if (!TYPES_BY_FORMAT[task.format].includes(e.type)) err(`${item.id}: ${e.type} is not a ${task.format} item`);
     const options = Array.isArray(e.options) ? e.options : null;
-    if ((skill === "reading" || skill === "listening") && options && typeof e.correct === "number") {
+    if (!track.glossaryAfterAnswer && (skill === "reading" || skill === "listening") && options && typeof e.correct === "number") {
       for (const message of glossLeaks(item.glossary ?? [], options[e.correct]?.text ?? "")) err(`${item.id}: ${message}`);
     }
     for (const lid of item.lexemeRefs ?? []) {
@@ -340,6 +340,7 @@ export function compileExamTracksArtifact(tracks: ExamTrack[], lang: string, nat
     name: track.name,
     level: track.level,
     ...(track.formatFidelity !== undefined ? { formatFidelity: track.formatFidelity } : {}),
+    ...(track.glossaryAfterAnswer !== undefined ? { glossaryAfterAnswer: track.glossaryAfterAnswer } : {}),
     title: text(track.title, `${track.id}.title`),
     ...(track.cardNote !== undefined ? { cardNote: text(track.cardNote, `${track.id}.cardNote`) } : {}),
     description: text(track.description, `${track.id}.description`),

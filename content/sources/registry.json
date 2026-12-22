@@ -1328,6 +1328,23 @@
           "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data"
         }
       ]
+    },
+    {
+      "id": "zeroth-korean",
+      "name": "Zeroth-Korean",
+      "kind": "recordings of people reading aloud, used as listening clips in the ear lab",
+      "license": "CC-BY-4.0",
+      "url": "https://www.openslr.org/40/",
+      "attribution": "Zeroth-Korean speech corpus by the Zeroth Project (Lucas Jo, Atlas Guide Inc.; Wonkyum Lee, Gridspace Inc.), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: short sentences were chosen, brought to one loudness and re-encoded as Opus; one word of a sentence is hidden or changed in the exercise.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "assets/audio/ko-ear/",
+        "content/ko/ear/clips.json",
+        "content/ko/ear/sentences.json",
+        "src/content/ear/ko-ear.json",
+        "content/reports/ear-source.json"
+      ],
+      "notes": "P5g. Licence: https://www.openslr.org/40/ and the project's README (github.com/goodatlas/zeroth: audio CC BY 4.0), read 2026-12-22; nothing found that contradicts them. Speakers are numbered by us; no name and no id of the corpus is in the app. The authors of the corpus do not endorse the app."
     }
   ]
 }

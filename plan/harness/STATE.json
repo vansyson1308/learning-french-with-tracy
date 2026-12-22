@@ -3,14 +3,12 @@
   "goal": "v1.0 candidate: 9 courses from Vietnamese at A1, the P5 features and the four evidence-based breakthroughs of plan/11-BREAKTHROUGHS.md; then the A2 level (v1.1).",
   "updated": "2026-12-22",
   "current": {
-    "id": "P5g",
-    "branch": "phase-5/ear-lab",
+    "id": "P3d-pt",
+    "branch": "phase-4/pt-merge",
     "next": [
-      "P5e, P5d and P5f share one pull request from phase-5/practice-pack: wait for every check, merge, confirm main",
-      "P5g: voices en, zh, ja by audio.yml layer=ear on phase-5/ear-lab (one waiting run at most per branch); ko: extract run of human-speech-source.yml on main, then bun scripts/ear-import.ts sentences and apply; read the Korean words; gates; PR",
-      "P5k: phase-5/fr-delf, voices by audio.yml lang=fr layer=reception; content:check, audio:check, gates, PR",
-      "P3d-pt: phase-4/pt-vi, story, exam and fix-reader findings, promotion, audio.yml lang=pt layer=all, LanguageTool step, gates, PR",
-      "P6a and v1.0: branch phase-6/v1-acceptance (listing for nine courses with a test, phone walk, scripts/v1-acceptance.ts); last, after every other merge"
+      "phase-5/de-spoken-numbers: voice run 51099281017, then de.story.mit_dem_zug_nach_wien#22 again; gates, PR",
+      "P3d-pt: phase-4/pt-merge holds the merge with main and the English bridge; take in phase-4/pt-vi after voice run 51098032742; gates, LanguageTool, PR",
+      "P6a and v1.0: branch phase-6/v1-acceptance; last, after every other merge"
     ]
   },
   "queue": [
@@ -24,7 +22,7 @@
       "id": "P5g",
       "title": "Phòng luyện tai: many human voices, trained by contrast",
       "prompt": "plan/prompts/P5g-ear-lab.md",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "P5h",
@@ -83,7 +81,7 @@
       "id": "P5k",
       "title": "DELF A1 track for French",
       "prompt": "plan/prompts/P5k-fr-delf-a1.md",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "P5f",

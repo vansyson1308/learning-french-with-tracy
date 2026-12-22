@@ -15,10 +15,11 @@ import { RECEPTION_CLIP_ASSETS as clipAssets } from "../reception/fr-clip-assets
 import speech from "../speech/fr-speech-items.json";
 import writing from "../writing/fr-writing.json";
 import scenarios from "../interaction/fr-scenarios.json";
+import examTracks from "../exam/fr-exam-tracks.json";
 import dailyWords from "../lexicon/fr-daily.json";
 import grammar from "../grammar/fr.json";
 import stories from "../stories/fr-stories.json";
 import { STORY_SENTENCE_ASSETS as storyAssets } from "../stories/fr-story-assets";
 import type { CourseArtifacts } from "../../lib/content-registry";
 
-export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, dailyWords, grammar, stories, storyAssets };
+export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, grammar, stories, storyAssets };

@@ -344,6 +344,39 @@ itself.
   their points are coarse. Results are an estimated readiness, never a
   prediction of passing. Section practice draws on both mock forms, so a later
   mock may repeat questions already seen (the app says this).
+- **DELF A1 practice (`fr-vi`, `fr-en`) differs from the real exam (P5k).** The track follows the pages, the
+  candidate's manual (July 2026) and the sample papers of France Éducation
+  international, all read on 2026-12-22 (`content/fr/exam/FORMAT-SOURCES.md`).
+  It keeps the four parts, their times, 25 points each, and the rule of 50 of
+  100 in total with 5 in every part.
+  1. **Only one of the two paper formats in use is there**, the one where every
+     listening and reading answer is ticked. Which one a session uses is not
+     published.
+  2. **The questions are in Vietnamese or English**; in the exam they are in French.
+  3. **225 words of the track are beyond the 126 the course teaches.** Their
+     meaning appears after the answer. Finishing the course is not enough for
+     the format.
+  4. **The message is not marked on the five official criteria.** The app
+     looks for the points of the task, greeting, closing, length and known French words. It
+     cannot tell whether the French is correct: a text with wrong grammar keeps its points.
+     Without one point of the task, the other four earn almost nothing. A natural
+     sentence may still be refused as a point: 0 of 50 were in a blind test by another agent, 7.5 %
+     in the harder set before it. The form is compared letter by
+     letter (accents and capitals aside, a few common slips accepted), where the
+     exam forgives spelling that can be understood. As in the exam, a message of
+     fewer than 20 words earns 0. A plain list of the right words still gets its
+     points.
+  5. **Speaking is lenient and coarse.** The app looks for a few words. It refuses
+     the answers to another question that the review tried ("Je suis fatigué" as a
+     name), but not every one, and a rare name, town or job said alone may be
+     refused. It does not mark pronunciation, grammar or politeness. Each part is
+     shared out over its turns, and only a turn answered at the first try counts;
+     there are four word cards instead of six, and the role play gives no choice of subject.
+
+  The texts were written by the coding agent and checked by two AI reviews
+  (`content/fr/REVIEW-AI.md`). No native speaker has read them.
+  Every item is original. The app is not affiliated with France Éducation
+  international. Results are an estimated readiness, never a prediction of passing.
 - **Goethe A1 practice (`de-vi`) differs from the real exam in two places.** The track follows the Goethe-Institut
   Durchführungsbestimmungen (Stand 1 September 2025) and the Start Deutsch 1
   Modellsatz, both read on 2026-10-28 (`content/de/exam/FORMAT-SOURCES.md`).
@@ -512,6 +545,10 @@ itself.
 - The words of different languages are mixed in one trial. A trial says nothing about another learner.
 - Nobody has run a trial to its end yet.
 
+## Yes, but no (2026-12-22)
+
+- In a role play, "yes" with a refusal in unusual words still counts as a yes. 144 of 223 such answers written by a reviewer are caught; the rest pass, because the app would rather miss one than refuse a right answer.
+
 ## Ear lab (P5g, 2026-12-22)
 
 - Mandarin has none: the synthetic voices said single characters so badly that a recogniser heard the right word in 10 to 42 % of the clips, and half is needed.
@@ -521,6 +558,7 @@ itself.
 - French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
 - A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The word "better" can still be wrong for about 1 in 20 learners who did not improve, per contrast; with four contrasts, for about 1 in 5 on at least one. The check a month later gives no verdict.
 - The check before training comes after the explanation, so what the explanation alone changed is not in "before and after". The checks are the same each time; the app never plays their clips in training, but a learner can remember them.
+- Korean uses 189 recordings of 12 real speakers (Zeroth-Korean, news and talk read aloud). Recognisers and an AI reader of the text checked them; no person has listened. 6 to 13 of the 18 to 24 probe questions have a voice never trained with.
 - In Korean the recordings are whole sentences of 7 to 15 words. The buttons show only the letters of the sound (ㅅ or ㅆ), because the word would give the answer. The place to listen at was measured by a speech recogniser and can be off by a little.
 - A session ends when the app is closed by the system; nothing of it is kept then.
 - With TalkBack the options are read by the phone's own voice, in its language. It says the spelling, not which one is right, but the task is about sound and spelling together, so it is harder that way. Not tried on a device.

@@ -21,6 +21,25 @@ The first screen asks which course you want. French is the course this app is bu
 
 French, Spanish for Vietnamese speakers (`es-vi`), German for Vietnamese speakers (`de-vi`), Italian for Vietnamese speakers (`it-vi`) and English for Vietnamese speakers (`en-vi`) are the courses with the full feature set: Today sessions, listening, speaking, writing, conversations, checkpoints, the starting-point check and the A1 capstone. Both French editions have it. Your French memory is shared between them: a word you review in one edition is the same memory card in the other, and the starting-point check and checkpoint results carry over — only lesson completion and XP are counted per edition. The other courses offer the learning path, practice of mistakes and word review.
 
+### DELF A1 practice (`fr-vi` and `fr-en`)
+
+The **DELF A1 practice** card on the Practice tab follows the public format of the DELF A1 tout public (France Éducation international):
+- Listening (Compréhension de l'oral): about 20 minutes, 5 exercises; every recording plays twice;
+- Reading (Compréhension des écrits): 30 minutes, 4 exercises;
+- Writing (Production écrite): 30 minutes, a form with ten fields and a message of at least 40 words;
+- Speaking (Production orale): about 7 minutes after 10 minutes of preparation, 3 parts.
+
+It works like the DELE card: **Practise one part**, or a **timed mock** with two parallel forms. Each part carries 25 points. The format asks for at least 50 of 100 points and at least 5 in every part. Results show an **estimated readiness**.
+
+Good to know:
+- Two paper formats are in use. The app follows the one where every listening and reading answer is ticked.
+- The questions are in your language; in the real exam they are in French.
+- The course teaches 126 words, so the papers use many words beyond it. Their meaning appears after you answer.
+- The form is marked field by field, 1 point each. For the message, the app only looks for the points of the task, the greeting, the closing and the length; it cannot tell whether your French is correct. A message of fewer than 20 words earns 0, as in the real exam. A message off the subject earns almost nothing.
+- In Speaking, the app plays the examiner and looks for the words an answer needs. Each part is shared out over its turns: a turn you answer at the first try earns its share, and if the app does not understand you twice, the examiner goes on. It does not mark pronunciation or grammar. Part 2 has four word cards; the real exam has six.
+
+The practice is not issued by France Éducation international and does not predict a result; every question is original to the course.
+
 ### Spanish for Vietnamese speakers (`es-vi`) and DELE A1 practice
 
 `es-vi` teaches the Spanish of Spain to A1 — the main Latin-American words (boleto, jugo, carro…) are always accepted and shown as notes — with the same six-section structure as French; every explanation, question and piece of feedback is in Vietnamese. The older `es-en` course stays under **Other courses** in the course picker so earlier progress is kept, but it is no longer offered at first launch. While the course's Vietnamese is still being reviewed, the Learn tab shows the label **Bản beta — nội dung đang được duyệt** (beta — content under review); it disappears once the review is signed.

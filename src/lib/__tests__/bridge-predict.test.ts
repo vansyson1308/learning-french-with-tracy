@@ -125,6 +125,7 @@ describe("words nearly known from another course", () => {
     const [itemId, twins] = Object.entries(bridge.near)[0]!;
     expect(nearlyKnown(bridge, new Set([twins[0]!]), {})).toContainEqual({ itemId, via: twins[0]! });
     expect(nearlyKnown(bridge, new Set([twins[0]!]), { [`${itemId}|recognize`]: card() }).some((w) => w.itemId === itemId)).toBe(false);
+    expect(nearlyKnown(bridge, new Set([twins[0]!]), { [`${itemId}|recognize`]: { ...card(), state: "new" } }).some((w) => w.itemId === itemId)).toBe(true);
     expect(nearlyKnown(bridge, new Set(), {})).toEqual([]);
     expect(nearlyKnown(null, new Set([twins[0]!]), {})).toEqual([]);
   });
