@@ -134,6 +134,7 @@ export type MessageKey =
   | "exam.results.rubricEstimate"
   | "exam.results.sectionLine"
   | "exam.results.sectionNotTaken"
+  | "exam.results.sectionTooFew"
   | "exam.results.weakTitle"
   | "exam.section.partTiming"
   | "exam.section.simulatedIndividually"
@@ -581,4 +582,4 @@ export type MessageKey =
   | "weekday.5"
   | "weekday.6";
 
-export const MESSAGE_KEY_COUNT = 579;
+export const MESSAGE_KEY_COUNT = 580;

@@ -6,6 +6,7 @@
  * exam sitting gets no readiness band (exam/engine.ts scoreExam), the A1 estimate stays incomplete (estimate.ts).
  */
 import type { Exercise } from "../types";
+import type { PlacementAnswers } from "./placement";
 
 const LISTENING_TYPES: ReadonlySet<Exercise["type"]> = new Set<Exercise["type"]>(["listeningComprehension", "dictation"]);
 
@@ -27,6 +28,19 @@ export function listeningSkips(
   return {
     skipped: ids.filter((id) => skipped[id] === true).length,
     answered: ids.filter((id) => skipped[id] !== true && firstResults[id] !== undefined).length,
+  };
+}
+
+/** Listening items of the placement stages that ran: skipped because they could not be heard (never an "I don't know"), and answered. */
+export function placementListeningSkips(
+  items: readonly { id: string; exercise: { type: Exercise["type"] } }[],
+  answers: PlacementAnswers,
+  declaredUnknown: Readonly<Record<string, true>>
+): ListeningSkips {
+  const outcomes = items.filter((i) => isListeningType(i.exercise.type) && !declaredUnknown[i.id]).map((i) => answers[i.id]);
+  return {
+    skipped: outcomes.filter((a) => a === "audio_unavailable").length,
+    answered: outcomes.filter((a) => typeof a === "boolean").length,
   };
 }
 

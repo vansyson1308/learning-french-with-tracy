@@ -1549,3 +1549,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/writing/ko-writing.json
 - compile: new      lexicon-db:ko:ko-lexicon-v3-bfee78548e9183f0.db
 - compile: missing  lexicon-db:ko:ko-lexicon-v3-3070525450929ed0.db
+
+## 2026-12-22 — P4e ko-vi: 1만/1천 and unspaced answers fold alike, more negations, unfinished review decisions in ko lessons
+
+- compile: changed  src/content/packs/ko-vi.json

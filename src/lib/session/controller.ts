@@ -48,6 +48,8 @@ export type SessionController = {
   onCheck: () => void;
   /** "I don't know" (§117) — placement only; records a declared gap. */
   onSkip: () => void;
+  /** "I don't know" (placement): a skip that is about the learner, not the device. */
+  onDeclareUnknown: () => void;
   onContinue: () => void;
   onTeachContinue: () => void;
   onMatchComplete: (wrongAttempts: number) => void;
@@ -223,7 +225,7 @@ export function useSessionController(definition: SessionDefinition): SessionCont
     dispatch({ type: "check" });
   }, [state, definition, progress, sfx]);
 
-  const onSkip = useCallback(() => {
+  const skip = useCallback((declaredUnknown?: true) => {
     // Declared-unknown + device-dependent escapes: the rule itself is the
     // reducer module's pure skipAllowed (§117; P7 §69-70/§104; P8 §24;
     // P9 §36). No learning memory mutates on a skip anywhere.
@@ -232,8 +234,10 @@ export function useSessionController(definition: SessionDefinition): SessionCont
     if (!skipAllowed(definition.kind, step.exercise.type)) return;
     haptics.tap();
     resetClock();
-    dispatch({ type: "skip" });
+    dispatch({ type: "skip", ...(declaredUnknown ? { declaredUnknown } : {}) });
   }, [state, definition]);
+  const onSkip = useCallback(() => skip(), [skip]);
+  const onDeclareUnknown = useCallback(() => skip(true), [skip]);
 
   const onContinue = useCallback(() => {
     setLastMutated(false);
@@ -304,6 +308,7 @@ export function useSessionController(definition: SessionDefinition): SessionCont
     onAnswer,
     onCheck,
     onSkip,
+    onDeclareUnknown,
     onContinue,
     onTeachContinue,
     onMatchComplete,

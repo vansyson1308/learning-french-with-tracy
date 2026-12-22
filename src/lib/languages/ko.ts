@@ -182,6 +182,8 @@ export function spellKoreanDigitRuns(text: string): string {
   return text.replace(/(^|[^0-9a-z])(\d+)(?![0-9a-z])( ?)/g, (m, pre: string, digits: string, space: string, at: number) => {
     if (!PLAIN_NUMBER.test(digits)) return m;
     const next = text[at + m.length] ?? "";
+    // 1만 원 and 1천 원 are said 만 원 and 천 원.
+    if (digits === "1" && /[천백만]/.test(next) && space === "") return pre;
     return pre + koreanSinoNumber(Number(digits)) + (/[천백만]/.test(next) && space === "" ? "" : " ");
   }).trim();
 }
@@ -274,15 +276,17 @@ function contractVowels(text: string): string {
  * speech level: those are the lesson.
  */
 export function foldTypedKorean(text: string): string {
-  let out = normalizeLenientKorean(foldKoreanDigits(widthFold(text)).replace(/[.,!?;:…]/g, " "));
-  out = foldSameWords(spellKoreanDigitRuns(koreanNativeCounters(out)))
-    .replace(/(^| )([이그저])(?:건|거는)(?= |$)/g, "$1$2것은")
-    .replace(/(^| )([이그저])(?:게|거가)(?= |$)/g, "$1$2것이")
-    .replace(/(^| )([이그저])(?:걸|거를)(?= |$)/g, "$1$2것을")
-    .replace(/(^| )([이그저])거(예요|도|입니다|입니까)/g, (_m, pre: string, d: string, rest: string) => `${pre}${d}것${rest === "예요" ? "이에요" : rest}`)
+  const written = normalizeLenientKorean(foldKoreanDigits(widthFold(text)).replace(/[.,!?;:…]/g, " "));
+  // Numbers need the spaces; every fold after them works on the text WITHOUT spaces, so that the result is the same
+  // however the answer is spaced (이게매워요 = 이게 매워요). Both sides fold alike, so a fold across two words is harmless.
+  const out = foldSameWords(spellKoreanDigitRuns(koreanNativeCounters(written)).replace(/ /g, ""))
+    .replace(/([이그저])(?:건|거는)/g, "$1것은")
+    .replace(/([이그저])(?:게|거가)/g, "$1것이")
+    .replace(/([이그저])(?:걸|거를)/g, "$1것을")
+    .replace(/([이그저])거(예요|도|입니다|입니까)/g, (_m, d: string, rest: string) => `${d}것${rest === "예요" ? "이에요" : rest}`)
     .replace(/재밌/g, "재미있")
     .replace(/한테/g, "에게");
-  return contractVowels(out).replace(/ /g, "");
+  return contractVowels(out);
 }
 
 /** The words a Vietnamese "tôi" / "của tôi" is said with beside the taught 저는 / 제. */
@@ -320,7 +324,7 @@ const KO_READING_SPEED = {
 const NEGATION: NegationRules = {
   unit: "text",
   before: { negators: ["안", "못"], reach: 0, wholeToken: true },
-  after: { negators: ["지 않", "지 못하", "지 못해", "지 못했", "지 못합", "아니에요", "아닙니다", "아니야"], gap: 1 },
+  after: { negators: ["지 않", "지 못하", "지 못해", "지 못했", "지 못합", "지는 않", "지는 못", "아니에요", "아닙니다", "아니야", "아니었", "아니고", "아니라", "아닌데", "아니지만"], gap: 1 },
 };
 
 // --- tokens -----------------------------------------------------------------

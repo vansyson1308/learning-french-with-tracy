@@ -161,8 +161,10 @@ def Y(vi, ko, *alts, plain=False):
         if any(a == b for a, b in zip(toks, toks[1:])):
             PROBLEMS.append(f"{ko}: accepted answer {x[:60]!r} repeats a word")
             break
-    if len(more) > 480:
-        PROBLEMS.append(f"{ko}: {len(more)} accepted answers; a variant rule runs away")
+    # Counted are the answers the RULES added; the ones written out in the lesson file cannot run away.
+    added = len(more) - len({fold(x) for x in alts} - {fold(ko)})
+    if added > 480:
+        PROBLEMS.append(f"{ko}: rules added {added} accepted answers; a variant rule runs away")
     e = {"type": "typeAnswer", "mode": "produceTarget", "prompt": vi, "audioTarget": ko, "answer": ko, "alternatives": more}
     return _mark(e, plain)
 

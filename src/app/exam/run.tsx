@@ -28,6 +28,7 @@ import {
   buildExamSectionSession,
   examAttemptId,
   examListeningSkips,
+  skippedListening,
   examWeakAreas,
   isExamAttemptOf,
   itemResultsFor,
@@ -256,7 +257,8 @@ function PracticeRun({ courseId, track, sectionId }: { courseId: string; track: 
       definition={definition}
       targetLanguage={targetLanguage}
       renderFinished={(controller) => {
-        const itemResults = itemResultsFor(itemIds, controller.state.firstResults, controller.state.firstCredits, controller.state.skipped);
+        const skipped = skippedListening(track, controller.state.skipped);
+        const itemResults = itemResultsFor(itemIds, controller.state.firstResults, controller.state.firstCredits, skipped);
         return (
           <RecordAndShow
             track={track}
@@ -264,7 +266,7 @@ function PracticeRun({ courseId, track, sectionId }: { courseId: string; track: 
             sectionId={sectionId}
             formId="bank"
             itemResults={itemResults}
-            listening={examListeningSkips(track, itemIds, itemResults)}
+            listening={examListeningSkips(track, skipped, itemResults)}
             targetLanguage={targetLanguage}
             startedAt={startedAt}
           />
@@ -276,7 +278,7 @@ function PracticeRun({ courseId, track, sectionId }: { courseId: string; track: 
 
 // ---------------------------------------------------------------- mock
 
-type MockPhase = { kind: "intro"; index: number } | { kind: "running"; index: number; endsAt: number } | { kind: "done"; itemResults: AssessmentItemResult[] };
+type MockPhase = { kind: "intro"; index: number } | { kind: "running"; index: number; endsAt: number } | { kind: "done"; itemResults: AssessmentItemResult[]; skipped: Record<string, true> };
 
 function MockRun({ courseId, track }: { courseId: string; track: CompiledExamTrack }) {
   const styles = useStyles();
@@ -290,6 +292,7 @@ function MockRun({ courseId, track }: { courseId: string; track: CompiledExamTra
   const [startedAt] = useState(() => Date.now());
   const [phase, setPhase] = useState<MockPhase>({ kind: "intro", index: 0 });
   const results = useRef<AssessmentItemResult[]>([]);
+  const skippedItems = useRef<Record<string, true>>({});
   const hasSpeaking = track.sections.some((s) => s.skill === "speaking");
   const speech = useSpeechGate(profile.recognitionLocale, hasSpeaking);
   const acknowledge = useProgress((s) => s.acknowledgeSpeechNotice);
@@ -298,8 +301,16 @@ function MockRun({ courseId, track }: { courseId: string; track: CompiledExamTra
     () => track.sections.map((s) => buildExamSectionSession({ courseId, track, sectionId: s.id, formId: form.formId, mode: "mock", attemptSeed: seed })),
     [courseId, track, form.formId, seed]
   );
-  const next = (index: number) => setPhase(index + 1 < track.sections.length ? { kind: "intro", index: index + 1 } : { kind: "done", itemResults: results.current });
-  const finishSection = (index: number, firstResults: Record<string, boolean>, firstCredits?: Record<string, number>, skipped?: Record<string, boolean>) => {
+  const next = (index: number) => setPhase(index + 1 < track.sections.length ? { kind: "intro", index: index + 1 } : { kind: "done", itemResults: results.current, skipped: skippedItems.current });
+  // Every item of a listening section passed over for want of a voice was skipped.
+  const passOver = (index: number) => {
+    const ids = sectionItems(track, track.sections[index].id, form.formId).map((i) => i.id);
+    skippedItems.current = { ...skippedItems.current, ...skippedListening(track, Object.fromEntries(ids.map((id) => [id, true]))) };
+    next(index);
+  };
+  const finishSection = (index: number, firstResults: Record<string, boolean>, firstCredits?: Record<string, number>, allSkipped?: Record<string, boolean>) => {
+    const skipped = skippedListening(track, allSkipped);
+    skippedItems.current = { ...skippedItems.current, ...skipped };
     const ids = sectionItems(track, track.sections[index].id, form.formId).map((i) => i.id);
     results.current = [...results.current, ...itemResultsFor(ids, firstResults, firstCredits, skipped)];
     next(index);
@@ -315,7 +326,7 @@ function MockRun({ courseId, track }: { courseId: string; track: CompiledExamTra
         mode="mock"
         formId={form.formId}
         itemResults={itemResults}
-        listening={examListeningSkips(track, form.itemIds, itemResults)}
+        listening={examListeningSkips(track, phase.kind === "done" ? phase.skipped : {}, itemResults)}
         targetLanguage={targetLanguage}
         startedAt={startedAt}
       />
@@ -327,7 +338,7 @@ function MockRun({ courseId, track }: { courseId: string; track: CompiledExamTra
     return (
       <SafeAreaView style={styles.screen}>
         {noVoice === true ? (
-          <NoVoiceView targetLanguage={targetLanguage} onSkip={() => next(phase.index)} />
+          <NoVoiceView targetLanguage={targetLanguage} onSkip={() => passOver(phase.index)} />
         ) : speakingBlocked ? (
           <SpeechGateView
             gate={speech.gate}

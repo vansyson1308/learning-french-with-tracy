@@ -22,7 +22,7 @@ import {
 } from "@/lib/assessment/placement";
 import { useCourseContent } from "@/lib/content";
 import type { SessionController } from "@/lib/session/controller";
-import { isListeningType, type ListeningSkips } from "@/lib/assessment/listening-skips";
+import { isListeningType, placementListeningSkips } from "@/lib/assessment/listening-skips";
 import type { SessionMachineState } from "@/lib/session/reducer";
 import { buildPlacementStageSessionDefinition } from "@/lib/session/sources";
 import { probeSpeechCapabilityOnce } from "@/lib/speech/use-speech-session";
@@ -55,18 +55,6 @@ function stageAnswers(state: SessionMachineState): PlacementAnswers {
   });
 }
 
-/** Listening items of the stages that ran: skipped because the device could not play them, and answered. */
-function placementListening(plan: ReturnType<typeof placementContent>, answers: PlacementAnswers): ListeningSkips {
-  const outcomes = plan.stages
-    .flatMap((stage) => stage.clusters.flatMap((cluster) => cluster.items))
-    .filter((item) => isListeningType(item.exercise.type))
-    .map((item) => answers[item.id]);
-  return {
-    skipped: outcomes.filter((a) => a === "audio_unavailable").length,
-    answered: outcomes.filter((a) => typeof a === "boolean").length,
-  };
-}
-
 /** Does this stage require scored speech capture? */
 function stageNeedsSpeech(stage: ReturnType<typeof placementContent>["stages"][number]): boolean {
   return stage.clusters.some((cluster) =>
@@ -86,11 +74,11 @@ function StageBridge({
   onStageDone,
 }: {
   controller: SessionController;
-  onStageDone: (answers: PlacementAnswers) => void;
+  onStageDone: (answers: PlacementAnswers, declaredUnknown: Record<string, true>) => void;
 }) {
   const { state } = controller;
   useEffect(() => {
-    onStageDone(stageAnswers(state));
+    onStageDone(stageAnswers(state), state.declaredUnknown ?? {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return null;
@@ -117,6 +105,7 @@ function PlacementRunScreenBody({ courseId }: { courseId: string }) {
 
   const [stageIndex, setStageIndex] = useState(0);
   const [answers, setAnswers] = useState<PlacementAnswers>({});
+  const [declaredUnknown, setDeclaredUnknown] = useState<Record<string, true>>({});
   const [finished, setFinished] = useState(false);
 
   // Scored speech is capability-gated (P8 §22): probed once up front; a
@@ -180,7 +169,11 @@ function PlacementRunScreenBody({ courseId }: { courseId: string }) {
         courseId={courseId}
         recommendation={recommendation}
         recommendedRef={recommendedRef}
-        listening={placementListening(plan, answers)}
+        listening={placementListeningSkips(
+          plan.stages.flatMap((stage) => stage.clusters.flatMap((cluster) => cluster.items)),
+          answers,
+          declaredUnknown
+        )}
         targetLanguage={languageName(profile.targetCode, profile.targetLanguage)}
         onStartHere={() => storeResult(recommendedFloorIndex)}
         onStartFromBeginning={() => storeResult(0)}
@@ -196,7 +189,8 @@ function PlacementRunScreenBody({ courseId }: { courseId: string }) {
         <StageBridge
           key={stage.id}
           controller={controller}
-          onStageDone={(stageResult) => {
+          onStageDone={(stageResult, unknown) => {
+            setDeclaredUnknown((prev) => ({ ...prev, ...unknown }));
             advanceFrom(stageIndex, { ...answers, ...stageResult });
           }}
         />

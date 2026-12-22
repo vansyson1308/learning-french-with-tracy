@@ -187,12 +187,20 @@ export function buildExamSectionSession(args: {
 }
 
 /**
- * Item results from a session's first attempts; items never reached (time up) are `null`. An item SKIPPED through the
- * session's device channel (no device voice for a listening item, no speech recognition; session/reducer.ts skipAllowed:
- * outside placement only device-dependent steps can be skipped) was never administered: it is left out, so it is no
- * evidence and never a zero (P4e: a device-voice course without a voice reports reading only). When items were skipped
- * and none was answered, the section was not administered at all: items the clock then ran out on are left out too
- * (QC 2026-12-22 §1.1: with no listening item answered there is no statement about listening).
+ * The LISTENING items of a sitting that were skipped because they could not be heard (QC 2026-12-22 §1.1). A skipped
+ * speaking item is not among them: it stays an unanswered item, as before.
+ */
+export function skippedListening(track: CompiledExamTrack, skipped: Readonly<Record<string, boolean>> | undefined): Record<string, true> {
+  const listening = new Set(track.sections.filter((s) => s.skill === "listening").map((s) => s.id));
+  return Object.fromEntries(track.items.filter((i) => listening.has(i.sectionId) && skipped?.[i.id] === true).map((i) => [i.id, true as const]));
+}
+
+/**
+ * Item results from a session's first attempts; items never reached (time up) are `null`. An item in `skipped`
+ * (skippedListening) was never administered: it is left out, so it is no evidence and never a zero (P4e: a device-voice
+ * course without a voice reports reading only). When items were skipped and none was answered, the section was not
+ * administered at all: items the clock then ran out on are left out too (QC 2026-12-22 §1.1: with no listening item
+ * answered there is no statement about listening).
  */
 export function itemResultsFor(
   itemIds: readonly string[],
@@ -208,15 +216,13 @@ export function itemResultsFor(
   }));
 }
 
-/** Listening items this sitting offered: how many were left out (the device could not play them) and how many were answered. */
-export function examListeningSkips(track: CompiledExamTrack, offeredItemIds: readonly string[], itemResults: readonly AssessmentItemResult[]): ListeningSkips {
+/** Listening items of a sitting: how many were skipped (never the ones the clock ran out on) and how many were answered. */
+export function examListeningSkips(track: CompiledExamTrack, skipped: Readonly<Record<string, boolean>>, itemResults: readonly AssessmentItemResult[]): ListeningSkips {
   const listening = new Set(track.sections.filter((s) => s.skill === "listening").map((s) => s.id));
-  const ids = new Set(track.items.filter((i) => listening.has(i.sectionId)).map((i) => i.id));
-  const offered = offeredItemIds.filter((id) => ids.has(id));
-  const byId = new Map(itemResults.map((r) => [r.itemId, r]));
+  const sectionOf = new Map(track.items.map((i) => [i.id, i.sectionId]));
   return {
-    skipped: offered.filter((id) => !byId.has(id)).length,
-    answered: offered.filter((id) => (byId.get(id)?.correct ?? null) !== null).length,
+    skipped: Object.keys(skippedListening(track, skipped)).length,
+    answered: itemResults.filter((r) => r.correct !== null && listening.has(sectionOf.get(r.itemId) ?? "")).length,
   };
 }
 
@@ -250,11 +256,17 @@ export type ExamSectionScore = {
   maxPoints: number;
   administered: number;
   correct: number;
-  /** null when the section was not taken (e.g. speaking without a capable device). */
+  /**
+   * null when the section was not taken (e.g. speaking without a capable device), or when so few of its items were
+   * administered (listening items skipped) that their share says nothing about the section: MIN_ADMINISTERED_SHARE.
+   */
   points: number | null;
 };
 export type ExamGroupScore = { id: string; title: string; points: number | null; max: number; min: number; reachesThreshold: boolean | null };
 export type ExamScore = { sections: ExamSectionScore[]; groups: ExamGroupScore[]; complete: boolean; band: CompiledExamBand | null };
+
+/** Points stand for a whole section: at least half of a form's items must have been put to the learner. */
+export const MIN_ADMINISTERED_SHARE = 0.5;
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -298,10 +310,13 @@ export function scoreExam(track: CompiledExamTrack, itemResults: readonly Assess
     bySection.set(sid, [...(bySection.get(sid) ?? []), r]);
   }
   const taskOf = new Map(track.items.map((i) => [i.id, i.taskId]));
+  const formSize = (sectionId: string) =>
+    Math.min(...track.forms.map((f) => f.itemIds.filter((id) => sectionOf.get(id) === sectionId).length));
   const sections: ExamSectionScore[] = track.sections.map((s) => {
     const rows = bySection.get(s.id) ?? [];
+    const enough = rows.length > 0 && rows.length >= formSize(s.id) * MIN_ADMINISTERED_SHARE;
     const correct = rows.filter((r) => r.correct === true).length;
-    return { id: s.id, title: s.title, maxPoints: s.maxPoints, administered: rows.length, correct, points: rows.length === 0 ? null : round1(sectionShare(s, rows, taskOf) * s.maxPoints) };
+    return { id: s.id, title: s.title, maxPoints: s.maxPoints, administered: rows.length, correct, points: !enough ? null : round1(sectionShare(s, rows, taskOf) * s.maxPoints) };
   });
   const sectionScore = new Map(sections.map((s) => [s.id, s]));
   const groups: ExamGroupScore[] = track.passRule.groups.map((g) => {

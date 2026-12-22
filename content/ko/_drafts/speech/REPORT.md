@@ -1,6 +1,6 @@
 # speech — ingest report (ko-vi)
 
-Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 2
+Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -61,8 +61,7 @@ Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 2
 
 ## Validator errors (fix these records and ingest again)
 
-- speech: ko-vi:um-l2-e8: acceptedVariants differ from item ko.speak.m_tickets
-- speech: ko-cpx-s4-tickets_three: acceptedVariants differ from item ko.speak.cp4_tickets_three
+- none
 
 ## Written
 

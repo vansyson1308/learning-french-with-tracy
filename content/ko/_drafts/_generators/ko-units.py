@@ -409,7 +409,7 @@ Nội quy hay dùng:
 unit(4, "unit-k", "uk", "Chào hỏi ở chỗ làm", "Nói lời chào trang trọng với giám đốc, tổ trưởng, đồng nghiệp.", """
 ## Ba kiểu nói
 
-1. *합니다* — trang trọng: *알겠습니다*, *수고하셨습니다*, *감사합니다*. Dùng với giám đốc (*사장님*), trong cuộc họp, khi báo cáo.
+1. *합니다* — trang trọng: *알겠습니다*, *감사합니다*, *죄송합니다*. Dùng với giám đốc (*사장님*), trong cuộc họp, khi báo cáo.
 2. *해요* — lịch sự thân thiện: dùng hằng ngày với đồng nghiệp, người bán hàng.
 3. *반말* — nói thân mật với bạn thân hoặc người nhỏ tuổi hơn đã thân với mình. **Đừng** dùng với cấp trên, cũng đừng dùng với đồng nghiệp trẻ mới quen.
 

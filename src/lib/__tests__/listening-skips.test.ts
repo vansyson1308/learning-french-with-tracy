@@ -7,11 +7,12 @@ import { describe, expect, test } from "bun:test";
 import { buildCheckpointAttempt } from "../assessment/checkpoint";
 import { allObjectives, attainmentPolicy, checkpointFor, checkpointOrder, courseClaimableAt, objectiveFor } from "../assessment/content";
 import { deriveA1Estimate } from "../assessment/estimate";
-import { isListeningType, listeningSkipNotice, listeningSkips } from "../assessment/listening-skips";
+import { isListeningType, listeningSkipNotice, listeningSkips, placementListeningSkips } from "../assessment/listening-skips";
 import type { ObjectiveLearnerState } from "../assessment/states";
 import { allCourseProfiles, hasCapability } from "../course-profile";
 import { examTracksFor } from "../exam/content";
-import { examListeningSkips, itemResultsFor, scoreExam, sectionItems } from "../exam/engine";
+import { examListeningSkips, itemResultsFor, scoreExam, sectionItems, skippedListening } from "../exam/engine";
+import { emptySessionState, sessionReducer } from "../session/reducer";
 import { buildCheckpointSessionDefinition } from "../session/sources";
 
 const COURSES = allCourseProfiles().map((p) => p.id);
@@ -24,6 +25,25 @@ describe("the notice", () => {
     expect(listeningSkipNotice({ skipped: 0, answered: 4 })).toBe("none");
     expect(listeningSkipNotice({ skipped: 2, answered: 1 })).toBe("some");
     expect(listeningSkipNotice({ skipped: 3, answered: 0 })).toBe("all");
+  });
+});
+
+describe("placement", () => {
+  const items = (["listeningComprehension", "dictation", "select"] as const).map((type) => ({ id: type, exercise: { type } }));
+  test("an \"I don't know\" is no device that could not play the audio", () => {
+    const start = sessionReducer(emptySessionState(), {
+      type: "start",
+      sessionId: "p",
+      steps: items.map((i) => ({ type: "exercise", stepId: i.id, exercise: { type: i.exercise.type } as never })),
+      retryPolicy: "none",
+    });
+    const idk = sessionReducer(start, { type: "skip", declaredUnknown: true });
+    const device = sessionReducer(idk, { type: "skip" });
+    expect(device.skipped).toEqual({ listeningComprehension: true, dictation: true });
+    expect(device.declaredUnknown).toEqual({ listeningComprehension: true });
+    const answers = { listeningComprehension: "audio_unavailable", dictation: "audio_unavailable", select: null } as const;
+    expect(placementListeningSkips(items, answers, device.declaredUnknown!)).toEqual({ skipped: 1, answered: 0 });
+    expect(placementListeningSkips(items, { ...answers, dictation: true }, { listeningComprehension: true })).toEqual({ skipped: 0, answered: 1 });
   });
 });
 
@@ -87,7 +107,7 @@ describe("exam sittings without audio", () => {
 
       test(`${track.id}: all listening skipped — counted, no listening points, no readiness band`, () => {
         const rows = itemResultsFor(form.itemIds, read, undefined, skipAll);
-        expect(examListeningSkips(track, form.itemIds, rows)).toEqual({ skipped: audio.size, answered: 0 });
+        expect(examListeningSkips(track, skipAll, rows)).toEqual({ skipped: audio.size, answered: 0 });
         const score = scoreExam(track, rows);
         for (const s of listening) expect(score.sections.find((x) => x.id === s.id)!.points).toBeNull();
         expect(score.complete).toBe(false);
@@ -107,9 +127,37 @@ describe("exam sittings without audio", () => {
 
       test(`${track.id}: one listening item answered — the rest are reported as skipped, not as wrong`, () => {
         const ids = sectionItems(track, listening[0].id, form.formId).map((i) => i.id);
-        const rows = itemResultsFor(ids, { [ids[0]]: true }, undefined, Object.fromEntries(ids.slice(1).map((id) => [id, true])));
+        const skipped = Object.fromEntries(ids.slice(1).map((id) => [id, true]));
+        const rows = itemResultsFor(ids, { [ids[0]]: true }, undefined, skipped);
         expect(rows).toEqual([{ itemId: ids[0], correct: true }]);
-        expect(examListeningSkips(track, ids, rows)).toEqual({ skipped: ids.length - 1, answered: 1 });
+        expect(examListeningSkips(track, skipped, rows)).toEqual({ skipped: ids.length - 1, answered: 1 });
+        // One right answer is no listening score: 1 of 30 is not 100/100 (refuter, 2026-12-22).
+        const score = scoreExam(track, [...rows, ...itemResultsFor(form.itemIds.filter((id) => !ids.includes(id)), all)]);
+        const section = score.sections.find((x) => x.id === listening[0].id)!;
+        expect(section).toMatchObject({ administered: 1, correct: 1, points: null });
+        expect(score.band).toBeNull();
+      });
+
+      test(`${track.id}: from half of the listening items on, the answered ones are the score`, () => {
+        const ids = sectionItems(track, listening[0].id, form.formId).map((i) => i.id);
+        const half = Math.ceil(ids.length / 2);
+        const at = (n: number) => {
+          const skipped = Object.fromEntries(ids.slice(n).map((id) => [id, true]));
+          return scoreExam(track, itemResultsFor(ids, Object.fromEntries(ids.slice(0, n).map((id) => [id, true])), undefined, skipped)).sections.find((x) => x.id === listening[0].id)!.points;
+        };
+        expect(at(half - 1)).toBeNull();
+        expect(at(half)).not.toBeNull();
+      });
+
+      test(`${track.id}: one skip, then time up — only the one was skipped`, () => {
+        const ids = sectionItems(track, listening[0].id, form.formId).map((i) => i.id);
+        expect(examListeningSkips(track, { [ids[0]]: true }, itemResultsFor(ids, {}, undefined, { [ids[0]]: true }))).toEqual({ skipped: 1, answered: 0 });
+      });
+
+      test(`${track.id}: only listening leaves the score — a skipped speaking or reading item stays unanswered`, () => {
+        const every = Object.fromEntries(form.itemIds.map((id) => [id, true]));
+        const left = Object.keys(skippedListening(track, every));
+        expect(new Set(left)).toEqual(new Set(track.items.filter((i) => listening.some((s) => s.id === i.sectionId) && form.itemIds.includes(i.id)).map((i) => i.id)));
       });
     }
   }
