@@ -7,10 +7,11 @@
  *  - the number words of Portugal are the same numbers for a speech answer (dezasseis, catorze);
  *  - a typed word of Portugal counts against a key that has the Brazilian word, and a figure in a typed sentence against
  *    the number word of the key (alignAnswerToKey);
+ *  - the short forms of speech are the full words (tô = estou, pra = para, num = em um);
  *  - "1 kg" is read as "1 quilo" in a transcript.
  * Dictation and conjugation stay on the strict form, which spells and rewrites nothing.
  */
-import { articleTable, foldSpokenLatin, latinRules } from "./base";
+import { articleTable, foldSpokenLatin, latinRules, normalizeLenientLatin } from "./base";
 import type { LanguageRules, NegationRules } from "./types";
 
 const UNITS = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"];
@@ -63,11 +64,43 @@ function spokenNumberFormats(text: string): string {
     .replace(/\b(\d+|uma?|meio|dois)\s*kg\b/gi, (_, n: string) => `${n} ${/^(?:1|uma?|meio)$/i.test(n) ? "quilo" : "quilos"}`);
 }
 
+/**
+ * What a Brazilian says and types for the full word (tô = estou, pra = para, num = em um), with or without the accent; the
+ * learner's text and the key are both rewritten. "tão" is "so" and counts as "estão" only before a gerund or a place.
+ */
+const SHORT_FORMS: Readonly<Record<string, string>> = {
+  tô: "estou", to: "estou", tou: "estou", tá: "está", ta: "está", tamos: "estamos", tamo: "estamos",
+  pra: "para", pras: "para as", pro: "para o", pros: "para os", num: "em um", numa: "em uma", dum: "de um", duma: "de uma",
+  cê: "você", ce: "você", vc: "você", cês: "vocês", ces: "vocês", vcs: "vocês",
+};
+const isGerundOrPlace = (word: string | undefined) => word !== undefined && (/ndo$/.test(word) || ["em", "no", "na", "nos", "nas", "aqui"].includes(word));
+
+/** The short forms of a folded text written out; `accents` false for the lenient form. */
+function writeOut(folded: string, accents: boolean): string {
+  const plain = (word: string) => (accents ? word : word.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+  return folded
+    .replace(accents ? /(?<![^ ])d água(?![^ ])/g : /(?<![^ ])dagua(?![^ ])/g, `de ${plain("água")}`)
+    .split(" ")
+    .map((word, i, all) => {
+      if (word === plain("tão") && isGerundOrPlace(all[i + 1])) return plain("estão");
+      return Object.hasOwn(SHORT_FORMS, word) ? plain(SHORT_FORMS[word]!) : word;
+    })
+    .join(" ");
+}
+
+/** The lenient typed form: short forms written out, and 10:00 or 10h00 as 10h (figuresToWords reads it against the key). */
+function normalizeLenientPortuguese(text: string): string {
+  const times = text
+    .replace(/\b([01]?\d|2[0-4])(?::|h\s?)([0-5]\d)(?!\d)(?:\s*h\b)?/gi, (_, h: string, m: string) => (m === "00" ? `${Number(h)}h` : `${Number(h)}h e ${Number(m)}`))
+    .replace(/\b(\d{1,2}) h\b/gi, "$1h");
+  return writeOut(normalizeLenientLatin(times), false);
+}
+
 /** Portugal's spellings of three numbers; catorze is used in both countries. */
 const NUMBER_SPELLINGS: Readonly<Record<string, string>> = { dezasseis: "dezesseis", dezassete: "dezessete", dezanove: "dezenove", catorze: "quatorze" };
 
 function foldSpokenPortuguese(text: string): string {
-  return foldSpokenLatin(spokenNumberFormats(text)).replace(/\b(?:dezasseis|dezassete|dezanove|catorze)\b/g, (w) => NUMBER_SPELLINGS[w]);
+  return writeOut(foldSpokenLatin(spokenNumberFormats(text)), true).replace(/\b(?:dezasseis|dezassete|dezanove|catorze)\b/g, (w) => NUMBER_SPELLINGS[w]);
 }
 
 type Gender = "m" | "f";
@@ -136,7 +169,7 @@ export const portuguesePortugalWords = (): [string, string][] => TYPED.map(([por
 
 /** Determiners and joined prepositions, masculine to feminine, in the lenient form ("a" is also à: see alignWith). */
 const MASCULINE_TO_FEMININE: Readonly<Record<string, string>> = {
-  o: "a", os: "as", um: "uma", do: "da", dos: "das", no: "na", nos: "nas", num: "numa", pelo: "pela", pelos: "pelas",
+  o: "a", os: "as", um: "uma", do: "da", dos: "das", no: "na", nos: "nas", pelo: "pela", pelos: "pelas",
   meu: "minha", meus: "minhas", seu: "sua", seus: "suas", nosso: "nossa", este: "esta", esse: "essa", aquele: "aquela", outro: "outra", dois: "duas",
 };
 const FEMININE_TO_MASCULINE: Readonly<Record<string, string>> = Object.fromEntries(Object.entries(MASCULINE_TO_FEMININE).map(([m, f]) => [f, m]));
@@ -153,7 +186,9 @@ function figuresToWords(answer: string, key: string): string {
   if (!/\d/.test(answer) || /\d/.test(key) || key.split(" ").every((w) => NUMBER_WORD.has(w))) return answer;
   return answer
     .replace(/r\$ ?(\d{1,3})(?!\d)/g, (_, n: string) => (Number(n) === 1 ? "1 real" : `${n} reais`))
-    .replace(/(?<![^ ])(\d{1,2})h(?![^ ])/g, "$1 horas")
+    .replace(/(?<![^ ])(\d{1,2})h e 30(?![^ ])/g, hasWord(key, "meia") ? "$1 e meia" : "$1 e 30")
+    .replace(/(?<![^ ])(\d{1,2})h(?= e \d)/g, "$1")
+    .replace(/(?<![^ ])(\d{1,2})h(?![^ ])/g, hasWord(key, "horas") ? "$1 horas" : "$1")
     .replace(/(?<![^ ])(\d{1,3})(?![^ ])/g, (digits: string) => {
       if (Number(digits) > 100) return digits;
       const word = portugueseNumber(Number(digits)).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -234,6 +269,7 @@ export const pt: LanguageRules = latinRules(
     numberToWords: portugueseNumber,
     spellDigits: spellPortugueseDigits,
     foldSpoken: foldSpokenPortuguese,
+    normalizeLenient: normalizeLenientPortuguese,
     alignAnswerToKey: (answer, key) => alignWith(TYPED, figuresToWords(answer, key), key),
     alignWrittenToKey: (answer, key) => alignWith(WRITTEN, answer, key),
     yesNo: { yes: ["sim"], no: ["não"] },

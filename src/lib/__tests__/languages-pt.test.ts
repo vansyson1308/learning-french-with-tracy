@@ -211,6 +211,53 @@ describe("Portuguese negation in a transcript without commas", () => {
   });
 });
 
+describe("Portuguese short forms of speech (audit of 2026-12)", () => {
+  const same = (short: string, full: string) => {
+    expect([short, normalizeSpoken(short, rules)]).toEqual([short, normalizeSpoken(full, rules)]);
+    expect([short, accepts(full, short)]).toEqual([short, true]);
+  };
+
+  test("tô, tá, tamos, pra, pro, num and cê are the words they stand for, with or without the accent", () => {
+    same("Tô com vinte e cinco anos", "Estou com vinte e cinco anos");
+    same("to com fome", "estou com fome");
+    same("O chuveiro tá quebrado", "O chuveiro está quebrado");
+    same("ta bom", "está bom");
+    same("Tamos em casa", "Estamos em casa");
+    same("Eles tão comendo", "Eles estão comendo");
+    same("Vou pro trabalho", "Vou para o trabalho");
+    same("É pra você", "É para você");
+    same("Moro numa casa", "Moro em uma casa");
+    same("Um copo d'água", "Um copo de água");
+    same("Cê fala bem", "Você fala bem");
+  });
+
+  test("tão is so, except before a gerund or a place", () => {
+    expect(accepts("Ela é estão bonita", "Ela é tão bonita")).toBe(false);
+    expect(normalizeSpoken("é tão bonita", rules)).toBe("é tão bonita");
+    expect(accepts("Os livros estão na mesa", "Os livros tão na mesa")).toBe(true);
+  });
+
+  test("dictation and conjugation keep what was said", () => {
+    expect(rules.normalizeStrict("tá bom")).toBe("tá bom");
+  });
+});
+
+describe("Portuguese clock times in a typed sentence", () => {
+  test("10:00, 10h00, 10h and 10 horas are one time", () => {
+    for (const time of ["10:00", "10h00", "10h", "10 h", "10 horas"]) expect([time, accepts("O banco abre às dez horas.", `O banco abre às ${time}`)]).toEqual([time, true]);
+    for (const time of ["10:00", "10h"]) expect([time, accepts("O banco abre às dez.", `O banco abre às ${time}`)]).toEqual([time, true]);
+    expect(accepts("O museu fecha às cinco e meia.", "O museu fecha às 5:30")).toBe(true);
+    expect(accepts("Às nove e quinze.", "Às 9h15")).toBe(true);
+    expect(accepts("Às duas horas.", "Às 2:00")).toBe(true);
+  });
+
+  test("another time is another time", () => {
+    expect(accepts("O banco abre às dez.", "O banco abre às 10:30")).toBe(false);
+    expect(accepts("O banco abre às dez.", "O banco abre às 1:00")).toBe(false);
+    expect(accepts("O museu fecha às cinco e meia.", "O museu fecha às 5:00")).toBe(false);
+  });
+});
+
 describe("Portuguese articles, yes and no, labels", () => {
   test("the article split handles the four definite articles", () => {
     expect(rules.splitArticle("o livro")).toEqual({ article: "o", bare: "livro" });
