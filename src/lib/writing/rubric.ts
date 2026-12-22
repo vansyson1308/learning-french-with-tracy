@@ -26,6 +26,7 @@
 
 import { msg, type Message } from "../i18n/message";
 import { negationAwareMatcher } from "../languages/negation";
+import { withoutOtherPeople } from "../languages/other-person";
 import { alignedMatchKind, bestMatchKind, type MatchKind } from "../languages/reading-input";
 import { slotRunSpans } from "../languages/runs";
 import type { LanguageRules } from "../languages/types";
@@ -202,7 +203,10 @@ export function evaluateGuidedWriting(input: {
   const answerTokens = tokensOf(normalized);
   const tokenCount = answerTokens.length;
 
-  const kinds = new Map(rubric.requiredSlots.map((s) => [s, slotMatch(input.text, answerTokens, s, rules, rules.alignWrittenToKey)]));
+  // What is said of somebody else fills no slot, unless the task names that person (languages/other-person.ts).
+  const own = withoutOtherPeople(input.text, rules, rubric.requiredSlots.flatMap((s) => s.variants));
+  const ownTokens = own === input.text ? answerTokens : tokensOf(normalizeWritten(own, rules));
+  const kinds = new Map(rubric.requiredSlots.map((s) => [s, slotMatch(own, ownTokens, s, rules, rules.alignWrittenToKey)]));
   const matched = rubric.requiredSlots.filter((s) => kinds.get(s) !== null);
   const missing = rubric.requiredSlots
     .filter((s) => !matched.includes(s))

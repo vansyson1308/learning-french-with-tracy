@@ -128,6 +128,21 @@ export type LanguageRules = {
    * inside the field, for courses whose forms list a bare value and let the learner write around it (22 años).
    */
   formFieldWhole?: true;
+  /**
+   * D-10 review pass 2 (ko-vi): how a sentence says it is about somebody else (languages/other-person.ts): an optional
+   * possessive + a person + an optional attribute (이름) + a topic or subject particle, until a word that returns to the
+   * speaker (저는). `clauseEnd` is a regular expression source for the word that closes a subordinate clause. Absent =
+   * not checked.
+   */
+  otherPerson?: {
+    possessives: readonly string[];
+    people: readonly string[];
+    attributes: readonly string[];
+    topics: readonly string[];
+    subjects: readonly string[];
+    returns: readonly string[];
+    clauseEnd: string;
+  };
   /** Answer-key review pass 2: the optional frame of a whole spoken answer. Absent = the variant exactly. */
   utteranceFrame?: UtteranceFrame;
   /** Device TTS locale (BCP-47). */

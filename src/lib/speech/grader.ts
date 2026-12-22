@@ -18,6 +18,7 @@
  */
 
 import { expressesNegation, negationAwareMatcher } from "../languages/negation";
+import { withoutOtherPeople } from "../languages/other-person";
 import type { LanguageRules } from "../languages/types";
 
 /** Grading inputs an item author controls (subset of the speech schema). */
@@ -212,9 +213,13 @@ export function gradeSpokenAttempt(
         heard: finals.finalTranscript,
       };
     }
+    // What is said of somebody else fills no slot (languages/other-person.ts); without such a part nothing changes.
+    const own = spec.requiredConcepts ? withoutOtherPeople(transcripts[index]!, rules, [...spec.acceptedVariants, ...spec.requiredConcepts.flat()]) : "";
+    const ownNormalized = own === transcripts[index] ? normalized : normalizeSpoken(own, rules);
+    const ownReading = own === transcripts[index] ? heardReading : readingOf(ownNormalized, rules);
     if (
       spec.requiredConcepts &&
-      conceptsSatisfied(transcripts[index]!, tokens(normalized), heardReading === null ? null : tokens(heardReading), spec.requiredConcepts, rules, negationRequired())
+      conceptsSatisfied(own, tokens(ownNormalized), ownReading === null ? null : tokens(ownReading), spec.requiredConcepts, rules, negationRequired())
     ) {
       return {
         correct: true,

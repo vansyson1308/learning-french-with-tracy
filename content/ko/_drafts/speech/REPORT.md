@@ -1,6 +1,6 @@
 # speech — ingest report (ko-vi)
 
-Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 39
+Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -61,45 +61,7 @@ Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 39
 
 ## Validator errors (fix these records and ingest again)
 
-- speech: ko-vi:uk-l1-e10: requiredConcepts differ from item ko.speak.k_thanks
-- speech: ko-vi:uk-l2-e8: requiredConcepts differ from item ko.speak.k_leave_first
-- speech: ko-vi:uk-l2-e10: requiredConcepts differ from item ko.speak.k_excuse
-- speech: ko-vi:uk-l3-e8: requiredConcepts differ from item ko.speak.k_leave_first
-- speech: ko-vi:ul-l0-e9: requiredConcepts differ from item ko.speak.l_name
-- speech: ko-vi:ul-l0-e10: requiredConcepts differ from item ko.speak.l_from
-- speech: ko-vi:ul-l1-e7: requiredConcepts differ from item ko.speak.l_age
-- speech: ko-vi:ul-l1-e8: requiredConcepts differ from item ko.speak.l_work
-- speech: ko-vi:ul-l3-e6: requiredConcepts differ from item ko.speak.l_name
-- speech: ko-vi:ul-l3-e7: requiredConcepts differ from item ko.speak.l_from
-- speech: ko-vi:ul-l3-e8: requiredConcepts differ from item ko.speak.l_work
-- speech: ko-vi:um-l0-e9: acceptedVariants differ from item ko.speak.m_price
-- speech: ko-vi:um-l2-e8: acceptedVariants differ from item ko.speak.m_tickets
-- speech: ko-vi:um-l2-e8: requiredConcepts differ from item ko.speak.m_tickets
-- speech: ko-vi:um-l3-e6: acceptedVariants differ from item ko.speak.m_price
-- speech: ko-vi:un-l0-e8: instruction differs from item ko.speak.n_box
-- speech: ko-vi:un-l1-e8: instruction differs from item ko.speak.n_car
-- speech: ko-vi:un-l1-e9: instruction differs from item ko.speak.n_cat
-- speech: ko-vi:un-l2-e9: requiredConcepts differ from item ko.speak.n_tomorrow
-- speech: ko-vi:un-l3-e6: instruction differs from item ko.speak.n_box
-- speech: ko-vi:un-l3-e7: instruction differs from item ko.speak.n_car
-- speech: ko-vi:un-l3-e8: instruction differs from item ko.speak.n_cat
-- speech: ko-cpx-s4-thanks_water: requiredConcepts differ from item ko.speak.cp4_thanks_water
-- speech: ko-cpx-s4-name_lan: requiredConcepts differ from item ko.speak.cp4_name_lan
-- speech: ko-cpx-s4-vietnamese: requiredConcepts differ from item ko.speak.cp4_vietnamese
-- speech: ko-cpx-s4-job: requiredConcepts differ from item ko.speak.cp4_job
-- speech: ko-cpx-s4-work_store: requiredConcepts differ from item ko.speak.cp4_work_store
-- speech: ko-cpx-s4-price_tea: acceptedVariants differ from item ko.speak.cp4_price_tea
-- speech: ko-cpx-s4-tickets_three: acceptedVariants differ from item ko.speak.cp4_tickets_three
-- speech: ko-cpx-s4-tickets_three: requiredConcepts differ from item ko.speak.cp4_tickets_three
-- speech: ko-cpx-s4-desc_dog: instruction differs from item ko.speak.cp4_desc_dog
-- speech: ko-cpx-s4-desc_bag: instruction differs from item ko.speak.cp4_desc_bag
-- speech: ko-cpx-s4-desc_room: instruction differs from item ko.speak.cp4_desc_room
-- speech: ko-cpx-s4-desc_bike: acceptedVariants differ from item ko.speak.cp4_desc_bike
-- speech: ko-cpx-s4-desc_bike: instruction differs from item ko.speak.cp4_desc_bike
-- speech: ko-cpx-cap-speak_price: acceptedVariants differ from item ko.speak.a1cap_price_coffee
-- speech: ko-plx-s4-name: requiredConcepts differ from item ko.speak.pl_name_minh
-- speech: ko-plx-s4-age: requiredConcepts differ from item ko.speak.pl_age
-- speech: ko-plx-s4-car: instruction differs from item ko.speak.pl_big_car
+- none
 
 ## Written
 

@@ -1,6 +1,6 @@
 # scenarios — ingest report (ko-vi)
 
-Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 22
+Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -27,28 +27,7 @@ Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 22
 
 ## Validator errors (fix these records and ingest again)
 
-- speech: ko-vi:uk-l1-e10: requiredConcepts differ from item ko.speak.k_thanks
-- speech: ko-vi:uk-l2-e8: requiredConcepts differ from item ko.speak.k_leave_first
-- speech: ko-vi:uk-l2-e10: requiredConcepts differ from item ko.speak.k_excuse
-- speech: ko-vi:uk-l3-e8: requiredConcepts differ from item ko.speak.k_leave_first
-- speech: ko-vi:ul-l0-e9: requiredConcepts differ from item ko.speak.l_name
-- speech: ko-vi:ul-l0-e10: requiredConcepts differ from item ko.speak.l_from
-- speech: ko-vi:ul-l1-e7: requiredConcepts differ from item ko.speak.l_age
-- speech: ko-vi:ul-l1-e8: requiredConcepts differ from item ko.speak.l_work
-- speech: ko-vi:ul-l3-e6: requiredConcepts differ from item ko.speak.l_name
-- speech: ko-vi:ul-l3-e7: requiredConcepts differ from item ko.speak.l_from
-- speech: ko-vi:ul-l3-e8: requiredConcepts differ from item ko.speak.l_work
-- speech: ko-vi:um-l0-e9: acceptedVariants differ from item ko.speak.m_price
-- speech: ko-vi:um-l2-e8: acceptedVariants differ from item ko.speak.m_tickets
-- speech: ko-vi:um-l2-e8: requiredConcepts differ from item ko.speak.m_tickets
-- speech: ko-vi:um-l3-e6: acceptedVariants differ from item ko.speak.m_price
-- speech: ko-vi:un-l0-e8: instruction differs from item ko.speak.n_box
-- speech: ko-vi:un-l1-e8: instruction differs from item ko.speak.n_car
-- speech: ko-vi:un-l1-e9: instruction differs from item ko.speak.n_cat
-- speech: ko-vi:un-l2-e9: requiredConcepts differ from item ko.speak.n_tomorrow
-- speech: ko-vi:un-l3-e6: instruction differs from item ko.speak.n_box
-- speech: ko-vi:un-l3-e7: instruction differs from item ko.speak.n_car
-- speech: ko-vi:un-l3-e8: instruction differs from item ko.speak.n_cat
+- none
 
 ## Written
 

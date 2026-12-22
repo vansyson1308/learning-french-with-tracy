@@ -425,6 +425,20 @@ const SLOT_RUNS: SlotRunRules = {
   },
 };
 
+/** 제 친구는 …, 형이 …, 제 친구 이름은 …: said of somebody else, not of the speaker. 아파서, 오니까, 가는데 … close a clause (에서, 께서 do not). */
+const OTHER_PERSON: NonNullable<LanguageRules["otherPerson"]> = {
+  possessives: ["제", "저의", "내", "나의", "우리", "저희"],
+  people: [
+    "친구", "동생", "남동생", "여동생", "언니", "누나", "오빠", "형", "부모님", "어머니", "엄마", "아버지", "아빠", "아내", "남편", "아들", "딸", "아이",
+    "할머니", "할아버지", "동료", "룸메이트", "가족",
+  ],
+  attributes: ["이름"],
+  topics: ["은", "는", "께서는"],
+  subjects: ["이", "가", "께서"],
+  clauseEnd: "(?:[^\\s에께]서|니까|데|지만|으면|려고)",
+  returns: ["저는", "저도", "제가", "전", "나는", "나도", "내가"],
+};
+
 const TITLES = ["반장님", "사장님", "선생님", "팀장님", "부장님", "과장님", "기사님", "사모님", "아저씨", "아주머니", "아줌마", "이모님", "여러분"];
 
 /**
@@ -463,6 +477,7 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
     knownReading: (token) => NUMBER_TOKEN.test(token),
     slotRuns: SLOT_RUNS,
     formFieldWhole: true,
+    otherPerson: OTHER_PERSON,
     utteranceFrame: UTTERANCE_FRAME,
     fold: (text) => collapseSpaces(koreanKeystrokes(widthFold(text))),
     charsPerSecBand: KO_READING_SPEED,
