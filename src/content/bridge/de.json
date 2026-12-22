@@ -46,13 +46,6 @@
       "enId": "en:w:milk",
       "sense": "sữa"
     },
-    "de:w:essen": {
-      "match": "same",
-      "pos": "same",
-      "word": "eat",
-      "enId": "en:w:eat",
-      "sense": "ăn"
-    },
     "de:w:trinken": {
       "match": "same",
       "pos": "same",
@@ -130,14 +123,6 @@
       "word": "rice",
       "enId": "en:w:rice",
       "sense": "cơm, gạo"
-    },
-    "de:w:ei": {
-      "match": "false",
-      "pos": "same",
-      "word": "eye",
-      "enId": "en:w:eye",
-      "sense": "mắt",
-      "note": "das Ei đọc giống eye nhưng là quả trứng; mắt là das Auge."
     },
     "de:w:fisch": {
       "match": "same",
@@ -505,7 +490,7 @@
       "pos": "different",
       "word": "order",
       "enId": "en:w:order",
-      "sense": "gọi món, đặt hàng; đơn hàng",
+      "sense": "trật tự, thứ tự; gọi món",
       "note": "die Ordnung là trật tự, in Ordnung là ổn; gọi món là bestellen."
     },
     "de:w:fallen": {
@@ -573,14 +558,6 @@
       "word": "family",
       "enId": "en:w:family",
       "sense": "gia đình"
-    },
-    "de:w:viel": {
-      "match": "false",
-      "pos": "different",
-      "word": "feel",
-      "enId": "en:w:feel",
-      "sense": "cảm thấy",
-      "note": "viel đọc giống feel nhưng là nhiều; cảm thấy là fühlen."
     },
     "de:w:weit": {
       "match": "false",
@@ -1049,14 +1026,6 @@
       "enId": "en:w:million",
       "sense": "một triệu"
     },
-    "de:w:ruhen": {
-      "match": "false",
-      "pos": "same",
-      "word": "run",
-      "enId": "en:w:run",
-      "sense": "chạy",
-      "note": "ruhen là nghỉ ngơi, không phải chạy (run)."
-    },
     "de:w:hoch": {
       "match": "same",
       "pos": "same",
@@ -1071,13 +1040,6 @@
       "enId": "en:w:find",
       "sense": "tìm thấy",
       "note": "herausfinden là tìm ra sự thật, thông tin; tìm thấy đồ vật là finden."
-    },
-    "de:w:su": {
-      "match": "same",
-      "pos": "same",
-      "word": "sweet",
-      "enId": "en:w:sweet",
-      "sense": "ngọt"
     },
     "de:w:foto": {
       "match": "same",
@@ -1211,8 +1173,8 @@
       "pos": "same",
       "word": "rest",
       "enId": "en:w:rest",
-      "sense": "sự nghỉ ngơi; nghỉ ngơi",
-      "note": "der Rest chỉ là phần còn lại, không phải sự nghỉ ngơi."
+      "sense": "phần còn lại; nghỉ ngơi",
+      "note": "der Rest chỉ là phần còn lại (the rest), không phải sự nghỉ ngơi."
     },
     "de:w:antwort": {
       "match": "same",
@@ -1528,8 +1490,8 @@
       "pos": "different",
       "word": "stand",
       "enId": "en:w:stand",
-      "sense": "đứng",
-      "note": "der Stand là quầy hàng, tình trạng; đứng (stand) là stehen."
+      "sense": "đứng; (danh từ) quầy hàng",
+      "note": "der Stand là quầy hàng, còn là tình trạng; động từ đứng (stand) là stehen."
     },
     "de:w:sommer": {
       "match": "same",
@@ -1569,11 +1531,11 @@
       "note": "der Song là bài nhạc pop; bài hát nói chung là Lied."
     },
     "de:w:kuchen": {
-      "match": "same",
+      "match": "false",
       "pos": "same",
-      "word": "cake",
-      "enId": "en:w:cake",
-      "sense": "bánh ngọt",
+      "word": "kitchen",
+      "enId": "en:w:kitchen",
+      "sense": "nhà bếp",
       "note": "der Kuchen là bánh ngọt; nhà bếp (kitchen) là die Küche."
     },
     "de:w:freitag": {
@@ -1598,14 +1560,6 @@
       "enId": "en:w:school",
       "sense": "trường học",
       "note": "der Schüler là học sinh; trường học (school) là die Schule."
-    },
-    "de:w:brust": {
-      "match": "false",
-      "pos": "different",
-      "word": "brush",
-      "enId": "en:w:brush",
-      "sense": "chải, đánh (răng)",
-      "note": "die Brust là ngực, không phải chải (brush)."
     },
     "de:w:offizier": {
       "match": "false",
@@ -1755,7 +1709,7 @@
       "pos": "different",
       "word": "cross",
       "enId": "en:w:cross",
-      "sense": "băng qua",
+      "sense": "dấu chữ thập; băng qua",
       "note": "das Kreuz là dấu chữ thập, thánh giá; băng qua (cross) là überqueren."
     },
     "de:w:meistens": {
@@ -1847,7 +1801,7 @@
       "word": "the",
       "enId": "en:w:the",
       "sense": "(mạo từ xác định)",
-      "note": "der chỉ đi với danh từ giống đực; the đi với mọi danh từ."
+      "note": "der đi với danh từ giống đực làm chủ ngữ; the đi với mọi danh từ."
     },
     "de:w:das": {
       "match": "shifted",
@@ -1894,13 +1848,6 @@
       "enId": "en:w:what",
       "sense": "gì, cái gì",
       "note": "was là cái gì; đừng nhầm với was trong tiếng Anh."
-    },
-    "de:w:zu": {
-      "match": "same",
-      "pos": "same",
-      "word": "to",
-      "enId": "en:w:to",
-      "sense": "đến, tới"
     },
     "de:w:wenn": {
       "match": "shifted",
@@ -1970,7 +1917,7 @@
       "word": "mine",
       "enId": "en:w:mine",
       "sense": "của tôi (đứng một mình)",
-      "note": "mein đứng trước danh từ như my: mein Buch; mine là meiner."
+      "note": "mein đứng trước danh từ như my: mein Buch; mine là meiner, meine, meins."
     },
     "de:w:all": {
       "match": "same",
@@ -2175,14 +2122,6 @@
       "word": "boss",
       "enId": "en:w:boss",
       "sense": "sếp"
-    },
-    "de:w:schiff": {
-      "match": "false",
-      "pos": "same",
-      "word": "shift",
-      "enId": "en:w:shift",
-      "sense": "ca làm việc",
-      "note": "das Schiff là con tàu, không phải ca làm việc (shift)."
     },
     "de:w:kleid": {
       "match": "shifted",
@@ -2450,7 +2389,7 @@
       "word": "cross",
       "enId": "en:w:cross",
       "sense": "băng qua",
-      "note": "ankreuzen là đánh dấu x vào ô, không phải băng qua (cross)."
+      "note": "ankreuzen là đánh dấu chéo (a cross) vào ô, không phải băng qua (to cross)."
     },
     "de:w:antworten": {
       "match": "same",
@@ -2582,14 +2521,6 @@
       "sense": "tên",
       "note": "der Familienname chỉ là họ; tên nói chung là Name."
     },
-    "de:w:feiern": {
-      "match": "false",
-      "pos": "different",
-      "word": "fire",
-      "enId": "en:w:fire",
-      "sense": "lửa, đám cháy",
-      "note": "feiern là ăn mừng, không phải lửa (fire); lửa là Feuer."
-    },
     "de:w:fehlen": {
       "match": "false",
       "pos": "same",
@@ -2703,13 +2634,6 @@
       "word": "information",
       "enId": "en:w:information",
       "sense": "thông tin"
-    },
-    "de:w:ja": {
-      "match": "same",
-      "pos": "same",
-      "word": "yes",
-      "enId": "en:w:yes",
-      "sense": "vâng, có"
     },
     "de:w:kalt": {
       "match": "same",
@@ -2888,12 +2812,12 @@
       "note": "das Praktikum là kỳ thực tập ở nơi làm việc; luyện tập là üben."
     },
     "de:w:praxis": {
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "word": "practice",
       "enId": "en:w:practice",
-      "sense": "luyện tập",
-      "note": "die Praxis là phòng khám của bác sĩ, không phải luyện tập (practice)."
+      "sense": "luyện tập; phòng khám (của bác sĩ)",
+      "note": "die Praxis ở đây là phòng khám của bác sĩ; luyện tập (practice) là üben."
     },
     "de:w:preis": {
       "match": "same",
@@ -3045,7 +2969,7 @@
       "pos": "different",
       "word": "text",
       "enId": "en:w:text",
-      "sense": "nhắn tin",
+      "sense": "văn bản; nhắn tin",
       "note": "der Text là văn bản, bài đọc; nhắn tin (text) là eine Nachricht schicken."
     },
     "de:w:toilette": {
@@ -3062,14 +2986,6 @@
       "word": "tomato",
       "enId": "en:w:tomato",
       "sense": "quả cà chua"
-    },
-    "de:w:treppe": {
-      "match": "false",
-      "pos": "same",
-      "word": "trip",
-      "enId": "en:w:trip",
-      "sense": "chuyến đi",
-      "note": "die Treppe là cầu thang, không phải chuyến đi (trip); chuyến đi là Reise."
     },
     "de:w:ubernachten": {
       "match": "shifted",
@@ -3223,14 +3139,6 @@
       "sense": "kể, bảo",
       "note": "der Teller là cái đĩa, không phải kể, bảo (tell)."
     },
-    "de:w:gabel": {
-      "match": "false",
-      "pos": "same",
-      "word": "table",
-      "enId": "en:w:table",
-      "sense": "cái bàn",
-      "note": "die Gabel là cái nĩa, không phải cái bàn (table); cái bàn là Tisch."
-    },
     "de:w:nudel": {
       "match": "same",
       "pos": "same",
@@ -3320,14 +3228,6 @@
       "word": "passport",
       "enId": "en:w:passport",
       "sense": "hộ chiếu"
-    },
-    "de:w:wolke": {
-      "match": "false",
-      "pos": "different",
-      "word": "walk",
-      "enId": "en:w:walk",
-      "sense": "đi bộ",
-      "note": "die Wolke là đám mây, không phải đi bộ (walk)."
     }
   },
   "near": {
@@ -3345,9 +3245,6 @@
     ],
     "de:w:milch": [
       "en:w:milk"
-    ],
-    "de:w:essen": [
-      "en:w:eat"
     ],
     "de:w:trinken": [
       "en:w:drink"
@@ -3473,6 +3370,7 @@
     ],
     "de:w:neu": [
       "en:w:new",
+      "es:w:nueva",
       "es:w:nuevo"
     ],
     "de:w:mutter": [
@@ -3660,9 +3558,6 @@
     "de:w:hoch": [
       "en:w:high"
     ],
-    "de:w:su": [
-      "en:w:sweet"
-    ],
     "de:w:foto": [
       "en:w:photo",
       "es:w:foto",
@@ -3782,9 +3677,6 @@
     "de:w:dieb": [
       "en:w:thief"
     ],
-    "de:w:kuchen": [
-      "en:w:cake"
-    ],
     "de:w:freitag": [
       "en:w:friday"
     ],
@@ -3846,9 +3738,6 @@
     ],
     "de:w:was": [
       "en:w:what"
-    ],
-    "de:w:zu": [
-      "en:w:to"
     ],
     "de:w:dieser": [
       "en:w:this"
@@ -4043,9 +3932,6 @@
       "en:w:information",
       "es:w:informacion",
       "it:w:informazione"
-    ],
-    "de:w:ja": [
-      "en:w:yes"
     ],
     "de:w:kalt": [
       "en:w:cold"

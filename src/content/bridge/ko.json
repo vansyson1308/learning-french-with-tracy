@@ -254,15 +254,6 @@
       "sense": "bữa ăn sáng, ăn lót dạ",
       "note": "점심 là bữa trưa hoặc buổi trưa; không phải bữa sáng."
     },
-    "ko:w:siksa": {
-      "match": "false",
-      "pos": "different",
-      "word": "thực sự",
-      "reading": "thực sự",
-      "chars": "食事",
-      "sense": "đúng là thật, quả thật",
-      "note": "식사 là bữa ăn; không liên quan đến \"thực sự\"."
-    },
     "ko:w:sijang": {
       "match": "shifted",
       "pos": "same",
@@ -316,7 +307,7 @@
       "sense": "ngày sinh, ngày kỷ niệm ngày sinh"
     },
     "ko:w:sigan": {
-      "match": "shifted",
+      "match": "same",
       "pos": "same",
       "word": "thời gian",
       "reading": "thời gian",
@@ -340,6 +331,15 @@
       "reading": "ký túc xá",
       "chars": "寄宿舍",
       "sense": "chỗ ở tập thể của trường, nhà máy"
+    },
+    "ko:w:hwajangsil": {
+      "match": "false",
+      "pos": "different",
+      "word": "hoá trang",
+      "reading": "hoá trang thất",
+      "chars": "化粧室",
+      "sense": "trang điểm, cải trang để diễn",
+      "note": "화장실 là nhà vệ sinh; 화장 là trang điểm, gần với hoá trang, nhưng cả từ không nói về trang điểm."
     },
     "ko:w:gongjang": {
       "match": "false",
@@ -399,6 +399,14 @@
       "chars": "入口",
       "sense": "mua hàng từ nước ngoài về",
       "note": "입구 là lối vào; không liên quan đến mua hàng từ nước ngoài."
+    },
+    "ko:w:jido": {
+      "match": "same",
+      "pos": "same",
+      "word": "địa đồ",
+      "reading": "địa đồ",
+      "chars": "地圖",
+      "sense": "bản đồ (cách nói cũ)"
     },
     "ko:w:gyotongkadeu": {
       "match": "shifted",
@@ -487,13 +495,13 @@
       "note": "친절하다 là tử tế, tận tình, cả với người lạ; thân thiết là gắn bó với nhau."
     },
     "ko:w:piryohada": {
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "word": "tất yếu",
       "reading": "tất yếu",
       "chars": "必要",
-      "sense": "chắc chắn phải xảy ra",
-      "note": "필요하다 là cần, cần có; không phải \"chắc chắn sẽ xảy ra\"."
+      "sense": "chắc chắn phải xảy ra; không thể thiếu",
+      "note": "필요하다 là cần, cần có, dùng hằng ngày; tất yếu nay thường nói điều chắc chắn phải xảy ra."
     },
     "ko:w:haengbokada": {
       "match": "same",
@@ -539,6 +547,24 @@
       "sense": "không có nguy hiểm",
       "note": "안전 là danh từ \"sự an toàn\"; tính từ là 안전하다."
     },
+    "ko:w:anjeonmo": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "an toàn",
+      "reading": "an toàn mạo",
+      "chars": "安全帽",
+      "sense": "không có nguy hiểm",
+      "note": "안전 là an toàn, 모 là mũ: 안전모 là mũ bảo hộ."
+    },
+    "ko:w:anjeonhwa": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "an toàn",
+      "reading": "an toàn ngoa",
+      "chars": "安全靴",
+      "sense": "không có nguy hiểm",
+      "note": "안전 là an toàn, 화 là giày: 안전화 là giày bảo hộ."
+    },
     "ko:w:wiheom": {
       "match": "same",
       "pos": "different",
@@ -572,8 +598,17 @@
       "word": "xuất nhập",
       "reading": "xuất nhập",
       "chars": "出入",
-      "sense": "đưa ra và đưa vào hàng, tiền",
-      "note": "출입 là việc người ra vào một nơi; xuất nhập chủ yếu nói về hàng hoá, tiền bạc."
+      "sense": "đưa ra đưa vào; ra vào một nước",
+      "note": "출입 là việc người ra vào một nơi bất kỳ; xuất nhập hay gặp trong \"xuất nhập khẩu\", \"xuất nhập cảnh\"."
+    },
+    "ko:w:bisanggu": {
+      "match": "false",
+      "pos": "different",
+      "word": "phi thường",
+      "reading": "phi thường khẩu",
+      "chars": "非常口",
+      "sense": "khác thường, xuất chúng",
+      "note": "비상구 là lối thoát hiểm; 비상 là tình huống khẩn cấp, không phải phi thường."
     },
     "ko:w:bullyang": {
       "match": "false",
@@ -716,13 +751,13 @@
       "sense": "máy để gọi, nói chuyện từ xa"
     },
     "ko:w:munja": {
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "word": "văn tự",
       "reading": "văn tự",
       "chars": "文字",
       "sense": "chữ viết; giấy tờ mua bán thời xưa",
-      "note": "문자 ở đây là tin nhắn điện thoại; không phải giấy tờ."
+      "note": "문자 vốn là chữ viết, như văn tự; trong đời thường 문자 là tin nhắn điện thoại."
     },
     "ko:w:bimilbeonho": {
       "match": "shifted",
@@ -751,12 +786,22 @@
       "note": "생활 là cuộc sống nói chung; sinh hoạt hẹp hơn, là việc ăn ở hằng ngày, họp nhóm."
     },
     "ko:w:munje": {
-      "match": "same",
+      "match": "shifted",
       "pos": "same",
       "word": "vấn đề",
       "reading": "vấn đề",
       "chars": "問題",
-      "sense": "điều cần xem xét, giải quyết"
+      "sense": "điều cần xem xét, giải quyết",
+      "note": "문제 vừa là vấn đề, vừa là câu hỏi, bài tập trong đề thi."
+    },
+    "ko:w:baekhwajeom": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "bách hoá",
+      "reading": "bách hoá điếm",
+      "chars": "百貨店",
+      "sense": "hàng tiêu dùng đủ loại",
+      "note": "백화 là bách hoá, 점 là cửa hàng: 백화점 là trung tâm thương mại nhiều quầy hàng."
     },
     "ko:w:daehakgyo": {
       "match": "same",
@@ -781,7 +826,7 @@
       "word": "cao đẳng",
       "reading": "cao đẳng học sinh",
       "chars": "高等學生",
-      "sense": "trường nghề sau trung học phổ thông",
+      "sense": "bậc học dưới đại học, sau phổ thông",
       "note": "고등학생 là học sinh cấp ba; không phải sinh viên cao đẳng."
     },
     "ko:w:sayonghada": {
@@ -930,6 +975,15 @@
       "sense": "con gái đến tuổi dậy thì, còn trẻ",
       "note": "소녀 gồm cả bé gái còn nhỏ tuổi; thiếu nữ là con gái đã lớn."
     },
+    "ko:w:gyeongchalseo": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "cảnh sát",
+      "reading": "cảnh sát thự",
+      "chars": "警察署",
+      "sense": "lực lượng giữ trật tự, bắt tội phạm",
+      "note": "경찰 là cảnh sát, 서 là sở: 경찰서 là đồn cảnh sát."
+    },
     "ko:w:daesagwan": {
       "match": "same",
       "pos": "same",
@@ -962,7 +1016,16 @@
       "word": "hoả tai",
       "reading": "hoả tai",
       "chars": "火災",
-      "sense": "nạn cháy, hoả hoạn"
+      "sense": "nạn cháy, hoả hoạn (cách nói cũ)"
+    },
+    "ko:w:bohogu": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "bảo hộ",
+      "reading": "bảo hộ cụ",
+      "chars": "保護具",
+      "sense": "che chở, giữ cho an toàn",
+      "note": "보호 là bảo hộ, 구 là đồ dùng: 보호구 là đồ bảo hộ."
     },
     "ko:w:geomsa": {
       "match": "same",
@@ -1024,6 +1087,15 @@
       "chars": "內科",
       "sense": "ngành chữa bệnh không cần mổ"
     },
+    "ko:w:sohwaje": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "tiêu hoá",
+      "reading": "tiêu hoá tễ",
+      "chars": "消化劑",
+      "sense": "biến thức ăn thành chất nuôi cơ thể",
+      "note": "소화 là tiêu hoá, 제 là thuốc: 소화제 là thuốc tiêu hoá."
+    },
     "ko:w:doenjangjjigae": {
       "match": "shifted",
       "pos": "same",
@@ -1068,6 +1140,15 @@
       "chars": "高速",
       "sense": "có tốc độ cao, như đường cao tốc",
       "note": "고속 là cao tốc, 버스 là xe buýt: 고속버스 là xe khách chạy đường cao tốc."
+    },
+    "ko:w:jeon-gi": {
+      "match": "shifted",
+      "pos": "different",
+      "word": "điện khí hoá",
+      "reading": "điện khí",
+      "chars": "電氣",
+      "sense": "đưa điện vào sản xuất và đời sống",
+      "note": "전기 là điện dùng hằng ngày; tiếng Việt còn từ này trong \"điện khí hoá\"."
     },
     "ko:w:gwallibi": {
       "match": "same",
@@ -1162,6 +1243,15 @@
       "chars": "親",
       "sense": "gần gũi, quý mến nhau"
     },
+    "ko:w:yumyeonghada": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "hữu danh vô thực",
+      "reading": "hữu danh",
+      "chars": "有名",
+      "sense": "có tiếng nhưng không có thực chất",
+      "note": "유명하다 là nổi tiếng, thường là lời khen, không có ý \"vô thực\"."
+    },
     "ko:w:anjeonhada": {
       "match": "same",
       "pos": "same",
@@ -1171,12 +1261,13 @@
       "sense": "không có nguy hiểm"
     },
     "ko:w:isanghada": {
-      "match": "same",
+      "match": "shifted",
       "pos": "same",
       "word": "dị thường",
       "reading": "dị thường",
       "chars": "異常",
-      "sense": "lạ, khác hẳn bình thường"
+      "sense": "lạ, khác hẳn bình thường",
+      "note": "이상하다 là lạ, có gì không ổn, dùng hằng ngày; dị thường mạnh hơn, là khác hẳn bình thường."
     },
     "ko:w:gandanhada": {
       "match": "same",
@@ -1963,7 +2054,7 @@
         },
         {
           "id": "ko:w:jangnyeon",
-          "from": "tác",
+          "from": "tạc",
           "to": "작",
           "char": "昨",
           "shown": "□년",

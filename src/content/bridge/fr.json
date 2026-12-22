@@ -35,14 +35,6 @@
       "sense": "người quản lý",
       "note": "manger là ăn, không phải người quản lý (manager)."
     },
-    "fr:w:oui": {
-      "match": "false",
-      "pos": "different",
-      "word": "we",
-      "enId": "en:w:we",
-      "sense": "chúng tôi, chúng ta",
-      "note": "oui đọc gần giống we nhưng nghĩa là \"vâng, có\"."
-    },
     "fr:w:non": {
       "match": "same",
       "pos": "same",
@@ -203,7 +195,8 @@
       "pos": "same",
       "word": "reason",
       "enId": "en:w:reason",
-      "sense": "lý do"
+      "sense": "lý do",
+      "note": "raison là lý do; avoir raison là nói đúng: Tu as raison."
     },
     "fr:w:papier": {
       "match": "same",
@@ -240,7 +233,7 @@
       "word": "money",
       "enId": "en:w:money",
       "sense": "tiền",
-      "note": "monnaie chỉ là tiền lẻ, tiền trả lại; tiền nói chung là argent."
+      "note": "monnaie thường là tiền lẻ, tiền trả lại; tiền nói chung là argent."
     },
     "fr:w:rester": {
       "match": "false",
@@ -330,7 +323,7 @@
       "word": "travel",
       "enId": "en:w:travel",
       "sense": "đi du lịch",
-      "note": "travailler là làm việc; chuyến đi là voyage."
+      "note": "travailler là làm việc; đi du lịch (travel) là voyager."
     },
     "fr:w:restaurant": {
       "match": "same",

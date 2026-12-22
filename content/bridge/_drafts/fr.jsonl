@@ -2,7 +2,6 @@
 {"id": "fr:w:fille", "enId": "en:w:fill", "match": "false", "pos": "different", "enSense": "đổ đầy; điền", "note": "fille là cô bé, con gái, không phải đổ đầy hay điền (fill).", "rule": null}
 {"id": "fr:w:pain", "enId": "en:w:pain", "match": "false", "pos": "same", "enSense": "cơn đau", "note": "pain là bánh mì, không phải cơn đau (pain).", "rule": null}
 {"id": "fr:w:manger", "enId": "en:w:manager", "match": "false", "pos": "different", "enSense": "người quản lý", "note": "manger là ăn, không phải người quản lý (manager).", "rule": null}
-{"id": "fr:w:oui", "enId": "en:w:we", "match": "false", "pos": "different", "enSense": "chúng tôi, chúng ta", "note": "oui đọc gần giống we nhưng nghĩa là \"vâng, có\".", "rule": null}
 {"id": "fr:w:non", "enId": "en:w:no", "match": "same", "pos": "same", "enSense": "không", "rule": null}
 {"id": "fr:w:cafe", "enId": "en:w:coffee", "match": "same", "pos": "same", "enSense": "cà phê", "rule": null}
 {"id": "fr:w:the", "enId": "en:w:tea", "match": "same", "pos": "same", "enSense": "trà", "rule": null}
@@ -24,12 +23,12 @@
 {"id": "fr:w:question", "enId": "en:w:question", "match": "same", "pos": "same", "enSense": "câu hỏi", "rule": null}
 {"id": "fr:w:message", "enId": "en:w:message", "match": "same", "pos": "same", "enSense": "tin nhắn", "rule": null}
 {"id": "fr:w:moment", "enId": "en:w:moment", "match": "same", "pos": "same", "enSense": "lát, khoảnh khắc", "rule": null}
-{"id": "fr:w:raison", "enId": "en:w:reason", "match": "same", "pos": "same", "enSense": "lý do", "rule": null}
+{"id": "fr:w:raison", "enId": "en:w:reason", "match": "same", "pos": "same", "enSense": "lý do", "rule": null, "note": "raison là lý do; avoir raison là nói đúng: Tu as raison."}
 {"id": "fr:w:papier", "enId": "en:w:paper", "match": "same", "pos": "same", "enSense": "giấy", "rule": null}
 {"id": "fr:w:attention", "enId": "en:w:attention", "match": "same", "pos": "same", "enSense": "sự chú ý", "rule": null}
 {"id": "fr:w:musique", "enId": "en:w:music", "match": "same", "pos": "same", "enSense": "âm nhạc", "rule": "-ique ~ -ic"}
 {"id": "fr:w:librairie", "enId": "en:w:library", "match": "false", "pos": "same", "enSense": "thư viện", "note": "librairie là hiệu sách; thư viện là bibliothèque.", "rule": null}
-{"id": "fr:w:monnaie", "enId": "en:w:money", "match": "shifted", "pos": "same", "enSense": "tiền", "note": "monnaie chỉ là tiền lẻ, tiền trả lại; tiền nói chung là argent.", "rule": null}
+{"id": "fr:w:monnaie", "enId": "en:w:money", "match": "shifted", "pos": "same", "enSense": "tiền", "note": "monnaie thường là tiền lẻ, tiền trả lại; tiền nói chung là argent.", "rule": null}
 {"id": "fr:w:rester", "enId": "en:w:rest", "match": "false", "pos": "same", "enSense": "nghỉ ngơi", "note": "rester là ở lại, không phải nghỉ ngơi (rest).", "rule": null}
 {"id": "fr:w:jour", "enId": "en:w:hour", "match": "false", "pos": "same", "enSense": "giờ", "note": "jour là ngày; giờ là heure.", "rule": null}
 {"id": "fr:w:heure", "enId": "en:w:hour", "match": "same", "pos": "same", "enSense": "giờ", "rule": null}
@@ -41,7 +40,7 @@
 {"id": "fr:w:fermer", "enId": "en:w:farmer", "match": "false", "pos": "different", "enSense": "nông dân", "note": "fermer là đóng, không phải nông dân (farmer).", "rule": null}
 {"id": "fr:w:couter", "enId": "en:w:cost", "match": "same", "pos": "same", "enSense": "có giá", "rule": null}
 {"id": "fr:w:payer", "enId": "en:w:pay", "match": "same", "pos": "same", "enSense": "trả tiền", "rule": "-er ~ -∅"}
-{"id": "fr:w:travailler", "enId": "en:w:travel", "match": "false", "pos": "same", "enSense": "đi du lịch", "note": "travailler là làm việc; chuyến đi là voyage.", "rule": null}
+{"id": "fr:w:travailler", "enId": "en:w:travel", "match": "false", "pos": "same", "enSense": "đi du lịch", "note": "travailler là làm việc; đi du lịch (travel) là voyager.", "rule": null}
 {"id": "fr:w:restaurant", "enId": "en:w:restaurant", "match": "same", "pos": "same", "enSense": "nhà hàng", "rule": null}
 {"id": "fr:w:place", "enId": "en:w:place", "match": "shifted", "pos": "same", "enSense": "nơi, chỗ", "note": "place ở đây là quảng trường; từ này còn chỉ chỗ ngồi, chỗ trống.", "rule": null}
 {"id": "fr:w:table", "enId": "en:w:table", "match": "same", "pos": "same", "enSense": "cái bàn", "rule": null}

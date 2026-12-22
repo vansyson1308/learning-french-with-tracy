@@ -267,7 +267,7 @@
       "match": "false",
       "pos": "different",
       "sense": {
-        "vi": "rối loạn phát triển, ngại giao tiếp"
+        "vi": "rối loạn phát triển, khó giao tiếp"
       },
       "note": {
         "vi": "自己 là tự mình, bản thân; không liên quan đến bệnh tự kỷ."
@@ -507,13 +507,13 @@
       "chars": "先生",
       "reading": "tiên sinh",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "thầy, người học cao thời xưa"
+        "vi": "lối gọi cũ, kính trọng: ông, ngài, thầy"
       },
       "note": {
-        "vi": "先生 đi sau họ là ông, anh (王先生); cũng có khi là chồng. Không phải thầy đồ."
+        "vi": "先生 đi sau họ là ông, anh, dùng hằng ngày (王先生); cũng có khi là chồng. Tiên sinh nghe cổ hơn."
       },
       "word": "tiên sinh"
     },
@@ -593,8 +593,16 @@
       "id": "zh:w:waiguoren",
       "chars": "外国人",
       "reading": "ngoại quốc nhân",
-      "status": "none",
-      "why": "no Vietnamese word: only ngoại quốc is alive; Vietnamese says người ngoại quốc"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "nước ngoài"
+      },
+      "note": {
+        "vi": "外国人 là người ngoại quốc; riêng \"ngoại quốc\" là 外国."
+      },
+      "word": "ngoại quốc"
     },
     {
       "id": "zh:w:waiguo",
@@ -665,8 +673,16 @@
       "id": "zh:w:daxuesheng",
       "chars": "大学生",
       "reading": "đại học sinh",
-      "status": "none",
-      "why": "no Vietnamese word: đại học and học sinh are alive only as separate words"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "bậc học sau trung học phổ thông"
+      },
+      "note": {
+        "vi": "大学生 là sinh viên: 大学 là đại học, 生 là người học như trong 学生."
+      },
+      "word": "đại học"
     },
     {
       "id": "zh:w:yisheng",
@@ -1040,16 +1056,8 @@
       "id": "zh:w:baozi",
       "chars": "包子",
       "reading": "bao tử",
-      "status": "link",
-      "match": "false",
-      "pos": "same",
-      "sense": {
-        "vi": "dạ dày (cách nói miền Nam)"
-      },
-      "note": {
-        "vi": "包子 là bánh bao, không phải dạ dày."
-      },
-      "word": "bao tử"
+      "status": "none",
+      "why": "origin of bao tử not confirmed"
     },
     {
       "id": "zh:w:jiaozi",
@@ -1990,13 +1998,13 @@
       "chars": "中间",
       "reading": "trung gian",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "người hoặc khâu đứng giữa hai bên"
+        "vi": "ở khoảng giữa hai bên; người đứng giữa"
       },
       "note": {
-        "vi": "中间 là vị trí ở giữa, không phải người trung gian."
+        "vi": "中间 là vị trí ở giữa, như giữa hai cái ghế; trung gian hay nói về khâu hoặc người đứng giữa hai bên."
       },
       "word": "trung gian"
     },
@@ -2047,8 +2055,13 @@
       "id": "zh:w:huoche",
       "chars": "火车",
       "reading": "hoả xa",
-      "status": "none",
-      "why": "archaic: only older people know it"
+      "status": "link",
+      "match": "same",
+      "pos": "same",
+      "sense": {
+        "vi": "tàu hoả (cách nói cũ)"
+      },
+      "word": "hoả xa"
     },
     {
       "id": "zh:w:feiji",
@@ -2196,10 +2209,10 @@
       "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "việc được giao; đi làm việc xa"
+        "vi": "làm việc ở cơ quan; đi việc xa"
       },
       "note": {
-        "vi": "工作 là làm việc, việc làm hằng ngày; không phải đi công tác."
+        "vi": "工作 là làm việc, việc làm nói chung; tiếng Việt hay dùng công tác cho việc cơ quan, đi công tác."
       },
       "word": "công tác"
     },
@@ -2382,10 +2395,10 @@
       "match": "shifted",
       "pos": "different",
       "sense": {
-        "vi": "tạm chấp nhận được"
+        "vi": "có thể; tạm chấp nhận được"
       },
       "note": {
-        "vi": "可以 là có thể, được phép, đứng trước động từ; khả dĩ là tạm chấp nhận được."
+        "vi": "可以 là có thể, được phép, dùng hằng ngày; khả dĩ là văn viết, hay chỉ mức tạm chấp nhận được."
       },
       "word": "khả dĩ"
     },
@@ -2775,8 +2788,16 @@
       "id": "zh:w:anquanmao",
       "chars": "安全帽",
       "reading": "an toàn mạo",
-      "status": "none",
-      "why": "no Vietnamese word: only an toàn is alive"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "không có nguy hiểm"
+      },
+      "note": {
+        "vi": "安全 là an toàn, 帽 là mũ: 安全帽 là mũ bảo hộ."
+      },
+      "word": "an toàn"
     },
     {
       "id": "zh:w:xiaoxin",
@@ -3795,13 +3816,13 @@
       "chars": "作业",
       "reading": "tác nghiệp",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "sense": {
         "vi": "làm việc chuyên môn tại chỗ"
       },
       "note": {
-        "vi": "作业 ở trường là bài tập về nhà; tác nghiệp là đi làm việc chuyên môn."
+        "vi": "作业 ở trường là bài tập về nhà; ở nhà máy, 作业 là thao tác, công việc, gần với tác nghiệp."
       },
       "word": "tác nghiệp"
     },
@@ -3821,8 +3842,16 @@
       "id": "zh:w:putonghua",
       "chars": "普通话",
       "reading": "phổ thông thoại",
-      "status": "none",
-      "why": "no Vietnamese word: only phổ thông is alive; Vietnamese says tiếng phổ thông"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "bình thường, dành cho mọi người"
+      },
+      "note": {
+        "vi": "普通话 là tiếng phổ thông: 普通 là phổ thông, 话 là tiếng nói."
+      },
+      "word": "phổ thông"
     },
     {
       "id": "zh:w:juzi",
@@ -4045,13 +4074,13 @@
       "chars": "出口",
       "reading": "xuất khẩu",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "different",
       "sense": {
         "vi": "bán hàng ra nước ngoài"
       },
       "note": {
-        "vi": "出口 trên biển báo là lối ra, không phải bán hàng ra nước ngoài."
+        "vi": "出口 trên biển báo là lối ra; khi nói về hàng hoá, 出口 đúng là xuất khẩu."
       },
       "word": "xuất khẩu"
     },
@@ -4826,8 +4855,16 @@
       "id": "zh:w:tongzhi",
       "chars": "通知",
       "reading": "thông tri",
-      "status": "none",
-      "why": "archaic: survives only as the name of an official paper"
+      "status": "link",
+      "match": "shifted",
+      "pos": "different",
+      "sense": {
+        "vi": "văn bản cấp trên báo cho cấp dưới"
+      },
+      "note": {
+        "vi": "通知 là thông báo nói chung, báo cho ai biết; thông tri là tên một loại văn bản của cơ quan."
+      },
+      "word": "thông tri"
     },
     {
       "id": "zh:w:biru",
@@ -4891,7 +4928,7 @@
       "match": "same",
       "pos": "same",
       "sense": {
-        "vi": "vừa ý, hài lòng"
+        "vi": "vừa ý, hài lòng (ít dùng)"
       },
       "word": "mãn ý"
     },

@@ -23,7 +23,7 @@
 {"id": "it:w:a", "enId": "en:w:a", "match": "false", "pos": "different", "enSense": "một", "note": "a trong tiếng Ý là \"ở, đến\"; \"một\" là un, uno, una.", "rule": null}
 {"id": "it:w:in", "enId": "en:w:in", "match": "same", "pos": "same", "enSense": "trong, ở", "rule": null}
 {"id": "it:w:come", "enId": "en:w:come", "match": "false", "pos": "different", "enSense": "đến", "note": "come là \"như, thế nào\"; \"đến\" là venire.", "rule": null}
-{"id": "it:w:scusi", "enId": "en:w:excuse-me", "match": "same", "pos": "same", "enSense": "xin lỗi (khi hỏi, khi đi qua)", "rule": null}
+{"id": "it:w:scusi", "enId": "en:w:excuse-me", "match": "shifted", "pos": "same", "enSense": "xin lỗi (khi hỏi, khi đi qua)", "rule": null, "note": "scusi dùng với người lạ (lịch sự), cả khi hỏi nhờ lẫn khi nhận lỗi."}
 {"id": "it:w:scusa", "enId": "en:w:excuse-me", "match": "shifted", "pos": "same", "enSense": "xin lỗi (khi hỏi, khi đi qua)", "note": "scusa dùng với người thân quen, cả khi hỏi nhờ lẫn khi nhận lỗi.", "rule": null}
 {"id": "it:w:persona", "enId": "en:w:person", "match": "same", "pos": "same", "enSense": "người", "rule": "-a ~ -∅"}
 {"id": "it:w:nome", "enId": "en:w:name", "match": "same", "pos": "same", "enSense": "tên", "rule": null}
@@ -52,11 +52,9 @@
 {"id": "it:w:compleanno", "enId": "en:w:complain", "match": "false", "pos": "different", "enSense": "phàn nàn", "note": "compleanno là ngày sinh nhật, không liên quan gì đến phàn nàn (complain).", "rule": null}
 {"id": "it:w:vacanza", "enId": "en:w:vacation", "match": "same", "pos": "same", "enSense": "kỳ nghỉ", "rule": null}
 {"id": "it:w:adesso", "enId": "en:w:address", "match": "false", "pos": "different", "enSense": "địa chỉ", "note": "adesso là \"bây giờ\"; địa chỉ là indirizzo.", "rule": null}
-{"id": "it:w:mai", "enId": "en:w:my", "match": "false", "pos": "different", "enSense": "của tôi", "note": "mai đọc giống my nhưng nghĩa là \"không bao giờ\"; \"của tôi\" là mio, mia.", "rule": null}
 {"id": "it:w:zero", "enId": "en:w:zero", "match": "same", "pos": "same", "enSense": "số không", "rule": null}
 {"id": "it:w:tre", "enId": "en:w:three", "match": "same", "pos": "same", "enSense": "ba", "rule": null}
 {"id": "it:w:quattro", "enId": "en:w:quarter", "match": "false", "pos": "different", "enSense": "một phần tư; mười lăm phút", "note": "quattro là số bốn, không phải một phần tư (quarter).", "rule": null}
-{"id": "it:w:sei", "enId": "en:w:say", "match": "false", "pos": "different", "enSense": "nói", "note": "sei đọc gần giống say nhưng nghĩa là số sáu; \"nói\" là dire.", "rule": null}
 {"id": "it:w:mille", "enId": "en:w:million", "match": "false", "pos": "same", "enSense": "một triệu", "note": "mille là một nghìn, không phải một triệu (million).", "rule": null}
 {"id": "it:w:secondo", "enId": "en:w:second", "match": "same", "pos": "same", "enSense": "thứ hai; giây", "rule": "-o ~ -∅"}
 {"id": "it:w:blu", "enId": "en:w:blue", "match": "same", "pos": "same", "enSense": "xanh dương", "rule": null}
@@ -67,7 +65,6 @@
 {"id": "it:w:caldo", "enId": "en:w:cold", "match": "false", "pos": "same", "enSense": "lạnh", "note": "caldo là nóng, ngược hẳn với cold; lạnh là freddo.", "rule": null}
 {"id": "it:w:caro", "enId": "en:w:car", "match": "false", "pos": "different", "enSense": "ô tô", "note": "caro là đắt, hoặc \"thân mến\" trong thư; ô tô là macchina.", "rule": null}
 {"id": "it:w:difficile", "enId": "en:w:difficult", "match": "same", "pos": "same", "enSense": "khó", "rule": null}
-{"id": "it:w:chiuso", "enId": "en:w:choose", "match": "false", "pos": "different", "enSense": "chọn", "note": "chiuso là đóng cửa, hay thấy trên biển ở cửa hàng, không phải chọn (choose).", "rule": null}
 {"id": "it:w:giusto", "enId": "en:w:just", "match": "false", "pos": "different", "enSense": "chỉ; vừa mới", "note": "giusto là đúng; \"chỉ\" là solo.", "rule": null}
 {"id": "it:w:importante", "enId": "en:w:important", "match": "same", "pos": "same", "enSense": "quan trọng", "rule": "-nte ~ -nt"}
 {"id": "it:w:interessante", "enId": "en:w:interesting", "match": "same", "pos": "same", "enSense": "thú vị", "rule": null}
@@ -75,7 +72,7 @@
 {"id": "it:w:te", "enId": "en:w:tea", "match": "same", "pos": "same", "enSense": "trà", "rule": null}
 {"id": "it:w:birra", "enId": "en:w:beer", "match": "same", "pos": "same", "enSense": "bia", "rule": null}
 {"id": "it:w:zucchero", "enId": "en:w:sugar", "match": "same", "pos": "same", "enSense": "đường", "rule": null}
-{"id": "it:w:sale", "enId": "en:w:sale", "match": "false", "pos": "same", "enSense": "việc bán; đợt giảm giá", "note": "sale là muối; sự giảm giá là sconto.", "rule": null}
+{"id": "it:w:sale", "enId": "en:w:sale", "match": "false", "pos": "same", "enSense": "việc bán; đợt giảm giá", "note": "sale là muối; đợt giảm giá (sale) là saldi.", "rule": null}
 {"id": "it:w:banana", "enId": "en:w:banana", "match": "same", "pos": "same", "enSense": "quả chuối", "rule": null}
 {"id": "it:w:arancia", "enId": "en:w:orange", "match": "shifted", "pos": "same", "enSense": "màu cam; quả cam", "note": "arancia chỉ là quả cam; màu cam là arancione.", "rule": null}
 {"id": "it:w:bottiglia", "enId": "en:w:bottle", "match": "same", "pos": "same", "enSense": "cái chai", "rule": null}
@@ -90,7 +87,7 @@
 {"id": "it:w:computer", "enId": "en:w:computer", "match": "same", "pos": "same", "enSense": "máy tính", "rule": null}
 {"id": "it:w:giacca", "enId": "en:w:jacket", "match": "same", "pos": "same", "enSense": "áo khoác", "rule": null}
 {"id": "it:w:pantaloni", "enId": "en:w:pants", "match": "same", "pos": "same", "enSense": "quần dài", "rule": null}
-{"id": "it:w:testa", "enId": "en:w:test", "match": "false", "pos": "same", "enSense": "bài kiểm tra", "note": "testa là cái đầu; kỳ thi là esame.", "rule": null}
+{"id": "it:w:testa", "enId": "en:w:test", "match": "false", "pos": "same", "enSense": "bài kiểm tra", "note": "testa là cái đầu; bài kiểm tra (test) là test, verifica.", "rule": null}
 {"id": "it:w:naso", "enId": "en:w:nose", "match": "same", "pos": "same", "enSense": "mũi", "rule": null}
 {"id": "it:w:mano", "enId": "en:w:man", "match": "false", "pos": "same", "enSense": "người đàn ông", "note": "mano là bàn tay; người đàn ông là uomo.", "rule": null}
 {"id": "it:w:febbre", "enId": "en:w:fever", "match": "same", "pos": "same", "enSense": "sốt", "rule": null}
@@ -158,7 +155,7 @@
 {"id": "it:w:aprire", "enId": "en:w:april", "match": "false", "pos": "different", "enSense": "tháng Tư", "note": "aprire là mở; tháng Tư là aprile, chỉ khác một chữ cái.", "rule": null}
 {"id": "it:w:leggere", "enId": "en:w:leg", "match": "false", "pos": "different", "enSense": "cái chân", "note": "leggere là đọc; cái chân là gamba.", "rule": null}
 {"id": "it:w:ripetere", "enId": "en:w:repeat", "match": "same", "pos": "same", "enSense": "lặp lại", "rule": "-ere ~ -∅"}
-{"id": "it:w:scendere", "enId": "en:w:send", "match": "false", "pos": "same", "enSense": "gửi", "note": "scendere nghe gần giống send nhưng là đi xuống; gửi là mandare.", "rule": null}
+{"id": "it:w:scendere", "enId": "en:w:send", "match": "false", "pos": "same", "enSense": "gửi", "note": "scendere trông gần giống send nhưng là đi xuống; gửi là mandare.", "rule": null}
 {"id": "it:w:piacere", "enId": "en:w:please", "match": "false", "pos": "different", "enSense": "làm ơn", "note": "piacere là làm ai đó thích, hoặc \"rất vui được gặp\"; làm ơn là per favore.", "rule": null}
 {"id": "it:w:non", "enId": "en:w:not", "match": "same", "pos": "same", "enSense": "không", "rule": null}
 {"id": "it:w:fuori", "enId": "en:w:four", "match": "false", "pos": "different", "enSense": "số bốn", "note": "fuori là bên ngoài; số bốn là quattro.", "rule": null}
@@ -169,7 +166,7 @@
 {"id": "it:w:quanto-costa", "enId": "en:w:cost", "match": "same", "pos": "different", "enSense": "có giá", "note": "costa là \"có giá\" như cost; quanto costa là cả câu hỏi giá bao nhiêu.", "rule": null}
 {"id": "it:w:carro", "enId": "en:w:car", "match": "false", "pos": "same", "enSense": "ô tô", "note": "carro là xe kéo; ô tô là macchina.", "rule": null}
 {"id": "it:w:appuntamento", "enId": "en:w:appointment", "match": "shifted", "pos": "same", "enSense": "cuộc hẹn (bác sĩ, công việc)", "note": "appuntamento dùng cho mọi cuộc hẹn, kể cả hẹn với bạn bè hay người yêu.", "rule": "-mento ~ -ment"}
-{"id": "it:w:turno", "enId": "en:w:turn", "match": "false", "pos": "different", "enSense": "rẽ, quay", "note": "turno là ca làm việc; rẽ là girare.", "rule": null}
+{"id": "it:w:turno", "enId": "en:w:turn", "match": "false", "pos": "different", "enSense": "rẽ, quay; lượt", "note": "turno ở đây là ca làm việc, còn là lượt (my turn); rẽ (turn) là girare.", "rule": null}
 {"id": "it:w:banco", "enId": "en:w:bank", "match": "false", "pos": "same", "enSense": "ngân hàng", "note": "banco là quầy; ngân hàng là banca.", "rule": null}
 {"id": "it:w:ricetta", "enId": "en:w:recipe", "match": "shifted", "pos": "same", "enSense": "công thức nấu ăn", "note": "ricetta còn là đơn thuốc; biên lai (receipt) là scontrino.", "rule": null}
 {"id": "it:w:notizia", "enId": "en:w:notice", "match": "false", "pos": "same", "enSense": "thông báo", "note": "notizia là tin tức; thông báo dán hay đăng lên là annuncio.", "rule": null}

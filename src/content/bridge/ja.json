@@ -67,13 +67,13 @@
       "note": "学生 thường là sinh viên đại học; học sinh trung học gọi là 生徒."
     },
     "ja:w:sensei": {
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "word": "tiên sinh",
       "reading": "tiên sinh",
       "chars": "先生",
-      "sense": "ông, ngài (cách gọi cổ, trang trọng)",
-      "note": "先生 là thầy cô giáo hoặc cách gọi bác sĩ, không phải \"ông, ngài\"."
+      "sense": "lối gọi cũ, kính trọng, với thầy học",
+      "note": "先生 là cách gọi hằng ngày cho thầy cô giáo, bác sĩ, cả nam lẫn nữ; tiên sinh là lối gọi cũ."
     },
     "ja:w:shachou": {
       "match": "false",
@@ -91,6 +91,15 @@
       "reading": "ngoại quốc",
       "chars": "外国",
       "sense": "nước ngoài"
+    },
+    "ja:w:gaikokujin": {
+      "match": "shifted",
+      "pos": "same",
+      "word": "ngoại quốc",
+      "reading": "ngoại quốc nhân",
+      "chars": "外国人",
+      "sense": "nước ngoài",
+      "note": "外国人 là người ngoại quốc; riêng \"ngoại quốc\" là 外国."
     },
     "ja:w:nihon": {
       "match": "same",
@@ -390,7 +399,7 @@
       "sense": "đơn giản, không phức tạp"
     },
     "ja:w:shinsetsu": {
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "word": "thân thiết",
       "reading": "thân thiết",

@@ -217,13 +217,13 @@
       "chars": "先生",
       "reading": "tiên sinh",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "sense": {
-        "vi": "ông, ngài (cách gọi cổ, trang trọng)"
+        "vi": "lối gọi cũ, kính trọng, với thầy học"
       },
       "note": {
-        "vi": "先生 là thầy cô giáo hoặc cách gọi bác sĩ, không phải \"ông, ngài\"."
+        "vi": "先生 là cách gọi hằng ngày cho thầy cô giáo, bác sĩ, cả nam lẫn nữ; tiên sinh là lối gọi cũ."
       },
       "word": "tiên sinh"
     },
@@ -286,8 +286,16 @@
       "id": "ja:w:gaikokujin",
       "chars": "外国人",
       "reading": "ngoại quốc nhân",
-      "status": "none",
-      "why": "no Vietnamese word (Vietnamese says người ngoại quốc)"
+      "status": "link",
+      "match": "shifted",
+      "pos": "same",
+      "sense": {
+        "vi": "nước ngoài"
+      },
+      "note": {
+        "vi": "外国人 là người ngoại quốc; riêng \"ngoại quốc\" là 外国."
+      },
+      "word": "ngoại quốc"
     },
     {
       "id": "ja:w:nihon",
@@ -1578,7 +1586,7 @@
       "chars": "親切",
       "reading": "thân thiết",
       "status": "link",
-      "match": "false",
+      "match": "shifted",
       "pos": "same",
       "sense": {
         "vi": "gần gũi, có tình cảm gắn bó"
