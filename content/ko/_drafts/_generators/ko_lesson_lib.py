@@ -300,6 +300,8 @@ def SP(slug, more=()):
         e["cueEmoji"] = pr["cueEmoji"]
     if "cueFacts" in pr:
         e["cueFacts"] = [{"label": f["label"]["vi"], "value": f["value"]} for f in pr["cueFacts"]]
+    if it.get("requiredConcepts"):
+        e["requiredConcepts"] = it["requiredConcepts"]
     return e
 
 

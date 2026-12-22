@@ -161,6 +161,8 @@ def speak(slug):
     e.update({"target": it["target"], "acceptedVariants": it["acceptedVariants"], "evidenceLexemeRefs": it["evidenceLexemeRefs"],
               "revealTargetAfterAttempts": it["assistancePolicy"]["revealTargetAfterAttempts"], "allowContextualBias": it["assistancePolicy"]["allowContextualBias"],
               "modelClipId": it["modelAudioRef"], "allowedAttempts": it["allowedAttempts"]})
+    if it.get("requiredConcepts"):
+        e["requiredConcepts"] = it["requiredConcepts"]
     return e, it["objectiveRefs"][0]
 
 
