@@ -81,6 +81,13 @@ export function metStory(log: readonly Encounter[], courseId: string, story: { i
   return story.sentences.length > 0 && heard.size === story.sentences.length;
 }
 
+const REREAD_AFTER_DAYS = 7;
+
+/** The stories of a course that were read to the end in the last week. */
+export function storiesReadLately(log: readonly Encounter[], courseId: string, now: number): Set<string> {
+  return new Set(log.flatMap((e) => (e.kind === "passive-read" && e.courseId === courseId && now - e.at < REREAD_AFTER_DAYS * 86_400_000 ? [e.story] : [])));
+}
+
 /** After a word was looked up, answered or read in a story, asking it sooner than this would test the last minutes. */
 export const ASK_AGAIN_AFTER_MS = 20 * 3_600_000;
 

@@ -21,13 +21,13 @@ import type { ExerciseStep, SessionDefinition } from "../session/types";
 import { useProgress } from "../store";
 import { STORY_BANDS } from "../stories/bands";
 import { storyList } from "../stories/content";
-import { appendEncounters, ENCOUNTERS_MAX, inTextEvidence, lookedUpWords, sentenceRanges, type Encounter, type InTextAnswer, type PassiveEncounter } from "../stories/encounters";
+import { appendEncounters, ENCOUNTERS_MAX, inTextEvidence, lookedUpWords, sentenceRanges, storiesReadLately, type Encounter, type InTextAnswer, type PassiveEncounter } from "../stories/encounters";
 import { sentenceFor } from "../stories/other-sentence";
 import { initialStoryPlayback, storyPlaybackReducer } from "../stories/playback";
 import { initialReadAlong, readAlongCommand, readAlongReducer } from "../stories/read-along";
 import { ASK_EVERY_SENTENCES, ASK_MAX, askIsOpen, planStoryRecall, READING_TIME, sentencesWith, storyAsks } from "../stories/recall";
 import { recordAnswer, recordExposure, recordLookUp } from "../stories/record";
-import { rankStories } from "../stories/selection";
+import { rankStories, todayStorySuggestion } from "../stories/selection";
 import { glossSenses, senseStandsIn, shareSense } from "../stories/sense";
 
 const lexemeId = (courseId: string, surface: string) => storyList(courseId).flatMap((s) => s.lexemes).find((id) => lexemeMetaFor(courseId, id)!.surface === surface)!;
@@ -244,6 +244,30 @@ describe("which story comes first", () => {
     expect(bands).toEqual([...bands].sort((a, b) => a - b));
     const stretch = rankStories(stories, cardsOf(stories[3]!.lexemes.slice(0, 5), strong), NOW).filter((p) => p.reason === "stretch");
     expect(stretch.map((p) => p.unknown.length)).toEqual(stretch.map((p) => p.unknown.length).sort((a, b) => a - b));
+  });
+});
+
+describe("a story read this week", () => {
+  const stories = storyList(C);
+  const cards = cardsOf(stories[0]!.lexemes, () => card(10, 1, NOW + DAY));
+  const read = (id: string, days: number): Encounter => ({ kind: "passive-read", at: NOW - days * DAY, courseId: C, story: id, from: 0, to: 9 });
+  test("waits behind the other readable ones, and comes back", () => {
+    const pick = (days?: number) => {
+      const s = todayStorySuggestion(stories, cards, NOW, storiesReadLately(days === undefined ? [] : [read(first, days)], C, NOW));
+      return s?.kind === "story" ? s.pick.story.id : null;
+    };
+    const suggestion = todayStorySuggestion(stories, cards, NOW);
+    const first = suggestion?.kind === "story" ? suggestion.pick.story.id : "";
+    expect(pick()).toBe(first);
+    expect(pick(1)).not.toBe(first);
+    expect(pick(1)).not.toBeNull();
+    expect(pick(8)).toBe(first);
+  });
+  test("is still offered when nothing else is readable", () => {
+    const all = new Set(stories.map((s) => s.id));
+    const first = todayStorySuggestion(stories, cards, NOW);
+    expect(todayStorySuggestion(stories, cards, NOW, all)).toEqual(first);
+    expect(storiesReadLately([read("x", 1)], "fr-vi", NOW).size).toBe(0);
   });
 });
 

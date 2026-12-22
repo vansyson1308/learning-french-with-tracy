@@ -23,6 +23,12 @@ import type { CompiledStory } from "./content";
 export const STORY_TARGET_MIN_UNKNOWN = 3;
 export const STORY_TARGET_MAX_UNKNOWN = 6;
 
+/**
+ * QC 2026-10-30 §2.2: TODAY suggests a story only when it is readable for
+ * this learner — at most this many unknown words (from the card states).
+ */
+export const TODAY_STORY_MAX_UNKNOWN = 10;
+
 export type StoryPickReason = "target" | "stretch" | "easy";
 export type StoryPick = { story: CompiledStory; unknown: string[]; reason: StoryPickReason };
 
@@ -46,8 +52,13 @@ export function unknownLexemes(story: Pick<CompiledStory, "lexemes">, cards: Car
 
 const BAND_ORDER: readonly string[] = STORY_BANDS;
 
-/** Every story with its unknown words and reason, in recommendation order. */
-export function rankStories(stories: readonly CompiledStory[], cards: Cards, now?: number): StoryPick[] {
+const NONE: ReadonlySet<string> = new Set();
+
+/**
+ * Every story with its unknown words and reason, in recommendation order. `readNow`: stories read in the last days. They
+ * come after every other readable story, because otherwise one story stays first for weeks.
+ */
+export function rankStories(stories: readonly CompiledStory[], cards: Cards, now?: number, readNow: ReadonlySet<string> = NONE): StoryPick[] {
   const picks = stories.map((story, i) => {
     const unknown = unknownLexemes(story, cards);
     const n = unknown.length;
@@ -55,8 +66,12 @@ export function rankStories(stories: readonly CompiledStory[], cards: Cards, now
     return { story, unknown, reason, i, due: now === undefined || reason === "stretch" ? 0 : dueLexemes(story, cards, now) };
   });
   const tier = { target: 0, stretch: 1, easy: 2 } as const;
+  const turn = (p: { story: CompiledStory; unknown: string[] }) =>
+    readNow.size === 0 ? 0 : readNow.has(p.story.id) ? 1 : p.unknown.length <= TODAY_STORY_MAX_UNKNOWN ? 0 : 2;
   return picks
     .sort((a, b) => {
+      const group = turn(a) - turn(b);
+      if (group !== 0) return group;
       if (tier[a.reason] !== tier[b.reason]) return tier[a.reason] - tier[b.reason];
       const band = BAND_ORDER.indexOf(a.story.band) - BAND_ORDER.indexOf(b.story.band);
       // Longer stories of a higher band hold more due words: where words are still missing, the band goes first.
@@ -69,15 +84,9 @@ export function rankStories(stories: readonly CompiledStory[], cards: Cards, now
     .map(({ story, unknown, reason }) => ({ story, unknown, reason }));
 }
 
-export function nextStory(stories: readonly CompiledStory[], cards: Cards, now?: number): StoryPick | null {
-  return rankStories(stories, cards, now)[0] ?? null;
+export function nextStory(stories: readonly CompiledStory[], cards: Cards, now?: number, readNow?: ReadonlySet<string>): StoryPick | null {
+  return rankStories(stories, cards, now, readNow)[0] ?? null;
 }
-
-/**
- * QC 2026-10-30 §2.2: TODAY suggests a story only when it is readable for
- * this learner — at most this many unknown words (from the card states).
- */
-export const TODAY_STORY_MAX_UNKNOWN = 10;
 
 export type TodayStorySuggestion =
   | { kind: "story"; pick: StoryPick }
@@ -86,8 +95,8 @@ export type TodayStorySuggestion =
   | null;
 
 /** The first readable story in recommendation order; else how many words are missing. */
-export function todayStorySuggestion(stories: readonly CompiledStory[], cards: Cards, now?: number): TodayStorySuggestion {
-  const ranked = rankStories(stories, cards, now);
+export function todayStorySuggestion(stories: readonly CompiledStory[], cards: Cards, now?: number, readNow?: ReadonlySet<string>): TodayStorySuggestion {
+  const ranked = rankStories(stories, cards, now, readNow);
   if (ranked.length === 0) return null;
   const readable = ranked.find((p) => p.unknown.length <= TODAY_STORY_MAX_UNKNOWN);
   if (readable) return { kind: "story", pick: readable };

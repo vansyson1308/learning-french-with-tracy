@@ -122,7 +122,7 @@ Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn
 
 **Khi học thêm ngôn ngữ thứ hai.** Từ bạn đã nhớ ở khoá cũ có thể giúp khoá mới. Nếu khoá mới có từ sáu từ trở lên cùng gốc và cùng nghĩa với từ bạn đã nhớ, tab Hôm nay hiện **từ bạn gần như đã biết**: bạn xem danh sách rồi thử tối đa sáu từ. Từ nào trả lời đúng ngay được tính là đã biết và sẽ được ôn; các từ còn lại sẽ được dạy như từ mới. Nếu ngôn ngữ kia có từ đến hạn, tab Hôm nay còn gợi ý **Giữ ấm**: ôn tối đa năm từ, bỏ qua từ nào trùng nghĩa với từ mới hôm nay. Tắt ở Hồ sơ → **Giữ ấm ngôn ngữ kia**. Nếu bạn đóng app giữa lúc ôn, lần sau app mở ở khoá kia; hãy đổi lại ở phần chọn khoá.
 
-**Từ đã tra trong truyện.** Nếu trong truyện bạn tra một từ vốn đã nhớ lâu, phiên Hôm nay kế tiếp hỏi từ đó trước, nhiều nhất ba từ như vậy. Tra nghĩa không bị tính là sai.
+**Từ đã tra trong truyện.** Nếu trong truyện bạn tra một từ vốn đã nhớ lâu, từ ngày hôm sau phiên Hôm nay hỏi từ đó trước, nhiều nhất ba từ như vậy. Tra nghĩa không bị tính là sai.
 
 ## 13. Ôn tập
 
@@ -173,7 +173,7 @@ Trong màn hình đọc:
 
 **Câu hỏi ngay trong truyện.** Nếu một từ trong truyện đến hạn ôn và có lẽ bạn còn nhớ, một thẻ nhỏ sau câu đó hỏi từ ấy nghĩa là gì. Câu trả lời được tính là một lần ôn từ đó. Bạn có thể bỏ qua thẻ và đọc tiếp; khi đó app không ghi gì. Giọng đọc dừng ở cuối câu đó, không bao giờ dừng giữa câu; chạm **Nghe tiếp** để nghe tiếp. Cứ tám câu có nhiều nhất một câu hỏi, cả truyện nhiều nhất năm; lần đầu đọc một truyện khó thì không có câu hỏi nào, và app không hỏi từ mà bạn vừa mở nghĩa. Từ đến hạn mà có lẽ bạn đã quên thì không bị hỏi: nghĩa của từ hiện ngay dưới câu, và từ vẫn đến hạn ôn. **Không hỏi trong truyện nữa** trên thẻ, hoặc Hồ sơ → **Hỏi từ trong truyện**, tắt cả hai.
 
-Trong các truyện vừa sức, truyện có nhiều từ đến hạn ôn nhất được đưa lên đầu.
+Trong các truyện vừa sức, truyện dễ hơn được đưa lên trước; cùng độ khó thì truyện có nhiều từ đến hạn ôn hơn đứng trước. Truyện bạn đọc trong bảy ngày qua xếp sau các truyện khác.
 
 ## 21. Bài kiểm tra
 
