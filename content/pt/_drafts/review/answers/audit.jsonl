@@ -1,0 +1,393 @@
+{"id":"pt-vi:uu-l0-e8","key":"O banheiro fica à direita","say":"à direita fica O banheiro","expect":true}
+{"id":"pt-vi:uu-l0-e8","key":"O banheiro fica à direita","say":"à direita está O banheiro","expect":true}
+{"id":"pt-vi:uu-l0-e8","key":"O banheiro fica à direita","say":"esquerda fica O banheiro","expect":false}
+{"id":"pt.speak.l_age","say":"tô com vinte e cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"to com vinte e cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"tenho vinte cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"tô com trinta e cinco anos","expect":false}
+{"id":"pt.speak.l_age","say":"tenho vinte e cinco filhos","expect":false}
+{"id":"pt-vi:u3-l3-e6","key":"Eu tenho um cachorro e um gato.","say":"Tenho um cachorro e uma gata","expect":true}
+{"id":"pt-vi:u3-l3-e6","key":"Eu tenho um cachorro e um gato.","say":"Tenho uma cachorra e um gato","expect":true}
+{"id":"pt-vi:u3-l3-e6","key":"Eu tenho um cachorro e um gato.","say":"Tenho um cachorro e dois gatos","expect":false}
+{"id":"pt-vi:u3-l3-e6","key":"Eu tenho um cachorro e um gato.","say":"Tenho uma cachorro e um gato","expect":false}
+{"id":"pt-vi:uf-l2-e8","key":"Agora são dez horas.","say":"Neste momento são dez horas","expect":true}
+{"id":"pt-vi:uf-l2-e8","key":"Agora são dez horas.","say":"São dez horas neste momento","expect":true}
+{"id":"pt-vi:uf-l2-e8","key":"Agora são dez horas.","say":"São dez agora","expect":true}
+{"id":"pt-vi:uf-l2-e8","key":"Agora são dez horas.","say":"Neste momento são duas horas","expect":false}
+{"id":"pt-vi:uf-l2-e8","key":"Agora são dez horas.","say":"Neste momento são dez horas neste momento","expect":false}
+{"id":"pt.write.o_name","say":"Lan é meu nome.","expect":true}
+{"id":"pt.write.o_name","say":"Lan é o meu nome.","expect":true}
+{"id":"pt.write.o_name","say":"Lan é minha amiga.","expect":false}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"Minha chave está na bolsa","expect":true}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"A chave está dentro da minha bolsa","expect":true}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"A chave está na sua bolsa","expect":false}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"A bolsa está na chave","expect":false}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro está estragado. Obrigado!","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Bom dia! O chuveiro tá quebrado. Valeu!","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Boa tarde. A ducha não funciona. Obrigada.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro está avariado. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro está quente. Obrigado!","expect":false}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! A televisão tá quebrada. Obrigado!","expect":false}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Quero tomar água, por favor.","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Quero beber água, por favor.","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Me dá um copo d'água, por favor","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Um copo com água, por favor","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Eu queria tomar um copo de água, por favor","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Quero comer água, por favor","expect":false}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Não quero tomar água","expect":false}
+{"id":"pt-vi:u2-l0-e4","key":"Um copo de água, por favor.","say":"Quero beber um copo de água","expect":true}
+{"id":"pt-vi:u2-l0-e4","key":"Um copo de água, por favor.","say":"Quero tomar um copo de água","expect":true}
+{"id":"pt-vi:u2-l0-e4","key":"Um copo de água, por favor.","say":"Quero dois copos de água","expect":false}
+{"id":"pt-vi:u2-l0-e4","key":"Um copo de água, por favor.","say":"Quero tomar uma cerveja","expect":false}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Eu poderia pagar com cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Consigo pagar com cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Gostaria de pagar com cartão","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Tem como pagar com cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Tem estou comendo pagar no dinheiro","expect":"no match"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Não posso pagar com cartão","expect":"no match"}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao bar na sexta? O bar é muito bom. Até sexta!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi, Davi! Vamos pro bar na sexta? O bar tá aberto. Tchau!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao cinema na sexta? O cinema é muito bom. Até sexta!","expect":false}
+{"id":"pt.write.cp5_note_dinner","say":"Oi, Ana! Vamos jantar no restaurante no domingo? O restaurante é muito bom. Beijos","expect":true}
+{"id":"pt.write.cp5_note_dinner","say":"Oi, Ana! Vamos jantar no domingo? Beijos","expect":false}
+{"id":"pt.write.p_like","say":"Gosto de futebol. Eu gosto muito de jogar futebol! Mas não gosto de correr.","expect":true}
+{"id":"pt.write.p_like","say":"Gosto de correr, mas não gosto de futebol.","expect":false}
+{"id":"pt.write.p_who","say":"Ana trabalha num hospital. Ela trabalha no hospital de manhã.","expect":true}
+{"id":"pt.write.p_who","say":"Ana trabalha numa escola. Ela trabalha de manhã.","expect":false}
+{"id":"pt.write.cp5_today","say":"Hoje eu não trabalho. Tô em casa. Estou em casa com meus filhos.","expect":true}
+{"id":"pt.write.cp5_today","say":"Hoje eu trabalho. Tô em casa.","expect":false}
+{"id":"pt.write.cp5_music","say":"Eu gosto de música. Gosto muito de ouvir música!","expect":true}
+{"id":"pt-vi:um-l3-e10","key":"O carnaval é em fevereiro.","say":"O carnaval ocorre em fevereiro","expect":true}
+{"id":"pt-vi:um-l3-e10","key":"O carnaval é em fevereiro.","say":"No mês de fevereiro acontece o carnaval","expect":true}
+{"id":"pt-vi:um-l3-e10","key":"O carnaval é em fevereiro.","say":"O carnaval é sempre em fevereiro","expect":true}
+{"id":"pt-vi:um-l3-e10","key":"O carnaval é em fevereiro.","say":"Em fevereiro o carnaval é sempre","expect":false}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre às 10:00","expect":true}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre às 10h00","expect":true}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre às 10 h","expect":true}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"Às dez abre o banco","expect":true}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre às 10:30","expect":false}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre às 11:00","expect":false}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre às 1:00","expect":false}
+{"id":"pt-vi:uq-l1-e9","key":"O museu fecha às cinco.","say":"O museu fecha às 17:00","expect":true}
+{"id":"pt-vi:uq-l1-e9","key":"O museu fecha às cinco.","say":"O museu fecha às 5:00","expect":true}
+{"id":"pt-vi:uq-l1-e9","key":"O museu fecha às cinco.","say":"O museu fecha às 17h00","expect":true}
+{"id":"pt-vi:uq-l1-e9","key":"O museu fecha às cinco.","say":"O museu fecha às 15:00","expect":false}
+{"id":"pt-vi:uq-l1-e9","key":"O museu fecha às cinco.","say":"O museu fecha às 5:30","expect":false}
+{"id":"pt-vi:uo-l2-e9","key":"Eu mudo de casa em maio.","say":"Eu mudo de casa no mês de maio","expect":true}
+{"id":"pt-vi:uo-l2-e9","key":"Eu mudo de casa em maio.","say":"Vou me mudar no mês de março","expect":false}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, peguei uma gripe","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, tenho gripe","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, tô doente","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Tô com gripe","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Eu não tô doente","expect":"no match"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Tô bem","expect":"no match"}
+{"id":"pt.write.cp5_tuan","say":"Sou o Nam, do Vietnã. Trabalho de engenheiro.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Me chamo Nam. Sou engenheiro do Vietnã. Moro em Santos.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Me chamo Nam. Sou do Vietnã. Sou médico.","expect":false}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Quero tomar um sorvete de manga","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Um sorvete sabor manga, por favor","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Um copo de sorvete de manga","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Quero beber um sorvete de manga","expect":false}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Um sorvete sabor morango, por favor","expect":false}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã estou disponível","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Com certeza","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Tô livre amanhã","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã não estou disponível","expect":"no match"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Tô ocupada amanhã, tenho que trabalhar","expect":"no match"}
+{"id":"pt-vi:u2-l1-e9","key":"Eu como um ovo.","say":"Estou comendo um ovo neste momento","expect":true}
+{"id":"pt-vi:u2-l1-e9","key":"Eu como um ovo.","say":"Agora tô comendo um ovo","expect":true}
+{"id":"pt-vi:u2-l1-e9","key":"Eu como um ovo.","say":"Neste momento neste momento eu estou comendo um ovo","expect":false}
+{"id":"pt-vi:u2-l1-e9","key":"Eu como um ovo.","say":"Neste momento estou comendo um ovo no momento","expect":false}
+{"id":"pt-vi:ub-l0-e11","key":"Eu estou em casa.","say":"Tô na minha casa agora","expect":true}
+{"id":"pt-vi:ub-l0-e11","key":"Eu estou em casa.","say":"Agora em casa estou","expect":false}
+{"id":"pt-vi:ub-l0-e11","key":"Eu estou em casa.","say":"Tá em casa","expect":false}
+{"id":"pt-vi:um-l2-e11","key":"São quase nove horas.","say":"Já tá quase nas nove horas","expect":true}
+{"id":"pt-vi:um-l2-e11","key":"São quase nove horas.","say":"São quase 9:00","expect":true}
+{"id":"pt-vi:um-l2-e11","key":"São quase nove horas.","say":"Nas nove horas já está quase","expect":false}
+{"id":"pt-vi:um-l2-e11","key":"São quase nove horas.","say":"São quase 9:30","expect":false}
+{"id":"pt-vi:u3-l2-e5","key":"O cachorro corre no parque","say":"no parque corre O cachorro","expect":true}
+{"id":"pt-vi:u3-l2-e5","key":"O cachorro corre no parque","say":"O parque corre no cachorro","expect":false}
+{"id":"pt.cpi.s3.word_everyday","say":"todos os dias","expect":true}
+{"id":"pt.cpi.s3.word_everyday","say":"Todos os dias.","expect":true}
+{"id":"pt.cpi.s3.word_everyday","say":"TODOS OS DIAS","expect":true}
+{"id":"pt.cpi.s3.word_everyday","say":"todo dia","expect":false}
+{"id":"pt.cpi.s3.word_everyday","say":"todas as dias","expect":false}
+{"id":"pt.cpi.s3.word_everyday","say":"todos dias","expect":false}
+{"id":"pt-vi:u0-l0-e4","key":"O homem e a mulher","say":"um homem e a mulher","expect":false}
+{"id":"pt-vi:u0-l2-e8","key":"A moça e o rapaz bebem água","say":"A moça e o rapaz bebem água","expect":true}
+{"id":"pt-vi:u0-l2-e8","key":"A moça e o rapaz bebem água","say":"o rapaz e A moça bebem água","expect":true}
+{"id":"pt-vi:u0-l2-e8","key":"A moça e o rapaz bebem água","say":"A moça e o rapaz comem água","expect":false}
+{"id":"pt-vi:u0-l2-e8","key":"A moça e o rapaz bebem água","say":"uma moça e o rapaz bebem água","expect":false}
+{"id":"pt-vi:u3-l2-e12","key":"O pássaro canta de manhã","say":"O pássaro canta de manhã","expect":true}
+{"id":"pt-vi:u3-l2-e12","key":"O pássaro canta de manhã","say":"de manhã O pássaro canta","expect":true}
+{"id":"pt-vi:u3-l2-e12","key":"O pássaro canta de manhã","say":"de manhã canta O pássaro","expect":true}
+{"id":"pt-vi:u3-l2-e12","key":"O pássaro canta de manhã","say":"um pássaro canta de manhã","expect":false}
+{"id":"pt-vi:u3-l2-e12","key":"O pássaro canta de manhã","say":"O pássaro canta de noite","expect":false}
+{"id":"pt-vi:u3-l3-e6","key":"Eu tenho um cachorro e um gato.","say":"tenho um gato e um cachorro","expect":true}
+{"id":"pt-vi:u3-l3-e6","key":"Eu tenho um cachorro e um gato.","say":"Eu tenho 1 cachorro e 1 gato","expect":true}
+{"id":"pt-vi:u3-l3-e6","key":"Eu tenho um cachorro e um gato.","say":"Eu tenho um cachorro o um gato","expect":false}
+{"id":"pt-vi:u4-l0-e9","key":"Thành phố có ba bảo tàng","say":"Thành phố có ba bảo tàng","expect":true}
+{"id":"pt-vi:u4-l0-e9","key":"Thành phố có ba bảo tàng","say":"Thành phố có hai bảo tàng","expect":false}
+{"id":"pt-vi:uf-l2-e8","key":"Agora são dez horas.","say":"Agora são 10h","expect":true}
+{"id":"pt-vi:uf-l2-e8","key":"Agora são dez horas.","say":"São 10h","expect":true}
+{"id":"pt-vi:uf-l2-e8","key":"Agora são dez horas.","say":"É dez horas","expect":false}
+{"id":"pt-vi:uh-l3-e9","key":"Escute a pergunta e repita a frase.","say":"Escute a pergunta e repita a frase","expect":true}
+{"id":"pt-vi:uh-l3-e9","key":"Escute a pergunta e repita a frase.","say":"escute a pergunta, e repita a frase","expect":true}
+{"id":"pt-vi:uh-l3-e9","key":"Escute a pergunta e repita a frase.","say":"Escute a pergunta e repete a frase","expect":false}
+{"id":"pt-vi:uh-l3-e9","key":"Escute a pergunta e repita a frase.","say":"Escuta a pergunta e repita a frase","expect":false}
+{"id":"pt-vi:um-l2-e10","key":"Ela volta às seis","say":"Ela volta são seis","expect":false}
+{"id":"pt.write.o_name","say":"Me chamo Lan","expect":true}
+{"id":"pt.write.o_name","say":"Eu me chamo Lan.","expect":true}
+{"id":"pt.write.o_name","say":"O meu nome é Lan","expect":true}
+{"id":"pt.write.o_name","say":"Oi! Eu sou a Lan.","expect":true}
+{"id":"pt.write.o_name","say":"Sou Lan","expect":true}
+{"id":"pt.write.o_name","say":"Eu sou Lan, prazer","expect":true}
+{"id":"pt.write.o_name","say":"Lan é meu nome","expect":true}
+{"id":"pt.write.o_name","say":"Lan é o meu nome","expect":true}
+{"id":"pt.write.o_name","say":"Chamo-me Lan","expect":true}
+{"id":"pt.write.o_name","say":"Eu chamo Lan","expect":false}
+{"id":"pt.write.o_name","say":"Meu nome Lan","expect":false}
+{"id":"pt.write.o_name","say":"Me chama Lan","expect":false}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"A minha chave está na bolsa","expect":true}
+{"id":"pt-vi:up-l3-e9","key":"A chave está dentro da bolsa.","say":"A chave está em cima da bolsa","expect":false}
+{"id":"pt-vi:ur-l2-e8","key":"Minha casa fica longe daqui","say":"Minha casa fica longe daqui","expect":true}
+{"id":"pt-vi:ur-l2-e8","key":"Minha casa fica longe daqui","say":"longe daqui fica Minha casa","expect":true}
+{"id":"pt-vi:ur-l2-e8","key":"Minha casa fica longe daqui","say":"Minha casa fica perto daqui","expect":false}
+{"id":"pt-vi:ur-l2-e8","key":"Minha casa fica longe daqui","say":"meu casa fica longe daqui","expect":false}
+{"id":"pt.speak.l_age","say":"Eu tenho vinte e cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"Tenho 25 anos","expect":true}
+{"id":"pt.speak.l_age","say":"25","expect":true}
+{"id":"pt.speak.l_age","say":"eu tenho 25","expect":true}
+{"id":"pt.speak.l_age","say":"tô com 25 anos","expect":true}
+{"id":"pt.speak.l_age","say":"estou com vinte e cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"minha idade é vinte e cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"oi eu tenho 25 anos","expect":true}
+{"id":"pt.speak.l_age","say":"eu tenho 25 anos de idade","expect":true}
+{"id":"pt.speak.l_age","say":"fiz vinte e cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"vou fazer 26 e tenho 25 anos","expect":true}
+{"id":"pt.speak.l_age","say":"eu sou 25 anos","expect":false}
+{"id":"pt.speak.l_age","say":"eu tenho 24 anos","expect":false}
+{"id":"pt.speak.l_age","say":"eu tenho 25 filhos","expect":false}
+{"id":"pt.speak.l_age","say":"eu tem 25 anos","expect":false}
+{"id":"pt.speak.l_age","say":"eu tenho cinco anos","expect":false}
+{"id":"pt.speak.l_rep_like","say":"Eu gosto de café","expect":true}
+{"id":"pt.speak.l_rep_like","say":"eu gosto de café.","expect":true}
+{"id":"pt.speak.l_rep_like","say":"Eu gosto café","expect":false}
+{"id":"pt.speak.l_rep_live","say":"Moro em São Paulo","expect":true}
+{"id":"pt.speak.l_rep_live","say":"Moro em Santos","expect":false}
+{"id":"pt.speak.l_rep_live","say":"Mora em São Paulo","expect":false}
+{"id":"pt-vi:us-l3-e7","key":"Cô ấy mang đồ ăn nhẹ đến trường","say":"Cô ấy mang đồ ăn nhẹ đến trường","expect":true}
+{"id":"pt-vi:us-l3-e7","key":"Cô ấy mang đồ ăn nhẹ đến trường","say":"Cô ấy mua đồ ăn nhẹ đến trường","expect":false}
+{"id":"pt-vi:us-l3-e7","key":"Cô ấy mang đồ ăn nhẹ đến trường","say":"Cô ấy mang bàn đến trường","expect":false}
+{"id":"pt-vi:um-l0-e9","key":"Eu como só a metade","say":"Eu como só a metade","expect":true}
+{"id":"pt-vi:um-l0-e9","key":"Eu como só a metade","say":"Eu como só o meio","expect":false}
+{"id":"pt-vi:um-l0-e9","key":"Eu como só a metade","say":"Eu como a metade","expect":false}
+{"id":"pt-vi:um-l0-e9","key":"Eu como só a metade","say":"Eu como só meio","expect":false}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, estou doente","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não tenho febre mas estou doente","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, estou me sentindo mal","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, não me sinto muito bem","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Estou com dor de cabeça e febre","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, tô gripada","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, fiquei doente","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Infelizmente não, estou doente","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Não, estou muito doente","expect":"ill"}
+{"id":"pt.scenario.trabalho_doente/l1","say":"Sim, estou bem","expect":"no match"}
+{"id":"pt.write.cp5_tuan","say":"Meu nome é Nam. Sou de Hanói, no Vietnã. Sou engenheiro.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Eu me chamo Nam. Meu país é o Vietnã. Trabalho como engenheiro.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Oi! Sou o Nam, sou vietnamita e sou engenheiro.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Meu nome é Nam. Eu sou do Vietnã e minha profissão é engenheiro.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Me chamo Nam. Sou do Vietnam. Sou engenheiro.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Meu nome é Nam, eu venho do Vietnã, eu trabalho de engenheiro.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Eu sou Nam, engenheiro do Vietnã.","expect":true}
+{"id":"pt.write.cp5_tuan","say":"Meu nome é Nam. Sou engenheiro.","expect":false}
+{"id":"pt.write.cp5_tuan","say":"Sou do Vietnã. Sou engenheiro.","expect":false}
+{"id":"pt.write.cp5_tuan","say":"Meu nome é Nam. Sou do Vietnã.","expect":false}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro do quarto 12 não funciona. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Bom dia. Meu chuveiro está quebrado. Quarto 12. Obrigada.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá, estou no quarto doze. O chuveiro não funciona. Muito obrigado!","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Boa noite! O chuveiro do quarto doze está com defeito. Obrigada!","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Oi! No quarto 12 o chuveiro não funciona. Obrigado!","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O meu chuveiro não funciona. Você pode consertar? Obrigado","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá, o chuveiro no quarto 12 não está a funcionar. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! Sou do quarto 12. O chuveiro está estragado. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro não está funcionando bem. Obrigada.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro funciona. Obrigado.","expect":false}
+{"id":"pt-vi:ur-l2-e3","say":"O chuveiro não funciona.","expect":false}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! A televisão não funciona. Obrigado.","expect":false}
+{"id":"pt-vi:uk-l3-e9","key":"Ele ensina português.","say":"Ele ensina Português.","expect":true}
+{"id":"pt.scenario.cp_sabado/l1","say":"Pode ser no sábado","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Sim, não trabalho no sábado","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Sábado eu não trabalho","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Sábado está ótimo","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Sábado, sim","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Sábado para mim está bom","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"No sábado pode ser","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Combinado, sábado","expect":"yes"}
+{"id":"pt.scenario.cp_sabado/l1","say":"No sábado não posso","expect":"no match"}
+{"id":"pt.scenario.cp_sabado/l1","say":"Não","expect":"no match"}
+{"id":"pt.scenario.cp_sabado/l1","say":"No sábado trabalho","expect":"no match"}
+{"id":"pt-vi:ub-l0-e11","key":"Eu estou em casa.","say":"Eu estou na casa de Ana","expect":false}
+{"id":"pt-vi:ub-l0-e11","key":"Eu estou em casa.","say":"Eu tenho em casa","expect":false}
+{"id":"pt-vi:uc-l3-e9","key":"Eu trabalho todo dia.","say":"Eu trabalho todo o dia","expect":false}
+{"id":"pt-vi:uc-l3-e9","key":"Eu trabalho todo dia.","say":"Eu trabalha todo dia","expect":false}
+{"id":"pt.speak.l_age","say":"eu tô com vinte e cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"eu tenho vinte cinco anos","expect":true}
+{"id":"pt.speak.l_age","say":"minha idade é 25","expect":true}
+{"id":"pt.speak.l_age","say":"tenho 25 aninhos","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro está estragado. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! A ducha não funciona. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro queimou. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro do meu quarto está estragado. Obrigada","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Oi. O chuveiro não funciona mais. Valeu!","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro tá quebrado. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro do quarto 12 tá com problema. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! Tenho um problema com o chuveiro. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! Há um problema com o chuveiro. Obrigado.","expect":true}
+{"id":"pt-vi:ur-l2-e3","say":"Olá! O chuveiro avariou. Obrigado.","expect":true}
+{"id":"pt.scenario.feira/l0","say":"Um quilo de tomate, por favor","expect":"tomato"}
+{"id":"pt.scenario.feira/l0","say":"Quero um quilo de tomates","expect":"tomato"}
+{"id":"pt.scenario.feira/l0","say":"Eu queria 1 quilo de tomates","expect":"tomato"}
+{"id":"pt.scenario.feira/l0","say":"Me vê um quilo de tomate","expect":"tomato"}
+{"id":"pt.scenario.feira/l0","say":"Tomate, um quilo, por favor","expect":"tomato"}
+{"id":"pt.scenario.feira/l0","say":"1kg de tomates por favor","expect":"tomato"}
+{"id":"pt.scenario.feira/l0","say":"Quero comprar um quilo de tomate","expect":"tomato"}
+{"id":"pt.scenario.feira/l0","say":"Um quilo desses tomates","expect":"tomato"}
+{"id":"pt.scenario.feira/l0","say":"Dois quilos de tomate","expect":"no match"}
+{"id":"pt.scenario.feira/l0","say":"Um quilo de batata","expect":"no match"}
+{"id":"pt.scenario.feira/l0","say":"Um tomate","expect":"no match"}
+{"id":"pt.scenario.feira/l0","say":"Um quilo e meio de tomate","expect":"no match"}
+{"id":"pt.scenario.feira/l0","say":"Meio quilo de tomate","expect":"no match"}
+{"id":"pt.scenario.feira/l1","say":"Quanto é?","expect":"price"}
+{"id":"pt.scenario.feira/l1","say":"Qual é o preço?","expect":"price"}
+{"id":"pt.scenario.feira/l1","say":"Quanto custa?","expect":"price"}
+{"id":"pt.scenario.feira/l1","say":"Quanto que é?","expect":"price"}
+{"id":"pt.scenario.feira/l1","say":"Quanto está?","expect":"price"}
+{"id":"pt.scenario.feira/l1","say":"Onde é?","expect":"no match"}
+{"id":"pt.scenario.feira/l1","say":"Sim","expect":"no match"}
+{"id":"pt.scenario.feira/l1","say":"Quero batata","expect":"no match"}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Uma taça de sorvete de manga","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Me vê um sorvete de manga, por favor","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Eu gostaria de um sorvete de manga","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Eu vou querer um sorvete de manga","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Um copinho de sorvete sabor manga","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Vou querer um sorvete de manga","expect":true}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Um picolé de manga","expect":false}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Um suco de manga","expect":false}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Um sorvete manga","expect":false}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Uma sorvete de manga","expect":false}
+{"id":"pt-vi:u2-l2-e6","key":"Um sorvete de manga, por favor.","say":"Um sorvete de laranja","expect":false}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Pode me dar água, por favor?","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Queria uma água","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Um copo dágua por favor","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Eu gostaria de beber água","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Pode me dar um copo de água?","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Você pode me dar água?","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Quero tomar água, por favor","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Um água por favor","expect":false}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Leite por favor","expect":false}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Eu bebo água","expect":false}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Água obrigado","expect":false}
+{"id":"pt-vi:um-l3-e10","key":"O carnaval é em fevereiro.","say":"O Carnaval ocorre em fevereiro","expect":true}
+{"id":"pt-vi:um-l3-e10","key":"O carnaval é em fevereiro.","say":"A carnaval é em fevereiro","expect":false}
+{"id":"pt-vi:ul-l3-e10","key":"Eu nado no mar.","say":"Eu nado em mar","expect":false}
+{"id":"pt-vi:ut-l0-e9","key":"Eu tomo café na padaria","say":"Eu tomo café no padaria","expect":false}
+{"id":"pt-vi:uv-l0-e6","key":"No domingo eu trabalho.","say":"No domingo vou ao trabalho","expect":true}
+{"id":"pt-vi:uv-l0-e6","key":"No domingo eu trabalho.","say":"No domingo eu vou para o trabalho","expect":true}
+{"id":"pt-vi:uv-l0-e6","key":"No domingo eu trabalho.","say":"Na domingo eu trabalho","expect":false}
+{"id":"pt-vi:uo-l2-e9","key":"Eu mudo de casa em maio.","say":"No mês de maio eu vou me mudar","expect":true}
+{"id":"pt-vi:uo-l2-e9","key":"Eu mudo de casa em maio.","say":"Eu vou mudar em abril","expect":false}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Posso pagar com cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Aceita cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Vocês aceitam cartão de crédito?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Posso pagar no débito?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Dá para passar no cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Cartão, pode?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Queria pagar com cartão","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Vocês aceitam pagamento em cartão","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Se aceita cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Posso pagar em dinheiro?","expect":"no match"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Tem cartão postal?","expect":"no match"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Quero pagar","expect":"no match"}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre às 10","expect":true}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"Às dez horas o banco abre","expect":true}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre as doze","expect":false}
+{"id":"pt-vi:uq-l3-e8","key":"O banco abre às dez.","say":"O banco abre em dez horas","expect":false}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao bar na sexta-feira? Até sexta!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi, Davi! Vamos ao bar na sexta? A gente se vê!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Davi, te vejo no bar na sexta-feira. Nos vemos lá!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Davi, o bar na sexta-feira, tudo bem? Tchau!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Olá Davi! Que tal irmos ao bar na sexta? Abraço, Lan","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Davi, você quer ir ao bar na sexta-feira? Beijos","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, vamos nos encontrar no bar na sexta-feira às 8 horas. Até mais!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, vamos nos encontrar no bar sexta à noite? Até lá!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, vamos a um bar na sexta. Até!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, encontro você no barzinho na sexta. Até logo!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, a gente se encontra no bar na sexta-feira? Um abraço!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Na sexta eu estou no bar. Te espero lá. Até sexta!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao bar no sábado? Até sábado!","expect":false}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao cinema na sexta? Até sexta!","expect":false}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao bar na sexta.","expect":false}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã tenho","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã eu não trabalho","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã estou de folga","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Sim, amanhã estou livre","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Tenho tempo sim","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Claro!","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Sim, posso","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã eu posso","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Tenho o dia livre","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã sim","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Tenho tempo livre amanhã","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Sim, não tenho nada para fazer","expect":"free"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Não tenho","expect":"no match"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Não, amanhã trabalho","expect":"no match"}
+{"id":"pt.scenario.cap_telefone/l1","say":"Amanhã não posso","expect":"no match"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Ida e volta, por favor","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Quero também a volta","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Uma passagem de ida e volta","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Quero um bilhete de ida e volta","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"A ida e a volta","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"As duas","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Sim, ida e volta, por favor","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Quero volta também","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"De ida e de volta","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Ida e volta para Santos","expect":"return"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Só ida","expect":"no match"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Só a ida, por favor","expect":"no match"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Não","expect":"no match"}
+{"id":"pt.scenario.cp_estacao/l1","say":"Não quero a volta","expect":"no match"}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Você quer ir no bar na sexta? O bar abre às sete. Beijo","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Nos encontramos na sexta-feira no bar. Até breve!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, sexta-feira vamos nos ver no bar? Até mais!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, vamos tomar uma cerveja no bar na sexta? Tchau!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi, você está livre na sexta? Vamos ao bar! Até logo.","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Quero tomar água","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Eu quero tomar água, por favor","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Gostaria de tomar água, por favor","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Quero um copo com água","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Me dá um copo d'água","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Me dê água, por favor","expect":true}
+{"id":"pt-vi:u1-l1-e9","key":"Água, por favor.","say":"Eu queria água, por favor","expect":true}
+{"id":"pt-vi:uc-l3-e9","key":"Eu trabalho todo dia.","say":"Trabalho todo dia.","expect":true}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Posso usar cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Posso pagar de cartão","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Eu quero pagar com cartão, pode?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Você aceita cartão?","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Dá pra pagar no cartão","expect":"card"}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Quero pagar com cartão","expect":"card"}
+{"id":"pt-vi:u2-l0-e4","key":"Um copo de água, por favor.","say":"Quero beber um copo de água, por favor","expect":true}
+{"id":"pt-vi:u2-l0-e4","key":"Um copo de água, por favor.","say":"Quero tomar um copo de água, por favor","expect":true}
+{"id":"pt.scenario.farmacia_remedio/l2","say":"Tem estou comendo pagar no cartão","expect":"no match"}
+{"id":"pt.speak.l_speak","say":"Eu tô falando português e vietnamita","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao bar na sexta? É muito bom. Até sexta!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Você quer ir no bar na sexta? Abre às sete. Beijo","expect":true}
+{"id":"pt.write.cp5_note_shop","say":"Oi, Bruno! Estou na loja. Volto para casa às 5:00.","expect":true}
+{"id":"pt.write.cp5_note_shop","say":"Oi, Bruno! Estou na loja. Volto para casa às 5 horas.","expect":true}
+{"id":"pt.write.cp5_note_shop","say":"Oi, Bruno! Estou na loja. Volto para casa às 17:00.","expect":true}
+{"id":"pt.write.cp5_note_dinner","say":"Oi, Ana! Vamos ao restaurante no domingo? O restaurante é bom. Até domingo!","expect":true}
+{"id":"pt.write.cp5_note_dinner","say":"Oi, Ana! Vamos ao restaurante no domingo? É bom. Até domingo!","expect":true}
+{"id":"pt.write.cap_note_market","say":"Oi, Lia! Estou no supermercado. Você precisa de alguma coisa? No mercado tem fruta boa.","expect":true}
+{"id":"pt.write.cp5_note_shop","say":"Oi, Bruno! Estou na loja. A loja fecha às cinco. Volto para casa às cinco.","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao bar na sexta-feira? No bar tem música. Até sexta!","expect":true}
+{"id":"pt.write.cap_note_cafe","say":"Oi Davi! Vamos ao bar na sexta-feira? Ao bar da praça. Até sexta!","expect":true}

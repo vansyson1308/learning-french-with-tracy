@@ -30,7 +30,7 @@ SP k_thanks | greetings.basic
 SP k_rep_repetir
 SP k_repeat
 SP k_understand
-s Người ta hỏi đường nhưng bạn không biết. | Desculpe, não sei. | Desculpe, não faz mal.; Obrigado, pode repetir.; Tudo bem, até logo.
+s Có người hỏi đường nhưng bạn không biết. | Desculpe, não sei. | Desculpe, não faz mal.; Obrigado, pode repetir.; Tudo bem, até logo.
 s Người ta nói quá nhanh. Bạn muốn họ nói chậm lại. | Mais devagar, por favor. | Mais uma vez, até logo.; Mais café, por favor.; Mais ou menos, obrigado.
 f O que [significa] esta palavra? | Từ này nghĩa là gì? | pergunta, responde, mostra
 w Ela mostra o caminho. | Cô ấy chỉ đường. | pergunta uma
@@ -121,7 +121,7 @@ f Estou com [sono]. | Tôi buồn ngủ. | sorte, bola, jogo
 f Tenho [medo] de cachorro. | Tôi sợ chó. | sorte, sono, bola
 s Bạn của bạn sắp đi thi. | Boa sorte na prova! | Boa noite na prova!; Bom apetite!; Parabéns pela prova!
 w Ele joga futebol no domingo. | Anh ấy đá bóng vào Chủ nhật. | brinca na
-y O carnaval é em fevereiro. | Lễ hội carnaval vào tháng Hai. | (O carnaval/Carnaval/A festa de carnaval/A festa do carnaval/O festival de carnaval) (é/acontece/cai) em fevereiro; O carnaval é sempre em fevereiro; (O/) carnaval é no mês de fevereiro; Em fevereiro (é o carnaval/é carnaval/tem carnaval/é a festa de carnaval/é a festa do carnaval)
+y O carnaval é em fevereiro. | Lễ hội carnaval vào tháng Hai. | (O carnaval/Carnaval/A festa de carnaval/A festa do carnaval/O festival de carnaval) (é/acontece/cai) em fevereiro; (O/) carnaval é sempre em fevereiro; (O/) carnaval (ocorre/acontece/cai/é) (em/no mês de) fevereiro; (Em/No mês de) fevereiro (é/acontece/ocorre/cai) o carnaval; Em fevereiro (é carnaval/tem carnaval/é a festa de carnaval/é a festa do carnaval)
 v @brincar | chạy mèo | Cậu bé chơi với chó
 """)
 # ---- unit n: describing

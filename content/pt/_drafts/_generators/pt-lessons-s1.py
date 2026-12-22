@@ -55,7 +55,7 @@ s Người ta cảm ơn bạn. Bạn đáp lại. | De nada. | Por favor.; Descu
 f Um pão, por [favor]. | Cho tôi một cái bánh mì ạ. | nada, noite, sim
 w Não, obrigado. | Không, cảm ơn. (nam nói) | sim obrigada
 w Sim, por favor. | Vâng, cho tôi xin ạ. | não nada | Por favor, sim
-y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor; Uma água, por favor; Eu quero água, por favor; Um pouco de água, por favor; (Quero/Queria) beber água, por favor; Me passa a água, por favor
+y Água, por favor. | Cho tôi xin nước ạ. | Um copo de água, por favor; Uma água, por favor; Eu quero água, por favor; Um pouco de água, por favor; (Quero/Queria) (beber/tomar) água, por favor; Um copo (de/com) água, por favor; Me passa a água, por favor
 f Eu [não] falo inglês. | Tôi không nói tiếng Anh. | sim, de, oi
 """)
 lesson("u1-l2", "desculpe nao-faz-mal sinto-muito com-certeza pois-nao", """
@@ -78,7 +78,7 @@ v @de-nada | cảm ơn | Hẹn gặp lại không có gì
 # ---- unit 3: food and drink
 lesson("u2-l0", "cafe cha suco cerveja vinho bebida refrigerante copo garrafa sede acucar cafe-da-manha manteiga", """
 f Eu bebo [café] sem açúcar. | Tôi uống cà phê không đường. | pão, garrafa, manteiga
-y Um copo de água, por favor. | Cho tôi một cốc nước. | Um copo d'água, por favor; Quero um copo de água; Me dá um copo de água, por favor; Um copo com água, por favor; Uma água, por favor
+y Um copo de água, por favor. | Cho tôi một cốc nước. | Um copo d'água, por favor; Quero um copo de água; Me dá um copo de água, por favor; Um copo com água; Um copo com água, por favor; Uma água, por favor
 f As crianças estão com [sede]. | Bọn trẻ đang khát. | suco, copo, vinho
 x @cafe-da-manha | Bữa sáng có bảy món.; Cà phê lúc bảy giờ.; Bữa tối lúc bảy giờ.
 w @refrigerante | sim come
@@ -97,7 +97,7 @@ lesson("u2-l2", "fruta banana laranja-noun manga bolo chocolate sorvete sobremes
 f Um suco de [laranja], por favor. | Cho tôi một cốc nước cam ạ. | arroz, bolo, pizza {laranja-noun}
 f Estou com [fome]. | Tôi đói. | sede, sal, café
 w Um sanduíche de queijo, por favor. | Cho tôi một bánh mì kẹp phô mai ạ. | carne uma | Um sanduíche de queijo; Sanduíche de queijo, por favor; Sanduíche de queijo
-y Um sorvete de manga, por favor. | Cho tôi một cốc kem xoài. | Sorvete de manga, por favor; Eu quero sorvete de manga; Um copo de sorvete de manga, por favor; Uma taça de sorvete de manga, por favor; Um copinho de sorvete de manga, por favor
+y Um sorvete de manga, por favor. | Cho tôi một cốc kem xoài. | Sorvete de manga, por favor; Eu quero sorvete de manga; Um copo de sorvete de manga, por favor; Uma taça de sorvete de manga, por favor; Um copinho de sorvete de manga, por favor; (Um sorvete/Sorvete/Um copinho de sorvete) sabor manga, por favor
 x @sobremesa | Tôi muốn ăn trái cây trước.; Tráng miệng tôi muốn kem.; Tôi không ăn tráng miệng.
 w Ela come fruta no lanche. | Cô ấy ăn trái cây vào bữa phụ. | bebe na
 v @bolo | trứng cam | (Cái/) bánh sô cô la là của tôi

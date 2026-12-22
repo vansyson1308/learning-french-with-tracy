@@ -170,7 +170,7 @@ def semi(x):
 # Accepted sentences one typed item may hold; the hand list comes first, then the rules in turn.
 MOST = 200
 # A request (cho tôi) crosses the ways of asking with the names of the thing.
-ASKED = 320
+ASKED = 400
 
 
 def renderings(vi, pt, hand, spoken=False):

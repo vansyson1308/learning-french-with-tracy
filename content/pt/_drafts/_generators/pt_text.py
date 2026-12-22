@@ -32,10 +32,15 @@ def load(root):
     return lex, plurals, morph
 
 
+# The short forms the engine writes out (SHORT_FORMS in src/lib/languages/pt.ts), in the lenient spelling.
+SHORT = {"to": "estou", "tou": "estou", "ta": "esta", "tamos": "estamos", "tamo": "estamos", "pra": "para", "pras": "para as", "pro": "para o", "pros": "para os",
+         "num": "em um", "numa": "em uma", "dum": "de um", "duma": "de uma", "ce": "voce", "vc": "voce", "ces": "voces", "vcs": "voces", "dagua": "de agua"}
+
+
 def fold(s):
-    """normalizeLenientLatin (src/lib/languages/base.ts): case, accents and punctuation do not count."""
+    """normalizeLenient (src/lib/languages/pt.ts): case, accents and punctuation do not count, tô is estou, pra is para."""
     s = "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c)).replace("đ", "d")
-    return re.sub(r"\s+", " ", re.sub(r"[.,!?¿¡;:\"'«»“”…]", "", s)).strip()
+    return re.sub(r"\s+", " ", " ".join(SHORT.get(w, w) for w in re.sub(r"[.,!?¿¡;:\"'«»“”…]", "", s).split())).strip()
 
 
 def words(s):
@@ -77,7 +82,8 @@ PREFER = {"a": "a", "o": "o", "os": "os", "as": "as", "um": "um", "uma": "uma", 
           "no": "no", "na": "na", "nas": "nas", "nos": "nos-preposition", "nós": "nos", "à": "a-preposition", "casa": "casa", "meu": "meu", "minha": "minha", "ela": "ela", "ele": "ele", "e": "e", "ou": "ou",
           "sala": "sala", "conta": "conta", "conto": "contar", "porta": "porta", "mesa": "mesa", "ano": "ano", "era": "ser", "vão": "ir", "vai": "ir", "vou": "ir", "são": "ser", "sou": "ser", "é": "ser", "me": "me", "te": "te",
           "segundo": "segundo", "sexta": "sexta-feira", "segunda": "segunda-feira", "terça": "terca-feira", "quarta": "quarta-feira", "quinta": "quinta-feira", "fala": "falar", "nada": "nada", "vamos": "vamos",
-          "desculpe": "desculpe", "entre": "entre", "sobre": "sobre", "gente": "a-gente", "sinto": "sentir", "passagem": "passagem", "senhores": "senhor", "bem": "bem", "bens": None}
+          "desculpe": "desculpe", "entre": "entre", "sobre": "sobre", "gente": "a-gente", "sinto": "sentir", "passagem": "passagem", "senhores": "senhor", "bem": "bem", "bens": None, "tão": "tao", "vir": "vir", "melhoras": None}
+ORDINAL = {"primeiro", "segundo", "terceiro", "quarto", "quinto", "sexto", "sétimo", "oitavo", "nono", "décimo"}
 
 
 class Index:
@@ -137,23 +143,48 @@ class Index:
             self._verbs = {l["lookupForm"] for l in lex if l["partOfSpeech"] == "verb"}
         return self._verbs
 
+    def sense(self, toks, i):
+        """The lexemes the form toks[i] can be where it stands."""
+        t, prev, nxt = toks[i], toks[i - 1] if i else "", toks[i + 1] if i + 1 < len(toks) else ""
+        got = self.forms.get(t, set())
+        if t == "conta" and prev in ("ela", "ele", "avô", "avó"):
+            return {"contar"}
+        if t in PREFER and (PREFER[t] is None or PREFER[t] in got):
+            return {PREFER[t]} if PREFER[t] else set()
+        if len(got) < 2:
+            return got
+        verb = {s for s in got if self.lex[s]["partOfSpeech"] == "verb"}
+        if t == "como":  # I eat, or how / as: "Como vai?", "Tem como pagar?"
+            eats = prev in ("eu", "não", "só", "nunca", "sempre", "também", "já") and nxt not in ("você", "se", "é", "vai") and not nxt.endswith("r")
+            return got & ({"comer"} if eats else {"como"})
+        if t == "leve":
+            return got & verb if nxt in ("o", "a", "os", "as", "um", "uma") else got - verb
+        if t in ("limpo", "limpa") and (prev in ("é", "está", "são", "porém", "mas", "muito", "e", "tão") and nxt not in ("o", "a", "um", "uma") or len(toks) == 1):
+            return got - verb
+        if t in ("andar", "andares") and (prev in ORDINAL or t == "andares"):
+            return got - verb
+        if t == "compras" or prev == "novo" or prev in ("tem", "tenho", "em", "sem", "com") and got - verb and t in ("ajuda", "cozinha", "compras", "trabalho"):
+            return got - verb
+        if t == "saia" and i == 0 and nxt in ("", "por"):
+            return got & verb
+        after_det = i > 0 and prev in DETERMINER
+        return {s for s in got if (s in verb) != after_det} or got
+
     def ids(self, text):
         """The lexemes a Portuguese text surely holds: longest run first; a form of several lexemes counts only when its
         neighbour decides (after a determiner it is a noun, elsewhere a verb)."""
-        toks, out, i = [w.lower() for w in words(text)], set(), 0
+        # Names written with a capital inside a sentence are no words of the course (São Paulo, Rua das Flores, Lia).
+        raw = [(m.group(), re.search(r"(^|[.!?:;|(\"“—–/])\s*$", text[:m.start()]) is not None) for m in re.finditer(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+", text)]
+        names = {k for k, (w, starts) in enumerate(raw) if w[0].isupper() and (not starts and not any(self.lex[s]["lookupForm"][:1].isupper() for s in self.forms.get(w.lower(), ()))
+                 or w == "São" and k + 1 < len(raw) and raw[k + 1][0][0].isupper())}
+        toks, out, i = [w.lower() for w, _ in raw], set(), 0
         while i < len(toks):
             n = next((n for n in range(6, 1, -1) if tuple(toks[i:i + n]) in self.runs), 0)
             if n:
                 out.add(self.runs[tuple(toks[i:i + n])])
             # The words inside a run are met too.
             for t in [toks[i]]:
-                got = self.forms.get(t, set())
-                if t in PREFER and (PREFER[t] is None or PREFER[t] in got):
-                    got = {PREFER[t]} if PREFER[t] else set()
-                if len(got) > 1:
-                    after_det = i > 0 and toks[i - 1] in DETERMINER
-                    kinds = {s: self.lex[s]["partOfSpeech"] for s in got}
-                    got = {s for s in got if (kinds[s] == "verb") != after_det} or got
+                got = set() if i in names else self.sense(toks, i)
                 if len(got) == 1:
                     out |= got
             i += 1
@@ -174,7 +205,7 @@ BARE = {"como", "come", "comem", "vendo", "vende", "vendem", "vendemos", "compro
 # An order and its other form in use: vire (written norm) and vira (speech).
 ORDER = {"vire": "vira", "abra": "abre", "feche": "fecha", "escreva": "escreve", "siga": "segue", "pare": "para", "espere": "espera", "olhe": "olha", "fale": "fala", "tome": "toma", "entre": "entra", "suba": "sobe", "desça": "desce", "traga": "traz", "venha": "vem", "leia": "lê", "ouça": "ouve", "repita": "repete", "assine": "assina", "preencha": "preenche", "coloque": "coloca", "ponha": "põe", "bote": "bota", "pegue": "pega"}
 HOUR = "uma duas três quatro cinco seis sete oito nove dez onze".split()
-PEOPLE = {"professor": "professora", "médico": "médica", "aluno": "aluna", "enfermeiro": "enfermeira", "amigo": "amiga", "amigos": "amigas", "cozinheiro": "cozinheira", "chefe": "chefe", "colega": "colega", "vendedor": "vendedora", "advogado": "advogada", "brasileiro": "brasileira", "vizinho": "vizinha", "engenheiro": "engenheira"}
+PEOPLE = {"professor": "professora", "médico": "médica", "aluno": "aluna", "enfermeiro": "enfermeira", "amigo": "amiga", "amigos": "amigas", "cozinheiro": "cozinheira", "chefe": "chefe", "colega": "colega", "vendedor": "vendedora", "advogado": "advogada", "brasileiro": "brasileira", "vizinho": "vizinha", "engenheiro": "engenheira", "cachorro": "cachorra", "cão": "cachorra", "gato": "gata"}
 SELF_ADJ = "cansado atrasado ocupado casado solteiro doente pronto perdido preocupado nervoso calmo nascido alto baixo magro gordo simpático atrasados cansados prontos sozinho novo velho obrigado".split()
 GOING = {"vou", "vai", "vamos", "vão", "ir", "fui", "foi", "volto", "volta", "voltamos", "viajo", "viajar", "voltar", "chego"}
 
@@ -216,6 +247,9 @@ HABIT = {"diariamente", "todo", "todos", "toda", "sempre", "por", "nunca", "aos"
 TER = {"tenho", "tem", "temos", "têm", "ter"}
 # Things one has or not: the article may go after ter (Você tem caneta?).
 HAVE = {"reserva", "caneta", "carro", "bicicleta", "cartão", "passaporte", "mochila", "celular", "telefone", "internet", "elevador", "televisão"}
+MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
+COMES = {"corre", "mora", "moram", "vive", "vivem", "abre", "fecha", "canta", "sai", "chega", "passa", "começa", "termina", "encerra"}
+OWN = {"bolsa", "chave", "mochila", "carteira", "celular", "passaporte"}
 SETS_OFF = {"sai", "abre", "fecha", "começa", "chega", "parte", "é", "termina", "passa", "fica"}
 OPENERS = {"não", "sim", "oi", "olá", "bom", "boa", "obrigado", "obrigada", "desculpe", "desculpa", "claro", "tchau"}
 
@@ -305,7 +339,7 @@ def _more(vi, t, ix):
             add(t[:i], [x], t[i + 1:])
         if w in DRINK and "uống" in v and nxt:
             add(t[:i], [DRINK[w]], t[i + 1:])
-        if w in DOING and nxt and nxt != "a" and not (w == "nada" and prev and prev not in ("ele", "ela", "eu", "você")) and not (i == 0 and DOING[w][0] == "está") and prev not in {"não", "se", "me", "o", "a", "os", "as", "pro", "pra", "para", "ao"} | DETERMINER and not question and not HABIT & set(low) and not (w in ("falo", "fala", "falam") and nxt in LANGUAGES):
+        if w in DOING and nxt and nxt != "a" and not (w == "como" and (prev in ("tem", "há") or nxt.endswith("r"))) and not (w == "nada" and prev and prev not in ("ele", "ela", "eu", "você")) and not (i == 0 and DOING[w][0] == "está") and prev not in {"não", "se", "me", "o", "a", "os", "as", "pro", "pra", "para", "ao"} | DETERMINER and not question and not HABIT & set(low) and not (w in ("falo", "fala", "falam") and nxt in LANGUAGES):
             add(t[:i], list(DOING[w]), t[i + 1:])
         # o hotel fica no centro ⇄ está, é; a chave está na bolsa ⇄ fica
         if not question and w in ("fica", "ficam") and nxt and (nxt in IN or nxt in ("perto", "longe", "ao", "à")):
@@ -342,11 +376,33 @@ def _more(vi, t, ix):
         if w == "eles" and i == 0 and "họ" in v and not any(x in ADJ and re.search(r"os?$", x) for x in low[1:]):
             add(["elas"], t[1:])
             add(t[1:])
+    # no parque o cachorro corre ⇄ no parque corre o cachorro: the verb before its subject after a place or a time
+    if not question and n > 4 and (low[0] in IN or low[:1] == ["às"] or low[:2] == ["de", "manhã"] or low[:2] == ["longe", "daqui"]) and low[-1] in COMES and "não" not in low:
+        k = next((k for k in range(2, n - 1) if low[k] in DETERMINER | set(POSS) and noun(low[k + 1])), None)
+        if k == 2 or k == 3 and low[2] in ("horas", "noite", "tarde"):
+            add(t[:k], t[-1:], t[k:-1])
+    if n > 4 and low[-2:] in (["à", "direita"], ["à", "esquerda"], ["longe", "daqui"], ["perto", "daqui"]) and low[-3] == "fica" and low[0] in DETERMINER and not question:
+        for x in ("fica", "está"):
+            add(t[-2:], [x], t[:-3])
+    # em maio ⇄ no mês de maio; agora ⇄ neste momento, no momento
+    for k in range(n - 1):
+        if low[k] == "em" and low[k + 1] in MONTHS and "tháng" in v and "mês" not in low:
+            add(t[:k], ["no", "mês", "de"], t[k + 1:])
+    if "agora" in low and "momento" not in low and any(m in v for m in ("bây giờ", "lúc này", "đang")):
+        k = low.index("agora")
+        for x in (["neste", "momento"], ["no", "momento"]):
+            add(t[:k], x, t[k + 1:])
+    # a chave está na bolsa: Vietnamese leaves the owner out, and it is mostly the speaker
+    if not question and not any(m in v for m in ("của", "này", "đó", "kia")) and not set(POSS) & set(low):
+        for k, w in enumerate(low[:-1]):
+            if w in ("a", "o", "na", "no") and low[k + 1] in OWN:
+                mine = "minha" if w[-1] == "a" else "meu"
+                add(t[:k], [{"na": "em", "no": "em"}.get(w, "")] if w in ("na", "no") else [], [mine], t[k + 1:])
     # a place at the end or first: tem um banco nesta rua ⇄ nesta rua tem um banco; o hotel fica no centro ⇄ no centro fica o hotel
     k = next((j for j in range(max(1, n - 3), n) if low[j] in IN and (low[j] != "em" or low[j:] == ["em", "casa"])), None)
-    if k is not None and not question and low[0] not in IN | {"porque", "e", "mas", "acho", "não"} and k > 1 and low[k - 1] not in ("dor", "dores") and low[1:2] != ["de"]:
+    if k is not None and not question and low[0] not in IN | {"porque", "e", "mas", "acho", "não"} and k > 1 and low[k + 1] not in HOUR and low[k - 1] not in ("dor", "dores", "quase") and low[1:2] != ["de"]:
         verb = low[k - 1]
-        if verb in ("fica", "ficam") and low[0] in DETERMINER:
+        if verb in ("fica", "ficam", "mora", "moram", "vive", "vivem") and low[0] in DETERMINER and not {"não", "eu", "você", "que", "e"} & set(low):
             add(t[k:], [t[k - 1]], t[:k - 1])
         elif verb not in ("fica", "ficam", "está", "estão", "estou", "tá", "tão", "tô", "estamos", "é", "são", "mora", "moram", "moro", "vive", "vivo", "vivem", "chego", "chega", "vou", "vai", "não", "e", "entrar"):
             add(t[k:], t[:k])
@@ -393,8 +449,8 @@ def _asked(t, low, n, v, question, add):
 
 def _said(t, low, n, v, ix, noun, add):
     """Rules of the second answers pass (review/findings/a2-answers.jsonl) for statements."""
-    # đang + a state: estou em casa agora
-    if "đang" in v and "agora" not in low and any(w in ("estou", "está", "estão", "estamos") and i + 1 < n and not low[i + 1].endswith("ndo") for i, w in enumerate(low)):
+    # đang: estou em casa agora, estou comendo um ovo agora
+    if "đang" in v and not {"agora", "momento"} & set(low) and any(w in ("estou", "está", "estão", "estamos") and i + 1 < n for i, w in enumerate(low)):
         add(t, ["agora"])
         add(["agora"], t)
     # hoje é meu primeiro dia ⇄ meu primeiro dia é hoje
@@ -414,6 +470,8 @@ def _said(t, low, n, v, ix, noun, add):
                 add(t[:i + 2], [x], t[i + 2:])
         # trong: no banheiro ⇄ dentro do banheiro
         if w in ("no", "na", "nos", "nas") and "trong " in v and nxt and noun(nxt) and not any(ix.lex[s]["topic"] in ("time", "calendar") for s in ix.forms[nxt]) and "dentro" not in low:
+            add(t[:i], ["dentro", "d" + w[1:]], t[i + 1:])
+        if w in ("na", "no") and "trong " in v and nxt in POSS and i + 2 < n and noun(low[i + 2]) and "dentro" not in low:
             add(t[:i], ["dentro", "d" + w[1:]], t[i + 1:])
         # muito interessante ⇄ bem, bastante interessante, interessante demais
         if w == "muito" and nxt in ADJ and any(m in v for m in ("lắm", "rất", "quá")) and "não" not in low[:i]:
@@ -586,7 +644,7 @@ def _step(vi, t, ix):
                     # an adjective or a name after the person would have to follow: only when nothing after it agrees
                     if not any(re.search(r"(o|os)$", x) and x in ADJ for x in low[i + 1:]):
                         add(t[:k + 1], new, t[i + 1:])
-        if w in DEICTIC:
+        if w in DEICTIC and nxt != "momento":
             add(t[:i], [DEICTIC[w]], t[i + 1:])
         if w == "moro" or w == "mora" or w == "moram" or w == "moramos":
             add(t[:i], [{"moro": "vivo", "mora": "vive", "moram": "vivem", "moramos": "vivemos"}[w]], t[i + 1:])
@@ -681,10 +739,12 @@ def _requests(vi, pt):
         return []
     if not low or low[0] in ("que", "ser") or "e" in low[:1]:
         return []
+    drink = {"beber", "tomar"} if "uống" in v or set(low) & DRINKS else {"tomar"} if "sorvete" in low else set()
     act = low[0].endswith("r") and low[0] not in ("lugar",)
     if toks[0] not in NAMES:
         toks[0] = toks[0].lower()
-    thing, out = " ".join(toks), []
+    thing = " ".join(toks)
+    out = [f"Por favor {thing}"] + ([] if any(m in v for m in ("xin", "làm ơn", "ạ")) else [thing[0].upper() + thing[1:]]) if polite and not asked else []
     need = "làm ơn" in v
     frames = REQUEST + (ASK if "cho tôi" in v and not act else [])
     for f in frames:
@@ -695,10 +755,27 @@ def _requests(vi, pt):
             if tail or not need or f in ("eu gostaria", "gostaria"):
                 x = f"{f} {what}{tail}"
                 out.append(x[0].upper() + x[1:])
+    if act and low[0] in drink:
+        out += [re.sub(rf"\b{low[0]}\b", x, y) for y in list(out) for x in sorted(drink - {low[0]})]
+    if not act and drink and not any(x in low for x in ("mais", "cardápio")):
+        out += [f"{f[0].upper()}{f[1:]} {x} {thing}{tail}" for f in ("quero", "eu quero", "queria", "eu queria", "eu gostaria de", "gostaria de") for x in sorted(drink) for tail in ("", " por favor")]
     return out + ([f"Por favor {f} {thing}" for f in ("quero", "eu quero", "queria")] if not act else [])
 
 
+DRINKS = {"água", "café", "chá", "suco", "leite", "cerveja", "vinho", "refrigerante"}
 SPLIT_DE = {"o": "do", "a": "da", "os": "dos", "as": "das"}
+
+
+def dangling(vi, toks):
+    """A statement that a moved phrase left without its end: "em fevereiro o carnaval é sempre", "agora em casa estou"."""
+    low = [x.lower() for x in toks]
+    said = [w for w in low if len(w) > 3]
+    if len(low) - low.count("não") > 2 and any(said.count(w) > 1 for w in ("agora", "hoje", "sempre", "favor", "quero", "muito", "também")):
+        return True
+    if vi.rstrip().endswith("?") or len(low) < 3:
+        return False
+    be = ("é", "são", "está", "estão", "estou", "fica", "ficam")
+    return low[-1] in be + ("tem", "há", "de", "em", "com", "para", "e", "que") or low[-1] in ("sempre", "agora") and low[-2] in be
 
 
 def variants(vi, pt, ix, cap=CAP, spoken=False):
@@ -730,7 +807,7 @@ def variants(vi, pt, ix, cap=CAP, spoken=False):
     while queue and len(out) < cap:
         row = queue.pop(0)
         for x in _step(vi, row, ix) + _more(vi, row, ix):
-            if not x or any(a.lower() == b.lower() for a, b in zip(x, x[1:])):
+            if not x or any(a.lower() == b.lower() for a, b in zip(x, x[1:])) or dangling(vi, x):
                 continue
             f = fold(" ".join(x))
             if f not in seen:

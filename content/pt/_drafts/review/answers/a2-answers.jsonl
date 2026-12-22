@@ -121,6 +121,8 @@
 {"id": "pt-vi:u3-l2-e9", "key": "O cavalo é um animal grande.", "say": "O cavalo é grande", "expect": false}
 {"id": "pt-vi:u3-l3-e6", "key": "Eu tenho um cachorro e um gato.", "say": "Eu tenho um cachorro e um gato", "expect": true}
 {"id": "pt-vi:u3-l3-e6", "key": "Eu tenho um cachorro e um gato.", "say": "Tenho um cão e um gato", "expect": true}
+{"id": "pt-vi:u3-l3-e6", "key": "Eu tenho um cachorro e um gato.", "say": "Tenho uma cachorra e uma gata", "expect": true}
+{"id": "pt-vi:u3-l3-e6", "key": "Eu tenho um cachorro e um gato.", "say": "Eu tenho uma cachorra e um gato", "expect": true}
 {"id": "pt-vi:u3-l3-e6", "key": "Eu tenho um cachorro e um gato.", "say": "Eu tenho dois cachorros e um gato", "expect": false}
 {"id": "pt-vi:u3-l3-e6", "key": "Eu tenho um cachorro e um gato.", "say": "Eu tenho um cachorro ou um gato", "expect": false}
 {"id": "pt-vi:u3-l3-e6", "key": "Eu tenho um cachorro e um gato.", "say": "Eu tenho um cachorro", "expect": false}
@@ -184,6 +186,7 @@
 {"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "Nosso cachorro come muito", "expect": true}
 {"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "O nosso cachorro come bastante", "expect": true}
 {"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "O nosso cão come muito", "expect": true}
+{"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "Nossa cachorra come muito", "expect": true}
 {"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "Nosso cachorro está comendo muito", "expect": true}
 {"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "Meu cachorro come muito", "expect": false}
 {"id": "pt-vi:ua-l3-e12", "key": "Nosso cachorro come muito.", "say": "Nosso gato come muito", "expect": false}
@@ -548,8 +551,7 @@
 {"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Me mudei em maio", "expect": false}
 {"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Em maio, mudo de casa", "expect": true}
 {"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Mudo-me em maio", "expect": true}
-{"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Eu mudo de residência em maio", "expect": false}
-{"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Vou me mudar no mês de maio", "expect": false}
+{"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Vou me mudar no mês de maio", "expect": true}
 {"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Mudei em maio", "expect": false}
 {"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Vou mudar em maio", "expect": true}
 {"id": "pt-vi:uo-l2-e9", "key": "Eu mudo de casa em maio.", "say": "Em maio vou mudar de casa", "expect": true}
@@ -590,21 +592,21 @@
 {"id": "pt-vi:uo-l3-e10", "key": "A prova é muito fácil.", "say": "O exame é fácil", "expect": false}
 {"id": "pt-vi:uo-l3-e10", "key": "A prova é muito fácil.", "say": "A prova é muita fácil", "expect": false}
 {"id": "pt-vi:uo-l3-e10", "key": "A prova é muito fácil.", "say": "A prova é muito curta", "expect": false}
-{"id": "pt-vi:up-l0-e10", "key": "Ele come devagar.", "say": "Ele tá comendo devagar", "expect": true}
-{"id": "pt-vi:up-l0-e10", "key": "Ele come devagar.", "say": "Ele está comendo lentamente", "expect": true}
-{"id": "pt-vi:up-l0-e10", "key": "Ele come devagar.", "say": "Ele come rápido", "expect": false}
-{"id": "pt-vi:up-l0-e10", "key": "Ele come devagar.", "say": "Ele bebe devagar", "expect": false}
-{"id": "pt-vi:up-l0-e10", "key": "Ele come devagar.", "say": "Ele comeu devagar", "expect": false}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Eu gostaria de pão e queijo", "expect": true}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Vou querer pão e queijo", "expect": true}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Quero pão e queijo, por favor", "expect": true}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Quero queijo e pão", "expect": true}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Eu queria pão e queijo", "expect": true}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Gostaria de pão e queijo, por favor", "expect": true}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Eu quero pão e leite", "expect": false}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Eu como pão e queijo", "expect": false}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Eu quer pão e queijo", "expect": false}
-{"id": "pt-vi:up-l0-e12", "key": "Eu quero pão e queijo.", "say": "Não quero pão e queijo", "expect": false}
+{"id": "pt-vi:up-l0-e9", "key": "Ele come devagar.", "say": "Ele tá comendo devagar", "expect": true}
+{"id": "pt-vi:up-l0-e9", "key": "Ele come devagar.", "say": "Ele está comendo lentamente", "expect": true}
+{"id": "pt-vi:up-l0-e9", "key": "Ele come devagar.", "say": "Ele come rápido", "expect": false}
+{"id": "pt-vi:up-l0-e9", "key": "Ele come devagar.", "say": "Ele bebe devagar", "expect": false}
+{"id": "pt-vi:up-l0-e9", "key": "Ele come devagar.", "say": "Ele comeu devagar", "expect": false}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Eu gostaria de pão e queijo", "expect": true}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Vou querer pão e queijo", "expect": true}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Quero pão e queijo, por favor", "expect": true}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Quero queijo e pão", "expect": true}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Eu queria pão e queijo", "expect": true}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Gostaria de pão e queijo, por favor", "expect": true}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Eu quero pão e leite", "expect": false}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Eu como pão e queijo", "expect": false}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Eu quer pão e queijo", "expect": false}
+{"id": "pt-vi:up-l0-e11", "key": "Eu quero pão e queijo.", "say": "Não quero pão e queijo", "expect": false}
 {"id": "pt-vi:up-l1-e13", "key": "Tenho só dez reais.", "say": "Eu tenho só dez reais", "expect": true}
 {"id": "pt-vi:up-l1-e13", "key": "Tenho só dez reais.", "say": "Tenho apenas dez reais", "expect": true}
 {"id": "pt-vi:up-l1-e13", "key": "Tenho só dez reais.", "say": "Só tenho 10 reais", "expect": true}
@@ -658,6 +660,8 @@
 {"id": "pt-vi:up-l2-e13", "key": "Você trabalha demais!", "say": "Vocês trabalham demais", "expect": true}
 {"id": "pt-vi:up-l2-e13", "key": "Você trabalha demais!", "say": "Você come demais", "expect": false}
 {"id": "pt-vi:up-l3-e9", "key": "A chave está dentro da bolsa.", "say": "A chave tá na bolsa", "expect": true}
+{"id": "pt-vi:up-l3-e9", "key": "A chave está dentro da bolsa.", "say": "A chave está em minha bolsa", "expect": true}
+{"id": "pt-vi:up-l3-e9", "key": "A chave está dentro da bolsa.", "say": "A chave está na minha bolsa", "expect": true}
 {"id": "pt-vi:up-l3-e9", "key": "A chave está dentro da bolsa.", "say": "As chaves estão dentro da bolsa", "expect": true}
 {"id": "pt-vi:up-l3-e9", "key": "A chave está dentro da bolsa.", "say": "A chave é na bolsa", "expect": false}
 {"id": "pt-vi:up-l3-e9", "key": "A chave está dentro da bolsa.", "say": "A chave está no bolso", "expect": false}

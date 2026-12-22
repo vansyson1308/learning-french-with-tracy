@@ -37,7 +37,9 @@
               "eu sou o Lan",
               "sou a Lan",
               "sou o Lan",
-              "sou Lan"
+              "sou Lan",
+              "Lan é meu nome",
+              "Lan é o meu nome"
             ],
             "cueProvided": false,
             "repeatable": true
@@ -372,7 +374,8 @@
               "dois homens",
               "dois são homens"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "sister",
@@ -390,7 +393,8 @@
               "uma é mulher",
               "1 é mulher"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 4,
@@ -475,7 +479,9 @@
               "eu sou o Minh",
               "sou a Minh",
               "sou o Minh",
-              "sou Minh"
+              "sou Minh",
+              "Minh é meu nome",
+              "Minh é o meu nome"
             ],
             "cueProvided": false,
             "repeatable": true
@@ -616,49 +622,41 @@
             },
             "variants": [
               "trabalha num hospital",
-              "trabalha em um hospital",
               "trabalha no hospital",
               "trabalha em hospital",
               "está trabalhando num hospital",
-              "está trabalhando em um hospital",
               "está trabalhando no hospital",
               "está trabalhando em hospital",
               "ele trabalha num hospital",
               "ela trabalha num hospital",
               "médica num hospital",
-              "médica em um hospital",
               "médica no hospital",
               "médica do hospital",
               "médica de um hospital",
               "enfermeira num hospital",
-              "enfermeira em um hospital",
               "enfermeira no hospital",
               "enfermeira do hospital",
               "enfermeira de um hospital",
               "funcionária num hospital",
-              "funcionária em um hospital",
               "funcionária no hospital",
               "funcionária do hospital",
               "funcionária de um hospital",
               "recepcionista num hospital",
-              "recepcionista em um hospital",
               "recepcionista no hospital",
               "recepcionista do hospital",
               "recepcionista de um hospital",
               "trabalha hoje no hospital",
               "trabalha para um hospital",
               "trabalho da ana é num hospital",
-              "trabalho da ana é em um hospital",
               "trabalho da ana é no hospital",
               "trabalho dela é num hospital",
-              "trabalho dela é em um hospital",
               "trabalho dela é no hospital",
               "está a trabalhar num hospital",
-              "está a trabalhar em um hospital",
               "está a trabalhar no hospital",
               "está a trabalhar em hospital"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 3,
@@ -727,7 +725,8 @@
               "nunca estou a comer nenhuma carne",
               "nunca estou a comer carne nunca"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "fish",
@@ -748,7 +747,8 @@
               "mas peixe sim",
               "peixe eu como"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 5,
@@ -763,6 +763,7 @@
       "lexemeRefs": [
         "pt:w:carne",
         "pt:w:comer",
+        "pt:w:como",
         "pt:w:eu",
         "pt:w:mas",
         "pt:w:nao",
@@ -857,7 +858,8 @@
               "onde a farmácia é",
               "onde a farmácia está"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 3,
@@ -945,7 +947,8 @@
               "esporte favorito é o futebol",
               "esporte favorito é futebol"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "dislike",
@@ -972,7 +975,8 @@
               "de correr não",
               "correr não"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 6,
@@ -1037,11 +1041,11 @@
               "em cima do sofá",
               "sobre o sofá",
               "num sofá",
-              "em um sofá",
               "ele está no sofá",
               "ela está no sofá"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 4,
@@ -1418,7 +1422,8 @@
               "sexta estou a trabalhar",
               "sexta feira estou a trabalhar"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "sunday",
@@ -1429,7 +1434,8 @@
             "variants": [
               "domingo"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "place",
@@ -1470,17 +1476,6 @@
               "numa loja",
               "numa universidade",
               "numa pizzaria",
-              "em uma biblioteca",
-              "em uma livraria",
-              "em uma estação",
-              "em uma escola",
-              "em uma cafeteria",
-              "em uma lanchonete",
-              "em uma sorveteria",
-              "em uma feira",
-              "em uma loja",
-              "em uma universidade",
-              "em uma pizzaria",
               "no mercado",
               "no hotel",
               "no teatro",
@@ -1491,7 +1486,6 @@
               "na minha rua",
               "no café",
               "num café",
-              "em um café",
               "na cafeteria",
               "no cinema",
               "no parque",
@@ -1499,7 +1493,6 @@
               "na praia",
               "no restaurante",
               "num restaurante",
-              "em um restaurante",
               "na padaria",
               "no bar",
               "no shopping",
@@ -1731,7 +1724,8 @@
               "não vou conseguir ir hoje",
               "não vou conseguir ir"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "ill",
@@ -1807,6 +1801,7 @@
               "beijo",
               "obrigado",
               "obrigada",
+              "valeu",
               "atenciosamente",
               "cordialmente"
             ],
@@ -1923,7 +1918,8 @@
               "dez minutos",
               "dez min"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           }
         ],
         "minTokens": 6,
@@ -2029,7 +2025,8 @@
             "variants": [
               "minh"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "surname",
@@ -2040,7 +2037,8 @@
             "variants": [
               "cao"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "city",
@@ -2051,7 +2049,8 @@
             "variants": [
               "curitiba"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "phone",
@@ -2065,7 +2064,8 @@
               "41 998765432",
               "41 99876 54 32"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           }
         ],
         "minTokens": 4,
@@ -2154,7 +2154,8 @@
               "lan cao",
               "cao lan"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "country",
@@ -2168,7 +2169,8 @@
               "vietname",
               "o vietnã"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "arrival",
@@ -2194,7 +2196,8 @@
               "dia 12/5/26",
               "dia 12/05/26"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "nights",
@@ -2206,7 +2209,8 @@
               "3",
               "3 noites"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           }
         ],
         "minTokens": 4,
@@ -2290,6 +2294,36 @@
               "chuveiro está com um problema",
               "chuveiro tem um problema",
               "chuveiro estragou",
+              "chuveiro está estragado",
+              "chuveiro está estragada",
+              "chuveiro está quebrada",
+              "chuveiro avariou",
+              "chuveiro está avariado",
+              "chuveiro queimou",
+              "chuveiro está queimado",
+              "chuveiro pifou",
+              "chuveiro deu problema",
+              "ducha não funciona",
+              "ducha não está funcionando",
+              "ducha está quebrado",
+              "ducha quebrou",
+              "ducha não está bom",
+              "ducha parou de funcionar",
+              "ducha não tem água",
+              "ducha está com defeito",
+              "ducha está com problema",
+              "ducha está com um problema",
+              "ducha tem um problema",
+              "ducha estragou",
+              "ducha está estragado",
+              "ducha está estragada",
+              "ducha está quebrada",
+              "ducha avariou",
+              "ducha está avariado",
+              "ducha queimou",
+              "ducha está queimado",
+              "ducha pifou",
+              "ducha deu problema",
               "chuveiro do quarto não funciona",
               "chuveiro do quarto não está funcionando",
               "chuveiro do quarto está quebrado",
@@ -2302,6 +2336,15 @@
               "chuveiro do quarto está com um problema",
               "chuveiro do quarto tem um problema",
               "chuveiro do quarto estragou",
+              "chuveiro do quarto está estragado",
+              "chuveiro do quarto está estragada",
+              "chuveiro do quarto está quebrada",
+              "chuveiro do quarto avariou",
+              "chuveiro do quarto está avariado",
+              "chuveiro do quarto queimou",
+              "chuveiro do quarto está queimado",
+              "chuveiro do quarto pifou",
+              "chuveiro do quarto deu problema",
               "chuveiro no quarto não funciona",
               "chuveiro no quarto não está funcionando",
               "chuveiro no quarto está quebrado",
@@ -2314,6 +2357,15 @@
               "chuveiro no quarto está com um problema",
               "chuveiro no quarto tem um problema",
               "chuveiro no quarto estragou",
+              "chuveiro no quarto está estragado",
+              "chuveiro no quarto está estragada",
+              "chuveiro no quarto está quebrada",
+              "chuveiro no quarto avariou",
+              "chuveiro no quarto está avariado",
+              "chuveiro no quarto queimou",
+              "chuveiro no quarto está queimado",
+              "chuveiro no quarto pifou",
+              "chuveiro no quarto deu problema",
               "chuveiro do meu quarto não funciona",
               "chuveiro do meu quarto não está funcionando",
               "chuveiro do meu quarto está quebrado",
@@ -2326,6 +2378,15 @@
               "chuveiro do meu quarto está com um problema",
               "chuveiro do meu quarto tem um problema",
               "chuveiro do meu quarto estragou",
+              "chuveiro do meu quarto está estragado",
+              "chuveiro do meu quarto está estragada",
+              "chuveiro do meu quarto está quebrada",
+              "chuveiro do meu quarto avariou",
+              "chuveiro do meu quarto está avariado",
+              "chuveiro do meu quarto queimou",
+              "chuveiro do meu quarto está queimado",
+              "chuveiro do meu quarto pifou",
+              "chuveiro do meu quarto deu problema",
               "chuveiro no meu quarto não funciona",
               "chuveiro no meu quarto não está funcionando",
               "chuveiro no meu quarto está quebrado",
@@ -2338,6 +2399,15 @@
               "chuveiro no meu quarto está com um problema",
               "chuveiro no meu quarto tem um problema",
               "chuveiro no meu quarto estragou",
+              "chuveiro no meu quarto está estragado",
+              "chuveiro no meu quarto está estragada",
+              "chuveiro no meu quarto está quebrada",
+              "chuveiro no meu quarto avariou",
+              "chuveiro no meu quarto está avariado",
+              "chuveiro no meu quarto queimou",
+              "chuveiro no meu quarto está queimado",
+              "chuveiro no meu quarto pifou",
+              "chuveiro no meu quarto deu problema",
               "chuveiro aqui não funciona",
               "chuveiro aqui não está funcionando",
               "chuveiro aqui está quebrado",
@@ -2350,6 +2420,15 @@
               "chuveiro aqui está com um problema",
               "chuveiro aqui tem um problema",
               "chuveiro aqui estragou",
+              "chuveiro aqui está estragado",
+              "chuveiro aqui está estragada",
+              "chuveiro aqui está quebrada",
+              "chuveiro aqui avariou",
+              "chuveiro aqui está avariado",
+              "chuveiro aqui queimou",
+              "chuveiro aqui está queimado",
+              "chuveiro aqui pifou",
+              "chuveiro aqui deu problema",
               "chuveiro do quarto 12 não funciona",
               "chuveiro do quarto 12 não está funcionando",
               "chuveiro do quarto 12 está quebrado",
@@ -2362,6 +2441,15 @@
               "chuveiro do quarto 12 está com um problema",
               "chuveiro do quarto 12 tem um problema",
               "chuveiro do quarto 12 estragou",
+              "chuveiro do quarto 12 está estragado",
+              "chuveiro do quarto 12 está estragada",
+              "chuveiro do quarto 12 está quebrada",
+              "chuveiro do quarto 12 avariou",
+              "chuveiro do quarto 12 está avariado",
+              "chuveiro do quarto 12 queimou",
+              "chuveiro do quarto 12 está queimado",
+              "chuveiro do quarto 12 pifou",
+              "chuveiro do quarto 12 deu problema",
               "chuveiro no quarto 12 não funciona",
               "chuveiro no quarto 12 não está funcionando",
               "chuveiro no quarto 12 está quebrado",
@@ -2374,6 +2462,15 @@
               "chuveiro no quarto 12 está com um problema",
               "chuveiro no quarto 12 tem um problema",
               "chuveiro no quarto 12 estragou",
+              "chuveiro no quarto 12 está estragado",
+              "chuveiro no quarto 12 está estragada",
+              "chuveiro no quarto 12 está quebrada",
+              "chuveiro no quarto 12 avariou",
+              "chuveiro no quarto 12 está avariado",
+              "chuveiro no quarto 12 queimou",
+              "chuveiro no quarto 12 está queimado",
+              "chuveiro no quarto 12 pifou",
+              "chuveiro no quarto 12 deu problema",
               "chuveiro do quarto número 12 não funciona",
               "chuveiro do quarto número 12 não está funcionando",
               "chuveiro do quarto número 12 está quebrado",
@@ -2386,6 +2483,15 @@
               "chuveiro do quarto número 12 está com um problema",
               "chuveiro do quarto número 12 tem um problema",
               "chuveiro do quarto número 12 estragou",
+              "chuveiro do quarto número 12 está estragado",
+              "chuveiro do quarto número 12 está estragada",
+              "chuveiro do quarto número 12 está quebrada",
+              "chuveiro do quarto número 12 avariou",
+              "chuveiro do quarto número 12 está avariado",
+              "chuveiro do quarto número 12 queimou",
+              "chuveiro do quarto número 12 está queimado",
+              "chuveiro do quarto número 12 pifou",
+              "chuveiro do quarto número 12 deu problema",
               "chuveiro do meu banheiro não funciona",
               "chuveiro do meu banheiro não está funcionando",
               "chuveiro do meu banheiro está quebrado",
@@ -2398,6 +2504,15 @@
               "chuveiro do meu banheiro está com um problema",
               "chuveiro do meu banheiro tem um problema",
               "chuveiro do meu banheiro estragou",
+              "chuveiro do meu banheiro está estragado",
+              "chuveiro do meu banheiro está estragada",
+              "chuveiro do meu banheiro está quebrada",
+              "chuveiro do meu banheiro avariou",
+              "chuveiro do meu banheiro está avariado",
+              "chuveiro do meu banheiro queimou",
+              "chuveiro do meu banheiro está queimado",
+              "chuveiro do meu banheiro pifou",
+              "chuveiro do meu banheiro deu problema",
               "chuveiro do banheiro não funciona",
               "chuveiro do banheiro não está funcionando",
               "chuveiro do banheiro está quebrado",
@@ -2410,6 +2525,15 @@
               "chuveiro do banheiro está com um problema",
               "chuveiro do banheiro tem um problema",
               "chuveiro do banheiro estragou",
+              "chuveiro do banheiro está estragado",
+              "chuveiro do banheiro está estragada",
+              "chuveiro do banheiro está quebrada",
+              "chuveiro do banheiro avariou",
+              "chuveiro do banheiro está avariado",
+              "chuveiro do banheiro queimou",
+              "chuveiro do banheiro está queimado",
+              "chuveiro do banheiro pifou",
+              "chuveiro do banheiro deu problema",
               "chuveiro do apartamento não funciona",
               "chuveiro do apartamento não está funcionando",
               "chuveiro do apartamento está quebrado",
@@ -2422,6 +2546,15 @@
               "chuveiro do apartamento está com um problema",
               "chuveiro do apartamento tem um problema",
               "chuveiro do apartamento estragou",
+              "chuveiro do apartamento está estragado",
+              "chuveiro do apartamento está estragada",
+              "chuveiro do apartamento está quebrada",
+              "chuveiro do apartamento avariou",
+              "chuveiro do apartamento está avariado",
+              "chuveiro do apartamento queimou",
+              "chuveiro do apartamento está queimado",
+              "chuveiro do apartamento pifou",
+              "chuveiro do apartamento deu problema",
               "chuveiro do apartamento 12 não funciona",
               "chuveiro do apartamento 12 não está funcionando",
               "chuveiro do apartamento 12 está quebrado",
@@ -2434,6 +2567,15 @@
               "chuveiro do apartamento 12 está com um problema",
               "chuveiro do apartamento 12 tem um problema",
               "chuveiro do apartamento 12 estragou",
+              "chuveiro do apartamento 12 está estragado",
+              "chuveiro do apartamento 12 está estragada",
+              "chuveiro do apartamento 12 está quebrada",
+              "chuveiro do apartamento 12 avariou",
+              "chuveiro do apartamento 12 está avariado",
+              "chuveiro do apartamento 12 queimou",
+              "chuveiro do apartamento 12 está queimado",
+              "chuveiro do apartamento 12 pifou",
+              "chuveiro do apartamento 12 deu problema",
               "chuveiro do meu apartamento não funciona",
               "chuveiro do meu apartamento não está funcionando",
               "chuveiro do meu apartamento está quebrado",
@@ -2446,11 +2588,23 @@
               "chuveiro do meu apartamento está com um problema",
               "chuveiro do meu apartamento tem um problema",
               "chuveiro do meu apartamento estragou",
+              "chuveiro do meu apartamento está estragado",
+              "chuveiro do meu apartamento está estragada",
+              "chuveiro do meu apartamento está quebrada",
+              "chuveiro do meu apartamento avariou",
+              "chuveiro do meu apartamento está avariado",
+              "chuveiro do meu apartamento queimou",
+              "chuveiro do meu apartamento está queimado",
+              "chuveiro do meu apartamento pifou",
+              "chuveiro do meu apartamento deu problema",
               "problema com o chuveiro",
               "problema no chuveiro",
-              "conserto do chuveiro",
               "consertar o chuveiro",
+              "conserto do chuveiro",
+              "problema com a ducha",
+              "problema na ducha",
               "chuveiro não está a funcionar",
+              "ducha não está a funcionar",
               "chuveiro do quarto não está a funcionar",
               "chuveiro no quarto não está a funcionar",
               "chuveiro do meu quarto não está a funcionar",
@@ -2507,6 +2661,7 @@
               "beijo",
               "obrigado",
               "obrigada",
+              "valeu",
               "atenciosamente",
               "cordialmente"
             ],
@@ -2611,7 +2766,8 @@
             "variants": [
               "mai"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "age",
@@ -2623,7 +2779,8 @@
               "31",
               "31 anos"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "address",
@@ -2639,7 +2796,8 @@
               "rua das flores n 25",
               "rua das flores no 25"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "problem",
@@ -2659,7 +2817,8 @@
               "dói me a cabeça",
               "cabeça está a doer"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 5,
@@ -2676,7 +2835,6 @@
         "pt:w:das",
         "pt:w:de",
         "pt:w:dor",
-        "pt:w:flor",
         "pt:w:rua"
       ],
       "scoredEligibility": false,
@@ -2732,7 +2890,9 @@
               "eu sou o lan",
               "sou a lan",
               "sou o lan",
-              "sou lan"
+              "sou lan",
+              "lan é meu nome",
+              "lan é o meu nome"
             ],
             "cueProvided": false,
             "repeatable": true
@@ -2922,7 +3082,9 @@
               "eu sou o nam",
               "sou a nam",
               "sou o nam",
-              "sou nam"
+              "sou nam",
+              "nam é meu nome",
+              "nam é o meu nome"
             ],
             "cueProvided": false,
             "repeatable": true
@@ -3051,7 +3213,12 @@
               "vim de da nang vietnam",
               "vim de da nang vietname",
               "vim de da nang no vietnã",
-              "vim de da nang no vietnam"
+              "vim de da nang no vietnam",
+              "nam do vietnã",
+              "nam do vietnam",
+              "engenheiro do vietnã",
+              "engenheiro do vietnam",
+              "engenheira do vietnã"
             ],
             "cueProvided": false,
             "repeatable": true
@@ -3069,7 +3236,12 @@
               "eu sou engenheiro",
               "e engenheiro",
               "sou engenheira",
-              "trabalho como engenheira"
+              "trabalho como engenheira",
+              "trabalho de engenheiro",
+              "trabalho de engenheira",
+              "engenheiro do vietnã",
+              "engenheiro vietnamita",
+              "minha profissão é engenheiro"
             ],
             "cueProvided": false,
             "repeatable": true
@@ -3141,7 +3313,9 @@
               "eu sou o mai",
               "sou a mai",
               "sou o mai",
-              "sou mai"
+              "sou mai",
+              "mai é meu nome",
+              "mai é o meu nome"
             ],
             "cueProvided": false,
             "repeatable": true
@@ -3265,7 +3439,8 @@
               "paixão é a música",
               "paixão é música"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 2,
@@ -3319,13 +3494,11 @@
             },
             "variants": [
               "trabalha num banco",
-              "trabalha em um banco",
               "trabalha no banco",
               "trabalha em banco",
               "trabalha para um banco",
               "trabalha para o banco",
               "está trabalhando num banco",
-              "está trabalhando em um banco",
               "está trabalhando no banco",
               "está trabalhando em banco",
               "está trabalhando para um banco",
@@ -3333,39 +3506,34 @@
               "ele trabalha num banco",
               "ela trabalha num banco",
               "funcionária num banco",
-              "funcionária em um banco",
               "funcionária no banco",
               "funcionária de um banco",
               "funcionária do banco",
               "gerente num banco",
-              "gerente em um banco",
               "gerente no banco",
               "gerente de um banco",
               "gerente do banco",
               "caixa num banco",
-              "caixa em um banco",
               "caixa no banco",
               "caixa de um banco",
               "caixa do banco",
               "tem um trabalho num banco",
-              "tem um trabalho em um banco",
               "tem um trabalho no banco",
               "tem um trabalho de um banco",
               "tem um trabalho do banco",
               "tem um emprego num banco",
-              "tem um emprego em um banco",
               "tem um emprego no banco",
               "tem um emprego de um banco",
               "tem um emprego do banco",
               "é bancária",
               "está a trabalhar num banco",
-              "está a trabalhar em um banco",
               "está a trabalhar no banco",
               "está a trabalhar em banco",
               "está a trabalhar para um banco",
               "está a trabalhar para o banco"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 3,
@@ -3415,7 +3583,6 @@
               "não tenho que trabalhar",
               "não vou ao trabalho",
               "não vou para o trabalho",
-              "não vou pro trabalho",
               "não estou no trabalho",
               "não tem trabalho",
               "estou de folga",
@@ -3423,7 +3590,8 @@
               "é meu dia de folga",
               "não estou a trabalhar"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "home",
@@ -3445,7 +3613,8 @@
               "descansando em casa",
               "ficando em casa"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 5,
@@ -3565,6 +3734,7 @@
               "às vinte e uma"
             ],
             "cueProvided": true,
+            "repeatable": true,
             "refused": [
               "nove e meia",
               "nove e um quarto",
@@ -3663,7 +3833,8 @@
             "variants": [
               "restaurante"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "day",
@@ -3716,6 +3887,7 @@
               "beijo",
               "obrigado",
               "obrigada",
+              "valeu",
               "atenciosamente",
               "cordialmente"
             ],
@@ -3827,12 +3999,12 @@
             "variants": [
               "na loja",
               "numa loja",
-              "em uma loja",
               "no shopping",
               "num shopping",
               "nas lojas"
             ],
             "cueProvided": false,
+            "repeatable": true,
             "refused": [
               "vou na loja",
               "vou numa loja",
@@ -3860,7 +4032,8 @@
               "às 17h",
               "às dezessete"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           }
         ],
         "minTokens": 7,
@@ -3965,7 +4138,8 @@
             "variants": [
               "hoa"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "surname",
@@ -3976,7 +4150,8 @@
             "variants": [
               "mai"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "age",
@@ -3988,7 +4163,8 @@
               "22",
               "22 anos"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "city",
@@ -3999,7 +4175,8 @@
             "variants": [
               "santos"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           }
         ],
         "minTokens": 4,
@@ -4088,7 +4265,8 @@
               "minh cao",
               "cao minh"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "country",
@@ -4102,7 +4280,8 @@
               "vietname",
               "o vietnã"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "people",
@@ -4116,7 +4295,8 @@
               "duas pessoas",
               "2 pessoas"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           },
           {
             "id": "phone",
@@ -4129,7 +4309,8 @@
               "11987654321",
               "11 987654321"
             ],
-            "cueProvided": true
+            "cueProvided": true,
+            "repeatable": true
           }
         ],
         "minTokens": 4,
@@ -4243,6 +4424,7 @@
               "às dezenove"
             ],
             "cueProvided": true,
+            "repeatable": true,
             "refused": [
               "sete e meia",
               "sete e um quarto",
@@ -4334,11 +4516,11 @@
             "variants": [
               "no supermercado",
               "num supermercado",
-              "em um supermercado",
               "no mercado",
               "num mercado"
             ],
             "cueProvided": false,
+            "repeatable": true,
             "refused": [
               "vou no supermercado",
               "vou num supermercado",
@@ -4471,7 +4653,6 @@
         "pt:w:coisa",
         "pt:w:de",
         "pt:w:estar",
-        "pt:w:ler",
         "pt:w:no",
         "pt:w:oi",
         "pt:w:precisar",
@@ -4517,14 +4698,16 @@
             "variants": [
               "no bar",
               "num bar",
-              "em um bar",
               "ao bar",
               "para o bar",
-              "pro bar",
               "o bar",
-              "um bar"
+              "um bar",
+              "no barzinho",
+              "ao barzinho",
+              "num barzinho"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "day",
@@ -4578,6 +4761,7 @@
               "beijo",
               "obrigado",
               "obrigada",
+              "valeu",
               "atenciosamente",
               "cordialmente"
             ],
@@ -4687,7 +4871,6 @@
               "não posso ir hoje",
               "não posso trabalhar hoje",
               "não posso ir",
-              "não posso ir para o trabalho",
               "não posso ir para o escritório",
               "não posso ir ao escritório",
               "não vou trabalhar",
@@ -4706,7 +4889,6 @@
               "não vou poder ir hoje",
               "não vou poder trabalhar hoje",
               "não vou poder ir",
-              "não vou poder ir para o trabalho",
               "não vou poder ir para o escritório",
               "não vou poder ir ao escritório",
               "não consigo trabalhar",
@@ -4716,7 +4898,6 @@
               "não consigo ir hoje",
               "não consigo trabalhar hoje",
               "não consigo ir",
-              "não consigo ir para o trabalho",
               "não consigo ir para o escritório",
               "não consigo ir ao escritório",
               "não vou conseguir trabalhar",
@@ -4732,21 +4913,20 @@
               "não posso ir à empresa",
               "não posso ir à loja",
               "não posso ir para a empresa",
-              "não posso ir pro trabalho",
+              "não posso ir para o trabalho",
               "não vou à empresa",
               "não vou à loja",
               "não vou para a empresa",
-              "não vou pro trabalho",
               "não vou poder ir à empresa",
               "não vou poder ir à loja",
               "não vou poder ir para a empresa",
-              "não vou poder ir pro trabalho",
+              "não vou poder ir para o trabalho",
               "não consigo ir à empresa",
               "não consigo ir à loja",
               "não consigo ir para a empresa",
-              "não consigo ir pro trabalho",
+              "não consigo ir para o trabalho",
               "não vou ao trabalho",
-              "não vou para o trabalho",
+              "não vou pro trabalho",
               "não trabalho hoje",
               "hoje não trabalho",
               "hoje eu não trabalho",
@@ -4760,7 +4940,8 @@
               "preciso ficar em casa",
               "tenho que ficar em casa"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           },
           {
             "id": "fever",
@@ -4771,7 +4952,8 @@
             "variants": [
               "febre"
             ],
-            "cueProvided": false
+            "cueProvided": false,
+            "repeatable": true
           }
         ],
         "minTokens": 7,

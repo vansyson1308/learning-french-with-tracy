@@ -409,6 +409,11 @@ Mỗi câu chuyện chỉ có vài câu. Bạn đọc để biết ai, ở đâu
 ### tomar café
 Vào buổi sáng, *tomar café* thường là ăn sáng (*tomar café da manhã*). Còn *tomar um café* là uống một cốc cà phê.
 
+### Mùa ở Brazil
+Brazil ở nam bán cầu nên mùa ngược với Việt Nam.
+- *o verão* — mùa hè, từ tháng Mười Hai đến tháng Ba
+- *o inverno* — mùa đông, từ tháng Sáu đến tháng Chín
+
 ### Một ngày mẫu
 *De manhã, Ana toma café. Depois, ela vai de ônibus para o trabalho. À noite, ela lê um livro.*
 
@@ -561,7 +566,7 @@ unit(5, "unit-p", "up", "Frases simples", "Viết câu ngắn: ai làm gì, ở 
 Ai + làm gì + ở đâu: *Minha mãe trabalha no hospital.* Trật tự này giống tiếng Việt.
 
 ### Nói "không"
-Đặt *não* ngay trước động từ:
+Đặt *não* trước động từ (và trước *me*, *se* nếu có):
 - *Eu não como carne.* — Tôi không ăn thịt.
 - *Ela não mora aqui.* — Cô ấy không sống ở đây.
 

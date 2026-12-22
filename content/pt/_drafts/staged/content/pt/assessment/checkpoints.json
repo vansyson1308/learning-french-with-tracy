@@ -1815,7 +1815,6 @@
             "target": "Um copo de água, por favor.",
             "acceptedVariants": [
               "Um copo de água, por favor",
-              "Um copo d'água, por favor",
               "Uma água, por favor",
               "Água, por favor",
               "Quero um copo de água, por favor",
@@ -2401,7 +2400,9 @@
                     "eu sou o lan",
                     "sou a lan",
                     "sou o lan",
-                    "sou lan"
+                    "sou lan",
+                    "lan é meu nome",
+                    "lan é o meu nome"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2563,7 +2564,9 @@
                     "eu sou o nam",
                     "sou a nam",
                     "sou o nam",
-                    "sou nam"
+                    "sou nam",
+                    "nam é meu nome",
+                    "nam é o meu nome"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2689,7 +2692,12 @@
                     "vim de da nang vietnam",
                     "vim de da nang vietname",
                     "vim de da nang no vietnã",
-                    "vim de da nang no vietnam"
+                    "vim de da nang no vietnam",
+                    "nam do vietnã",
+                    "nam do vietnam",
+                    "engenheiro do vietnã",
+                    "engenheiro do vietnam",
+                    "engenheira do vietnã"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2704,7 +2712,12 @@
                     "eu sou engenheiro",
                     "e engenheiro",
                     "sou engenheira",
-                    "trabalho como engenheira"
+                    "trabalho como engenheira",
+                    "trabalho de engenheiro",
+                    "trabalho de engenheira",
+                    "engenheiro do vietnã",
+                    "engenheiro vietnamita",
+                    "minha profissão é engenheiro"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2756,7 +2769,9 @@
                     "eu sou o mai",
                     "sou a mai",
                     "sou o mai",
-                    "sou mai"
+                    "sou mai",
+                    "mai é meu nome",
+                    "mai é o meu nome"
                   ],
                   "cueProvided": false,
                   "repeatable": true
@@ -2861,7 +2876,8 @@
                     "paixão é a música",
                     "paixão é música"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 }
               ],
               "minTokens": 2,
@@ -2903,13 +2919,11 @@
                   "description": "làm việc ở ngân hàng",
                   "variants": [
                     "trabalha num banco",
-                    "trabalha em um banco",
                     "trabalha no banco",
                     "trabalha em banco",
                     "trabalha para um banco",
                     "trabalha para o banco",
                     "está trabalhando num banco",
-                    "está trabalhando em um banco",
                     "está trabalhando no banco",
                     "está trabalhando em banco",
                     "está trabalhando para um banco",
@@ -2917,39 +2931,34 @@
                     "ele trabalha num banco",
                     "ela trabalha num banco",
                     "funcionária num banco",
-                    "funcionária em um banco",
                     "funcionária no banco",
                     "funcionária de um banco",
                     "funcionária do banco",
                     "gerente num banco",
-                    "gerente em um banco",
                     "gerente no banco",
                     "gerente de um banco",
                     "gerente do banco",
                     "caixa num banco",
-                    "caixa em um banco",
                     "caixa no banco",
                     "caixa de um banco",
                     "caixa do banco",
                     "tem um trabalho num banco",
-                    "tem um trabalho em um banco",
                     "tem um trabalho no banco",
                     "tem um trabalho de um banco",
                     "tem um trabalho do banco",
                     "tem um emprego num banco",
-                    "tem um emprego em um banco",
                     "tem um emprego no banco",
                     "tem um emprego de um banco",
                     "tem um emprego do banco",
                     "é bancária",
                     "está a trabalhar num banco",
-                    "está a trabalhar em um banco",
                     "está a trabalhar no banco",
                     "está a trabalhar em banco",
                     "está a trabalhar para um banco",
                     "está a trabalhar para o banco"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 }
               ],
               "minTokens": 3,
@@ -2989,7 +2998,6 @@
                     "não tenho que trabalhar",
                     "não vou ao trabalho",
                     "não vou para o trabalho",
-                    "não vou pro trabalho",
                     "não estou no trabalho",
                     "não tem trabalho",
                     "estou de folga",
@@ -2997,7 +3005,8 @@
                     "é meu dia de folga",
                     "não estou a trabalhar"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "home",
@@ -3016,7 +3025,8 @@
                     "descansando em casa",
                     "ficando em casa"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 }
               ],
               "minTokens": 5,
@@ -3109,6 +3119,7 @@
                     "às vinte e uma"
                   ],
                   "cueProvided": true,
+                  "repeatable": true,
                   "refused": [
                     "nove e meia",
                     "nove e um quarto",
@@ -3187,7 +3198,8 @@
                   "variants": [
                     "restaurante"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "day",
@@ -3234,6 +3246,7 @@
                     "beijo",
                     "obrigado",
                     "obrigada",
+                    "valeu",
                     "atenciosamente",
                     "cordialmente"
                   ],
@@ -3324,12 +3337,12 @@
                   "variants": [
                     "na loja",
                     "numa loja",
-                    "em uma loja",
                     "no shopping",
                     "num shopping",
                     "nas lojas"
                   ],
                   "cueProvided": false,
+                  "repeatable": true,
                   "refused": [
                     "vou na loja",
                     "vou numa loja",
@@ -3354,7 +3367,8 @@
                     "às 17h",
                     "às dezessete"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 }
               ],
               "minTokens": 7,
@@ -3433,7 +3447,8 @@
                   "variants": [
                     "hoa"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 },
                 {
                   "id": "surname",
@@ -3441,7 +3456,8 @@
                   "variants": [
                     "mai"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 },
                 {
                   "id": "age",
@@ -3450,7 +3466,8 @@
                     "22",
                     "22 anos"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 },
                 {
                   "id": "city",
@@ -3458,7 +3475,8 @@
                   "variants": [
                     "santos"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 }
               ],
               "minTokens": 4,
@@ -3530,7 +3548,8 @@
                     "minh cao",
                     "cao minh"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 },
                 {
                   "id": "country",
@@ -3541,7 +3560,8 @@
                     "vietname",
                     "o vietnã"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "people",
@@ -3552,7 +3572,8 @@
                     "duas pessoas",
                     "2 pessoas"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 },
                 {
                   "id": "phone",
@@ -3562,7 +3583,8 @@
                     "11987654321",
                     "11 987654321"
                   ],
-                  "cueProvided": true
+                  "cueProvided": true,
+                  "repeatable": true
                 }
               ],
               "minTokens": 4,
@@ -4213,6 +4235,7 @@
                     "às dezenove"
                   ],
                   "cueProvided": true,
+                  "repeatable": true,
                   "refused": [
                     "sete e meia",
                     "sete e um quarto",
@@ -4287,11 +4310,11 @@
                   "variants": [
                     "no supermercado",
                     "num supermercado",
-                    "em um supermercado",
                     "no mercado",
                     "num mercado"
                   ],
                   "cueProvided": false,
+                  "repeatable": true,
                   "refused": [
                     "vou no supermercado",
                     "vou num supermercado",
@@ -4446,14 +4469,16 @@
                   "variants": [
                     "no bar",
                     "num bar",
-                    "em um bar",
                     "ao bar",
                     "para o bar",
-                    "pro bar",
                     "o bar",
-                    "um bar"
+                    "um bar",
+                    "no barzinho",
+                    "ao barzinho",
+                    "num barzinho"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "day",
@@ -4501,6 +4526,7 @@
                     "beijo",
                     "obrigado",
                     "obrigada",
+                    "valeu",
                     "atenciosamente",
                     "cordialmente"
                   ],
@@ -4592,7 +4618,6 @@
                     "não posso ir hoje",
                     "não posso trabalhar hoje",
                     "não posso ir",
-                    "não posso ir para o trabalho",
                     "não posso ir para o escritório",
                     "não posso ir ao escritório",
                     "não vou trabalhar",
@@ -4611,7 +4636,6 @@
                     "não vou poder ir hoje",
                     "não vou poder trabalhar hoje",
                     "não vou poder ir",
-                    "não vou poder ir para o trabalho",
                     "não vou poder ir para o escritório",
                     "não vou poder ir ao escritório",
                     "não consigo trabalhar",
@@ -4621,7 +4645,6 @@
                     "não consigo ir hoje",
                     "não consigo trabalhar hoje",
                     "não consigo ir",
-                    "não consigo ir para o trabalho",
                     "não consigo ir para o escritório",
                     "não consigo ir ao escritório",
                     "não vou conseguir trabalhar",
@@ -4637,21 +4660,20 @@
                     "não posso ir à empresa",
                     "não posso ir à loja",
                     "não posso ir para a empresa",
-                    "não posso ir pro trabalho",
+                    "não posso ir para o trabalho",
                     "não vou à empresa",
                     "não vou à loja",
                     "não vou para a empresa",
-                    "não vou pro trabalho",
                     "não vou poder ir à empresa",
                     "não vou poder ir à loja",
                     "não vou poder ir para a empresa",
-                    "não vou poder ir pro trabalho",
+                    "não vou poder ir para o trabalho",
                     "não consigo ir à empresa",
                     "não consigo ir à loja",
                     "não consigo ir para a empresa",
-                    "não consigo ir pro trabalho",
+                    "não consigo ir para o trabalho",
                     "não vou ao trabalho",
-                    "não vou para o trabalho",
+                    "não vou pro trabalho",
                     "não trabalho hoje",
                     "hoje não trabalho",
                     "hoje eu não trabalho",
@@ -4665,7 +4687,8 @@
                     "preciso ficar em casa",
                     "tenho que ficar em casa"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 },
                 {
                   "id": "fever",
@@ -4673,7 +4696,8 @@
                   "variants": [
                     "febre"
                   ],
-                  "cueProvided": false
+                  "cueProvided": false,
+                  "repeatable": true
                 }
               ],
               "minTokens": 7,

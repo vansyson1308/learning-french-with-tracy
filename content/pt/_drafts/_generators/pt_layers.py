@@ -85,6 +85,15 @@ def clock(hour, evening):
     return {"concepts": [[f"são {hour}", f"{hour} horas", f"{hour} em ponto", f"{hour} da", f"{evening} horas"]], "refused": wrong_minutes(hour)}
 
 
+# A form and its natural neighbours: who may say "posso pagar" may say "poderia pagar" and "consigo pagar".
+NEIGHBOURS = {"posso": ["poderia", "podia", "podemos", "poderíamos", "consigo", "conseguiria", "gostaria de", "queria"], "beber": ["tomar"], "tomar": ["beber"], "bebo": ["tomo"], "tomo": ["bebo"],
+              "livre": ["disponível", "à disposição"], "estou livre": ["estou disponível"], "com certeza": ["certamente", "com prazer", "sem problema", "sem problemas", "ok", "tranquilo"], "doente": ["gripe", "um resfriado"]}
+
+
+def wider(xs):
+    return list(dict.fromkeys(list(xs) + [y for x in xs for y in NEIGHBOURS.get(x, ())]))
+
+
 def digits(xs):
     """'1 irmã', '2 irmãs' beside uma and duas: the graders spell a lone digit in the masculine."""
     out = []
@@ -107,7 +116,7 @@ def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(),
     rep = kind == "repetition"
     if not rep and not concepts:
         sys.exit(f"{slug}: a production item needs concepts, or only the listed sentences pass")
-    concepts = concepts and [digits(slot_) for slot_ in concepts]
+    concepts = concepts and [digits(wider(slot_)) for slot_ in concepts]
     bare = re.sub(r"[.!]$", "", target)
     accepted = [bare] + list(variants)
     if not rep:
@@ -138,7 +147,7 @@ def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(),
 
 # ---- writing
 GREET = ["fala", "opa", "oi", "olá", "bom dia", "boa tarde", "boa noite", "caro", "cara", "querido", "querida", "prezado", "prezada", "e aí"]
-CLOSE = [f"até {d}" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + [f"até {d} feira" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + ["a gente se vê", "nos vemos", "nos vemos lá", "te vejo lá", "tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "atenciosamente", "cordialmente"]
+CLOSE = [f"até {d}" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + [f"até {d} feira" for d in ("segunda", "terça", "quarta", "quinta", "sexta")] + ["a gente se vê", "nos vemos", "nos vemos lá", "te vejo lá", "tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "valeu", "atenciosamente", "cordialmente"]
 
 
 def forms(*parts):
@@ -149,7 +158,8 @@ def forms(*parts):
     return list(dict.fromkeys(out))
 
 
-def slot(sid, vi, en, variants, cue=False, repeatable=False, refused=None):
+def slot(sid, vi, en, variants, cue=False, repeatable=True, refused=None):
+    """repeatable: the wordings of a slot are one fact, so a note may say it twice ("Vamos ao bar? O bar é bom.")."""
     # estar + gerund also as Portugal says it: está trabalhando, está a trabalhar
     variants = list(variants) + [re.sub(r"\b(est\w+) (\w+)ndo\b", r"\1 a \2r", v) for v in variants if re.search(r"\best\w+ \w+ndo\b", v)]
     s = {"id": sid, "description": pair(vi, en), "variants": list({pt_text.fold(v): v for v in reversed(digits([v.strip() for v in variants]))}.values())[::-1], "cueProvided": cue}
@@ -164,7 +174,7 @@ GREETING = slot("greeting", "lời chào", "a greeting", GREET, repeatable=True)
 CLOSING = slot("closing", "lời chào cuối tin nhắn hoặc lời cảm ơn", "a closing or thanks", CLOSE, repeatable=True)
 
 
-NAME = lambda n: slot("name", "tên của bạn", "your name", forms("me chamo|chamo me|me chamam de|nome é|eu sou|eu sou a|eu sou o|sou a|sou o|sou", n), repeatable=True)
+NAME = lambda n: slot("name", "tên của bạn", "your name", forms("me chamo|chamo me|me chamam de|nome é|eu sou|eu sou a|eu sou o|sou a|sou o|sou", n) + [f"{n} é meu nome", f"{n} é o meu nome"], repeatable=True)
 AGE = lambda n: slot("age", "tuổi của bạn", "your age", [f"tenho {n} anos", f"{n} anos", f"idade é {n}", f"tenho {n}"], repeatable=True, refused=[f"{n} filhos", f"{n} reais"])
 COUNTRY = slot("from", "bạn đến từ đâu", "where you are from", forms("sou|venho|vim|eu sou|cheguei", "do vietnã|do vietnam|do vietname|de hanói|de huế") + ["vietnamita"] + forms("nasci no|país é o|de hanói no|de huế no", "vietnã|vietnam|vietname") + forms("nasci em|sou de|venho de|vim de", "hanói|huế|saigon|da nang", "vietnã|vietnam|vietname|no vietnã|no vietnam"), repeatable=True)
 
@@ -205,7 +215,7 @@ def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reser
         refused = step[6] if len(step) > 6 else None
         if not concepts:
             sys.exit(f"{slug}/l{i}: a step needs concepts, or only the listed sentences pass")
-        concepts = [digits(slot_) for slot_ in concepts]
+        concepts = [digits(wider(slot_)) for slot_ in concepts]
         nxt = f"p{i + 1}" if i + 1 < len(steps) else "t_ok"
         first, again = say(str(i), line), say(f"{i}_s", simple)
         seen, accepted = set(), []

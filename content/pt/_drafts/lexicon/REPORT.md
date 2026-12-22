@@ -118,7 +118,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:agosto` | agosto | tháng Tám | August | Viajo para o Brasil em agosto. | Tháng Tám tôi đi Brazil. |
 | NOT-IN-POOL | `pt:w:novembro` | novembro | tháng Mười Một | November | Ela chega em novembro. | Cô ấy đến vào tháng Mười Một. |
 | NOT-IN-POOL | `pt:w:dezembro` | dezembro | tháng Mười Hai | December | O verão começa em dezembro. | Mùa hè bắt đầu vào tháng Mười Hai. |
-| NOT-IN-POOL | `pt:w:outono` | o outono | mùa thu | autumn | O outono começa em março. | Mùa thu bắt đầu vào tháng Ba. |
+| NOT-IN-POOL | `pt:w:outono` | o outono | mùa thu | autumn | No Brasil o outono começa em março. | Ở Brazil, mùa thu bắt đầu vào tháng Ba. |
 | NOT-IN-POOL | `pt:w:ferias` | as férias | kỳ nghỉ | vacation | Minhas férias são em julho. | Kỳ nghỉ của tôi vào tháng Bảy. |
 | NOT-IN-POOL | `pt:w:feriado` | o feriado | ngày lễ (được nghỉ) | public holiday | Amanhã é feriado. | Ngày mai là ngày lễ. |
 | NOT-IN-POOL | `pt:w:natal` | o Natal | Giáng sinh | Christmas | No Natal a família janta junta. | Giáng sinh cả nhà ăn tối cùng nhau. |
@@ -132,7 +132,7 @@ Validator: 0 lexicon errors in `bun scripts/course-draft.ts validate --target pt
 | NOT-IN-POOL | `pt:w:tomate` | o tomate | cà chua | tomato | O tomate está caro hoje. | Hôm nay cà chua đắt. |
 | NOT-IN-POOL | `pt:w:cebola` | a cebola | hành tây | onion | Ela não come cebola. | Cô ấy không ăn hành tây. |
 | NOT-IN-POOL | `pt:w:cenoura` | a cenoura | cà rốt | carrot | O bolo é de cenoura. | Đây là bánh cà rốt. |
-| NOT-IN-POOL | `pt:w:banana` | a banana | quả chuối | banana | Quero uma dúzia de bananas. | Tôi muốn một chục hai quả chuối. |
+| NOT-IN-POOL | `pt:w:banana` | a banana | quả chuối | banana | Quero uma dúzia de bananas. | Tôi muốn một tá chuối. |
 | NOT-IN-POOL | `pt:w:limao` | o limão | quả chanh | lime, lemon | Quero água com limão. | Tôi muốn nước lọc thêm chanh. |
 | NOT-IN-POOL | `pt:w:manga` | a manga | quả xoài | mango | A manga do Vietnã é ótima. | Xoài Việt Nam rất ngon. |
 | NOT-IN-POOL | `pt:w:abacaxi` | o abacaxi | quả dứa | pineapple | O suco de abacaxi está gelado. | Nước dứa lạnh lắm. |

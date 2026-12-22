@@ -8,7 +8,7 @@ from pt_lesson_lib import finish, lesson  # noqa: E402
 # ---- unit s: first conversations
 lesson("us-l0", "muito-prazer conhecer tem vamos ne", """
 s Người mới quen nói "Eu sou a Lan". Bạn đáp lại. | Muito prazer, eu sou o Minh. | Muito obrigado, eu sou o Minh.; Boa sorte, eu sou o Minh.; Até logo, eu sou o Minh.
-LC us_moca | Carla là ai? | đồng nghiệp hoặc bạn học của anh trai người nói | chị gái của người nói; hàng xóm mới; cô giáo
+LC us_moca | Carla là ai? | đồng nghiệp hoặc bạn học của anh (em) trai người nói | chị gái của người nói; hàng xóm mới; cô giáo
 f Eu [conheço] seu irmão. | Tôi quen anh trai của bạn. | conhece, sei, conhecer
 f Está quente hoje, [né]? | Hôm nay nóng nhỉ? | sim, já, só
 w Tem um banco nesta rua. | Trên phố này có một ngân hàng. | é uma
@@ -75,7 +75,7 @@ lesson("uu-l0", "virar seguir siga-em-frente a-direita a-esquerda esquina avenid
 LC uu_praca | Khách sạn ở đâu? | bên trái, ở quảng trường | bên phải, ở quảng trường; ở cuối đại lộ, bên phải; đối diện bến xe
 f [Vire] à direita na esquina. | Rẽ phải ở góc phố. | Siga, Pare, Volte
 f O ônibus [para] na praça. | Xe buýt dừng ở quảng trường. | parar, vira, segue {parar}
-s Người ta hỏi đường. Bạn bảo cứ đi thẳng. | Siga em frente. | Vire à esquerda.; Pare aqui.; Volte amanhã.
+s Có người hỏi đường. Bạn bảo cứ đi thẳng. | Siga em frente. | Vire à esquerda.; Pare aqui.; Volte amanhã.
 w O banheiro fica à direita. | Nhà vệ sinh ở bên phải. | esquerda está
 y Vire à esquerda. | Rẽ trái. | (Você vira/Vire/Vira/Dobre/Dobra/Entre/Entra/Quebre) (à/para a/pra) esquerda; (Pegue/Pega/Vire) a esquerda; (Pegue/Pega/Vá) à esquerda; Vá (para a/pra) esquerda
 """)

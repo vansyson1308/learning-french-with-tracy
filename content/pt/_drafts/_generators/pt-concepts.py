@@ -178,7 +178,7 @@ concept("gostar-de",
 
 concept("negation-questions",
         ("Nói \"không\" và đặt câu hỏi", "Saying no and asking questions"),
-        ("não đứng ngay trước động từ; câu hỏi giữ nguyên trật tự và lên giọng.", "não stands right before the verb; a question keeps the word order and rises."),
+        ("não đứng trước động từ (và trước me, se nếu có); câu hỏi giữ nguyên trật tự và lên giọng.", "não stands before the verb (and before me, se if there is one); a question keeps the word order and rises."),
         ("Để nói \"không\", đặt *não* trước động từ: *Não falo inglês*. Tiếng Việt thêm \"có… không\" để hỏi; ở đây câu hỏi giống hệt câu kể, chỉ lên giọng: *Você fala inglês?* Từ để hỏi đứng đầu câu: *onde* (ở đâu), *quando* (khi nào), *quanto* (bao nhiêu), *quem* (ai), *o que* (cái gì), *como* (thế nào). Thêm *né?* ở cuối là \"phải không?\". Khi trả lời, người Brazil hay nhắc lại động từ: *Quero*, *Falo*.",
          "To say no, put não before the verb: Não falo inglês. Vietnamese frames a question with extra words; here it looks like a statement and only the voice rises: Você fala inglês? Question words come first: onde, quando, quanto, quem, o que, como. Né? at the end means 'right?'. In answers Brazilians often repeat the verb: Quero, Falo."),
         [ex("Eu não como carne.", "Tôi không ăn thịt.", "I don't eat meat."),
