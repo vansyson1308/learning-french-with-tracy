@@ -9,7 +9,7 @@
  */
 
 import * as Speech from "expo-speech";
-import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useReducer, useRef, useState } from "react";
 import { AppState } from "react-native";
 
 import {
@@ -84,9 +84,14 @@ export type DeviceReadAlongApi = {
   leave: () => void;
 };
 
-/** Sentence-by-sentence read-along of `texts` in `voice` (null = silent). */
-export function useDeviceReadAlong(texts: readonly string[], voice: DeviceVoice | null): DeviceReadAlongApi {
-  const reducer = useMemo(() => readAlongReducer(voice ? texts.length : 0), [voice, texts.length]);
+/** Sentence-by-sentence read-along of `texts` in `voice` (null = silent); `stops` and `onHeard` as in useStoryPlayer. */
+export function useDeviceReadAlong(
+  texts: readonly string[],
+  voice: DeviceVoice | null,
+  options: { stops?: ReadonlySet<number>; onHeard?: (index: number) => void } = {}
+): DeviceReadAlongApi {
+  const { stops, onHeard } = options;
+  const reducer = useMemo(() => readAlongReducer(voice ? texts.length : 0, stops), [voice, texts.length, stops]);
   const [state, dispatch] = useReducer(reducer, initialReadAlong);
   const [failedVoice, setFailedVoice] = useState<string | null>(null);
   const command = readAlongCommand(state);
@@ -95,6 +100,9 @@ export function useDeviceReadAlong(texts: readonly string[], voice: DeviceVoice 
   // Speech.stop() only once this reader has spoken: a bundled-audio story never touches TTS.
   const spoke = useRef(false);
 
+  const heard = useEffectEvent((index: number, utterance: number) => {
+    if (utterance === state.utterance && state.playing) onHeard?.(index);
+  });
   useEffect(() => {
     if (command.kind !== "speak" || !voice) {
       if (spoke.current) Speech.stop();
@@ -107,7 +115,10 @@ export function useDeviceReadAlong(texts: readonly string[], voice: DeviceVoice 
       language: voice.language,
       voice: voice.identifier,
       rate: DEVICE_VOICE_RATE,
-      onDone: () => dispatch({ type: "utteranceDone", utterance }),
+      onDone: () => {
+        heard(index, utterance);
+        dispatch({ type: "utteranceDone", utterance });
+      },
       onError: () => {
         dispatch({ type: "utteranceError", utterance });
         setFailedVoice(voice.identifier);

@@ -70,9 +70,9 @@ export function sentenceRanges(sentences: Iterable<number>): { from: number; to:
   return out;
 }
 
-/** The learner finished reading, or listened to, some of this story before. */
+/** The learner read this story to the end before. */
 export function metStory(log: readonly Encounter[], courseId: string, story: string): boolean {
-  return log.some((e) => e.courseId === courseId && e.story === story && (e.kind === "passive-read" || e.kind === "passive-listen"));
+  return log.some((e) => e.courseId === courseId && e.story === story && e.kind === "passive-read");
 }
 
 /** The review an in-text answer is. The parameter type is the rule: no other encounter can be passed in. */

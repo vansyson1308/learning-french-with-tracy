@@ -33,7 +33,7 @@ import {
 } from "./timing";
 import type { SessionDefinition } from "./types";
 
-function newSessionId(): string {
+export function newSessionId(): string {
   return `s-${Date.now().toString(36)}-${Math.floor(Math.random() * 0xffffffff).toString(36)}`;
 }
 

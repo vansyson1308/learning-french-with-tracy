@@ -450,6 +450,8 @@ export type MessageKey =
   | "profile.stat.todayXp"
   | "profile.stat.wordsLearned"
   | "profile.stat.xp"
+  | "profile.storyRecall"
+  | "profile.storyRecallHint"
   | "profile.streakDays"
   | "profile.streakEmpty"
   | "profile.switch"
@@ -516,6 +518,9 @@ export type MessageKey =
   | "speech.outcome.noSpeech"
   | "speech.outcome.permissionDenied"
   | "stories.allKnown"
+  | "stories.askMeaning"
+  | "stories.askOff"
+  | "stories.askSkip"
   | "stories.checkWords"
   | "stories.correct"
   | "stories.deviceVoice"
@@ -539,6 +544,7 @@ export type MessageKey =
   | "stories.questionsTitle"
   | "stories.read"
   | "stories.recommended"
+  | "stories.resume"
   | "stories.score"
   | "stories.tapHint"
   | "stories.todayBody"
@@ -650,4 +656,4 @@ export type MessageKey =
   | "weekday.5"
   | "weekday.6";
 
-export const MESSAGE_KEY_COUNT = 648;
+export const MESSAGE_KEY_COUNT = 654;

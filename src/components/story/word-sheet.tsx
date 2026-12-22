@@ -2,7 +2,7 @@
  * Tap-to-gloss panel of the story reader (P5b): the lexeme's dictionary
  * form, gloss and pronunciation, and — for a word that is not one of the
  * story's new words — a toggle that adds it to the closing word check.
- * Reading never writes learner state; the word check does, through FSRS.
+ * Opening it is noted as a looked-up word (P5i), never as a review.
  */
 
 import { Ionicons } from "@expo/vector-icons";
@@ -21,6 +21,8 @@ export function WordSheet(props: {
   picked: boolean;
   onTogglePick: () => void;
   onClose: () => void;
+  /** P5i: already answered in this story: it needs no second check. */
+  answered?: boolean;
   /** CJK: the lessons' reading of this single word (furigana, romaji, Hán-Việt for a vi-native course). */
   reading?: ScriptReading;
 }) {
@@ -45,7 +47,7 @@ export function WordSheet(props: {
       <Text style={styles.gloss} testID="story-word-gloss">
         {meta.gloss}
       </Text>
-      {props.isNew ? null : (
+      {props.isNew || props.answered ? null : (
         <Pressable
           onPress={props.onTogglePick}
           accessibilityRole="checkbox"

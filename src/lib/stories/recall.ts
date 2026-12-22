@@ -1,0 +1,116 @@
+/**
+ * P5i: which sentences of a story are followed by a question about a due word, and which due words only get their
+ * meaning shown. Asking inside a story is no better than an informative context, and worse where it often fails
+ * (EVIDENCE E20), so a word is asked only when the learner most likely still knows it; a weaker word is given its
+ * meaning and stays due. What this saves is a separate card review, not a promise of better memory.
+ *
+ * Pure: the reader passes the cards, the time and the learner's fitted weights.
+ */
+import { schedulerWith } from "../learning/fsrs-adapter";
+import type { LexemeMeta } from "../learning/lexicon-index";
+import type { FsrsCardState } from "../learning/scheduler";
+import { buildSelect } from "../learning/today";
+import { hashSeed, seededRng } from "../review-builder";
+import type { SelectExercise, Word } from "../types";
+
+import type { CompiledStory } from "./content";
+import { metStory, type Encounter } from "./encounters";
+import { STORY_TARGET_MAX_UNKNOWN, unknownLexemes } from "./selection";
+import { storyWords } from "./word-check";
+
+export const ASK_MIN_RECALL = 0.7;
+/** At most one question in this many sentences, and never two closer than that. */
+export const ASK_EVERY_SENTENCES = 8;
+export const ASK_MAX = 5;
+export const GLOSS_MAX = 8;
+/** A word looked up or answered in a story this recently is not asked there again: that would test the last minutes. */
+export const ASK_AGAIN_AFTER_MS = 20 * 3_600_000;
+
+export type StoryWordSpot = { sentence: number; lexeme: string };
+export type StoryRecallPlan = { asks: StoryWordSpot[]; glosses: StoryWordSpot[] };
+
+const NOTHING: StoryRecallPlan = { asks: [], glosses: [] };
+
+/** The sentences in which a lexeme stands, in order. */
+export function sentencesWith(story: Pick<CompiledStory, "sentences">, lexeme: string): number[] {
+  return story.sentences.flatMap((s, i) => (s.pieces.some((p) => p[1] === lexeme) ? [i] : []));
+}
+
+export function planStoryRecall(args: {
+  courseId: string;
+  story: CompiledStory;
+  cards: Record<string, FsrsCardState> | undefined;
+  encounters: readonly Encounter[];
+  now: number;
+  weights?: readonly number[];
+  /** The learner's switch. Off: the story as it always was. */
+  enabled: boolean;
+}): StoryRecallPlan {
+  const { courseId, story, cards, encounters, now } = args;
+  if (!args.enabled || !cards) return NOTHING;
+  const scheduler = schedulerWith(args.weights);
+  const introduced = new Set(story.newLexemes);
+  const recent = new Set(
+    encounters.flatMap((e) => ((e.kind === "gloss-tap" || e.kind === "in-text-answer") && now - e.at < ASK_AGAIN_AFTER_MS ? [e.lexeme] : []))
+  );
+  const strong: { lexeme: string; recall: number }[] = [];
+  const weak: { lexeme: string; recall: number }[] = [];
+  for (const lexeme of story.lexemes) {
+    const card = cards[`${lexeme}|recognize`];
+    if (!card || card.last_review === undefined || !(card.due <= now)) continue;
+    const recall = scheduler.retrievability(card, now);
+    if (!Number.isFinite(recall)) continue;
+    if (recall < ASK_MIN_RECALL) weak.push({ lexeme, recall });
+    else if (!introduced.has(lexeme) && !recent.has(lexeme)) strong.push({ lexeme, recall });
+  }
+
+  // The first reading of a story that is still hard: no questions, the meanings help.
+  const hard = unknownLexemes(story, cards).length > STORY_TARGET_MAX_UNKNOWN && !metStory(encounters, courseId, story.id);
+  const asks: StoryWordSpot[] = [];
+  const max = hard ? 0 : Math.min(ASK_MAX, Math.floor(story.sentences.length / ASK_EVERY_SENTENCES));
+  for (const { lexeme } of strong.sort((a, b) => a.recall - b.recall)) {
+    if (asks.length >= max) break;
+    const sentence = sentencesWith(story, lexeme).find((i) => asks.every((a) => Math.abs(a.sentence - i) >= ASK_EVERY_SENTENCES));
+    if (sentence !== undefined) asks.push({ sentence, lexeme });
+  }
+  const glosses = weak
+    .sort((a, b) => a.recall - b.recall)
+    .slice(0, GLOSS_MAX)
+    .flatMap(({ lexeme }) => sentencesWith(story, lexeme).slice(0, 1).map((sentence) => ({ sentence, lexeme })));
+  const inOrder = (a: StoryWordSpot, b: StoryWordSpot) => a.sentence - b.sentence;
+  return { asks: asks.sort(inOrder), glosses: glosses.sort(inOrder) };
+}
+
+/**
+ * A question stays open until the learner has seen the answer: by opening the word's meaning, or the translation of
+ * any sentence that holds the word. Then it goes away, with no evidence.
+ */
+export function askIsOpen(
+  story: Pick<CompiledStory, "sentences">,
+  ask: StoryWordSpot,
+  seen: { glosses: ReadonlySet<string>; translations: ReadonlySet<number> }
+): boolean {
+  return !seen.glosses.has(ask.lexeme) && !sentencesWith(story, ask.lexeme).some((i) => seen.translations.has(i));
+}
+
+export type StoryAsk = StoryWordSpot & { exercise: SelectExercise };
+
+/** The questions of a plan with their options, the same as in a review of the word. */
+export function storyAsks(args: {
+  courseId: string;
+  story: CompiledStory;
+  plan: StoryRecallPlan;
+  lookup: (lexemeId: string) => LexemeMeta | undefined;
+  pool: readonly Word[];
+  day: string;
+}): StoryAsk[] {
+  if (args.plan.asks.length === 0) return [];
+  const { words, pool } = storyWords(args.story, args.lookup, args.pool);
+  return args.plan.asks.flatMap((ask) => {
+    const word = words.get(ask.lexeme);
+    if (!word) return [];
+    const rng = seededRng(hashSeed(`${args.story.id}|${ask.lexeme}|${args.day}`));
+    const exercise = buildSelect({ courseId: args.courseId, id: `story-recall-${ask.lexeme}`, word, pool, rng, direction: "targetToNative" });
+    return exercise ? [{ ...ask, exercise }] : [];
+  });
+}
