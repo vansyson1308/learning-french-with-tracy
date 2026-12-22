@@ -265,6 +265,7 @@
         "speaking": true,
         "writing": true,
         "conversation": true,
+        "exam": true,
         "stories": true
       },
       "artifacts": {
@@ -284,6 +285,7 @@
         "speech": "src/content/speech/fr-speech-items.json",
         "writing": "src/content/writing/fr-writing.json",
         "scenarios": "src/content/interaction/fr-scenarios.json",
+        "examTracks": "src/content/exam/fr-exam-tracks.json",
         "dailyWords": "src/content/lexicon/fr-daily.json",
         "stories": "src/content/stories/fr-stories.json",
         "storyAssets": "src/content/stories/fr-story-assets.ts"
@@ -315,6 +317,7 @@
         "speaking": true,
         "writing": true,
         "conversation": true,
+        "exam": true,
         "stories": true
       },
       "artifacts": {
@@ -334,6 +337,7 @@
         "speech": "src/content/speech/fr-vi-speech-items.json",
         "writing": "src/content/writing/fr-vi-writing.json",
         "scenarios": "src/content/interaction/fr-vi-scenarios.json",
+        "examTracks": "src/content/exam/fr-vi-exam-tracks.json",
         "dailyWords": "src/content/lexicon/fr-daily.json",
         "bridge": "src/content/bridge/fr.json",
         "stories": "src/content/stories/fr-vi-stories.json",

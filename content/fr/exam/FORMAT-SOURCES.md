@@ -82,10 +82,10 @@ HTTP 200; no page refused. "Read" means the full text was read on that date.
   answer is ticked. Format 2 asks for some short written answers and is not in
   the app.
 - **Length of each listening and reading text.** Only the 3-minute total of the
-  recordings is stated. Ours are 20 to 60 words per recording and 40 to 110 per
+  recordings is stated. Ours are 18 to 48 words per recording and 60 to 105 per
   text.
 - **The upper limit of the message.** The documents give only the minimum of 40
-  words; the app accepts up to 110 of its own tokens.
+  words; the app accepts up to 120 of its own units.
 - **The fields of the form.** They change with the paper. Ours are ten common
   ones, with every fact given in the situation text (the real form may ask for
   the candidate's own details).
@@ -97,9 +97,13 @@ HTTP 200; no page refused. "Read" means the full text was read on that date.
 
 ## How the app differs from the exam
 
+- Questions and options are in the learner's language (Vietnamese or English), as
+  in the app's other exam tracks. In the exam they are in French.
 - The app cannot mark the five writing criteria. It checks, by fixed rules,
   that each point of the task, a greeting, a closing and a length are there and
-  that the text is made of known French words. It cannot judge grammar.
+  that the text is made of known French words. The 15 points are shared 9 for the
+  points of the task and 1.5 each for greeting, closing, length and known words
+  (`src/lib/writing/message-points.ts`), not 5 × 3. It cannot judge grammar.
 - The app counts "j'ai" as two units, so its own limit of 40 can be reached
   slightly before 40 exam words. The instructions tell the learner to write 40
   words.

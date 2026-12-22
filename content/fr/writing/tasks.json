@@ -2634,6 +2634,1087 @@
    "scoredEligibility": true,
    "reserved": true,
    "sourceRef": "original-project"
+  },
+  {
+   "id": "fr.write.delf_a_fiche",
+   "taskFamily": "simple_form",
+   "mode": "guided",
+   "instruction": {
+    "vi": "Exercice 1 — Bạn muốn học bơi ở bể bơi thành phố và phải điền phiếu đăng ký. Bạn là phụ nữ Việt, làm y tá ở Lyon. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả, vì ứng dụng so từng chữ.",
+    "en": "Exercise 1 — You want to take swimming lessons at the city pool and must fill in the registration form. You are a woman from Hanoi, and you work as a nurse in Lyon. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter."
+   },
+   "cueFacts": [
+    {
+     "label": {
+      "vi": "Họ",
+      "en": "Surname"
+     },
+     "value": "NGUYEN"
+    },
+    {
+     "label": {
+      "vi": "Tên",
+      "en": "First name"
+     },
+     "value": "Mai"
+    },
+    {
+     "label": {
+      "vi": "Ngày sinh",
+      "en": "Born on"
+     },
+     "value": "14/03/1992"
+    },
+    {
+     "label": {
+      "vi": "Địa chỉ",
+      "en": "Address"
+     },
+     "value": "25 rue Pasteur, 69007 Lyon"
+    },
+    {
+     "label": {
+      "vi": "Điện thoại",
+      "en": "Phone"
+     },
+     "value": "06 39 98 14 25"
+    },
+    {
+     "label": {
+      "vi": "Email",
+      "en": "Email"
+     },
+     "value": "mai.nguyen@exemple.fr"
+    }
+   ],
+   "formFields": [
+    {
+     "id": "nom",
+     "label": "Nom",
+     "slotId": "nom"
+    },
+    {
+     "id": "prenom",
+     "label": "Prénom",
+     "slotId": "prenom"
+    },
+    {
+     "id": "naissance",
+     "label": "Date de naissance",
+     "slotId": "naissance"
+    },
+    {
+     "id": "nationalite",
+     "label": "Nationalité",
+     "slotId": "nationalite"
+    },
+    {
+     "id": "profession",
+     "label": "Profession",
+     "slotId": "profession"
+    },
+    {
+     "id": "adresse",
+     "label": "Adresse (numéro et rue)",
+     "slotId": "adresse"
+    },
+    {
+     "id": "code",
+     "label": "Code postal",
+     "slotId": "code"
+    },
+    {
+     "id": "ville",
+     "label": "Ville",
+     "slotId": "ville"
+    },
+    {
+     "id": "telephone",
+     "label": "Téléphone",
+     "slotId": "telephone"
+    },
+    {
+     "id": "courriel",
+     "label": "Courriel",
+     "slotId": "courriel"
+    }
+   ],
+   "rubric": {
+    "requiredSlots": [
+     {
+      "id": "nom",
+      "description": {
+       "vi": "họ của bạn",
+       "en": "the surname"
+      },
+      "variants": [
+       "Nguyen"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "prenom",
+      "description": {
+       "vi": "tên của bạn",
+       "en": "the first name"
+      },
+      "variants": [
+       "Mai"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "naissance",
+      "description": {
+       "vi": "ngày sinh",
+       "en": "the date of birth"
+      },
+      "variants": [
+       "14/03/1992",
+       "14 mars 1992",
+       "14/03/92",
+       "14-03-1992",
+       "14/3/1992",
+       "14-03-92"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "nationalite",
+      "description": {
+       "vi": "quốc tịch",
+       "en": "the nationality"
+      },
+      "variants": [
+       "vietnamienne",
+       "vietnamien",
+       "vietnam",
+       "viet nam"
+      ],
+      "cueProvided": false
+     },
+     {
+      "id": "profession",
+      "description": {
+       "vi": "nghề nghiệp",
+       "en": "the job"
+      },
+      "variants": [
+       "infirmière",
+       "infirmier"
+      ],
+      "cueProvided": false
+     },
+     {
+      "id": "adresse",
+      "description": {
+       "vi": "số nhà và tên đường",
+       "en": "the house number and street"
+      },
+      "variants": [
+       "25 rue Pasteur"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "code",
+      "description": {
+       "vi": "mã bưu chính",
+       "en": "the postcode"
+      },
+      "variants": [
+       "69007"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "ville",
+      "description": {
+       "vi": "thành phố",
+       "en": "the city"
+      },
+      "variants": [
+       "Lyon"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "telephone",
+      "description": {
+       "vi": "số điện thoại",
+       "en": "the phone number"
+      },
+      "variants": [
+       "06 39 98 14 25",
+       "0639981425",
+       "06 39981425"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "courriel",
+      "description": {
+       "vi": "địa chỉ email",
+       "en": "the email address"
+      },
+      "variants": [
+       "mai.nguyen@exemple.fr"
+      ],
+      "cueProvided": true
+     }
+    ],
+    "minTokens": 10,
+    "maxTokens": 60
+   },
+   "modelAnswers": [
+    "Nguyen | Mai | 14/03/1992 | vietnamienne | infirmière | 25 rue Pasteur | 69007 | Lyon | 06 39 98 14 25 | mai.nguyen@exemple.fr"
+   ],
+   "objectiveRefs": [
+    "fr.obj.writing.form_filling"
+   ],
+   "lexemeRefs": [
+    "fr:w:rue"
+   ],
+   "scoredEligibility": true,
+   "reserved": true,
+   "sourceRef": "original-project"
+  },
+  {
+   "id": "fr.write.delf_b_fiche",
+   "taskFamily": "simple_form",
+   "mode": "guided",
+   "instruction": {
+    "vi": "Exercice 1 — Bạn đăng ký một lớp học nấu món Pháp và phải điền phiếu. Bạn là đàn ông Việt, làm giáo viên ở Nantes, và muốn học vào thứ Bảy. Dùng thông tin trong thẻ và điền đủ mười ô bằng tiếng Pháp. Mỗi ô đúng được 1 điểm; hãy xem lại chính tả, vì ứng dụng so từng chữ.",
+    "en": "Exercise 1 — You are signing up for a French cooking class and must fill in the form. You are a man from Hanoi, you work as a teacher in Nantes, and you want the class on Saturdays. Use the facts on the card and fill in the ten fields in French. Each right field earns 1 point. Check your spelling: the app compares letter by letter."
+   },
+   "cueFacts": [
+    {
+     "label": {
+      "vi": "Họ",
+      "en": "Surname"
+     },
+     "value": "PHAM"
+    },
+    {
+     "label": {
+      "vi": "Tên",
+      "en": "First name"
+     },
+     "value": "Duc"
+    },
+    {
+     "label": {
+      "vi": "Tuổi",
+      "en": "Age"
+     },
+     "value": "35"
+    },
+    {
+     "label": {
+      "vi": "Địa chỉ",
+      "en": "Address"
+     },
+     "value": "8 avenue Mozart, 44000 Nantes"
+    },
+    {
+     "label": {
+      "vi": "Điện thoại",
+      "en": "Phone"
+     },
+     "value": "06 39 98 52 70"
+    },
+    {
+     "label": {
+      "vi": "Email",
+      "en": "Email"
+     },
+     "value": "duc.pham@exemple.fr"
+    }
+   ],
+   "formFields": [
+    {
+     "id": "nom",
+     "label": "Nom",
+     "slotId": "nom"
+    },
+    {
+     "id": "prenom",
+     "label": "Prénom",
+     "slotId": "prenom"
+    },
+    {
+     "id": "age",
+     "label": "Âge",
+     "slotId": "age"
+    },
+    {
+     "id": "nationalite",
+     "label": "Nationalité",
+     "slotId": "nationalite"
+    },
+    {
+     "id": "profession",
+     "label": "Profession",
+     "slotId": "profession"
+    },
+    {
+     "id": "adresse",
+     "label": "Adresse (numéro et rue)",
+     "slotId": "adresse"
+    },
+    {
+     "id": "ville",
+     "label": "Code postal et ville",
+     "slotId": "ville"
+    },
+    {
+     "id": "telephone",
+     "label": "Téléphone",
+     "slotId": "telephone"
+    },
+    {
+     "id": "courriel",
+     "label": "Courriel",
+     "slotId": "courriel"
+    },
+    {
+     "id": "jour",
+     "label": "Jour du cours",
+     "slotId": "jour"
+    }
+   ],
+   "rubric": {
+    "requiredSlots": [
+     {
+      "id": "nom",
+      "description": {
+       "vi": "họ của bạn",
+       "en": "the surname"
+      },
+      "variants": [
+       "Pham"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "prenom",
+      "description": {
+       "vi": "tên của bạn",
+       "en": "the first name"
+      },
+      "variants": [
+       "Duc"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "age",
+      "description": {
+       "vi": "tuổi",
+       "en": "the age"
+      },
+      "variants": [
+       "35"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "nationalite",
+      "description": {
+       "vi": "quốc tịch",
+       "en": "the nationality"
+      },
+      "variants": [
+       "vietnamienne",
+       "vietnamien",
+       "vietnam",
+       "viet nam"
+      ],
+      "cueProvided": false
+     },
+     {
+      "id": "profession",
+      "description": {
+       "vi": "nghề nghiệp",
+       "en": "the job"
+      },
+      "variants": [
+       "professeur",
+       "professeure",
+       "prof",
+       "enseignant",
+       "enseignante",
+       "instituteur",
+       "institutrice"
+      ],
+      "cueProvided": false
+     },
+     {
+      "id": "adresse",
+      "description": {
+       "vi": "số nhà và tên đường",
+       "en": "the house number and street"
+      },
+      "variants": [
+       "8 avenue Mozart",
+       "8 av Mozart"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "ville",
+      "description": {
+       "vi": "mã bưu chính và thành phố",
+       "en": "the postcode and city"
+      },
+      "variants": [
+       "44000 Nantes",
+       "Nantes 44000"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "telephone",
+      "description": {
+       "vi": "số điện thoại",
+       "en": "the phone number"
+      },
+      "variants": [
+       "06 39 98 52 70",
+       "0639985270",
+       "06 39985270"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "courriel",
+      "description": {
+       "vi": "địa chỉ email",
+       "en": "the email address"
+      },
+      "variants": [
+       "duc.pham@exemple.fr"
+      ],
+      "cueProvided": true
+     },
+     {
+      "id": "jour",
+      "description": {
+       "vi": "ngày học đã chọn",
+       "en": "the chosen day"
+      },
+      "variants": [
+       "samedi",
+       "samedis"
+      ],
+      "cueProvided": false
+     }
+    ],
+    "minTokens": 10,
+    "maxTokens": 60
+   },
+   "modelAnswers": [
+    "Pham | Duc | 35 ans | vietnamien | professeur | 8 avenue Mozart | 44000 Nantes | 06 39 98 52 70 | duc.pham@exemple.fr | samedi"
+   ],
+   "objectiveRefs": [
+    "fr.obj.writing.form_filling"
+   ],
+   "lexemeRefs": [
+    "fr:w:samedi"
+   ],
+   "scoredEligibility": true,
+   "reserved": true,
+   "sourceRef": "original-project"
+  },
+  {
+   "id": "fr.write.delf_a_message",
+   "taskFamily": "short_message",
+   "mode": "guided",
+   "instruction": {
+    "vi": "Exercice 2 — Bạn vừa chuyển đến nhà mới. Hãy viết cho một người bạn Pháp là Camille: nói rằng bạn có nhà mới, tả ngôi nhà, và mời Camille đến ăn tối. Có lời chào và lời chào kết. Viết ít nhất 40 từ.",
+    "en": "Exercise 2 — You have just moved. Write to your French friend Camille: say that you have a new home, describe it, and invite Camille to dinner. Start with a greeting and end with a closing. Write at least 40 words."
+   },
+   "rubric": {
+    "requiredSlots": [
+     {
+      "id": "greeting",
+      "description": {
+       "vi": "lời chào",
+       "en": "a greeting"
+      },
+      "variants": [
+       "bonjour",
+       "bonsoir",
+       "salut",
+       "coucou",
+       "cher",
+       "chère",
+       "hello",
+       "chers",
+       "chères"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "home",
+      "description": {
+       "vi": "tin bạn có nhà mới",
+       "en": "the news of your new home"
+      },
+      "variants": [
+       "nouvel appartement",
+       "nouvelle maison",
+       "nouvel appart",
+       "nouveau logement",
+       "nouveau studio",
+       "nouvelle adresse",
+       "nouveau chez moi",
+       "nouvelle chambre",
+       "nouveau quartier",
+       "je déménage",
+       "j'ai déménagé",
+       "nous avons déménagé",
+       "on a déménagé",
+       "je viens de déménager",
+       "j'habite maintenant",
+       "maintenant j'habite",
+       "j'habite dans un",
+       "j'habite dans une",
+       "appartement est nouveau",
+       "maison est nouvelle",
+       "appartement nouveau",
+       "maison nouvelle",
+       "je change de maison",
+       "je change d'appartement",
+       "j'ai changé d'appartement",
+       "j'ai changé de maison"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "describe",
+      "description": {
+       "vi": "một câu tả ngôi nhà",
+       "en": "something that describes it"
+      },
+      "variants": [
+       "il est",
+       "elle est",
+       "c'est",
+       "il y a",
+       "il a",
+       "elle a",
+       "est grand",
+       "est grande",
+       "est petit",
+       "est petite",
+       "est beau",
+       "est belle",
+       "est calme",
+       "est joli",
+       "est jolie",
+       "j'ai une",
+       "j'ai un grand",
+       "j'ai deux",
+       "j'ai trois",
+       "avec une",
+       "avec un",
+       "avec deux",
+       "avec trois",
+       "près de",
+       "près du",
+       "à côté de",
+       "à côté du",
+       "pièces",
+       "chambres",
+       "balcon",
+       "jardin",
+       "au centre",
+       "l'appartement est",
+       "la maison est",
+       "mon appartement est",
+       "ma maison est",
+       "il n'est pas",
+       "elle n'est pas",
+       "ce n'est pas",
+       "il n'y a pas"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "invite",
+      "description": {
+       "vi": "lời mời ăn tối",
+       "en": "the invitation to dinner"
+      },
+      "variants": [
+       "je t'invite",
+       "je vous invite",
+       "je voudrais t'inviter",
+       "je voudrais vous inviter",
+       "je veux t'inviter",
+       "t'inviter",
+       "vous inviter",
+       "nous t'invitons",
+       "tu es invité",
+       "tu es invitée",
+       "on t'invite",
+       "viens dîner",
+       "viens manger",
+       "venir dîner",
+       "venir manger",
+       "viens chez moi",
+       "venir chez moi",
+       "venez dîner",
+       "venez manger",
+       "venez chez moi",
+       "venez chez nous",
+       "viens chez nous",
+       "venir chez nous",
+       "viens à la maison",
+       "venir à la maison",
+       "venir à mon",
+       "tu peux venir",
+       "vous pouvez venir",
+       "peux tu venir",
+       "pouvez vous venir",
+       "tu veux venir",
+       "veux tu venir",
+       "vous voulez venir",
+       "voulez vous venir",
+       "tu viens",
+       "viens tu",
+       "est ce que tu viens",
+       "dîner avec moi",
+       "manger avec moi",
+       "dîner chez moi",
+       "manger chez moi",
+       "dîner avec nous",
+       "manger avec nous",
+       "dînons ensemble",
+       "dîner ensemble",
+       "manger ensemble",
+       "viens samedi",
+       "viens dimanche",
+       "viens vendredi",
+       "viens visiter",
+       "viens voir",
+       "venir voir",
+       "venir visiter"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "closing",
+      "description": {
+       "vi": "lời chào kết",
+       "en": "a closing"
+      },
+      "variants": [
+       "à bientôt",
+       "à très bientôt",
+       "à samedi",
+       "à plus",
+       "à plus tard",
+       "à tout à l'heure",
+       "à la semaine prochaine",
+       "à lundi",
+       "à dimanche",
+       "à demain",
+       "bises",
+       "grosses bises",
+       "bisous",
+       "gros bisous",
+       "je t'embrasse",
+       "je vous embrasse",
+       "amitiés",
+       "amicalement",
+       "cordialement",
+       "bien cordialement",
+       "bien à toi",
+       "bien à vous",
+       "au revoir",
+       "bonne journée",
+       "bonne soirée",
+       "bonne semaine",
+       "passe une bonne",
+       "merci d'avance",
+       "ton ami",
+       "ton amie",
+       "votre ami",
+       "votre amie",
+       "j'attends ta réponse",
+       "j'attends votre réponse",
+       "à très vite",
+       "à vite",
+       "salutations"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     }
+    ],
+    "minTokens": 40,
+    "maxTokens": 120,
+    "alsoKnown": [
+     "abord accord achat acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attends autobus autre autres avion avril",
+     "baigne baigner bain balcon banh bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes boulangerie boulot bouteille bronze bronzer",
+     "canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copine copines cote coucou couleur cour courir courses court cousin cousine couverts cuisine cuisiner cuisines culture",
+     "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demenage demenagement demenager dernier derniere derriere desert dessert dessin deteste deuxieme devant diner dit dites divan dois doit dormir dors dort douche droit dur",
+     "ecole ecrire ecris ecrit eglise embrasse embrassons emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice explique",
+     "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo fruits",
+     "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit gros grosse grosses groupe guitare",
+     "ha hanoi hau haut heureuse heureux hier hiver ho hoi horaire hue huit",
+     "ici idee ile iles immense immeuble instant interessant interessante invitation invite invitee inviter invites invitons italien",
+     "jamais janvier japonais jardin jardins jaune jean jeu jeudi jeune jeunes jeux joli jolie jolies jolis joue jouer jouet jouons journal juillet juin jumeaux jusqu jusque",
+     "kilometre kilometres",
+     "lac lampe langue laver legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locaux logement loin lointain loisirs long louer lumiere lumineuse lumineux lundi lune lyon",
+     "magasins magnifique magnifiques maillot maintenant maman manque manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
+     "nage nageons nager nang natation nature neige nem nems neuve nha nice noir nom nombreux nord normal nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
+     "occupe occupee ocean octobre oncle orange ordinateur ouest",
+     "papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pense penser perdu personne personnes peu peur peut peux pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
+     "quartier quelle quelles quelque quelques quitte",
+     "raconter randonnee rapide recette recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
+     "sable sac saigon saison salade sale salle salon sapa sauce sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
+     "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tout toute toutes trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
+     "universite",
+     "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers voudrais voulez vrai vraiment vue",
+     "week weekend wifi",
+     "yeux",
+     "zoo"
+    ]
+   },
+   "modelAnswers": [
+    "Salut Camille ! Comment vas-tu ? J'ai un nouvel appartement à Lyon. Il est petit mais très calme. Il y a une chambre, une cuisine et un beau balcon. Il est à côté du parc. Tu veux venir dîner chez moi samedi soir ? Je fais un repas vietnamien. À bientôt ! Mai",
+    "Chère Camille, je t'écris de ma nouvelle maison ! Elle est grande et elle a un jardin avec des fleurs. J'ai deux chambres et une grande cuisine. Est-ce que tu es libre dimanche ? Je t'invite à dîner à sept heures. Mon adresse est 12 rue du Port. Bises, Duc"
+   ],
+   "objectiveRefs": [
+    "fr.obj.writing.short_message"
+   ],
+   "lexemeRefs": [
+    "fr:w:salut",
+    "fr:w:aller",
+    "fr:w:avoir",
+    "fr:w:etre",
+    "fr:w:vouloir",
+    "fr:w:samedi",
+    "fr:w:soir",
+    "fr:w:faire",
+    "fr:w:maison",
+    "fr:w:dimanche",
+    "fr:w:heure",
+    "fr:w:rue"
+   ],
+   "scoredEligibility": true,
+   "reserved": true,
+   "sourceRef": "original-project"
+  },
+  {
+   "id": "fr.write.delf_b_message",
+   "taskFamily": "short_message",
+   "mode": "guided",
+   "instruction": {
+    "vi": "Exercice 2 — Bạn đang đi nghỉ. Hãy viết cho một đồng nghiệp Pháp là Julien: nói bạn đang ở đâu, thời tiết thế nào, bạn làm gì mỗi ngày, và khi nào bạn về. Có lời chào và lời chào kết. Viết ít nhất 40 từ.",
+    "en": "Exercise 2 — You are on holiday. Write to your French colleague Julien: say where you are, what the weather is like, what you do every day, and when you come back. Start with a greeting and end with a closing. Write at least 40 words."
+   },
+   "rubric": {
+    "requiredSlots": [
+     {
+      "id": "greeting",
+      "description": {
+       "vi": "lời chào",
+       "en": "a greeting"
+      },
+      "variants": [
+       "bonjour",
+       "bonsoir",
+       "salut",
+       "coucou",
+       "cher",
+       "chère",
+       "hello",
+       "chers",
+       "chères"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "place",
+      "description": {
+       "vi": "nơi bạn đang ở",
+       "en": "where you are"
+      },
+      "variants": [
+       "je suis à",
+       "je suis au",
+       "je suis en",
+       "je suis dans",
+       "je suis chez",
+       "nous sommes à",
+       "nous sommes au",
+       "nous sommes en",
+       "nous sommes dans",
+       "nous sommes chez",
+       "on est à",
+       "on est au",
+       "on est en",
+       "je suis maintenant à",
+       "je suis en vacances",
+       "je passe mes vacances",
+       "je passe des vacances",
+       "je passe une semaine",
+       "nous passons",
+       "je reste à",
+       "je reste au",
+       "en vacances à",
+       "en vacances au",
+       "en vacances en",
+       "vacances à",
+       "vacances au",
+       "vacances en",
+       "je t'écris de",
+       "je t'écris du",
+       "je vous écris de",
+       "je suis avec"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "weather",
+      "description": {
+       "vi": "thời tiết",
+       "en": "the weather"
+      },
+      "variants": [
+       "il fait",
+       "il ne fait pas",
+       "il pleut",
+       "il ne pleut pas",
+       "il neige",
+       "il y a du soleil",
+       "il y a du vent",
+       "il y a des nuages",
+       "le soleil",
+       "du soleil",
+       "le temps est",
+       "la météo est",
+       "le ciel est",
+       "un temps",
+       "beau temps",
+       "mauvais temps",
+       "chaud",
+       "froid",
+       "degrés"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "activity",
+      "description": {
+       "vi": "việc bạn làm",
+       "en": "what you do"
+      },
+      "variants": [
+       "je vais à la",
+       "je vais au",
+       "je vais dans",
+       "je vais nager",
+       "je vais manger",
+       "nous allons à la",
+       "nous allons au",
+       "on va à la",
+       "on va au",
+       "je mange",
+       "nous mangeons",
+       "on mange",
+       "je nage",
+       "nous nageons",
+       "on nage",
+       "je me promène",
+       "nous nous promenons",
+       "on se promène",
+       "je marche",
+       "nous marchons",
+       "on marche",
+       "je visite",
+       "nous visitons",
+       "on visite",
+       "je fais du",
+       "je fais de la",
+       "je fais de",
+       "je fais des",
+       "nous faisons",
+       "on fait",
+       "je lis",
+       "je dors",
+       "je joue",
+       "nous jouons",
+       "on joue",
+       "je bois",
+       "je prends",
+       "nous prenons",
+       "je regarde",
+       "j'achète",
+       "j'écoute",
+       "je cuisine",
+       "je danse",
+       "je sors",
+       "nous sortons",
+       "je vois",
+       "je me repose",
+       "je me baigne",
+       "je découvre",
+       "je bronze",
+       "je travaille",
+       "je ne travaille pas"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "return",
+      "description": {
+       "vi": "ngày bạn về",
+       "en": "when you come back"
+      },
+      "variants": [
+       "je rentre",
+       "je reviens",
+       "je retourne",
+       "nous rentrons",
+       "nous revenons",
+       "nous retournons",
+       "on rentre",
+       "on revient",
+       "je vais rentrer",
+       "je vais revenir",
+       "je serai",
+       "je rentrerai",
+       "je reviendrai",
+       "je suis de retour",
+       "de retour",
+       "mon retour",
+       "mon avion",
+       "mon train",
+       "je finis mes vacances",
+       "mes vacances finissent",
+       "je pars d'ici"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     },
+     {
+      "id": "closing",
+      "description": {
+       "vi": "lời chào kết",
+       "en": "a closing"
+      },
+      "variants": [
+       "à bientôt",
+       "à très bientôt",
+       "à samedi",
+       "à plus",
+       "à plus tard",
+       "à tout à l'heure",
+       "à la semaine prochaine",
+       "à lundi",
+       "à dimanche",
+       "à demain",
+       "bises",
+       "grosses bises",
+       "bisous",
+       "gros bisous",
+       "je t'embrasse",
+       "je vous embrasse",
+       "amitiés",
+       "amicalement",
+       "cordialement",
+       "bien cordialement",
+       "bien à toi",
+       "bien à vous",
+       "au revoir",
+       "bonne journée",
+       "bonne soirée",
+       "bonne semaine",
+       "passe une bonne",
+       "merci d'avance",
+       "ton ami",
+       "ton amie",
+       "votre ami",
+       "votre amie",
+       "j'attends ta réponse",
+       "j'attends votre réponse",
+       "à très vite",
+       "à vite",
+       "salutations"
+      ],
+      "cueProvided": false,
+      "repeatable": true
+     }
+    ],
+    "minTokens": 40,
+    "maxTokens": 120,
+    "alsoKnown": [
+     "abord accord achat acteur adorable adore adorent adorer adresse affaires age aide aider aimerais ajouter allemand alors ami amie amies amis amusant amuse an ancien anglais animal animaux anniversaire ans aout appareil appart appartement appartements appeler appelle appelons apporte apporter apprendre apprends arbre arbres armoire arriver arrives arrivons ascenseur assiette attends autobus autre autres avion avril",
+     "baigne baigner bain balcon banh bar bas bateau bateaux bebe belles biere bises bizarre blanche blanches bleu bleue bon bonnes boulangerie boulot bouteille bronze bronzer",
+     "canape carre ceci celebre centre certain chaise chaises chaleur chambre chambres chanter chaque chaude chaudes chaussures chemise cher cherche chere cheri chers chi chien chinois chocolat choisir chose choses ciel cinema circulation clair claire classe cle client climat code coin college collegue collegues comme commence commencer comprends compris concert connais connaitre content contente continue copain copains copine copines cote coucou couleur cour courir courses court cousin cousine couverts cuisine cuisiner cuisines culture",
+     "da danse danser decembre decouvre decouvrir degres dehors deja dejeuner delicieuse delicieuses delicieux demenage demenagement demenager dernier derniere derriere desert dessert dessin deteste deuxieme devant diner dit dites divan dois doit dormir dors dort douche droit dur",
+     "ecole ecrire ecris ecrit eglise embrasse embrassons emploi end enfant enfants enfin ensemble ensoleille ensuite entends entre envie envoie envoyer epouse equipe escalier espace espere essayer est etage etages ete etoile etranger etudiant etudiante etudie etudier excellent excellente exercice explique",
+     "facilement faim falloir familiale famille fatigue fatiguee faut fauteuil fenetre fenetres fete feter fetes fevrier film films fils fini finir finis finit fleur fleurs fleuve fois foot football foret forme formidable fort four fraiche frais francais francaise france frere freres frigo fruits",
+     "garage gare gateau gateaux genial geniale gens gentil gentille gentils glace glaces grande grandes grands gratuit gros grosse grosses groupe guitare",
+     "ha hanoi hau haut heureuse heureux hier hiver ho hoi horaire hue huit",
+     "ici idee ile iles immense immeuble instant interessant interessante invitation invite invitee inviter invites invitons italien",
+     "jamais janvier japonais jardin jardins jaune jean jeu jeudi jeune jeunes jeux joli jolie jolies jolis joue jouer jouet jouons journal juillet juin jumeaux jusqu jusque",
+     "kilometre kilometres",
+     "lac lampe langue laver legume legumes lendemain lettre libre libres lieu lion lire lisons lit lits local locaux logement loin lointain loisirs long louer lumiere lumineuse lumineux lundi lune lyon",
+     "magasins magnifique magnifiques maillot maintenant maman manque manques marche marcher marches mardi mari mariage marions mars matinee matins mauvais meilleur meilleure mer mercredi metro mets mettre meubles mi midi mieux minh minutes moderne moins monde montagne montagnes monter monument monuments mot moto moyen mur musees",
+     "nage nageons nager nang natation nature neige nem nems neuve nha nice noir nom nombreux nord normal nouilles nourriture nous nouveau nouveaux nouvel nouvelle nouvelles novembre nuage nuages numero",
+     "occupe occupee ocean octobre oncle orange ordinateur ouest",
+     "papa parc parce parents parfait parfaite parfois pars part parti partir passe passer passes passons pates pauvre pays paysage paysages peche pendant pense penser perdu personne personnes peu peur peut peux pho photo photos piece pieces pied pieds piscine placard plages plaisir plat plats pleut pluie plusieurs poissons pomme pont populaire port possible poste pourrais pourras pouvez pouvons pratique prefere preferee premier premiere prends prenez prepare preparer presque pret prete printemps pris probleme prochain prochaine proche professeur profite profiter projet promenade promene promener promenons propre puis",
+     "quartier quelle quelles quelque quelques quitte",
+     "raconter randonnee rapide recette recois regarder regardons regards region rencontre rencontrer rendez rentre rentrer rentrons repas repond repondre reponds reponse repos repose reposer reservation reserve ressemble restaurants reste restons retour retourne retourner retournons retrouve retrouver reveille revenir revenons reviens rhume rien riviere riz robe roman ronde rouleaux rues russe",
+     "sable sac saigon saison salade sale salle salon sapa sauce sept septembre sera serai seront serveur seul seule seulement si simple simplement sites soeur soeurs soif soiree soirs soleil sommeil sors sortir sortons soupe souvenir souvenirs souvent special specialite specialites sport sportif stage station studio sucre sud super supermarche sur sympa sympathique sympathiques",
+     "tante tard tarte tasse tchin tele telephone television temperature temple temples temps tennis tente terrasse tet tete tiens tomate tomates tomber tot toujours tour touriste touristes touristique tous tout toute toutes trang tranquille tranquillement tranquilles transports travail travaux traverser tres trop trouve trouver truc",
+     "universite",
+     "vacances vais valise veille velo velos vend vendeur vendredi venez venir vent ventre vents venu vernis verra verte vetement vetements veux viande vieille viennent viens vient vietnam vietnamien vietnamienne vietnamiennes vietnamiens vieux village villages ville vis visite visiter visitons vite vivre voir vois voisin voisine voisins voiture voitures vol volontiers voudrais voulez vrai vraiment vue",
+     "week weekend wifi",
+     "yeux",
+     "zoo"
+    ]
+   },
+   "modelAnswers": [
+    "Bonjour Julien ! Je suis à Da Nang, au Vietnam, avec ma famille. Il fait très chaud et il y a du soleil. Le matin, je vais à la plage et je nage. Le soir, nous mangeons du poisson au restaurant. Je rentre à Paris dimanche. À lundi, au bureau ! Mai",
+    "Cher Julien, je passe mes vacances à Nice. Il ne fait pas froid, mais il pleut un peu. Je visite les musées et je fais du vélo avec mes enfants. L'après-midi, je bois un café devant la mer. Je reviens samedi prochain. Comment ça va au travail ? Amicalement, Duc"
+   ],
+   "objectiveRefs": [
+    "fr.obj.writing.short_message"
+   ],
+   "lexemeRefs": [
+    "fr:w:bonjour",
+    "fr:w:etre",
+    "fr:w:faire",
+    "fr:w:matin",
+    "fr:w:aller",
+    "fr:w:plage",
+    "fr:w:soir",
+    "fr:w:poisson",
+    "fr:w:restaurant",
+    "fr:w:dimanche",
+    "fr:w:bureau",
+    "fr:w:musee",
+    "fr:w:boire",
+    "fr:w:cafe",
+    "fr:w:samedi"
+   ],
+   "scoredEligibility": true,
+   "reserved": true,
+   "sourceRef": "original-project"
   }
  ]
 }

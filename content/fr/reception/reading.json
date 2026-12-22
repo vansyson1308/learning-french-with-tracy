@@ -726,6 +726,1434 @@
     "informationUnits": 3,
     "inferenceDemand": "locate"
    }
+  },
+  {
+   "id": "fr.read.delf_a_l1",
+   "kind": "message",
+   "title": "Mon chat",
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Bonjour Monsieur Le,"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Je ne suis pas là la semaine prochaine. Pouvez-vous donner à manger à mon chat, s'il vous plaît ? Sa nourriture est dans la cuisine, à côté du frigo. Il mange deux fois par jour, le matin et le soir. Les clés sont dans votre boîte aux lettres. Attention : fermez bien la fenêtre, Minou aime sortir !"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Je rentre dimanche. Merci beaucoup !"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Madame Girard, votre voisine"
+    }
+   ],
+   "objectiveRefs": [
+    "fr.obj.reading.short_messages"
+   ],
+   "lexemeRefs": [
+    "fr:w:chat",
+    "fr:w:bonjour",
+    "fr:w:monsieur",
+    "fr:w:etre",
+    "fr:w:semaine",
+    "fr:w:manger",
+    "fr:w:jour",
+    "fr:w:matin",
+    "fr:w:soir",
+    "fr:w:attention",
+    "fr:w:fermer",
+    "fr:w:aimer",
+    "fr:w:dimanche",
+    "fr:w:merci",
+    "fr:w:madame"
+   ],
+   "supportGlossary": [
+    {
+     "surface": "prochaine",
+     "gloss": {
+      "vi": "tới",
+      "en": "next"
+     }
+    },
+    {
+     "surface": "pouvez-vous",
+     "gloss": {
+      "vi": "bạn có thể … không",
+      "en": "can you"
+     }
+    },
+    {
+     "surface": "donner",
+     "gloss": {
+      "vi": "cho",
+      "en": "to give"
+     }
+    },
+    {
+     "surface": "nourriture",
+     "gloss": {
+      "vi": "thức ăn",
+      "en": "food"
+     }
+    },
+    {
+     "surface": "cuisine",
+     "gloss": {
+      "vi": "bếp, việc nấu ăn",
+      "en": "kitchen, cooking"
+     }
+    },
+    {
+     "surface": "à côté du",
+     "gloss": {
+      "vi": "bên cạnh",
+      "en": "next to"
+     }
+    },
+    {
+     "surface": "frigo",
+     "gloss": {
+      "vi": "tủ lạnh",
+      "en": "fridge"
+     }
+    },
+    {
+     "surface": "fois",
+     "gloss": {
+      "vi": "lần",
+      "en": "time (once, twice)"
+     }
+    },
+    {
+     "surface": "clés",
+     "gloss": {
+      "vi": "chìa khoá",
+      "en": "key"
+     }
+    },
+    {
+     "surface": "boîte aux lettres",
+     "gloss": {
+      "vi": "hộp thư",
+      "en": "letterbox"
+     }
+    },
+    {
+     "surface": "fenêtre",
+     "gloss": {
+      "vi": "cửa sổ",
+      "en": "window"
+     }
+    },
+    {
+     "surface": "sortir",
+     "gloss": {
+      "vi": "ra ngoài",
+      "en": "to go out"
+     }
+    },
+    {
+     "surface": "rentre",
+     "gloss": {
+      "vi": "trở về",
+      "en": "to come back"
+     }
+    },
+    {
+     "surface": "voisine",
+     "gloss": {
+      "vi": "người hàng xóm",
+      "en": "neighbour"
+     }
+    }
+   ],
+   "sourceRef": "original-project",
+   "authoringSpec": {
+    "informationUnits": 5,
+    "inferenceDemand": "locate"
+   },
+   "use": "exam"
+  },
+  {
+   "id": "fr.read.delf_a_l2",
+   "kind": "directions",
+   "title": "Pour venir chez moi",
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Salut Minh !"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Pour venir chez moi, prends le bus 12 et descends à l'arrêt « Mairie ». Va tout droit dans la rue des Fleurs, jusqu'au parc. Au parc, tourne à gauche. Mon immeuble est en face de l'école, entre la boulangerie et la banque. La porte est verte. Si tu ne trouves pas, appelle-moi !"
+    },
+    {
+     "kind": "paragraph",
+     "text": "À samedi, Karim"
+    }
+   ],
+   "objectiveRefs": [
+    "fr.obj.reading.notices_info"
+   ],
+   "lexemeRefs": [
+    "fr:w:salut",
+    "fr:w:prendre",
+    "fr:w:aller",
+    "fr:w:rue",
+    "fr:w:gauche",
+    "fr:w:etre",
+    "fr:w:porte",
+    "fr:w:samedi"
+   ],
+   "supportGlossary": [
+    {
+     "surface": "venir",
+     "gloss": {
+      "vi": "đến",
+      "en": "to come"
+     }
+    },
+    {
+     "surface": "descends",
+     "gloss": {
+      "vi": "xuống",
+      "en": "get off"
+     }
+    },
+    {
+     "surface": "arrêt",
+     "gloss": {
+      "vi": "trạm dừng",
+      "en": "stop"
+     }
+    },
+    {
+     "surface": "mairie",
+     "gloss": {
+      "vi": "toà thị chính",
+      "en": "town hall"
+     }
+    },
+    {
+     "surface": "tout droit",
+     "gloss": {
+      "vi": "thẳng",
+      "en": "straight on"
+     }
+    },
+    {
+     "surface": "jusqu'au",
+     "gloss": {
+      "vi": "đến tận",
+      "en": "as far as"
+     }
+    },
+    {
+     "surface": "parc",
+     "gloss": {
+      "vi": "công viên",
+      "en": "park"
+     }
+    },
+    {
+     "surface": "tourne",
+     "gloss": {
+      "vi": "rẽ",
+      "en": "turn"
+     }
+    },
+    {
+     "surface": "immeuble",
+     "gloss": {
+      "vi": "toà nhà",
+      "en": "building"
+     }
+    },
+    {
+     "surface": "en face de",
+     "gloss": {
+      "vi": "đối diện",
+      "en": "opposite"
+     }
+    },
+    {
+     "surface": "école",
+     "gloss": {
+      "vi": "trường học",
+      "en": "school"
+     }
+    },
+    {
+     "surface": "entre",
+     "gloss": {
+      "vi": "giữa",
+      "en": "between"
+     }
+    },
+    {
+     "surface": "boulangerie",
+     "gloss": {
+      "vi": "tiệm bánh mì",
+      "en": "bakery"
+     }
+    },
+    {
+     "surface": "verte",
+     "gloss": {
+      "vi": "xanh lá cây",
+      "en": "green"
+     }
+    },
+    {
+     "surface": "si",
+     "gloss": {
+      "vi": "nếu",
+      "en": "if"
+     }
+    },
+    {
+     "surface": "trouves",
+     "gloss": {
+      "vi": "tìm thấy",
+      "en": "find"
+     }
+    },
+    {
+     "surface": "appelle-moi",
+     "gloss": {
+      "vi": "gọi cho tôi",
+      "en": "call me"
+     }
+    }
+   ],
+   "sourceRef": "original-project",
+   "authoringSpec": {
+    "informationUnits": 5,
+    "inferenceDemand": "locate"
+   },
+   "use": "exam"
+  },
+  {
+   "id": "fr.read.delf_a_l3",
+   "kind": "notice",
+   "title": "Fête de la rue des Lilas — samedi 14 juin",
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "9 h 30 : petit déjeuner dans la cour de l'école. Café et croissants gratuits."
+    },
+    {
+     "kind": "paragraph",
+     "text": "11 h : course à pied pour les enfants. Départ devant la mairie."
+    },
+    {
+     "kind": "paragraph",
+     "text": "12 h 30 : grand repas. Apportez un plat de votre pays !"
+    },
+    {
+     "kind": "paragraph",
+     "text": "15 h : match de football, parents contre enfants."
+    },
+    {
+     "kind": "paragraph",
+     "text": "De 17 h à 19 h : vente de livres et de vêtements. Prix : de 1 € à 5 €."
+    },
+    {
+     "kind": "paragraph",
+     "text": "21 h : concert sur la place. S'il pleut, le concert est dans l'école."
+    }
+   ],
+   "objectiveRefs": [
+    "fr.obj.reading.notices_info"
+   ],
+   "lexemeRefs": [
+    "fr:w:rue",
+    "fr:w:samedi",
+    "fr:w:cafe",
+    "fr:w:depart",
+    "fr:w:prix",
+    "fr:w:place",
+    "fr:w:etre"
+   ],
+   "supportGlossary": [
+    {
+     "surface": "petit déjeuner",
+     "gloss": {
+      "vi": "bữa sáng",
+      "en": "breakfast"
+     }
+    },
+    {
+     "surface": "cour",
+     "gloss": {
+      "vi": "sân",
+      "en": "courtyard"
+     }
+    },
+    {
+     "surface": "école",
+     "gloss": {
+      "vi": "trường học",
+      "en": "school"
+     }
+    },
+    {
+     "surface": "croissants",
+     "gloss": {
+      "vi": "bánh sừng bò",
+      "en": "croissants"
+     }
+    },
+    {
+     "surface": "gratuits",
+     "gloss": {
+      "vi": "miễn phí",
+      "en": "free"
+     }
+    },
+    {
+     "surface": "course à pied",
+     "gloss": {
+      "vi": "cuộc chạy bộ",
+      "en": "running race"
+     }
+    },
+    {
+     "surface": "enfants",
+     "gloss": {
+      "vi": "trẻ em, con cái",
+      "en": "children"
+     }
+    },
+    {
+     "surface": "devant",
+     "gloss": {
+      "vi": "phía trước",
+      "en": "in front of"
+     }
+    },
+    {
+     "surface": "mairie",
+     "gloss": {
+      "vi": "toà thị chính",
+      "en": "town hall"
+     }
+    },
+    {
+     "surface": "repas",
+     "gloss": {
+      "vi": "bữa ăn",
+      "en": "meal"
+     }
+    },
+    {
+     "surface": "apportez",
+     "gloss": {
+      "vi": "mang đến",
+      "en": "to bring"
+     }
+    },
+    {
+     "surface": "plat",
+     "gloss": {
+      "vi": "món ăn",
+      "en": "dish"
+     }
+    },
+    {
+     "surface": "pays",
+     "gloss": {
+      "vi": "nước, quốc gia",
+      "en": "country"
+     }
+    },
+    {
+     "surface": "match",
+     "gloss": {
+      "vi": "trận đấu",
+      "en": "match"
+     }
+    },
+    {
+     "surface": "football",
+     "gloss": {
+      "vi": "bóng đá",
+      "en": "football"
+     }
+    },
+    {
+     "surface": "parents",
+     "gloss": {
+      "vi": "bố mẹ",
+      "en": "parents"
+     }
+    },
+    {
+     "surface": "contre",
+     "gloss": {
+      "vi": "đấu với, chống lại",
+      "en": "against"
+     }
+    },
+    {
+     "surface": "vente",
+     "gloss": {
+      "vi": "buổi bán",
+      "en": "sale"
+     }
+    },
+    {
+     "surface": "vêtements",
+     "gloss": {
+      "vi": "quần áo",
+      "en": "clothes"
+     }
+    },
+    {
+     "surface": "concert",
+     "gloss": {
+      "vi": "buổi hoà nhạc",
+      "en": "concert"
+     }
+    },
+    {
+     "surface": "s'il pleut",
+     "gloss": {
+      "vi": "nếu trời mưa",
+      "en": "if it rains"
+     }
+    }
+   ],
+   "sourceRef": "original-project",
+   "authoringSpec": {
+    "informationUnits": 5,
+    "inferenceDemand": "locate"
+   },
+   "use": "exam"
+  },
+  {
+   "id": "fr.read.delf_a_l4",
+   "kind": "info",
+   "title": "Des livres dans un bus",
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Près de Vannes, les petits villages n'ont pas de bibliothèque. Mais ils ont un bus jaune, avec deux mille livres ! Le bus passe dans chaque village une fois par semaine."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Les enfants aiment beaucoup les bandes dessinées. Les adultes prennent surtout des romans et des livres de cuisine. C'est gratuit : il faut seulement une carte."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Martine conduit le bus depuis dix ans. « J'aime mon travail, dit-elle. Je connais tout le monde et je bois souvent un café avec les gens. »"
+    },
+    {
+     "kind": "paragraph",
+     "text": "En juillet et en août, le bus va aussi à la plage, avec des journaux et des jeux."
+    }
+   ],
+   "objectiveRefs": [
+    "fr.obj.reading.short_texts"
+   ],
+   "lexemeRefs": [
+    "fr:w:avoir",
+    "fr:w:bibliotheque",
+    "fr:w:semaine",
+    "fr:w:aimer",
+    "fr:w:prendre",
+    "fr:w:etre",
+    "fr:w:carte",
+    "fr:w:boire",
+    "fr:w:cafe",
+    "fr:w:aller",
+    "fr:w:plage"
+   ],
+   "supportGlossary": [
+    {
+     "surface": "villages",
+     "gloss": {
+      "vi": "làng",
+      "en": "village"
+     }
+    },
+    {
+     "surface": "mille",
+     "gloss": {
+      "vi": "nghìn",
+      "en": "thousand"
+     }
+    },
+    {
+     "surface": "passe",
+     "gloss": {
+      "vi": "ghé qua, chuyển sang",
+      "en": "to come by, to move on"
+     }
+    },
+    {
+     "surface": "chaque",
+     "gloss": {
+      "vi": "mỗi",
+      "en": "each"
+     }
+    },
+    {
+     "surface": "village",
+     "gloss": {
+      "vi": "làng",
+      "en": "village"
+     }
+    },
+    {
+     "surface": "fois",
+     "gloss": {
+      "vi": "lần",
+      "en": "time (once, twice)"
+     }
+    },
+    {
+     "surface": "enfants",
+     "gloss": {
+      "vi": "trẻ em, con cái",
+      "en": "children"
+     }
+    },
+    {
+     "surface": "bandes dessinées",
+     "gloss": {
+      "vi": "truyện tranh",
+      "en": "comic books"
+     }
+    },
+    {
+     "surface": "adultes",
+     "gloss": {
+      "vi": "người lớn",
+      "en": "adults"
+     }
+    },
+    {
+     "surface": "surtout",
+     "gloss": {
+      "vi": "chủ yếu là",
+      "en": "mostly"
+     }
+    },
+    {
+     "surface": "romans",
+     "gloss": {
+      "vi": "tiểu thuyết",
+      "en": "novels"
+     }
+    },
+    {
+     "surface": "cuisine",
+     "gloss": {
+      "vi": "bếp, việc nấu ăn",
+      "en": "kitchen, cooking"
+     }
+    },
+    {
+     "surface": "gratuit",
+     "gloss": {
+      "vi": "miễn phí",
+      "en": "free"
+     }
+    },
+    {
+     "surface": "il faut",
+     "gloss": {
+      "vi": "cần có",
+      "en": "is needed"
+     }
+    },
+    {
+     "surface": "seulement",
+     "gloss": {
+      "vi": "chỉ",
+      "en": "only"
+     }
+    },
+    {
+     "surface": "conduit",
+     "gloss": {
+      "vi": "lái",
+      "en": "drives"
+     }
+    },
+    {
+     "surface": "depuis",
+     "gloss": {
+      "vi": "từ (khi)",
+      "en": "since, for"
+     }
+    },
+    {
+     "surface": "ans",
+     "gloss": {
+      "vi": "tuổi, năm",
+      "en": "years"
+     }
+    },
+    {
+     "surface": "travail",
+     "gloss": {
+      "vi": "công việc",
+      "en": "work"
+     }
+    },
+    {
+     "surface": "dit",
+     "gloss": {
+      "vi": "nói",
+      "en": "says"
+     }
+    },
+    {
+     "surface": "connais",
+     "gloss": {
+      "vi": "quen biết",
+      "en": "know"
+     }
+    },
+    {
+     "surface": "tout le monde",
+     "gloss": {
+      "vi": "mọi người",
+      "en": "everyone"
+     }
+    },
+    {
+     "surface": "souvent",
+     "gloss": {
+      "vi": "thường xuyên",
+      "en": "often"
+     }
+    },
+    {
+     "surface": "gens",
+     "gloss": {
+      "vi": "mọi người, người ta",
+      "en": "people"
+     }
+    },
+    {
+     "surface": "juillet",
+     "gloss": {
+      "vi": "tháng Bảy",
+      "en": "July"
+     }
+    },
+    {
+     "surface": "août",
+     "gloss": {
+      "vi": "tháng Tám",
+      "en": "August"
+     }
+    },
+    {
+     "surface": "journaux",
+     "gloss": {
+      "vi": "báo",
+      "en": "newspapers"
+     }
+    },
+    {
+     "surface": "jeux",
+     "gloss": {
+      "vi": "trò chơi",
+      "en": "games"
+     }
+    }
+   ],
+   "sourceRef": "original-project",
+   "authoringSpec": {
+    "informationUnits": 5,
+    "inferenceDemand": "locate"
+   },
+   "use": "exam"
+  },
+  {
+   "id": "fr.read.delf_b_l1",
+   "kind": "message",
+   "title": "Visite de vendredi",
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Bonjour à tous,"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Vendredi, nous visitons le musée de la Mer. Nous avons rendez-vous à 8 h 45 devant l'école, pas dans la classe. Le bus part à 9 h : attention à l'heure ! Apportez votre déjeuner et une bouteille d'eau. Dans le musée, on ne peut pas prendre de photos."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Si vous êtes malade, écrivez-moi jeudi soir."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Isabelle Morel, professeure de français"
+    }
+   ],
+   "objectiveRefs": [
+    "fr.obj.reading.short_messages"
+   ],
+   "lexemeRefs": [
+    "fr:w:bonjour",
+    "fr:w:musee",
+    "fr:w:avoir",
+    "fr:w:attention",
+    "fr:w:heure",
+    "fr:w:eau",
+    "fr:w:prendre",
+    "fr:w:etre",
+    "fr:w:soir"
+   ],
+   "supportGlossary": [
+    {
+     "surface": "vendredi",
+     "gloss": {
+      "vi": "thứ Sáu",
+      "en": "Friday"
+     }
+    },
+    {
+     "surface": "tous",
+     "gloss": {
+      "vi": "tất cả",
+      "en": "all"
+     }
+    },
+    {
+     "surface": "visitons",
+     "gloss": {
+      "vi": "thăm, chuyến thăm",
+      "en": "visit"
+     }
+    },
+    {
+     "surface": "rendez-vous",
+     "gloss": {
+      "vi": "cuộc hẹn",
+      "en": "appointment, meeting time"
+     }
+    },
+    {
+     "surface": "devant",
+     "gloss": {
+      "vi": "phía trước",
+      "en": "in front of"
+     }
+    },
+    {
+     "surface": "école",
+     "gloss": {
+      "vi": "trường học",
+      "en": "school"
+     }
+    },
+    {
+     "surface": "classe",
+     "gloss": {
+      "vi": "lớp học",
+      "en": "class"
+     }
+    },
+    {
+     "surface": "apportez",
+     "gloss": {
+      "vi": "mang đến",
+      "en": "to bring"
+     }
+    },
+    {
+     "surface": "déjeuner",
+     "gloss": {
+      "vi": "bữa trưa",
+      "en": "lunch"
+     }
+    },
+    {
+     "surface": "bouteille",
+     "gloss": {
+      "vi": "chai",
+      "en": "bottle"
+     }
+    },
+    {
+     "surface": "peut",
+     "gloss": {
+      "vi": "có thể",
+      "en": "can"
+     }
+    },
+    {
+     "surface": "photos",
+     "gloss": {
+      "vi": "ảnh",
+      "en": "photos"
+     }
+    },
+    {
+     "surface": "si",
+     "gloss": {
+      "vi": "nếu",
+      "en": "if"
+     }
+    },
+    {
+     "surface": "malade",
+     "gloss": {
+      "vi": "ốm",
+      "en": "ill"
+     }
+    },
+    {
+     "surface": "écrivez",
+     "gloss": {
+      "vi": "viết",
+      "en": "to write"
+     }
+    },
+    {
+     "surface": "jeudi",
+     "gloss": {
+      "vi": "thứ Năm",
+      "en": "Thursday"
+     }
+    },
+    {
+     "surface": "professeure",
+     "gloss": {
+      "vi": "cô giáo",
+      "en": "teacher"
+     }
+    },
+    {
+     "surface": "français",
+     "gloss": {
+      "vi": "tiếng Pháp",
+      "en": "French"
+     }
+    }
+   ],
+   "sourceRef": "original-project",
+   "authoringSpec": {
+    "informationUnits": 5,
+    "inferenceDemand": "locate"
+   },
+   "use": "exam"
+  },
+  {
+   "id": "fr.read.delf_b_l2",
+   "kind": "directions",
+   "title": "Parc des Quatre Saisons",
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Entrée : avenue de la Gare."
+    },
+    {
+     "kind": "paragraph",
+     "text": "À droite de l'entrée : les toilettes et les vélos à louer (4 € l'heure)."
+    },
+    {
+     "kind": "paragraph",
+     "text": "À gauche de l'entrée : les jeux pour les enfants de 2 à 10 ans."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Au centre du parc : le lac. Il est interdit de nager."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Derrière le lac : le café, ouvert de 10 h à 18 h."
+    },
+    {
+     "kind": "paragraph",
+     "text": "À côté du café : le jardin des chiens. Dans les autres jardins, les chiens sont interdits."
+    }
+   ],
+   "objectiveRefs": [
+    "fr.obj.reading.notices_info"
+   ],
+   "lexemeRefs": [
+    "fr:w:entree",
+    "fr:w:gare",
+    "fr:w:droite",
+    "fr:w:heure",
+    "fr:w:gauche",
+    "fr:w:etre",
+    "fr:w:cafe",
+    "fr:w:ouvert",
+    "fr:w:chien"
+   ],
+   "supportGlossary": [
+    {
+     "surface": "parc",
+     "gloss": {
+      "vi": "công viên",
+      "en": "park"
+     }
+    },
+    {
+     "surface": "avenue",
+     "gloss": {
+      "vi": "đại lộ",
+      "en": "avenue"
+     }
+    },
+    {
+     "surface": "toilettes",
+     "gloss": {
+      "vi": "nhà vệ sinh",
+      "en": "toilets"
+     }
+    },
+    {
+     "surface": "vélos",
+     "gloss": {
+      "vi": "xe đạp",
+      "en": "bike"
+     }
+    },
+    {
+     "surface": "louer",
+     "gloss": {
+      "vi": "thuê",
+      "en": "to rent"
+     }
+    },
+    {
+     "surface": "jeux",
+     "gloss": {
+      "vi": "trò chơi",
+      "en": "games"
+     }
+    },
+    {
+     "surface": "enfants",
+     "gloss": {
+      "vi": "trẻ em, con cái",
+      "en": "children"
+     }
+    },
+    {
+     "surface": "ans",
+     "gloss": {
+      "vi": "tuổi, năm",
+      "en": "years"
+     }
+    },
+    {
+     "surface": "centre",
+     "gloss": {
+      "vi": "trung tâm",
+      "en": "centre"
+     }
+    },
+    {
+     "surface": "lac",
+     "gloss": {
+      "vi": "hồ",
+      "en": "lake"
+     }
+    },
+    {
+     "surface": "interdit",
+     "gloss": {
+      "vi": "cấm",
+      "en": "not allowed"
+     }
+    },
+    {
+     "surface": "nager",
+     "gloss": {
+      "vi": "bơi",
+      "en": "to swim"
+     }
+    },
+    {
+     "surface": "derrière",
+     "gloss": {
+      "vi": "phía sau",
+      "en": "behind"
+     }
+    },
+    {
+     "surface": "à côté du",
+     "gloss": {
+      "vi": "bên cạnh",
+      "en": "next to"
+     }
+    },
+    {
+     "surface": "jardin",
+     "gloss": {
+      "vi": "khu vườn",
+      "en": "garden"
+     }
+    },
+    {
+     "surface": "autres",
+     "gloss": {
+      "vi": "khác",
+      "en": "other"
+     }
+    },
+    {
+     "surface": "jardins",
+     "gloss": {
+      "vi": "khu vườn",
+      "en": "garden"
+     }
+    },
+    {
+     "surface": "interdits",
+     "gloss": {
+      "vi": "cấm",
+      "en": "not allowed"
+     }
+    }
+   ],
+   "sourceRef": "original-project",
+   "authoringSpec": {
+    "informationUnits": 5,
+    "inferenceDemand": "locate"
+   },
+   "use": "exam"
+  },
+  {
+   "id": "fr.read.delf_b_l3",
+   "kind": "notice",
+   "title": "Rue de la Paix : les magasins en août",
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "Boulangerie Dupuis : fermée du 1er au 20 août. Ouverte le 21 août à 7 h."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Pharmacie du Centre : du lundi au samedi, de 9 h à 19 h. Le dimanche, de 9 h à midi."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Coiffeur Jean : l'après-midi, sans rendez-vous. Fermé le lundi."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Poste : en août, ouverte seulement le matin."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Marché : le mercredi et le samedi, de 7 h à 13 h, place de l'Église."
+    }
+   ],
+   "objectiveRefs": [
+    "fr.obj.reading.notices_info"
+   ],
+   "lexemeRefs": [
+    "fr:w:rue",
+    "fr:w:magasin",
+    "fr:w:samedi",
+    "fr:w:dimanche",
+    "fr:w:fermer",
+    "fr:w:matin",
+    "fr:w:place"
+   ],
+   "supportGlossary": [
+    {
+     "surface": "août",
+     "gloss": {
+      "vi": "tháng Tám",
+      "en": "August"
+     }
+    },
+    {
+     "surface": "boulangerie",
+     "gloss": {
+      "vi": "tiệm bánh mì",
+      "en": "bakery"
+     }
+    },
+    {
+     "surface": "pharmacie",
+     "gloss": {
+      "vi": "hiệu thuốc",
+      "en": "pharmacy"
+     }
+    },
+    {
+     "surface": "lundi",
+     "gloss": {
+      "vi": "thứ Hai",
+      "en": "Monday"
+     }
+    },
+    {
+     "surface": "midi",
+     "gloss": {
+      "vi": "12 giờ trưa",
+      "en": "midday"
+     }
+    },
+    {
+     "surface": "coiffeur",
+     "gloss": {
+      "vi": "thợ cắt tóc",
+      "en": "hairdresser"
+     }
+    },
+    {
+     "surface": "rendez-vous",
+     "gloss": {
+      "vi": "cuộc hẹn",
+      "en": "appointment, meeting time"
+     }
+    },
+    {
+     "surface": "poste",
+     "gloss": {
+      "vi": "bưu điện",
+      "en": "post office"
+     }
+    },
+    {
+     "surface": "seulement",
+     "gloss": {
+      "vi": "chỉ",
+      "en": "only"
+     }
+    },
+    {
+     "surface": "mercredi",
+     "gloss": {
+      "vi": "thứ Tư",
+      "en": "Wednesday"
+     }
+    },
+    {
+     "surface": "église",
+     "gloss": {
+      "vi": "nhà thờ",
+      "en": "church"
+     }
+    }
+   ],
+   "sourceRef": "original-project",
+   "authoringSpec": {
+    "informationUnits": 5,
+    "inferenceDemand": "locate"
+   },
+   "use": "exam"
+  },
+  {
+   "id": "fr.read.delf_b_l4",
+   "kind": "info",
+   "title": "Un jardin sur le toit",
+   "blocks": [
+    {
+     "kind": "paragraph",
+     "text": "À Marseille, vingt familles ont un jardin sur le toit de leur immeuble. Elles ont des tomates, des salades, des fleurs, et même des poules !"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Le dimanche matin, tout le monde travaille dans le jardin. Après, on mange ensemble à une grande table."
+    },
+    {
+     "kind": "paragraph",
+     "text": "Monsieur Haddad a 72 ans. Il donne des conseils aux jeunes. « J'habite seul, dit-il, mais ici j'ai beaucoup d'amis. »"
+    },
+    {
+     "kind": "paragraph",
+     "text": "Vous voulez voir le jardin ? La visite est possible le premier samedi du mois. Elle coûte trois euros, avec un thé à la menthe."
+    }
+   ],
+   "objectiveRefs": [
+    "fr.obj.reading.short_texts"
+   ],
+   "lexemeRefs": [
+    "fr:w:avoir",
+    "fr:w:poule",
+    "fr:w:dimanche",
+    "fr:w:matin",
+    "fr:w:travailler",
+    "fr:w:manger",
+    "fr:w:table",
+    "fr:w:monsieur",
+    "fr:w:habiter",
+    "fr:w:vouloir",
+    "fr:w:etre",
+    "fr:w:samedi",
+    "fr:w:mois",
+    "fr:w:couter",
+    "fr:w:the"
+   ],
+   "supportGlossary": [
+    {
+     "surface": "jardin",
+     "gloss": {
+      "vi": "khu vườn",
+      "en": "garden"
+     }
+    },
+    {
+     "surface": "toit",
+     "gloss": {
+      "vi": "mái nhà",
+      "en": "roof"
+     }
+    },
+    {
+     "surface": "familles",
+     "gloss": {
+      "vi": "gia đình",
+      "en": "family"
+     }
+    },
+    {
+     "surface": "immeuble",
+     "gloss": {
+      "vi": "toà nhà",
+      "en": "building"
+     }
+    },
+    {
+     "surface": "tomates",
+     "gloss": {
+      "vi": "cà chua",
+      "en": "tomatoes"
+     }
+    },
+    {
+     "surface": "salades",
+     "gloss": {
+      "vi": "rau xà lách",
+      "en": "lettuces"
+     }
+    },
+    {
+     "surface": "fleurs",
+     "gloss": {
+      "vi": "hoa",
+      "en": "flowers"
+     }
+    },
+    {
+     "surface": "même",
+     "gloss": {
+      "vi": "thậm chí",
+      "en": "even"
+     }
+    },
+    {
+     "surface": "tout le monde",
+     "gloss": {
+      "vi": "mọi người",
+      "en": "everyone"
+     }
+    },
+    {
+     "surface": "ensemble",
+     "gloss": {
+      "vi": "cùng nhau",
+      "en": "together"
+     }
+    },
+    {
+     "surface": "ans",
+     "gloss": {
+      "vi": "tuổi, năm",
+      "en": "years"
+     }
+    },
+    {
+     "surface": "conseils",
+     "gloss": {
+      "vi": "lời khuyên",
+      "en": "advice"
+     }
+    },
+    {
+     "surface": "jeunes",
+     "gloss": {
+      "vi": "người trẻ",
+      "en": "young people"
+     }
+    },
+    {
+     "surface": "seul",
+     "gloss": {
+      "vi": "một mình",
+      "en": "alone"
+     }
+    },
+    {
+     "surface": "dit",
+     "gloss": {
+      "vi": "nói",
+      "en": "says"
+     }
+    },
+    {
+     "surface": "ici",
+     "gloss": {
+      "vi": "ở đây",
+      "en": "here"
+     }
+    },
+    {
+     "surface": "amis",
+     "gloss": {
+      "vi": "bạn bè",
+      "en": "friends"
+     }
+    },
+    {
+     "surface": "voir",
+     "gloss": {
+      "vi": "xem, nhìn",
+      "en": "to see"
+     }
+    },
+    {
+     "surface": "visite",
+     "gloss": {
+      "vi": "thăm, chuyến thăm",
+      "en": "visit"
+     }
+    },
+    {
+     "surface": "possible",
+     "gloss": {
+      "vi": "có thể được",
+      "en": "possible"
+     }
+    },
+    {
+     "surface": "premier",
+     "gloss": {
+      "vi": "đầu tiên",
+      "en": "first"
+     }
+    },
+    {
+     "surface": "menthe",
+     "gloss": {
+      "vi": "bạc hà",
+      "en": "mint"
+     }
+    }
+   ],
+   "sourceRef": "original-project",
+   "authoringSpec": {
+    "informationUnits": 5,
+    "inferenceDemand": "locate"
+   },
+   "use": "exam"
   }
  ]
 }

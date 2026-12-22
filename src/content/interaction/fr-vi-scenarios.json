@@ -19,7 +19,13 @@
     "fr.scenario.a1cap_voisin",
     "fr.scenario.a1cap_telephone",
     "fr.scenario.a1cap_julie",
-    "fr.scenario.a1cap_invitation"
+    "fr.scenario.a1cap_invitation",
+    "fr.scenario.delf_a_entretien",
+    "fr.scenario.delf_b_entretien",
+    "fr.scenario.delf_a_echange",
+    "fr.scenario.delf_b_echange",
+    "fr.scenario.delf_a_cafe",
+    "fr.scenario.delf_b_gare"
   ],
   "byId": {
     "fr.scenario.salut_ca_va": {
@@ -3710,6 +3716,2892 @@
           "outcome": "goal_met",
           "text": "Parfait ! À demain !",
           "clipId": "fr.clip.ix_a1cap_invitation_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true
+    },
+    "fr.scenario.delf_a_entretien": {
+      "id": "fr.scenario.delf_a_entretien",
+      "title": "Phần 1 — Phỏng vấn (entretien dirigé)",
+      "goal": "Giám khảo hỏi bạn bốn câu về bản thân. Hãy trả lời về chính bạn, bằng câu ngắn.",
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Ce n'est pas grave. On s'arrête là. Merci !",
+          "clipId": "fr.clip.ix_delf_miss_exam"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Bonjour ! Asseyez-vous. Comment vous appelez-vous ?",
+          "clipId": "fr.clip.ix_delf_a_entretien_0",
+          "rephraseText": "Quel est votre nom, s'il vous plaît ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_entretien_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": "Hãy nói tên bạn.",
+          "expected": [
+            {
+              "intent": "give_name",
+              "acceptedVariants": [
+                "Je m'appelle Mai.",
+                "Bonjour, je m'appelle Mai Nguyen.",
+                "Je suis Mai.",
+                "Moi, c'est Mai.",
+                "Mon nom est Nguyen.",
+                "Mon prénom est Mai."
+              ],
+              "requiredConcepts": [
+                [
+                  "je m'appelle",
+                  "moi c'est",
+                  "mon nom est",
+                  "mon nom c'est",
+                  "mon prénom est",
+                  "mon prénom c'est",
+                  "je me nomme",
+                  "je suis"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Quel est votre nom, s'il vous plaît ?",
+          "clipId": "fr.clip.ix_delf_a_entretien_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": "Hãy nói tên bạn.",
+          "expected": [
+            {
+              "intent": "give_name",
+              "acceptedVariants": [
+                "Je m'appelle Mai.",
+                "Bonjour, je m'appelle Mai Nguyen.",
+                "Je suis Mai.",
+                "Moi, c'est Mai.",
+                "Mon nom est Nguyen.",
+                "Mon prénom est Mai."
+              ],
+              "requiredConcepts": [
+                [
+                  "je m'appelle",
+                  "moi c'est",
+                  "mon nom est",
+                  "mon nom c'est",
+                  "mon prénom est",
+                  "mon prénom c'est",
+                  "je me nomme",
+                  "je suis"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Et quelle est votre nationalité ?",
+          "clipId": "fr.clip.ix_delf_a_entretien_1",
+          "rephraseText": "Vous venez de quel pays ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_entretien_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": "Hãy nói quốc tịch của bạn, hoặc nước bạn đến từ đó.",
+          "expected": [
+            {
+              "intent": "give_nationality",
+              "acceptedVariants": [
+                "Je suis vietnamienne.",
+                "Je suis vietnamien.",
+                "Je viens du Vietnam.",
+                "Ma nationalité est vietnamienne.",
+                "Je suis de nationalité vietnamienne.",
+                "J'ai la nationalité vietnamienne."
+              ],
+              "requiredConcepts": [
+                [
+                  "vietnamien",
+                  "vietnamienne",
+                  "français",
+                  "française",
+                  "anglais",
+                  "anglaise",
+                  "américain",
+                  "américaine",
+                  "canadien",
+                  "canadienne",
+                  "australien",
+                  "australienne",
+                  "chinois",
+                  "chinoise",
+                  "japonais",
+                  "japonaise",
+                  "coréen",
+                  "coréenne",
+                  "thaïlandais",
+                  "thaïlandaise",
+                  "allemand",
+                  "allemande",
+                  "espagnol",
+                  "espagnole",
+                  "italien",
+                  "italienne",
+                  "portugais",
+                  "portugaise",
+                  "indien",
+                  "indienne",
+                  "irlandais",
+                  "irlandaise",
+                  "écossais",
+                  "écossaise",
+                  "britannique",
+                  "britanniques",
+                  "brésilien",
+                  "brésilienne",
+                  "mexicain",
+                  "mexicaine",
+                  "russe",
+                  "russes",
+                  "belge",
+                  "belges",
+                  "suisse",
+                  "suisses",
+                  "néerlandais",
+                  "néerlandaise",
+                  "polonais",
+                  "polonaise",
+                  "philippin",
+                  "philippine",
+                  "indonésien",
+                  "indonésienne",
+                  "singapourien",
+                  "singapourienne",
+                  "marocain",
+                  "marocaine",
+                  "algérien",
+                  "algérienne",
+                  "je viens du",
+                  "je viens de",
+                  "je viens des",
+                  "je viens d'",
+                  "du vietnam",
+                  "au vietnam",
+                  "né en",
+                  "née en",
+                  "né au",
+                  "née au"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Vous venez de quel pays ?",
+          "clipId": "fr.clip.ix_delf_a_entretien_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": "Hãy nói quốc tịch của bạn, hoặc nước bạn đến từ đó.",
+          "expected": [
+            {
+              "intent": "give_nationality",
+              "acceptedVariants": [
+                "Je suis vietnamienne.",
+                "Je suis vietnamien.",
+                "Je viens du Vietnam.",
+                "Ma nationalité est vietnamienne.",
+                "Je suis de nationalité vietnamienne.",
+                "J'ai la nationalité vietnamienne."
+              ],
+              "requiredConcepts": [
+                [
+                  "vietnamien",
+                  "vietnamienne",
+                  "français",
+                  "française",
+                  "anglais",
+                  "anglaise",
+                  "américain",
+                  "américaine",
+                  "canadien",
+                  "canadienne",
+                  "australien",
+                  "australienne",
+                  "chinois",
+                  "chinoise",
+                  "japonais",
+                  "japonaise",
+                  "coréen",
+                  "coréenne",
+                  "thaïlandais",
+                  "thaïlandaise",
+                  "allemand",
+                  "allemande",
+                  "espagnol",
+                  "espagnole",
+                  "italien",
+                  "italienne",
+                  "portugais",
+                  "portugaise",
+                  "indien",
+                  "indienne",
+                  "irlandais",
+                  "irlandaise",
+                  "écossais",
+                  "écossaise",
+                  "britannique",
+                  "britanniques",
+                  "brésilien",
+                  "brésilienne",
+                  "mexicain",
+                  "mexicaine",
+                  "russe",
+                  "russes",
+                  "belge",
+                  "belges",
+                  "suisse",
+                  "suisses",
+                  "néerlandais",
+                  "néerlandaise",
+                  "polonais",
+                  "polonaise",
+                  "philippin",
+                  "philippine",
+                  "indonésien",
+                  "indonésienne",
+                  "singapourien",
+                  "singapourienne",
+                  "marocain",
+                  "marocaine",
+                  "algérien",
+                  "algérienne",
+                  "je viens du",
+                  "je viens de",
+                  "je viens des",
+                  "je viens d'",
+                  "du vietnam",
+                  "au vietnam",
+                  "né en",
+                  "née en",
+                  "né au",
+                  "née au"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "Qu'est-ce que vous faites dans la vie ?",
+          "clipId": "fr.clip.ix_delf_a_entretien_2",
+          "rephraseText": "Quel est votre travail ? Vous êtes étudiant ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_entretien_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": "Hãy nói nghề nghiệp hoặc việc học của bạn.",
+          "expected": [
+            {
+              "intent": "give_job",
+              "acceptedVariants": [
+                "Je suis infirmière.",
+                "Je suis étudiant.",
+                "Je suis étudiante.",
+                "Je travaille dans un restaurant.",
+                "Je suis professeur.",
+                "Je ne travaille pas.",
+                "Je suis retraité.",
+                "J'étudie le français."
+              ],
+              "requiredConcepts": [
+                [
+                  "je suis",
+                  "je travaille",
+                  "j'étudie",
+                  "étudiant",
+                  "étudiante",
+                  "je fais des études",
+                  "je cherche",
+                  "ma profession",
+                  "mon métier",
+                  "mon travail",
+                  "je ne travaille pas",
+                  "j'ai un restaurant",
+                  "j'ai un magasin",
+                  "je vends",
+                  "je m'occupe",
+                  "à la maison",
+                  "à la retraite",
+                  "professeur",
+                  "infirmière",
+                  "infirmier",
+                  "ingénieur",
+                  "cuisinier",
+                  "cuisinière",
+                  "serveur",
+                  "serveuse",
+                  "vendeur",
+                  "vendeuse",
+                  "comptable",
+                  "médecin",
+                  "employé",
+                  "employée"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "Quel est votre travail ? Vous êtes étudiant ?",
+          "clipId": "fr.clip.ix_delf_a_entretien_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": "Hãy nói nghề nghiệp hoặc việc học của bạn.",
+          "expected": [
+            {
+              "intent": "give_job",
+              "acceptedVariants": [
+                "Je suis infirmière.",
+                "Je suis étudiant.",
+                "Je suis étudiante.",
+                "Je travaille dans un restaurant.",
+                "Je suis professeur.",
+                "Je ne travaille pas.",
+                "Je suis retraité.",
+                "J'étudie le français."
+              ],
+              "requiredConcepts": [
+                [
+                  "je suis",
+                  "je travaille",
+                  "j'étudie",
+                  "étudiant",
+                  "étudiante",
+                  "je fais des études",
+                  "je cherche",
+                  "ma profession",
+                  "mon métier",
+                  "mon travail",
+                  "je ne travaille pas",
+                  "j'ai un restaurant",
+                  "j'ai un magasin",
+                  "je vends",
+                  "je m'occupe",
+                  "à la maison",
+                  "à la retraite",
+                  "professeur",
+                  "infirmière",
+                  "infirmier",
+                  "ingénieur",
+                  "cuisinier",
+                  "cuisinière",
+                  "serveur",
+                  "serveuse",
+                  "vendeur",
+                  "vendeuse",
+                  "comptable",
+                  "médecin",
+                  "employé",
+                  "employée"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p3": {
+          "kind": "partner",
+          "id": "p3",
+          "text": "Et le week-end, qu'est-ce que vous aimez faire ?",
+          "clipId": "fr.clip.ix_delf_a_entretien_3",
+          "rephraseText": "Que faites-vous le samedi et le dimanche ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_entretien_3_s",
+          "next": "l3"
+        },
+        "l3": {
+          "kind": "learner",
+          "id": "l3",
+          "prompt": "Hãy nói bạn thích làm gì vào cuối tuần.",
+          "expected": [
+            {
+              "intent": "give_leisure",
+              "acceptedVariants": [
+                "J'aime lire et écouter de la musique.",
+                "Le week-end, je vais au parc.",
+                "Je fais du sport.",
+                "J'aime cuisiner.",
+                "Je me promène avec mes enfants.",
+                "Je regarde des films.",
+                "Je dors !"
+              ],
+              "requiredConcepts": [
+                [
+                  "j'aime",
+                  "j'adore",
+                  "je préfère",
+                  "je vais",
+                  "je fais",
+                  "je joue",
+                  "je lis",
+                  "j'écoute",
+                  "je regarde",
+                  "je me promène",
+                  "je cuisine",
+                  "je dors",
+                  "je reste",
+                  "je sors",
+                  "je vois",
+                  "je visite",
+                  "je travaille",
+                  "je nage",
+                  "je mange",
+                  "je voyage",
+                  "je danse",
+                  "je chante",
+                  "je me repose",
+                  "je cours",
+                  "je marche",
+                  "nous allons",
+                  "nous faisons",
+                  "nous regardons",
+                  "nous jouons",
+                  "on va",
+                  "on fait",
+                  "on regarde",
+                  "on joue",
+                  "lire",
+                  "dormir",
+                  "cuisiner",
+                  "voyager",
+                  "danser",
+                  "chanter",
+                  "nager",
+                  "courir",
+                  "marcher",
+                  "me promener",
+                  "voir mes amis",
+                  "faire du",
+                  "faire de la",
+                  "jouer",
+                  "regarder",
+                  "écouter",
+                  "aller au",
+                  "aller à la"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r3",
+          "scored": true
+        },
+        "r3": {
+          "kind": "partner",
+          "id": "r3",
+          "text": "Que faites-vous le samedi et le dimanche ?",
+          "clipId": "fr.clip.ix_delf_a_entretien_3_s",
+          "next": "l3b"
+        },
+        "l3b": {
+          "kind": "learner",
+          "id": "l3b",
+          "prompt": "Hãy nói bạn thích làm gì vào cuối tuần.",
+          "expected": [
+            {
+              "intent": "give_leisure",
+              "acceptedVariants": [
+                "J'aime lire et écouter de la musique.",
+                "Le week-end, je vais au parc.",
+                "Je fais du sport.",
+                "J'aime cuisiner.",
+                "Je me promène avec mes enfants.",
+                "Je regarde des films.",
+                "Je dors !"
+              ],
+              "requiredConcepts": [
+                [
+                  "j'aime",
+                  "j'adore",
+                  "je préfère",
+                  "je vais",
+                  "je fais",
+                  "je joue",
+                  "je lis",
+                  "j'écoute",
+                  "je regarde",
+                  "je me promène",
+                  "je cuisine",
+                  "je dors",
+                  "je reste",
+                  "je sors",
+                  "je vois",
+                  "je visite",
+                  "je travaille",
+                  "je nage",
+                  "je mange",
+                  "je voyage",
+                  "je danse",
+                  "je chante",
+                  "je me repose",
+                  "je cours",
+                  "je marche",
+                  "nous allons",
+                  "nous faisons",
+                  "nous regardons",
+                  "nous jouons",
+                  "on va",
+                  "on fait",
+                  "on regarde",
+                  "on joue",
+                  "lire",
+                  "dormir",
+                  "cuisiner",
+                  "voyager",
+                  "danser",
+                  "chanter",
+                  "nager",
+                  "courir",
+                  "marcher",
+                  "me promener",
+                  "voir mes amis",
+                  "faire du",
+                  "faire de la",
+                  "jouer",
+                  "regarder",
+                  "écouter",
+                  "aller au",
+                  "aller à la"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Très bien, merci. On passe à la partie deux.",
+          "clipId": "fr.clip.ix_delf_a_entretien_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true
+    },
+    "fr.scenario.delf_b_entretien": {
+      "id": "fr.scenario.delf_b_entretien",
+      "title": "Phần 1 — Phỏng vấn (entretien dirigé)",
+      "goal": "Giám khảo hỏi bạn bốn câu về bản thân. Hãy trả lời về chính bạn, bằng câu ngắn.",
+      "taskFamily": "conversation",
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Ce n'est pas grave. On s'arrête là. Merci !",
+          "clipId": "fr.clip.ix_delf_miss_exam"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Bonjour ! On commence. Vous avez quel âge ?",
+          "clipId": "fr.clip.ix_delf_b_entretien_0",
+          "rephraseText": "Quel âge avez-vous ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_entretien_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": "Hãy nói tuổi của bạn.",
+          "expected": [
+            {
+              "intent": "give_age",
+              "acceptedVariants": [
+                "J'ai trente-deux ans.",
+                "J'ai vingt-cinq ans.",
+                "Trente-deux ans.",
+                "J'ai 45 ans.",
+                "J'ai soixante ans."
+              ],
+              "requiredConcepts": [
+                [
+                  "ans"
+                ]
+              ],
+              "refusedConcepts": [
+                "je suis dix",
+                "je suis vingt",
+                "je suis trente",
+                "je suis quarante",
+                "je suis cinquante",
+                "je suis soixante",
+                "je suis quatre-vingt"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Quel âge avez-vous ?",
+          "clipId": "fr.clip.ix_delf_b_entretien_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": "Hãy nói tuổi của bạn.",
+          "expected": [
+            {
+              "intent": "give_age",
+              "acceptedVariants": [
+                "J'ai trente-deux ans.",
+                "J'ai vingt-cinq ans.",
+                "Trente-deux ans.",
+                "J'ai 45 ans.",
+                "J'ai soixante ans."
+              ],
+              "requiredConcepts": [
+                [
+                  "ans"
+                ]
+              ],
+              "refusedConcepts": [
+                "je suis dix",
+                "je suis vingt",
+                "je suis trente",
+                "je suis quarante",
+                "je suis cinquante",
+                "je suis soixante",
+                "je suis quatre-vingt"
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Vous habitez où ?",
+          "clipId": "fr.clip.ix_delf_b_entretien_1",
+          "rephraseText": "Dans quelle ville habitez-vous ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_entretien_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": "Hãy nói bạn sống ở đâu.",
+          "expected": [
+            {
+              "intent": "give_home",
+              "acceptedVariants": [
+                "J'habite à Lyon.",
+                "J'habite à Hanoï, au Vietnam.",
+                "Je vis à Paris.",
+                "J'habite dans un petit village.",
+                "J'habite près de Nantes.",
+                "À Hanoï."
+              ],
+              "requiredConcepts": [
+                [
+                  "j'habite",
+                  "je vis",
+                  "nous habitons",
+                  "nous vivons",
+                  "on habite",
+                  "on vit",
+                  "ma maison est",
+                  "mon appartement est",
+                  "à hanoï",
+                  "à hanoi",
+                  "à paris",
+                  "à lyon",
+                  "à saïgon",
+                  "à marseille",
+                  "à toulouse",
+                  "au vietnam",
+                  "en france",
+                  "à hô chi minh ville",
+                  "à ho chi minh ville",
+                  "à da nang"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Dans quelle ville habitez-vous ?",
+          "clipId": "fr.clip.ix_delf_b_entretien_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": "Hãy nói bạn sống ở đâu.",
+          "expected": [
+            {
+              "intent": "give_home",
+              "acceptedVariants": [
+                "J'habite à Lyon.",
+                "J'habite à Hanoï, au Vietnam.",
+                "Je vis à Paris.",
+                "J'habite dans un petit village.",
+                "J'habite près de Nantes.",
+                "À Hanoï."
+              ],
+              "requiredConcepts": [
+                [
+                  "j'habite",
+                  "je vis",
+                  "nous habitons",
+                  "nous vivons",
+                  "on habite",
+                  "on vit",
+                  "ma maison est",
+                  "mon appartement est",
+                  "à hanoï",
+                  "à hanoi",
+                  "à paris",
+                  "à lyon",
+                  "à saïgon",
+                  "à marseille",
+                  "à toulouse",
+                  "au vietnam",
+                  "en france",
+                  "à hô chi minh ville",
+                  "à ho chi minh ville",
+                  "à da nang"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "Parlez-moi de votre famille.",
+          "clipId": "fr.clip.ix_delf_b_entretien_2",
+          "rephraseText": "Vous avez des enfants, des frères ou des sœurs ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_entretien_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": "Hãy nói một câu về gia đình bạn.",
+          "expected": [
+            {
+              "intent": "give_family",
+              "acceptedVariants": [
+                "J'ai deux enfants.",
+                "J'ai un frère et une sœur.",
+                "Je suis mariée et j'ai un fils.",
+                "Je n'ai pas d'enfants.",
+                "Ma famille est au Vietnam.",
+                "Nous sommes cinq.",
+                "J'habite avec mes parents.",
+                "Je suis célibataire."
+              ],
+              "requiredConcepts": [
+                [
+                  "frère",
+                  "frères",
+                  "sœur",
+                  "sœurs",
+                  "enfant",
+                  "enfants",
+                  "fils",
+                  "fille",
+                  "filles",
+                  "garçon",
+                  "garçons",
+                  "mari",
+                  "femme",
+                  "parents",
+                  "mère",
+                  "père",
+                  "maman",
+                  "papa",
+                  "famille",
+                  "célibataire",
+                  "marié",
+                  "mariée",
+                  "divorcé",
+                  "divorcée",
+                  "nous sommes",
+                  "on est",
+                  "grand-mère",
+                  "grand-père",
+                  "grands-parents",
+                  "petit-fils",
+                  "petite-fille",
+                  "cousin",
+                  "cousine",
+                  "cousins",
+                  "oncle",
+                  "tante",
+                  "bébé",
+                  "copain",
+                  "copine",
+                  "fiancé",
+                  "fiancée",
+                  "seul",
+                  "seule",
+                  "personnes"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "Vous avez des enfants, des frères ou des sœurs ?",
+          "clipId": "fr.clip.ix_delf_b_entretien_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": "Hãy nói một câu về gia đình bạn.",
+          "expected": [
+            {
+              "intent": "give_family",
+              "acceptedVariants": [
+                "J'ai deux enfants.",
+                "J'ai un frère et une sœur.",
+                "Je suis mariée et j'ai un fils.",
+                "Je n'ai pas d'enfants.",
+                "Ma famille est au Vietnam.",
+                "Nous sommes cinq.",
+                "J'habite avec mes parents.",
+                "Je suis célibataire."
+              ],
+              "requiredConcepts": [
+                [
+                  "frère",
+                  "frères",
+                  "sœur",
+                  "sœurs",
+                  "enfant",
+                  "enfants",
+                  "fils",
+                  "fille",
+                  "filles",
+                  "garçon",
+                  "garçons",
+                  "mari",
+                  "femme",
+                  "parents",
+                  "mère",
+                  "père",
+                  "maman",
+                  "papa",
+                  "famille",
+                  "célibataire",
+                  "marié",
+                  "mariée",
+                  "divorcé",
+                  "divorcée",
+                  "nous sommes",
+                  "on est",
+                  "grand-mère",
+                  "grand-père",
+                  "grands-parents",
+                  "petit-fils",
+                  "petite-fille",
+                  "cousin",
+                  "cousine",
+                  "cousins",
+                  "oncle",
+                  "tante",
+                  "bébé",
+                  "copain",
+                  "copine",
+                  "fiancé",
+                  "fiancée",
+                  "seul",
+                  "seule",
+                  "personnes"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p3": {
+          "kind": "partner",
+          "id": "p3",
+          "text": "Quelles langues parlez-vous ?",
+          "clipId": "fr.clip.ix_delf_b_entretien_3",
+          "rephraseText": "Vous parlez vietnamien ? Anglais ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_entretien_3_s",
+          "next": "l3"
+        },
+        "l3": {
+          "kind": "learner",
+          "id": "l3",
+          "prompt": "Hãy nói bạn nói được những thứ tiếng nào.",
+          "expected": [
+            {
+              "intent": "give_languages",
+              "acceptedVariants": [
+                "Je parle vietnamien et un peu français.",
+                "Je parle vietnamien.",
+                "Vietnamien et anglais.",
+                "Je parle anglais et j'apprends le français."
+              ],
+              "requiredConcepts": [
+                [
+                  "vietnamien",
+                  "français",
+                  "anglais",
+                  "chinois",
+                  "japonais",
+                  "coréen",
+                  "espagnol",
+                  "allemand",
+                  "italien",
+                  "russe",
+                  "portugais",
+                  "thaï",
+                  "arabe",
+                  "hindi",
+                  "néerlandais",
+                  "polonais"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r3",
+          "scored": true
+        },
+        "r3": {
+          "kind": "partner",
+          "id": "r3",
+          "text": "Vous parlez vietnamien ? Anglais ?",
+          "clipId": "fr.clip.ix_delf_b_entretien_3_s",
+          "next": "l3b"
+        },
+        "l3b": {
+          "kind": "learner",
+          "id": "l3b",
+          "prompt": "Hãy nói bạn nói được những thứ tiếng nào.",
+          "expected": [
+            {
+              "intent": "give_languages",
+              "acceptedVariants": [
+                "Je parle vietnamien et un peu français.",
+                "Je parle vietnamien.",
+                "Vietnamien et anglais.",
+                "Je parle anglais et j'apprends le français."
+              ],
+              "requiredConcepts": [
+                [
+                  "vietnamien",
+                  "français",
+                  "anglais",
+                  "chinois",
+                  "japonais",
+                  "coréen",
+                  "espagnol",
+                  "allemand",
+                  "italien",
+                  "russe",
+                  "portugais",
+                  "thaï",
+                  "arabe",
+                  "hindi",
+                  "néerlandais",
+                  "polonais"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Très bien, merci. On passe à la partie deux.",
+          "clipId": "fr.clip.ix_delf_b_entretien_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true
+    },
+    "fr.scenario.delf_a_echange": {
+      "id": "fr.scenario.delf_a_echange",
+      "title": "Phần 2 — Trao đổi thông tin (échange d'informations)",
+      "goal": "Bạn muốn biết về giám khảo. Với mỗi thẻ từ, hãy đặt một câu hỏi (dùng vous). Ở đây có bốn thẻ; kỳ thi thật có sáu.",
+      "taskFamily": "information_exchange",
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Ce n'est pas grave. On s'arrête là. Merci !",
+          "clipId": "fr.clip.ix_delf_miss_exam"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Maintenant, vous me posez des questions. Première carte : enfants.",
+          "clipId": "fr.clip.ix_delf_a_echange_0",
+          "rephraseText": "Posez-moi une question avec le mot enfants.",
+          "rephraseClipId": "fr.clip.ix_delf_a_echange_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": "Thẻ từ: « enfants » (con cái). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_children",
+              "acceptedVariants": [
+                "Vous avez des enfants ?",
+                "Est-ce que vous avez des enfants ?",
+                "Avez-vous des enfants ?",
+                "Combien d'enfants avez-vous ?",
+                "Vous avez combien d'enfants ?",
+                "Comment s'appellent vos enfants ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "enfant",
+                  "enfants",
+                  "fils",
+                  "fille",
+                  "filles",
+                  "garçon"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Posez-moi une question avec le mot enfants.",
+          "clipId": "fr.clip.ix_delf_a_echange_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": "Thẻ từ: « enfants » (con cái). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_children",
+              "acceptedVariants": [
+                "Vous avez des enfants ?",
+                "Est-ce que vous avez des enfants ?",
+                "Avez-vous des enfants ?",
+                "Combien d'enfants avez-vous ?",
+                "Vous avez combien d'enfants ?",
+                "Comment s'appellent vos enfants ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "enfant",
+                  "enfants",
+                  "fils",
+                  "fille",
+                  "filles",
+                  "garçon"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "J'ai deux enfants, un garçon et une fille. Deuxième carte : sport.",
+          "clipId": "fr.clip.ix_delf_a_echange_1",
+          "rephraseText": "Et une question avec le mot sport ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_echange_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": "Thẻ từ: « sport » (thể thao). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_sport",
+              "acceptedVariants": [
+                "Vous faites du sport ?",
+                "Est-ce que vous aimez le sport ?",
+                "Quel sport faites-vous ?",
+                "Quel est votre sport préféré ?",
+                "Vous jouez au football ?",
+                "Vous aimez nager ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "sport",
+                  "sports",
+                  "football",
+                  "foot",
+                  "tennis",
+                  "vélo",
+                  "nager",
+                  "natation",
+                  "courir",
+                  "yoga",
+                  "badminton",
+                  "basket",
+                  "volley",
+                  "jouez",
+                  "gym"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Et une question avec le mot sport ?",
+          "clipId": "fr.clip.ix_delf_a_echange_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": "Thẻ từ: « sport » (thể thao). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_sport",
+              "acceptedVariants": [
+                "Vous faites du sport ?",
+                "Est-ce que vous aimez le sport ?",
+                "Quel sport faites-vous ?",
+                "Quel est votre sport préféré ?",
+                "Vous jouez au football ?",
+                "Vous aimez nager ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "sport",
+                  "sports",
+                  "football",
+                  "foot",
+                  "tennis",
+                  "vélo",
+                  "nager",
+                  "natation",
+                  "courir",
+                  "yoga",
+                  "badminton",
+                  "basket",
+                  "volley",
+                  "jouez",
+                  "gym"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "Je fais du vélo le dimanche. Troisième carte : voiture.",
+          "clipId": "fr.clip.ix_delf_a_echange_2",
+          "rephraseText": "Et une question avec le mot voiture ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_echange_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": "Thẻ từ: « voiture » (ô tô). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_car",
+              "acceptedVariants": [
+                "Vous avez une voiture ?",
+                "Est-ce que vous avez une voiture ?",
+                "Avez-vous une voiture ?",
+                "De quelle couleur est votre voiture ?",
+                "Vous venez au travail en voiture ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "voiture",
+                  "voitures",
+                  "conduisez",
+                  "conduire"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "Et une question avec le mot voiture ?",
+          "clipId": "fr.clip.ix_delf_a_echange_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": "Thẻ từ: « voiture » (ô tô). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_car",
+              "acceptedVariants": [
+                "Vous avez une voiture ?",
+                "Est-ce que vous avez une voiture ?",
+                "Avez-vous une voiture ?",
+                "De quelle couleur est votre voiture ?",
+                "Vous venez au travail en voiture ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "voiture",
+                  "voitures",
+                  "conduisez",
+                  "conduire"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p3": {
+          "kind": "partner",
+          "id": "p3",
+          "text": "Je n'ai pas de voiture, je prends le bus. Dernière carte : petit déjeuner.",
+          "clipId": "fr.clip.ix_delf_a_echange_3",
+          "rephraseText": "Et une question avec les mots petit déjeuner ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_echange_3_s",
+          "next": "l3"
+        },
+        "l3": {
+          "kind": "learner",
+          "id": "l3",
+          "prompt": "Thẻ từ: « petit déjeuner » (bữa sáng). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_breakfast",
+              "acceptedVariants": [
+                "Qu'est-ce que vous mangez au petit déjeuner ?",
+                "Vous prenez un petit déjeuner ?",
+                "À quelle heure prenez-vous le petit déjeuner ?",
+                "Que mangez-vous le matin ?",
+                "Vous buvez du café le matin ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "petit déjeuner",
+                  "le matin",
+                  "déjeunez",
+                  "mangez-vous",
+                  "vous mangez",
+                  "vous buvez",
+                  "buvez-vous"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r3",
+          "scored": true
+        },
+        "r3": {
+          "kind": "partner",
+          "id": "r3",
+          "text": "Et une question avec les mots petit déjeuner ?",
+          "clipId": "fr.clip.ix_delf_a_echange_3_s",
+          "next": "l3b"
+        },
+        "l3b": {
+          "kind": "learner",
+          "id": "l3b",
+          "prompt": "Thẻ từ: « petit déjeuner » (bữa sáng). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_breakfast",
+              "acceptedVariants": [
+                "Qu'est-ce que vous mangez au petit déjeuner ?",
+                "Vous prenez un petit déjeuner ?",
+                "À quelle heure prenez-vous le petit déjeuner ?",
+                "Que mangez-vous le matin ?",
+                "Vous buvez du café le matin ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "petit déjeuner",
+                  "le matin",
+                  "déjeunez",
+                  "mangez-vous",
+                  "vous mangez",
+                  "vous buvez",
+                  "buvez-vous"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Le matin, je prends un café et du pain. Merci pour vos questions !",
+          "clipId": "fr.clip.ix_delf_a_echange_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true
+    },
+    "fr.scenario.delf_b_echange": {
+      "id": "fr.scenario.delf_b_echange",
+      "title": "Phần 2 — Trao đổi thông tin (échange d'informations)",
+      "goal": "Bạn muốn biết về giám khảo. Với mỗi thẻ từ, hãy đặt một câu hỏi (dùng vous). Ở đây có bốn thẻ; kỳ thi thật có sáu.",
+      "taskFamily": "information_exchange",
+      "objectiveRefs": [
+        "fr.obj.interaction.everyday_conversation"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Ce n'est pas grave. On s'arrête là. Merci !",
+          "clipId": "fr.clip.ix_delf_miss_exam"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Maintenant, vous me posez des questions. Première carte : musique.",
+          "clipId": "fr.clip.ix_delf_b_echange_0",
+          "rephraseText": "Posez-moi une question avec le mot musique.",
+          "rephraseClipId": "fr.clip.ix_delf_b_echange_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": "Thẻ từ: « musique » (âm nhạc). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_music",
+              "acceptedVariants": [
+                "Vous aimez la musique ?",
+                "Est-ce que vous écoutez de la musique ?",
+                "Quelle musique aimez-vous ?",
+                "Quelle est votre musique préférée ?",
+                "Vous jouez de la guitare ?",
+                "Vous aimez chanter ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "musique",
+                  "musiques",
+                  "chanson",
+                  "chansons",
+                  "chanteur",
+                  "chanteuse",
+                  "chanter",
+                  "chantez",
+                  "guitare",
+                  "piano",
+                  "concert",
+                  "concerts"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Posez-moi une question avec le mot musique.",
+          "clipId": "fr.clip.ix_delf_b_echange_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": "Thẻ từ: « musique » (âm nhạc). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_music",
+              "acceptedVariants": [
+                "Vous aimez la musique ?",
+                "Est-ce que vous écoutez de la musique ?",
+                "Quelle musique aimez-vous ?",
+                "Quelle est votre musique préférée ?",
+                "Vous jouez de la guitare ?",
+                "Vous aimez chanter ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "musique",
+                  "musiques",
+                  "chanson",
+                  "chansons",
+                  "chanteur",
+                  "chanteuse",
+                  "chanter",
+                  "chantez",
+                  "guitare",
+                  "piano",
+                  "concert",
+                  "concerts"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "J'écoute de la musique tous les soirs. Deuxième carte : animal.",
+          "clipId": "fr.clip.ix_delf_b_echange_1",
+          "rephraseText": "Et une question avec le mot animal ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_echange_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": "Thẻ từ: « animal » (con vật). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_pet",
+              "acceptedVariants": [
+                "Vous avez un animal ?",
+                "Est-ce que vous avez un chat ?",
+                "Vous aimez les animaux ?",
+                "Quel est votre animal préféré ?",
+                "Avez-vous un chien ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "animal",
+                  "animaux",
+                  "chat",
+                  "chats",
+                  "chien",
+                  "chiens",
+                  "oiseau",
+                  "poisson",
+                  "lapin"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Et une question avec le mot animal ?",
+          "clipId": "fr.clip.ix_delf_b_echange_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": "Thẻ từ: « animal » (con vật). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_pet",
+              "acceptedVariants": [
+                "Vous avez un animal ?",
+                "Est-ce que vous avez un chat ?",
+                "Vous aimez les animaux ?",
+                "Quel est votre animal préféré ?",
+                "Avez-vous un chien ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "animal",
+                  "animaux",
+                  "chat",
+                  "chats",
+                  "chien",
+                  "chiens",
+                  "oiseau",
+                  "poisson",
+                  "lapin"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "J'ai un vieux chat, il s'appelle Félix. Troisième carte : restaurant.",
+          "clipId": "fr.clip.ix_delf_b_echange_2",
+          "rephraseText": "Et une question avec le mot restaurant ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_echange_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": "Thẻ từ: « restaurant » (nhà hàng). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_restaurant",
+              "acceptedVariants": [
+                "Vous allez souvent au restaurant ?",
+                "Quel est votre restaurant préféré ?",
+                "Est-ce que vous aimez les restaurants vietnamiens ?",
+                "Vous aimez manger au restaurant ?",
+                "Quel plat aimez-vous ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "restaurant",
+                  "restaurants",
+                  "resto",
+                  "plat",
+                  "plats",
+                  "cuisine",
+                  "manger",
+                  "mangez"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "Et une question avec le mot restaurant ?",
+          "clipId": "fr.clip.ix_delf_b_echange_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": "Thẻ từ: « restaurant » (nhà hàng). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_restaurant",
+              "acceptedVariants": [
+                "Vous allez souvent au restaurant ?",
+                "Quel est votre restaurant préféré ?",
+                "Est-ce que vous aimez les restaurants vietnamiens ?",
+                "Vous aimez manger au restaurant ?",
+                "Quel plat aimez-vous ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "restaurant",
+                  "restaurants",
+                  "resto",
+                  "plat",
+                  "plats",
+                  "cuisine",
+                  "manger",
+                  "mangez"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p3": {
+          "kind": "partner",
+          "id": "p3",
+          "text": "Je vais au restaurant le samedi avec mon mari. Dernière carte : vacances.",
+          "clipId": "fr.clip.ix_delf_b_echange_3",
+          "rephraseText": "Et une question avec le mot vacances ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_echange_3_s",
+          "next": "l3"
+        },
+        "l3": {
+          "kind": "learner",
+          "id": "l3",
+          "prompt": "Thẻ từ: « vacances » (kỳ nghỉ). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_holidays",
+              "acceptedVariants": [
+                "Où allez-vous en vacances ?",
+                "Vous partez en vacances cet été ?",
+                "Quand est-ce que vous partez en vacances ?",
+                "Vous aimez les vacances à la mer ?",
+                "Avec qui partez-vous en vacances ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "vacances",
+                  "voyage",
+                  "voyages",
+                  "voyager",
+                  "voyagez"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r3",
+          "scored": true
+        },
+        "r3": {
+          "kind": "partner",
+          "id": "r3",
+          "text": "Et une question avec le mot vacances ?",
+          "clipId": "fr.clip.ix_delf_b_echange_3_s",
+          "next": "l3b"
+        },
+        "l3b": {
+          "kind": "learner",
+          "id": "l3b",
+          "prompt": "Thẻ từ: « vacances » (kỳ nghỉ). Hãy hỏi giám khảo một câu về chủ đề này.",
+          "expected": [
+            {
+              "intent": "ask_holidays",
+              "acceptedVariants": [
+                "Où allez-vous en vacances ?",
+                "Vous partez en vacances cet été ?",
+                "Quand est-ce que vous partez en vacances ?",
+                "Vous aimez les vacances à la mer ?",
+                "Avec qui partez-vous en vacances ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "vacances",
+                  "voyage",
+                  "voyages",
+                  "voyager",
+                  "voyagez"
+                ],
+                [
+                  "vous",
+                  "votre",
+                  "vos",
+                  "quel",
+                  "quelle",
+                  "quels",
+                  "quelles",
+                  "est-ce que",
+                  "qu'est-ce que",
+                  "tu",
+                  "ton",
+                  "ta",
+                  "tes",
+                  "combien",
+                  "où",
+                  "comment",
+                  "quand",
+                  "à quelle heure",
+                  "qui"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "En août, je vais à la mer. Merci pour vos questions !",
+          "clipId": "fr.clip.ix_delf_b_echange_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true
+    },
+    "fr.scenario.delf_a_cafe": {
+      "id": "fr.scenario.delf_a_cafe",
+      "title": "Phần 3 — Đóng vai: ở quán cà phê (dialogue simulé)",
+      "goal": "Bạn ở quán cà phê. Hãy gọi một cà phê và một bánh sandwich, ăn tại quán, hỏi giá và trả tiền. Nhớ nói lịch sự (bonjour, s'il vous plaît, merci).",
+      "taskFamily": "transaction",
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Désolé, je ne comprends pas. Bonne journée !",
+          "clipId": "fr.clip.ix_delf_a_cafe_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Bonjour ! Qu'est-ce que vous prenez ?",
+          "clipId": "fr.clip.ix_delf_a_cafe_0",
+          "rephraseText": "Vous désirez ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_cafe_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": "☕🥪 Hãy chào và gọi một cà phê và một bánh sandwich.",
+          "expected": [
+            {
+              "intent": "order",
+              "acceptedVariants": [
+                "Bonjour, un café et un sandwich, s'il vous plaît.",
+                "Je voudrais un café et un sandwich, s'il vous plaît.",
+                "Je vais prendre un sandwich et un café.",
+                "Un sandwich au fromage et un café."
+              ],
+              "requiredConcepts": [
+                [
+                  "café",
+                  "cafés",
+                  "expresso",
+                  "espresso"
+                ],
+                [
+                  "sandwich",
+                  "sandwichs",
+                  "sandwiches"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Vous désirez ?",
+          "clipId": "fr.clip.ix_delf_a_cafe_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": "☕🥪 Hãy chào và gọi một cà phê và một bánh sandwich.",
+          "expected": [
+            {
+              "intent": "order",
+              "acceptedVariants": [
+                "Bonjour, un café et un sandwich, s'il vous plaît.",
+                "Je voudrais un café et un sandwich, s'il vous plaît.",
+                "Je vais prendre un sandwich et un café.",
+                "Un sandwich au fromage et un café."
+              ],
+              "requiredConcepts": [
+                [
+                  "café",
+                  "cafés",
+                  "expresso",
+                  "espresso"
+                ],
+                [
+                  "sandwich",
+                  "sandwichs",
+                  "sandwiches"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Très bien. C'est sur place ou à emporter ?",
+          "clipId": "fr.clip.ix_delf_a_cafe_1",
+          "rephraseText": "Vous mangez ici ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_cafe_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": "🪑 Hãy nói bạn ăn tại quán.",
+          "expected": [
+            {
+              "intent": "eat_in",
+              "acceptedVariants": [
+                "Sur place, s'il vous plaît.",
+                "C'est sur place.",
+                "Je mange ici.",
+                "Ici, merci.",
+                "Oui, ici."
+              ],
+              "requiredConcepts": [
+                [
+                  "sur place",
+                  "ici",
+                  "à table",
+                  "je reste"
+                ]
+              ],
+              "refusedConcepts": [
+                "à emporter"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Vous mangez ici ?",
+          "clipId": "fr.clip.ix_delf_a_cafe_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": "🪑 Hãy nói bạn ăn tại quán.",
+          "expected": [
+            {
+              "intent": "eat_in",
+              "acceptedVariants": [
+                "Sur place, s'il vous plaît.",
+                "C'est sur place.",
+                "Je mange ici.",
+                "Ici, merci.",
+                "Oui, ici."
+              ],
+              "requiredConcepts": [
+                [
+                  "sur place",
+                  "ici",
+                  "à table",
+                  "je reste"
+                ]
+              ],
+              "refusedConcepts": [
+                "à emporter"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "Voilà votre café et votre sandwich. Et avec ça ?",
+          "clipId": "fr.clip.ix_delf_a_cafe_2",
+          "rephraseText": "Vous voulez autre chose ?",
+          "rephraseClipId": "fr.clip.ix_delf_a_cafe_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": "💶 Hãy nói thế là đủ, và hỏi giá tiền.",
+          "expected": [
+            {
+              "intent": "ask_price",
+              "acceptedVariants": [
+                "C'est tout, merci. Ça fait combien ?",
+                "Non merci. C'est combien ?",
+                "Combien ça coûte ?",
+                "Je vous dois combien ?",
+                "L'addition, s'il vous plaît."
+              ],
+              "requiredConcepts": [
+                [
+                  "combien",
+                  "l'addition",
+                  "quel est le prix",
+                  "quel prix",
+                  "le prix",
+                  "je vous dois"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "Vous voulez autre chose ?",
+          "clipId": "fr.clip.ix_delf_a_cafe_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": "💶 Hãy nói thế là đủ, và hỏi giá tiền.",
+          "expected": [
+            {
+              "intent": "ask_price",
+              "acceptedVariants": [
+                "C'est tout, merci. Ça fait combien ?",
+                "Non merci. C'est combien ?",
+                "Combien ça coûte ?",
+                "Je vous dois combien ?",
+                "L'addition, s'il vous plaît."
+              ],
+              "requiredConcepts": [
+                [
+                  "combien",
+                  "l'addition",
+                  "quel est le prix",
+                  "quel prix",
+                  "le prix",
+                  "je vous dois"
+                ]
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p3": {
+          "kind": "partner",
+          "id": "p3",
+          "text": "Ça fait neuf euros.",
+          "clipId": "fr.clip.ix_delf_a_cafe_3",
+          "rephraseText": "Neuf euros, s'il vous plaît.",
+          "rephraseClipId": "fr.clip.ix_delf_a_cafe_3_s",
+          "next": "l3"
+        },
+        "l3": {
+          "kind": "learner",
+          "id": "l3",
+          "prompt": "💶 Đưa tờ 10 € và nói một câu phù hợp.",
+          "expected": [
+            {
+              "intent": "pay",
+              "acceptedVariants": [
+                "Voilà dix euros.",
+                "Voilà.",
+                "Voici.",
+                "Tenez.",
+                "Tenez, dix euros.",
+                "Dix euros, voilà. Merci."
+              ],
+              "requiredConcepts": [
+                [
+                  "voilà",
+                  "voici",
+                  "tenez",
+                  "dix euros",
+                  "10 euros",
+                  "un billet",
+                  "gardez la monnaie"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r3",
+          "scored": true
+        },
+        "r3": {
+          "kind": "partner",
+          "id": "r3",
+          "text": "Neuf euros, s'il vous plaît.",
+          "clipId": "fr.clip.ix_delf_a_cafe_3_s",
+          "next": "l3b"
+        },
+        "l3b": {
+          "kind": "learner",
+          "id": "l3b",
+          "prompt": "💶 Đưa tờ 10 € và nói một câu phù hợp.",
+          "expected": [
+            {
+              "intent": "pay",
+              "acceptedVariants": [
+                "Voilà dix euros.",
+                "Voilà.",
+                "Voici.",
+                "Tenez.",
+                "Tenez, dix euros.",
+                "Dix euros, voilà. Merci."
+              ],
+              "requiredConcepts": [
+                [
+                  "voilà",
+                  "voici",
+                  "tenez",
+                  "dix euros",
+                  "10 euros",
+                  "un billet",
+                  "gardez la monnaie"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Merci ! Et voilà un euro. Bon appétit !",
+          "clipId": "fr.clip.ix_delf_a_cafe_end"
+        }
+      },
+      "support": {
+        "allowRepeat": true,
+        "allowRephrase": true
+      },
+      "reserved": true
+    },
+    "fr.scenario.delf_b_gare": {
+      "id": "fr.scenario.delf_b_gare",
+      "title": "Phần 3 — Đóng vai: ở quầy vé nhà ga (dialogue simulé)",
+      "goal": "Bạn ở quầy vé. Hãy mua một vé khứ hồi đi Lyon cho ngày mai, chọn buổi sáng, hỏi giá và trả bằng thẻ. Nhớ nói lịch sự (bonjour, s'il vous plaît, merci).",
+      "taskFamily": "transaction",
+      "objectiveRefs": [
+        "fr.obj.interaction.practical_needs"
+      ],
+      "startNodeId": "p0",
+      "nodes": {
+        "t_miss": {
+          "kind": "terminal",
+          "id": "t_miss",
+          "outcome": "goal_not_met",
+          "text": "Désolé, je ne comprends pas. Bonne journée !",
+          "clipId": "fr.clip.ix_delf_b_gare_miss"
+        },
+        "p0": {
+          "kind": "partner",
+          "id": "p0",
+          "text": "Bonjour, je vous écoute.",
+          "clipId": "fr.clip.ix_delf_b_gare_0",
+          "rephraseText": "Vous voulez un billet pour quelle ville ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_gare_0_s",
+          "next": "l0"
+        },
+        "l0": {
+          "kind": "learner",
+          "id": "l0",
+          "prompt": "🎫 Hãy chào và xin mua một vé đi Lyon cho ngày mai.",
+          "expected": [
+            {
+              "intent": "ask_ticket",
+              "acceptedVariants": [
+                "Bonjour, je voudrais un billet pour Lyon, pour demain, s'il vous plaît.",
+                "Un billet pour Lyon demain, s'il vous plaît.",
+                "Demain, je vais à Lyon. Je voudrais un billet.",
+                "Bonjour, je veux aller à Lyon demain."
+              ],
+              "requiredConcepts": [
+                [
+                  "lyon",
+                  "lion"
+                ],
+                [
+                  "demain"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "r0",
+          "scored": true
+        },
+        "r0": {
+          "kind": "partner",
+          "id": "r0",
+          "text": "Vous voulez un billet pour quelle ville ?",
+          "clipId": "fr.clip.ix_delf_b_gare_0_s",
+          "next": "l0b"
+        },
+        "l0b": {
+          "kind": "learner",
+          "id": "l0b",
+          "prompt": "🎫 Hãy chào và xin mua một vé đi Lyon cho ngày mai.",
+          "expected": [
+            {
+              "intent": "ask_ticket",
+              "acceptedVariants": [
+                "Bonjour, je voudrais un billet pour Lyon, pour demain, s'il vous plaît.",
+                "Un billet pour Lyon demain, s'il vous plaît.",
+                "Demain, je vais à Lyon. Je voudrais un billet.",
+                "Bonjour, je veux aller à Lyon demain."
+              ],
+              "requiredConcepts": [
+                [
+                  "lyon",
+                  "lion"
+                ],
+                [
+                  "demain"
+                ]
+              ],
+              "next": "p1"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p1": {
+          "kind": "partner",
+          "id": "p1",
+          "text": "Très bien. Aller simple ou aller-retour ?",
+          "clipId": "fr.clip.ix_delf_b_gare_1",
+          "rephraseText": "Vous rentrez en train aussi ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_gare_1_s",
+          "next": "l1"
+        },
+        "l1": {
+          "kind": "learner",
+          "id": "l1",
+          "prompt": "🔁 Hãy nói bạn muốn vé khứ hồi.",
+          "expected": [
+            {
+              "intent": "return_ticket",
+              "acceptedVariants": [
+                "Aller-retour, s'il vous plaît.",
+                "Un aller-retour.",
+                "Je voudrais un aller et retour.",
+                "Oui, je rentre en train."
+              ],
+              "requiredConcepts": [
+                [
+                  "aller-retour",
+                  "aller et retour",
+                  "retour",
+                  "je rentre",
+                  "je reviens"
+                ]
+              ],
+              "refusedConcepts": [
+                "aller simple"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "r1",
+          "scored": true
+        },
+        "r1": {
+          "kind": "partner",
+          "id": "r1",
+          "text": "Vous rentrez en train aussi ?",
+          "clipId": "fr.clip.ix_delf_b_gare_1_s",
+          "next": "l1b"
+        },
+        "l1b": {
+          "kind": "learner",
+          "id": "l1b",
+          "prompt": "🔁 Hãy nói bạn muốn vé khứ hồi.",
+          "expected": [
+            {
+              "intent": "return_ticket",
+              "acceptedVariants": [
+                "Aller-retour, s'il vous plaît.",
+                "Un aller-retour.",
+                "Je voudrais un aller et retour.",
+                "Oui, je rentre en train."
+              ],
+              "requiredConcepts": [
+                [
+                  "aller-retour",
+                  "aller et retour",
+                  "retour",
+                  "je rentre",
+                  "je reviens"
+                ]
+              ],
+              "refusedConcepts": [
+                "aller simple"
+              ],
+              "next": "p2"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p2": {
+          "kind": "partner",
+          "id": "p2",
+          "text": "Vous partez le matin ou l'après-midi ?",
+          "clipId": "fr.clip.ix_delf_b_gare_2",
+          "rephraseText": "À quelle heure voulez-vous partir ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_gare_2_s",
+          "next": "l2"
+        },
+        "l2": {
+          "kind": "learner",
+          "id": "l2",
+          "prompt": "🌅 Hãy nói bạn muốn đi buổi sáng.",
+          "expected": [
+            {
+              "intent": "choose_time",
+              "acceptedVariants": [
+                "Le matin, s'il vous plaît.",
+                "Je pars le matin.",
+                "Je préfère le matin.",
+                "Je voudrais partir le matin.",
+                "À huit heures du matin."
+              ],
+              "requiredConcepts": [
+                [
+                  "matin"
+                ]
+              ],
+              "refusedConcepts": [
+                "l'après-midi"
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "r2",
+          "scored": true
+        },
+        "r2": {
+          "kind": "partner",
+          "id": "r2",
+          "text": "À quelle heure voulez-vous partir ?",
+          "clipId": "fr.clip.ix_delf_b_gare_2_s",
+          "next": "l2b"
+        },
+        "l2b": {
+          "kind": "learner",
+          "id": "l2b",
+          "prompt": "🌅 Hãy nói bạn muốn đi buổi sáng.",
+          "expected": [
+            {
+              "intent": "choose_time",
+              "acceptedVariants": [
+                "Le matin, s'il vous plaît.",
+                "Je pars le matin.",
+                "Je préfère le matin.",
+                "Je voudrais partir le matin.",
+                "À huit heures du matin."
+              ],
+              "requiredConcepts": [
+                [
+                  "matin"
+                ]
+              ],
+              "refusedConcepts": [
+                "l'après-midi"
+              ],
+              "next": "p3"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p3": {
+          "kind": "partner",
+          "id": "p3",
+          "text": "Il y a un train à huit heures. Ça va ?",
+          "clipId": "fr.clip.ix_delf_b_gare_3",
+          "rephraseText": "Le train est à huit heures. D'accord ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_gare_3_s",
+          "next": "l3"
+        },
+        "l3": {
+          "kind": "learner",
+          "id": "l3",
+          "prompt": "💶 Hãy đồng ý và hỏi giá vé.",
+          "expected": [
+            {
+              "intent": "ask_price",
+              "acceptedVariants": [
+                "Oui, c'est parfait. C'est combien ?",
+                "D'accord. Combien ça coûte ?",
+                "Oui, très bien. Quel est le prix ?",
+                "Ça va. Ça fait combien ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "combien",
+                  "l'addition",
+                  "quel est le prix",
+                  "quel prix",
+                  "le prix",
+                  "je vous dois",
+                  "coûte"
+                ]
+              ],
+              "next": "p4"
+            }
+          ],
+          "noMatchNext": "r3",
+          "scored": true
+        },
+        "r3": {
+          "kind": "partner",
+          "id": "r3",
+          "text": "Le train est à huit heures. D'accord ?",
+          "clipId": "fr.clip.ix_delf_b_gare_3_s",
+          "next": "l3b"
+        },
+        "l3b": {
+          "kind": "learner",
+          "id": "l3b",
+          "prompt": "💶 Hãy đồng ý và hỏi giá vé.",
+          "expected": [
+            {
+              "intent": "ask_price",
+              "acceptedVariants": [
+                "Oui, c'est parfait. C'est combien ?",
+                "D'accord. Combien ça coûte ?",
+                "Oui, très bien. Quel est le prix ?",
+                "Ça va. Ça fait combien ?"
+              ],
+              "requiredConcepts": [
+                [
+                  "combien",
+                  "l'addition",
+                  "quel est le prix",
+                  "quel prix",
+                  "le prix",
+                  "je vous dois",
+                  "coûte"
+                ]
+              ],
+              "next": "p4"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "p4": {
+          "kind": "partner",
+          "id": "p4",
+          "text": "Ça fait soixante-quatre euros.",
+          "clipId": "fr.clip.ix_delf_b_gare_4",
+          "rephraseText": "Soixante-quatre euros. Vous payez comment ?",
+          "rephraseClipId": "fr.clip.ix_delf_b_gare_4_s",
+          "next": "l4"
+        },
+        "l4": {
+          "kind": "learner",
+          "id": "l4",
+          "prompt": "💳 Hãy nói bạn trả bằng thẻ.",
+          "expected": [
+            {
+              "intent": "pay_card",
+              "acceptedVariants": [
+                "Je paie par carte, s'il vous plaît.",
+                "Par carte.",
+                "Voilà ma carte.",
+                "Je peux payer par carte ?",
+                "Avec ma carte, merci."
+              ],
+              "requiredConcepts": [
+                [
+                  "carte",
+                  "carte bancaire",
+                  "carte bleue"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "r4",
+          "scored": true
+        },
+        "r4": {
+          "kind": "partner",
+          "id": "r4",
+          "text": "Soixante-quatre euros. Vous payez comment ?",
+          "clipId": "fr.clip.ix_delf_b_gare_4_s",
+          "next": "l4b"
+        },
+        "l4b": {
+          "kind": "learner",
+          "id": "l4b",
+          "prompt": "💳 Hãy nói bạn trả bằng thẻ.",
+          "expected": [
+            {
+              "intent": "pay_card",
+              "acceptedVariants": [
+                "Je paie par carte, s'il vous plaît.",
+                "Par carte.",
+                "Voilà ma carte.",
+                "Je peux payer par carte ?",
+                "Avec ma carte, merci."
+              ],
+              "requiredConcepts": [
+                [
+                  "carte",
+                  "carte bancaire",
+                  "carte bleue"
+                ]
+              ],
+              "next": "t_ok"
+            }
+          ],
+          "noMatchNext": "t_miss",
+          "scored": false
+        },
+        "t_ok": {
+          "kind": "terminal",
+          "id": "t_ok",
+          "outcome": "goal_met",
+          "text": "Merci, voilà vos billets. Bon voyage !",
+          "clipId": "fr.clip.ix_delf_b_gare_end"
         }
       },
       "support": {
