@@ -1970,3 +1970,11 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      content/reports/ear-source.json
 - compile: new      src/content/ear/ko-ear-assets.ts
 - compile: new      src/content/ear/ko-ear.json
+
+## 2026-12-22 — audio.yml zh generate (ear) run 51080430430
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/attributions.json
+- compile: new      content/reports/zh/audio-quality-ear.json

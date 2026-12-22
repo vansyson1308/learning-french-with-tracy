@@ -824,7 +824,8 @@
       "retrievedAt": "2026-10-22",
       "covers": [
         "assets/audio/zh/",
-        "content/audio/model-cards/zh/kokoro-zm_yunjian.card.txt"
+        "content/audio/model-cards/zh/kokoro-zm_yunjian.card.txt",
+        "assets/audio/zh-ear/"
       ],
       "notes": "Selected by the audio canary ASR audit (mean WER/CER 0.1475 over 24 sampled strings, 0 technical failures). Model weights are never committed.",
       "lineage": [
@@ -1184,6 +1185,167 @@
         "content/reports/ear-source.json"
       ],
       "notes": "P5g. Licence: https://www.openslr.org/40/ and the project's README (github.com/goodatlas/zeroth: audio CC BY 4.0), read 2026-12-22; nothing found that contradicts them. Speakers are numbered by us; no name and no id of the corpus is in the app. The authors of the corpus do not endorse the app."
+    },
+    {
+      "id": "kokoro-voice-zf_xiaobei",
+      "name": "Kokoro-82M voice kokoro-zf_xiaobei",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zf_xiaobei.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "assets/audio/zh-ear/",
+        "content/audio/model-cards/zh/kokoro-zf_xiaobei.card.txt"
+      ],
+      "notes": "P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.",
+      "lineage": [
+        {
+          "model": "Kokoro-82M v1.0",
+          "dataset": "Declared permissive or non-copyrighted audio; CC BY datasets listed on the card (French: SIWIS, CC BY 4.0)",
+          "licence": "Apache-2.0",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data"
+        }
+      ]
+    },
+    {
+      "id": "kokoro-voice-zf_xiaoni",
+      "name": "Kokoro-82M voice kokoro-zf_xiaoni",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zf_xiaoni.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "assets/audio/zh-ear/",
+        "content/audio/model-cards/zh/kokoro-zf_xiaoni.card.txt"
+      ],
+      "notes": "P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.",
+      "lineage": [
+        {
+          "model": "Kokoro-82M v1.0",
+          "dataset": "Declared permissive or non-copyrighted audio; CC BY datasets listed on the card (French: SIWIS, CC BY 4.0)",
+          "licence": "Apache-2.0",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data"
+        }
+      ]
+    },
+    {
+      "id": "kokoro-voice-zm_yunxi",
+      "name": "Kokoro-82M voice kokoro-zm_yunxi",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zm_yunxi.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "assets/audio/zh-ear/",
+        "content/audio/model-cards/zh/kokoro-zm_yunxi.card.txt"
+      ],
+      "notes": "P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.",
+      "lineage": [
+        {
+          "model": "Kokoro-82M v1.0",
+          "dataset": "Declared permissive or non-copyrighted audio; CC BY datasets listed on the card (French: SIWIS, CC BY 4.0)",
+          "licence": "Apache-2.0",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data"
+        }
+      ]
+    },
+    {
+      "id": "kokoro-voice-zf_xiaoxiao",
+      "name": "Kokoro-82M voice kokoro-zf_xiaoxiao",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zf_xiaoxiao.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "assets/audio/zh-ear/",
+        "content/audio/model-cards/zh/kokoro-zf_xiaoxiao.card.txt"
+      ],
+      "notes": "P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.",
+      "lineage": [
+        {
+          "model": "Kokoro-82M v1.0",
+          "dataset": "Declared permissive or non-copyrighted audio; CC BY datasets listed on the card (French: SIWIS, CC BY 4.0)",
+          "licence": "Apache-2.0",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data"
+        }
+      ]
+    },
+    {
+      "id": "kokoro-voice-zm_yunxia",
+      "name": "Kokoro-82M voice kokoro-zm_yunxia",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zm_yunxia.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "assets/audio/zh-ear/",
+        "content/audio/model-cards/zh/kokoro-zm_yunxia.card.txt"
+      ],
+      "notes": "P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.",
+      "lineage": [
+        {
+          "model": "Kokoro-82M v1.0",
+          "dataset": "Declared permissive or non-copyrighted audio; CC BY datasets listed on the card (French: SIWIS, CC BY 4.0)",
+          "licence": "Apache-2.0",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data"
+        }
+      ]
+    },
+    {
+      "id": "kokoro-voice-zf_xiaoyi",
+      "name": "Kokoro-82M voice kokoro-zf_xiaoyi",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zf_xiaoyi.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "assets/audio/zh-ear/",
+        "content/audio/model-cards/zh/kokoro-zf_xiaoyi.card.txt"
+      ],
+      "notes": "P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.",
+      "lineage": [
+        {
+          "model": "Kokoro-82M v1.0",
+          "dataset": "Declared permissive or non-copyrighted audio; CC BY datasets listed on the card (French: SIWIS, CC BY 4.0)",
+          "licence": "Apache-2.0",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data"
+        }
+      ]
+    },
+    {
+      "id": "kokoro-voice-zm_yunyang",
+      "name": "Kokoro-82M voice kokoro-zm_yunyang",
+      "kind": "neural TTS voice used at pipeline time to synthesize bundled course audio",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "attribution": "Course audio for the ear lab (zh) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/zm_yunyang.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.",
+      "retrievedAt": "2026-12-22",
+      "covers": [
+        "assets/audio/zh-ear/",
+        "content/audio/model-cards/zh/kokoro-zm_yunyang.card.txt"
+      ],
+      "notes": "P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.",
+      "lineage": [
+        {
+          "model": "Kokoro-82M v1.0",
+          "dataset": "Declared permissive or non-copyrighted audio; CC BY datasets listed on the card (French: SIWIS, CC BY 4.0)",
+          "licence": "Apache-2.0",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "quote": "Kokoro was trained exclusively on permissive/non-copyrighted audio data"
+        }
+      ]
     }
   ]
 }
