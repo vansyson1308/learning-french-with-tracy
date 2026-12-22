@@ -5,7 +5,8 @@ them and mirrors their payloads. Writes checkpoints/OUTPUT.jsonl and placement/O
 both (rule 11).
 
 TOPIK I alignment (content/ko/exam/FORMAT-SOURCES.md, regulation 제204호 read 2026-11-05): checkpoint 3 and the
-capstone's listening and reading items are the kinds TOPIK I tests (듣기, 읽기), 4-option choices. The result is an
+capstone's listening and reading items prepare for the two skills TOPIK I tests (듣기, 읽기); the item kinds and the four
+options are the course's own. The result is an
 estimate of readiness on the course's items, never a TOPIK level ("mức sẵn sàng ước tính").
 
 Every Korean string goes through ko_layers.check (lexicon words, allomorphs, number systems, no 반말 in a key); every
@@ -95,7 +96,7 @@ def conj(sent, vi, verb, cell):
     check_vi(sent, vi)
     alts = [ans.replace(" ", "")] if " " in ans else []
     if cell == "hon:pre":
-        alts += [aeo(verb) + " 주세요", aeo(verb) + "주세요", _eu(verb, "십시오")]
+        alts += [aeo(verb) + " 주세요", aeo(verb) + "주세요", _eu(verb, "십시오"), aeo(verb) + " 주십시오", aeo(verb) + "주십시오"]
     return {"type": "conjugationCloze", "sentence": sent, "translation": vi, "verb": verb, "cell": cell, "answer": ans, "alternatives": alts}
 
 
@@ -211,7 +212,7 @@ s1 = items("s1", [
  ("greet_sorry", (sel("Bạn làm rơi đồ của tổ trưởng. Bạn nói gì?", "죄송합니다", ["감사합니다", "안녕하세요", "축하합니다"], N2T), G)),
  ("greet_thanks", (sel("감사합니다", "cảm ơn", ["xin lỗi", "xin chào", "không sao"], T2N), G)),
  ("word_water", (sel("물", "nước", ["sữa", "trà", "cơm"], T2N), EV)),
- ("word_bread", (sel("bánh mì", "빵", ["밥", "고기", "우유"], N2T), EV)),
+ ("word_bread", (sel("bánh mì", "빵", ["과일", "고기", "우유"], N2T), EV)),
  ("word_mother", (sel("어머니", "mẹ", ["bố", "chị gái", "em"], T2N), EV)),
  ("word_family", (sel("gia đình", "가족", ["가방", "가게", "가수"], N2T), EV)),
  ("read_father", (sel("우리 아버지는 커피를 마셔요.", "Bố tôi uống cà phê.", ["Mẹ tôi uống cà phê.", "Bố tôi uống trà.", "Bố tôi ăn bánh mì."], T2N), RD)),
@@ -221,7 +222,7 @@ s1 = items("s1", [
  ("num_price", (sel("오천 원이에요.", "Năm nghìn won.", ["Năm trăm won.", "Năm mươi nghìn won.", "Năm mươi won."], T2N), NU)),
  ("num_ten_thousand", (sel("Mười nghìn won.", "만 원이에요.", ["천 원이에요.", "십 원이에요.", "백 원이에요."], N2T), NU)),
  ("num_three", (listen("삼", ["사", "산", "십"]), NU)),
- ("num_cheap", (sel("이거 싸요.", "Cái này rẻ.", ["Cái này đắt.", "Cái này ngon.", "Cái này bao nhiêu?"], T2N), NU)),
+ ("num_eight_thousand", (sel("이거 팔천 원이에요.", "Cái này giá tám nghìn won.", ["Cái này giá tám trăm won.", "Cái này giá tám mươi nghìn won.", "Cái này giá bảy nghìn won."], T2N), NU)),
 ])
 
 # ---------------------------------------------------------------- Section 2 (units a-e)
@@ -244,23 +245,31 @@ s2 = items("s2", [
  ("exist_bed", (sel("Trong phòng có giường.", "방에 침대가 있어요.", ["방에서 침대가 있어요.", "방에 침대를 있어요.", "방에 침대가 없어요."], N2T), EX)),
  ("exist_cat", (fill("집에 고양이가 ___.", "없어요", ["아니에요", "이에요", "있어요"], "Nhà tôi không có mèo."), EX)),
  ("exist_book", (sel("가방에 책이 있어요.", "Trong túi có sách.", ["Trong túi không có sách.", "Trên bàn có sách.", "Đây là cái túi sách."], T2N), EX)),
- ("hangul_ga", (sel("Chữ nào đọc là \"ga\"?", "가", ["카", "까", "거"], N2T), SH)),
- ("hangul_tense", (listen("딸", ["달", "탈", "땀"]), SH)),
- ("hangul_cha", (sel("Chữ nào đọc là \"cha\"?", "차", ["자", "짜", "타"], N2T), SH)),
+ # The prompt names the spelling: read as Vietnamese, "cha" is the sound of 짜 / 자.
+ ("hangul_ga", (sel("Chữ nào có cách viết La-tinh (RR) là \"ga\"?", "가", ["카", "까", "거"], N2T), SH)),
+ ("hangul_cha", (sel("Chữ nào có cách viết La-tinh (RR) là \"cha\"?", "차", ["자", "짜", "타"], N2T), SH)),
+ ("hangul_tense", (listen("딸", ["달", "탈", "팔"]), SH)),
  ("hangul_korea", (sel("Từ \"Hàn Quốc\" viết bằng Hangul là:", "한국", ["한극", "환국", "한곡"], N2T), SH)),
  ("type_flower", (typ("Gõ bằng tiếng Hàn: hoa", "꽃"), HI)),
- ("type_study", (typ("Tôi học tiếng Hàn.", "한국어를 공부해요.", "한국어를 배워요.", "저는 한국어를 공부해요.", "한국어 공부해요.", "한국어를 공부합니다."), HI)),
+ ("type_study", (typ("Tôi học tiếng Hàn.", "한국어를 공부해요.", "한국어를 배워요.", "저는 한국어를 공부해요.", "한국어 공부해요.", "한국어를 공부합니다.",
+                     "한국말을 공부해요.", "한국말을 배워요.", "한국어를 공부하고 있어요.", "한국어를 배우고 있어요.", "한국말을 공부하고 있어요.", "한국말을 배우고 있어요."), HI)),
  ("type_water", (typ("Gõ bằng tiếng Hàn: nước", "물"), HI)),
  ("type_student", (typ("Tôi là học sinh.", "저는 학생이에요.", "학생이에요."), HI)),
  ("q_who", (fill("그 사람은 ___예요?", "누구", ["무엇", "얼마", "언제"], "Người đó là ai?"), QW)),
  ("q_where", (sel("Nhà vệ sinh ở đâu?", "화장실이 어디예요?", ["화장실이 누구예요?", "화장실이 얼마예요?", "화장실이 언제예요?"], N2T), QW)),
  ("q_price", (fill("이거 ___예요?", "얼마", ["누구", "어디", "언제"], "Cái này bao nhiêu tiền?"), QW)),
  ("q_name", (sel("Bạn tên là gì?", "이름이 뭐예요?", ["이름이 어디예요?", "이름이 누구예요?", "이름이 얼마예요?"], N2T), QW)),
- # 해요체 / 합쇼체: which register a situation asks for (unit a; essential, §64)
- ("pol_meeting", (sel("Trong buổi họp, bạn tự giới thiệu với giám đốc. Câu nào trang trọng nhất?", "저는 남입니다.", ["저는 남이에요?", "남이에요?", "저는 남입니까?"], N2T), PL)),
- ("pol_daily", (sel("Giờ nghỉ, một đồng nghiệp lớn tuổi hỏi bạn uống gì. Bạn trả lời lịch sự: \"Tôi uống cà phê.\"", "커피를 마셔요.", ["커피를 마십니까?", "커피를 마셔.", "커피를 마시십시오."], N2T), PL)),
- ("pol_sorry", (sel("Bạn xin lỗi giám đốc. Câu nào trang trọng nhất?", "죄송합니다.", ["미안해요.", "괜찮아요.", "감사합니다."], N2T), PL)),
- ("pol_bank", (sel("Nhân viên ngân hàng chào khách một cách trang trọng. Câu nào đúng?", "안녕하십니까?", ["안녕히 계세요.", "안녕하세요?", "잘 먹겠습니다."], N2T), PL)),
+ # 해요체 / 합쇼체: which register a situation asks for (unit a; essential, §64). Each form has one 합쇼체 and one 해요체
+ # item; an item that asks for the most formal sentence offers the same statement in the other styles.
+ ("pol_meeting", (sel("Trong buổi họp, bạn tự giới thiệu với giám đốc. Câu nào trang trọng nhất?", "저는 남입니다.", ["저는 남이에요.", "나는 남이야.", "저는 남이 아니에요."], N2T), PL)),
+ ("pol_bank", (sel("Nhân viên ngân hàng chào khách. Câu nào trang trọng nhất?", "안녕하십니까?", ["안녕히 계세요.", "안녕하세요?", "잘 먹겠습니다."], N2T), PL)),
+ ("pol_daily", (sel("Một đồng nghiệp lớn tuổi hỏi buổi sáng bạn hay uống gì. Bạn trả lời lịch sự: \"Tôi uống cà phê.\"", "커피를 마셔요.", ["커피를 마십니까?", "커피를 마셔.", "커피를 마시십시오."], N2T), PL)),
+ ("pol_job", (sel("Chủ nhà hỏi bạn làm việc ở đâu. Bạn trả lời lịch sự: \"Tôi làm việc ở nhà máy.\"", "공장에서 일해요.", ["공장에서 일해.", "공장에서 일하세요.", "공장에서 일합니까?"], N2T), PL)),
+ # The two number systems (unit d): each form has a clock time (native hour, Sino minutes) and a native number with a counter.
+ ("num_time_ten_past", (sel("Bây giờ là 3 giờ 10 phút.", "지금 세 시 십 분이에요.", ["지금 삼 시 십 분이에요.", "지금 세 시 열 분이에요.", "지금 삼 시 열 분이에요."], N2T), NU)),
+ ("num_time_twenty_past", (sel("Bây giờ là 8 giờ 20 phút.", "지금 여덟 시 이십 분이에요.", ["지금 팔 시 이십 분이에요.", "지금 여덟 시 스무 분이에요.", "지금 팔 시 스무 분이에요."], N2T), NU)),
+ ("num_age", (fill("저는 ___ 살이에요.", "스무", ["이십", "스물", "두"], "Tôi hai mươi tuổi."), NU)),
+ ("num_people", (fill("방에 사람이 ___ 명 있어요.", "세", ["삼", "셋", "네"], "Trong phòng có ba người."), NU)),
 ])
 
 # ---------------------------------------------------------------- Section 3 (units f-j): TOPIK I-aligned listening and reading
@@ -271,7 +280,7 @@ s3 = items("s3", [
  ("dict_station", (dict_("cp3_dict_station"), LF)),
  ("word_bus", (lc("cp3_word_bus", "Bạn nghe thấy gì?", "xe buýt", ["tàu điện", "xe đạp", "máy bay"]), LF)),
  ("word_milk", (lc("cp3_word_milk", "Bạn nghe thấy gì?", "sữa", ["nước", "trà", "cà phê"]), LF)),
- ("dict_helmet", (dict_("cp3_dict_door"), LA)),
+ ("ann_helmet", (lc("cp3_dict_door", "Bạn phải làm gì?", "đội mũ bảo hộ", ["đeo găng tay", "tắt máy", "rửa tay"]), LA)),
  ("ann_train", (lc("cp3_train", "Tàu đi Busan xuất phát lúc mấy giờ?", "6 giờ", ["7 giờ", "16 giờ", "6 giờ rưỡi"]), LA)),
  ("ann_bus", (lc("cp3_bus_late", "Xe buýt đến muộn bao lâu?", "15 phút", ["5 phút", "50 phút", "10 phút"]), LA)),
  ("ann_mart", (lc("cp3_mart", "Siêu thị đóng cửa lúc mấy giờ?", "10 giờ tối", ["10 giờ sáng", "9 giờ tối", "11 giờ tối"]), LA)),
@@ -285,16 +294,18 @@ s3 = items("s3", [
  ("dlg_movie", (lc("cp3_dlg_movie", "Người thứ hai rủ làm gì?", "cùng xem phim", ["cùng ăn tối", "cùng đi làm", "cùng đi mua sắm"]), LD)),
  ("dlg_doctor", (lc("cp3_dlg_doctor", "Người thứ hai bị làm sao?", "đau đầu", ["đau bụng", "đau họng", "bị ho"]), LD)),
  ("msg_time", (rc("cp3_msg_lan", "Tàu của Lan đến lúc mấy giờ?", "5 giờ", ["2 giờ", "4 giờ", "15 giờ"]), RM)),
- ("msg_bags", (rc("cp3_msg_lan", "Lan có mấy cái túi?", "hai cái", ["một cái", "ba cái", "không có túi nào"]), RM)),
- ("staff_toilet", (rc("cp3_notice_staff", "Hôm nay nhân viên nên dùng nhà vệ sinh ở đâu?", "ở tầng một", ["ở tầng này", "ở tầng ba", "ở văn phòng giám đốc"]), RM)),
  ("leader_meeting", (rc("cp3_msg_leader", "Cuộc họp ngày mai lúc mấy giờ?", "10 giờ sáng", ["10 giờ tối", "2 giờ chiều", "1 giờ sáng"]), RM)),
+ ("msg_bags", (rc("cp3_msg_lan", "Lan có mấy cái túi?", "hai cái", ["một cái", "ba cái", "không có túi nào"]), RM)),
+ ("leader_bring", (rc("cp3_msg_leader", "Hương phải mang theo gì?", "hồ sơ", ["hộ chiếu", "mũ bảo hộ", "bữa trưa"]), RM)),
  ("shop_hours", (rc("cp3_notice_shop", "Cửa hàng mở cửa từ mấy giờ đến mấy giờ?", "từ 10 giờ sáng đến 10 giờ tối", ["từ 8 giờ sáng đến 10 giờ tối", "từ 10 giờ sáng đến 6 giờ chiều", "từ 9 giờ sáng đến 8 giờ tối"]), RN)),
+ ("staff_toilet", (rc("cp3_notice_staff", "Hôm nay nhân viên nên dùng nhà vệ sinh ở đâu?", "ở tầng một", ["ở tầng hai", "ở tầng ba", "ở văn phòng giám đốc"]), RN)),
  ("shop_closed", (rc("cp3_notice_shop", "Khi nào cửa hàng nghỉ?", "sáng Chủ nhật", ["cả ngày Chủ nhật", "sáng thứ Bảy", "tối Chủ nhật"]), RN)),
- ("shop_pay", (rc("cp3_notice_shop", "Khách trả tiền ở đâu?", "ở quầy thanh toán", ["ở cửa ra vào", "trên mạng", "ở ngân hàng"]), RN)),
+ ("staff_closed", (rc("cp3_notice_staff", "Hôm nay nhân viên không dùng được gì?", "nhà vệ sinh ở tầng hai", ["nhà vệ sinh ở tầng một", "thang máy ở tầng hai", "phòng họp ở tầng một"]), RN)),
+ ("sign_exit", (sel("비상구", "Lối thoát hiểm", ["Lối vào", "Thang máy", "Quầy thanh toán"], T2N), RN)),
  ("sign_noentry", (sel("출입 금지", "Cấm ra vào", ["Lối vào", "Lối ra", "Cấm hút thuốc"], T2N), RN)),
- ("friend_age", (rc("cp3_text_friend", "Chị Thuỷ bao nhiêu tuổi?", "hai mươi bốn", ["mười bốn", "bốn mươi hai", "hai mươi"]), RT)),
- ("friend_work", (rc("cp3_text_friend", "Chị Thuỷ làm việc ở đâu?", "ở một bệnh viện ở Suwon", ["ở một nhà máy ở Suwon", "ở một bệnh viện ở Seoul", "ở một trường học ở Suwon"]), RT)),
+ ("friend_age", (rc("cp3_text_friend", "Chị Thúy bao nhiêu tuổi?", "hai mươi bốn", ["mười bốn", "bốn mươi hai", "hai mươi"]), RT)),
  ("week_bike", (rc("cp3_text_week", "Anh Min-su đi làm bằng gì?", "xe đạp", ["xe buýt", "tàu điện", "đi bộ"]), RT)),
+ ("friend_work", (rc("cp3_text_friend", "Chị Thúy làm việc ở đâu?", "ở một bệnh viện ở Suwon", ["ở một nhà máy ở Suwon", "ở một bệnh viện ở Seoul", "ở một trường học ở Suwon"]), RT)),
  ("week_sunday", (rc("cp3_text_week", "Chủ nhật anh Min-su làm gì?", "đọc sách ở nhà", ["đi siêu thị", "đi làm", "đi xe đạp"]), RT)),
  ("req_write", (conj("서류에 주소를 ___.", "Hãy viết địa chỉ vào hồ sơ.", "쓰다", "hon:pre"), RQ)),
  ("req_wait", (conj("역 앞에서 ___.", "Hãy đợi ở trước nhà ga.", "기다리다", "hon:pre"), RQ)),
@@ -307,13 +318,14 @@ s4 = items("s4", [(x.split("_", 1)[1], speak(x)) for x in [
  "cp4_price_tea", "cp4_time_ten", "cp4_day_friday", "cp4_tickets_three", "cp4_desc_dog", "cp4_desc_bag", "cp4_desc_room", "cp4_desc_bike"]])
 NG = O("negation.an_mot")
 s5 = items("s5", [(x.split("_", 1)[1], write(x)) for x in [
- "cp5_profile_hoa", "cp5_profile_tuan", "cp5_profile_mai", "cp5_profile_hung", "cp5_like_music", "cp5_sister", "cp5_room", "cp5_neg_meat",
+ # form a: name, age, city + name, country, workplace; form b the same two tasks for two other people
+ "cp5_profile_hoa", "cp5_profile_mai", "cp5_profile_tuan", "cp5_profile_hung", "cp5_like_music", "cp5_sister", "cp5_room", "cp5_neg_meat",
  "cp5_note_movie", "cp5_note_sick", "cp5_note_late", "cp5_mail_shift", "cp5_form_center", "cp5_form_clinic", "cp5_form_work", "cp5_form_bank"]] + [
- # 안 / 못 (unit p; essential, §64)
+ # 안 / 못 (unit p; essential, §64): each form needs 안 once and 못 once
  ("neg_breakfast", (fill("저는 아침을 ___ 먹어요.", "안", ["못", "잘", "또"], "Tôi không ăn sáng (vì không muốn)."), NG)),
  ("neg_cannot", (fill("머리가 아파요. 오늘은 회사에 ___ 가요.", "못", ["안", "잘", "또"], "Tôi đau đầu. Hôm nay tôi không thể đi làm được."), NG)),
- ("neg_coffee", (sel("Tôi không uống cà phê.", "저는 커피를 안 마셔요.", ["저는 커피를 마셔요.", "저는 커피를 많이 마셔요.", "저는 차를 안 마셔요."], N2T), NG)),
- ("neg_movie", (typ("Tôi không xem phim.", "영화를 안 봐요.", "저는 영화를 안 봐요."), NG)),
+ ("neg_coffee", (sel("Tôi không uống được cà phê.", "저는 커피를 못 마셔요.", ["저는 커피를 안 마셔요.", "저는 커피를 많이 마셔요.", "저는 차를 못 마셔요."], N2T), NG)),
+ ("neg_movie", (typ("Tôi không xem phim.", "영화를 안 봐요.", "저는 영화를 안 봐요.", "영화는 안 봐요.", "저는 영화는 안 봐요."), NG)),
 ])
 s6 = items("s6", [(x.split("_", 1)[1], talk(x)) for x in [
  "cp6_new_colleague", "cp6_interview", "cp6_call_office", "cp6_weekend", "cp6_store_pay", "cp6_way_bank", "cp6_clinic_cough", "cp6_pharmacy"]])
@@ -347,13 +359,17 @@ cap_b = ["listen_pharmacy", "listen_bag", "read_invite_when", "read_invite_time"
 
 def two_forms(its, prefix):
     """Two parallel forms (coordinator 2026-11-05): per objective, its items alternate a / b, so each form samples
-    every objective the checkpoint has two or more items for."""
+    every objective the checkpoint has two or more items for. Questions on one text or clip must fall in one form (D-10):
+    a retake never reads a text the learner has already been corrected on."""
     by_obj, a, b = {}, [], []
     for it in its:
         by_obj.setdefault(it["objectiveTargets"][0], []).append(it["id"])
     for obj, ids in by_obj.items():
         for i, x in enumerate(ids):
             (a if i % 2 == 0 else b).append(x)
+    stimulus = {it["id"]: next((it["exercise"][k] for k in ("readingId", "clipId", "speechItemId", "writingTaskId", "scenarioId") if k in it["exercise"]), None) for it in its}
+    for s in sorted({stimulus[x] for x in a if stimulus[x]} & {stimulus[x] for x in b if stimulus[x]}):
+        PROBLEMS.append(f"checkpoint {prefix}: {s} is used in both forms")
     return [{"formId": "a", "itemIds": a}, {"formId": "b", "itemIds": b}]
 
 
@@ -369,8 +385,8 @@ def cp(sec, title, desc, its, crit=2, forms=None, cid=None):
 
 CPS = [
  cp(1, "Kiểm tra Phần 1", "Lời chào, từ hằng ngày, số và giá tiền, và đọc những câu tiếng Hàn quen thuộc. Chỉ chạm để chọn, không cần gõ.", s1),
- cp(2, "Kiểm tra Phần 2", "Những viên gạch nền: câu \"A là B\", trợ từ, động từ ở thì hiện tại lịch sự, có và không có, chữ Hangul và từ để hỏi, gõ Hangul, và chọn cách nói trang trọng hay lịch sự hằng ngày.", s2),
- cp(3, "Kiểm tra Phần 3", "Nghe và đọc như phần thi TOPIK I: thông báo, hội thoại ngắn, tin nhắn, biển báo và đoạn văn ngắn. Kết quả là mức sẵn sàng ước tính, không phải điểm TOPIK.", s3),
+ cp(2, "Kiểm tra Phần 2", "Những viên gạch nền: câu \"A là B\", trợ từ, động từ ở thì hiện tại lịch sự, có và không có, chữ Hangul và từ để hỏi, gõ Hangul, hai hệ số đếm, và chọn cách nói trang trọng hay lịch sự hằng ngày.", s2),
+ cp(3, "Kiểm tra Phần 3", "Nghe và đọc để hướng tới TOPIK I, với các dạng câu do khoá học tự soạn: thông báo, hội thoại ngắn, tin nhắn, biển báo và đoạn văn ngắn. Kết quả là mức sẵn sàng ước tính, không phải điểm TOPIK.", s3),
  cp(4, "Kiểm tra Phần 4", "Nói thành tiếng: chào hỏi ở chỗ làm, giới thiệu bản thân, nói thông tin và tả đồ vật.", s4),
  cp(5, "Kiểm tra Phần 5", "Viết: giới thiệu bản thân, câu ngắn và câu phủ định, tin nhắn cho tổ trưởng và bạn bè, điền phiếu.", s5),
  cp(6, "Kiểm tra Phần 6", "Hội thoại: trò chuyện hằng ngày và lo những việc thiết thực bằng tiếng Hàn.", s6),
@@ -400,12 +416,13 @@ STAGES = [
                                      pli("s1", "rice", (sel("cơm", "밥", ["빵", "물", "고기"], N2T), EV))]),
    cluster("reading", RD, "u3-l0", [pli("s1", "drink_water", (sel("저는 물을 마셔요.", "Tôi uống nước.", ["Tôi uống trà.", "Tôi ăn cơm.", "Mẹ tôi uống nước."], T2N), RD)),
                                     pli("s1", "brother_job", (sel("형은 회사원이에요.", "Anh trai tôi là nhân viên công ty.", ["Em tôi là nhân viên công ty.", "Anh trai tôi là học sinh.", "Bố tôi là nhân viên công ty."], T2N), RD))]),
-   cluster("numbers", NU, "u4-l0", [pli("s1", "price", (sel("삼천 원이에요.", "Ba nghìn won.", ["Ba trăm won.", "Ba mươi nghìn won.", "Ba mươi won."], T2N), NU))]),
+   cluster("numbers", NU, "u4-l0", [pli("s1", "price", (sel("구천 원이에요.", "Chín nghìn won.", ["Chín trăm won.", "Chín mươi nghìn won.", "Chín mươi won."], T2N), NU))]),
  ]},
  {"id": "ko.pstage.building_blocks", "title": {"vi": "Viên gạch nền"}, "clusters": [
    cluster("particles", PC, "ua-l0", [pli("s2", "topic", (fill("제 이름___ 흐엉이에요.", "은", ["는", "을", "를"], "Tên tôi là Hương."), PC))]),
    cluster("haeyo", HV, "ub-l0", [pli("s2", "study", (conj("매일 버스를 ___.", "Ngày nào tôi cũng đi xe buýt.", "타다", "haeyo:pre"), HV))]),
    cluster("exist", EX, "uc-l0", [pli("s2", "cat", (fill("방에 고양이___ 있어요.", "가", ["이", "를", "을"], "Trong phòng có con mèo."), EX))]),
+   cluster("numbers_native", NU, "ud-l0", [pli("s2", "hour", (fill("지금 ___ 시예요.", "네", ["사", "넷", "세"], "Bây giờ là bốn giờ."), NU))]),
    cluster("hangul", SH, "ue-l0", [pli("s2", "coffee", (sel("Từ \"cà phê\" viết bằng Hangul là:", "커피", ["거피", "코피", "커비"], N2T), SH))]),
  ]},
  {"id": "ko.pstage.reception", "title": {"vi": "Hiểu tiếng Hàn"}, "clusters": [
