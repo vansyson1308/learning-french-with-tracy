@@ -114,12 +114,32 @@ export function offScript(voiceIds: readonly string[], text: string, heard: stri
   return null;
 }
 
+/**
+ * A word or a noun with its article (up to three words) from a sampled voice that the recogniser did not write down as
+ * it stands. offScript leaves these out, because the recogniser guesses on short clips; but another take that it does
+ * understand is the better clip, and 93 of the 394 German nouns of run 51099281017 were not understood ("der Fußball":
+ * "Yes, who's Paul?"). So this never fails a run; `reuse-prune --retake true` makes such clips again.
+ */
+export function misheardWord(voiceIds: readonly string[], text: string, heard: string | undefined): boolean {
+  const said = latinWords(text);
+  if (heard === undefined || said === 0 || said > 3 || /\d/.test(heard) || !voiceIds.some((v) => v.startsWith("parler-"))) return false;
+  const letters = (s: string) => s.toLowerCase().replace(/ß/g, "ss").replace(/[^\p{L}]+/gu, "");
+  return letters(heard) !== letters(text);
+}
+
 /** The assets of an earlier run that a new run must make again: they failed the technical checks or are off their script. */
 export function assetsToMakeAgain(
   tech: readonly { assetKey: string; technical: "pass" | "fail" }[],
   plan: readonly { clipId: string; assetKey: string; text: string; segments: readonly { voiceId: string }[] }[],
-  asr: Record<string, { text: string } | undefined>
+  asr: Record<string, { text: string } | undefined>,
+  retakeWords = false
 ): string[] {
-  const off = plan.filter((c) => offScript(c.segments.map((s) => s.voiceId), c.text, asr[c.clipId]?.text) !== null).map((c) => c.assetKey);
+  const off = plan
+    .filter((c) => {
+      const voices = c.segments.map((s) => s.voiceId);
+      const heard = asr[c.clipId]?.text;
+      return offScript(voices, c.text, heard) !== null || (retakeWords && misheardWord(voices, c.text, heard));
+    })
+    .map((c) => c.assetKey);
   return [...new Set([...tech.filter((c) => c.technical !== "pass").map((c) => c.assetKey), ...off])];
 }

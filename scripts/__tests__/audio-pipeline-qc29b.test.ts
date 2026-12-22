@@ -10,7 +10,7 @@ import os from "os";
 import path from "path";
 
 import { asrCacheKey, asrModelId, mergeAsrResults, splitPlanByCache, type AsrPlan } from "../lib/asr-cache";
-import { assetsToMakeAgain, offScript, ownerListeningLines, splitReview, techQaDoc } from "../lib/audio-qa";
+import { assetsToMakeAgain, misheardWord, offScript, ownerListeningLines, splitReview, techQaDoc } from "../lib/audio-qa";
 import { packClipRecipe, resynthesisProblems } from "../lib/audio-recipe";
 import { packAssetKey, parseDecodedSec, parseEdgeSilence, QA_THRESHOLDS, technicalIssues, type ClipMeasurement, type TechnicalQa } from "../lib/piper-audio";
 import { buildSynthScript, loadEngines, type Voice } from "../lib/tts";
@@ -270,6 +270,19 @@ describe("a sampled voice that leaves its script (runs 41364808723, 51084502476,
     const plan = [...bad, ...good].map(([text], i) => ({ clipId: `c${i}`, assetKey: `k${i}`, text, segments: [{ voiceId: voices[0]! }] }));
     const asr = Object.fromEntries([...bad, ...good].map(([, text], i) => [`c${i}`, { text }]));
     const tech = plan.map((c) => ({ assetKey: c.assetKey, technical: c.assetKey === "k5" ? ("fail" as const) : ("pass" as const) }));
-    expect(assetsToMakeAgain(tech, plan, asr).sort()).toEqual(["k0", "k1", "k2", "k3", "k5"]);
+    expect(assetsToMakeAgain(tech, plan, asr).sort()).toEqual(["k0", "k1", "k2", "k3", "k4", "k5"]);
+  });
+
+  test("a word or noun the recogniser did not understand is taken again on request only", () => {
+    const nicole = ["parler-de-nicole"];
+    for (const [text, heard] of [["der Fußball", "Yes, who's Paul?"], ["der Junge", "Ja Junge"], ["das Hähnchen", "Das Hähnchen-Riemen"], ["der Name", ""]] as const) {
+      expect(misheardWord(nicole, text, heard)).toBe(true);
+      expect(misheardWord(["kokoro-if_sara"], text, heard)).toBe(false);
+    }
+    for (const [text, heard] of [["Danke schön!", "Dankeschön."], ["der Fuß", "Der Fuss"], ["acht", "8"], ["Ich wohne in der Stadt.", "Ich wohne in der Start."]] as const) expect(misheardWord(nicole, text, heard)).toBe(false);
+    const plan = [{ clipId: "c", assetKey: "k", text: "der Junge", segments: [{ voiceId: nicole[0]! }] }];
+    const tech = [{ assetKey: "k", technical: "pass" as const }];
+    expect(assetsToMakeAgain(tech, plan, { c: { text: "Ja Junge" } })).toEqual([]);
+    expect(assetsToMakeAgain(tech, plan, { c: { text: "Ja Junge" } }, true)).toEqual(["k"]);
   });
 });

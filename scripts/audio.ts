@@ -20,7 +20,7 @@
  *   plan          --mode canary|generate [--layer] [--courses a,b] [--out FILE] [--dry-run]
  *   synth-script  --plan FILE --dl DIR --wav DIR --out DIR [--existing DIR]
  *   sfx-script    --out DIR
- *   reuse-prune   --from DIR   (a downloaded run: drops the clips to make again)
+ *   reuse-prune   --from DIR [--retake true]   (a downloaded run: drops the clips to make again, here and in the repository)
  *   tech-qa       --plan FILE --outdir DIR --report FILE   (fail fast, before ASR; always strict)
  *   asr-cache     split --plan FILE --outdir DIR --cache DIR --recognizer ID --todo FILE --hits FILE
  *   asr-cache     merge --plan FILE --outdir DIR --cache DIR --recognizer ID --hits FILE --fresh FILE --out FILE
@@ -682,8 +682,10 @@ function reusePrune(dir: string) {
   const read = <T,>(name: string, none: T): T => (existsSync(path.join(dir, name)) ? (JSON.parse(readFileSync(path.join(dir, name), "utf8")) as T) : none);
   const tech = read<{ clips: Parameters<typeof assetsToMakeAgain>[0] }>("audio-tech-qa.json", { clips: [] });
   const plan = read<PlanDoc | null>("audio-plan.json", null) ?? fail(`${dir}/audio-plan.json is missing`);
-  const again = assetsToMakeAgain(tech.clips, plan.clips, read("audio-asr.json", {}));
-  for (const key of again) for (const codec of ["mp3", "opus"]) rmSync(path.join(dir, "audio-mp3", `${key}.${codec}`), { force: true });
+  const again = assetsToMakeAgain(tech.clips, plan.clips, read("audio-asr.json", {}), arg("retake") === "true");
+  // A clip the repository holds under the same key would be reused from there.
+  const folders = [path.join(dir, "audio-mp3"), ...["", "-reception"].map((s) => path.join(ROOT, `assets/audio/${LANG}${s}`))];
+  for (const key of again) for (const codec of ["mp3", "opus"]) for (const folder of folders) rmSync(path.join(folder, `${key}.${codec}`), { force: true });
   console.log(`reuse-prune: ${again.length} of ${new Set(plan.clips.map((c) => c.assetKey)).size} assets are made again: ${plan.clips.filter((c) => again.includes(c.assetKey)).map((c) => c.clipId).join(", ") || "none"}`);
 }
 
