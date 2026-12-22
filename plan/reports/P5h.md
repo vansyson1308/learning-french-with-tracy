@@ -9,7 +9,17 @@ Branch `phase-5/language-bridge`. Data in `content/bridge/`, written from the re
 - **Giữ ấm.** At most five due words of the other language, in a session of their own, never one that means what today's session teaches (E17). A switch in the profile turns it off.
 
 ## Data
-@@data@@
+| Course | From | Words decided | Links | same | shifted | false friend |
+|---|---|---|---|---|---|---|
+| Korean | vi | 867 | 158 | 62 | 65 | 31 |
+| Japanese | vi | 334 | 99 | 46 | 32 | 21 |
+| Chinese | vi | 598 | 180 | 112 | 43 | 25 |
+| German | en | 432 | 432 | 249 | 92 | 91 |
+| Spanish | en | 193 | 193 | 104 | 31 | 58 |
+| Italian | en | 186 | 186 | 124 | 12 | 50 |
+| French | en | 48 | 48 | 26 | 4 | 18 |
+
+1,296 links in all. For Korean, Japanese and Chinese every word that has Han characters is decided, with a reason when it gets no link; the European files list only words with a link.
 
 ## Engine
 - `scripts/lib/bridge.ts`, `bridge-rules.ts`: the compiler refuses a link without a reading, sense or note where one is due, and fails on a word with two or more Han characters that has neither a link nor an explicit `none`.
@@ -19,7 +29,7 @@ Branch `phase-5/language-bridge`. Data in `content/bridge/`, written from the re
 - Migration v11 adds `keepWarm` (on by default), with a fixture and backup round trips.
 
 ## Review (D-10)
-@@review@@
+Two reviewers with a fresh context read every link, one for the Han-based courses and one for the European ones: 100 findings. An independent audit of a random sample then read 220 links: 2 with a P0 or P1 (0.9 %, limit 2 %), and 13 findings in all, all handled. Findings and decisions are in `content/bridge/_drafts/review/`. This is an AI-simulated review; no native speaker has read the links.
 
 ## Gates
 @@gates@@
