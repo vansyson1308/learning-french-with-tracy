@@ -56,7 +56,7 @@ TASKS = [
             "Minh | Cao | Curitiba | 41 99876 5432", [("Tên", "First name", "Minh"), ("Họ", "Family name", "Cao"), ("Thành phố", "City", "Curitiba"), ("Điện thoại", "Phone", "41 99876 5432")], (4, 20),
             fields=[("nome", "Nome", "name"), ("sobrenome", "Sobrenome", "surname"), ("cidade", "Cidade", "city"), ("telefone", "Telefone", "phone")]),
     writing("r_hotel", "simple_form", FORM, ("Ở quầy lễ tân, hãy điền phiếu khách sạn với thông tin trên thẻ.", "At the reception desk, fill in the hotel form with the details on the card."),
-            [slot("name", "tên", "name", ["lan cao", "cao lan"], cue=True), slot("country", "nước", "country", ["vietnã", "vietnam", "vietname", "viet nam", "o vietnã", "do vietnã"]), slot("arrival", "ngày đến", "arrival date", ["12 de maio", "12 5", "dia 12 de maio", "12 maio"] + forms("|dia", "12/5|12/05|12/5/2026|12/05/2026|12/5/26|12/05/26"), cue=True),
+            [slot("name", "tên", "name", ["lan cao", "cao lan"], cue=True), slot("country", "nước", "country", ["vietnã", "vietnam", "vietname", "viet nam", "o vietnã", "do vietnã"], cue=True), slot("arrival", "ngày đến", "arrival date", ["12 de maio", "12 5", "dia 12 de maio", "12 maio"] + forms("|dia", "12/5|12/05|12/5/2026|12/05/2026|12/5/26|12/05/26"), cue=True),
              slot("nights", "số đêm", "nights", ["3", "3 noites"], cue=True)],
             "Lan Cao | Vietnã | 12 de maio | 3", [("Tên", "Name", "Lan Cao"), ("Nước", "Country", "Việt Nam"), ("Ngày đến", "Arrival", "12/5"), ("Số đêm", "Nights", "3")], (4, 20),
             fields=[("nome", "Nome completo", "name"), ("pais", "País", "country"), ("chegada", "Data de chegada", "arrival"), ("noites", "Número de noites", "nights")]),

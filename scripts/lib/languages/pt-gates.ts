@@ -59,7 +59,7 @@ const DETERMINER: Readonly<Record<string, Gender>> = {
   ...Object.fromEntries("a as uma umas da das na nas numa à às pela pelas".split(" ").map((w) => [w, "feminine" as const])),
 };
 /** Nouns of two genders (person nouns, o caixa / a caixa) and nouns after the preposition a (a pé, de segunda a sábado). */
-const NO_GENDER_EVIDENCE = new Set(["caixa", "guia", "chefe", "colega", "bebê", "sanduíche", "rosa", "laranja", "pé", "cavalo", "sábado", "domingo"]);
+const NO_GENDER_EVIDENCE = new Set(["caixa", "guia", "chefe", "colega", "piloto", "estudante", "turista", "bebê", "sanduíche", "rosa", "laranja", "pé", "cavalo", "sábado", "domingo"]);
 /** "os avós" are the grandparents, "as avós" the grandmothers: the plural of a avó proves no gender. */
 const PLURAL_OF_BOTH = new Set(["avós"]);
 const COMMON_GENDER = /(?:ante|ente|ista)$/;

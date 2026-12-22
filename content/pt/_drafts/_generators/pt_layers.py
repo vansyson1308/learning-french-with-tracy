@@ -111,7 +111,7 @@ def digits(xs):
     out = []
     for x in xs:
         out.append(x)
-        if re.search(r"\bduas\b|^uma\b", x):
+        if re.search(r"\bduas\b|^uma\b", x) and not re.search(r"\b(uma|duas) horas?\b", x):  # "2 horas" is read as duas horas already
             out.append(re.sub(r"^uma\b", "1", re.sub(r"\bduas\b", "2", x)))
     return out
 

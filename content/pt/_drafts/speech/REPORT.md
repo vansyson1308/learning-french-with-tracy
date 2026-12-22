@@ -1,6 +1,6 @@
 # speech — ingest report (pt-vi)
 
-Records: 56 · schema-valid: 56 · failed: 0 · validator errors after merge: 8
+Records: 56 · schema-valid: 56 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -63,14 +63,7 @@ Records: 56 · schema-valid: 56 · failed: 0 · validator errors after merge: 8
 
 ## Validator errors (fix these records and ingest again)
 
-- speech: pt.speak.l_name: prompt text "Bạn là Minh. Hãy nói tên của bạn." exposes the target answer "Minh" before the attempt
-- speech: pt.speak.l_name: prompt text "You are Minh. Say your name." exposes the target answer "Minh" before the attempt
-- speech: pt.speak.l_name: prompt text "Minh" exposes the target answer "Minh" before the attempt
-- speech: pt.speak.l_live: prompt text "Curitiba" exposes the target answer "Curitiba" before the attempt
-- speech: pt.speak.cp4_name: prompt text "Bạn là Lan. Hãy nói tên của bạn." exposes the target answer "Lan" before the attempt
-- speech: pt.speak.cp4_name: prompt text "You are Lan. Say your name." exposes the target answer "Lan" before the attempt
-- speech: pt.speak.cp4_name: prompt text "Lan" exposes the target answer "Lan" before the attempt
-- speech: pt.speak.cp4_live: prompt text "Santos" exposes the target answer "Santos" before the attempt
+- none
 
 ## Written
 

@@ -1,6 +1,6 @@
 # writing — ingest report (pt-vi)
 
-Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 3
+Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 0
 
 ## Records
 
@@ -44,9 +44,7 @@ Records: 37 · schema-valid: 37 · failed: 0 · validator errors after merge: 3
 
 ## Validator errors (fix these records and ingest again)
 
-- writing: pt.write.simulado_a_ficha/age: duplicate variants after normalization
-- writing: pt.write.simulado_a_mensagem/time: duplicate variants after normalization
-- writing: pt.write.simulado_b_ficha/phone: duplicate variants after normalization
+- none
 
 ## Written
 

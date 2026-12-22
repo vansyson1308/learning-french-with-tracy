@@ -1,6 +1,6 @@
 # exam — ingest report (pt-vi)
 
-Records: 1 · schema-valid: 1 · failed: 0 · validator errors after merge: 304
+Records: 1 · schema-valid: 1 · failed: 0 · validator errors after merge: 288
 
 ## Records
 
@@ -296,22 +296,6 @@ Records: 1 · schema-valid: 1 · failed: 0 · validator errors after merge: 304
 - reception: pt.clip.ix_simulado_b_p2_2: generated asset 02203d0a951e677bde0b.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ix_simulado_b_p2_2_s: generated asset 8fd2ae361337e61496f2.mp3 missing — run the reception-audio generate workflow (P7 §26)
 - reception: pt.clip.ix_simulado_b_p2_end: generated asset 2e2fb9cd5265b2b35960.mp3 missing — run the reception-audio generate workflow (P7 §26)
-- speech: pt.speak.l_name: prompt text "Bạn là Minh. Hãy nói tên của bạn." exposes the target answer "Minh" before the attempt
-- speech: pt.speak.l_name: prompt text "You are Minh. Say your name." exposes the target answer "Minh" before the attempt
-- speech: pt.speak.l_name: prompt text "Minh" exposes the target answer "Minh" before the attempt
-- speech: pt.speak.l_live: prompt text "Curitiba" exposes the target answer "Curitiba" before the attempt
-- speech: pt.speak.cp4_name: prompt text "Bạn là Lan. Hãy nói tên của bạn." exposes the target answer "Lan" before the attempt
-- speech: pt.speak.cp4_name: prompt text "You are Lan. Say your name." exposes the target answer "Lan" before the attempt
-- speech: pt.speak.cp4_name: prompt text "Lan" exposes the target answer "Lan" before the attempt
-- speech: pt.speak.cp4_live: prompt text "Santos" exposes the target answer "Santos" before the attempt
-- writing: pt.write.r_hotel/country: prompt (vi) exposes un-cued answer "viet nam"
-- writing: pt.write.cp5_form_hotel/country: prompt (vi) exposes un-cued answer "viet nam"
-- writing: pt.write.simulado_a_ficha/age: duplicate variants after normalization
-- writing: pt.write.simulado_a_mensagem/time: duplicate variants after normalization
-- writing: pt.write.simulado_a_mensagem/greeting: prompt (vi) exposes un-cued answer "joão"
-- writing: pt.write.simulado_b_ficha/phone: duplicate variants after normalization
-- writing: pt.write.simulado_b_ficha/country: prompt (vi) exposes un-cued answer "viet nam"
-- writing: pt.write.simulado_b_mensagem/greeting: prompt (vi) exposes un-cued answer "lia"
 
 ## Written
 
