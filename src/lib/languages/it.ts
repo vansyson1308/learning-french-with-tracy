@@ -9,8 +9,9 @@
  *    are "<ore> e <minuti>"; "all'1" is "all'una".
  * Dictation and conjugation stay on the strict form, which spells nothing.
  */
+import REPAIR_PHRASES from "./repair-phrases.json";
 import { articleTable, foldSpokenLatin, latinRules } from "./base";
-import type { LanguageRules, NegationRules, RepairPhrases } from "./types";
+import type { LanguageRules, NegationRules } from "./types";
 
 const UNITS = ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove"];
 const TEENS = ["dieci", "undici", "dodici", "tredici", "quattordici", "quindici", "sedici", "diciassette", "diciotto", "diciannove"];
@@ -72,18 +73,12 @@ const NEGATION: NegationRules = {
   clauseBreaks: ["ma", "però", "perché", "e", "quando", "se"],
 };
 
-const REPAIR: RepairPhrases = {
-  again: ["Ancora una volta", "Ripeta", "Ripeti", "Può ripetere", "Puoi ripetere", "Lo può ripetere", "Lo puoi ripetere", "Come ha detto", "Può ripeterlo", "Me lo può ripetere", "Potrebbe ripetere", "Come", "Cosa ha detto"],
-  simpler: ["Piano", "Più piano", "Lentamente", "Più lentamente", "Parli piano", "Parli più piano", "Parla più piano", "Può parlare più piano", "Puoi parlare più piano", "Può parlare più lentamente", "Puoi parlare più lentamente", "Non capisco", "Non ho capito", "Non capisco bene", "Non La capisco", "Non ti capisco", "Non ho capito bene", "Non ho capito niente", "Parla piano", "Può parlare piano", "Parli lentamente", "Un po' più piano"],
-  polite: ["per favore", "scusi", "scusa", "mi scusi", "mi dispiace", "per piacere", "per cortesia", "scusami"],
-};
-
 export const it: LanguageRules = latinRules(
   { code: "it", ttsLocale: "it-IT", recognitionLocale: "it-IT" },
   {
     ...articleTable(["il", "lo", "la", "l'", "i", "gli", "le"]),
     negation: NEGATION,
-    repair: REPAIR,
+    repair: REPAIR_PHRASES.it,
     numberToWords: italianNumber,
     spellDigits: spellItalianDigits,
     foldSpoken: (text) => foldSpokenLatin(spokenNumberFormats(text)),

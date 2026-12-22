@@ -29,6 +29,7 @@
  *    and numbers dropped, ü → u as SQLite's remove_diacritics does).
  */
 
+import REPAIR_PHRASES from "./repair-phrases.json";
 import {
   buildDictionary,
   CJK_PUNCTUATION,
@@ -46,7 +47,7 @@ import {
   tokenizeCjk,
   type CjkDictionary,
 } from "./cjk";
-import type { CourseLexicon, LanguageRules, NegationRules, RepairPhrases, SlotRunRules, UtteranceFrame } from "./types";
+import type { CourseLexicon, LanguageRules, NegationRules, SlotRunRules, UtteranceFrame } from "./types";
 
 const HAN_DIGITS = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
@@ -261,12 +262,6 @@ function utteranceFrame(titles: readonly string[]): UtteranceFrame {
   };
 }
 
-const REPAIR: RepairPhrases = {
-  again: ["再说一遍", "再说一次", "你再说一遍", "您再说一遍", "可以再说一遍吗", "能再说一遍吗", "你能再说一遍吗", "您能再说一遍吗", "可以再说一次吗", "你可以再说一遍吗", "您可以再说一遍吗", "你可以再说一次吗", "您可以再说一次吗", "能不能再说一遍", "能再说一次吗", "听不清楚请再说一遍", "我听不清楚请再说一遍", "没听清", "我没听清", "没听清楚", "我没听清楚"],
-  simpler: ["说慢一点", "慢一点", "说慢一点儿", "慢一点儿", "说慢点", "慢点说", "慢慢说", "可以说慢一点吗", "能说慢一点吗", "你能说慢一点吗", "您能说慢一点吗", "听不懂", "我听不懂", "没听懂", "我没听懂", "不明白", "我不明白", "你可以说慢一点吗", "您可以说慢一点吗", "慢点儿说", "我没有听懂", "我听不太懂", "我不太明白"],
-  polite: ["请", "不好意思", "对不起", "喂", "抱歉", "麻烦您"],
-};
-
 export function createChineseRules(lexicon?: CourseLexicon): LanguageRules {
   const bound = lexicon && lexicon.entries.length > 0 ? bind(lexicon) : null;
   const foldVariants = (text: string) => (bound ? replaceLongest(text, bound.variants, bound.variantMax) : text);
@@ -298,7 +293,7 @@ export function createChineseRules(lexicon?: CourseLexicon): LanguageRules {
 
   return {
     code: "zh",
-    repair: REPAIR,
+    repair: REPAIR_PHRASES.zh,
     ttsLocale: "zh-CN",
     recognitionLocale: "zh-CN",
     negation: NEGATION,
