@@ -105,6 +105,7 @@ export const de: BuildLanguagePlugin = genericPlugin(
     // Plurals (-en, -n, -er, -e, -s, -nen; dative plural -ern) and adjective endings (-e, -en, -er, -es, -em;
     // after a stem in -e only -r / -m: böse → böser, bösem).
     // -nen last: "einen" is ein + -en, not Ei + -nen.
+    capitalNouns: true,
     storyEndings: [
       [/ern$/, ""],
       [/en$/, ""],

@@ -173,4 +173,6 @@ export type BuildLanguagePlugin = BuildLanguage & {
    * Stem changes (umlaut plurals) are never guessed — tokenMap.
    */
   storyEndings?: readonly (readonly [RegExp, string])[];
+  /** Nouns are written with a capital letter (German): the letter chooses between a noun and another word of the same form. */
+  capitalNouns?: boolean;
 };

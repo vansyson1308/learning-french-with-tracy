@@ -208,6 +208,8 @@ export type LexemeIndex = {
   multi: { tokens: string[]; id: string }[];
   /** Lexeme id → part of speech (gates the plural/gender endings). */
   pos: Map<string, string>;
+  /** Per form, the best noun and the best other word: what a capital letter decides (`capitalNouns`). */
+  byCase: Map<string, { noun?: string; other?: string }>;
 };
 
 function keysOf(lang: string, form: string): string[] {
@@ -254,17 +256,19 @@ export function buildLexemeIndex(
     for (const row of verb.rows) offer(tokenKey(row.mot), id, rankOf(id, 1, order));
   });
   const single = new Map<string, string>();
+  const byCase: LexemeIndex["byCase"] = new Map();
   const before = (a: number[], b: number[]) => {
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i];
     return false;
   };
+  const best = (list: { id: string; rank: number[] }[]) => list.reduce<(typeof list)[number] | undefined>((a, c) => (a === undefined || before(c.rank, a.rank) ? c : a), undefined)?.id;
+  const isNoun = (c: { id: string }) => pos.get(c.id) === "noun";
   for (const [key, list] of candidates) {
-    let best = list[0];
-    for (const c of list) if (before(c.rank, best.rank)) best = c;
-    single.set(key, best.id);
+    single.set(key, best(list)!);
+    byCase.set(key, { noun: best(list.filter(isNoun)), other: best(list.filter((c) => !isNoun(c))) });
   }
   multi.sort((a, b) => b.tokens.length - a.tokens.length);
-  return { single, multi, pos };
+  return { single, multi, pos, byCase };
 }
 
 const bandRank = (b: StoryBand) => STORY_BANDS.indexOf(b);
@@ -295,6 +299,12 @@ export function resolveToken(
     tokenMap: Record<string, string>;
     /** The language's own endings (build plugin `storyEndings`); default: the Romance list. */
     endings?: readonly (readonly [RegExp, string])[];
+    /**
+     * How the token is written, in a language that writes nouns with a capital (build plugin `capitalNouns`): "macht" is
+     * a form of machen, "Macht" the noun. Absent where the letter says nothing: another language, or the first word of a
+     * sentence.
+     */
+    written?: "capital" | "small";
   }
 ): Resolution {
   const mapped = ctx.tokenMap[key];
@@ -302,13 +312,16 @@ export function resolveToken(
   if (mapped !== undefined) return { kind: "lexeme", lexemeId: mapped };
   if (ctx.functionWords.has(key)) return { kind: "function" };
   if (/^\d+([.,]\d+)?$/.test(key)) return { kind: "number" };
-  const direct = ctx.index.single.get(key);
+  const cased = ctx.index.byCase.get(key);
+  const direct = ctx.written === "capital" ? (cased?.noun ?? cased?.other) : ctx.written === "small" ? cased?.other : ctx.index.single.get(key);
   if (direct) return { kind: "lexeme", lexemeId: direct };
   for (const [re, rep] of ctx.endings ?? ENDINGS) {
     if (!re.test(key)) continue;
     const id = ctx.index.single.get(key.replace(re, rep));
     if (id && INFLECTING.has(ctx.index.pos.get(id) ?? "")) return { kind: "lexeme", lexemeId: id };
   }
+  // Written small although our lexicon has only the noun ("tut mir leid"): the noun is the nearest entry.
+  if (cased?.noun) return { kind: "lexeme", lexemeId: cased.noun };
   return { kind: "unresolved" };
 }
 
@@ -411,6 +424,8 @@ export function analyzeStory(
     bands: Map<string, StoryBand>;
     tokenMap?: Record<string, string>;
     endings?: readonly (readonly [RegExp, string])[];
+    /** The language writes nouns with a capital letter (build plugin `capitalNouns`). */
+    capitalNouns?: boolean;
   }
 ): StoryAnalysis {
   const tokenMap = Object.fromEntries(
@@ -435,9 +450,11 @@ export function analyzeStory(
   const sentences = story.sentences.map((sentence) => {
     const pieces = segmentSentence(lang, sentence.text, dictionary);
     const out: AnalyzedPiece[] = [];
+    let opens = true; // the next word opens a sentence, or a line of speech inside one
     for (let i = 0; i < pieces.length; i++) {
       const piece = pieces[i];
       if (!piece.word) {
+        if (/[.!?:„»“"]/u.test(piece.text)) opens = true;
         out.push({ text: piece.text });
         continue;
       }
@@ -448,11 +465,14 @@ export function analyzeStory(
         for (let w = 0; w < multi.words; w++) count(multi.id);
         out.push({ text: pieces.slice(i, multi.end + 1).map((p) => p.text).join(""), lexemeId: multi.id });
         i = multi.end;
+        opens = false;
         continue;
       }
       tokens += 1;
       const key = tokenKey(piece.text);
-      const r = resolveToken(key, { index: ctx.index, functionWords: ctx.functionWords, tokenMap, endings: ctx.endings });
+      const written = !ctx.capitalNouns ? undefined : /^\p{Ll}/u.test(piece.text) ? "small" : opens ? undefined : "capital";
+      opens = false;
+      const r = resolveToken(key, { index: ctx.index, functionWords: ctx.functionWords, tokenMap, endings: ctx.endings, written });
       if (r.kind === "lexeme") {
         count(r.lexemeId);
         out.push({ text: piece.text, lexemeId: r.lexemeId });
@@ -733,7 +753,7 @@ export function validateStories(input: {
       if (target !== "function" && target !== "name" && !lexemeIds.has(target)) err(`${story.id}: tokenMap "${surface}" → unknown lexeme ${target}`);
     }
 
-    const a = analyzeStory(lang, story, { index, functionWords, bands, tokenMap: stories.tokenMap, endings: buildPlugin(lang).storyEndings });
+    const a = analyzeStory(lang, story, { index, functionWords, bands, tokenMap: stories.tokenMap, endings: buildPlugin(lang).storyEndings, capitalNouns: buildPlugin(lang).capitalNouns });
     analyses.push(a);
     const range = storyTokenRange(story.band);
     if (a.tokens < range.min || a.tokens > range.max) err(`${story.id}: ${a.tokens} word tokens (band ${story.band} stories are ${range.min}–${range.max})`);

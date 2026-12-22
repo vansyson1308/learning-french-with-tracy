@@ -1769,3 +1769,9 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — stories: merge of the memory and bridge branches
 
 - no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — German stories: the capital letter chooses between a noun and another word of the same form (macht is machen, 45 links); two Korean example glosses; no French output moves
+
+- compile: changed  content/reports/de/stories-coverage.json
+- compile: changed  src/content/concepts/ko-concepts.json
+- compile: changed  src/content/stories/de-stories.json
