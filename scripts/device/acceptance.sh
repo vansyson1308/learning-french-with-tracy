@@ -276,6 +276,14 @@ opus_playback() {
   record "opus playback events (app log)" INFO "${line:-no LFT_DIAG_OPUS line in logcat}"
 }
 
+# After the lessons and "today": it finishes the walk course's first unit, and the words of those lessons would come up
+# in a later Today flow.
+shadowing() {
+  adb shell pm grant "$PKG" android.permission.RECORD_AUDIO >/dev/null 2>&1
+  # Three lessons in one flow take longer than the ten minutes of the others.
+  FLOW_TIMEOUT=1200 flow "shadowing: the rest of unit 1, one sentence said after the model" shadowing.yaml
+}
+
 backup_round_trip() {
   adb shell "rm -f /data/data/$PKG/cache/lingo-progress-*.json"
   flow "backup export" export.yaml
@@ -371,13 +379,14 @@ upgrade_from_rc3() {
 case "$SHARD" in
   all)
     walk_vi; lessons; opus_playback; flow "profile" profile.yaml; crash_scan walk
-    backup_round_trip; offline; performance; walk_en; upgrade_from_rc3 ;;
+    backup_round_trip; offline; shadowing; performance; walk_en; upgrade_from_rc3 ;;
   core)
     walk_vi; flow "profile" profile.yaml; crash_scan walk
     offline; performance; walk_en ;;
   lessons)
     # crash_scan also counts ExoPlayer/MediaPlayer/AudioTrack errors: an Opus decoder error fails here too.
-    lessons; opus_playback; crash_scan lessons ;;
+    lessons; opus_playback; crash_scan lessons
+    shadowing; crash_scan shadowing ;;
   backup-upgrade)
     # Learner data worth carrying across: a finished lesson, reviewed cards
     # and the checkpoint's score.
