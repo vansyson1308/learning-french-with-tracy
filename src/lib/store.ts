@@ -47,10 +47,10 @@ import {
 } from "./persistence/migrations";
 import { isDue, reviewWord, type SrsEntry } from "./srs";
 import { streakAfterToday, streakStatus } from "./streak";
-import { EAR_DEFAULT, recordDiagnosis, recordProbe, recordSession, type EarState, type ProbeKind } from "./ear/progress";
+import { EAR_DEFAULT, normalizeEar, recordDiagnosis, recordProbe, recordSession, type EarState, type ProbeKind } from "./ear/progress";
 import type { TrainingState } from "./ear/training";
 import type { EarContrast } from "./ear/types";
-import { answerIn, joinIn, startIn, stopIn, takeBackIn, type EligibleWord, type TrialId, type Trials } from "./trial/trial";
+import { answerIn, joinIn, normalizeTrials, startIn, stopIn, takeBackIn, type EligibleWord, type TrialId, type Trials } from "./trial/trial";
 
 export const XP_PER_LESSON = 15;
 export const XP_PERFECT_BONUS = 5;
@@ -774,6 +774,11 @@ export const useProgress = create<ProgressState>()(
       partialize: (state) => partializeForPersist(state) as unknown as ProgressState,
       migrate: (persisted, version) =>
         migrateProgress(persisted, version, new Date()) as unknown as ProgressState,
+      // Runs on every start, also without a migration: a damaged part of these two would crash Today and the ear lab.
+      merge: (persisted, current) => {
+        const stored = (persisted ?? {}) as Partial<ProgressState>;
+        return { ...current, ...stored, ear: normalizeEar(stored.ear), trials: normalizeTrials(stored.trials) };
+      },
       onRehydrateStorage: () => (_state, error) => {
         // No readable storage (the static-export render pass in Node, a
         // broken store): never touch the store here — a write would fail

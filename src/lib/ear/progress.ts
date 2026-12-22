@@ -89,7 +89,11 @@ export function recordSession(state: EarState, id: string, done: Pick<TrainingSt
   return withRecord(state, id, { ...record, sessions: [...record.sessions, { at: now, trials: done.asked.length, right: done.right, mode: done.mode }] });
 }
 
-/** "better" only when luck alone would seldom do it; "maybe" is up, but not by more than luck can. */
+/**
+ * Before against after: the one comparison that may say "better". The check a month later is shown as a count, because a
+ * second chance to be called better would be a second chance for luck (8.6 % instead of 5 % for somebody who guesses).
+ * "better" only when luck alone would seldom do it; "maybe" is up, but not by more than luck can.
+ */
 export type EarVerdict = "better" | "maybe" | "none" | "notComparable";
 const Z = 1.645;
 
@@ -106,7 +110,8 @@ export function verdictOf(before: EarProbe, after: EarProbe): EarVerdict {
 /** One contrast Today may name: a diagnostic said there is something to train, and there is a step to take now. */
 export function suggestion(state: EarState, offered: readonly string[], now: number): string | null {
   const today = dayString(new Date(now));
-  if (state.suggestedDay !== undefined && state.suggestedDay !== today && state.suggestedDay > dayString(addDays(new Date(now), -SUGGEST_EVERY_DAYS))) return null;
+  // A day still to come was written by a clock that ran ahead; it would keep Today silent until then.
+  if (state.suggestedDay !== undefined && state.suggestedDay < today && state.suggestedDay > dayString(addDays(new Date(now), -SUGGEST_EVERY_DAYS))) return null;
   if (trainedOn(state, now)) return null;
   const due = offered.filter((id) => {
     const { step } = nextStep(state, id, now);

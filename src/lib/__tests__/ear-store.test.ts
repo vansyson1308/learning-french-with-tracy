@@ -7,8 +7,11 @@ import { earContrast as offered, earContrasts, earSources } from "../ear/content
 import { EAR_DEFAULT, normalizeEar, type EarState } from "../ear/progress";
 import { probeTrials } from "../ear/checks";
 import { runInvariants } from "../persistence/backup-core";
-import type { PersistedProgress } from "../persistence/migrations";
-import { useProgress } from "../store";
+import { PERSIST_VERSION, type PersistedProgress } from "../persistence/migrations";
+import { nextStep, suggestion } from "../ear/progress";
+import { PROGRESS_STORAGE_KEY, useProgress, whenLearnerReady } from "../store";
+import { startIn } from "../trial/trial";
+import { memoryStorage } from "./helpers/mocks";
 
 const contrast = { ...earContrast(), id: "ko.made-up" };
 const actions = () => useProgress.getState();
@@ -41,6 +44,38 @@ describe("the store", () => {
     const text = JSON.stringify(useProgress.getState().ear);
     for (const clip of contrast.clips) expect(text).not.toContain(clip.key);
     expect(text.length).toBeLessThan(400);
+  });
+});
+
+describe("a stored blob of today's version with a damaged part, which no migration touches", () => {
+  const start = async (over: Record<string, unknown>) => {
+    memoryStorage.clear();
+    memoryStorage.set(PROGRESS_STORAGE_KEY, JSON.stringify({ state: { xp: 77, ...over }, version: PERSIST_VERSION }));
+    await useProgress.persist.rehydrate();
+    await whenLearnerReady();
+    return useProgress.getState();
+  };
+  const good = { diagnosis: { at: 1, right: 6, total: 12 }, probes: {}, sessions: [] };
+
+  test("the ear lab: null, an empty contrast, half a contrast, a day that is none", async () => {
+    for (const [ear, kept] of [
+      [null, EAR_DEFAULT],
+      [undefined, EAR_DEFAULT],
+      [{ contrasts: { "ko.s-ss": {} } }, EAR_DEFAULT],
+      [{ contrasts: null, suggestedDay: "2026-12-01" }, { contrasts: {}, suggestedDay: "2026-12-01" }],
+      [{ contrasts: { "ko.s-ss": { diagnosis: good.diagnosis }, "ko.eo-o": good }, suggestedDay: 7 }, { contrasts: { "ko.eo-o": good } }],
+    ] as const) {
+      const state = await start({ ear });
+      expect({ ear, now: state.ear, xp: state.xp }).toEqual({ ear, now: kept as unknown as EarState, xp: 77 });
+      expect(() => [suggestion(state.ear, ["ko.s-ss", "ko.eo-o"], Date.now()), nextStep(state.ear, "ko.s-ss", Date.now())]).not.toThrow();
+    }
+  });
+
+  test("the trials: the same", async () => {
+    const trials = startIn({}, "predict", 5);
+    for (const [stored, kept] of [[null, {}], [[], {}], [{ predict: {} }, {}], [{ ...trials, other: null }, trials]] as const) {
+      expect((await start({ trials: stored })).trials).toEqual(kept as typeof trials);
+    }
   });
 });
 
