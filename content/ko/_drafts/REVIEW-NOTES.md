@@ -136,7 +136,7 @@ limits; the compound-number reading in the word sheet was left (not cheap: the s
 **TOPIK I track** (`ko-exam.py`, data in `ko_topik_la/lb/ra/rb.py`, written by four agents from one brief): 2 disjoint
 forms of 30 listening + 40 reading items (140 items, 60 device-voice clips, 40 readings), `formatFidelity: partial`
 (task types, four options, 100 points a section and two plays are the course's choices), `checkedAgainstOfficialGuide:
-true` for the NIIED regulation only (topik.go.kr cited as not read). Without a Korean voice the mock skips the listening
+false` since the D-10 review (the topik.go.kr guide could not be opened; what was read is the NIIED regulation). Without a Korean voice the mock skips the listening
 section; device-skipped items are left out of the results (engine `itemResultsFor`), so the sitting reports reading
 only and gives no band. Findings on the first run: 1 same-gloss gap item (한 / 일 → 두 against Sino 이 / 삼 / 사).
 
@@ -146,4 +146,4 @@ only and gives no band. Findings on the first run: 1 same-gloss gap item (한 / 
 **Open for the reviewer (assessment).** The register items accept only the register asked for, so a select item may
 show 반말 (마셔.) as a wrong option; the dictations are scored by whole text with the no-space spelling as the only
 alternative; pronunciation.batchim_sounds is not sampled by a checkpoint (non-essential; the listening item 딸 / 달 /
-탈 / 땀 is tagged script.hangul).
+탈 / 팔 is tagged script.hangul; 팔 replaced 땀 in the review).

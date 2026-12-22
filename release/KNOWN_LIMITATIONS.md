@@ -197,16 +197,21 @@ itself.
   listening questions are shown in Vietnamese, two five-for-five matching groups have a sixth
   option, and HSK 2 书写 is typed with the pinyin keyboard and shows the incomplete character as ？
   plus its remaining part (`content/zh/exam/FORMAT-SOURCES.md`).
-- **`ko-vi` (Korean for Vietnamese speakers, P4e) is being built and will ship unreviewed**,
-  on the same terms as `ja-vi`: `allowUnreviewed: true` and `betaUntilReviewed` in the
-  staged `content/courses/ko-vi.profile.json`. All Korean and Vietnamese in the course is
-  AI-written; no native speaker of either language has read it yet. What is known now:
+- **`ko-vi` (Korean for Vietnamese speakers, P4e) ships unreviewed by a native speaker**,
+  on the same terms as `ja-vi`: `allowUnreviewed: true` and `betaUntilReviewed` in
+  `content/courses/ko-vi.profile.json`. All Korean and Vietnamese in the course is
+  AI-written and was checked by the AI review of D-10 (`content/ko/REVIEW-AI.md`), which is
+  not a native speaker's review; the owner's acceptance `ai-review:ko-vi` is pending. What
+  is known now:
   - **audio**: ko-vi bundles no audio (D-11: no Korean voice with a clean lineage;
     QC 2026-11-05 §2). Its pack audio policy is `device-tts` and its profile sets
     `deviceVoiceScoredListening`: listening and dictation are graded through the phone's own
     Korean voice when a local one is installed. Without one, the item says "chưa có giọng
-    đọc trên máy", gives the install hint and is skipped, never counted wrong, so the A1
-    estimate counts only listening items the learner heard. Device voices differ in quality,
+    đọc trên máy", gives the install hint and is skipped, never counted wrong. The
+    result then says how many listening items were skipped and why; with none answered it
+    makes no statement about listening and none about a whole level (every course, QC
+    2026-12-22 §1.1). Numbers written as digits (3번, 2호선, 010-…) are read as the phone's
+    voice reads them. Device voices differ in quality,
     speed and dialogue (one voice reads both parts, the second at a lower pitch); none has
     been heard on a phone. Google Cloud TTS is prepared and off until the owner approves it
     (`OWNER-FINAL-CHECKLIST.md` B2);

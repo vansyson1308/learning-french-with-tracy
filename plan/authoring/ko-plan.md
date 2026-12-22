@@ -169,8 +169,9 @@ in `OWNER-FINAL-CHECKLIST.md` C asks for a licence review).
 
 - ko-en is never edited. Every one of its 57 words is a ko-vi lexeme with the pack's English gloss (`잘 가요`,
   `새끼 고양이` included, possible since spaced surfaces are allowed); no `legacy-unmapped.json` is needed.
-- No `src/content/ids/ko.json` is compiled yet. At promote: add `ko` to `V8_REKEYED_TARGETS` with a fixture
-  `v3-rc3-ko.json` and a test like `migrations-v8-ja.test.ts` (the roadmap's open blocker, legacy-course re-key).
+- **Done at promote (2026-12-22):** ko and zh are in `V10_REKEYED_TARGETS` (migration v10), not in `V8_REKEYED_TARGETS`: a
+  build at v9 may already be on a device (RC5), and a v8 list that grows later never runs for it. Fixture and test:
+  `src/lib/__tests__/migrations-v10-ko.test.ts`; backups of every older version go through the same step.
 
 ## 10. Decisions taken in session 1
 
