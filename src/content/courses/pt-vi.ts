@@ -2,7 +2,8 @@
 // Course bundle of pt-vi: pack + artifacts + bundled audio, loaded on demand (src/content/course-loaders.ts).
 import pack from "../packs/pt-vi.json";
 import { ARTIFACTS } from "../artifacts/pt-vi";
+import { AUDIO } from "../audio/pt-vi";
 import type { CourseBundle } from "../../lib/course-bundle";
 import type { Pack } from "../../lib/types";
 
-export const COURSE: CourseBundle = { id: "pt-vi", pack: pack as Pack, artifacts: ARTIFACTS, audio: {} };
+export const COURSE: CourseBundle = { id: "pt-vi", pack: pack as Pack, artifacts: ARTIFACTS, audio: AUDIO };

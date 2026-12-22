@@ -45,13 +45,13 @@ describe("voice samplers on the committed audio", () => {
     });
   }
 
-  test("fr and de play two dialogues with both voices; pt has no reception layer", () => {
-    for (const lang of ["fr", "de"]) {
+  test("fr, de and pt play two dialogues with both voices; a language without a reception layer has none", () => {
+    for (const lang of ["fr", "de", "pt"]) {
       const pick = pickSampler(packClips(lang), dialogueClips(lang));
       expect(pick.dialogues, lang).toHaveLength(COUNTS.dialogues);
       for (const d of pick.dialogues) expect(d.text, lang).toContain(" / ");
     }
-    expect(dialogueClips("pt")).toEqual([]);
+    expect(dialogueClips("xx")).toEqual([]);
   });
 
   test("the owner's checklist opens with the optional listening item", () => {

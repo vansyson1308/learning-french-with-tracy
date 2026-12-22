@@ -1,9 +1,11 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
-> **P3d(pt) tiếng Bồ Đào Nha cho người Việt (22/12/2026): @@AUDIO@@** Tiếng Brazil, đủ một khoá A1: 108 bài, 1.308 bài tập, 1.049 từ, 41 truyện, 22 hội thoại, 2 đề luyện A1. Vậy là đủ chín ngôn ngữ.
+> **P3d(pt) tiếng Bồ Đào Nha cho người Việt (22/12/2026): xong, đủ giọng đọc.** Tiếng Brazil, đủ một khoá A1: 108 bài, 1.308 bài tập, 1.049 từ, 41 truyện, 22 hội thoại, 2 đề luyện A1. Vậy là đủ chín ngôn ngữ.
 > - AI đã duyệt chín lượt: 655 phát hiện, trong đó 135 lỗi nặng. Kiểm tra độc lập 268 dòng còn 1,1 % có lỗi, giới hạn là 2 %.
 > - Phần luyện đề tên là "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)". Nó mượn cấu trúc của ACESSO và nói ngay từ đầu rằng ACESSO dùng tiếng Bồ Đào Nha châu Âu.
 > - Có mười quy tắc ngữ pháp. Người phản biện thử 351 câu đúng, bản đầu gọi nhầm 98 câu là sai; đã sửa, còn 15 câu hiếm gặp. Bản sửa giúp cả chín ngôn ngữ: khi câu của bạn có dấu phẩy ngay chỗ khác biệt thì app im lặng.
+> - Giọng đọc: 2.103 đoạn, 7,8 MB. Đọc lại theo máy nhận dạng, em bắt được giọng máy đánh vần chữ Việt ("phở" thành "letra um EDF"); nay đọc đúng. Âm thanh dùng Opus vì bản MP3 nặng 13,9 MB, vượt mức 12 MB.
+> - **Tiếng Đức được sửa giọng cùng lúc:** giọng máy không đọc được chữ số và dấu ngoặc kép, nên 35 câu có số từng phát ra tiếng vô nghĩa. Số nay được viết thành chữ trước khi đọc. Từ và cụm ngắn mà máy nhận dạng nghe ra đúng tăng từ 654 lên 807 trên 853.
 > - Tiến độ cũ của khoá `pt-en` được chuyển sang mã từ mới (progress v18), đã thử với bản sao lưu cũ.
 > - Chưa có người bản ngữ đọc, chưa ai nghe khoá này. Khoá mang nhãn beta cho đến khi anh đánh ☑ `ai-review:pt-vi`.
 > - Báo cáo: `plan/reports/P3d-pt.md`.
