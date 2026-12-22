@@ -19,7 +19,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ko_layers import DRAFTS, INDEX, check, check_vi, clip, content_refs, refs, report, write_jsonl  # noqa: E402
-from ko_spoken import THANKS, VIETNAM, WORK, G, join, name, say  # noqa: E402
+from ko_spoken import FACTORY, THANKS, VIETNAM, WORK, G, be, join, name, say, works_at  # noqa: E402
 from ko_text import _bare, ends_in_consonant, variants as fair  # noqa: E402
 
 OBJ = {"k": "ko.obj.speaking.formulaic", "l": "ko.obj.speaking.self_intro", "m": "ko.obj.speaking.give_info", "n": "ko.obj.speaking.describe"}
@@ -104,16 +104,24 @@ OPENERS = "|".join([join("죄송합니다|죄송해요", "여기가|역이|지�
                     join("죄송합니다|죄송해요", "역에|은행에|시청에|시장에|병원에", "어떻게 가요|어떻게 갑니까")])
 
 
+PLACES = [*(c + x for c in ("서울", "부산", "안산", "수원", "대전", "대구", "광주", "인천", "울산", "제주") for x in ("", "까지", "행")),
+          *(f"{c}역{x}" for c in ("서울", "부산", "대구", "수원", "안산", "대전") for x in ("", "까지")), "공항", "공항까지"]
+
+
 def tickets(n):
-    named = [f"{t} {n} 장" for t in ("표", "표를", "티켓", "티켓을", "차표", "기차표", "승차권", "어른", "안녕하세요", "저기요")]
+    named = [f"{t} {n} 장" for t in ("표", "표를", "티켓", "티켓을", "차표", "기차표", "버스표", "승차권", "어른", "성인", "안녕하세요", "저기요", *PLACES)]
     named += [f"{t} {n} 장{p}" for t in ("표", "티켓") for p in ("이", "을")]
-    named += [f"{c}{x} {n} 장" for c in ("서울", "부산", "안산", "수원", "대전", "대구") for x in ("", "까지", "행")]
-    return G("|".join(named), "주세요|주십시오|주시겠어요|부탁합니다|부탁해요|부탁드립니다|부탁드려요|필요해요|필요합니다|" + say("사다", "want shall will can? try"))
+    return G("|".join(named), "주세요|주십시오|주시겠어요|주실 수 있어요|줄 수 있어요|부탁합니다|부탁해요|부탁드립니다|부탁드려요|필요해요|필요합니다|" + say("사다", "want shall will can? try"))
 
 
-def looks(things, ending, adjective):
+# What else one says of the thing first (이 가방은 예쁘고 비싸요); the asked quality and its opposite are left out.
+QUALITIES = ("크다", "작다", "예쁘다", "좋다", "무겁다", "가볍다", "비싸다", "싸다", "귀엽다", "깨끗하다", "조용하다", "빠르다", "까맣다", "하얗다", "멋있다", "무섭다", "편하다", "따뜻하다")
+
+
+def looks(things, ending, adjective, *without):
     """A thing and what it is like, as one run: 상자는 작고 가방은 커요 is no big box. 상자가 아주 커요, 큰 상자."""
-    return G(join(things, ending) + "|" + join(adjective, things))
+    first = "|".join(["", *(q[:-1] + e for q in QUALITIES if q not in without for e in ("고", "지만"))])
+    return G(join(things, first, ending) + ("|" + join(adjective, things) if adjective else ""))
 
 
 CONCEPTS = {
@@ -129,19 +137,20 @@ CONCEPTS = {
  "l_from": G(VIETNAM), "cp4_vietnamese": G(VIETNAM + "|베트남 국적이에요|베트남 국적입니다"),
  "l_age": G("스물다섯 살이에요|스물다섯 살입니다|스물다섯 살이요|스물다섯이에요|스물다섯이요|스물다섯입니다|이십오 세예요|이십오 세입니다"),
  "pl_age": G("서른 살이에요|서른 살입니다|서른 살이요|서른이에요|서른이요|서른입니다|삼십 세예요|삼십 세입니다"),
- "l_work": G("|".join([join("공장에서", WORK), join("공장에|공장", say("다니다", "now on")), "직장은 공장이에요|직장은 공장입니다|공장 직원이에요|공장 직원입니다"])),
- "cp4_work_store": G("|".join([join("편의점에서", WORK + "|" + say("아르바이트~하다|아르바이트~ 하다|알바~하다|알바~ 하다", "now on")), join("편의점에|편의점", say("다니다", "now on")), "직장은 편의점이에요|직장은 편의점입니다|편의점 직원이에요|편의점 직원입니다"])),
+ "l_work": works_at("공장", FACTORY),
+ "cp4_work_store": works_at("편의점", join("편의점에서", say("아르바이트~하다|아르바이트~ 하다|알바~하다|알바~ 하다", "now on")), be("편의점 아르바이트생"), be("편의점 알바생"), be("편의점 알바")),
  "cp4_job": G("|".join(["회사원이에요|회사원입니다|회사 직원이에요|회사 직원입니다|회사원인데요|회사 직원인데요", join("회사에|회사", say("다니다", "now on") + "|다니는 사람|다니는 직원"), join("회사에서", WORK + "|일하는 직원"), "회사원으로 일해요|회사원으로 일합니다|회사원으로 일하고 있어요|회사원으로 일하고 있습니다"])),
- "l_like": G(join("축구|축구하고|축구와|축구 야구|축구와 야구|축구하고 야구|축구 경기|축구 보기|축구하기|" + join("축구|축구 경기", "보는|하는", "것|거|걸|게") + "|" + join("축구하는", "것|거|걸|게"), "좋아해요|좋아합니다|좋아하는데요|좋아요|좋습니다") + "|취미는 축구예요|운동은 축구예요|취미는 축구입니다|운동은 축구입니다"),
+ "l_like": G(join("축구|축구하고|축구와|축구랑", "농구|야구|배구|수영|운동|음악|영화|요리|노래|여행|커피", "좋아해요|좋아합니다|좋아요|좋습니다") + "|축구 좋아하고|축구 좋아해서|축구 좋아하지만|축구 좋아하는데|축구 좋아하니까|"
+             + join("축구|축구하고|축구와|축구 경기|축구 보기|축구하기|" + join("축구|축구 경기", "보는|하는", "것|거|걸|게") + "|" + join("축구하는", "것|거|걸|게"), "좋아해요|좋아합니다|좋아하는데요|좋아요|좋습니다") + "|취미는 축구예요|운동은 축구예요|취미는 축구입니다|운동은 축구입니다"),
  "m_time": G("여덟 시예요|여덟 시입니다|여덟 시네요|여덟 시인데요|여덟 시요|여덟 시 정각"), "cp4_time_ten": G("열 시예요|열 시입니다|열 시네요|열 시인데요|열 시요|열 시 정각"),
  "a1cap_time_nine": G("아홉 시예요|아홉 시입니다|아홉 시네요|아홉 시인데요|아홉 시요|아홉 시 정각"),
  "m_tickets": tickets("두"), "cp4_tickets_three": tickets("세"),
- "n_box": looks("상자|박스", BIG, "큰"), "n_car": looks("자동차|차|자동차 가격|차 가격|자동차 값|차 값", DEAR, "비싼"), "n_cat": looks("고양이|새끼 고양이", SMALL, "작은"), "pl_big_car": looks("자동차|차", BIG, "큰"),
- "cp4_desc_dog": looks("개|강아지|게|몸", BIG, "큰"), "cp4_desc_room": looks("방", SMALL + "|좁아요|좁습니다|좁네요|좁고|좁은데요", "작은|좁은"), "cp4_desc_bag": looks("가방|가방 가격|가방 값", DEAR, "비싼"),
+ "n_box": looks("상자|박스", BIG, "큰", "크다", "작다"), "n_car": looks("자동차|차|자동차 가격|차 가격|자동차 값|차 값", DEAR, "비싼", "비싸다", "싸다"), "n_cat": looks("고양이|새끼 고양이", SMALL, "작은", "작다", "크다"), "pl_big_car": looks("자동차|차", BIG, "큰", "크다", "작다"),
+ "cp4_desc_dog": looks("개|강아지|게|몸", BIG, "큰", "크다", "작다"), "cp4_desc_room": looks("방", SMALL + "|좁아요|좁습니다|좁네요|좁고|좁은데요", "작은|좁은", "작다", "크다"), "cp4_desc_bag": looks("가방|가방 가격|가방 값", DEAR, "비싼", "비싸다", "싸다"),
  # 싼 자전거 is a run of 비싼 자전거: only WHOLE holds it
- "cp4_desc_bike": G(join("자전거|자전거 가격|자전거 값", "싸요|쌉니다|싸네요|싸고|싼데요")),
- "n_weekend": G("지난 주말|지난주 주말|저번 주말", "부산에|부산으로|부산 여행|" + join("부산", "갔어요|갔습니다|다녀왔어요|다녀왔습니다|갔다 왔어요|갔다 왔습니다"), "갔어요|갔습니다|갔다 왔어요|갔다 왔습니다|다녀왔어요|다녀왔습니다|갔었어요"),
- "n_tomorrow": G("내일", "친구", say("만나다", "now will shall want try") + "|볼 거예요|볼 겁니다|만나러 갈 거예요|만나러 가요|만나러 갑니다"),
+ "cp4_desc_bike": looks("자전거|자전거 가격|자전거 값", "싸요|쌉니다|싸네요|싸고|싼데요", "", "싸다", "비싸다"),
+ "n_weekend": G("지난 주말|지난주 주말|저번 주말", "부산에|부산으로|부산 여행|" + join("부산", "갔어요|갔습니다|다녀왔어요|다녀왔습니다|갔다 왔어요|갔다 왔습니다"), "갔어요|갔습니다|갔다 왔어요|갔다 왔습니다|다녀왔어요|다녀왔습니다|갔었어요|갔고|갔는데|부산에 가서|부산 가서"),
+ "n_tomorrow": G("내일", "친구", say("만나다", "now will shall want try") + "|친구 만나고|친구 만나서|친구 볼 거예요|친구 볼 겁니다|친구들 볼 거예요|친구 볼게요|만나러 갈 거예요|만나러 가요|만나러 갑니다"),
 }
 
 
@@ -153,12 +162,12 @@ def marked(n):
 def price(amount, unit, *things):
     """Whole answers to a price question, so that a price for two pieces stays out: the thing named, pointed at or left
     out, its price, or one piece of it (도시락은 / 이 도시락 / 도시락 가격은 / 도시락 한 개에 사천오백 원이에요)."""
-    heads = ["", "이거", "이거는", "이건", "이것은", "이게", "이것이", "손님,", *marked("가격"), *marked("값"), "이 가격은"]
+    heads = ["", "이거", "이거는", "이건", "이것은", "이게", "이것이", "손님,", *marked("가격"), *marked("값"), "이 가격은", "모두", "전부", "다 해서", "그거", "그거는", "그건", "저거", "저거는", "저건"]
     for t in things:
-        heads += [h for n in (t, f"이 {t}", f"{t} 가격", f"{t} 값", f"이 {t} 가격") for h in marked(n)]
+        heads += [h for n in (t, f"이 {t}", f"저 {t}", f"그 {t}", f"{t} 가격", f"{t} 값", f"이 {t} 가격") for h in marked(n)]
     for t in ("", "이거", "이건", *(h for t in things for h in (t, f"이 {t}", marked(t)[1], f"이 {marked(t)[1]}"))):
         heads += [f"{t} {u}".strip() for u in ("하나", "하나에", unit, f"{unit}에", marked(unit)[1])]
-    return [f"{t} {amount} 원{e}".strip() for t in dict.fromkeys(heads) for e in ("이에요", "입니다", "이요", "인데요")]
+    return [f"{t} {amount} 원{e}".strip() for t in dict.fromkeys(heads) for e in ("이에요", "입니다", "이요", "인데요", " 주세요", " 주시면 돼요")]
 
 
 def weekday(d):
@@ -173,7 +182,7 @@ def birthday(day):
 def counted(n):
     """The number of tickets without the word for ticket, or without a verb: whole answers, so that 사진 두 장 주세요 stays out."""
     return ([f"{n} 장 {x}" for x in ("주세요", "주십시오", "좀 주세요", "주시겠어요", "부탁합니다", "부탁해요", "부탁드립니다", "필요해요", "필요합니다", "사고 싶어요", "살게요")]
-            + [f"{t}{n} 장{e}" for t in ("", "표 ", "표를 ", "티켓 ", "티켓을 ") for e in ("이요", "요")])
+            + [f"{t} {n} 장{e}".strip() for t in ("", "표", "표를", "티켓", "티켓을", "어른", "성인", "어른 표", *(p for p in PLACES if not p.endswith("행"))) for e in ("이요", "요")])
 
 
 WHOLE = {
@@ -188,13 +197,17 @@ WHOLE = {
  "m_birthday": birthday("오월 십일"), "a1cap_birthday": birthday("구월 이십일"),
  "m_tickets": counted("두"),
  "cp4_tickets_three": counted("세"),
- "k_leave_first": ["저 갈게요. 수고하세요", "저 먼저 갈게요. 수고하세요"],
+ "k_leave_first": [f"{a}{v}. 수고하세요" for a in ("", "저 ", "저 이제 ", "저 먼저 ", "이제 ") for v in ("갈게요", "가 볼게요", "가 보겠습니다", "퇴근할게요")] + ["먼저 가서 죄송합니다", "먼저 퇴근해서 죄송합니다", "저 이제 퇴근할게요", "이제 퇴근할게요", "이제 퇴근하겠습니다"],
  "cp4_desc_bike": [f"{d}{a}싼 자전거{e}" for d in ("", "이거 ", "이거는 ", "이건 ", "이것은 ", "이 자전거는 ", "이 자전거가 ") for a in ("", "아주 ", "정말 ") for e in ("예요", "입니다", "네요")] + ["싼 자전거가 있어요", "싼 자전거가 있습니다"],
 }
 
 
-# Runs that take a concept match away (refusedConcepts): a right phrase about the wrong day.
-REFUSED = {"n_tomorrow": ["내일모레", "내일 모레", "모레", "어제"]}
+# Runs that take a concept match away (refusedConcepts): a right phrase about the wrong day or person, another word that
+# ends in the thing's syllable (무지개, 두 개, 녹차), or the thing not there.
+CARS = ["녹차", "홍차", "기차", "주차", "차 마", "차를 마"]
+REFUSED = {"n_tomorrow": ["내일모레", "내일 모레", "모레", "어제 친구", "어제 만나", "친구가", "친구들이"],
+           "cp4_desc_dog": ["무지개", "번개", "베개", "조개", "한 개", "두 개", "세 개", "네 개", "하나 개"], "n_car": CARS, "pl_big_car": CARS,
+           "n_box": ["상자 없어요", "상자 없습니다", "박스 없어요", "상자 아니"]}
 
 
 def prompt(instr, facts, emoji):

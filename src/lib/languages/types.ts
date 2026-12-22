@@ -95,6 +95,10 @@ export type SlotRunRules = {
   whole?: (token: string) => boolean;
   insertions?: {
     words: readonly string[];
+    /** Regular expression sources of further units, for words that combine (ko 제 친구들하고, 여덟 시간), without spaces. */
+    patterns?: readonly string[];
+    /** The longest gap in answer tokens; absent = 4. */
+    maxTokens?: number;
     numerals?: readonly string[];
     measures?: readonly string[];
     titled?: { prefixes: readonly string[]; titles: readonly string[] };
@@ -106,13 +110,14 @@ export type SlotRunRules = {
  * data for the speech grader (whole-utterance variants only; concept slots are runs already). The transcript is
  * `leading` + variant + `trailing`, compared without token boundaries; every content word of the variant stays exact.
  *  - `leading`: fillers and `vocatives` (at most two pieces: 嗯，组长，…);
- *  - `trailing`: `vocatives` and the `particles` (at most two pieces). A particle may carry conditions on the variant —
+ *  - `trailing`: `vocatives`, `closing` words (ko 감사합니다) and the `particles` (at most two pieces). A particle may carry conditions on the variant —
  *    its last token among `ifLast`, or a token among `ifContains` (any one holding is enough; none = any variant) —
  *    and no particle follows a variant that already ends with one of `finals`.
  */
 export type UtteranceFrame = {
   leading?: readonly string[];
   vocatives?: readonly string[];
+  closing?: readonly string[];
   particles?: readonly { particle: string; ifLast?: readonly string[]; ifContains?: readonly string[] }[];
   finals?: readonly string[];
 };

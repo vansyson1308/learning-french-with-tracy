@@ -300,7 +300,8 @@ ANSWER_ONLY = [
     ("그렇지만", "conjunction"), ("그래도", "conjunction"), ("그럼", "interjection"), ("또", "adverb"), ("조금", "adverb"), ("정말", "adverb"), ("진짜", "adverb"), ("매우", "adverb"), ("참", "adverb"), ("무척", "adverb"), ("요즈음", "noun"), ("베트남인", "noun"), ("총", "adverb"), ("모두", "adverb"),
     # spoken answers (ko-speech-s4.py, ko-scenarios-s6.py)
     ("태어나다", "verb"), ("다니다", "verb"), ("아뇨", "interjection"), ("아니오", "interjection"), ("진심", "noun"), ("녹차", "noun"), ("티켓", "noun"), ("복통", "noun"), ("배탈", "noun"),
-    ("부탁하다", "verb"), ("부탁드리다", "verb"), ("축하하다", "verb"), ("축하드리다", "verb"), ("감사하다", "adjective"), ("감기약", "noun"), ("약속", "noun"),
+    ("부탁하다", "verb"), ("부탁드리다", "verb"), ("축하하다", "verb"), ("축하드리다", "verb"), ("감사하다", "adjective"), ("감기약", "noun"), ("약속", "noun"), ("성인", "noun"),
+    *((c, "noun") for c in "제주 대전 대구 광주 울산 서울역 부산역 대구역 수원역 안산역 대전역".split()),
     # typed answers of the second review pass
     ("연차", "noun"), ("이체", "noun"), ("이체하다", "verb"), ("계좌", "noun"), ("꺾다", "verb"), ("전철역", "noun"), ("접속", "noun"), ("접속하다", "verb"), ("연결", "noun"),
     ("연결하다", "verb"), ("연결되다", "verb"), ("도보", "noun"), ("지각하다", "verb"), ("출근하다", "verb"), ("요리", "noun"), ("계속", "adverb"), ("두통", "noun"), ("그러나", "conjunction"), ("데", "noun"),
@@ -323,7 +324,7 @@ def _answer_forms(lemma, adjective):
 
 
 ANSWER_FORMS.update({"누구십니까": "formal", "만납시다": "formal", "봅시다": "formal", "몇이에요": "haeyo", "몇이세요": "haeyo", "몇입니까": "formal", "몇이십니까": "formal", "있으세요": "haeyo", "있으십니까": "formal", "호아라고": "connective", "마이라고": "connective", "없는데요": "haeyo", "원인데요": "haeyo",
-                     **{n + e: "haeyo" for n in ("월요일", "금요일", "일요일", "십일", "이십일", "시") for e in ("이네요", "인데요")}, "시네요": "haeyo", "자전거네요": "haeyo", "어제부터인데요": "haeyo", "물론이죠": "haeyo", "못하지만": "connective", "가지고": "connective"})  # the names of two scenarios, with -(이)라고 하다
+                     **{n + e: "haeyo" for n in ("월요일", "금요일", "일요일", "십일", "이십일", "시") for e in ("이네요", "인데요")}, "시네요": "haeyo", "자전거네요": "haeyo", "어제부터인데요": "haeyo", "물론이죠": "haeyo", "못하지만": "connective", "가지고": "connective", "그건": "noun", "저건": "noun", "주시면": "connective"})  # the names of two scenarios, with -(이)라고 하다
 
 
 class Index:

@@ -13,7 +13,7 @@
  * asks for the negation and is matched as before.
  */
 
-import { slotRunSpans } from "./runs";
+import { slotRunSpans, type Span } from "./runs";
 import type { LanguageRules, NegationRules, SlotRunRules } from "./types";
 
 /** Text → its normalized form with tokens space-separated (normalizeSpoken, normalizeWritten, a reading). */
@@ -168,16 +168,19 @@ export function negationAwareMatcher(
   /** Answer-key review pass 2: the writing rubric's slot runs (insertions, joined tokens); absent = exact runs. */
   runs?: SlotRunRules,
   /** The same normalizer for the plugin's own phrases, where the caller keeps their results (authoredNormalizer). */
-  normalizeAuthored: Normalizer = normalize
+  normalizeAuthored: Normalizer = normalize,
+  /** Whether an occurrence counts at all (the writing rubric's refused runs); absent = every one. */
+  counts: (span: Span) => boolean = () => true
 ): RunMatcher {
   const negation = rules.negation;
-  const plain: RunMatcher = (needle) => slotRunSpans(tokens, needle, runs).length > 0;
+  const spansOf = (needle: readonly string[]) => slotRunSpans(tokens, needle, runs).filter(counts);
+  const plain: RunMatcher = (needle) => spansOf(needle).length > 0;
   if (negation === undefined) return plain;
   const clauses = raw === null ? tokens.map(() => 0) : clausesOf(raw, tokens, normalize, negation);
   const seq = unitsOf(tokens, clauses, negation.unit);
   const found = negatorsIn(seq, negation, normalizeAuthored);
   return (needle) => {
-    const spans = slotRunSpans(tokens, needle, runs);
+    const spans = spansOf(needle);
     if (spans.length === 0) return false;
     if (found.length === 0 || isNegation(needle, negation, normalizeAuthored)) return true;
     return spans.some(([first, end]) => {

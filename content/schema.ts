@@ -175,6 +175,8 @@ function writingSlotSchema<D extends z.ZodTypeAny>(description: D) {
     cueProvided: z.boolean(),
     /** The slot may be realized in several places without counting as keyword stuffing: a letter's closing ("Thank you. Best regards"). */
     repeatable: z.boolean().optional(),
+    /** Runs that say the slot of something else (ko 내일 쉬어도 돼요 where today is asked for); src/lib/writing/rubric.ts. */
+    refused: z.array(z.string().min(1)).min(1).optional(),
   });
 }
 

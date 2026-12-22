@@ -107,6 +107,15 @@ VIETNAM = "|".join([be("베트남 사람"), be("베트남인"), be("베트남"),
                    + [f"베트남 {t}{x}" for t in _TOWNS.split("|") for x in ("에서 왔어요", "에서 왔습니다", " 사람", "이에요" if ends_in_consonant(t) else "예요", "입니다")])
 # what one does there, after "공장에서" / "편의점에서"
 WORK = say("일~하다|일~ 하다|근무하다", "now on") + "|일하는 사람"
+
+
+def works_at(place, *more):
+    """Working at a place, as one run: 공장 옆 식당에서 일해요 is the restaurant."""
+    return G("|".join([join(f"{place}에서", "|오늘", WORK + "|일하는 직원|일하는데|일하고요"), join(f"{place}에|{place}", say("다니다", "now on") + "|다니는 사람|다니는 직원"), f"직장은 {place}이에요|직장은 {place}입니다|{place}이 직장이에요",
+                       *(be(f"{place} {w}") for w in ("직원", "근로자", "노동자")), *more]))
+
+
+FACTORY = join("공장에서", "자동차|옷|핸드폰|상자|기계", "만들어요|만듭니다|만들고 있어요|만들고 있습니다")
 # paying by card, said or asked
 CARD = "|".join([join("카드로", say("하다|계산하다|결제하다|내다|지불하다", "now shall will lets want can? may? if give") + "|돼요|되나요|됩니까|될까요"),
                  join("카드로", "|계산|결제", "부탁해요|부탁합니다|부탁드려요|부탁드립니다"), join("카드|카드도|카드 결제", "돼요|되나요|됩니까|될까요|가능해요"), "카드 받아요|카드 받으세요|카드 할게요|카드 괜찮아요|카드로 괜찮아요", say("카드 결제하다|카드 계산하다|카드~ 쓰다|카드~ 사용하다|카드로 돈~ 내다", "shall will want can? may?"),
@@ -123,5 +132,7 @@ def way(place, *more):
         ro = p + ("으로" if c and not p.endswith("울") else "로")
         goal += [f"{p}에", f"{p}까지", ro]
         to += [p + ("이" if c else "가"), p + ("은" if c else "는"), p + ("을" if c else "를"), f"{p}도", *(f"{p} {x}" for x in ("어디", "어떻게", "가는", "가려면", "가려고", "가고", "찾고", "근처", "위치"))]
-    return G("|".join(to + goal), "|".join([WHERE, join("어떻게", "|".join(goal), say("가다", "now? can? must? if")), "근처|어느 쪽|어떻게 가는지|어떻게 해요|어떻게 합니까|어떻게 해야 돼요|어떻게 해야 해요|어떻게 해야 합니까|길 좀|길을 알려 주세요|길을 가르쳐 주세요",
+    # without a particle: 이 근처에 은행 있어요?
+    here = join("근처에|근처|주변에|여기", place, "있어요|있습니까|있나요|있을까요|없어요|없나요")
+    return G("|".join([*to, *goal, here, join("근처에", place)]), "|".join([WHERE, here, join("어떻게", "|".join(goal), say("가다", "now? can? must? if")), "근처|어느 쪽|어떻게 가는지|어떻게 해요|어떻게 합니까|어떻게 해야 돼요|어떻게 해야 해요|어떻게 해야 합니까|길 좀|길을 알려 주세요|길을 가르쳐 주세요",
                               join("어떻게", say("가다", "now? can? must? if")), say("가다", "want try"), say("찾다", "now on"), *more]))

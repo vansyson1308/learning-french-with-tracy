@@ -1613,3 +1613,12 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — ko-vi: recheck of fix list A
 
 - compile: changed  src/content/interaction/ko-scenarios.json
+
+## 2026-12-22 — ko-vi second recheck (refix-c): 31 findings on spoken, scenario and writing answers; WritingSlot.refused
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/writing/ko-writing.json

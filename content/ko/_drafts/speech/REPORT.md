@@ -1,6 +1,6 @@
 # speech — ingest report (ko-vi)
 
-Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 0
+Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 3
 
 ## Records
 
@@ -61,7 +61,9 @@ Records: 54 · schema-valid: 54 · failed: 0 · validator errors after merge: 0
 
 ## Validator errors (fix these records and ingest again)
 
-- none
+- speech: ko-vi:ul-l1-e8: requiredConcepts differ from item ko.speak.l_work
+- speech: ko-vi:ul-l3-e8: requiredConcepts differ from item ko.speak.l_work
+- speech: ko-cpx-s4-work_store: requiredConcepts differ from item ko.speak.cp4_work_store
 
 ## Written
 

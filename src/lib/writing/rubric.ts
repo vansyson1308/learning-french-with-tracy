@@ -28,7 +28,7 @@ import { msg, type Message } from "../i18n/message";
 import { authoredNormalizer, negationAwareMatcher } from "../languages/negation";
 import { withoutOtherPeople } from "../languages/other-person";
 import { alignedMatchKind, bestMatchKind, type MatchKind } from "../languages/reading-input";
-import { slotRunSpans } from "../languages/runs";
+import { slotRunSpans, type Span } from "../languages/runs";
 import type { LanguageRules } from "../languages/types";
 import { normalizeSpoken } from "../speech/grader";
 
@@ -45,6 +45,12 @@ export type WritingSlot = {
   cueProvided: boolean;
   /** A letter's closing: "Thank you. Best regards" is one ending, so realizing it twice is not keyword stuffing. */
   repeatable?: boolean;
+  /**
+   * D-10 second recheck (ko-vi): runs that say the slot's words of something else (내일 쉬어도 돼요 where today is asked
+   * for). A variant inside or across such a run does not count; one that holds the whole run and more does (오늘하고 내일
+   * 쉬어도 돼요), and so does another occurrence elsewhere in the answer.
+   */
+  refused?: string[];
 };
 
 export type WritingRubric = {
@@ -118,13 +124,18 @@ function slotMatch(raw: string, answerTokens: string[], slot: WritingSlot, rules
   const normalize = (text: string) => normalizeWritten(text, rules);
   const polarity = slot.cueProvided ? {} : rules;
   // Answer-key review pass 2: a plugin may let a slot take insertions and joined tokens (zh 喝一杯咖啡, 138 1234 5678).
-  const plain = negationAwareMatcher(polarity, raw, answerTokens, normalize, rules.slotRuns, authoredWritten(rules));
+  const matcher = (tokens: string[]) => {
+    const refused = (slot.refused ?? []).flatMap((run) => slotRunSpans(tokens, tokensOf(authoredWritten(rules)(run)), rules.slotRuns));
+    const counts = ([a, b]: Span) => !refused.some(([x, y]) => x < b && a < y && !(a <= x && y <= b && b - a > y - x));
+    return negationAwareMatcher(polarity, raw, tokens, normalize, rules.slotRuns, authoredWritten(rules), refused.length > 0 ? counts : undefined);
+  };
+  const plain = matcher(answerTokens);
   return bestMatchKind(
     slot.variants.map((variant) => {
       const key = authoredWritten(rules)(variant);
       const aligned = align?.(answerTokens.join(" "), key);
       const keyTokens = tokensOf(key);
-      const matches = aligned === undefined ? plain : negationAwareMatcher(polarity, raw, tokensOf(aligned), normalize, rules.slotRuns, authoredWritten(rules));
+      const matches = aligned === undefined ? plain : matcher(tokensOf(aligned));
       if (!matches(keyTokens)) return null;
       return aligned === undefined || plain(keyTokens) ? "script" : alignedMatchKind(rules);
     })

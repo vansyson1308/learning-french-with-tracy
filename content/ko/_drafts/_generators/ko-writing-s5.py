@@ -108,7 +108,7 @@ AILING = now("아프다") + past("아프다") + link("아프다", True)
 UNWELL = x(["몸"], ["안 좋아요", "안 좋습니다", "안 좋아서", "안 좋고", "안 좋은데", "좋지 않아요", "좋지 않습니다", "좋지 않아서"])
 COLD = (x(["감기에", "감기"], past("걸리다") + ["걸려서", "걸렸는데", "걸렸으니까", "걸린 것 같아요", "걸린 것 같습니다"]) + cop("감기")
         + ["감기라서", "감기 때문에", "감기 심해요", "감기 심합니다", "감기 심해서", "감기 있어요", "감기 있습니다", "감기가 들었어요", "감기 들었어요", "감기가 들어서", "감기 들어서"])
-SICK = AILING + UNWELL + COLD + ["열이 나요", "열이 납니다", "열이 나서", "열이 있어요", "열이 있습니다", "두통이 있어요", "두통이 있습니다", "배탈이 났어요", "배탈이 났습니다", "기침을 해요", "기침을 합니다", "몸살이 났어요", "몸살 났어요", "몸살이 나서", "몸살 나서"]
+SICK = AILING + UNWELL + COLD + ["열이 나요", "열이 납니다", "열이 나서", "열이 있어요", "열이 있습니다", "두통이 있어요", "두통이 있습니다", "배탈이 났어요", "배탈이 났습니다", "기침을 해요", "기침을 합니다", "몸살이 났어요", "몸살 났어요", "몸살이 나서", "몸살 나서", "몸살이에요", "몸살입니다"]
 # A question carries its mark, so its 합쇼체 is a question too (쉬어도 됩니까, never the permission 쉬어도 됩니다).
 MAY = ["돼요?", "될까요?", "되나요?", "되겠습니까?", "괜찮아요?", "괜찮을까요?"]
 CAN = ["수 있어요?", "수 있을까요?", "수 있나요?", "수 있겠습니까?"]
@@ -124,6 +124,17 @@ NOT_WORK = (x(["출근", "일"], NOT_DO) + x(["출근하지", "일하지"], ["�
 REST = (ASK_OFF + now("쉬다") + plan("쉬다") + ["쉬어야 해요", "쉬어야 돼요", "쉬어야 합니다", "안 가요", "안 갑니다", "출근 안 해요", "출근 안 합니다", "휴가 쓸게요", "휴가 쓰겠습니다",
                                        "휴가 쓸 거예요", "휴가 쓸 겁니다", "휴가 신청할게요", "휴가 신청하겠습니다", "휴가 신청해요", "휴가 신청합니다"]
         + x(["연차"], ["쓸게요", "쓰겠습니다", "쓸 거예요", "신청할게요", "신청하겠습니다"]) + x(["휴가", "연차"], ["낼게요", "내겠습니다", "낼 거예요", "낼 겁니다"] + [f"{v} {e}" for v in ("써야", "내야") for e in ("해요", "돼요", "합니다", "됩니다")]) + ["결근하겠습니다", "결근할게요"] + NOT_GO + NOT_WORK)
+# Today is asked for: tomorrow or another day does not do it (오늘 쉬고 내일 출근할게요 and 오늘하고 내일 쉬어도 돼요? do).
+TODAY_OFF = x(["오늘", "오늘은", "오늘 하루", "오늘만"], ["쉬고"], ["내일", "내일부터", "내일은"], ["회사에", ""], plan("가다") + plan("출근하다") + plan("일하다") + now("출근하다") + now("가다")) + x(["오늘하고 내일", "오늘과 내일", "오늘이랑 내일", "오늘부터 내일까지"], ASK_OFF)
+WEEK = [d + "요일" for d in "월화수목금토일"]
+
+
+def other_days(*days):
+    """Runs that ask for another day off (WritingSlot.refused)."""
+    return x([d + e for d in days for e in ("", "에", "은", "에는")], ["", "하루", "회사에", "출근", "일"], ["쉬어도", "쉴", "쉬고 싶어요", "쉬고 싶습니다", "쉬고 싶은데", "쉬면", "쉬겠습니다", "쉬어요", "쉬어야", "휴가", "연차", "안 가도", "못"])
+
+
+NOT_TODAY = other_days("내일", "모레", "주말", "다음 주", *WEEK)
 LATE_SORRY = x(["늦어서"], ["죄송합니다", "죄송해요", "미안합니다"])
 # What the writer is going to do, so not 늦었어요 ("I was late"), which stands in q_late after the bus that does not come.
 LATE = (now("늦다") + plan("늦다") + ["늦어서"] + now("지각하다") + plan("지각하다")
@@ -234,7 +245,7 @@ GUIDED = {
              ("work", "bạn đi làm", x(["회사에", "회사로", "공장에", "직장에", "일하러"], WENT) + x(["회사에", "공장에"], ["버스로", "걸어서", "버스 타고", "자전거로", "일하러"], now("가다") + past("가다")) + now("출근하다") + past("출근하다")
               + now("일하다") + past("일하다") + ["일 시작해요", "일 시작합니다"], False)], 5, 45, "아침을 먹어요. 그리고 회사에 가요.", None),
  "q_sick": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: chào, báo bạn bị ốm, và hôm nay bạn xin nghỉ.", None,
-            [("greeting", "lời chào", GREET, False), ("sick", "bạn bị ốm", SICK, False), ("rest", "xin nghỉ", REST, False)], 5, 60,
+            [("greeting", "lời chào", GREET, False), ("sick", "bạn bị ốm", SICK, False), ("rest", "xin nghỉ", REST + TODAY_OFF, False, NOT_TODAY)], 5, 60,
             "반장님, 안녕하세요. 몸이 아파요. 오늘 쉬어도 돼요?", None),
  "q_late": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: báo xe buýt không đến, xin lỗi lịch sự, và nói bạn sẽ đến muộn.", None,
             [("bus", "xe buýt không đến",
@@ -316,7 +327,8 @@ RESERVED = {
                   "저는 고기를 안 먹어요.", None),
  "cp5_like_music": ("simple_description", SENT, "Hãy viết một câu nói rằng bạn thích âm nhạc.", None,
                     [("like", "bạn thích âm nhạc", ["음악을 좋아해요"] + x(["음악", "음악 듣는 것", "음악 듣는 걸", "음악 듣는 거", "음악 듣기"], LIKE + ["사랑해요", "사랑합니다"])
-                      + x(["음악", "음악 듣는 것", "음악 듣는 게"], now("좋다") + ["좋고"]), False)], 2, 30, "저는 음악을 좋아해요.", None),
+                      + x(["음악", "음악 듣는 것", "음악 듣는 게"], now("좋다") + ["좋고"])
+                      + x([n + e for n in ("음악",) for e in ("하고", "이랑", "과", "")], ["영화", "축구", "운동", "요리", "책", "게임", "여행", "노래", "커피", "음식"], LIKE + now("좋다")), False)], 2, 30, "저는 음악을 좋아해요.", None),
  "cp5_sister": ("simple_description", SENT, "Hãy viết hai câu về chị gái bạn (bạn là nữ): chị ấy tên là Thúy, và chị ấy là y tá.", [("Tên", "Thúy (viết 투이)")],
                 # The name must be the sister's: 저는 투이예요 and 제 이름은 투이예요 are the wrong person.
                 [("sister", "từ gọi chị gái khi bạn là nữ", cop("언니", plain=True) + ["언니는"], False),
@@ -337,9 +349,9 @@ RESERVED = {
                     [("who", "tên người nhận", to("란", "언니", "누나"), True), ("movie", "xem phim", cop("영화", plain=True) + cop("영화관", plain=True) + ["극장에"], False),
                      ("time", "giờ hẹn", at("일곱", "영화를", "영화 볼까요?", "영화 볼래요?", "영화 봐요", "영화 봅시다", "영화 보러", "영화 같이", "영화 어때요?", "같이", "우리 같이", "극장에", "영화관에", "영화관에서") + at("열아홉"), True), ("invite", "lời rủ", INVITE, False)], 6, 45, "란 씨, 일곱 시에 같이 영화 볼까요?", None),
  "cp5_note_sick": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: chào, báo bạn bị cảm, và hôm nay bạn xin nghỉ.", None,
-                   [("greeting", "lời chào", GREET, False), ("cold", "bạn bị cảm", COLD, False), ("rest", "xin nghỉ", REST, False)], 5, 60, "반장님, 안녕하세요. 감기에 걸렸어요. 오늘 쉬어도 돼요?", None),
+                   [("greeting", "lời chào", GREET, False), ("cold", "bạn bị cảm", COLD, False), ("rest", "xin nghỉ", REST + TODAY_OFF, False, NOT_TODAY)], 5, 60, "반장님, 안녕하세요. 감기에 걸렸어요. 오늘 쉬어도 돼요?", None),
  "cp5_note_late": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: xin lỗi lịch sự, và báo bạn sẽ đến muộn khoảng 15 phút.", [("Đến muộn", "15 phút")],
-                   [("sorry", "lời xin lỗi lịch sự", SORRY, False), ("minutes", "đến muộn bao lâu", cop("십오 분", plain=True), True), ("late", "bạn sẽ đến muộn", LATE, False)], 4, 45,
+                   [("sorry", "lời xin lỗi lịch sự", SORRY, False), ("minutes", "đến muộn bao lâu", cop("십오 분", plain=True), True), ("late", "bạn sẽ đến muộn", LATE, False, x(["버스", "지하철", "기차"], ["십오 분", "십오 분쯤", "십오 분 정도"], now("늦다") + ["늦게"]))], 4, 45,
                    "죄송합니다. 십오 분 늦어요.", None),
  "cp5_mail_shift": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: chào, rồi hỏi thứ Bảy bạn có thể nghỉ không.", [("Ngày", "thứ Bảy")],
                     [("greeting", "lời chào", GREET, False), ("day", "ngày nghỉ", ["토요일에"] + cop("토요일", plain=True), False), ("rest", "câu hỏi xin nghỉ", ASK_OFF, False)], 5, 50,
@@ -374,7 +386,7 @@ RESERVED = {
                        [("greeting", "lời chào", GREET, False), ("day", "ngày nghỉ", ["목요일에"] + cop("목요일", plain=True), False),
                         ("hospital", "bạn đi bệnh viện", x(["병원에"], now("가다") + ["가야 해요", "가야 돼요", "가야 합니다", "가야 해서", "가야 돼서", "가고 싶어요", "가고 싶습니다", "가서", "가니까", "가는데", "가기 때문에", "가려고 해요", "가려고 합니다"] + plan("가다"))
                          + ["병원 예약이 있어요", "병원 예약이 있습니다", "병원 진료가 있어요", "병원 진료가 있습니다", "병원 가요", "병원 갑니다"], False),
-                        ("rest", "xin nghỉ", REST, False)], 5, 60, "반장님, 안녕하세요. 목요일에 병원에 가요. 목요일에 쉬어도 돼요?", None),
+                        ("rest", "xin nghỉ", REST, False, other_days("오늘", "내일", "모레", "주말", "다음 주", *(d for d in WEEK if d != "목요일")))], 5, 60, "반장님, 안녕하세요. 목요일에 병원에 가요. 목요일에 쉬어도 돼요?", None),
 }
 
 # Words of the variants that are in neither the course nor ko_text.ANSWER_ONLY: accepted from a learner, never shown (the
@@ -397,7 +409,7 @@ def spelled_right(tid, sid, v):
             PROBLEMS.append(f"{tid} / {sid}: {v!r}: {w!r} is neither a course word nor in ANSWER_WORDS")
 
 
-def slot(tid, sid, desc, listed, cue=False, repeatable=True):
+def slot(tid, sid, desc, listed, cue=False, refused=(), repeatable=True):
     """One rubric slot: the variants in order, each followed by its 합쇼체, once per spelling (spaces do not count). A
     proposal's 합쇼체 is -(으)ㅂ시다: 봐요 beside a listed 봅시다 takes no 봅니다."""
     check_vi(tid, desc)
@@ -410,7 +422,7 @@ def slot(tid, sid, desc, listed, cue=False, repeatable=True):
                 seen.add(_bare(f))
                 spelled_right(tid, sid, f)
                 out.append(f)
-    return {"id": sid, "description": {"vi": desc}, "variants": out, "cueProvided": cue, **({"repeatable": True} if repeatable else {})}
+    return {"id": sid, "description": {"vi": desc}, "variants": out, "cueProvided": cue, **({"repeatable": True} if repeatable else {}), **({"refused": list(dict.fromkeys(refused))} if refused else {})}
 
 
 def task(slug, spec, reserved):

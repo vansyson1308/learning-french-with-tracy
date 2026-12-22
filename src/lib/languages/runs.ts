@@ -16,7 +16,7 @@ import type { SlotRunRules } from "./types";
 /** [first token, one past the last token] of one occurrence. */
 export type Span = [number, number];
 
-/** The longest gap tried, in answer tokens (一 杯 了 …). */
+/** The longest gap tried, in answer tokens (一 杯 了 …), where the plugin gives none. */
 const MAX_GAP_TOKENS = 4;
 
 function exactSpans(tokens: readonly string[], needle: readonly string[]): Span[] {
@@ -32,31 +32,38 @@ function exactSpans(tokens: readonly string[], needle: readonly string[]): Span[
 
 type Insertions = NonNullable<SlotRunRules["insertions"]>;
 
+const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\/-]/g, "\\$&");
+/** Alternatives, the longest first. */
+const oneOf = (list: readonly string[]) => `(?:${[...list].filter((t) => t.length > 0).sort((a, b) => b.length - a.length).map(literal).join("|")})`;
+
+/** Per insertion data: a gap as a sequence of units, and the same with a title prefix as its last unit. */
+const compiled = new WeakMap<Insertions, { plain: RegExp; beforeTitle: RegExp }>();
+
+function gapOf(insertions: Insertions): { plain: RegExp; beforeTitle: RegExp } {
+  const known = compiled.get(insertions);
+  if (known) return known;
+  const measures = insertions.measures ?? [];
+  const numerals = insertions.numerals ?? [];
+  const units = [
+    ...(insertions.words.length > 0 ? [oneOf(insertions.words)] : []),
+    ...(insertions.patterns ?? []).map((p) => `(?:${p})`),
+    // a measure word after an optional run of numerals (一杯, 两个, 十五个, 个)
+    ...(measures.length > 0 ? [`${numerals.length > 0 ? `${oneOf(numerals)}*` : ""}${oneOf(measures)}`] : []),
+  ];
+  const unit = units.length > 0 ? `(?:${units.join("|")})` : "(?!)";
+  const prefixes = insertions.titled?.prefixes ?? [];
+  const gap = {
+    plain: new RegExp(`^${unit}+$`, "u"),
+    beforeTitle: prefixes.length > 0 ? new RegExp(`^(?:${unit}+|${unit}*${oneOf(prefixes)})$`, "u") : new RegExp(`^${unit}+$`, "u"),
+  };
+  compiled.set(insertions, gap);
+  return gap;
+}
+
 /** Whether `text` reads as a sequence of insertion units; a title prefix only as the last unit, before a title. */
 function isInsertion(text: string, insertions: Insertions, beforeTitle: boolean): boolean {
-  const cps = [...text];
-  const words = insertions.words.map((w) => [...w]);
-  const numerals = new Set(insertions.numerals ?? []);
-  const measures = (insertions.measures ?? []).map((m) => [...m]);
-  const prefixes = beforeTitle ? (insertions.titled?.prefixes ?? []).map((p) => [...p]) : [];
-  const startsAt = (i: number, unit: readonly string[]) => unit.length > 0 && unit.every((c, k) => cps[i + k] === c);
-  const memo = new Map<number, boolean>();
-  const from = (i: number): boolean => {
-    if (i === cps.length) return true;
-    const known = memo.get(i);
-    if (known !== undefined) return known;
-    let ok = words.some((w) => startsAt(i, w) && from(i + w.length));
-    if (!ok) {
-      // a measure word after an optional run of numerals (一杯, 两个, 十五个, 个)
-      let j = i;
-      while (j < cps.length && numerals.has(cps[j]!)) j++;
-      for (let k = i; k <= j && !ok; k++) ok = measures.some((m) => startsAt(k, m) && from(k + m.length));
-    }
-    if (!ok) ok = prefixes.some((p) => startsAt(i, p) && i + p.length === cps.length);
-    memo.set(i, ok);
-    return ok;
-  };
-  return cps.length > 0 && from(0);
+  const gap = gapOf(insertions);
+  return (beforeTitle ? gap.beforeTitle : gap.plain).test(text);
 }
 
 /**
@@ -102,7 +109,7 @@ export function slotRunSpans(tokens: readonly string[], needle: readonly string[
     // a gap of insertions at a slot-word boundary (with joinTokens, anywhere inside the slot)
     if (insertions !== undefined && !gapped && c > 0 && (boundaries.has(c) || join)) {
       const beforeTitle = boundaries.has(c) && titles.has(wordAt(c) ?? "");
-      for (let b = a + 1; b <= Math.min(tokens.length, a + MAX_GAP_TOKENS); b++) {
+      for (let b = a + 1; b <= Math.min(tokens.length, a + (insertions.maxTokens ?? MAX_GAP_TOKENS)); b++) {
         if (isInsertion(tokens.slice(a, b).join(""), insertions, beforeTitle)) walk(start, b, c, true);
       }
     }
