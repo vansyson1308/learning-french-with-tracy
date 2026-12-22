@@ -141,7 +141,7 @@ write("b", "p1", writing("acesso_b_ficha", "simple_form", FORM, ("Bạn đăng k
       "Duc Le | Vietnã | cozinheiro | 81 98765 4321", [("Tên", "Name", "Duc Le"), ("Nước", "Country", "Việt Nam"), ("Nghề", "Job", "đầu bếp"), ("Điện thoại", "Phone", "81 98765 4321")], (4, 20),
       fields=[("nome", "Nome completo", "name"), ("pais", "País", "country"), ("profissao", "Profissão", "job"), ("telefone", "Telefone", "phone")], reserved=True))
 write("b", "p2", writing("acesso_b_mensagem", "short_message", MSG, ("Bạn đang đi nghỉ ở biển. Hãy nhắn cho Lia (15 đến 30 từ): chào, nói bạn đang ở đâu, thời tiết thế nào, rồi viết lời chào cuối tin nhắn.", "You are on holiday by the sea. Write to Lia (15 to 30 words): greet her, say where you are and what the weather is like, and say goodbye."),
-      [GREETING, slot("where", "bạn đang ở đâu", "where you are", forms("estou|estamos|tô|estou aqui|estou de férias|viajei|vim|cheguei", "em|no|na|numa|num|nas|aqui|para|à|ao|de férias") + ["de férias", "praia", "ilha", "hotel", "moro em"]),
+      [GREETING, slot("where", "bạn đang ở đâu", "where you are", forms("estou|estamos|tô|estou aqui|estou de férias|viajei|vim|cheguei", "em|no|na|numa|num|nas") + forms("estou|estamos|tô", "aqui|à|ao") + forms("viajei|vim", "para") + ["de férias", "praia", "ilha", "hotel", "moro em"]),
        slot("weather", "thời tiết", "the weather", ["calor", "quente", "sol", "ensolarado", "frio", "chuva", "chovendo", "chove", "chuvoso", "vento", "ventando", "tempo está", "tempo é", "tempo bom", "nublado", "nuvens", "fresco"]), CLOSING],
       "Oi, Lia! Estou de férias em Natal. A praia é linda e faz muito calor. Volto na segunda. Um abraço!", [("Gửi", "To", "Lia")], (10, 50), reserved=True))
 

@@ -14,11 +14,6 @@
       "reason": "the given name Minh in lower case in a grading key"
     },
     {
-      "rule": "ALTERNATIVE_CONJUNCTIONS_COMMA",
-      "match": "Nem de ônibus nem",
-      "reason": "nem ... nem joins two short phrases, no comma needed"
-    },
-    {
       "rule": "AO90_MONTHS_CASING",
       "match": "Mai",
       "reason": "Mai is a person, not a month"
@@ -165,6 +160,11 @@
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "Tran",
+      "reason": "name of a person or a place"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "Tết",
       "reason": "the Vietnamese new year under its own name"
     },
@@ -215,6 +215,11 @@
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "duc",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "hanói",
       "reason": "name of a person or a place, in lower case in a grading key"
     },
@@ -245,6 +250,11 @@
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "le",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "lojes",
       "reason": "deliberate wrong option of a spelling or form exercise"
     },
@@ -257,6 +267,11 @@
       "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "nang",
       "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "partial",
+      "reason": "the English value of formatFidelity, a field and not a text"
     },
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
@@ -276,6 +291,11 @@
     {
       "rule": "MORFOLOGIK_RULE_PT_BR",
       "match": "saigon",
+      "reason": "name of a person or a place, in lower case in a grading key"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_PT_BR",
+      "match": "tran",
       "reason": "name of a person or a place, in lower case in a grading key"
     },
     {
@@ -354,6 +374,11 @@
       "reason": "a butterfly that is blue, not the species borboleta-azul"
     },
     {
+      "rule": "PT_COMPOUNDS_POST_REFORM_MEIO_DIA",
+      "match": "meio dia",
+      "reason": "meio-dia without its hyphen, as a learner types it; a grading key"
+    },
+    {
       "rule": "PT_COMPOUNDS_POST_REFORM_QUARTA_FEIRA",
       "match": "quarta feira",
       "reason": "weekday without its hyphen, as a learner types it or a recogniser writes it; a grading key"
@@ -402,6 +427,11 @@
       "rule": "PT_WORDINESS_REPLACE_MUITO_BOM",
       "match": "muito bom",
       "reason": "a style hint; muito bom is right and accepted"
+    },
+    {
+      "rule": "REGARDS_COMMA",
+      "match": "!",
+      "reason": "a message that ends with \"Um abraço!\" and has no signature"
     },
     {
       "rule": "REGARDS_COMMA",

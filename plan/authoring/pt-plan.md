@@ -1,6 +1,6 @@
 # P3d(pt) — variety decision and working notes
 
-## Status (2026-12-22, after session 4)
+## Status (2026-12-22, after session 5)
 
 Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or compiled, and there is no audio. Rebuild with `bash content/pt/_drafts/_generators/pt-pipeline.sh` (two runs are byte-identical).
 
@@ -10,12 +10,43 @@ Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or 
 | Objectives | 35 (14 required for the estimate), claim policy, attainment, RESEARCH.md | `pt-objectives.py`, `pt-policy.py` |
 | Units | 6 sections, 27 units, 108 lessons, guidebooks in Vietnamese; syllabus of 864 A1 lexemes by unit | `pt-units.py` |
 | Concept cards | 20 cards, each shown by a lesson; 36 paradigm tables | `pt-concepts.py` |
-| Lessons | 108 lessons, 1,308 exercises. All 864 A1 lexemes are taught, with their meaning shown, and met at least twice | `pt_lesson_lib.py`, `pt_text.py`, `pt-lessons-s1…s6.py`; proof and gate: `pt-lessons-check.py` |
-| Reception and production | 17 readings, 234 clips, 56 speech items, 33 writing tasks, 18 conversations | `pt-reception-s3.py`, `pt-speech-s4.py`, `pt-writing-s5.py`, `pt-scenarios-s6.py`, `pt-assessment.py` |
+| Lessons | 108 lessons, 1,307 exercises. All 864 A1 lexemes are taught, with their meaning shown, and met at least twice | `pt_lesson_lib.py`, `pt_text.py`, `pt-lessons-s1…s6.py`; proof and gate: `pt-lessons-check.py` |
+| Reception and production | 29 readings, 288 clips, 56 speech items, 37 writing tasks, 22 conversations (exam included) | `pt-reception-s3.py`, `pt-speech-s4.py`, `pt-writing-s5.py`, `pt-scenarios-s6.py`, `pt-assessment.py`, `pt-exam-acesso.py` |
 | Checkpoints and placement | 6 checkpoints and the capstone, two forms each; 25 placement items in 4 stages | `pt-assessment.py` |
-| Answers | 5,819 right and wrong answers of every graded type, run through the app's graders | `_drafts/review/answers/*.jsonl`, `scripts/__tests__/pt-answers.test.ts` |
+| Stories | 41 original stories, 615 sentences: 6 micro, 6 A1-1, 15 A1-2, 14 A2-1; at least 95 % known words in each | `stories-*.txt`, `pt-stories.py` |
+| Exam track | ACESSO, two forms of 25 items that share nothing, `formatFidelity: "partial"` | `pt-exam-acesso.py`, `_drafts/exam/FORMAT-SOURCES.md` |
+| Answers | 6,301 right and wrong answers of every graded type, run through the app's graders | `_drafts/review/answers/*.jsonl`, `scripts/__tests__/pt-answers.test.ts` |
 
-`course-draft validate --target pt` lists 1,136 errors and only promotion can clear them: 901 clips without audio, 234 generated files that do not exist yet, and no `pt-vi` entry in `release/KNOWN_LIMITATIONS.md`.
+`course-draft validate --target pt` lists only what promotion and the audio run clear: clips without audio and generated files that do not exist yet.
+
+**Session 5: the independent audit and what followed.** The audit (`review/findings/audit.jsonl`, 27 findings) found 1.7 % P0+P1 in the graded items, 0.7 % in the language, and 13.3 % among 30 earlier fixes. All 27 are fixed, and their classes swept: writing slots that refused a second wording, *tô/tá*, *beber/tomar*, times in figures, generated word orders and progressives, the tagger on *São* and *como*.
+- `pt-nonsense.py`, a step of the pipeline, reads every accepted sentence of the course (6,796) and stops at one that looks like nonsense and is not in `review/flagged-read.txt` (255, all read by the author).
+- LanguageTool 6.6 ran on all 10,396 strings. It found one generated nonsense (*estou de férias de férias*, removed); every other match is a named allowance (116).
+- `review/fixes-all.jsonl` holds all 294 fixes of P0/P1 findings of every round (id, before, after; `bun content/pt/_drafts/review/fixes-all.ts` rebuilds it).
+
+**Next step: a fresh reader reads `review/fixes-all.jsonl` whole.** Then `content/pt/REVIEW-AI.md`, which does not exist yet. The stories and the exam track were written after the audit: nobody but their author and the checkers has read them.
+
+## Audio: voices, layers, dispatch
+
+Voices: `kokoro-pm_alex` (A) and `kokoro-pf_dora` (B), selected in `content/audio/voice-casts.json` by the canary of 2026-10-21 (mean WER 0.14 and 0.19); `content/audio/pack-audio-manifest.json` names them for `pt-vi`. `fix/kokoro-torch` is merged here; without its torch pin no Kokoro voice can be made. No new canary is needed.
+
+The workflow reads promoted content, so promote first. Rehearsed on 2026-12-22 in a throw-away clone:
+
+```bash
+bun scripts/author.ts promote --target pt --native vi --allow-missing-audio   # moves 28 files; its own compile then stops at the missing audio
+LFT_AUDIO_PENDING=pt bun run content:compile                                  # rc 0
+bun scripts/golden.ts --update --reason "pt-vi promoted"
+# commit and push the branch, then:
+bun scripts/audio.ts plan --lang pt --layer all --courses pt-vi --mode generate --dry-run   # 2,871 clips, 2,002 files
+gh workflow run audio.yml --ref phase-4/pt-vi -f mode=generate -f lang=pt -f layer=all -f courses=pt-vi
+```
+
+- `layer` must be `all`: the plan refuses `pack` or `lexicon` alone for pt, because each would delete the other half.
+- `reception` is 584 of these clips: listening, model answers, conversations, the exam and 18 bundled stories (the 6 of A1-1 and the first 12 of A1-2). The other stories use the device voice.
+- `pt-en` keeps its 96 files with `courses=pt-vi`.
+- After a failed QA run again with `-f reuse_run=<run id>`: only the failed clips are made again.
+- **One audio run at a time.** `audio.yml` has the single concurrency group `audio`: one run works and one waits; a third dispatch cancels the one that waits. Look at `gh run list --workflow audio.yml` first.
+- Expect a run in the order of the Spanish one (2,590 clips, more than 4 hours on the runner).
 
 **Review (D-10): two answers passes and a language recheck done.** 460 findings in `content/pt/_drafts/review/findings/`, one decision each in `review/decisions/`. A script checked every decision marked fixed against the staged pack; the ones that had claimed too much carry a "correction".
 
@@ -27,13 +58,12 @@ What the second answers pass settled:
 
 *Regression cases.* `review/answers/a2-answers.jsonl` holds the reviewer's tried answers that are not in another file (2,614, 632 of them wrong), with the 13 wrong answers that were accepted. Left out are about 280 "right" ones that stay refused: another word or meaning (*mochila, blusa, tênis* for *bolsa, camiseta, sapato*), an article on a mass noun (*bebo o leite*), a missing or added detail (*muito* where the prompt says *lắm*, *de manhã* where it does not), forms a teacher would correct (*é quase nove horas*), and rows whose label looks wrong (*não tenho três irmãos*). The past tense for a prompt now marked *sẽ* or *thường* is kept as a wrong answer.
 
-**Next step: the independent audit** on `content/pt/_drafts/review/audit-sample.jsonl` (`audit-sample.py`, seed 20261222): 10 % of the graded and of the language lines that no pass named, and 30 fixed P0/P1 findings. More than 2 % P0/P1 means another pass. Then `content/pt/REVIEW-AI.md`.
-
-After that:
-1. At promotion, the CI job `languagetool` needs one step: `bun scripts/languagetool.ts --course pt-vi --server http://localhost:8081`. It cannot be added before, because the script reads `content/courses/pt-vi.json`. `content/pt/languagetool-allow.json` is ready (96 allowances, each with a reason; one rule off). LanguageTool 6.6 ran here on a copy of the tree with the staged pack in place: 8,960 strings, 627 matches, all covered, none of them an error in a model sentence. It costs about 13 minutes on two threads; the job has 30 for all courses, so raise its timeout or give pt its own job.
-2. Audio with `pm_alex` and `pf_dora`, and its audit.
-3. The stories and the ACESSO track, if the course is to have them at promotion.
-4. Promotion: `release/KNOWN_LIMITATIONS.md`, the migration below, goldens.
+**Before and at promotion:**
+1. The CI job `languagetool` needs one step: `bun scripts/languagetool.ts --course pt-vi --server http://localhost:8081`. It cannot be added before, because the script reads `content/courses/pt-vi.json`. It costs about 13 minutes on two threads; the job has 30 for all courses, so raise its timeout or give pt its own job.
+2. Audio, as above, and its audit.
+3. The migration below, goldens, `plan/STATUS.md`, the user guide.
+   In the rehearsal the promoted tree gave 3,932 passes and 19 failures in 11 test files. Two are the compile golden, one asks for the migration, one is the list of courses hidden from onboarding (now also `pt-en`). The other 15 mostly use `pt-en` as "a course without a registry or without authored pedagogy", and after `pt-vi` no such course is left. They need a made-up course: `inherited-fsrs-throwaway` (4), `pedagogy` (2), `pipeline` (2), `word-progress` (2), `course-profile` (2), `article-select-rules`, `ids-registry`, `evidence-routing`. `0e8eab89` did the same work for ko.
+4. The owner's acceptance `ai-review:pt-vi` in `plan/OWNER-FINAL-CHECKLIST.md`. The entry in `release/KNOWN_LIMITATIONS.md` is written.
 
 Known and left open:
 - A lesson may use a word in a sentence before the lesson that teaches it (252 lexemes, mostly function words). Only what the learner has to type is checked against what was shown before.
@@ -95,16 +125,8 @@ Kept for the record; the decision above replaces it.
    - Kokoro-82M is pt-BR only; MeloTTS has no Portuguese.
    No second voice is adopted yet.
 
-## ACESSO format, as read on 2026-10-31 (the page's text, read directly)
-[CAPLE's ACESSO page](https://caple.letras.ulisboa.pt/exame/1/acesso):
-- Reading 20 min, 20 %; Writing 20 min, 15 %; Listening 25 min, 35 %; Speaking 8–10 min per pair, 30 % (its timetable says 10–15).
-- Bands: Muito Bom 85–100, Bom 70–84, Suficiente 55–69. The page's details box gives the scale as 55–100 % and the total as about 1 h 35 plus a 15-minute break.
-- Reading and Writing share one 40-minute slot in the timetable. Speaking is with two candidates where possible, and video-recorded.
-
-Not published where we looked: item counts, task types, whether a component has its own minimum, and a sample paper. The page states no pass rule in words; 55 % comes from its scale. CAPLE reserves all rights in its papers, so items must be original. Until the format is known, the track cannot claim the exam's item structure.
-
-## Before authoring items
-Read the official ACESSO documents on the CAPLE site (`caple.letras.ulisboa.pt`) and record them in `content/pt/exam/FORMAT-SOURCES.md`: document, URL, version/date, read yes/no, parts, scoring, pass rule. Nothing about the format is modelled from secondary sources. A 2018 IPOR timetable (reading + writing 40 min, listening 25, speaking 10–15) is a lead only.
+## ACESSO format
+Read again on the board's own pages on 2026-12-22. Documents, facts and what the app makes of them: `content/pt/_drafts/exam/FORMAT-SOURCES.md` (promoted to `content/pt/exam/`). In short: four parts with published minutes and weights, a scale that starts at 55 %, no published item counts, kinds of question or sample paper.
 
 ## Sources
 - [CAPLE (Wikipedia)](https://en.wikipedia.org/wiki/CAPLE), [IPOR CAPLE 2019 calendar](https://ipor.mo/wp-content/uploads/2019/01/calendario_2019_EN_final.pdf): ACESSO is the A1 certificate.
