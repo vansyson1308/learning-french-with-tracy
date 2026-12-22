@@ -1,0 +1,7 @@
+{"id": "ko.scenario.cp6_pharmacy/l1", "severity": "P0", "decision": "accept", "change": "Variants 얼마입니까, 이 약 얼마입니까, 약이 얼마입니까; requiredConcepts 얼마예요 | 얼마입니까 | 얼마죠 | 얼마인가요 | 얼마나 해요"}
+{"id": "ko.scenario.ask_station/l0", "severity": "P1", "decision": "accept", "change": "Every question variant ends in -ㅂ니까 / -습니까; 몇 번 드세요 / 드십시오 are gone"}
+{"id": "ko.scenario.a1cap_friend_plan/l0b", "severity": "P0", "decision": "accept", "change": "Rephrase and repair line 일요일에 시간 괜찮아요?; 네, 시간 돼요 and 안 바빠요 are accepted"}
+{"id": "ko.scenario.restaurant_order/p1", "severity": "P1", "decision": "accept", "change": "모두 몇 분이세요? and 뭐 드시겠어요?"}
+{"id": "ko.scenario.clinic_doctor/t_ok", "severity": "P1", "decision": "accept", "change": "처방전을 드릴게요. 약국에 가세요."}
+{"id": "ko.scenario.a1cap_neighbor/p0", "severity": "P2", "decision": "accept", "change": "옆방에 사세요?, rephrase 옆방에 살아요?"}
+{"id": "ko.scenario.cp6_interview/p0", "severity": "P2", "decision": "accept", "change": "안녕하세요. 이름이 어떻게 되세요?"}

@@ -1,0 +1,35 @@
+{"id": "ko.speak.m_price", "severity": "P0", "decision": "accept", "change": "The engine spells prices (4,500원 → 사천오백 원, in this branch's base); the drafts keep Hangul variants only. 4500원, 4,500원, 4천5백 원 and 5000원 are test answers of the price items and pass"}
+{"id": "ko.speak.m_time", "severity": "P0", "decision": "accept", "change": "The spoken fold of ko.ts reads 에요 as 예요 (in this branch's base); 8시에요, 9시에요 and 10시에요 are test answers and pass"}
+{"id": "ko.speak.m_time", "severity": "P0", "decision": "adapt", "change": "The frame of ko.ts takes 네, 예, 아, 저, 저기요 and titles such as 반장님 (in this branch's base); open items carry requiredConcepts, so 안녕하세요, 저는 남입니다 and 민수 씨, 고마워요 pass too", "reason": "a name with 씨 and 안녕하세요 are not in the frame; the concepts cover them where such an opener is likely"}
+{"id": "ko.speak.k_greet_leader", "severity": "P0", "decision": "accept", "change": "Variant 좋은 아침이에요 with its 합쇼체; requiredConcepts 안녕하세요 | 안녕하십니까 | 좋은 아침. 반장님, 안녕 stays wrong"}
+{"id": "ko.speak.k_sugo", "severity": "P0", "decision": "accept", "change": "requiredConcepts as proposed, with 고생하셨어요 and 수고했습니다. 수고하세요 stays wrong"}
+{"id": "ko.speak.k_thanks", "severity": "P0", "decision": "accept", "change": "requiredConcepts 감사합니다 | 감사해요 | 감사드립니다 | 고맙습니다 | 고마워요"}
+{"id": "ko.speak.k_leave_first", "severity": "P0", "decision": "accept", "change": "One slot as proposed, with 먼저 들어가볼게요, 먼저 나갈게요 and 먼저 실례하겠습니다; the variant 수고하세요 stays"}
+{"id": "ko.speak.k_sorry", "severity": "P0", "decision": "accept", "change": "requiredConcepts 죄송합니다 | 죄송해요"}
+{"id": "ko.speak.k_sorry", "severity": "P1", "decision": "accept", "change": "The two 미안 variants are gone; 미안해요 to the team leader is now wrong"}
+{"id": "ko.speak.k_excuse", "severity": "P0", "decision": "accept", "change": "requiredConcepts 실례합니다 | 실례하겠습니다 | 실례지만 | 저기요 | 죄송한데 | 죄송하지만 | 길 좀 물어볼게요; whole variants 죄송합니다 and 저기요, 죄송합니다. 늦어서 죄송합니다 stays wrong"}
+{"id": "ko.speak.l_name", "severity": "P0", "decision": "accept", "change": "requiredConcepts: name + 이에요 | 입니다 | 이라고 해요 | 이라고 합니다 | 인데요, for 남, 란 and 민"}
+{"id": "ko.speak.l_name", "severity": "P0", "decision": "adapt", "change": "나미예요, 라니예요 and 미니예요 are forms of the name concept, not variants; 남이예요 is read as 남이에요 by the spoken fold", "reason": "a respelling is not a word of the course, so it stays out of the answers a learner can be shown"}
+{"id": "ko.speak.l_name", "severity": "P1", "decision": "accept", "change": "Bạn tên là Nam. Hãy nói tên của bạn.; the role is said in the instruction of all ten items"}
+{"id": "ko.speak.l_from", "severity": "P0", "decision": "accept", "change": "requiredConcepts 베트남에서 왔어요 | 왔습니다 and 베트남 사람이에요 | 입니다, with 하노이, 호찌민 and 다낭; 안 왔어요 and 베트남에 왔어요 stay wrong"}
+{"id": "ko.speak.l_age", "severity": "P0", "decision": "accept", "change": "requiredConcepts 스물다섯 살이에요 | 입니다 | 이요, 스물다섯이에요 | 입니다, 이십오 세예요; the same with 서른. 이십오 살 stays wrong"}
+{"id": "ko.speak.l_work", "severity": "P0", "decision": "accept", "change": "requiredConcepts 공장에서 + 일해요 | 일하고 있어요 | 근무해요 …, variants 공장에 다녀요; the same with 편의점"}
+{"id": "ko.speak.l_like", "severity": "P0", "decision": "accept", "change": "requiredConcepts as proposed"}
+{"id": "ko.speak.m_price", "severity": "P0", "decision": "accept", "change": "Whole variants for the thing (도시락은 | 이 / 가 | 이 도시락은), 이거 | 이건 | 이것은 and 가격은, each with 이에요 | 입니다 | 이요; the same for the tea and the coffee; no concepts for a price"}
+{"id": "ko.speak.m_time", "severity": "P0", "decision": "adapt", "change": "requiredConcepts 여덟 시예요 | 여덟 시입니다 | 여덟 시요 | 여덟 시 정각, the same for ten and nine o'clock: any half of the day in front of it passes, 여덟 시 반 and 열여덟 시 stay wrong", "reason": "one slot covers the listed variants"}
+{"id": "ko.speak.m_day", "severity": "P0", "decision": "accept", "change": "Whole variants 오늘이 월요일이에요, 월요일이요 and their forms; the same with 금요일 and 일요일"}
+{"id": "ko.speak.m_birthday", "severity": "P0", "decision": "accept", "change": "Whole variants as proposed (이 / 가, 저의, 내, … 제 생일이에요, … 태어났어요, 이요) in both styles; no concepts for a date"}
+{"id": "ko.speak.m_tickets", "severity": "P0", "decision": "adapt", "change": "requiredConcepts 표 두 장 | 티켓 두 장 | 차표 두 장 … + 주세요 | 부탁합니다 | 사고 싶어요 | 살게요; whole variants 두 장 주세요, 두 장 사고 싶어요, 두 장이요; the same with 세 장", "reason": "두 장 alone as a concept lets 사진 두 장 주세요 through"}
+{"id": "ko.speak.n_box", "severity": "P0", "decision": "accept", "change": "requiredConcepts as proposed for the picture items; cp4_desc_bike has whole variants"}
+{"id": "ko.speak.n_car", "severity": "P0", "decision": "adapt", "change": "requiredConcepts 자동차 | 차 + the adjective, for n_car and pl_big_car: 차가 비싸요 and 큰 차예요 pass", "reason": "the concepts cover the listed variants; the target stays 자동차, the word the unit teaches"}
+{"id": "ko.speak.cp4_desc_dog", "severity": "P0", "decision": "adapt", "change": "requiredConcepts 개 | 강아지 | 게가 | 게는 | 게예요 … + 커요 | 큰 …", "reason": "게 (crab) stays a concept form and is never an answer a learner can be shown"}
+{"id": "ko.speak.cp4_desc_bike", "severity": "P0", "decision": "accept", "change": "Whole variants (이 자전거는 싸요, 자전거가 아주 싸요, 싼 자전거가 있어요 …), no concept with 싸요 or 싼; 자전거가 비싸요 stays wrong"}
+{"id": "ko.speak.n_weekend", "severity": "P0", "decision": "accept", "change": "requiredConcepts as proposed, with 저번 주말; variant 저는 주말에 부산에 갔어요"}
+{"id": "ko.speak.n_weekend", "severity": "P1", "decision": "accept", "change": "The two 지난주에 variants are gone"}
+{"id": "ko.speak.n_tomorrow", "severity": "P0", "decision": "accept", "change": "requiredConcepts as proposed, with 친구를 볼 거예요; 친구들 is matched by 친구"}
+{"id": "ko.speak.cp4_thanks_water", "severity": "P0", "decision": "accept", "change": "requiredConcepts of thanks; whole variants 잘 마시겠습니다 and 잘 마실게요"}
+{"id": "ko.speak.cp4_sorry_cup", "severity": "P0", "decision": "accept", "change": "requiredConcepts 죄송합니다 | 죄송해요 | 미안합니다 | 미안해요"}
+{"id": "ko.speak.cp4_vietnamese", "severity": "P0", "decision": "adapt", "change": "requiredConcepts of the Vietnam forms with 베트남인이에요, 베트남이에요 and 베트남 국적이에요", "reason": "제 국적은 베트남이에요 passes through the concept and needs no variant"}
+{"id": "ko.speak.cp4_job", "severity": "P0", "decision": "decline", "change": "The item is now 저는 회사원이에요; requiredConcepts 회사원이에요 | 회사 직원이에요 | 회사에 다녀요 | 회사에서 일해요", "reason": "the lead replaced 근로자 as the job, so its synonyms are no longer answers"}
+{"id": "ko.speak.cp4_job", "severity": "P1", "decision": "adapt", "change": "Cue \"nhân viên công ty\", target 저는 회사원이에요, variants 제 직업은 회사원이에요 and 직업은 회사원이에요", "reason": "the lead chose 회사원 over 요리사"}
+{"id": "ko.speak.cp4_congrats", "severity": "P0", "decision": "adapt", "change": "requiredConcepts 생일 | 생신 + 축하합니다 | 축하해요 | 축하드립니다 | 축하드려요; whole variants 축하해요, 정말 축하합니다, 진심으로 축하합니다 …", "reason": "축하합니다 alone as a concept lets 결혼 축하합니다 through"}

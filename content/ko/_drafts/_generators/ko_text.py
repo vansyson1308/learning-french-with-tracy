@@ -297,6 +297,9 @@ ANSWER_ONLY = [
     ("전화드리다", "verb"), ("뵈다", "verb"), ("들어오다", "verb"), ("봉지", "noun"), ("죄송하다", "adjective"), ("미안하다", "adjective"), ("잃다", "verb"), ("걸다", "verb"), ("보이다", "verb"),
     ("걸어가다", "verb"), ("되다", "verb"), ("쉬다", "verb"), ("늦다", "verb"), ("공일공", "noun"), ("내다", "verb"), ("흥미롭다", "adjective"), ("즐겁다", "adjective"), ("곧장", "adverb"), ("쭉", "adverb"),
     ("그렇지만", "conjunction"), ("그래도", "conjunction"), ("그럼", "interjection"), ("또", "adverb"), ("조금", "adverb"), ("정말", "adverb"),
+    # spoken answers (ko-speech-s4.py, ko-scenarios-s6.py)
+    ("태어나다", "verb"), ("다니다", "verb"), ("아뇨", "interjection"), ("아니오", "interjection"), ("진심", "noun"), ("녹차", "noun"), ("티켓", "noun"), ("복통", "noun"), ("배탈", "noun"),
+    ("부탁하다", "verb"), ("부탁드리다", "verb"), ("축하하다", "verb"), ("축하드리다", "verb"), ("감사하다", "adjective"), ("감기약", "noun"), ("약속", "noun"),
 ]
 
 
@@ -311,6 +314,9 @@ def _answer_forms(lemma, adjective):
     out = {s + "겠습니다": "formal", s + "겠습니까": "formal", s + "겠어요": "haeyo", drop + "네요": "haeyo", _past(lemma) + "는데": "connective"}
     out[_eu(lemma, "ㄴ") + "데" if adjective else drop + "는데"] = "connective"
     return out
+
+
+ANSWER_FORMS.update({"호아라고": "connective", "마이라고": "connective"})  # the names of two scenarios, with -(이)라고 하다
 
 
 class Index:
