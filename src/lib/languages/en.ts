@@ -17,6 +17,7 @@
  * words with other meanings, so they count only against a key that has the US word (alignAnswerToKey).
  * Strict comparison (dictation, conjugation) expands nothing: exact form is the construct.
  */
+import REPAIR_PHRASES from "./repair-phrases.json";
 import { foldSpokenLatin, latinRules, normalizeLenientLatin, normalizeStrictLatin } from "./base";
 import type { LanguageRules, NegationRules } from "./types";
 
@@ -407,6 +408,7 @@ export const en: LanguageRules = latinRules(
   { code: "en", ttsLocale: "en-US", recognitionLocale: "en-US" },
   {
     negation: NEGATION,
+    repair: REPAIR_PHRASES.en,
     numberToWords: englishNumber,
     spellDigits: spellEnglishDigits,
     normalizeLenient: normalizeLenientEnglish,

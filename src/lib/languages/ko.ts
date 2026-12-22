@@ -24,6 +24,7 @@
  *    compound vowels split), so any jamo prefix of a word matches it.
  */
 
+import REPAIR_PHRASES from "./repair-phrases.json";
 import {
   buildDictionary,
   CJK_PUNCTUATION,
@@ -506,6 +507,7 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
   const fallback = tokenizeCjk("ko-KR", false);
   return {
     code: "ko",
+    repair: REPAIR_PHRASES.ko,
     ttsLocale: "ko-KR",
     recognitionLocale: "ko-KR",
     negation: NEGATION,

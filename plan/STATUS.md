@@ -1,10 +1,35 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
-> **P4e ko-vi (22/12/2026): nội dung và duyệt đã xong, đang đưa lên `main`.** Tiếng Hàn đủ một khoá A1: 108 bài, 976 bài tập, 995 từ, 45 truyện, 20 kịch bản, 2 đề luyện TOPIK I.
+> **P5i truyện là ôn tập (22/12/2026): xong, PR từ `phase-5/story-retrieval`.** Từ đến hạn được hỏi ngay trong truyện, khi người học đang đọc.
+> - Cứ tám câu có nhiều nhất một câu hỏi, cả truyện nhiều nhất năm, bỏ qua được và một chạm là tắt hẳn.
+> - Đọc, nghe hay tra nghĩa không bao giờ được tính là đã ôn.
+> - App ưu tiên truyện có từ đến hạn, và để truyện vừa đọc trong tuần xếp sau.
+> - Người phản biện tìm ra câu hỏi có đáp án sai nghĩa (từ "Sie"). Giờ app chỉ hỏi khi nghĩa của từ có trong bản dịch của chính câu đó.
+> - Nghiên cứu không cho thấy cách này giúp nhớ hơn đọc bình thường, nên app không hứa điều đó. Chưa thử trên điện thoại thật.
+> - Báo cáo: `plan/reports/P5i.md`.
+
+> **P5a lịch ôn nhìn thấy được (22/12/2026): xong, PR từ `phase-5/fsrs-visible`.** Người học thấy vì sao một từ được hỏi và khi nào nó trở lại.
+> - Tab Luyện tập có dự báo 7 ngày tới. Hồ sơ xếp từ theo bốn mức nhớ.
+> - Đủ 400 lượt ôn thì người học bấm nút để app tính lịch riêng từ lịch sử của họ, ngay trên máy. App chỉ dùng lịch riêng khi nó đoán đúng hơn lịch chung, và quay lại lịch chung được.
+> - Nghỉ hơn ba ngày thì phiên đầu chỉ khoảng 5 phút. Chuỗi ngày cho nghỉ hai ngày mỗi tuần, không còn chữ "mất chuỗi".
+> - Người phản biện tìm ra một lỗi nặng: bản đầu có thể đẩy một từ đi xa cả năm sau ba lần trả lời đúng. Đã sửa, giờ khoảng cách không quá chừng gấp đôi lịch chung.
+> - Chưa có nhắc học, vì cần thêm quyền Android: chờ anh quyết trong checklist. Chưa thử trên điện thoại thật.
+> - Báo cáo: `plan/reports/P5a.md`.
+
+> **P5h cầu ngôn ngữ (22/12/2026): xong, PR từ `phase-5/language-bridge`.** Trước khi dạy một từ mới, app cho người học đoán nghĩa từ vốn Hán-Việt hoặc tiếng Anh sẵn có.
+> - 1.296 liên hệ giữa từ của 7 khoá và từ người học đã biết; 294 "bạn giả" được cảnh báo riêng.
+> - Quy tắc âm (ví dụ "-t cuối Hán-Việt thường thành ㄹ") luôn kèm số đếm thật trong khoá.
+> - Người học hai ngôn ngữ thấy danh sách "từ gần như đã biết", và được gợi ý ôn vài từ của ngôn ngữ kia để giữ ấm.
+> - App không hứa cách này giúp học nhanh hơn, vì bằng chứng chưa thống nhất. Duyệt bằng AI, chưa có người bản ngữ đọc.
+> - Sửa kèm theo: trong hội thoại, nói "xin nhắc lại" bằng ngôn ngữ đang học nay là nhờ giúp, không bị trừ lượt đầu (7 khoá; tiếng Pháp chờ anh quyết, checklist C2).
+> - Báo cáo: `plan/reports/P5h.md`.
+> - Đang làm song song: lịch ôn hiển thị (P5a, chờ PR), giọng người thật (P5g, chờ PR), ôn từ trong truyện (P5i, đang phản biện), học từ văn bản của mình (P5c), khoá Bồ Đào Nha (đang viết bài).
+
+> **P4e ko-vi (22/12/2026): xong, đã vào `main` (#69).** Tiếng Hàn đủ một khoá A1: 108 bài, 976 bài tập, 995 từ, 45 truyện, 20 kịch bản, 2 đề luyện TOPIK I.
 > - Audit độc lập đạt: 0,25 % dòng có lỗi P0 hoặc P1, giới hạn là 2 %. Các bản sửa yếu hơn phần còn lại, nên cả 534 bản đều được đọc lại.
 > - Đây là duyệt bằng AI, không phải người bản ngữ. Khoá vẫn mang nhãn beta cho đến khi anh đánh ☑ `ai-review:ko-vi`.
 > - Khoá này đọc bằng giọng tiếng Hàn của điện thoại; chưa ai nghe thử trên máy thật.
-> - Báo cáo: `plan/reports/P4e-ko-vi.md`. Đang làm song song: cầu ngôn ngữ (P5h), FSRS hiển thị (P5a), nguồn giọng người thật (P5g).
+> - Báo cáo: `plan/reports/P4e-ko-vi.md`.
 
 > **CHẠY TIẾP TRÊN CLOUD (2026-12-22, D-17).** `main` 564f5c7d xanh. Vị trí hiện tại và hàng đợi nằm ở `plan/harness/STATE.json`; cách làm ở `plan/harness/LOOP.md`; quyết định mới ở `plan/prompts/QC-2026-12-22.md`; prompt để dán ở `plan/prompts/00-MASTER-PROMPT-v3.md`.
 > - Mọi gate đã chạy thử trên máy cloud và đều đạt. Xuất bản web cần giới hạn số file mở cùng lúc (`gates.sh web`).

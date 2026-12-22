@@ -11,6 +11,7 @@
  * Strict comparison (dictation, conjugation cloze) keeps every umlaut and ß:
  * orthography is the construct there.
  */
+import REPAIR_PHRASES from "./repair-phrases.json";
 import { articleTable, foldSpokenLatin, latinRules, normalizeLenientLatin } from "./base";
 import type { LanguageRules, NegationRules } from "./types";
 
@@ -79,6 +80,7 @@ export const de: LanguageRules = latinRules(
   {
     ...articleTable(["der", "die", "das"]),
     negation: NEGATION,
+    repair: REPAIR_PHRASES.de,
     numberToWords: germanNumber,
     nounsCapitalised: true,
     spellDigits: spellGermanDigits,

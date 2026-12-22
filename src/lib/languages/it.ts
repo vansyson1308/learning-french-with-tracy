@@ -9,6 +9,7 @@
  *    are "<ore> e <minuti>"; "all'1" is "all'una".
  * Dictation and conjugation stay on the strict form, which spells nothing.
  */
+import REPAIR_PHRASES from "./repair-phrases.json";
 import { articleTable, foldSpokenLatin, latinRules } from "./base";
 import type { LanguageRules, NegationRules } from "./types";
 
@@ -77,6 +78,7 @@ export const it: LanguageRules = latinRules(
   {
     ...articleTable(["il", "lo", "la", "l'", "i", "gli", "le"]),
     negation: NEGATION,
+    repair: REPAIR_PHRASES.it,
     numberToWords: italianNumber,
     spellDigits: spellItalianDigits,
     foldSpoken: (text) => foldSpokenLatin(spokenNumberFormats(text)),
