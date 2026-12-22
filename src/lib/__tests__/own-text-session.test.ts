@@ -2,9 +2,10 @@ import { describe, expect, test } from "bun:test";
 
 import { syllabusWords } from "../learning/daily-words";
 import { allLexemeMeta, lexemeMetaFor } from "../learning/lexicon-index";
-import { courseTextReader, encounterIdOf, marksOf, ownTextsOffered, pageOf, piecesOf, wordMarks } from "../own-text/course-text";
+import { courseTextReader, marksOf, ownTextsOffered, pageOf, piecesOf, wordMarks } from "../own-text/course-text";
 import { newOwnWord } from "../own-text/own-words";
 import { composeOwnWords, composeTextWords, WORDS_PER_SESSION } from "../own-text/review";
+import { encounterIdOf } from "../stories/encounters";
 import { storyList } from "../stories/content";
 import { readWords, unknownWords, wordsToLearn } from "../own-text/words";
 
@@ -40,7 +41,7 @@ describe("an own text in a course", () => {
     const row = (id: string) => rows.find((r) => r.id === id);
     expect(rows[0]).toMatchObject({ id: "es:w:hermana", count: 3 });
     expect(row("es:w:comer")).toEqual({ id: "es:w:comer", count: 2 });
-    expect(row("es:w:hermanar")).toMatchObject({ maybe: "hermana" });
+    expect(row("es:w:hermanar")).toMatchObject({ count: 1, maybe: "hermanas" });
     expect(row("es:w:ir")).toEqual({ id: "es:w:ir", count: 1, maybe: "Fui" });
   });
 

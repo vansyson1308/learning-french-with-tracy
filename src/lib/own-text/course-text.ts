@@ -88,6 +88,3 @@ export function marksOf(words: readonly TextWord[], { known, learning }: WordMar
   }
   return out;
 }
-
-/** The stories' notes of what was read and looked up, kept for a text under this id. */
-export const encounterIdOf = (textId: string) => `own:${textId}`;

@@ -14,12 +14,13 @@ import { confirmRemoval } from "@/lib/confirm";
 import { courseProfile } from "@/lib/course-profile";
 import { useT, type MessageKey } from "@/lib/i18n";
 import { exitScreen } from "@/lib/navigation";
-import { encounterIdOf, ownTextsOffered } from "@/lib/own-text/course-text";
+import { ownTextsOffered } from "@/lib/own-text/course-text";
 import { importPasted, OWN_TEXT_LIMITS, type ImportResult, type OwnTextSource } from "@/lib/own-text/import";
 import { addOwnText, deleteOwnText, deleteOwnWord, useOwnLibrary } from "@/lib/own-text/library";
 import { dueOwnWords } from "@/lib/own-text/own-words";
 import { pickText } from "@/lib/own-text/pick";
 import { WORDS_PER_SESSION } from "@/lib/own-text/review";
+import { encounterIdOf } from "@/lib/stories/encounters";
 import { useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 

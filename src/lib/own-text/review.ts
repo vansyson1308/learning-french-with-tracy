@@ -7,10 +7,10 @@ import type { LexemeMeta } from "../learning/lexicon-index";
 import { buildSelect } from "../learning/today";
 import { hashSeed, seededRng } from "../review-builder";
 import type { SessionStep } from "../session/types";
+import { encounterIdOf } from "../stories/encounters";
 import { composeStoryWordCheck, STORY_WORD_CHECK_MAX } from "../stories/word-check";
 import type { Word } from "../types";
 
-import { encounterIdOf } from "./course-text";
 import type { OwnWord } from "./own-words";
 
 export const WORDS_PER_SESSION = STORY_WORD_CHECK_MAX;
