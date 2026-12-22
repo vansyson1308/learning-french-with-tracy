@@ -6,9 +6,9 @@
     "id": "P4e",
     "branch": "phase-4/ko-vi",
     "next": [
-      "Re-run content/ko/_drafts/_generators/ko-pipeline.sh, add storyAudio (bundled: false) to the ko reception audio manifest, then author.ts promote --target ko and content:compile (plan/authoring/ko-plan.md section 11)",
-      "Add ko to V8_REKEYED_TARGETS with its fixture and test; check the claim gate, the default course and context coverage",
-      "D-10 review: answer pass, language pass written per unit, fixes, second answer pass, independent audit; report plan/reports/P4e-ko-vi.md; PR"
+      "Apply findings of content/ko/_drafts/review/findings/a2-swi.jsonl and check-decisions.jsonl (generators, then ko-pipeline.sh, course-draft validate, author.ts promote --target ko, golden --update) and of the refuter; log decisions; add cases to review/answers/",
+      "Independent audit (native-reviewer, about 10 % of lines no pass flagged, limit 2 % P0+P1) on a fixed commit; then content/ko/REVIEW-AI.md, plan/reports/P4e-ko-vi.md, STATUS, LEARNINGS, RC_HISTORY, ai-review:ko-vi in OWNER-FINAL-CHECKLIST",
+      "gates.sh full and web, PR, merge, confirm main; state.ts done P4e; dream; then P5g (session A is on branch phase-5/ear-source)"
     ]
   },
   "queue": [
