@@ -1343,6 +1343,21 @@
           "essential": true
         },
         {
+          "id": "pt.cpi.s3.ann_dictation",
+          "itemVersion": 1,
+          "exercise": {
+            "type": "dictation",
+            "id": "pt-cpx-s3-ann_dictation",
+            "clipId": "pt.clip.cp3_ditado_onibus",
+            "answer": "O ônibus sai agora.",
+            "alternatives": []
+          },
+          "objectiveTargets": [
+            "pt.obj.listening.announcements"
+          ],
+          "essential": true
+        },
+        {
           "id": "pt.cpi.s3.talk_tea",
           "itemVersion": 1,
           "exercise": {

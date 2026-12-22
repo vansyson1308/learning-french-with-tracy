@@ -105,6 +105,8 @@ def bank(prefix, upto, text):
 c("cp3_estacao", "word_phrase", [("A", "a estação")], [FW])
 c("cp3_janela", "word_phrase", [("B", "a janela")], [FW])
 c("cp3_ditado_semana", "word_phrase", [("A", "todos os dias")], [FW])
+# The second kind of listening task on an A1 objective: without it the claim gate has one family only.
+c("cp3_ditado_onibus", "announcement", [("B", "O ônibus sai agora.")], [AN])
 c("cp3_preco", "factual", [("B", "O bolo de chocolate custa cinco reais.")], [INFO], 2)
 c("cp3_curso", "factual", [("A", "O curso de inglês começa às nove da manhã.")], [INFO], 2)
 c("cp3_festa", "factual", [("B", "A festa da escola não é na sexta. É no domingo.")], [INFO], 2)
@@ -308,6 +310,7 @@ info_party | {INFO} || LC cp3_festa | Bữa tiệc của trường vào ngày n�
 ann_train | {AN} || LC cp3_trem | Xe buýt đi Santos chạy lúc mấy giờ? | 3 giờ | 2 giờ; 6 giờ; 13 giờ
 ann_restaurant | {AN} || LC cp3_restaurante | Hôm nay nhà hàng mở cửa khi nào? | 7 giờ tối | 7 giờ sáng; 6 giờ tối; 9 giờ tối
 ann_book | {AN} || LC cp3_livro | Bạn phải làm gì? | Đóng sách và viết tên | Mở sách và đọc; Đóng sách và ra về; Viết tên vào sách
+ann_dictation | {AN} || D cp3_ditado_onibus
 talk_tea | {DI} || LC cp3_dlg_cha | Người thứ hai muốn uống gì? | trà | cà phê; nước; sữa
 talk_home | {DI} || LC cp3_dlg_morar | Người thứ hai sống ở đâu? | Campinas | Santos; Hà Nội; Curitiba
 talk_cinema | {DI} || LC cp3_dlg_cinema | Họ đi xem phim vào ngày nào? | Chủ nhật | thứ Sáu; thứ Bảy; hôm nay

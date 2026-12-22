@@ -87,11 +87,11 @@
     },
     {
       "level": "A1",
-      "claimable": false,
+      "claimable": true,
       "domains": [
         {
           "domain": "spoken_reception",
-          "status": "insufficient_breadth",
+          "status": "covered",
           "directAssessedObjectives": [
             "pt.obj.listening.announcements",
             "pt.obj.listening.short_dialogues",
@@ -99,6 +99,7 @@
           ],
           "breadth": {
             "taskFamilies": [
+              "dictation",
               "listeningComprehension"
             ],
             "scaleNames": [
@@ -108,7 +109,7 @@
             ],
             "distinctInputsByObjective": {
               "pt.obj.listening.short_info": 7,
-              "pt.obj.listening.announcements": 3,
+              "pt.obj.listening.announcements": 4,
               "pt.obj.listening.short_dialogues": 3
             }
           }
@@ -227,11 +228,9 @@
         "pt.obj.vocab.everyday_basics",
         "pt.obj.vocab.places_travel"
       ],
-      "unassessedDomains": [
-        "spoken_reception"
-      ],
+      "unassessedDomains": [],
       "evidenceLimitations": [
-        "Listening is assessed at this level, but the evidence does not yet span enough task families or scales for a claim."
+        "Listening evidence uses clear synthesized audio with limited speaker and accent diversity."
       ]
     },
     {
