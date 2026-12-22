@@ -153,7 +153,7 @@ Luyện tập → **Luyện viết** (và các bài phần 5) cho các bài vi�
 
 ## 19. Luyện hội thoại
 
-Luyện tập → **Trò chuyện** bắt đầu một cuộc trao đổi nói ngắn với giọng của bạn đồng hành: chào hỏi, gọi món, hỏi đường, mua vé. Mỗi lượt của bạn được ghi âm như bài nói; bạn đồng hành đáp lại những gì bạn nói. Nếu bạn đồng hành không hiểu, họ nói lại cách khác một lần; **Bỏ qua bước này** để đi tiếp. Bản ghi cuộc trao đổi ở lại trên màn hình để bạn đọc lại.
+Luyện tập → **Trò chuyện** bắt đầu một cuộc trao đổi nói ngắn với giọng của bạn đồng hành: chào hỏi, gọi món, hỏi đường, mua vé. Mỗi lượt của bạn được ghi âm như bài nói; bạn đồng hành đáp lại những gì bạn nói. Nếu bạn chưa hiểu, chạm **Nghe lại**, hoặc nói thẳng bằng ngôn ngữ đang học ("Can you say that again, please?"): đó là nhờ giúp, không phải câu trả lời, nên không mất gì. Riêng khoá tiếng Pháp tạm thời chỉ có nút. Nếu bạn đồng hành không hiểu, họ nói lại cách khác một lần; **Bỏ qua bước này** để đi tiếp. Bản ghi cuộc trao đổi ở lại trên màn hình để bạn đọc lại.
 
 ## 20. Đọc
 
