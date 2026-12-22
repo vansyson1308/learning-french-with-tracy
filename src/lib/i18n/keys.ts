@@ -240,6 +240,7 @@ export type MessageKey =
   | "memory.dayLabel"
   | "memory.fitBusy"
   | "memory.fitButton"
+  | "memory.fitDropped"
   | "memory.fitFailed"
   | "memory.fitHint"
   | "memory.fitKeep"
@@ -341,6 +342,7 @@ export type MessageKey =
   | "practice.spacedReview"
   | "practice.speakingDue"
   | "practice.speakingDueNoPrompts"
+  | "practice.speakingDueNoPromptsMany"
   | "practice.speakingReview"
   | "practice.strengthHint"
   | "practice.title"
@@ -655,6 +657,13 @@ export type MessageKey =
   | "weekday.3"
   | "weekday.4"
   | "weekday.5"
-  | "weekday.6";
+  | "weekday.6"
+  | "weekdayFull.0"
+  | "weekdayFull.1"
+  | "weekdayFull.2"
+  | "weekdayFull.3"
+  | "weekdayFull.4"
+  | "weekdayFull.5"
+  | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 655;
+export const MESSAGE_KEY_COUNT = 664;

@@ -3,9 +3,11 @@
  * JavaScript, so this is a small one of our own: a maximum-a-posteriori fit of eight of the 21 FSRS-6 weights, the ones
  * a few hundred reviews can say something about. Every other weight keeps its default.
  *
- * It is careful on purpose. Each weight is pulled towards its default; the fit sees only the first 80 % of the
- * history, and is offered only when it predicts the LAST 20 %, which it never saw, better than the defaults by more
- * than one standard error. Otherwise the defaults stay. Pure: no clock, no store, no ts-fsrs. A test holds the forward
+ * It is careful on purpose. Each weight is pulled towards its default and stays in a narrow range around it: the check
+ * below only sees gaps as long as the learner has already had, so a fit may never plan far beyond them. The fit sees
+ * only the first 80 % of the history, and is offered only when it predicts the LAST 20 %, which it never saw, better
+ * than the defaults by more than two standard errors and by at least 1 %. Otherwise the defaults stay. The history
+ * grows in steps of FIT_STEP reviews, so asking again gives the same answer until there is something new to learn from. Pure: no clock, no store, no ts-fsrs. A test holds the forward
  * pass equal to ts-fsrs.
  */
 import { D_MAX, D_MIN, FSRS_W, S_MAX, S_MIN } from "./fsrs-defaults";
@@ -17,6 +19,8 @@ export type FitHistory = readonly (readonly FitReview[])[];
 
 /** Reviews a day or more after the last one: the only ones that say how fast this learner forgets. */
 export const FIT_MIN_REVIEWS = 400;
+/** Reviews that must be added before the answer can change. */
+export const FIT_STEP = 200;
 const TRAIN_SHARE = 0.8;
 const MAX_SWEEPS = 12;
 
@@ -24,16 +28,17 @@ const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x
 const DAY_MS = 86_400_000;
 
 /** The fitted weights and how far one unit of the prior moves each (as a factor, in logs): initial stability after
- *  Again / Hard / Good, first difficulty, growth, the gain from a late review, stability after a lapse, the decay. */
+ *  Again / Hard / Good, first difficulty, growth, the gain from a late review, stability after a lapse, the decay.
+ *  The ranges keep the gaps after a row of right answers within about twice the default ones (tested). */
 const FITTED: readonly { index: number; spread: number; min: number; max: number }[] = [
-  { index: 0, spread: 1, min: 0.1, max: 100 },
-  { index: 1, spread: 1, min: 0.1, max: 100 },
-  { index: 2, spread: 1, min: 0.1, max: 100 },
-  { index: 4, spread: 0.1, min: 1, max: 10 },
-  { index: 8, spread: 0.25, min: 0, max: 4.5 },
-  { index: 10, spread: 0.3, min: 0.001, max: 3.5 },
-  { index: 11, spread: 0.3, min: 0.001, max: 5 },
-  { index: 20, spread: 0.3, min: 0.1, max: 0.8 },
+  { index: 0, spread: 1, min: 0.1, max: 1 },
+  { index: 1, spread: 1, min: 0.2, max: 2.2 },
+  { index: 2, spread: 1, min: 0.3, max: 3.5 },
+  { index: 4, spread: 0.1, min: 5.8, max: 8 },
+  { index: 8, spread: 0.25, min: 1, max: 1.95 },
+  { index: 10, spread: 0.3, min: 0.4, max: 0.85 },
+  { index: 11, spread: 0.3, min: 0.7, max: 2.5 },
+  { index: 20, spread: 0.3, min: 0.1, max: 0.3 },
 ];
 
 export type Memory = { stability: number; difficulty: number };
@@ -71,7 +76,7 @@ const GRADES = { again: 1, hard: 2, good: 3, easy: 4 } as const;
  * The histories of one language's cards, oldest first. A card whose first review is no longer in the log starts in the
  * middle: its memory before that is unknown, so it is left out.
  */
-export function historiesOf(log: readonly ReviewLogEntry[], inTarget: (courseId: string) => boolean): FitHistory {
+export function cardHistories(log: readonly ReviewLogEntry[], inTarget: (courseId: string) => boolean): Map<string, FitReview[]> {
   const cards = new Map<string, FitReview[] | null>();
   for (const e of [...log].sort((a, b) => a.at - b.at)) {
     if (!e.mutation || !inTarget(e.courseId)) continue;
@@ -85,7 +90,12 @@ export function historiesOf(log: readonly ReviewLogEntry[], inTarget: (courseId:
     const last = seen[seen.length - 1]!;
     seen.push({ days: utcDays(last.at, e.at), grade: GRADES[grade], at: e.at });
   }
-  return [...cards.values()].filter((h): h is FitReview[] => h !== null && h.length > 1);
+  return new Map([...cards].filter((e): e is [string, FitReview[]] => e[1] !== null));
+}
+
+/** What the weights make of a whole history. */
+export function memoryAfter(w: readonly number[], history: readonly FitReview[]): Memory | null {
+  return history.reduce<Memory | null>((m, r) => nextMemory(w, m, r.days, r.grade), null);
 }
 
 /** Days as ts-fsrs counts them: calendar days, in UTC. */
@@ -118,12 +128,15 @@ function lossOf(w: readonly number[], histories: FitHistory, from: number, to: n
 export type FitResult =
   | { kind: "too_few"; reviews: number; needed: number }
   /** The defaults already predict this learner as well as the fit does. */
-  | { kind: "keep_defaults"; reviews: number; checkedOn: number }
+  | { kind: "keep_defaults"; reviews: number; checkedOn: number; /** How many more reviews until asking again can say something else. */ more: number }
   | { kind: "fitted"; w: number[]; reviews: number; checkedOn: number; lossBefore: number; lossAfter: number };
 
 function weightsAt(x: readonly number[]): number[] {
   const w = [...FSRS_W];
   FITTED.forEach((f, i) => (w[f.index] = clamp(FSRS_W[f.index]! * Math.exp(x[i]! * f.spread), f.min, f.max)));
+  // A surer first answer never starts weaker than a less sure one.
+  w[1] = Math.max(w[1]!, w[0]!);
+  w[2] = Math.max(w[2]!, w[1]!);
   return w;
 }
 
@@ -133,8 +146,9 @@ function weightsAt(x: readonly number[]): number[] {
  */
 export function startFit(histories: FitHistory): { reviews: number; sweep: () => boolean; finish: () => FitResult } {
   const times = histories.flatMap((h) => h.filter((r) => r.days >= 1).map((r) => r.at)).sort((a, b) => a - b);
-  const reviews = times.length;
-  if (reviews < FIT_MIN_REVIEWS) return { reviews, sweep: () => false, finish: () => ({ kind: "too_few", reviews, needed: FIT_MIN_REVIEWS }) };
+  if (times.length < FIT_MIN_REVIEWS) return { reviews: times.length, sweep: () => false, finish: () => ({ kind: "too_few", reviews: times.length, needed: FIT_MIN_REVIEWS }) };
+  const reviews = times.length - ((times.length - FIT_MIN_REVIEWS) % FIT_STEP);
+  const end = times[reviews - 1]! + 1;
   const split = times[Math.floor(reviews * TRAIN_SHARE)]!;
   const cost = (x: readonly number[]) => lossOf(weightsAt(x), histories, -Infinity, split, false).sum + x.reduce((a, v) => a + v * v, 0) / 2;
 
@@ -163,14 +177,14 @@ export function startFit(histories: FitHistory): { reviews: number; sweep: () =>
 
   const finish = (): FitResult => {
     const w = weightsAt(x).map((v) => Math.round(v * 1e4) / 1e4);
-    const before = lossOf(FSRS_W, histories, split, Infinity, true).each;
-    const after = lossOf(w, histories, split, Infinity, true).each;
+    const before = lossOf(FSRS_W, histories, split, end, true).each;
+    const after = lossOf(w, histories, split, end, true).each;
     const n = before.length;
     const gain = before.map((b, i) => b - after[i]!);
     const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
     const m = mean(gain);
     const se = Math.sqrt(mean(gain.map((g) => (g - m) ** 2)) / n);
-    if (!(m > se && m > 0)) return { kind: "keep_defaults", reviews, checkedOn: n };
+    if (!(m > 2 * se && m > 0.01 * mean(before))) return { kind: "keep_defaults", reviews, checkedOn: n, more: reviews + FIT_STEP - times.length };
     return { kind: "fitted", w, reviews, checkedOn: n, lossBefore: mean(before), lossAfter: mean(after) };
   };
   return { reviews, sweep, finish };

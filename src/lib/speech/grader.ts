@@ -17,7 +17,8 @@
  * authored as acceptedVariants, not guessed by the grader.
  */
 
-import { expressesNegation, negationAwareMatcher } from "../languages/negation";
+import { authoredNormalizer, expressesNegation, negationAwareMatcher } from "../languages/negation";
+import { withoutOtherPeople } from "../languages/other-person";
 import type { LanguageRules } from "../languages/types";
 
 /** Grading inputs an item author controls (subset of the speech schema). */
@@ -32,6 +33,11 @@ export type SpeechGradingSpec = {
    * (QC 2026-11-05 §1.2) unless the form itself is a negation.
    */
   requiredConcepts?: string[][];
+  /**
+   * D-10 recheck: runs that must not be in the answer (토요일 for a date on Sunday). A transcript that holds one, not
+   * negated, is not graded by its concepts; whole variants still are.
+   */
+  refusedConcepts?: string[];
 };
 
 export type SpeechGradeResult = {
@@ -68,6 +74,9 @@ export function normalizeSpoken(text: string, rules: LanguageRules): string {
     .map((t) => rules.spellDigits(t))
     .join(" ");
 }
+
+/** normalizeSpoken for authored text, each result kept. */
+const authored = authoredNormalizer(normalizeSpoken);
 
 function tokens(normalized: string): string[] {
   return normalized.length === 0 ? [] : normalized.split(" ");
@@ -120,7 +129,7 @@ function particlesAfter(frame: Frame, variantTokens: readonly string[]): string[
 
 /**
  * Answer-key review pass 2: the transcript (compact, spaces dropped) is the variant inside the plugin's frame — a
- * leading filler or vocative, a trailing vocative or particle (LanguageRules.utteranceFrame). The variant's text is
+ * leading filler or vocative, a trailing vocative, closing word or particle (LanguageRules.utteranceFrame). The variant's text is
  * compared exactly; only the frame around it is optional. No frame: false, so the result is the plain comparison.
  */
 function framedMatch(heard: string, variant: { normalized: string }, frame: Frame | undefined): boolean {
@@ -128,7 +137,7 @@ function framedMatch(heard: string, variant: { normalized: string }, frame: Fram
   const core = compact(variant.normalized);
   if (core.length === 0 || heard.length <= core.length) return false;
   const leading = new Set([...(frame.leading ?? []), ...(frame.vocatives ?? [])]);
-  const trailing = new Set([...(frame.vocatives ?? []), ...particlesAfter(frame, tokens(variant.normalized))]);
+  const trailing = new Set([...(frame.vocatives ?? []), ...(frame.closing ?? []), ...particlesAfter(frame, tokens(variant.normalized))]);
   for (let at = heard.indexOf(core); at >= 0; at = heard.indexOf(core, at + 1)) {
     const before = heard.slice(0, at);
     const after = heard.slice(at + core.length);
@@ -148,18 +157,23 @@ function conceptsSatisfied(
   slots: string[][],
   rules: LanguageRules,
   /** The item's own expected text is negated: negation is what it asks for, so no slot is negation-checked. */
-  negationRequired: boolean
+  negationRequired: boolean,
+  refused: readonly string[] = []
 ): boolean {
   if (slots.length === 0) return false;
   const polarity = negationRequired ? {} : rules;
-  const matchTokens = negationAwareMatcher(polarity, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules));
+  const matchTokens = negationAwareMatcher(polarity, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules));
   const matchReading =
     transcriptReading === null
       ? null
       : negationAwareMatcher(polarity, transcript, transcriptReading, (s) => readingOf(normalizeSpoken(s, rules), rules) ?? "");
+  if (refused.length > 0) {
+    const holds = negationAwareMatcher(rules, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules));
+    if (refused.some((form) => holds(tokens(authored(rules)(form))))) return false;
+  }
   return slots.every((slot) =>
     slot.some((form) => {
-      const normalized = normalizeSpoken(form, rules);
+      const normalized = authored(rules)(form);
       if (matchTokens(tokens(normalized))) return true;
       const reading = matchReading === null ? null : readingOf(normalized, rules);
       return reading !== null && matchReading!(tokens(reading));
@@ -182,10 +196,15 @@ export function gradeSpokenAttempt(
   let required: boolean | undefined;
   const negationRequired = () =>
     (required ??= [...spec.acceptedVariants, ...(spec.requiredConcepts ?? []).flat()].some((t) =>
-      expressesNegation(rules, t, (s) => normalizeSpoken(s, rules))
+      expressesNegation(rules, t, authored(rules))
     ));
+  const said = (words: readonly string[] | undefined) => (words ?? []).map((w) => authored(rules)(w));
+  const noWords = said(rules.yesNo?.no);
+  const yesWords = said(rules.yesNo?.yes);
+  const opensWithNo = (text: string) => noWords.some((no) => text === no || text.startsWith(`${no} `));
+  const asksYes = yesWords.length > 0 && spec.acceptedVariants.some((v) => yesWords.includes(authored(rules)(v)));
   const normalizedVariants = spec.acceptedVariants.map((v) => {
-    const normalized = normalizeSpoken(v, rules);
+    const normalized = authored(rules)(v);
     return { authored: v, normalized, reading: wholeReading(normalized, rules) };
   });
 
@@ -212,9 +231,14 @@ export function gradeSpokenAttempt(
         heard: finals.finalTranscript,
       };
     }
+    // What is said of somebody else fills no slot (languages/other-person.ts); without such a part nothing changes.
+    const own = spec.requiredConcepts ? withoutOtherPeople(transcripts[index]!, rules, [...spec.acceptedVariants, ...spec.requiredConcepts.flat()]) : "";
+    const ownNormalized = own === transcripts[index] ? normalized : normalizeSpoken(own, rules);
+    const ownReading = own === transcripts[index] ? heardReading : readingOf(ownNormalized, rules);
     if (
       spec.requiredConcepts &&
-      conceptsSatisfied(transcripts[index]!, tokens(normalized), heardReading === null ? null : tokens(heardReading), spec.requiredConcepts, rules, negationRequired())
+      !(asksYes && opensWithNo(normalized)) &&
+      conceptsSatisfied(own, tokens(ownNormalized), ownReading === null ? null : tokens(ownReading), spec.requiredConcepts, rules, negationRequired(), spec.refusedConcepts)
     ) {
       return {
         correct: true,

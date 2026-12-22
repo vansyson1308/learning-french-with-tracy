@@ -51,7 +51,6 @@ import type { SessionDefinition } from "@/lib/session/types";
 import { useSpeechSession } from "@/lib/speech/use-speech-session";
 import { whyNow } from "@/lib/learning/memory-view";
 import { lastMutationIndex } from "@/lib/learning/review-log";
-import { dueInDaysAt } from "@/lib/srs";
 import { currentStreak, memoryWeightsFor, useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 import { useReadingAid } from "@/lib/use-reading-aid";
@@ -143,7 +142,7 @@ export function SessionScreen({
     const why = whyNow(entry.mutation.prevCard, entry.at, memoryWeightsFor(progress, courseId));
     const card = progress.courses[courseId]?.cards?.[entry.cardKey];
     if (!why || !card) return undefined;
-    const back = t("memory.comesBack", { n: dueInDaysAt(card.due, entry.at) });
+    const back = t("memory.comesBack", { n: Math.round((card.due - entry.at) / 86_400_000) });
     return why.daysSince === 0 ? back : `${t("memory.why", { days: why.daysSince, percent: why.recallPercent })} ${back}`;
   };
 

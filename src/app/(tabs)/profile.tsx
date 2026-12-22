@@ -78,9 +78,9 @@ export default function ProfileScreen() {
 
   const stats = [
     {
-      label: t("profile.stat.streak"),
-      value: `${streak}`,
-      icon: <MaterialCommunityIcons name="fire" size={28} color={colors.orange} />,
+      label: resting ? t("streak.resting") : t("profile.stat.streak"),
+      value: `${status.kind === "none" ? 0 : status.days}`,
+      icon: <MaterialCommunityIcons name="fire" size={28} color={resting ? colors.neutral300 : colors.orange} />,
     },
     {
       label: t("profile.stat.xp"),

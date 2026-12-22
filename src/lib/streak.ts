@@ -65,7 +65,7 @@ export function streakStatus(s: StreakState, now: Date): StreakStatus {
     if (used > REST_DAYS_A_WEEK) return { kind: "resting", days: s.streak };
     taken.set(week, used);
   }
-  return { kind: "running", days: s.streak, doneToday: last >= today, restLeft: REST_DAYS_A_WEEK - (taken.get(mondayOf(today)) ?? 0) };
+  return { kind: "running", days: s.streak, doneToday: last >= today, restLeft: Math.max(0, REST_DAYS_A_WEEK - (taken.get(mondayOf(today)) ?? 0)) };
 }
 
 /** The run after practising today. */

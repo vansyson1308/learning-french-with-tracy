@@ -123,6 +123,8 @@ export type TodayPlanInput = {
 };
 
 export type TodayPlan = {
+  /** P5a: this is the small first session after a pause. */
+  comeback?: true;
   steps: SessionStep[];
   /** Warm-up reviews included in this session (listening included). */
   reviewCount: number;
@@ -371,8 +373,6 @@ function predictorFor(input: TodayPlanInput, pool: DistractorPool): (item: Item)
 }
 
 function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan {
-  const comeback = input.comeback === true && queues.recognize.length + queues.listen.length + queues.speak.length >= COMEBACK_MIN_DUE;
-  const budgets = comeback ? COMEBACK_BUDGET : TODAY_PRESETS[input.preset];
   const rng = seededRng(input.seed);
   const packPool = packWords(input.pack);
   // Syllabus lexemes (P3e) render daily-word cards and widen distractors;
@@ -386,6 +386,14 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
   // its lexicon metadata once (D-15 §7 — a C2 syllabus is ~12,000 words).
   const pool = prepareDistractorPool(input.courseId, words);
   const steps: SessionStep[] = [];
+  // Only words that can be asked count: a small session of none would be an empty one.
+  const idOf = (key: string) => key.slice(0, key.lastIndexOf("|"));
+  const askable =
+    queues.recognize.filter((d) => wordBySurface.has(d.surface)).length +
+    queues.listen.filter((d) => input.listenClips?.[idOf(d.key)] !== undefined && wordBySurface.has(d.surface)).length +
+    queues.speak.filter((d) => input.speakExercises?.[idOf(d.key)] !== undefined).length;
+  const comeback = input.comeback === true && askable >= COMEBACK_MIN_DUE;
+  const budgets = comeback ? COMEBACK_BUDGET : TODAY_PRESETS[input.preset];
 
   // ---- 1. WARM-UP: most at-risk due cards, capped by budget only --------
   // Listening takes a BOUNDED share (≤ a third, P7 §135): reading recall
@@ -651,6 +659,7 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
 
   return {
     steps,
+    ...(comeback ? { comeback } : {}),
     reviewCount,
     listenCount,
     speakCount,

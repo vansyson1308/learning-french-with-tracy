@@ -195,6 +195,7 @@ export function spellKoreanDigitRuns(text: string): string {
  */
 export function foldKoreanDigits(text: string): string {
   return text
+    .replace(/\+82[-–—‑. ]*(?:\(0\)|0)?(?=1[016789])/g, "0")
     .replace(/(^|\D)(01[016789])[-–—‑. ]*(\d{3,4})[-–—‑. ]*(\d{4})(?!\d)/g, "$1$2$3$4")
     .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
     .replace(/(^|\D)([01]?\d|2[0-4]):([0-5]\d)(?!\d)/g, (_m, pre: string, h: string, min: string) => `${pre}${Number(h)}시${min === "00" ? "" : ` ${Number(min)}분`}`)
@@ -240,10 +241,11 @@ export function normalizeLenientKorean(text: string): string {
 const SAME_WORD: readonly [RegExp, string][] = [
   [/(?:(?<![a-z])tv(?![a-z])|티비|티브이)(를|는|가|와|랑)?/g, "텔레비전"],
   [/휴대폰|휴대전화(를|는|가|와|랑)?/g, "핸드폰"],
+  [/얘기/g, "이야기"],
 ];
 const AFTER_CONSONANT: Readonly<Record<string, string>> = { 를: "을", 는: "은", 가: "이", 와: "과", 랑: "이랑" };
 function foldSameWords(text: string): string {
-  return SAME_WORD.reduce((out, [forms, word]) => out.replace(forms, (_m, particle?: string) => word + (particle ? AFTER_CONSONANT[particle] : "")), text);
+  return SAME_WORD.reduce((out, [forms, word]) => out.replace(forms, (_m, particle?: unknown) => word + (typeof particle === "string" ? AFTER_CONSONANT[particle] : "")), text);
 }
 
 /**
@@ -285,6 +287,7 @@ export function foldTypedKorean(text: string): string {
     .replace(/([이그저])(?:걸|거를)/g, "$1것을")
     .replace(/([이그저])거(예요|도|입니다|입니까)/g, (_m, d: string, rest: string) => `${d}것${rest === "예요" ? "이에요" : rest}`)
     .replace(/재밌/g, "재미있")
+    .replace(/거같/g, "것같")
     .replace(/한테/g, "에게");
   return contractVowels(out);
 }
@@ -405,24 +408,85 @@ function koreanTokens(folded: string, dict: CjkDictionary): string[] {
 
 const NUMBER_TOKEN = /^(?:[일이삼사오육칠팔구십백천만영]+|0\d+)$/;
 
+/** A number of two or more syllables never joins its counter: 이십일 is no 이십 일 (21일 is not 20일). */
+function isNumberToken(token: string): boolean {
+  return token.length >= 2 && NUMBER_TOKEN.test(token);
+}
+
 // --- answers ----------------------------------------------------------------
+
+const PEOPLE = [
+  "친구", "동생", "남동생", "여동생", "언니", "누나", "오빠", "형", "부모님", "어머니", "엄마", "아버지", "아빠", "아내", "남편", "아들", "딸", "아이",
+  "할머니", "할아버지", "동료", "룸메이트", "가족",
+];
+
+const NATIVE_COUNT = [...NATIVE_ATTRIBUTIVE_UNITS.slice(1), "열", "열한", "열두"].join("|");
+const WEEKDAY = "[월화수목금토일]요일";
+const PART_OF_DAY = "아침|점심|저녁|낮|밤|새벽|오전|오후";
+const SINO_COUNT = "[일이삼사오육칠팔구십]+";
+/** People one goes along with who are not in PEOPLE: said of them alone, the sentence may still be about the speaker's work. */
+const COMPANY = [...PEOPLE, "남자친구", "여자친구", "사람", "이모", "삼촌", "사촌", "반장님", "사장님", "팀장님", "선배", "후배", "외국인"];
+
+/** When, since when, until when, how long and with whom (without spaces): it stands anywhere and leaves the rest as it is. */
+const CIRCUMSTANCES = [
+  `(?:${PART_OF_DAY}|야간|평일|주말|${WEEKDAY})에(?:만)?`,
+  `(?:매일|오늘|어제|그저께|지난주|지난)?(?:${PART_OF_DAY}|${WEEKDAY})(?:부터|까지)`,
+  "(?:오늘|어제|그저께|지난주|지난달|작년|올해|어젯밤|아까|며칠전|조금전)부터",
+  // 아침 아홉 시부터 저녁 여섯 시까지, 여덟 시 반에
+  `(?:${PART_OF_DAY})?(?:${NATIVE_COUNT})시(?:반|(?:${SINO_COUNT})분)?(?:부터|까지|에)`,
+  // 2년 동안, 일 년째, 삼 일 전부터, 두 달 전에
+  `(?:(?:${SINO_COUNT})(?:년|개월|일|주일|주)|(?:${NATIVE_COUNT})(?:달|해)|하루|이틀|사흘|나흘|며칠|일주일)(?:동안|째|전부터|전에)`,
+  `(?:주말|날|${WEEKDAY})마다`,
+  `(?:하루에|하루)?(?:${NATIVE_COUNT})시간(?:씩|정도|동안)?`,
+  `(?:제|저의|내|우리|저희)?(?:베트남|한국|회사|고향|같은회사|남자|여자|친한|다른)?(?:${COMPANY.join("|")})(?:들|(?:${NATIVE_COUNT})명)?(?:하고|이?랑|와|과)`,
+];
 
 /**
  * P4e review: what a learner may put between two words of a writing slot without changing what it says — a particle
- * (침대가 있어요 for 침대 있어요), a degree or frequency adverb (음악을 아주 좋아해요, 버스가 아직 안 와요), one of
- * the thing (침대가 한 개 있어요; another number says something else, so 침대가 두 개 있어요 is not 침대가 있어요). Token
- * boundaries do not count. Never 안 / 못, never a content word.
+ * (침대가 있어요 for 침대 있어요), a degree or frequency adverb (음악을 아주 좋아해요, 버스가 아직 안 와요), when and with
+ * whom (안산에 제 친구하고 살아요), one of the thing (침대가 한 개 있어요; another number says something else, so 침대가 두
+ * 개 있어요 is not 침대가 있어요). Token boundaries do not count. Never 안 / 못, never another thing.
  */
 const SLOT_RUNS: SlotRunRules = {
   joinTokens: true,
+  whole: isNumberToken,
   insertions: {
     words: [
       "은", "는", "이", "가", "을", "를", "도", "좀", "아주", "정말", "진짜", "너무", "매우", "조금", "많이", "잘", "아직", "벌써", "이미", "빨리", "천천히",
-      "자주", "가끔", "항상", "보통", "같이", "함께", "꼭", "다시", "계속", "조금만",
+      "자주", "가끔", "항상", "보통", "같이", "함께", "꼭", "다시", "계속", "조금만", "제일", "가장", "엄청", "꽤", "참", "굉장히", "갑자기", "자꾸", "또", "요즘", "심하게",
+      "되게", "무척", "정말로", "진짜로", "상당히", "혼자",
     ],
+    patterns: CIRCUMSTANCES,
+    maxTokens: 8,
     numerals: ["한"],
     measures: ["개", "명", "마리", "장", "병", "잔", "권", "대", "시간", "그릇", "번", "분"],
   },
+};
+
+/**
+ * D-10 recheck: the same between two words of a spoken concept, with a few more adverbs and the speaker (공장에서 매일
+ * 일해요, 아니요, 저는 안 아파요). No counters: 서른 명이에요 is no age.
+ */
+const CONCEPT_RUNS: SlotRunRules = {
+  joinTokens: true,
+  whole: isNumberToken,
+  insertions: { words: [...SLOT_RUNS.insertions!.words, "매일", "열심히", "지금", "저는"], patterns: CIRCUMSTANCES, maxTokens: 8 },
+};
+
+/** 제 친구는 …, 형이 …, 제 친구 이름은 …: said of somebody else, not of the speaker. 아파서, 오니까, 가는데 … close a clause (에서, 께서 do not). */
+const OTHER_PERSON: NonNullable<LanguageRules["otherPerson"]> = {
+  possessives: ["제", "저의", "내", "나의", "우리", "저희"],
+  people: PEOPLE,
+  attributes: ["이름"],
+  topics: ["은", "는", "께서는"],
+  subjects: ["이", "가", "께서"],
+  clauseEnd: "(?:[^\\s에께]서|니까|데|지만|으면|려고)",
+  returns: ["저는", "저도", "제가", "전", "나는", "나도", "내가"],
+  copula: "이?(?:에요|예요)|입니다|이?고|인데",
+  // 날씨, 글씨, 솜씨 and 말씨 are no names with 씨.
+  colleagues: "(?!(?:날|글|솜|말)씨)[가-힣]+ ?씨|[그이저] ?사람|그분|반장님|사장님|선생님|팀장님|부장님|과장님",
+  // 라고 불러 주세요 stands in every task that asks for a name; it speaks about the speaker.
+  addressing: "(?:(?<!안녕하|주)세요|(?<!안녕하)십니까|시나요|시죠)[?.]?$",
 };
 
 const TITLES = ["반장님", "사장님", "선생님", "팀장님", "부장님", "과장님", "기사님", "사모님", "아저씨", "아주머니", "아줌마", "이모님", "여러분"];
@@ -432,8 +496,9 @@ const TITLES = ["반장님", "사장님", "선생님", "팀장님", "부장님",
  * 저기요, 표 두 장 주세요 · 감사합니다, 반장님). No particle is optional: a sentence-final one changes the speech level.
  */
 const UTTERANCE_FRAME: UtteranceFrame = {
-  leading: ["네", "예", "아", "어", "음", "저기", "저기요", "그럼", "여기요"],
-  vocatives: TITLES,
+  leading: ["네", "예", "아", "어", "음", "오", "와", "우와", "앗", "저기", "저기요", "그럼", "여기요", "안녕하세요", "안녕하십니까", "어서오세요"],
+  vocatives: [...TITLES, "손님"],
+  closing: ["감사합니다", "고맙습니다"],
 };
 
 export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
@@ -462,7 +527,10 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
     utteranceReading: (normalized) => normalized.replace(/ /g, ""),
     knownReading: (token) => NUMBER_TOKEN.test(token),
     slotRuns: SLOT_RUNS,
+    conceptRuns: CONCEPT_RUNS,
     formFieldWhole: true,
+    otherPerson: OTHER_PERSON,
+    yesNo: { yes: ["네", "예"], no: ["아니요", "아니오", "아뇨", "아닙니다", "아니에요"] },
     utteranceFrame: UTTERANCE_FRAME,
     fold: (text) => collapseSpaces(koreanKeystrokes(widthFold(text))),
     charsPerSecBand: KO_READING_SPEED,

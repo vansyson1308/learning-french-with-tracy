@@ -63,7 +63,7 @@ def past(lemma):
 def plan(lemma):
     """What the writer is going to do: -(으)ㄹ 거예요 / 겁니다, -(으)ㄹ게요, -겠습니다, -(으)ㄹ 것 같아요."""
     r = _eu(lemma, "ㄹ")
-    return [f"{r} 거예요", f"{r} 겁니다", _eu(lemma, "ㄹ게요"), lemma[:-1] + "겠습니다", lemma[:-1] + "겠어요", f"{r} 것 같아요", f"{r} 것 같습니다"]
+    return [f"{r} 거예요", f"{r} 겁니다", _eu(lemma, "ㄹ게요"), lemma[:-1] + "겠습니다", lemma[:-1] + "겠어요", f"{r} 것 같아요", f"{r} 것 같습니다", f"{r} 것 같은데", f"{r} 것 같은데요"]
 
 
 def link(lemma, adj=False):
@@ -86,8 +86,13 @@ def age(attr, plain, sino, who):
     return cop(f"{attr} 살") + cop(plain) + cop(f"{sino} 세") + cop(f"{attr} 살 베트남 사람", plain=True) + cop(f"{attr} 살 {who}", plain=True) + [f"{attr} 살 됐어요"]
 
 
+# Whom one lives with (somebody else only goes along, languages/other-person.ts).
+HOUSEHOLD = "친구 친구들 가족 부모님 언니 누나 오빠 형 동생 남편 아내 동료".split()
+
+
 def lives(city):
-    return (x([f"{city}에", f"{city}에서", city, f"{city}시에", f"{city}시에서"], now("살다") + ing("살다")) + x([f"{city}에", f"{city}에서"], ["지금", "혼자", "친구하고", "가족하고"], now("살다") + ing("살다")) + x([f"{city} 기숙사에", f"{city}에 있는 기숙사에"], now("살다"))
+    company = [n + e for n in HOUSEHOLD for e in (("하고", "이랑", "과") if ends_in_consonant(n) else ("하고", "랑", "와"))]
+    return (x([f"{city}에", f"{city}에서"], company, ["살아요", "살고 있어요"]) + x([f"{city}에", f"{city}에서", city, f"{city}시에", f"{city}시에서"], now("살다") + ing("살다")) + x([f"{city}에", f"{city}에서"], ["지금", "혼자"], now("살다") + ing("살다")) + x([f"{city} 기숙사에", f"{city}에 있는 기숙사에"], now("살다"))
             + [f"{city}에 사는"] + x(["집", "사는 곳", "도시"], cop(city)[:2]) + x(["집"], [f"{city}에 있어요", f"{city}에 있습니다"]))
 
 
@@ -102,23 +107,44 @@ SORRY = ["죄송합니다", "죄송해요", "죄송하지만", "죄송한데", "
 AILING = now("아프다") + past("아프다") + link("아프다", True)
 UNWELL = x(["몸"], ["안 좋아요", "안 좋습니다", "안 좋아서", "안 좋고", "안 좋은데", "좋지 않아요", "좋지 않습니다", "좋지 않아서"])
 COLD = (x(["감기에", "감기"], past("걸리다") + ["걸려서", "걸렸는데", "걸렸으니까", "걸린 것 같아요", "걸린 것 같습니다"]) + cop("감기")
-        + ["감기라서", "감기 때문에", "감기 심해요", "감기 심합니다", "감기 심해서", "감기 있어요", "감기 있습니다"])
-SICK = AILING + UNWELL + COLD + ["열이 나요", "열이 납니다", "열이 나서", "열이 있어요", "열이 있습니다", "두통이 있어요", "두통이 있습니다", "배탈이 났어요", "배탈이 났습니다", "기침을 해요", "기침을 합니다"]
+        + ["감기라서", "감기 때문에", "감기 심해요", "감기 심합니다", "감기 심해서", "감기 있어요", "감기 있습니다", "감기가 들었어요", "감기 들었어요", "감기가 들어서", "감기 들어서"])
+SICK = AILING + UNWELL + COLD + ["열이 나요", "열이 납니다", "열이 나서", "열이 있어요", "열이 있습니다", "두통이 있어요", "두통이 있습니다", "배탈이 났어요", "배탈이 났습니다", "기침을 해요", "기침을 합니다", "몸살이 났어요", "몸살 났어요", "몸살이 나서", "몸살 나서", "몸살이에요", "몸살입니다"]
 # A question carries its mark, so its 합쇼체 is a question too (쉬어도 됩니까, never the permission 쉬어도 됩니다).
 MAY = ["돼요?", "될까요?", "되나요?", "되겠습니까?", "괜찮아요?", "괜찮을까요?"]
 CAN = ["수 있어요?", "수 있을까요?", "수 있나요?", "수 있겠습니까?"]
 CANNOT = ["수 없어요", "수 없습니다", "수 없을 것 같아요", "수 없을 것 같습니다"]
 # Asking whether one may take the day off.
-ASK_OFF = (x(["쉬어도", "안 가도", "일 안 해도", "출근 안 해도", "휴가 써도", "연차 써도"], MAY)
-           + x(["쉴", "휴가 쓸", "연차 쓸", "휴가 받을"], CAN) + ["쉬면 안 될까요?", "쉬면 안 돼요?", "쉬고 싶어요", "쉬고 싶습니다", "쉬고 싶은데", "쉬게 해 주세요", "쉬게 해 주십시오"]
-           + x(["휴가", "연차"], ["쓰고 싶어요", "쓰고 싶습니다", "받고 싶어요", "받고 싶습니다", "신청하고 싶어요", "신청하고 싶습니다", "주세요", "주십시오", "부탁합니다", "부탁드립니다"]))
+ASK_OFF = (x(["쉬어도", "안 가도", "일 안 해도", "출근 안 해도", "휴가 써도", "연차 써도", "휴가 내도", "연차 내도"], MAY)
+           + x(["쉴", "휴가 쓸", "연차 쓸", "휴가 받을", "휴가 낼", "연차 낼"], CAN) + ["쉬면 안 될까요?", "쉬면 안 돼요?", "쉬고 싶어요", "쉬고 싶습니다", "쉬고 싶은데", "쉬게 해 주세요", "쉬게 해 주십시오"]
+           + x(["휴가", "연차"], ["쓰고 싶어요", "쓰고 싶습니다", "내고 싶어요", "내고 싶습니다", "쓰고 싶은데", "내고 싶은데", "받고 싶어요", "받고 싶습니다", "신청하고 싶어요", "신청하고 싶습니다", "주세요", "주십시오", "부탁합니다", "부탁드립니다"]))
 NOT_GO = ["못 가요", "못 갑니다", "못 갈 것 같아요", "못 갈 것 같습니다", "못 갈 거예요", "못 갈 겁니다", "못 가겠어요", "못 가겠습니다", "못 가고", "못 가니까", "가지 못해요", "가지 못합니다"] + [f"갈 {c}" for c in CANNOT]
 NOT_DO = ["못 해요", "못 합니다", "못 할 것 같아요", "못 할 것 같습니다", "못 할 거예요", "못 할 겁니다", "못 하겠어요", "못 하겠습니다", "못 하고"]
 NOT_WORK = (x(["출근", "일"], NOT_DO) + x(["출근하지", "일하지"], ["못해요", "못합니다"]) + x(["출근할", "일할"], CANNOT))
 # Asking for the day off or saying one cannot come: what a worker sends. The models ask (쉬어도 돼요?).
 REST = (ASK_OFF + now("쉬다") + plan("쉬다") + ["쉬어야 해요", "쉬어야 돼요", "쉬어야 합니다", "안 가요", "안 갑니다", "출근 안 해요", "출근 안 합니다", "휴가 쓸게요", "휴가 쓰겠습니다",
                                        "휴가 쓸 거예요", "휴가 쓸 겁니다", "휴가 신청할게요", "휴가 신청하겠습니다", "휴가 신청해요", "휴가 신청합니다"]
-        + x(["연차"], ["쓸게요", "쓰겠습니다", "쓸 거예요", "신청할게요", "신청하겠습니다"]) + NOT_GO + NOT_WORK)
+        + x(["연차"], ["쓸게요", "쓰겠습니다", "쓸 거예요", "신청할게요", "신청하겠습니다"]) + x(["휴가", "연차"], ["낼게요", "내겠습니다", "낼 거예요", "낼 겁니다"] + [f"{v} {e}" for v in ("써야", "내야") for e in ("해요", "돼요", "합니다", "됩니다")]) + ["결근하겠습니다", "결근할게요"] + NOT_GO + NOT_WORK)
+# Today is asked for: tomorrow or another day does not do it (오늘 쉬고 내일 출근할게요 and 오늘하고 내일 쉬어도 돼요? do).
+TODAY_OFF = x(["오늘", "오늘은", "오늘 하루", "오늘만"], ["쉬고"], ["내일", "내일부터", "내일은"], ["회사에", ""], plan("가다") + plan("출근하다") + plan("일하다") + now("출근하다") + now("가다")) + x(["오늘하고 내일", "오늘과 내일", "오늘이랑 내일", "오늘부터 내일까지"], ASK_OFF)
+WEEK = [d + "요일" for d in "월화수목금토일"]
+BACK = ["갈게요", "가겠습니다", "갈 거예요", "출근할게요", "출근하겠습니다", "출근할 거예요", "일할게요", "일하겠습니다", "일할 거예요"]
+TODAY_OFF += x(["오늘", "오늘 하루", "오늘만"], ["쉬고"], ["모레", "모레부터", "다음 주에", "다음 주부터", *(d + e for d in WEEK for e in ("에", "부터"))], BACK)
+
+
+def other_days(*days):
+    """Runs that ask for another day off (WritingSlot.refused)."""
+    return x([d + e for d in days for e in (("", "에") if d in WEEK else ("",))], ["", "하루", "회사에", "출근", "일", "아파서", "몸이 아파서", "감기에 걸려서", "병원에 가서", "병원에 가야 해서", "집에서"], ["쉬어도", "쉴", "쉬고 싶어요", "쉬고 싶습니다", "쉬고 싶은데", "쉬면", "쉬겠습니다", "쉬어요", "쉬어야", "휴가", "연차", "안 가도", "못"])
+
+
+NOT_TODAY = other_days("내일", "모레", "주말", "다음 주", *WEEK)
+
+
+def day_off(day, following):
+    """The asked day beside another one: 다음 주 목요일 is that day, 목요일하고 금요일 holds it, and one comes back on the next."""
+    return (x([f"내일 {day}에", f"{day}하고 {following}에", f"{day}이랑 {following}에"], ASK_OFF)
+            + x([day, f"{day}에", f"{day} 하루"], ["쉬고"], [f"{following}에", f"{following}부터"], BACK))
+
+
 LATE_SORRY = x(["늦어서"], ["죄송합니다", "죄송해요", "미안합니다"])
 # What the writer is going to do, so not 늦었어요 ("I was late"), which stands in q_late after the bus that does not come.
 LATE = (now("늦다") + plan("늦다") + ["늦어서"] + now("지각하다") + plan("지각하다")
@@ -137,9 +163,9 @@ def to(n, *more):
 
 
 def phone(number):
-    """Any separators (the app folds them); with the country code; in Hangul digits."""
+    """Any separators, with or without +82 (the app folds them); in Hangul digits."""
     han = "".join("공일이삼사오육칠팔구"[int(d)] if d.isdigit() else d for d in number)
-    return whole(number, "전화번호", [f"{number[:3]}){number[4:]}", f"+82 {number[1:]}", f"+82{number[1:].replace('-', '')}", han, han.replace("-", "")])
+    return whole(number, "전화번호", [f"{number[:3]}){number[4:]}", han, han.replace("-", "")])
 
 
 def day(date, *more, label="생일"):
@@ -170,7 +196,10 @@ def name_field(v):
 
 # 먹고 only before what comes next: 아침을 먹고 싶어요 says something else.
 NEXT = ["회사에", "회사로", "공장에", "직장에", "일하러", "출근해요", "출근했어요", "일해요", "일을", "버스로", "버스를", "지하철로", "지하철을", "자전거로", "걸어서", "지금 회사에", "바로 회사에", "저는", "일곱 시에", "여덟 시에", "아홉 시에"]
-ATE = now("먹다") + past("먹다") + ["먹고 나서", "먹고 있어요", "먹고 있습니다", "먹은 후에", "먹은 다음에"]
+# A connector counts with what follows it (work) or goes before it (breakfast): 회사에 가요. 그리고 아침을 먹어요 is the wrong order.
+CONNECT = ["그리고", "그다음에", "그다음", "그 후에", "그 뒤에", "그 이후에", "그러고 나서", "그런 다음에", "그런 후에", "다음에"]
+STARTS = ["회사에", "회사로", "공장에", "공장으로", "직장에", "일하러", "일을", "일해요", "출근해요", "출근합니다", "출근했어요", "저는", "바로", "버스로", "버스를", "일곱 시에", "여덟 시에"]
+ATE = now("먹다") + past("먹다") + ["먹고 나서", "먹고 있어요", "먹고 있습니다", "먹은 후에", "먹은 다음에", "먹은 뒤에", "먹은 후", "먹은 뒤", "먹은 다음"]
 WENT = now("가다") + past("가다") + ["갈 거예요", "갈 겁니다"]
 HAVE = ["있어요", "있습니다", "있고", "있는데"]
 LIKE = now("좋아하다") + ["좋아하고", "좋아해서"]
@@ -222,11 +251,11 @@ GUIDED = {
  "p_link": ("simple_description", SENT, "Hãy viết: bạn ăn sáng, sau đó bạn đi làm. Nối hai việc bằng một từ nối hoặc bằng đuôi động từ.", None,
             [("breakfast", "bạn ăn sáng", ["아침을 먹어요"] + x(["아침", "밥", "아침에 빵"], ["먹고"], NEXT) + x(["아침", "아침밥"], ["", "집에서"], ATE)
               + x(["밥", "아침에 빵", "아침에 라면", "아침에 음식", "아침에 집에서 밥"], ATE) + x(["아침 식사"], now("하다") + past("하다") + ["하고"]), False),
-             ("link", "phần nối hai việc (sau đó)", ["그리고", "그다음에", "그다음", "그 후에", "그 뒤에", "그 이후에", "그러고 나서", "먹은 후에", "먹은 다음에", "먹고 나서", "다음에"] + x(["먹고", "식사하고", "식사를 하고"], NEXT), False),
+             ("link", "phần nối hai việc (sau đó)", x(CONNECT, STARTS) + x(["먹어요", "먹습니다", "먹었어요", "먹었습니다"], CONNECT) + ["먹은 후에", "먹은 다음에", "먹은 뒤에", "먹은 후", "먹은 뒤", "먹은 다음", "먹고 나서"] + x(["먹고", "식사하고", "식사를 하고"], NEXT), False),
              ("work", "bạn đi làm", x(["회사에", "회사로", "공장에", "직장에", "일하러"], WENT) + x(["회사에", "공장에"], ["버스로", "걸어서", "버스 타고", "자전거로", "일하러"], now("가다") + past("가다")) + now("출근하다") + past("출근하다")
               + now("일하다") + past("일하다") + ["일 시작해요", "일 시작합니다"], False)], 5, 45, "아침을 먹어요. 그리고 회사에 가요.", None),
  "q_sick": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: chào, báo bạn bị ốm, và hôm nay bạn xin nghỉ.", None,
-            [("greeting", "lời chào", GREET, False), ("sick", "bạn bị ốm", SICK, False), ("rest", "xin nghỉ", REST, False)], 5, 60,
+            [("greeting", "lời chào", GREET, False), ("sick", "bạn bị ốm", SICK, False), ("rest", "xin nghỉ", REST + TODAY_OFF, False, NOT_TODAY)], 5, 60,
             "반장님, 안녕하세요. 몸이 아파요. 오늘 쉬어도 돼요?", None),
  "q_late": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: báo xe buýt không đến, xin lỗi lịch sự, và nói bạn sẽ đến muộn.", None,
             [("bus", "xe buýt không đến",
@@ -237,7 +266,7 @@ GUIDED = {
              ("sorry", "lời xin lỗi lịch sự", SORRY, False),
              # 늦어요 alone would also be found in 버스가 늦어요: the short form needs what goes before it.
              ("late", "bạn sẽ đến muộn", [v for v in LATE if v not in now("늦다") + ["늦어서"]] + LATE_SORRY
-              + x(["조금", "좀", "많이", "저는", "저도", "제가", "오늘", "오늘은", "회사에", "공장에", "출근이", "일에", "그래서", "분", "시간", "안 와서", "안 와요", "안 왔어요", "않아서", "죄송합니다", "죄송해요", "죄송하지만", "죄송한데", "미안합니다"], now("늦다") + past("늦다")), False)], 5, 55,
+              + x(["조금", "좀", "많이", "저는", "저도", "저", "전", "제가", "오늘", "오늘은", "회사에", "공장에", "출근이", "일에", "그래서", "분", "시간", "안 와서", "안 와요", "안 왔어요", "않아서", "죄송합니다", "죄송해요", "죄송하지만", "죄송한데", "미안합니다"], now("늦다") + past("늦다")), False)], 5, 55,
             "반장님, 버스가 안 와요. 죄송합니다. 조금 늦어요.", None),
  "q_reply": ("short_message", MSG, "Tổ trưởng nhắn: mai làm từ 7 giờ. Hãy trả lời: bạn đã hiểu, và cảm ơn.", None,
              [("ok", "bạn đã hiểu", ["알겠습니다", "알겠어요", "알았어요", "알았습니다", "이해했어요", "이해했습니다", "확인했어요", "확인했습니다", "이해해요", "이해합니다", "알아들었어요", "알아들었습니다"], False),
@@ -274,7 +303,7 @@ OPEN = {
                                               "하자", "만나자", "가자", "먹자", "보자", "볼까", "갈까", "먹을까", "할까", "볼래", "갈래", "먹을래", "고마워", "미안해", "축하해", "보고 싶어", "잘 자", "잘 지내", *ANY])], 2, 100,
             "란 씨, 안녕하세요. 토요일에 같이 영화 볼까요?"),
  "r_open": ("personal_profile", SENT, "Hãy viết vài câu về công việc của bạn.",
-            [("work", "một câu về công việc", SELF + ["일이", "일은", "일을", "일도", "공장", "회사", "식당에서", "병원에서", "편의점에서", "가게에서", "농장", "간호사", "반장님", "사장님", "월급", "기계", "용접", *ANY])], 3, 100,
+            [("work", "ít nhất một câu tiếng Hàn", SELF + ["일이", "일은", "일을", "일도", "공장", "회사", "식당에서", "병원에서", "편의점에서", "가게에서", "농장", "간호사", "반장님", "사장님", "월급", "기계", "용접", *ANY])], 3, 100,
             "공장에서 일해요. 일은 여덟 시부터예요. 반장님은 아주 친절해요."),
 }
 
@@ -282,15 +311,15 @@ OPEN = {
 def works(place, who):
     """Works there now: not 일하고 alone, which 일하고 싶어요 (would like to) holds too."""
     return (x([f"{place}에서"], now("일하다") + ing("일하다") + cop(f"일하는 {who}", plain=True) + cop("일하는 사람", plain=True) + ["근무해요", "근무합니다", "근무하고 있어요", "근무하고 있습니다", "일을 해요", "일을 합니다", "일을 하고 있어요", "일을 하고 있습니다"])
-            + x([f"{place}에서"], ["지금", "매일"], now("일하다")) + x([f"{place}에서"], ["아르바이트", "알바"], ["해요", "합니다", "하고 있어요", "하고 있습니다"])
-            + [f"{place}에 다녀요", f"{place}에 다닙니다"] + x(["직장", "회사", "일하는 곳"], cop(place)[:3]) + [w for job in ("직원", "근로자", "아르바이트생") for w in cop(f"{place} {job}")] + [f"일은 {place}에서 해요"])
+            + x([f"{place}에서"], ["지금", "매일", "밤에", "낮에", "열심히"], now("일하다")) + x([f"{place}에서"], ["아르바이트", "알바"], ["해요", "합니다", "하고 있어요", "하고 있습니다"])
+            + [f"{place}에 다녀요", f"{place}에 다닙니다"] + x(["직장", "회사", "일하는 곳"], cop(place)[:3]) + [w for job in ("직원", "근로자", "아르바이트생") for w in cop(f"{place} {job}") + cop(f"{place}에서 일하는 {job}")] + (x(["공장에서"], ["자동차", "옷", "핸드폰", "상자", "기계"], ["만들어요", "만듭니다", "만들고 있어요", "만들고 있습니다"]) if place == "공장" else []) + [f"일은 {place}에서 해요"])
 
 
-ARRIVE = now("도착하다") + past("도착하다") + ["도착할 거예요", "도착할 겁니다", "도착이에요", "도착입니다", "도착 시간은", "도착 시간이", "올 거예요", "올 겁니다", "도착해", "도착할 거야", "시에 와", "올 거야"] + now("오다") + past("오다")
-MEET = (["만나요", "만납시다", "만날까요?", "만날래요?", "만날 거예요", "만날 겁니다", "만나고 싶어요", "만나고 싶습니다", "만나 주세요", "만나기로 해요", "봐요", "봅시다", "볼까요?", "볼래요?", "봬요",
+ARRIVE = now("도착하다") + past("도착하다") + ["도착할 거예요", "도착할 겁니다", "도착할 것 같아요", "올 것 같아요", "도착이에요", "도착입니다", "도착 시간은", "도착 시간이", "올 거예요", "올 겁니다", "도착해", "도착할 거야", "시에 와", "올 거야"] + now("오다") + past("오다")
+MEET = (["만나요", "만날 수 있어요?", "만날 수 있을까요?", "만날 수 있습니까?", "만납시다", "만날까요?", "만날래요?", "만날 거예요", "만날 겁니다", "만나고 싶어요", "만나고 싶습니다", "만나 주세요", "만나기로 해요", "봐요", "봅시다", "볼까요?", "볼래요?", "봬요",
          "기다릴게요", "기다릴 거예요", "기다릴 겁니다", "기다리겠습니다", "기다려 주세요", "기다리세요", "오세요", "와 주세요", "만나자", "만날까?", "보자", "볼까?", "기다릴게", "역에서 만나", "시에 만나", "역에서 봐", "시에 봐"])
 # To a friend by name (란아, 호아야) 반말 is as right as 해요: no prompt here asks for a register.
-INVITE = ["볼까요?", "볼래요?", "봐요", "봅시다", "보러 가요", "보러 갑시다", "갈까요?", "갈래요?", "보고 싶어요", "보고 싶습니다", "보러 가고 싶어요?", "보러 오세요", "가고 싶어요?", "볼 거예요?", "갈 거예요?", "같이 가요", "같이 갑시다", "영화관에 가요", "영화관에 갑시다", "극장에 가요", "극장에 갑시다", "어때요?", "어떻습니까?", "어떠세요?", "괜찮아요?", "시간 있어요?", "시간이 있어요?", "만날까요?", "만나요", "만납시다",
+INVITE = ["볼까요?", *x(["볼", "보러 갈", "갈", "만날"], ["수 있어요?", "수 있을까요?", "수 있습니까?"]), "볼래요?", "봐요", "봅시다", "보러 가요", "보러 갑시다", "갈까요?", "갈래요?", "보고 싶어요", "보고 싶습니다", "보러 가고 싶어요?", "보러 오세요", "가고 싶어요?", "볼 거예요?", "갈 거예요?", "같이 가요", "같이 갑시다", "영화관에 가요", "영화관에 갑시다", "극장에 가요", "극장에 갑시다", "어때요?", "어떻습니까?", "어떠세요?", "괜찮아요?", "시간 있어요?", "시간이 있어요?", "만날까요?", "만나요", "만납시다",
           "볼까?", "볼래?", "보자", "갈까?", "갈래?", "가자", "만나자"]
 RESERVED = {
  "cp5_profile_hoa": ("personal_profile", PROFILE, "Bạn là Hoa. Hãy tự giới thiệu bằng câu hoàn chỉnh: tên, tuổi và thành phố bạn sống.", [("Tên", "Hoa (viết 호아)"), ("Tuổi", "24"), ("Thành phố", "Suwon (viết 수원)")],
@@ -308,7 +337,8 @@ RESERVED = {
                   "저는 고기를 안 먹어요.", None),
  "cp5_like_music": ("simple_description", SENT, "Hãy viết một câu nói rằng bạn thích âm nhạc.", None,
                     [("like", "bạn thích âm nhạc", ["음악을 좋아해요"] + x(["음악", "음악 듣는 것", "음악 듣는 걸", "음악 듣는 거", "음악 듣기"], LIKE + ["사랑해요", "사랑합니다"])
-                      + x(["음악", "음악 듣는 것", "음악 듣는 게"], now("좋다") + ["좋고"]), False)], 2, 30, "저는 음악을 좋아해요.", None),
+                      + x(["음악", "음악 듣는 것", "음악 듣는 게"], now("좋다") + ["좋고"])
+                      + x([n + e for n in ("음악",) for e in ("하고", "이랑", "과", "")], ["영화", "축구", "운동", "요리", "책", "게임", "여행", "노래", "커피", "음식"], LIKE + now("좋다")), False)], 2, 30, "저는 음악을 좋아해요.", None),
  "cp5_sister": ("simple_description", SENT, "Hãy viết hai câu về chị gái bạn (bạn là nữ): chị ấy tên là Thúy, và chị ấy là y tá.", [("Tên", "Thúy (viết 투이)")],
                 # The name must be the sister's: 저는 투이예요 and 제 이름은 투이예요 are the wrong person.
                 [("sister", "từ gọi chị gái khi bạn là nữ", cop("언니", plain=True) + ["언니는"], False),
@@ -329,12 +359,12 @@ RESERVED = {
                     [("who", "tên người nhận", to("란", "언니", "누나"), True), ("movie", "xem phim", cop("영화", plain=True) + cop("영화관", plain=True) + ["극장에"], False),
                      ("time", "giờ hẹn", at("일곱", "영화를", "영화 볼까요?", "영화 볼래요?", "영화 봐요", "영화 봅시다", "영화 보러", "영화 같이", "영화 어때요?", "같이", "우리 같이", "극장에", "영화관에", "영화관에서") + at("열아홉"), True), ("invite", "lời rủ", INVITE, False)], 6, 45, "란 씨, 일곱 시에 같이 영화 볼까요?", None),
  "cp5_note_sick": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: chào, báo bạn bị cảm, và hôm nay bạn xin nghỉ.", None,
-                   [("greeting", "lời chào", GREET, False), ("cold", "bạn bị cảm", COLD, False), ("rest", "xin nghỉ", REST, False)], 5, 60, "반장님, 안녕하세요. 감기에 걸렸어요. 오늘 쉬어도 돼요?", None),
+                   [("greeting", "lời chào", GREET, False), ("cold", "bạn bị cảm", COLD, False), ("rest", "xin nghỉ", REST + TODAY_OFF, False, NOT_TODAY)], 5, 60, "반장님, 안녕하세요. 감기에 걸렸어요. 오늘 쉬어도 돼요?", None),
  "cp5_note_late": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: xin lỗi lịch sự, và báo bạn sẽ đến muộn khoảng 15 phút.", [("Đến muộn", "15 phút")],
-                   [("sorry", "lời xin lỗi lịch sự", SORRY, False), ("minutes", "đến muộn bao lâu", cop("십오 분", plain=True), True), ("late", "bạn sẽ đến muộn", LATE, False)], 4, 45,
+                   [("sorry", "lời xin lỗi lịch sự", SORRY, False), ("minutes", "đến muộn bao lâu", cop("십오 분", plain=True), True), ("late", "bạn sẽ đến muộn", LATE, False, x(["버스", "지하철", "기차"], ["십오 분", "십오 분쯤", "십오 분 정도"], now("늦다") + ["늦게"]))], 4, 45,
                    "죄송합니다. 십오 분 늦어요.", None),
  "cp5_mail_shift": ("short_message", MSG, "Hãy nhắn cho tổ trưởng: chào, rồi hỏi thứ Bảy bạn có thể nghỉ không.", [("Ngày", "thứ Bảy")],
-                    [("greeting", "lời chào", GREET, False), ("day", "ngày nghỉ", ["토요일에"] + cop("토요일", plain=True), False), ("rest", "câu hỏi xin nghỉ", ASK_OFF, False)], 5, 50,
+                    [("greeting", "lời chào", GREET, False), ("day", "ngày nghỉ", ["토요일에"] + cop("토요일", plain=True), False), ("rest", "câu hỏi xin nghỉ", ASK_OFF + day_off("토요일", "일요일"), False, other_days("오늘", "내일", "모레", *(d for d in WEEK if d != "토요일")))], 5, 50,
                     "반장님, 안녕하세요. 토요일에 쉬어도 돼요?", None),
  "cp5_form_center": ("simple_form", FORM, "Hãy điền phiếu ở trung tâm việc làm với các thông tin trên thẻ." + HANGUL_FORM, [("Tên", "Phạm Linh (viết 팜 린)"), ("Địa chỉ", "Suwon (viết 수원)"), ("Điện thoại", "010-2222-3333")],
                      [("name", "tên", name_field("팜 린"), True), ("address", "địa chỉ", city_field("수원"), True), ("phone", "số điện thoại", phone("010-2222-3333"), True)], 2, 30, "팜 린 | 수원 | 010-2222-3333",
@@ -366,14 +396,14 @@ RESERVED = {
                        [("greeting", "lời chào", GREET, False), ("day", "ngày nghỉ", ["목요일에"] + cop("목요일", plain=True), False),
                         ("hospital", "bạn đi bệnh viện", x(["병원에"], now("가다") + ["가야 해요", "가야 돼요", "가야 합니다", "가야 해서", "가야 돼서", "가고 싶어요", "가고 싶습니다", "가서", "가니까", "가는데", "가기 때문에", "가려고 해요", "가려고 합니다"] + plan("가다"))
                          + ["병원 예약이 있어요", "병원 예약이 있습니다", "병원 진료가 있어요", "병원 진료가 있습니다", "병원 가요", "병원 갑니다"], False),
-                        ("rest", "xin nghỉ", REST, False)], 5, 60, "반장님, 안녕하세요. 목요일에 병원에 가요. 목요일에 쉬어도 돼요?", None),
+                        ("rest", "xin nghỉ", REST + day_off("목요일", "금요일"), False, other_days("오늘", "내일", "모레", "주말", *(d for d in WEEK if d != "목요일")))], 5, 60, "반장님, 안녕하세요. 목요일에 병원에 가요. 목요일에 쉬어도 돼요?", None),
 }
 
 # Words of the variants that are in neither the course nor ko_text.ANSWER_ONLY: accepted from a learner, never shown (the
 # check of a shown text, INDEX.course, does not know them). Nouns may take particles and the copula. A word that is not
 # here and that the lexicon cannot explain is a slip of the pen, and stops the generator.
-ANSWER_NOUNS = set("""경기도 고장 곳 국적 극장 댁 도착 동료들 때문 베트남인 수원시 슈퍼 슈퍼마켓 아침밥 아르바이트 아르바이트생 안산시 알바 예약 요리 우리나라 작동 직장 출신""".split())
-ANSWER_WORDS = set("""가려고 갈래요 감기라서 감사드려요 감사드립니다 감사해요 갑시다 걸렸으니까 게 그다음 그다음에 그러고 근무합니다 근무해요 근무했습니다 근무했어요 남아 남인데
+ANSWER_NOUNS = set("""친구들 몸살 경기도 고장 곳 국적 극장 댁 도착 동료들 때문 베트남인 수원시 슈퍼 슈퍼마켓 아침밥 아르바이트 아르바이트생 안산시 알바 예약 요리 우리나라 작동 직장 출신""".split())
+ANSWER_WORDS = set("""모레 모레부터 결근하겠습니다 결근할게요 가려고 갈래요 감기라서 감사드려요 감사드립니다 감사해요 갑시다 걸렸으니까 게 그다음 그다음에 그러고 근무합니다 근무해요 근무했습니다 근무했어요 남아 남인데
                    다녀요 다녔습니다 다녔어요 다니고 다닙니다 돌아올 돌아올게요 돌아와요 되나요 뚜언이라고 뚜언인데 란아 란이라고 란인데 마이라고 마이인데 멈췄으니까 만나기로 만날래요 만납시다
                    많으십니다 말씀해 먹을래요 볼래요 봅시다 부탁합니다 사나요 사랑합니다 사랑해요 사시나요 사시는 사십니까 수고하십니다 쉬게 시쯤 시쯤에 싶고 싶었습니다 싶은데
                    않아서 않았습니다 어디서 어디십니까 어떠십니까 왔고 움직여요 움직이지 작동하지 움직입니다 이후에 있나요 정각 주실 주실래요 지내요 축하드려요 축하해요 투이라고 투이인데
@@ -389,7 +419,7 @@ def spelled_right(tid, sid, v):
             PROBLEMS.append(f"{tid} / {sid}: {v!r}: {w!r} is neither a course word nor in ANSWER_WORDS")
 
 
-def slot(tid, sid, desc, listed, cue=False, repeatable=True):
+def slot(tid, sid, desc, listed, cue=False, refused=(), repeatable=True):
     """One rubric slot: the variants in order, each followed by its 합쇼체, once per spelling (spaces do not count). A
     proposal's 합쇼체 is -(으)ㅂ시다: 봐요 beside a listed 봅시다 takes no 봅니다."""
     check_vi(tid, desc)
@@ -402,7 +432,7 @@ def slot(tid, sid, desc, listed, cue=False, repeatable=True):
                 seen.add(_bare(f))
                 spelled_right(tid, sid, f)
                 out.append(f)
-    return {"id": sid, "description": {"vi": desc}, "variants": out, "cueProvided": cue, **({"repeatable": True} if repeatable else {})}
+    return {"id": sid, "description": {"vi": desc}, "variants": out, "cueProvided": cue, **({"repeatable": True} if repeatable else {}), **({"refused": list(dict.fromkeys(refused))} if refused else {})}
 
 
 def task(slug, spec, reserved):

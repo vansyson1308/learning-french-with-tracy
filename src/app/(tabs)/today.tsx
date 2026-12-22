@@ -119,7 +119,7 @@ export default function TodayScreen() {
               <Ionicons name="sunny" size={24} color={colors.amber} />
               <Text style={styles.cardTitle}>{back === "back" ? t("today.backTitle") : t("today.yourSession")}</Text>
             </View>
-            {back === "back" ? <Text style={styles.cardSubtitle} testID="today-back">{t("today.backBody")}</Text> : null}
+            {plan.comeback ? <Text style={styles.cardSubtitle} testID="today-back">{t("today.backBody")}</Text> : null}
 
             <View style={styles.previewRow}>
               <PreviewStat

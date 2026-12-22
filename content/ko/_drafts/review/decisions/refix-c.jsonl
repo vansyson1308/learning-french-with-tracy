@@ -1,0 +1,31 @@
+{"id": "ko.scenario.cp6_way_bank/l0", "severity": "P0", "decision": "accept", "change": "way() takes 근처에 / 여기 + the bare place + 있어요, in all four ask-the-way turns", "reason": ""}
+{"id": "ko.scenario.cp6_pharmacy/l0", "severity": "P0", "decision": "accept", "change": "since when, 갑자기, 자꾸, 또, 요즘 may stand inside a concept run (ko.ts CIRCUMSTANCES)", "reason": ""}
+{"id": "ko.speak.cp4_desc_bag", "severity": "P1", "decision": "accept", "change": "looks() takes one clause in -고 / -지만 about the same thing, without the asked quality and its opposite", "reason": ""}
+{"id": "ko.speak.l_like", "severity": "P1", "decision": "accept", "change": "축구 + 하고 / 와 / 랑 + another liked thing; 축구 좋아하고, 좋아해서, 좋아하지만", "reason": ""}
+{"id": "ko.write.cp5_like_music", "severity": "P1", "decision": "accept", "change": "음악 + 하고 / 과 / 이랑 + another liked thing", "reason": ""}
+{"id": "ko.write.cp5_profile_hoa", "severity": "P1", "decision": "accept", "change": "addressing does not read 주세요 as speaking to the listener", "reason": ""}
+{"id": "ko.scenario.a1cap_neighbor/l1", "severity": "P1", "decision": "accept", "change": "one run, shared with l_work (works_at in ko_spoken.py)", "reason": ""}
+{"id": "ko.speak.l_work", "severity": "P1", "decision": "accept", "change": "time words, spans, hours and companions are insertions of slot and concept runs", "reason": ""}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "severity": "P1", "decision": "adapt", "change": "refused runs end in their verb; a turn may have an intent judged with refused runs of its own (Sunday named)", "reason": "refused runs end in their verb; a turn may have an intent judged with refused runs of its own (Sunday named)"}
+{"id": "ko.scenario.a1cap_friend_plan/l0", "severity": "P1", "decision": "accept", "change": "오늘, 내일, 모레, 다음 주, 다음 일요일, 더 좋아요 and a busy Sunday are refused runs", "reason": ""}
+{"id": "ko.scenario.call_sick/l1", "severity": "P1", "decision": "accept", "change": "weekdays and 하루 / 회사에 / 출근 / 일 in the refused runs", "reason": ""}
+{"id": "ko.scenario.call_sick/l1", "severity": "P1", "decision": "accept", "change": "오늘하고 내일 … is an intent of its own, judged without the refused runs", "reason": ""}
+{"id": "ko.write.cp5_note_sick", "severity": "P1", "decision": "accept", "change": "new field WritingSlot.refused: a variant inside a refused run does not fill the slot", "reason": ""}
+{"id": "ko.write.cp5_note_sick", "severity": "P1", "decision": "accept", "change": "오늘 쉬고 내일 + going to work", "reason": ""}
+{"id": "ko.scenario.restaurant_order/l0", "severity": "P1", "decision": "accept", "change": "two guests asking for a table; 둘이 왔어요", "reason": ""}
+{"id": "ko.scenario.restaurant_order/l0", "severity": "P1", "decision": "adapt", "change": "runs that count more people (두 명하고, 아이 두 명, 세 명 …), not a bare 한 명: 친구 한 명, 두 명이에요 is right", "reason": "runs that count more people (두 명하고, 아이 두 명, 세 명 …), not a bare 한 명: 친구 한 명, 두 명이에요 is right"}
+{"id": "ko.scenario.cp6_weekend/l1", "severity": "P1", "decision": "accept", "change": "one run from the clothes to 샀어요", "reason": ""}
+{"id": "ko.scenario.a1cap_first_day/l0", "severity": "P1", "decision": "accept", "change": "refused runs instead of words; 오늘 처음 … is judged on its own", "reason": ""}
+{"id": "ko.scenario.cp6_interview/l1", "severity": "P1", "decision": "adapt", "change": "아니요 + 조금 / 조금만 is the intent little; 잘 못해요 + 조금 / 조금만 is little_only", "reason": "아니요 + 조금 / 조금만 is the intent little; 잘 못해요 + 조금 / 조금만 is little_only"}
+{"id": "ko.scenario.cp6_clinic_cough/l0", "severity": "P1", "decision": "accept", "change": "one run 기침 + verb", "reason": ""}
+{"id": "ko.speak.m_price", "severity": "P1", "decision": "accept", "change": "어서 오세요 before and 감사합니다 after a whole answer; 모두, 저 / 그 and 원 주세요 in the price grid", "reason": ""}
+{"id": "ko.speak.m_tickets", "severity": "P1", "decision": "adapt", "change": "places, 성인, 이요, 주실 수 있어요; not 표 두 장 있어요, which also says one has two tickets", "reason": "places, 성인, 이요, 주실 수 있어요; not 표 두 장 있어요, which also says one has two tickets"}
+{"id": "ko.write.cp5_profile_mai", "severity": "P1", "decision": "accept", "change": "companions with a word before them, 룸메이트 and 이모 are insertions", "reason": ""}
+{"id": "ko.scenario.a1cap_first_day/l1", "severity": "P2", "decision": "accept", "change": "죄송하지만, 미안하지만, 저도, 하나도", "reason": ""}
+{"id": "ko.speak.n_tomorrow", "severity": "P2", "decision": "accept", "change": "친구 볼 거예요 as one run; 친구가 and 어제 친구 refused", "reason": ""}
+{"id": "ko.speak.k_leave_first", "severity": "P2", "decision": "accept", "change": "the four phrases", "reason": ""}
+{"id": "ko.scenario.pharmacy/l0", "severity": "P2", "decision": "accept", "change": "심하게, 많이, 또 may stand before 걸렸어요; 감기에 심해요 gone", "reason": ""}
+{"id": "ko.speak.n_weekend", "severity": "P2", "decision": "accept", "change": "가서, 갔고, 갔는데", "reason": ""}
+{"id": "ko.write.p_link", "severity": "P2", "decision": "accept", "change": "companions are insertions", "reason": ""}
+{"id": "ko.write.cp5_note_late", "severity": "P2", "decision": "accept", "change": "버스 / 지하철 + 15분 늦어요 is a refused run of the slot", "reason": ""}
+{"id": "ko.speak.cp4_desc_dog", "severity": "P2", "decision": "accept", "change": "두 개, 무지개, 녹차, 상자 없어요 … are refused runs", "reason": ""}

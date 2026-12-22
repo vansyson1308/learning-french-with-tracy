@@ -1,5 +1,11 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P4e ko-vi (22/12/2026): nội dung và duyệt đã xong, đang đưa lên `main`.** Tiếng Hàn đủ một khoá A1: 108 bài, 976 bài tập, 995 từ, 45 truyện, 20 kịch bản, 2 đề luyện TOPIK I.
+> - Audit độc lập đạt: 0,25 % dòng có lỗi P0 hoặc P1, giới hạn là 2 %. Các bản sửa yếu hơn phần còn lại, nên cả 534 bản đều được đọc lại.
+> - Đây là duyệt bằng AI, không phải người bản ngữ. Khoá vẫn mang nhãn beta cho đến khi anh đánh ☑ `ai-review:ko-vi`.
+> - Khoá này đọc bằng giọng tiếng Hàn của điện thoại; chưa ai nghe thử trên máy thật.
+> - Báo cáo: `plan/reports/P4e-ko-vi.md`. Đang làm song song: cầu ngôn ngữ (P5h), FSRS hiển thị (P5a), nguồn giọng người thật (P5g).
+
 > **CHẠY TIẾP TRÊN CLOUD (2026-12-22, D-17).** `main` 564f5c7d xanh. Vị trí hiện tại và hàng đợi nằm ở `plan/harness/STATE.json`; cách làm ở `plan/harness/LOOP.md`; quyết định mới ở `plan/prompts/QC-2026-12-22.md`; prompt để dán ở `plan/prompts/00-MASTER-PROMPT-v3.md`.
 > - Mọi gate đã chạy thử trên máy cloud và đều đạt. Xuất bản web cần giới hạn số file mở cùng lúc (`gates.sh web`).
 > - Có bốn đột phá mới dựa trên bằng chứng (`plan/11-BREAKTHROUGHS.md`, prompt P5g–P5j). Sáu lượt research Undermind đã xong; 43 dòng bằng chứng ở `plan/research/EVIDENCE.md`.

@@ -307,3 +307,17 @@ describe("P4e review: typed answers that say the same thing", () => {
     ["텔레비전를 안 봐요", "텔레비전을 안 봐요."],
   ])("%s is not %s", (typed, key) => expect(same(typed, key)).toBe(false));
 });
+
+describe("D-10 recheck: words between the words of a spoken concept", () => {
+  test("time and manner words, the speaker and particles may stand there; numbers, 안 / 못 and content words may not", () => {
+    const work = [["공장에서 일해요"]];
+    for (const s of ["공장에서 일해요", "공장에서 매일 일해요", "공장에서 밤에 열심히 일해요", "공장에서 저는 일해요"]) expect(says(s, [], work)).toBe(true);
+    for (const s of ["공장에서 안 일해요", "공장에서 친구가 일해요", "공장에서 자요"]) expect(says(s, [], work)).toBe(false);
+    expect(says("서른 명이에요", [], [["서른이에요"]])).toBe(false);
+  });
+  test("얘기 is 이야기", () => expect(says("얘기를 해요", ["이야기를 해요"])).toBe(true));
+  test("a greeting or a surprise may open an answer, and a customer be addressed", () => {
+    for (const s of ["안녕하세요, 월요일이에요", "와, 월요일이에요", "월요일이에요, 손님"]) expect(says(s, ["월요일이에요"])).toBe(true);
+    expect(says("화요일, 월요일이에요", ["월요일이에요"])).toBe(false);
+  });
+});

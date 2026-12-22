@@ -25,9 +25,10 @@
  */
 
 import { msg, type Message } from "../i18n/message";
-import { negationAwareMatcher } from "../languages/negation";
+import { authoredNormalizer, negationAwareMatcher } from "../languages/negation";
+import { withoutOtherPeople } from "../languages/other-person";
 import { alignedMatchKind, bestMatchKind, type MatchKind } from "../languages/reading-input";
-import { slotRunSpans } from "../languages/runs";
+import { slotRunSpans, type Span } from "../languages/runs";
 import type { LanguageRules } from "../languages/types";
 import { normalizeSpoken } from "../speech/grader";
 
@@ -44,6 +45,12 @@ export type WritingSlot = {
   cueProvided: boolean;
   /** A letter's closing: "Thank you. Best regards" is one ending, so realizing it twice is not keyword stuffing. */
   repeatable?: boolean;
+  /**
+   * D-10 second recheck (ko-vi): runs that say the slot's words of something else (내일 쉬어도 돼요 where today is asked
+   * for). A variant inside or across such a run does not count; one that holds the whole run and more does (오늘하고 내일
+   * 쉬어도 돼요), and so does another occurrence elsewhere in the answer.
+   */
+  refused?: string[];
 };
 
 export type WritingRubric = {
@@ -83,6 +90,9 @@ export function normalizeWritten(text: string, rules: LanguageRules): string {
   return rules.normalizeLenient(normalizeSpoken(text, rules));
 }
 
+/** normalizeWritten for authored text, each result kept. */
+const authoredWritten = authoredNormalizer(normalizeWritten);
+
 function tokensOf(normalized: string): string[] {
   return normalized.length === 0 ? [] : normalized.split(" ");
 }
@@ -114,13 +124,18 @@ function slotMatch(raw: string, answerTokens: string[], slot: WritingSlot, rules
   const normalize = (text: string) => normalizeWritten(text, rules);
   const polarity = slot.cueProvided ? {} : rules;
   // Answer-key review pass 2: a plugin may let a slot take insertions and joined tokens (zh 喝一杯咖啡, 138 1234 5678).
-  const plain = negationAwareMatcher(polarity, raw, answerTokens, normalize, rules.slotRuns);
+  const matcher = (tokens: string[]) => {
+    const refused = (slot.refused ?? []).flatMap((run) => slotRunSpans(tokens, tokensOf(authoredWritten(rules)(run)), rules.slotRuns));
+    const counts = ([a, b]: Span) => !refused.some(([x, y]) => x < b && a < y && !(a <= x && y <= b && b - a > y - x));
+    return negationAwareMatcher(polarity, raw, tokens, normalize, rules.slotRuns, authoredWritten(rules), refused.length > 0 ? counts : undefined);
+  };
+  const plain = matcher(answerTokens);
   return bestMatchKind(
     slot.variants.map((variant) => {
-      const key = normalizeWritten(variant, rules);
+      const key = authoredWritten(rules)(variant);
       const aligned = align?.(answerTokens.join(" "), key);
       const keyTokens = tokensOf(key);
-      const matches = aligned === undefined ? plain : negationAwareMatcher(polarity, raw, tokensOf(aligned), normalize, rules.slotRuns);
+      const matches = aligned === undefined ? plain : matcher(tokensOf(aligned));
       if (!matches(keyTokens)) return null;
       return aligned === undefined || plain(keyTokens) ? "script" : alignedMatchKind(rules);
     })
@@ -137,7 +152,7 @@ function readingAlignedTokens(answerTokens: string[], readingSlots: WritingSlot[
   let tokens = answerTokens;
   for (const slot of readingSlots) {
     for (const variant of slot.variants) {
-      const key = normalizeWritten(variant, rules);
+      const key = authoredWritten(rules)(variant);
       const aligned = tokensOf(align(tokens.join(" "), key));
       if (containsRun(aligned, tokensOf(key))) {
         tokens = aligned;
@@ -161,7 +176,7 @@ function readingOnlyField(slotIds: string[]): { readingOnlySlotIds?: string[] } 
  */
 function slotRealizations(answerTokens: string[], slot: WritingSlot, rules: LanguageRules): number {
   const spans = slot.variants
-    .flatMap((variant) => slotRunSpans(answerTokens, tokensOf(normalizeWritten(variant, rules)), rules.slotRuns))
+    .flatMap((variant) => slotRunSpans(answerTokens, tokensOf(authoredWritten(rules)(variant)), rules.slotRuns))
     .sort((a, b) => a[0] - b[0]);
   let count = 0;
   let end = -1;
@@ -202,7 +217,10 @@ export function evaluateGuidedWriting(input: {
   const answerTokens = tokensOf(normalized);
   const tokenCount = answerTokens.length;
 
-  const kinds = new Map(rubric.requiredSlots.map((s) => [s, slotMatch(input.text, answerTokens, s, rules, rules.alignWrittenToKey)]));
+  // What is said of somebody else fills no slot, unless the task names that person (languages/other-person.ts).
+  const own = withoutOtherPeople(input.text, rules, rubric.requiredSlots.flatMap((s) => s.variants));
+  const ownTokens = own === input.text ? answerTokens : tokensOf(normalizeWritten(own, rules));
+  const kinds = new Map(rubric.requiredSlots.map((s) => [s, slotMatch(own, ownTokens, s, rules, rules.alignWrittenToKey)]));
   const matched = rubric.requiredSlots.filter((s) => kinds.get(s) !== null);
   const missing = rubric.requiredSlots
     .filter((s) => !matched.includes(s))
@@ -214,7 +232,7 @@ export function evaluateGuidedWriting(input: {
   const taskTokens = new Set<string>();
   for (const slot of rubric.requiredSlots) {
     for (const v of slot.variants) {
-      for (const t of tokensOf(normalizeWritten(v, rules))) taskTokens.add(t);
+      for (const t of tokensOf(authoredWritten(rules)(v))) taskTokens.add(t);
     }
   }
   // P4c: a slot realized only through the reading notation counts with the words it stands for, and a token
@@ -282,7 +300,7 @@ export function evaluateGuidedWriting(input: {
     const utterance = rules.utteranceReading;
     const answerReading = utterance === undefined ? "" : utterance(normalizeSpoken(input.text, rules));
     const hasVerb = verbs.some((v) => {
-      const key = normalizeWritten(v, rules);
+      const key = authoredWritten(rules)(v);
       if (containsRun(answerTokens, tokensOf(key))) return true;
       if (utterance !== undefined) {
         const verbReading = utterance(normalizeSpoken(v, rules));
@@ -335,7 +353,7 @@ export function evaluateGuidedWriting(input: {
 /** Whether a form field is, as a whole, one of the slot's variants (spacing aside). */
 function isWholeVariant(answerTokens: string[], slot: WritingSlot, rules: LanguageRules): boolean {
   const value = answerTokens.join("");
-  return slot.variants.some((variant) => tokensOf(normalizeWritten(variant, rules)).join("") === value);
+  return slot.variants.some((variant) => tokensOf(authoredWritten(rules)(variant)).join("") === value);
 }
 
 export type FormFieldSpec = { id: string; label: string; slotId: string };

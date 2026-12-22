@@ -15,7 +15,7 @@ import type { FitResult } from "@/lib/learning/fsrs-fit";
 import { estimatedRetention, memoryHealth, reviewForecast, SPREAD_PER_DAY, wordCards } from "@/lib/learning/memory-view";
 import type { FsrsCardState } from "@/lib/learning/scheduler";
 import { targetCodeOfCourse } from "@/lib/persistence/learner-types";
-import { memoryWeightsFor, useProgress } from "@/lib/store";
+import { memoryFitFor, memoryWeightsFor, useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
 
 const BAR_HEIGHT = 56;
@@ -34,7 +34,7 @@ export function ReviewOutlook({ courseId, cards, spread }: { courseId: string; c
   }, [courseId, cards, spread, weights]);
   if (retention === null) return null;
   const most = Math.max(1, ...days.map((d) => d.count));
-  const dayName = (i: number, weekday: number) => (i === 0 ? t("memory.today") : t(`weekday.${weekday}` as never));
+  const dayName = (i: number, weekday: number, names: "weekday" | "weekdayFull") => (i === 0 ? t("memory.today") : t(`${names}.${weekday}` as never));
 
   return (
     <View style={styles.block} testID="review-outlook">
@@ -45,13 +45,13 @@ export function ReviewOutlook({ courseId, cards, spread }: { courseId: string; c
             key={d.day}
             style={styles.barColumn}
             accessible
-            accessibilityLabel={t("memory.dayLabel", { day: dayName(i, d.weekdayIndex), n: d.count })}
+            accessibilityLabel={t("memory.dayLabel", { day: dayName(i, d.weekdayIndex, "weekdayFull"), n: d.count })}
           >
             <Text style={styles.barCount} maxFontSizeMultiplier={1.2}>{d.count}</Text>
             <View style={styles.barTrack}>
               <View style={[styles.bar, i === 0 && styles.barToday, { height: d.count === 0 ? 2 : Math.max(4, (d.count / most) * BAR_HEIGHT) }]} />
             </View>
-            <Text style={styles.barDay} maxFontSizeMultiplier={1.2}>{dayName(i, d.weekdayIndex)}</Text>
+            <Text style={styles.barDay} maxFontSizeMultiplier={1.2}>{dayName(i, d.weekdayIndex, "weekday")}</Text>
           </View>
         ))}
       </View>
@@ -67,11 +67,11 @@ export function MemoryCard({ courseId, cards }: { courseId: string; cards: Recor
   const colors = useThemeColors();
   const styles = useStyles();
   const { t, languageName } = useT();
-  const fit = useProgress((s) => s.memoryFits?.[targetCodeOfCourse(courseId)]);
+  const fit = useProgress((s) => memoryFitFor(s, courseId));
   const fitMemory = useProgress((s) => s.fitMemory);
   const resetMemoryFit = useProgress((s) => s.resetMemoryFit);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<FitResult | "failed" | null>(null);
+  const [result, setResult] = useState<FitResult | "failed" | "dropped" | null>(null);
   const bands = useMemo(() => memoryHealth(wordCards(courseId, cards)), [courseId, cards]);
   const total = bands.reduce((a, b) => a + b, 0);
   if (total === 0) return null;
@@ -80,7 +80,9 @@ export function MemoryCard({ courseId, cards }: { courseId: string; cards: Recor
   const onFit = async () => {
     setBusy(true);
     try {
-      setResult(await fitMemory(courseId));
+      const had = fit !== undefined;
+      const now = await fitMemory(courseId);
+      setResult(had && now.kind === "keep_defaults" ? "dropped" : now);
     } catch (error) {
       console.warn("memory fit failed — the schedule is unchanged", error);
       setResult("failed");
@@ -88,13 +90,17 @@ export function MemoryCard({ courseId, cards }: { courseId: string; cards: Recor
     setBusy(false);
   };
   const outcome =
-    result === null || (result !== "failed" && result.kind === "fitted")
+    result === null
       ? null
       : result === "failed"
         ? t("memory.fitFailed")
+        : result === "dropped"
+          ? t("memory.fitDropped")
+          : result.kind === "fitted"
+            ? null
         : result.kind === "too_few"
           ? t("memory.fitTooFew", { n: result.reviews, needed: result.needed })
-          : t("memory.fitKeep", { n: result.checkedOn });
+          : t("memory.fitKeep", { n: result.checkedOn, more: result.more });
 
   return (
     <View style={styles.card} testID="memory-card">
@@ -128,7 +134,7 @@ export function MemoryCard({ courseId, cards }: { courseId: string; cards: Recor
           variant="white"
           disabled={busy}
           onPress={() => {
-            resetMemoryFit(courseId);
+            void resetMemoryFit(courseId);
             setResult(null);
           }}
         />

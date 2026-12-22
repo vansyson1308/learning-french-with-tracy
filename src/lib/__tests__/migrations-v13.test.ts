@@ -54,7 +54,8 @@ describe("v12 → v13: words met in stories", () => {
     expect(staged.ok && staged.state.storyRecall).toBe(false);
     const old = stageImport(JSON.stringify(createEnvelope(v12() as never, learnerDataFromBlob(v12() as never), 12, NOW)), NOW);
     expect(old.ok && old.state.encounters).toEqual([]);
-    expect(runInvariants({ ...state, encounters: [{ kind: "gloss-tap" }] } as never, NOW).join("|")).toContain("invalid story encounters");
+    const partly = stageImport(JSON.stringify(createEnvelope({ ...state, encounters: [{ kind: "gloss-tap" }, ...met] } as never, learnerDataFromBlob(state), PERSIST_VERSION, NOW)), NOW);
+    expect(partly.ok && partly.state.encounters).toEqual(met);
     expect(runInvariants({ ...state, storyRecall: 1 } as never, NOW).join("|")).toContain("invalid story question setting");
   });
 });

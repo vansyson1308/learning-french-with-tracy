@@ -163,6 +163,8 @@ def speak(slug):
               "modelClipId": it["modelAudioRef"], "allowedAttempts": it["allowedAttempts"]})
     if it.get("requiredConcepts"):
         e["requiredConcepts"] = it["requiredConcepts"]
+    if it.get("refusedConcepts"):
+        e["refusedConcepts"] = it["refusedConcepts"]
     return e, it["objectiveRefs"][0]
 
 
@@ -261,7 +263,7 @@ s2 = items("s2", [
  ("q_name", (sel("Bạn tên là gì?", "이름이 뭐예요?", ["이름이 어디예요?", "이름이 누구예요?", "이름이 얼마예요?"], N2T), QW)),
  # 해요체 / 합쇼체: which register a situation asks for (unit a; essential, §64). Each form has one 합쇼체 and one 해요체
  # item; an item that asks for the most formal sentence offers the same statement in the other styles.
- ("pol_meeting", (sel("Trong buổi họp, bạn tự giới thiệu với giám đốc. Câu nào trang trọng nhất?", "저는 남입니다.", ["저는 남이에요.", "나는 남이야.", "저는 남이 아니에요."], N2T), PL)),
+ ("pol_meeting", (sel("Trong buổi họp, bạn tự giới thiệu với giám đốc. Câu nào trang trọng nhất?", "저는 훙입니다.", ["저는 훙이에요.", "나는 훙이야.", "저는 훙이 아니에요."], N2T), PL)),
  ("pol_bank", (sel("Nhân viên ngân hàng chào khách. Câu nào trang trọng nhất?", "안녕하십니까?", ["안녕히 계세요.", "안녕하세요?", "잘 먹겠습니다."], N2T), PL)),
  ("pol_daily", (sel("Một đồng nghiệp lớn tuổi hỏi buổi sáng bạn hay uống gì. Bạn trả lời lịch sự: \"Tôi uống cà phê.\"", "커피를 마셔요.", ["커피를 마십니까?", "커피를 마셔.", "커피를 마시십시오."], N2T), PL)),
  ("pol_job", (sel("Chủ nhà hỏi bạn làm việc ở đâu. Bạn trả lời lịch sự: \"Tôi làm việc ở nhà máy.\"", "공장에서 일해요.", ["공장에서 일해.", "공장에서 일하세요.", "공장에서 일합니까?"], N2T), PL)),

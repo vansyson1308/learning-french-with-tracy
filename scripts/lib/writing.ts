@@ -247,6 +247,11 @@ export function validateWriting(input: {
       // answer; cue-provided facts (names, cities, numbers) are legitimate.
       const promptFolded = ` ${norm(promptTextOf(localized))} `;
       for (const slot of task.rubric.requiredSlots) {
+        const variants = new Set((slot.refused ? slot.variants : []).map(norm));
+        for (const run of slot.refused ?? []) {
+          if (norm(run).length === 0) err(`${task.id}/${slot.id}: a refused run normalizes to nothing`);
+          if (variants.has(norm(run))) err(`${task.id}/${slot.id}: "${run}" is both a variant and refused`);
+        }
         if (slot.cueProvided) continue;
         for (const variant of slot.variants) {
           const run = norm(variant);
