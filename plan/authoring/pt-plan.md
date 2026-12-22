@@ -1,10 +1,32 @@
 # P3d(pt) — variety decision and working notes
 
-> **Superseded in part by D-12 (`plan/prompts/QC-2026-10-31.md`).** P3d(pt) moves to the end of the course list. The text model is pt-PT only if two clean pt-PT speakers pass QA; otherwise the course switches to pt-BR (text and audio, Kokoro pt-BR) with pt-PT variant notes, with the evidence recorded here. `pt_PT-tugão-medium` is out (lessac lineage). `kokoro_tts_eu_pt` stays out until its corpus licence is known. The ACESSO track is `formatFidelity: "partial"`: only the official page's parts, timing, weights and scale; question types are the course's own design and the description says so in Vietnamese; a 55 % threshold, if shown, is labelled as derived from the published scale.
+## Decision (2026-12-22, D-12 applied): `pt-vi` teaches Brazilian Portuguese; Portugal's forms are notes and accepted answers
 
-## Decision (2026-10-30): pt-PT is the production model of `pt-vi`; pt-BR appears as variant notes
+D-12 (`plan/prompts/QC-2026-10-31.md`) makes pt-PT the text model only if two clean pt-PT speakers pass QA. Today there is at most one, and it cannot run in this repository. So text and audio are pt-BR (Kokoro-82M `pm_alex` and `pf_dora`, Apache-2.0, already chosen by the pt audition in `content/pt/reception/`), and `content/pt/VARIETY.md` says how Portugal's forms are treated. The ACESSO track stays `formatFidelity: "partial"` and says in Vietnamese that the exam itself is European Portuguese.
 
-QC 2026-10-29 §4 asks for this before any content is written.
+### Evidence, read on 2026-12-22 from the primary pages
+
+| Candidate | What its own page says | Verdict |
+|---|---|---|
+| Piper `pt_PT-tugão-medium`, file on `main` (retrained 2026-11-13, commit `6b9cfaacb4`) | Dataset CC0 (OHF-Voice/voice-datasets); finetuned from `hifi_tts_92`, whose card says Hi-Fi TTS, CC BY 4.0, trained from scratch | Lineage is now clean: **one** pt-PT speaker. But its card says "Requires Piper 1.5 or higher", which is `piper1-gpl`; this repository pins `piper-tts` 1.2.0 and never uses the GPL successor (`engines.json`). Not run through QA. |
+| the same voice at tag `v1.0.0` (the one this repo's tools can run) | finetuned from `lessac` | out (D-11) |
+| Parler-TTS Mini Multilingual v1.1, "Sophia" | Portuguese data from CML-TTS and MLS (CC BY 4.0). Matching utterance ids: LibriVox reader 2961 "Leni" (13,814 + 20,341 of 34,182 utterances) | accent not stated anywhere; see the test below. Not a proven pt-PT speaker |
+| Parler-TTS Mini Multilingual v1.1, "Nicholas" | the same, reader 4367 "Vicente Costa Filho" (4,396 of 4,411) | Brazilian by the evidence we have: a Brazilian-style surname, a Brazilian blog, and a catalogue of Brazilian authors |
+| `logus2k/kokoro_tts_eu_pt` (repackaged as `styletts2-pt_pt_x_lisbon-tuga_kokoro-tugaphone`) | pt-PT, Apache-2.0 weights, "a single-speaker corpus" that it does not name, no listener evaluation | out until the corpus and its licence are named |
+| OpenVoiceOS `pipertts_pt-PT_miro` / `_dii`, TigreGotico phoonnx `dii` | CC BY-NC-ND | out |
+| kyutai pocket-tts Portuguese | weights CC BY 4.0; one Portuguese voice, whose clip licence is "not stated by Kyutai"; training data not declared | out |
+| gradium phonon-40m-pt | CC BY-NC | out |
+| facebook/mms-tts-por | CC BY-NC | out |
+
+**The accent test on the Parler speakers did not settle it.** `wav2vec2-lv-60-espeak-cv-ft` transcribed nine MLS clips per reader, chosen for many *ti / di / te / de* syllables. Brazilian speech of the southeast turns these into [tʃ] and [dʒ]; Portugal's does not. Share heard as affricates: reader 2961 5 %, reader 4367 0 %, two other LibriVox readers of the same corpus 16 % and 25 %. The recogniser under-reports the feature (the pt-BR sample of `faber` gave 2 in about 13), and part of the Brazilian northeast has no affrication either, so the numbers do not tell Portugal from Recife. Reader 2961 may be Portuguese. Even then there would be one pt-PT speaker we can run, not two.
+
+**What would reopen this:** two pt-PT speakers whose whole lineage is on the allowlist and who run on an allowed engine. The lexicon already carries Portugal's forms, so a later switch is a change of model text, not a new course.
+
+**Migration, to do at promote time, not now.** `pt-en` progress is keyed by surfaces. Every one of its 60 words is a `pt:w:*` lexeme with the pack's own surface, so no `legacySurfaces` entry is needed; `content/pt/lexicon/legacy-unmapped.json` is empty. The re-key needs a persistence step that names `pt` (see the comment at `V10_REKEYED_TARGETS` in `src/lib/persistence/migrations.ts`: the v10 list if no device build has v10 yet, otherwise the next version), with an RC3-style `pt-en` fixture.
+
+## Superseded decision (2026-10-30): pt-PT as the production model
+
+Kept for the record; the decision above replaces it.
 
 **Why pt-PT:**
 - **The A1 exam exists only on the European side.** CAPLE (Universidade de Lisboa) has an A1 exam, ACESSO, followed by CIPLE at A2. Celpe-Bras, the Brazilian exam, has no A1: its lowest certificate is Intermediário. A course whose promise is "A1 aligned, with exam practice" can only model ACESSO, and that exam is European Portuguese.
@@ -16,7 +38,7 @@ QC 2026-10-29 §4 asks for this before any content is written.
 
 **`pt-en` stays as it is.** That basic pack is pt-BR (`tchau`, `ônibus`, `trem`, `cachorro`, with `pt_BR` voices), and it keeps its bytes, like `de-en`. It stays `standalone`, so the app has two Portuguese courses of different varieties. The course list must say which is which.
 
-## Open risks, to settle before the audio step
+## Risks listed on 2026-10-30 (1, 2 and 4 are closed by the decision above; 3 is answered under "Migration")
 1. **One pt-PT voice only.** The validator requires two distinct voices for dialogue (voiceCast A ≠ B), and tugão has one speaker. No second allowlisted pt-PT voice has been found. Options, in order:
    - search again for a clean pt-PT voice;
    - a second voice derived deterministically from tugão (pitch and formant shift), if the ASR audit and listening prove it intelligible; it must be labelled as derived in the registry;

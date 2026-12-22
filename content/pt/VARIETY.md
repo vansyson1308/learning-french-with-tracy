@@ -1,0 +1,61 @@
+# Portuguese variety — pt-vi (P3d)
+
+**Production model: Brazilian Portuguese (português do Brasil).** Every target-language text the course models uses the Brazilian form: lesson prompts and options, sentences, readings, clip transcripts, speech targets, model answers, conversation partner lines, checkpoint, placement and exam-practice items. The reason is the voice rule of D-12: no two clean European Portuguese voices exist, and text and audio must be one variety (`plan/authoring/pt-plan.md`). The two course voices, Kokoro `pm_alex` and `pf_dora`, are Brazilian, and so is the `pt-en` pack.
+
+**Portugal's forms are correct Portuguese.** A learner who types one has not made a mistake. The exam at A1, ACESSO, is European, so the course names the differences that matter there.
+
+## The differences that matter at A1
+
+### Words
+
+A row with a lexeme is shown as a note on the teach card of the Brazilian word ("Ở Bồ Đào Nha: o autocarro") and accepted wherever a learner types an answer.
+
+| Brazil (taught) | Portugal (accepted, shown as a note) | Lexeme |
+|---|---|---|
+| o ônibus | o autocarro | `pt:w:autocarro` → `pt:w:onibus` |
+| o trem | o comboio | `pt:w:comboio` → `pt:w:trem` |
+| o celular | o telemóvel | `pt:w:telemovel` → `pt:w:celular` |
+| o café da manhã | o pequeno-almoço | `pt:w:pequeno-almoco` → `pt:w:cafe-da-manha` |
+| o banheiro | a casa de banho | `pt:w:casa-de-banho` → `pt:w:banheiro` |
+| o suco | o sumo | `pt:w:sumo` → `pt:w:suco` |
+| a geladeira | o frigorífico | `pt:w:frigorifico` → `pt:w:geladeira` |
+| o sorvete | o gelado | `pt:w:gelado` → `pt:w:sorvete` |
+| a xícara | a chávena | `pt:w:chavena` → `pt:w:xicara` |
+| o ponto de ônibus | a paragem | `pt:w:paragem` → `pt:w:ponto-de-onibus` |
+| o açougue | o talho | `pt:w:talho` → `pt:w:acougue` |
+| o esporte | o desporto | `pt:w:desporto` → `pt:w:esporte` |
+
+`o sumo` is the one word the inherited `pt-en` pack teaches in Portugal's form. That pack keeps its bytes; `pt-vi` teaches *o suco*.
+
+### Spelling
+
+Accents that differ (*econômico / económico*, *o bebê / o bebé*, *o quilômetro / o quilómetro*) never decide a typed answer: the lenient comparison folds accents. These pairs differ in letters and are accepted the same way as words: *dezesseis / dezasseis*, *dezessete / dezassete*, *dezenove / dezanove*, *quatorze / catorze*, *a equipe / a equipa*, *o registro / o registo*, *a recepção / a receção*, *o Vietnã / o Vietname*. Dictation asks for the form that was read out, so there the exact form counts.
+
+### Grammar
+
+| | Brazil (taught) | Portugal (note) |
+|---|---|---|
+| "bạn" | *você* with the third-person verb: *você fala* | *tu* among friends: *tu falas*; *você* can sound distant |
+| "các bạn" | *vocês falam* | *vocês falam* |
+| happening now | *estou comendo* | *estou a comer* |
+| object pronoun | before the verb: *Me chamo Lan.* | after it: *Chamo-me Lan.* |
+| possessive | *meu pai* or *o meu pai* | *o meu pai* |
+| "tôi có / có cái gì" | *tem um banco aqui* (spoken), *há* | *há um banco aqui* |
+
+*Tu* also lives in parts of Brazil, often with the third-person verb. The paradigm tables carry the *tu* form (`pre:2s`) for recognition; the course speaks with *você*. The guidebooks say this once and then use *você / vocês*, *o senhor / a senhora*.
+
+A learner may answer *Chamo-me Lan* or *estou a comer*: the lessons list these as accepted alternatives. No engine rewrites grammar.
+
+### Sound (what the learner will hear in this course)
+
+*ti* and *di*, and final *te* and *de*, sound close to Vietnamese "chi" and "gi" in much of Brazil (*tia*, *dia*, *noite*); final *-l* sounds like "u" (*Brasil*, *hotel*). In Portugal *t* and *d* stay hard and weak vowels almost disappear. The app plays Brazilian audio only and says so.
+
+## How the rule is enforced
+
+- `content/pt/lexicon/lexemes.json` marks Portugal's lexemes with `variety: { region: "portugal", equivalent }`. `scripts/lib/variety.ts` rejects such a form in any model text of `pt-vi`; accepted-answer lists are exempt.
+- `src/lib/languages/pt.ts` (`alignAnswerToKey`) rewrites a typed Portuguese-of-Portugal word to the Brazilian one, article included, only when the key has the Brazilian word. *O fato* (Brazil: the fact; Portugal: the suit) is not in the list, because the words mean different things.
+- A regional lexeme is never a syllabus word and never a daily new word.
+
+## Adding a pair
+
+Add the regional row to `content/pt/_drafts/_generators/core-pt.txt`, the pair to `PORTUGAL_WORDS` in `src/lib/languages/pt.ts` and the row above, then run `content/pt/_drafts/_generators/pt-pipeline.sh`.
