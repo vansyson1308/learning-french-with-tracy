@@ -2,7 +2,7 @@
 import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/testing-library";
 
-import { earContrast } from "../src/lib/__tests__/helpers/ear-contrast";
+import { earContrast, signedEarContrast } from "../src/lib/__tests__/helpers/ear-contrast";
 import { probeSet, probeTrials } from "../src/lib/ear/checks";
 import { EAR_DEFAULT, type EarRecord, type EarState } from "../src/lib/ear/progress";
 import { BLOCK, SESSION_TRIALS_MIN } from "../src/lib/ear/training";
@@ -179,6 +179,44 @@ test.each([
   expect(screen.getByTestId("ear-synthetic")).toHaveTextContent("Giọng máy");
   // The last session is 35 days old: the last check is due.
   expect(screen.getByText("Kiểm tra sau 30 ngày (24 câu)")).toBeTruthy();
+});
+
+test("a month later: one more count and no second verdict", async () => {
+  const now = Date.now();
+  open(`/ear/${ID}`, { [ID]: { diagnosis: { at: now - 80 * DAY, right: 6, total: 12 }, probes: { before: probe(12, now - 80 * DAY), after: probe(14, now - 40 * DAY), later: probe(22, now - DAY) }, sessions: sessions(now) } });
+  expect(await screen.findByTestId("ear-verdict")).toHaveTextContent("Có thể bạn đã nghe tốt hơn, nhưng chênh lệch nhỏ như vậy cũng có thể do may rủi.");
+  expect(screen.getByText("Lần cuối: 22/24")).toBeTruthy();
+  expect(screen.getByTestId("ear-later-note")).toHaveTextContent("Lần kiểm tra cuối, khoảng một tháng sau, chỉ để bạn tham khảo. Nhận xét ở trên chỉ so sánh trước và sau khi luyện.");
+});
+
+test("sentences read by people: letters on the buttons, a place to listen at, and the words only after the answer", async () => {
+  const now = Date.now();
+  const signed = signedEarContrast(["plain", "tense"]);
+  open(`/ear/${ID}`, { [ID]: { diagnosis: { at: now - DAY, right: 6, total: 12 }, probes: { before: { at: now - DAY, right: 12, total: 24, set: 1 } }, sessions: [] } }, "ko-vi", { clips: signed.clips });
+  await screen.findByTestId("ear-start");
+  press("ear-start");
+  const compared: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    const asked = heard();
+    expect(screen.getByText("Ở chỗ đánh dấu, bạn nghe âm nào?")).toBeTruthy();
+    expect(screen.getByTestId("ear-place")).toHaveTextContent(/^Chú ý phần (đầu|giữa|cuối) câu\.$/);
+    expect([labelOf(0), labelOf(1)].map((l) => l.replace(/^.*: /, "")).sort()).toEqual(["PLAIN, âm thường", "TENSE, âm căng"]);
+    expect(screen.queryByText(new RegExp(asked.word))).toBeNull();
+    mockAudio.replace.mockClear();
+    press(`ear-option-${labelOf(0).includes(asked.sign!) ? 1 : 0}`);
+    expect(screen.getByTestId("ear-feedback")).toHaveTextContent(new RegExp(`Bạn vừa nghe: ${asked.word}`));
+    clipEnds();
+    clipEnds();
+    // Both sounds between two hearings of the one asked, and the text of both.
+    const played = mockAudio.replace.mock.calls.map(([s]) => mockContrast.it.clips[(s as number) - 1]!);
+    expect(played.map((c) => c.category)).toEqual([asked.category, asked.foil.category, asked.category]);
+    expect(played[2]).toBe(asked);
+    expect(screen.getByTestId("ear-sentence")).toHaveTextContent(new RegExp(`${asked.sentence!}.*Để so sánh: ${played[1]!.word}.*${played[1]!.sentence!}`));
+    compared.push(played[1]!.key);
+    clipEnds();
+    press("ear-next");
+  }
+  expect(new Set(compared).size).toBeGreaterThan(2);
 });
 
 test("the list and the Practice card show only where the course has clips", async () => {

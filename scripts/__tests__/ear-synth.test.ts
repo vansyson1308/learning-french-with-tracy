@@ -44,7 +44,7 @@ describe("the plan", () => {
         expect(probeTrials(contrast)).toHaveLength(24);
         expect(blockVoices(contrast)).toHaveLength(lang === "ja" ? 4 : 6);
         // A wrong answer can always be followed by the other word of the pair in the same voice.
-        for (const clip of trainingClips(contrast)) expect(otherSound(contrast, clip)?.word).toBe(clip.foil.word);
+        for (const clip of trainingClips(contrast)) expect(otherSound(contrast, clip, 1)?.word).toBe(clip.foil.word);
       }
       const bytes = rows.reduce((n, r) => n + r.bytes, 0);
       expect(bytes).toBeLessThan(1_000_000);
@@ -88,6 +88,28 @@ test("the kana of the Japanese pairs agrees with the course's own lexicon where 
 });
 
 describe("what the recogniser heard", () => {
+  test("nothing, garbage, or either word by turns: no contrast is offered, and the report counts it", () => {
+    for (const lang of LANGS) {
+      const doc = loadContrasts(lang);
+      const plan = planOf(lang);
+      let n = 0;
+      const offered = (heard: (c: EarPlanClip) => string | null) => compileEar(doc, judgedClips(lang, plan, measured(heard), ["x"]).clips).offered.length;
+      expect(offered(() => null)).toBe(0);
+      expect(offered(() => "zzz")).toBe(0);
+      expect(offered((c) => (n++ % 4 < 2 ? c.take.word : n % 4 < 3 ? c.take.foil.word : "zzz"))).toBe(0);
+      // One side only: the other could be anything.
+      expect(offered((c) => (c.take.category === doc.contrasts.find((x) => x.id === c.take.contrast)!.categories[0]!.id ? c.take.word : null))).toBe(0);
+      // As good as single words of the courses were heard: two in five not understood.
+      expect(offered((c) => (n++ % 5 < 3 ? c.take.word : null))).toBe(doc.contrasts.length);
+    }
+    const ja = judgedClips("ja", planOf("ja"), measured(() => null), ["x"]).clips;
+    const row = compileEar(loadContrasts("ja"), ja).rows[0]!;
+    expect(row.missing.join()).toContain("heard 0 of 48 clips as the word, half are needed");
+    // A list that says nothing about the recogniser is not trusted either.
+    const good = judgedClips("ja", planOf("ja"), measured((c) => c.take.word), ["x"]).clips;
+    expect(compileEar(loadContrasts("ja"), { ...good, heard: undefined }).offered).toEqual([]);
+  });
+
   const bed = { word: "bed", foil: { category: "voiceless", word: "bet", real: true } };
   const bai = { word: "白", reading: "bái", foil: { category: "tone3", word: "百", reading: "bǎi", real: true } };
 

@@ -6,8 +6,8 @@ import { tmpdir } from "os";
 import path from "path";
 
 import { run } from "../ear-import";
-import { SentencesSchema } from "../lib/ear-import";
-import { compileEar, EarClipsSchema, loadContrasts } from "../lib/ear-lab";
+import { holdOutForAll, SentencesSchema } from "../lib/ear-import";
+import { clipErrors, compileEar, EarClipsSchema, loadContrasts, type EarClipDoc } from "../lib/ear-lab";
 import { CORPORA } from "../lib/ear/corpora";
 import { removeTempDirSync } from "../lib/pipeline";
 import { SourceRegistrySchema } from "../../content/schema";
@@ -52,7 +52,7 @@ function writeArtifact(dir: string): RawClip[] {
         writeFileSync(path.join(dir, "clips", file), toneFile(1000 + clips.length));
         clips.push({
           contrast: "ko.s-ss", category: s === 0 ? "s" : "ss", word, foil: { category: s === 0 ? "ss" : "s", word: words[1 - s]!, real: i < 6 },
-          voice: `v00${v}`, sex: v % 2 === 0 ? "f" : "m", file, sentence: v === 2 && i === 0 ? `그 사건은 ${word} 말했다` : `저는 ${word} 봅니다`, durationSec: 0.6, bytes: 1, heldOut,
+          voice: `v00${v}`, sex: v % 2 === 0 ? "f" : "m", file, sentence: v === 2 && i === 0 ? `그 사건은 ${word} 말했다` : `저는 ${word} 봅니다 ${"가나다라마바사아자차"[v]}`, durationSec: 0.6, bytes: 1, heldOut,
         });
       });
     }
@@ -87,8 +87,8 @@ beforeAll(() => {
 afterAll(() => removeTempDirSync(base));
 
 test("nothing is imported before every sentence was read", () => {
-  expect(go("sentences")[0]).toContain("26 sentences, 26 to read");
-  expect(() => go("apply")).toThrow("26 sentence(s) not read yet");
+  expect(go("sentences")[0]).toContain("132 sentences, 132 to read");
+  expect(() => go("apply")).toThrow("132 sentence(s) not read yet");
   decide((text) => (text.includes("사건") ? false : true));
   // Listing again keeps what was decided.
   expect(go("sentences")[0]).toContain("0 to read");
@@ -116,7 +116,7 @@ test("a dry run writes nothing; the import writes files, list, report and attrib
   // From here on the compiler offers the contrast; nothing else has to be switched on.
   const { offered } = compileEar(loadContrasts("ko"), doc);
   expect(offered.map((c) => c.id)).toEqual(["ko.s-ss"]);
-  expect(offered[0]!.clips.every((c) => c.sentence?.includes("____"))).toBe(true);
+  expect(offered[0]!.clips.every((c) => c.sign === (c.category === "s" ? "ㅅ" : "ㅆ") && c.at !== undefined)).toBe(true);
   // A second import replaces the first.
   go("apply");
   expect(readdirSync(path.join(root, "assets/audio/ko-ear"))).toHaveLength(doc.clips.length);
@@ -142,4 +142,30 @@ test("too few fit sentences: nothing is written and the reasons are named", () =
   decide((text) => text.includes("사다") || text.includes("싸다"));
   expect(() => go("apply")).toThrow("ko.s-ss: ");
   expect(readdirSync(path.join(root, "assets/audio/ko-ear")).length).toBeGreaterThan(0);
+});
+
+test("what is held out is new in every contrast: voices and words are shared, a sentence of a probe leaves training", () => {
+  const ko = loadContrasts("ko");
+  const words = { "ko.s-ss": ["사다/싸다", "살/쌀", "상/쌍", "시/씨", "소/쏘", "서/써"], "ko.eo-o": ["거기/고기", "서/소", "더/도", "머/모", "버리/보리", "저/조"] };
+  // The first two voices of each sex read for both contrasts, the others for one.
+  const voices = { "ko.s-ss": ["v001", "v002", "v003", "v004", "v005", "v006", "v007", "v008"], "ko.eo-o": ["v001", "v002", "v003", "v004", "v011", "v012", "v013", "v014"] };
+  const said: EarClipDoc[] = [];
+  for (const contrast of ["ko.s-ss", "ko.eo-o"] as const) {
+    const ids = ko.contrasts.find((c) => c.id === contrast)!.categories.map((c) => c.id);
+    for (const voice of voices[contrast]) words[contrast].forEach((pair, i) => pair.split("/").forEach((word, s) => said.push({
+      key: `ko-${contrast.slice(3)}-${voice}-${i}-${s}`, contrast, category: ids[s]!, word, foil: { category: ids[1 - s]!, word: pair.split("/")[1 - s]!, real: true },
+      // Half the speakers read the same sentences.
+      voice, sex: Number(voice.slice(1)) % 2 === 0 ? "f" : "m", heldOut: voice === "v008" ? "voice" : undefined, sentence: `${word} ${Number(voice.slice(1)) % 4 < 2 ? "가" : voice}`, durationSec: 2, bytes: 1,
+    })));
+  }
+  const { clips: kept, dropped } = holdOutForAll(said);
+  const list = { version: 1 as const, language: "ko", source: "human" as const, registryIds: ["x"], clips: kept };
+  expect(clipErrors(ko, { ...list, clips: said }, () => true).length).toBeGreaterThan(0);
+  expect(clipErrors(ko, list, () => true)).toEqual([]);
+  expect(dropped).toBeGreaterThan(0);
+  expect(kept.length + dropped).toBe(said.length);
+  // One woman and one man are enough for both contrasts, because the shared voices are taken first.
+  const held = [...new Set(kept.filter((c) => c.heldOut === "voice").map((c) => c.voice))];
+  expect(held).toHaveLength(2);
+  for (const contrast of ["ko.s-ss", "ko.eo-o"]) expect(new Set(kept.filter((c) => c.contrast === contrast && c.heldOut === "voice").map((c) => c.sex)).size).toBe(2);
 });

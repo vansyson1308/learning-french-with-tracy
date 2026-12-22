@@ -20,8 +20,9 @@ export function diagnosticTrials(contrast: EarContrast, seed: number): EarTrial[
 }
 
 /**
- * Every held-out clip at most once, both sides of each pair equally often, in one fixed order with fixed positions.
- * Before, after and later therefore ask the same questions.
+ * Every held-out clip at most once, in one fixed order with fixed positions: before, after and later ask the same
+ * questions. Both sides of each pair are right equally often, and each side stands left as often as right, so neither
+ * "always the first button" nor "always ㅆ" does better on one day than on another.
  */
 export function probeTrials(contrast: EarContrast): EarTrial[] {
   const rng = seededRng(hashSeed(`${contrast.id}|probe`));
@@ -30,17 +31,23 @@ export function probeTrials(contrast: EarContrast): EarTrial[] {
   const trained = new Set(trainingClips(contrast).map((c) => c.word));
   const rank = (c: EarClip) => (c.heldOut === "voice" && !trained.has(c.word) ? 0 : 2) + (c.foil.real ? 0 : 1);
   ordered.sort((a, b) => rank(a) - rank(b));
-  const queues = usablePairs(ordered).map((pair) => {
+  const queues = usablePairs(ordered).map((pair, i) => {
     const [a, b] = pair.split("|");
     const of = (x?: string, y?: string) => ordered.filter((c) => c.category === x && c.foil.category === y);
-    return { a: of(a, b), b: of(b, a) };
+    return { a: of(a, b), b: of(b, a), round: i };
   });
-  const chosen: EarClip[] = [];
+  const chosen: EarTrial[] = [];
   for (let moved = true; moved && chosen.length + 2 <= PROBE_TRIALS_MAX; ) {
     moved = false;
     for (const q of queues) {
       if (chosen.length + 2 > PROBE_TRIALS_MAX || q.a.length === 0 || q.b.length === 0) continue;
-      chosen.push(q.a.shift()!, q.b.shift()!);
+      const a = q.a.shift()!;
+      // The other word of the pair by the same voice, where there is one: then every word is right once and wrong once.
+      const partner = q.b.findIndex((b) => b.voice === a.voice && b.word === a.foil.word && a.word === b.foil.word);
+      const [b] = q.b.splice(Math.max(0, partner), 1);
+      const left = q.round % 2 === 0;
+      chosen.push(toTrial(a, left ? 0 : 1), toTrial(b!, left ? 1 : 0));
+      q.round += 1;
       moved = true;
     }
   }
@@ -48,7 +55,7 @@ export function probeTrials(contrast: EarContrast): EarTrial[] {
     const j = Math.floor(rng() * (i + 1));
     [chosen[i], chosen[j]] = [chosen[j]!, chosen[i]!];
   }
-  return chosen.map((clip) => toTrial(clip, rng));
+  return chosen;
 }
 
 /** Two probes can be compared only when they asked the same questions; an update of the clips changes this number. */

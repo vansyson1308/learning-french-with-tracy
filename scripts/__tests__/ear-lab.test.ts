@@ -2,9 +2,10 @@ import { describe, expect, test } from "bun:test";
 
 import { probeTrials } from "../../src/lib/ear/checks";
 import {
-  BLANK, clipErrors, compileEar, contrastErrors, differsOnlyIn, earLanguages, loadClips, loadContrasts, markedPinyin, pinyinSyllables, toContrast,
+  clipErrors, compileEar, contrastErrors, differsOnlyIn, earLanguages, loadClips, loadContrasts, markedPinyin, pinyinSyllables, placeOf, toContrast,
   type EarClipDoc, type EarClips, type EarContrasts,
 } from "../lib/ear-lab";
+import { earPlan, judgedClips, loadEarVoices } from "../lib/ear-synth";
 import { CONTRASTS } from "../lib/ear/types";
 
 const side = (category: string, word: string, reading?: string) => ({ category, word, ...(reading ? { reading } : {}) });
@@ -73,6 +74,20 @@ describe("what is authored", () => {
     expect(errors).toContain(`${pairs[0]!.words[0]!.word} is in two pairs`);
     expect(errors).toContain("犬 / 猫 differ in more");
     expect(contrastErrors({ ...doc, source: "human" }).join("\n")).toContain("word pairs belong to synthetic");
+    expect(contrastErrors({ ...loadContrasts("ko"), source: "synthetic" }).join("\n")).toContain("need a sign per category");
+    // 山 was held out for the first and fourth tone and trained with 三.
+    const zh = structuredClone(loadContrasts("zh"));
+    zh.contrasts[1]!.pairs!.at(-1)!.words[0] = { word: "山", reading: "shān" };
+    expect(contrastErrors(zh).join("\n")).toContain("山 is held out here and trained in zh.retroflex-dental");
+  });
+
+  test("spelled options: a word that is right and never wrong is refused", () => {
+    const doc = loadContrasts("ja");
+    const { clips } = judgedClips("ja", earPlan("ja", doc, loadEarVoices("ja")!, undefined), (c) => ({ durationSec: 0.7, bytes: 2000, heard: c.take.word }), ["x"]);
+    expect(clipErrors(doc, clips, all)).toEqual([]);
+    const at = clips.clips.findIndex((c) => !c.heldOut);
+    const { word } = clips.clips[at]!;
+    expect(clipErrors(doc, { ...clips, clips: clips.clips.filter((_, i) => i !== at) }, all).join("\n")).toContain(`${word} is the right answer 2 times and the wrong one 3 times`);
   });
 });
 
@@ -91,7 +106,7 @@ function koreanClips(perCategory = 10): EarClips {
         clips.push({
           key: `ko-${i}-${v}-${s}`, contrast: "ko.s-ss", category: s === 0 ? "s" : "ss", word, foil: { category: s === 0 ? "ss" : "s", word: words[1 - s]!, real: i < 6 },
           voice, sex: v % 2 === 0 ? "f" : "m", ...(heldVoice ? { heldOut: "voice" as const } : heldWord ? { heldOut: "word" as const } : {}),
-          sentence: `저는 ${word} 봅니다`, durationSec: 2.5, bytes: 5000,
+          sentence: `저는 ${word} ${voice} 봅니다`, durationSec: 2.5, bytes: 5000,
         });
       });
     });
@@ -102,7 +117,7 @@ function koreanClips(perCategory = 10): EarClips {
 describe("clips", () => {
   const ko: EarContrasts = loadContrasts("ko");
 
-  test("enough clips: only that contrast is offered, its sentences are blanked, and the probe says what is new in it", () => {
+  test("enough clips: only that contrast is offered, the buttons show letters and not the word, and the probe says what is new in it", () => {
     const clips = koreanClips();
     expect(clipErrors(ko, clips, all)).toEqual([]);
     const { offered, rows } = compileEar(ko, clips);
@@ -114,7 +129,8 @@ describe("clips", () => {
     const { questions, newVoice, newWord } = contrast!.probe;
     expect(questions).toBe(24);
     expect(Math.min(newVoice, newWord)).toBeGreaterThanOrEqual(8);
-    expect(contrast!.clips.every((c) => c.sentence?.includes(BLANK) && !c.sentence.includes(c.word))).toBe(true);
+    for (const t of probeTrials(contrast!)) expect(t.options.map((o) => o.word).sort()).toEqual(["ㅅ", "ㅆ"]);
+    expect(contrast!.clips.every((c) => c.sentence?.includes(c.word) && c.at && c.at.from > 0 && c.at.to < 1)).toBe(true);
     expect(probeTrials(contrast!).length).toBeGreaterThanOrEqual(16);
   });
 
@@ -130,11 +146,22 @@ describe("clips", () => {
     expect(compileEar(ko, notNew).rows[1]!.missing.join()).toContain("no new voice in the probe");
   });
 
-  test("only the asked word is hidden, in Chinese the characters of the pinyin that is asked", () => {
-    const [clip] = koreanClips().clips;
-    const shown = (c: Partial<EarClipDoc>) => toContrast(ko, "ko.s-ss", [{ ...clip!, ...c }]).clips[0]!.sentence;
-    expect(shown({ sentence: "사다 그리고 사다리 사다" })).toBe("____ 그리고 사다리 ____");
-    expect(shown({ word: "máo yī", written: "毛衣", sentence: "这件毛衣很贵" })).toBe("这件____很贵");
+  test("where the word stands, in syllables; twice in the sentence is nowhere", () => {
+    expect(placeOf({ word: "사다", sentence: "사다리, 그리고 사다." })).toEqual({ from: 0.75, to: 1 });
+    expect(placeOf({ word: "사다", sentence: "사다 그리고 사다" })).toBeNull();
+    expect(placeOf({ word: "máo yī", written: "毛衣", sentence: "这件毛衣很贵" })).toEqual({ from: 0.333, to: 0.667 });
+  });
+
+  test("new in the probe is new in the whole language: voice, word and sentence", () => {
+    const clips = koreanClips();
+    const extra = (c: Partial<EarClipDoc>) => clipErrors(ko, { ...clips, clips: [...clips.clips, { ...clips.clips[0]!, key: "ko-extra", contrast: "ko.eo-o", category: "eo", word: "거기", foil: { category: "o", word: "고기", real: true }, sentence: "거기 v001 가요", ...c }] }, all).join("\n");
+    expect(extra({})).toBe("");
+    expect(extra({ voice: "v007" })).toContain("voice v007 is held out and trained");
+    const held = clips.clips.find((c) => c.heldOut === "word")!;
+    expect(extra({ category: "o", word: held.word, foil: { category: "eo", word: held.foil.word, real: true } })).toContain(`${held.word} is held out and trained`);
+    expect(extra({ sentence: "거기 가요" })).toBe("");
+    const same = { ...clips, clips: clips.clips.map((c) => (c.key === held.key || c === clips.clips[0] ? { ...c, sentence: `${held.word} ${clips.clips[0]!.word}` } : c)) };
+    expect(clipErrors(ko, same, all).join()).toContain("its sentence is in the probe and in training");
   });
 
   test("one woman held out and no man: the probe says one woman", () => {

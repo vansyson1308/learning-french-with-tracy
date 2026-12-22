@@ -168,7 +168,7 @@ export function mandarinReadings(ch: string): readonly string[] {
   return unihan[ch]?.kMandarin?.split(" ") ?? [];
 }
 
-/** The committed clip list. A clip heard as the other word is dropped with its partner, so both sides stay equally often. */
+/** The committed clip list, with the count of what was heard (compileEar's gate reads it; no transcript counts as not heard). A clip heard as the other word is dropped with its partner, so both sides stay equally often. */
 export function judgedClips(lang: string, plan: readonly EarPlanClip[], measured: (clip: EarPlanClip) => { durationSec: number; bytes: number; heard: string | null }, registryIds: readonly string[]): { clips: EarClips; dropped: string[] } {
   const rows = plan.map((clip) => {
     const { durationSec, bytes, heard } = measured(clip);
@@ -176,9 +176,15 @@ export function judgedClips(lang: string, plan: readonly EarPlanClip[], measured
   });
   const pair = (c: EarPlanClip) => `${c.take.contrast}|${c.take.voice}|${[c.take.word, c.take.foil.word].sort().join("|")}`;
   const bad = new Set(rows.filter((r) => r.heard === "foil").map((r) => pair(r.clip)));
+  const heard: NonNullable<EarClips["heard"]> = {};
+  for (const r of rows) {
+    const { contrast, category } = r.clip.take;
+    const side = ((heard[contrast] ??= {})[category] ??= { target: 0, foil: 0, unclear: 0 });
+    side[r.heard] += 1;
+  }
   const clips = rows.filter((r) => !bad.has(pair(r.clip))).map(({ clip, durationSec, bytes, heard }): EarClipDoc => ({ key: clip.assetKey, ...clip.take, durationSec, bytes, heard: heard as "target" | "unclear" }));
   return {
-    clips: { version: 1, language: lang, source: "synthetic", registryIds: [...registryIds], clips: clips.sort((a, b) => (a.key < b.key ? -1 : 1)) },
+    clips: { version: 1, language: lang, source: "synthetic", registryIds: [...registryIds], heard, clips: clips.sort((a, b) => (a.key < b.key ? -1 : 1)) },
     dropped: rows.filter((r) => r.heard === "foil").map((r) => r.clip.clipId),
   };
 }

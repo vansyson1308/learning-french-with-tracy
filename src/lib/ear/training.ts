@@ -6,7 +6,7 @@
 import { hashSeed, seededRng } from "../review-builder";
 
 import { trainingClips } from "./checks";
-import { drawClip, toTrial, usablePairs } from "./draw";
+import { drawClip, eitherSide, toTrial, usablePairs } from "./draw";
 import type { EarClip, EarContrast, EarTrial } from "./types";
 
 export const BLOCK = 10;
@@ -71,7 +71,7 @@ export function trainingTrial(contrast: EarContrast, state: TrainingState): EarT
   const asked = state.asked.map((k) => byKey.get(k)).filter((c): c is EarClip => c !== undefined);
   const rng = seededRng(hashSeed(`${contrast.id}|${state.seed}|${state.asked.length}`));
   const clip = drawClip(pool, asked, rng);
-  return clip && toTrial(clip, rng);
+  return clip && toTrial(clip, eitherSide(rng));
 }
 
 export function answerTraining(contrast: EarContrast, state: TrainingState, trial: EarTrial, chosen: 0 | 1, ms: number): TrainingState {
@@ -94,10 +94,15 @@ export function answerTraining(contrast: EarContrast, state: TrainingState, tria
 
 /**
  * After a wrong answer the learner hears both sounds and then the clip again (E9). The other sound is the other word by
- * the same voice; Korean sentences have no such recording, so any clip of that category by that voice stands in. Held-out
- * clips are never used.
+ * the same voice. Recordings of people have no such twin: another clip of that category stands in, by the same voice if
+ * there is one, and a different one after each question (`turn`), so that it is the sound that repeats and not one
+ * sentence. Held-out clips are never used.
  */
-export function otherSound(contrast: EarContrast, clip: EarClip): EarClip | undefined {
-  const own = trainingClips(contrast).filter((c) => c.category === clip.foil.category && c.voice === clip.voice);
-  return own.find((c) => c.word === clip.foil.word && c.reading === clip.foil.reading) ?? own[0];
+export function otherSound(contrast: EarContrast, clip: EarClip, turn: number): EarClip | undefined {
+  const other = trainingClips(contrast).filter((c) => c.category === clip.foil.category);
+  const own = other.filter((c) => c.voice === clip.voice);
+  const twin = own.find((c) => c.word === clip.foil.word && c.reading === clip.foil.reading);
+  if (twin) return twin;
+  const from = own.length > 0 ? own : other;
+  return from[(hashSeed(clip.key) + turn) % from.length];
 }

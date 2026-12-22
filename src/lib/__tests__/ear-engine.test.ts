@@ -64,6 +64,15 @@ describe("diagnostic and probe", () => {
       expect(probe.length).toBeGreaterThanOrEqual(18);
       expect(probe.every((t) => t.clip.heldOut !== undefined)).toBe(true);
       expect(new Set(probe.map((t) => t.clip.key)).size).toBe(probe.length);
+      // Neither a side of a pair nor a button is right more often: a habit gives the same count before and after.
+      for (const pair of usablePairs(probe.map((t) => t.clip))) {
+        const own = probe.filter((t) => [t.clip.category, t.clip.foil.category].sort().join("|") === pair);
+        expect(own.filter((t) => t.clip.category === pair.split("|")[0])).toHaveLength(own.length / 2);
+        expect(own.filter((t) => t.answer === 0)).toHaveLength(own.length / 2);
+      }
+      const spelled = new Map<string, number>();
+      for (const t of contrast === two ? probe : []) t.options.forEach((o, i) => spelled.set(o.word, (spelled.get(o.word) ?? 0) + (i === t.answer ? 1 : -1)));
+      expect([...spelled.values()].filter((n) => n !== 0)).toEqual([]);
       const words = new Set(trainingClips(contrast).map((c) => c.word));
       expect(heldOutClips(contrast).filter((c) => c.heldOut === "word").some((c) => words.has(c.word))).toBe(false);
     }
@@ -119,7 +128,7 @@ describe("training", () => {
       for (let seed = 0; seed < 20; seed++) {
         for (const { trial } of run(contrast, () => 0.7, { seed }).trace) {
           expect(trial.clip.heldOut).toBeUndefined();
-          const other = otherSound(contrast, trial.clip)!;
+          const other = otherSound(contrast, trial.clip, seed)!;
           expect(other.heldOut).toBeUndefined();
           expect([other.voice, other.category]).toEqual([trial.clip.voice, trial.clip.foil.category]);
         }
@@ -259,6 +268,8 @@ describe("what comes next", () => {
     expect(suggestion({ ...s, suggestedDay: "2026-06-01" }, ["xx.a"], START)).toBe("xx.a");
     expect(suggestion({ ...s, suggestedDay: "2026-06-01" }, ["xx.a"], START + 6 * DAY)).toBeNull();
     expect(suggestion({ ...s, suggestedDay: "2026-06-01" }, ["xx.a"], START + 7 * DAY)).toBe("xx.a");
+    // Written while the clock of the phone was years ahead.
+    expect(suggestion({ ...s, suggestedDay: "2030-01-01" }, ["xx.a"], START)).toBe("xx.a");
   });
 });
 

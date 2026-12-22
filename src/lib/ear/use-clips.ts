@@ -13,9 +13,10 @@ function reduce(queue: Queue, action: Action): Queue {
   return { ...queue, at: queue.at + 1 };
 }
 
-export function useClips(): { play: (sources: readonly number[]) => void; stop: () => void; playing: boolean } {
+/** `at`: how far the clip that plays has come, 0 to 1; `index`: which of the clips it is. */
+export function useClips(): { play: (sources: readonly number[]) => void; stop: () => void; playing: boolean; index: number; at: number } {
   const [queue, dispatch] = useReducer(reduce, null);
-  const player = useAudioPlayer(undefined);
+  const player = useAudioPlayer(undefined, { updateInterval: 100 });
   const status = useAudioPlayerStatus(player);
 
   useEffect(() => {
@@ -38,5 +39,5 @@ export function useClips(): { play: (sources: readonly number[]) => void; stop: 
     return () => sub.remove();
   }, []);
 
-  return { play: (sources) => dispatch({ type: "play", sources }), stop: () => dispatch({ type: "stop" }), playing: queue !== null };
+  return { play: (sources) => dispatch({ type: "play", sources }), stop: () => dispatch({ type: "stop" }), playing: queue !== null, index: queue?.at ?? 0, at: queue !== null && status.duration > 0 ? Math.min(1, status.currentTime / status.duration) : 0 };
 }

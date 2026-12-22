@@ -13,13 +13,21 @@ export type EarOption = {
 
 export type EarClip = EarOption & {
   key: string;
+  /**
+   * Recordings of people: what the button shows instead of the word, the same letters for every clip of the category
+   * (ㅅ or ㅆ). Their words are right or wrong for good (사람 is a word, 싸람 is not), so whoever sees the word needs no
+   * ear. The word comes after the answer. `foil.word` is then the letters of the other category.
+   */
+  sign?: string;
   foil: EarOption & { /** The other spelling is a word of the language too. */ real: boolean };
   voice: string;
   sex: "f" | "m";
   /** Kept out of the diagnostic, of training and of feedback; only the probes play it. */
   heldOut?: "voice" | "word";
-  /** Sentence clips: what is said, with the asked word replaced by a blank. */
+  /** Sentence clips: what is said. Shown after the answer only. */
   sentence?: string;
+  /** Where the asked word stands in the sentence, as shares of its length, counted in syllables: "listen here". */
+  at?: { from: number; to: number };
   durationSec: number;
 };
 

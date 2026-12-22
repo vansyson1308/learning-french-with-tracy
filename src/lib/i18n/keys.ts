@@ -74,14 +74,13 @@ export type MessageKey =
   | "ear.about.waitLater"
   | "ear.apart"
   | "ear.checkDone"
+  | "ear.compared"
   | "ear.count"
   | "ear.countOf"
   | "ear.diagnosis"
   | "ear.example"
   | "ear.intro"
-  | "ear.later.better"
-  | "ear.later.maybe"
-  | "ear.later.none"
+  | "ear.later.note"
   | "ear.list.diagnose"
   | "ear.list.finished"
   | "ear.list.hearsIt"
@@ -93,8 +92,12 @@ export type MessageKey =
   | "ear.next"
   | "ear.open"
   | "ear.option"
+  | "ear.place.end"
+  | "ear.place.middle"
+  | "ear.place.start"
   | "ear.practiceBody"
   | "ear.question"
+  | "ear.questionMarked"
   | "ear.replay"
   | "ear.result.after"
   | "ear.result.before"
@@ -104,6 +107,7 @@ export type MessageKey =
   | "ear.result.synthetic"
   | "ear.result.title"
   | "ear.right"
+  | "ear.sentence"
   | "ear.sessionDone"
   | "ear.sessionShort"
   | "ear.sessions"
@@ -759,4 +763,4 @@ export type MessageKey =
   | "weekdayFull.5"
   | "weekdayFull.6";
 
-export const MESSAGE_KEY_COUNT = 757;
+export const MESSAGE_KEY_COUNT = 761;

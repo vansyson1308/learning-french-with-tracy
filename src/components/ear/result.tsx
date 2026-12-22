@@ -1,4 +1,4 @@
-/** Before and after: the learner's own counts, what luck alone could do, and what the probe can speak for. No more. */
+/** Before and after: the learner's own counts, what luck alone could do, and what the probe can speak for. One comparison decides; the check a month later is a count beside it. */
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -8,7 +8,6 @@ import { useT, type MessageKey } from "@/lib/i18n";
 import { makeThemedStyles, radius } from "@/lib/theme";
 
 const AFTER = { better: "ear.verdict.better", maybe: "ear.verdict.maybe", none: "ear.verdict.none", notComparable: "ear.verdict.notComparable" } as const satisfies Record<string, MessageKey>;
-const LATER = { better: "ear.later.better", maybe: "ear.later.maybe", none: "ear.later.none", notComparable: "ear.verdict.notComparable" } as const satisfies Record<string, MessageKey>;
 
 export const recordFor = (state: EarState, contrast: EarContrast): EarRecord => recordOf(state, contrast.id);
 
@@ -30,8 +29,8 @@ export function EarResult({ contrast, record }: { contrast: EarContrast; record:
         {t(AFTER[verdictOf(before, after)])}
       </Text>
       {later ? (
-        <Text style={styles.verdict} testID="ear-verdict-later">
-          {t(LATER[verdictOf(before, later)])}
+        <Text style={styles.verdict} testID="ear-later-note">
+          {t(verdictOf(before, later) === "notComparable" ? "ear.verdict.notComparable" : "ear.later.note")}
         </Text>
       ) : null}
       <Text style={styles.text} testID="ear-scope">

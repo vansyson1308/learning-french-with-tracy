@@ -1906,3 +1906,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      src/content/grammar/ja.json
 - compile: new      src/content/grammar/ko.json
 - compile: new      src/content/grammar/zh.json
+
+## 2026-12-22 — ear lab: the report counts what the recogniser heard per contrast and side, and why a contrast is not offered
+
+- compile: changed  content/reports/ear-lab.json

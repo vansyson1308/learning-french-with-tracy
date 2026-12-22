@@ -5,13 +5,18 @@
  * Whole sentences come from news and books, so somebody reads each one first: `sentences` lists them in
  * content/<lang>/ear/sentences.json with `use: null`, the reader writes true or false, and nothing is imported while a
  * sentence is undecided. A contrast that no longer has enough clips after that is left out as a whole.
+ *
+ * What is held out for the probes is decided here again, for the whole language (`holdOutForAll`): the run decides it
+ * per contrast, and a voice or a sentence of one probe may be in the training of another contrast.
  */
 import { createHash } from "crypto";
 
 import { z } from "zod";
 
-import { compileEar, markedPinyin, clipErrors, type EarClipDoc, type EarClips, type EarContrasts } from "./ear-lab";
+import { compileEar, markedPinyin, clipErrors, placeOf, type EarClipDoc, type EarClips, type EarContrasts } from "./ear-lab";
+import { holdOut, stableHash } from "./ear/choose";
 import type { Corpus } from "./ear/corpora";
+import type { Candidate } from "./ear/types";
 
 const Word = { category: z.string(), word: z.string().min(1), said: z.string().optional() };
 export const ArtifactSchema = z.object({
@@ -58,7 +63,42 @@ export type ImportInput = {
   allowedLicences: readonly string[];
   read: (file: string) => Uint8Array | null;
 };
-export type ImportPlan = { problems: string[]; clips: EarClips; files: { key: string; data: Uint8Array }[]; leftOut: { contrast: string; missing: string[] }[]; unfit: number };
+export type ImportPlan = { problems: string[]; clips: EarClips; files: { key: string; data: Uint8Array }[]; leftOut: { contrast: string; missing: string[] }[]; unfit: number; notUsed: number };
+
+type Heldable = Pick<EarClipDoc, "contrast" | "category" | "word" | "voice" | "sex" | "sentence" | "key" | "heldOut">;
+
+/**
+ * The held-out part of every probe, new in the whole language: per sex as few voices as give each contrast one that says
+ * all its categories, and a fifth of the words of every category. A held-out voice or word is held out everywhere. A
+ * training clip whose sentence is in a probe is left out: whoever remembers the sentence would not need to hear it.
+ */
+export function holdOutForAll<C extends Heldable>(clips: readonly C[]): { clips: C[]; dropped: number } {
+  const contrasts = [...new Set(clips.map((c) => c.contrast))].sort();
+  const of = (contrast: string) => clips.filter((c) => c.contrast === contrast);
+  const voices = new Set<string>();
+  for (const sex of ["f", "m"] as const) {
+    // contrast → its voices of this sex that say every category; one of them stays for training
+    const open = new Map(contrasts.flatMap((id) => {
+      const own = of(id);
+      const categories = new Set(own.map((c) => c.category)).size;
+      const all = [...new Set(own.filter((c) => c.sex === sex).map((c) => c.voice))];
+      const full = all.filter((v) => new Set(own.filter((c) => c.voice === v).map((c) => c.category)).size === categories);
+      return all.length >= 2 && full.length > 0 ? [[id, full] as const] : [];
+    }));
+    while (open.size > 0) {
+      const covers = (v: string) => [...open.values()].filter((full) => full.includes(v)).length;
+      const said = (v: string) => clips.filter((c) => c.voice === v).length;
+      const [best] = [...new Set([...open.values()].flat())].sort((a, b) => covers(b) - covers(a) || said(a) - said(b) || (stableHash(a) < stableHash(b) ? -1 : 1));
+      voices.add(best!);
+      for (const [id, full] of open) if (full.includes(best!)) open.delete(id);
+    }
+  }
+  const words = new Set(contrasts.flatMap((id) => holdOut(of(id).map((c) => ({ ...c, speaker: c.voice }) as unknown as Candidate)).words));
+  const marked = clips.map(({ heldOut: _, ...c }) => ({ ...c, ...(voices.has(c.voice) ? { heldOut: "voice" } : words.has(c.word) ? { heldOut: "word" } : {}) }) as C);
+  const inProbe = new Set(marked.flatMap((c) => (c.heldOut && c.sentence ? [c.sentence] : [])));
+  const kept = marked.filter((c) => c.heldOut !== undefined || c.sentence === undefined || !inProbe.has(c.sentence));
+  return { clips: kept, dropped: marked.length - kept.length };
+}
 
 export function planImport(input: ImportInput): ImportPlan {
   const { lang, contrasts, artifact, corpus } = input;
@@ -90,13 +130,16 @@ export function planImport(input: ImportInput): ImportPlan {
     const shown = (w: { word: string; said?: string }) => (lang === "zh" ? markedPinyin(w.said ?? w.word) : w.word);
     return [{
       key, contrast: c.contrast, category: c.category, word: shown(c), foil: { category: c.foil.category, word: shown(c.foil), real: c.foil.real }, voice: c.voice, sex: c.sex,
-      ...(c.heldOut ? { heldOut: c.heldOut } : {}), ...(c.sentence ? { sentence: c.sentence, ...(shown(c) === c.word ? {} : { written: c.word }) } : {}), durationSec: c.durationSec, bytes: file.length,
+      ...(c.sentence ? { sentence: c.sentence, ...(shown(c) === c.word ? {} : { written: c.word }) } : {}), durationSec: c.durationSec, bytes: file.length,
     }];
   });
+  // A word that stands twice in its sentence has no one place to listen at.
+  const placed = clips.filter((c) => c.sentence === undefined || placeOf(c) !== null);
+  const held = holdOutForAll(placed);
   const registryIds = [corpus?.id ?? "unknown"];
-  const all: EarClips = { version: 1, language: lang, source: "human", registryIds, clips: clips.sort((a, b) => (a.key < b.key ? -1 : 1)) };
+  const all: EarClips = { version: 1, language: lang, source: "human", registryIds, clips: held.clips.sort((a, b) => (a.key < b.key ? -1 : 1)) };
   problems.push(...clipErrors(contrasts, all, (key) => data.has(key)));
-  if (problems.length > 0) return { problems, clips: { ...all, clips: [] }, files: [], leftOut: [], unfit: 0 };
+  if (problems.length > 0) return { problems, clips: { ...all, clips: [] }, files: [], leftOut: [], unfit: 0, notUsed: 0 };
 
   const { rows } = compileEar(contrasts, all);
   const offered = new Set(rows.filter((r) => r.offered).map((r) => r.id));
@@ -105,7 +148,7 @@ export function planImport(input: ImportInput): ImportPlan {
   const keys = [...new Set(kept.map((c) => c.key))];
   return {
     problems: [], clips: { ...all, clips: kept }, files: keys.map((key) => ({ key, data: data.get(key)! })),
-    leftOut: rows.filter((r) => !r.offered).map((r) => ({ contrast: r.id, missing: r.missing })), unfit: artifact.clips.length - wanted.length,
+    leftOut: rows.filter((r) => !r.offered).map((r) => ({ contrast: r.id, missing: r.missing })), unfit: artifact.clips.length - wanted.length, notUsed: clips.length - held.clips.length,
   };
 }
 

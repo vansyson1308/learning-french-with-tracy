@@ -1,4 +1,5 @@
 import type { EarClip, EarContrast } from "../../ear/types";
+import { seededRng } from "../../review-builder";
 
 /** A made-up contrast: 6 training voices and 2 new ones, 10 training pairs and 3 new pairs of real words. */
 export function earContrast(categories: readonly string[] = ["a", "b"]): EarContrast {
@@ -21,5 +22,21 @@ export function earContrast(categories: readonly string[] = ["a", "b"]): EarCont
   return {
     id: "xx.made-up", name: "Made up", categories: categories.map((id) => ({ id, label: id })),
     explain: { intro: "", points: [], listenFor: "" }, synthetic: false, probe: { voices: ["f", "m"], questions: 24, newVoice: 12, newWord: 12 }, clips,
+  };
+}
+
+/**
+ * Like recordings of people: every word belongs to one side for good, is said in a sentence of its own, and the buttons
+ * show the letters of the category. `seed` moves the words about, so that no result hangs on one arrangement.
+ */
+export function signedEarContrast(categories: readonly string[] = ["a", "b"], seed = 1): EarContrast {
+  const rng = seededRng(seed);
+  const plain = earContrast(categories);
+  return {
+    ...plain,
+    clips: plain.clips.map((clip) => {
+      const from = Math.round(rng() * 900) / 1000;
+      return { ...clip, word: `${clip.word}!`, sign: clip.category.toUpperCase(), foil: { category: clip.foil.category, word: clip.foil.category.toUpperCase(), real: true }, sentence: `${clip.key} says ${clip.word}!`, at: { from, to: Math.round((from + 0.1) * 1000) / 1000 }, durationSec: 2 + Math.round(rng() * 40) / 10 };
+    }),
   };
 }

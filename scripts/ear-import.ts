@@ -65,7 +65,7 @@ export function run({ command, lang, from, root = REPO, dryRun = false, corpora 
   if (now - replaced + added > cap) throw new Error(`${lang} would have ${((now - replaced + added) / 1e6).toFixed(2)} MB of audio, over its ${cap / 1e6} MB`);
 
   const lines = [
-    `${plan.clips.clips.length} clips of ${new Set(plan.clips.clips.map((c) => c.contrast)).size} contrast(s), ${(added / 1e6).toFixed(2)} MB; ${plan.unfit} clip(s) left out with an unfit sentence`,
+    `${plan.clips.clips.length} clips of ${new Set(plan.clips.clips.map((c) => c.contrast)).size} contrast(s), ${(added / 1e6).toFixed(2)} MB; ${plan.unfit} clip(s) left out with an unfit sentence, ${plan.notUsed} whose sentence is in a probe or names the word twice`,
     ...plan.leftOut.map((x) => `left out ${x.contrast}: ${x.missing.join(", ")}`),
   ];
   if (dryRun) return [...lines, "dry run: nothing written"];

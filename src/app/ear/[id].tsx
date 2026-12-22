@@ -47,7 +47,7 @@ function Lab({ courseId, contrast }: { courseId: string; contrast: EarContrast }
   const { t, lang } = useT();
   const ear = useProgress((s) => s.ear);
   const { recordEarDiagnosis, recordEarProbe, recordEarSession } = useProgress.getState();
-  const { play, stop, playing } = useClips();
+  const { play, stop, playing, index, at } = useClips();
   const [view, setView] = useState<View_>({ kind: "home" });
   /** Listening done today before the first session: the ten minutes include it. */
   const spentMs = useRef(0);
@@ -110,10 +110,9 @@ function Lab({ courseId, contrast }: { courseId: string; contrast: EarContrast }
     training.current = next;
     setView({ kind: "train", state: next, trial, chosen: side });
     if (side === trial.answer) return;
-    // E9: after a mistake both sounds, and the one that was asked last. A sentence was only just heard.
-    const other = otherSound(contrast, trial.clip);
-    if (other) hear(...(trial.clip.sentence ? [other, trial.clip] : [trial.clip, other, trial.clip]));
-    else hear(trial.clip);
+    // E9: after a mistake both sounds, and the one that was asked last.
+    const other = otherSound(contrast, trial.clip, next.asked.length);
+    hear(...(other ? [trial.clip, other, trial.clip] : [trial.clip]));
   };
   const endSession = () => {
     stop();
@@ -208,6 +207,8 @@ function Lab({ courseId, contrast }: { courseId: string; contrast: EarContrast }
             total={view.trials.length}
             chosen={null}
             playing={playing}
+            heard={at}
+            labelOf={(category) => labelOf(contrast, category)}
             onReplay={() => hear(view.trials[view.at]!.clip)}
             onChoose={(side) => answerCheck(view, side)}
           />
@@ -220,6 +221,8 @@ function Lab({ courseId, contrast }: { courseId: string; contrast: EarContrast }
               chosen={view.chosen}
               right={view.chosen === null ? undefined : view.trial.answer}
               playing={playing}
+              heard={index === 1 ? 0 : at}
+              labelOf={(category) => labelOf(contrast, category)}
               onReplay={() => hear(view.trial.clip)}
               onChoose={(side) => answerSession(view.state, view.trial, side)}
             />
@@ -228,6 +231,7 @@ function Lab({ courseId, contrast }: { courseId: string; contrast: EarContrast }
                 <Text style={styles.strong} accessibilityLiveRegion="polite" testID="ear-feedback">
                   {view.chosen === view.trial.answer ? t("ear.right") : t("ear.wrong", { answer: spoken(view.trial.clip), label: labelOf(contrast, view.trial.clip.category) })}
                 </Text>
+                <Said contrast={contrast} trial={view.trial} turn={view.state.asked.length} wrong={view.chosen !== view.trial.answer} />
                 <DuoButton label={t("ear.next")} onPress={() => nextQuestion(view.state)} testID="ear-next" />
               </>
             ) : null}
@@ -240,6 +244,21 @@ function Lab({ courseId, contrast }: { courseId: string; contrast: EarContrast }
 }
 
 const labelOf = (contrast: EarContrast, category: string) => contrast.categories.find((c) => c.id === category)?.label ?? "";
+
+/** After the answer, and only for recorded sentences: what was said, and what the comparison says. */
+function Said({ contrast, trial, turn, wrong }: { contrast: EarContrast; trial: EarTrial; turn: number; wrong: boolean }) {
+  const styles = useStyles();
+  const { t } = useT();
+  const { clip } = trial;
+  if (clip.sentence === undefined) return null;
+  const other = wrong ? otherSound(contrast, clip, turn) : undefined;
+  return (
+    <View style={styles.card} testID="ear-sentence">
+      <Text style={styles.text}>{t("ear.sentence", { word: clip.word, sentence: clip.sentence })}</Text>
+      {other ? <Text style={styles.text}>{t("ear.compared", { word: other.word, label: labelOf(contrast, other.category), sentence: other.sentence ?? other.word })}</Text> : null}
+    </View>
+  );
+}
 
 function Explain({ contrast, hear, onDone }: { contrast: EarContrast; hear: (clip: EarClip) => void; onDone: () => void }) {
   const styles = useStyles();
@@ -263,7 +282,7 @@ function Explain({ contrast, hear, onDone }: { contrast: EarContrast; hear: (cli
             {example ? (
               <Pressable onPress={() => hear(example)} accessibilityRole="button" accessibilityLabel={t("ear.example", { word: spoken(example), label })} style={styles.example} testID={`ear-example-${point.category}`}>
                 <Ionicons name="volume-high" size={20} color={colors.skyDark} />
-                <Text style={styles.exampleText}>{spoken(example)}</Text>
+                <Text style={styles.exampleText}>{example.sentence ? t("ear.sentence", { word: example.word, sentence: example.sentence }) : spoken(example)}</Text>
               </Pressable>
             ) : null}
           </View>

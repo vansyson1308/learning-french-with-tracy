@@ -27,8 +27,6 @@ export const contrastsPath = (lang: string) => `${earDir(lang)}/contrasts.json`;
 export const clipsPath = (lang: string) => `${earDir(lang)}/clips.json`;
 export const earAssetsDir = (lang: string) => `assets/audio/${lang}-ear`;
 export const earClipFile = (lang: string, key: string) => `${earAssetsDir(lang)}/${key}.opus`;
-/** What stands in a sentence where the asked word was. */
-export const BLANK = "____";
 
 const vi = (max: number) => z.strictObject({ vi: z.string().min(1).max(max) });
 const Option = z.strictObject({ word: z.string().min(1).max(24), reading: z.string().min(1).max(24).optional() });
@@ -36,7 +34,8 @@ const Pair = z.strictObject({ words: z.tuple([Option, Option]), heldOut: z.liter
 const ContrastDoc = z.strictObject({
   id: z.string().regex(/^[a-z]{2}\.[a-z0-9-]+$/),
   name: vi(60),
-  categories: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9]+$/), label: vi(40) })).min(2).max(3),
+  /** `sign`, recordings of people only: the letters on the button. Their words would give the answer (EarClip.sign). */
+  categories: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9]+$/), label: vi(40), sign: z.string().min(1).max(12).optional() })).min(2).max(3),
   explain: z.strictObject({ intro: vi(400), points: z.array(z.strictObject({ category: z.string(), text: vi(400) })).min(2), listenFor: vi(300) }),
   /** Synthetic voices only: real words of the language, the sides in the order of `categories`. */
   pairs: z.array(Pair).optional(),
@@ -54,7 +53,7 @@ export const EarClipSchema = z.strictObject({
   voice: z.string().regex(/^[A-Za-z0-9_-]+$/),
   sex: z.enum(["f", "m"]),
   heldOut: z.enum(["voice", "word"]).optional(),
-  /** The whole sentence, for clips of sentences; the compiler blanks the word. */
+  /** The whole sentence, for clips of sentences; the app shows it after the answer. */
   sentence: z.string().min(1).optional(),
   /** How the word stands in the sentence, when the options show it otherwise (Mandarin: characters there, pinyin here). */
   written: z.string().min(1).optional(),
@@ -63,7 +62,13 @@ export const EarClipSchema = z.strictObject({
   /** Synthetic single words: what the recogniser made of it. A clip heard as the other word is never kept. */
   heard: z.enum(["target", "unclear"]).optional(),
 });
-export const EarClipsSchema = z.strictObject({ version: z.literal(1), language: z.string(), source: z.enum(["human", "synthetic"]), registryIds: z.array(z.string()).min(1), clips: z.array(EarClipSchema) });
+const Heard = z.strictObject({ target: z.number().int().min(0), foil: z.number().int().min(0), unclear: z.number().int().min(0) });
+export const EarClipsSchema = z.strictObject({
+  version: z.literal(1), language: z.string(), source: z.enum(["human", "synthetic"]), registryIds: z.array(z.string()).min(1),
+  /** Synthetic voices: what the recogniser made of every clip that was said, the dropped ones too; contrast → category. */
+  heard: z.record(z.string(), z.record(z.string(), Heard)).optional(),
+  clips: z.array(EarClipSchema),
+});
 export type EarClipDoc = z.infer<typeof EarClipSchema>;
 export type EarClips = z.infer<typeof EarClipsSchema>;
 
@@ -167,6 +172,8 @@ export function contrastErrors(doc: EarContrasts): string[] {
       for (const sentence of text.split(/[.!?:]\s/)) if (sentenceUnits(sentence) > 25) errors.push(`${at}: a sentence has more than 25 words: ${sentence.slice(0, 50)}…`);
     }
     if ((doc.source === "synthetic") !== (c.pairs !== undefined)) errors.push(`${at}: word pairs belong to synthetic contrasts, and those need them`);
+    if (c.categories.some((k) => (k.sign !== undefined) !== (doc.source === "human"))) errors.push(`${at}: recordings of people need a sign per category for the buttons, and synthetic word pairs have none`);
+    if (doc.source === "human" && new Set(c.categories.map((k) => k.sign)).size !== ids.length) errors.push(`${at}: a sign appears twice`);
     const pairs = c.pairs ?? [];
     const trained = new Set(pairs.filter((p) => !p.heldOut).flatMap((p) => p.words.map((w) => w.reading ?? w.word)));
     const words = new Set<string>();
@@ -177,6 +184,8 @@ export function contrastErrors(doc: EarContrasts): string[] {
         if (words.has(w.word)) errors.push(`${at}: ${w.word} is in two pairs`);
         words.add(w.word);
         if (p.heldOut && trained.has(w.reading ?? w.word)) errors.push(`${at}: ${w.word} is held out and trained`);
+        const elsewhere = p.heldOut && doc.contrasts.find((x) => x.id !== c.id && x.pairs?.some((q) => !q.heldOut && q.words.some((y) => y.word === w.word || (w.reading !== undefined && y.reading === w.reading))));
+        if (elsewhere) errors.push(`${at}: ${w.word} is held out here and trained in ${elsewhere.id}: the probe would call it new`);
       }
     }
   }
@@ -205,34 +214,72 @@ export function clipErrors(doc: EarContrasts, clips: EarClips, hasFile: (key: st
     if (contrast.pairs && !contrast.pairs.some((p) => p.words.some((w) => w.word === x.word) && p.words.some((w) => w.word === x.foil.word) && (p.heldOut ? x.heldOut !== undefined : true))) {
       errors.push(`${at}: ${x.word} / ${x.foil.word} is no pair of contrasts.json, or a held-out one used in training`);
     }
-    if (x.sentence !== undefined && !blanked(x).includes(BLANK)) errors.push(`${at}: the sentence does not contain ${x.written ?? x.word}`);
+    if (x.sentence !== undefined && placeOf(x) === null) errors.push(`${at}: the sentence does not contain ${x.written ?? x.word} exactly once`);
+    if (doc.source === "synthetic" && x.heard === undefined) errors.push(`${at}: no word about what the recogniser heard`);
     if (!hasFile(x.key)) errors.push(`${at}: no file ${earClipFile(doc.language, x.key)}`);
   }
   for (const c of doc.contrasts) {
     const own = clips.clips.filter((x) => x.contrast === c.id);
     const training = own.filter((x) => x.heldOut === undefined);
     for (const x of own) {
-      if (x.heldOut === "voice" && training.some((t) => t.voice === x.voice)) errors.push(`${where} ${x.key}: voice ${x.voice} is held out and trained`);
-      if (x.heldOut === "word" && training.some((t) => t.word === x.word)) errors.push(`${where} ${x.key}: ${x.word} is held out and trained`);
       if (own.some((y) => y.voice === x.voice && y.sex !== x.sex)) errors.push(`${where} ${x.key}: voice ${x.voice} is listed as a woman and as a man`);
     }
+    // Spelled options: a word that is right more often than wrong (or never wrong) can be learned with the sound off.
+    if (c.pairs) {
+      for (const word of new Set(training.flatMap((x) => [x.word, x.foil.word]))) {
+        const [right, wrong] = [training.filter((x) => x.word === word).length, training.filter((x) => x.foil.word === word).length];
+        if (right !== wrong) errors.push(`${where} ${c.id}: ${word} is the right answer ${right} times and the wrong one ${wrong} times`);
+      }
+    }
+  }
+  // New means new in the whole language: a learner may train every contrast before a probe.
+  const [voices, words, sentences] = [new Set<string>(), new Set<string>(), new Set<string>()];
+  for (const t of clips.clips) {
+    if (t.heldOut !== undefined) continue;
+    voices.add(t.voice);
+    words.add(t.word);
+    if (t.sentence !== undefined) sentences.add(t.sentence);
+  }
+  for (const x of clips.clips) {
+    if (x.heldOut === undefined) continue;
+    if (x.heldOut === "voice" && voices.has(x.voice)) errors.push(`${where} ${x.key}: voice ${x.voice} is held out and trained`);
+    if (x.heldOut === "word" && words.has(x.word)) errors.push(`${where} ${x.key}: ${x.word} is held out and trained`);
+    if (x.sentence !== undefined && sentences.has(x.sentence)) errors.push(`${where} ${x.key}: its sentence is in the probe and in training`);
   }
   return errors;
 }
 
-/** The sentence with the asked word hidden wherever it stands as a word of its own (Chinese has no spaces: anywhere). */
-function blanked({ sentence = "", word, written = word }: Pick<EarClipDoc, "sentence" | "word" | "written">): string {
-  if (/\p{Script=Han}/u.test(written)) return sentence.split(written).join(BLANK);
-  return sentence.replace(/[\p{L}\p{M}\p{N}']+/gu, (token) => (token.toLowerCase() === written.toLowerCase() ? BLANK : token));
+const syllables = (text: string) => [...text].filter((c) => /[\p{L}\p{N}]/u.test(c)).length;
+
+/**
+ * Where the asked word stands in its sentence, as shares of the syllables (one letter block or one character each, so
+ * for Korean and Chinese), or null when it is not there exactly once.
+ */
+export function placeOf({ sentence = "", word, written = word }: Pick<EarClipDoc, "sentence" | "word" | "written">): { from: number; to: number } | null {
+  const chinese = /\p{Script=Han}/u.test(written);
+  const starts = chinese
+    ? [...sentence.matchAll(new RegExp(written, "gu"))].map((m) => m.index)
+    : [...sentence.matchAll(/[\p{L}\p{M}\p{N}']+/gu)].filter((m) => m[0].toLowerCase() === written.toLowerCase()).map((m) => m.index);
+  if (starts.length !== 1) return null;
+  const share = (n: number) => Math.round((n / syllables(sentence)) * 1000) / 1000;
+  const before = syllables(sentence.slice(0, starts[0]));
+  return { from: share(before), to: share(before + syllables(written)) };
 }
 
 export function toContrast(doc: EarContrasts, id: string, clips: readonly EarClipDoc[]): EarContrast {
   const c = doc.contrasts.find((x) => x.id === id)!;
   const own = clips.filter((x) => x.contrast === id).sort((a, b) => (a.key < b.key ? -1 : 1));
-  const compiled: EarClip[] = own.map(({ key, category, word, reading, foil, voice, sex, heldOut, sentence, written, durationSec }) => ({
-    key, category, word, ...(reading ? { reading } : {}), foil, voice, sex, ...(heldOut ? { heldOut } : {}), ...(sentence ? { sentence: blanked({ sentence, word, written }) } : {}), durationSec,
-  }));
-  const training = new Set(compiled.filter((x) => !x.heldOut).map((x) => x.word));
+  const sign = (category: string) => c.categories.find((k) => k.id === category)?.sign;
+  const compiled: EarClip[] = own.map((x) => {
+    const { key, category, word, reading, foil, voice, sex, heldOut, sentence, durationSec } = x;
+    const [letters, others] = [sign(category), sign(foil.category)];
+    return {
+      key, category, word, ...(reading ? { reading } : {}), foil: others === undefined ? foil : { category: foil.category, word: others, real: true }, voice, sex, ...(letters === undefined ? {} : { sign: letters }),
+      ...(heldOut ? { heldOut } : {}), ...(sentence ? { sentence, at: placeOf(x) ?? { from: 0, to: 1 } } : {}), durationSec,
+    };
+  });
+  // Of the whole language: a word of another contrast's training is not new here.
+  const training = new Set(clips.filter((x) => !x.heldOut).map((x) => x.word));
   const contrast: EarContrast = {
     id, name: c.name.vi, categories: c.categories.map((k) => ({ id: k.id, label: k.label.vi })),
     explain: { intro: c.explain.intro.vi, points: c.explain.points.map((p) => ({ category: p.category, text: p.text.vi })), listenFor: c.explain.listenFor.vi },
@@ -273,20 +320,39 @@ export function offerProblems(contrast: EarContrast): string[] {
   return problems;
 }
 
+/**
+ * What the recogniser must have made of the synthetic clips, per contrast and side. Half of ALL clips that were said must
+ * be heard as the word asked: on single words of the courses the same recognisers are wrong for about 14 % (en), 35 % (ja)
+ * and 40 % (zh), so a sound that is there passes, and silence, garbage or a missing transcript does not. And three times
+ * as many as the other word: a voice that does not make the difference is heard as either of the two by turns.
+ */
+export const RECOGNISED = { share: 0.5, timesFoil: 3 } as const;
+
+export function recognisedProblems(categories: readonly { id: string }[], heard: Readonly<Record<string, z.infer<typeof Heard>>> | undefined): string[] {
+  return categories.flatMap(({ id }) => {
+    const { target, foil, unclear } = heard?.[id] ?? { target: 0, foil: 0, unclear: 0 };
+    const said = target + foil + unclear;
+    return [
+      ...(said > 0 && target >= said * RECOGNISED.share ? [] : [`${id}: the recogniser heard ${target} of ${said} clips as the word, half are needed`]),
+      ...(target >= foil * RECOGNISED.timesFoil ? [] : [`${id}: heard ${target} times as the word and ${foil} times as the other one`]),
+    ];
+  });
+}
+
 /** One language: the contrasts the app may offer, and a line for each one that it may not. */
 export function compileEar(doc: EarContrasts, clips: EarClips | null) {
   const built = doc.contrasts.map((c) => toContrast(doc, c.id, clips?.clips ?? []));
   const rows = built.map((c) => {
-    const problems = offerProblems(c);
+    const heard = clips?.heard?.[c.id];
+    const problems = [...offerProblems(c), ...(c.synthetic && clips !== null ? recognisedProblems(c.categories, heard) : [])];
     const bytes = (clips?.clips ?? []).filter((x) => x.contrast === c.id).reduce((n, x) => n + x.bytes, 0);
-    const heard = (clips?.clips ?? []).filter((x) => x.contrast === c.id && x.heard !== undefined);
     return {
       id: c.id, offered: problems.length === 0, missing: problems,
       words: new Set(c.clips.map((x) => `${x.category}|${x.word}`)).size, clips: c.clips.length,
       voices: { training: new Set(trainingClips(c).map((x) => x.voice)).size, heldOut: new Set(heldOutClips(c).filter((x) => x.heldOut === "voice").map((x) => x.voice)).size },
       probe: c.probe,
       realFoils: c.clips.filter((x) => x.foil.real).length,
-      ...(heard.length > 0 ? { recogniserHeardIt: heard.filter((x) => x.heard === "target").length } : {}),
+      ...(heard ? { recogniserHeard: heard } : {}),
       bytes,
     };
   });
@@ -349,7 +415,7 @@ export function compileEarFiles(): CompiledFile[] {
   }
   files.push({
     relPath: EAR_REPORT,
-    contents: `${canonicalJson({ format: "ear-lab", version: 1, note: "P5g. A contrast is offered only with enough words, voices and probe questions; otherwise the app does not show it. probe says what its result can speak for: voices never trained with, questions with a new voice, questions with a new word. recogniserHeardIt is a technical signal, not a listening test.", languages })}\n`,
+    contents: `${canonicalJson({ format: "ear-lab", version: 1, note: "P5g. A contrast is offered only with enough words, voices and probe questions; otherwise the app does not show it. probe says what its result can speak for: voices never trained with, questions with a new voice, questions with a new word. recogniserHeard counts every clip that was said, also the dropped ones: a technical signal, not a listening test.", languages })}\n`,
   });
   return files;
 }
