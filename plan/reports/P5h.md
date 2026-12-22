@@ -18,8 +18,9 @@ Branch `phase-5/language-bridge`. Data in `content/bridge/`, written from the re
 | Spanish | en | 193 | 193 | 104 | 31 | 58 |
 | Italian | en | 186 | 186 | 124 | 12 | 50 |
 | French | en | 48 | 48 | 26 | 4 | 18 |
+| Portuguese | en | 252 | 252 | 130 | 44 | 78 |
 
-1,296 links in all. For Korean, Japanese and Chinese every word that has Han characters is decided, with a reason when it gets no link; the European files list only words with a link.
+1,296 links in the first seven courses, 1,548 with Portuguese (added later, see below). For Korean, Japanese and Chinese every word that has Han characters is decided, with a reason when it gets no link; the European files list only words with a link.
 
 ## Engine
 - `scripts/lib/bridge.ts`, `bridge-rules.ts`: the compiler refuses a link without a reading, sense or note where one is due, and fails on a word with two or more Han characters that has neither a link nor an explicit `none`.
@@ -42,4 +43,14 @@ A reviewer with a fresh context: no P0, 3 P1, 9 P2, all fixed. The P1s: two Mand
 - A warm review runs in the other course, because sessions, audio and cards belong to the active course. If the app is closed in the middle, it opens in that course.
 - False friends whose English word our English course does not teach are kept in `content/bridge/_drafts/*.missing.jsonl` and not used.
 - **The spelling rules between English and the European courses (-tion ↔ -ción) are not delivered.** At A1 no ending of Spanish, Italian or French reaches 8 cases with 75 % right, and the only German one could not be asked. The code for them is removed.
-- Portuguese data comes with P3d-pt.
+- The Portuguese links have had no second reader yet (below).
+
+## Portuguese (added with P3d-pt)
+`content/bridge/pt.json`, made as the other European files were: the author read all 1,038 words of the pt-vi lexicon (`_drafts/pt.input.tsv`; Portugal's 11 regional forms are left out, because they are never a new word) against the 868 words of the English course. Each link was decided from the meaning and the sentence taught in the course, not from a similarity score. `bun scripts/bridge-import.ts pt` writes the file from `_drafts/pt.jsonl`.
+- 252 links: 130 same, 44 shifted, 78 false friends. Among them: *puxar* / push, *parente* / parent, *livraria* / library, *time* / time, *lanche* / lunch, *chefe* / chef, *carta* / card, *no* / no. *Pasta*, *pretender* and *assistir* are not taught, so they have no link.
+- The notes give the Brazilian word for the wrong sense (*đẩy (push) là empurrar*).
+- 36 more words resemble an English word that our English course does not teach (*advogado* / avocado, *legal* / legal). They are in `_drafts/pt.missing.jsonl` and not used.
+- Left out on purpose: *parar* / park (in "O ônibus para na praça" the wrong guess would nearly fit), and pairs that would hide a true relative (*toalha* / toilet, when the relative is towel).
+- `near` now also joins Portuguese with German, Spanish, French and Italian through the same English word: 130 Portuguese words.
+- No sound or spelling rules, as for the other European courses.
+- Not reviewed: no fresh reader and no independent audit yet. The 0.9 % above does not cover these links.
