@@ -17,7 +17,7 @@ const v10 = () => clone(v10Fixture.state) as Parameters<typeof migrateProgress>[
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v10 → v11: keep the other language warm", () => {
-  test("PERSIST_VERSION is 14", () => expect(PERSIST_VERSION).toBe(14));
+  test("PERSIST_VERSION is 15", () => expect(PERSIST_VERSION).toBe(15));
 
   test("an existing learner starts with it on; nothing else changes", () => {
     const { keepWarm, ...rest } = migrateProgress(v10(), 10, NOW, 11);

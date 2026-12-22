@@ -184,6 +184,9 @@ export function normalizeTrials(value: unknown): Trials {
   return Object.fromEntries(kept.map((t) => [t.id, t.endedAt === undefined && t.startedAt < latest ? endTrial(t, latest) : t]));
 }
 
+export const areTrials = (value: unknown): value is Trials =>
+  !!value && typeof value === "object" && !Array.isArray(value) && Object.entries(value).every(([id, t]) => isTrial(t) && t.id === id);
+
 // Object order of `words` carries the pairing (last word of a group), and JSON keeps it.
 export function isTrial(value: unknown): value is Trial {
   const t = value as Trial | null;

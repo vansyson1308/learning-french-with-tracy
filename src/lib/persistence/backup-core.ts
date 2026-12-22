@@ -21,6 +21,7 @@ import { normalizeOwnData } from "../own-text/stored";
 import { isPrimerPassedRecord } from "../learning/primer-progress";
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
+import { areTrials } from "../trial/trial";
 import type { SrsEntry } from "../srs";
 
 import { learnerDataFromBlob } from "./learner";
@@ -352,6 +353,9 @@ export function runInvariants(state: PersistedProgress, now: Date, learner?: Lea
   }
   if (state.storyRecall !== undefined && typeof state.storyRecall !== "boolean") {
     problems.push("invalid story question setting");
+  }
+  if (state.trials !== undefined && !areTrials(state.trials)) {
+    problems.push("invalid trials");
   }
 
   if (!Array.isArray(learnerData.reviewLog)) {

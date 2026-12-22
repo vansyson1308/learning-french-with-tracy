@@ -34,7 +34,7 @@ afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v9 → v10: Korean and Chinese re-key", () => {
   test("ko and zh are the v10 targets; the compiled ko registry is the frozen map", () => {
-    expect(PERSIST_VERSION).toBe(14);
+    expect(PERSIST_VERSION).toBe(15);
     expect([...V10_REKEYED_TARGETS].sort()).toEqual(["ko", "zh"]);
     expect(idRegistryForLanguage("ko")?.surfaceToId).toEqual(frozenMap as Record<string, string>);
     expect((koLexicon as { lexemes: { legacySurfaces?: string[] }[] }).lexemes.some((l) => l.legacySurfaces?.length)).toBe(false);
