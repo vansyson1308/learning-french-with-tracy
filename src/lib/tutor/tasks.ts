@@ -61,7 +61,7 @@ function hintsPrompt(task: HintsTask): Prompt {
     system: [
       COMMON(task),
       "The app has already checked the text. You give one to three hints that help the learner improve it by themselves, the most useful first.",
-      "not_found lists what the task asked for and the app did not find; start there when it is not empty.",
+      "not_found lists what the task asked for and the app did not recognise: it is missing, or a mistake hides it. Start there when it is not empty.",
       "quote: the exact words of learner_text the hint is about, copied letter by letter, or an empty string when something is missing.",
       `hint: one or two sentences in ${task.explainIn}. Do not write the whole text for the learner. When a part is right, leave it alone.`,
     ].join("\n"),
