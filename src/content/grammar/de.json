@@ -4,83 +4,13 @@
   "nativeCode": "vi",
   "unit": "word",
   "classes": {
-    "noun": [
-      "mann",
-      "frau",
-      "kind",
-      "apfel",
-      "tisch",
-      "tasche",
-      "haus",
-      "wohnung",
-      "kuche",
-      "bett",
-      "stuhl",
-      "tur",
-      "auto",
-      "bus",
-      "zug",
-      "bahnhof",
-      "hotel",
-      "museum",
-      "strasse",
-      "stadt",
-      "brot",
-      "milch",
-      "kaffee",
-      "tee",
-      "wasser",
-      "hund",
-      "katze",
-      "bruder",
-      "schwester",
-      "freund",
-      "freundin",
-      "name",
-      "tag",
-      "nacht",
-      "abend",
-      "morgen",
-      "handy",
-      "telefon",
-      "foto",
-      "bild",
-      "buch",
-      "uhr",
-      "weg",
-      "film",
-      "ticket",
-      "flughafen",
-      "termin",
-      "arzt",
-      "brief",
-      "junge",
-      "kase",
-      "zucker",
-      "ei",
-      "obst",
-      "tante",
-      "geburtstag",
-      "chef",
-      "pizza",
-      "internet",
-      "schlafzimmer",
-      "krankenhaus",
-      "supermarkt",
-      "fahrrad"
-    ],
     "masc": [
-      "mann",
-      "apfel",
       "tisch",
       "stuhl",
       "bus",
       "zug",
       "bahnhof",
-      "kaffee",
-      "tee",
       "hund",
-      "bruder",
       "freund",
       "tag",
       "abend",
@@ -89,52 +19,224 @@
       "termin",
       "arzt",
       "brief",
-      "junge",
-      "jungen",
-      "kase",
-      "zucker",
-      "flughafen",
       "geburtstag",
       "chef",
       "supermarkt",
-      "schlussel",
-      "computer",
-      "onkel",
       "park",
-      "kuchen",
-      "saft",
-      "salat",
-      "mantel",
-      "rock",
-      "pullover",
-      "schuh",
-      "regen",
-      "vater",
-      "sohn",
-      "lehrer",
-      "kollege",
-      "kollegen",
-      "weg",
-      "platz",
-      "garten",
-      "laden",
       "markt",
+      "platz",
+      "weg",
       "fisch",
-      "reis",
-      "urlaub",
+      "wein",
+      "salat",
       "kurs",
+      "preis",
+      "schuh",
+      "ball",
+      "baum",
+      "berg",
+      "fluss",
+      "wald",
+      "hut",
+      "mund",
+      "kopf",
+      "fuss",
+      "arm",
+      "strand",
+      "urlaub",
+      "pass",
+      "ausweis",
+      "reisepass",
+      "monat",
+      "mann",
+      "sohn",
+      "kaffee",
+      "tee",
+      "saft",
+      "reis",
+      "durst",
+      "hunger",
+      "plan",
+      "schrank",
+      "rock",
+      "test",
       "satz",
       "name",
-      "namen",
-      "preis"
+      "balkon",
+      "bleistift",
+      "eingang",
+      "ausgang",
+      "beruf",
+      "student",
+      "polizist",
+      "mensch",
+      "zucker"
     ],
-    "same": [
+    "mascpl": [
+      "apfel",
+      "vogel",
+      "bruder",
+      "vater",
+      "onkel",
+      "lehrer",
+      "schuler",
+      "schlussel",
+      "koffer",
+      "garten",
+      "kuchen",
+      "computer",
+      "fernseher",
+      "flughafen",
+      "laden",
+      "mantel",
+      "pullover",
+      "teller",
+      "loffel",
+      "kellner",
+      "verkaufer",
+      "fahrer",
+      "keller",
+      "regen",
+      "kase"
+    ],
+    "fem": [
+      "milch",
+      "nacht",
+      "katze",
+      "kuh",
+      "maus",
+      "stadt",
+      "strasse",
+      "karte",
+      "reise",
+      "arbeit",
+      "familie",
+      "musik",
+      "woche",
+      "minute",
+      "frage",
+      "seite",
+      "hand",
+      "uhr",
+      "tur",
+      "schwester",
+      "idee",
+      "antwort",
+      "wohnung",
+      "klasse",
+      "tasche",
+      "firma",
+      "tante",
+      "hose",
+      "blume",
+      "kuche",
+      "farbe",
+      "brucke",
+      "sprache",
+      "pizza",
+      "post",
+      "nummer",
+      "schule",
+      "kirche",
+      "adresse",
+      "backerei",
+      "banane",
+      "birne",
+      "briefmarke",
+      "dusche",
+      "fahrkarte",
+      "flasche",
+      "gruppe",
+      "haltestelle",
+      "kartoffel",
+      "kasse",
+      "miete",
+      "pause",
+      "rechnung",
+      "sonne",
+      "speisekarte",
+      "toilette",
+      "tomate",
+      "treppe",
+      "zeitung",
+      "freundin",
+      "suppe",
+      "tasse",
+      "frau",
+      "stunde",
+      "zeit",
+      "geschichte"
+    ],
+    "neut": [
+      "brot",
+      "ei",
+      "obst",
+      "pferd",
+      "hotel",
+      "ticket",
+      "jahr",
+      "kind",
+      "geld",
+      "haus",
+      "problem",
+      "auge",
+      "auto",
+      "wort",
+      "land",
+      "spiel",
+      "bett",
+      "telefon",
+      "buro",
+      "foto",
+      "bild",
+      "krankenhaus",
+      "handy",
+      "tier",
+      "bier",
+      "boot",
+      "flugzeug",
+      "glas",
+      "wochenende",
+      "taxi",
+      "papier",
+      "kino",
+      "hemd",
+      "fahrrad",
+      "internet",
+      "buch",
+      "kleid",
+      "lied",
+      "museum",
+      "cafe",
+      "restaurant",
+      "fruhstuck",
+      "konzert",
+      "baby",
+      "apartment",
+      "geschenk",
+      "sofa",
+      "dorf",
+      "reiseburo",
+      "schwimmbad",
+      "formular",
+      "hobby"
+    ],
+    "neutpl": [
       "zimmer",
       "fenster",
       "madchen",
-      "onkel",
-      "schlussel",
-      "computer"
+      "messer",
+      "theater",
+      "wasser",
+      "essen",
+      "mittagessen",
+      "abendessen",
+      "brotchen",
+      "einzelzimmer",
+      "doppelzimmer",
+      "schlafzimmer",
+      "gemuse",
+      "wetter"
     ],
     "subj": [
       "ich",
@@ -159,20 +261,6 @@
       "ubermorgen",
       "samstags",
       "sonntags"
-    ],
-    "day": [
-      "montag",
-      "dienstag",
-      "mittwoch",
-      "donnerstag",
-      "freitag",
-      "samstag",
-      "sonntag",
-      "wochenende",
-      "morgen",
-      "abend",
-      "nachmittag",
-      "vormittag"
     ],
     "num": [
       "zwei",
@@ -219,30 +307,6 @@
       "brauch",
       "frag"
     ],
-    "part": [
-      "gegangen",
-      "gekommen",
-      "gefahren",
-      "geflogen",
-      "aufgestanden",
-      "geblieben"
-    ],
-    "hpart": [
-      "gegessen",
-      "getrunken",
-      "gearbeitet",
-      "gewohnt",
-      "gespielt",
-      "gemacht",
-      "gekauft",
-      "gesprochen",
-      "gelernt",
-      "gelesen",
-      "gesehen",
-      "gehort",
-      "gekocht",
-      "geschlafen"
-    ],
     "modal": [
       "kann",
       "kannst",
@@ -256,7 +320,19 @@
       "mochten",
       "will",
       "willst",
-      "wollen"
+      "wollen",
+      "soll",
+      "sollst",
+      "sollen",
+      "sollt",
+      "darf",
+      "darfst",
+      "durfen",
+      "durft",
+      "wurde",
+      "wurdest",
+      "wurden",
+      "wurdet"
     ],
     "inf": [
       "arbeiten",
@@ -278,6 +354,54 @@
       "sehen",
       "nehmen"
     ],
+    "own": [
+      "habe",
+      "hast",
+      "haben",
+      "habt",
+      "nehme",
+      "nimmst",
+      "nehmen",
+      "kaufe",
+      "kaufst",
+      "kaufen",
+      "trinke",
+      "trinkst",
+      "trinken",
+      "esse",
+      "essen",
+      "brauche",
+      "brauchst",
+      "brauchen",
+      "mochte",
+      "mochtest",
+      "mochten",
+      "suche",
+      "suchst",
+      "suchen",
+      "bekomme",
+      "bekommst",
+      "bekommen",
+      "besuche",
+      "besuchst",
+      "kenne",
+      "kennst",
+      "muss",
+      "kann",
+      "will"
+    ],
+    "his": [
+      "hat",
+      "nimmt",
+      "kauft",
+      "trinkt",
+      "isst",
+      "braucht",
+      "sucht",
+      "bekommt",
+      "besucht",
+      "kennt"
+    ],
     "adj": [
       "gross",
       "klein",
@@ -297,7 +421,54 @@
       "schwer",
       "lang",
       "richtig",
-      "frei"
+      "jung",
+      "fertig",
+      "nett",
+      "verheiratet"
+    ],
+    "obj": [
+      "deutsch",
+      "englisch",
+      "vietnamesisch",
+      "kaffee",
+      "tee",
+      "wasser",
+      "milch",
+      "bier",
+      "brot",
+      "pizza",
+      "fussball",
+      "gitarre",
+      "musik",
+      "obst",
+      "suppe",
+      "karten"
+    ],
+    "thing": [
+      "auto",
+      "zeit",
+      "hund",
+      "katze",
+      "geld",
+      "kaffee",
+      "tee",
+      "wasser",
+      "brot",
+      "bruder",
+      "schwester",
+      "kind",
+      "handy",
+      "fahrrad",
+      "computer",
+      "tisch",
+      "stuhl",
+      "termin",
+      "haus",
+      "wohnung",
+      "kinder",
+      "milch",
+      "bier",
+      "fleisch"
     ],
     "city": [
       "berlin",
@@ -309,6 +480,22 @@
       "hanoi",
       "deutschland",
       "saigon"
+    ],
+    "hpart": [
+      "gegessen",
+      "getrunken",
+      "gearbeitet",
+      "gewohnt",
+      "gespielt",
+      "gemacht",
+      "gekauft",
+      "gesprochen",
+      "gelernt",
+      "gelesen",
+      "gesehen",
+      "gehort",
+      "gekocht",
+      "geschlafen"
     ]
   },
   "rules": [
@@ -346,24 +533,74 @@
       ],
       "detect": [
         {
-          "pair": "(?:der|die|das)>(?:der|die|das)",
+          "pair": "(?:die|das)>der",
           "before": "^",
-          "after": "(?:{adj}(?:e|er|es) )?{noun}"
+          "after": "(?:{adj}(?:e|er|es|en) )?{masc}"
         },
         {
-          "pair": "(?:der|die|das)>(?:der|die|das)",
-          "before": "(?:wo ist|das ist|hier ist|wie ist|ist)",
-          "after": "{noun}"
-        },
-        {
-          "pair": "(?:der|das)>(?:der|das)",
+          "pair": "das>der",
           "before": "^",
-          "after": "{same}"
+          "after": "(?:{adj}(?:e|er|es|en) )?{mascpl}"
         },
         {
-          "pair": "eine>ein|ein>eine|keine>kein|kein>keine",
+          "pair": "das>die",
+          "before": "^",
+          "after": "(?:{adj}(?:e|er|es|en) )?{fem}"
+        },
+        {
+          "pair": "der>die",
+          "before": "^",
+          "after": "(?:{adj}(?:e|er|es|en) )?{fem}(?! (?:geht es|gehort|gefallt|schmeckt|tut|fehlt|passt|hilft|habe|gebe))"
+        },
+        {
+          "pair": "(?:der|die)>das",
+          "before": "^",
+          "after": "(?:{adj}(?:e|er|es|en) )?{neut}"
+        },
+        {
+          "pair": "der>das",
+          "before": "^",
+          "after": "(?:{adj}(?:e|er|es|en) )?{neutpl}"
+        },
+        {
+          "pair": "(?:die|das)>der",
+          "before": "(?:wo ist|das ist|hier ist|wie ist)",
+          "after": "(?:{adj}(?:e|er|es|en) )?{masc}"
+        },
+        {
+          "pair": "das>der",
+          "before": "(?:wo ist|das ist|hier ist|wie ist)",
+          "after": "(?:{adj}(?:e|er|es|en) )?{mascpl}"
+        },
+        {
+          "pair": "das>die",
+          "before": "(?:wo ist|das ist|hier ist|wie ist)",
+          "after": "(?:{adj}(?:e|er|es|en) )?{fem}"
+        },
+        {
+          "pair": "der>die",
+          "before": "(?:wo ist|das ist|hier ist|wie ist)",
+          "after": "(?:{adj}(?:e|er|es|en) )?{fem}(?! (?:geht es|gehort|gefallt|schmeckt|tut|fehlt|passt|hilft|habe|gebe))"
+        },
+        {
+          "pair": "(?:der|die)>das",
+          "before": "(?:wo ist|das ist|hier ist|wie ist)",
+          "after": "(?:{adj}(?:e|er|es|en) )?{neut}"
+        },
+        {
+          "pair": "der>das",
+          "before": "(?:wo ist|das ist|hier ist|wie ist)",
+          "after": "(?:{adj}(?:e|er|es|en) )?{neutpl}"
+        },
+        {
+          "pair": "eine>ein|keine>kein",
           "before": "(?:das|hier|er|sie|es) ist",
-          "after": "(?:{noun}|{same})"
+          "after": "(?:{masc}|{mascpl}|{neut}|{neutpl})"
+        },
+        {
+          "pair": "ein>eine|kein>keine",
+          "before": "(?:das|hier|er|sie|es) ist",
+          "after": "{fem}"
         }
       ]
     },
@@ -401,22 +638,29 @@
       ],
       "detect": [
         {
-          "pair": "der>den",
-          "before": "(?:^|(?!(?:in|an|auf|uber|unter|vor|hinter|neben|zwischen|fur|ohne|durch|gegen|um|mit|von|bei|zu|aus|nach|seit)$)\\w+)",
-          "after": "(?:{adj}en )?{masc}"
+          "pair": "der>den|ein>einen|kein>keinen|mein>meinen|dein>deinen",
+          "before": "(?:{own}(?: (?:ich|du|wir|ihr|sie))?|(?:er|es) {his}|{his} er|es gibt|gibt es)(?: (?:heute|jetzt|auch|noch|gern|hier|morgen|bitte))?",
+          "after": "(?:{adj}en )?(?:{masc}|{mascpl})"
         },
         {
-          "pair": "ein>einen|kein>keinen|mein>meinen|dein>deinen",
-          "before": "(?:^|(?!(?:in|an|auf|uber|unter|vor|hinter|neben|zwischen|fur|ohne|durch|gegen|um|mit|von|bei|zu|aus|nach|seit)$)\\w+)"
+          "pair": "einen>ein|keinen>kein|meinen>mein",
+          "before": "(?:das|hier|dies) ist(?: nicht)?",
+          "after": "(?:{masc}|{mascpl})"
         },
         {
-          "pair": "den>der|einen>ein|keinen>kein|meinen>mein",
+          "pair": "keinen>kein",
+          "before": "(?:das|hier) ist",
+          "after": "{neut}"
+        },
+        {
+          "pair": "den>der",
+          "before": "(?:wo|wie|wer|das|hier) ist",
+          "after": "(?:{masc}|{mascpl})"
+        },
+        {
+          "pair": "den>der|einen>ein|meinen>mein",
           "before": "^",
-          "after": "{masc} (?:ist|kommt|hat|wohnt|geht|macht)"
-        },
-        {
-          "pair": "einen>ein|keinen>kein|den>der|meinen>mein",
-          "before": "(?:.* )?(?:ist|sind)"
+          "after": "(?:{masc}|{mascpl}) (?:ist|kommt|wohnt)"
         }
       ]
     },
@@ -458,8 +702,8 @@
       ],
       "detect": [
         {
-          "pair": "({subj}) (\\w+)>\\2 \\1",
-          "before": "(?:{time}|(?:am|um|im) \\w+(?: uhr)?)"
+          "pair": "({subj}) (?!(?:auch|nicht|nur|hier|da|und|allein|noch)>)(?!(?:auch|nicht|nur|hier|da|und|allein|noch) )(\\w+)>\\2 \\1",
+          "before": "^(?:und |aber )?(?:{time}|(?:am|um|im) \\w+(?: uhr)?)"
         }
       ]
     },
@@ -498,19 +742,24 @@
       "detect": [
         {
           "pair": "({stem})(?:e|st|t|en|est|et)>\\1(?:e|st|t|en|est|et)",
-          "before": "(?:ich|du|er|es|wir|ihr|mein \\w+|meine \\w+|minh|anna|lan)"
+          "before": "(?<!\\b(?:{modal}|werde|wird|werden|wirst) )(?:ich|du|er|es|wir|ihr|mein \\w+|meine \\w+)"
         },
         {
           "pair": "({stem})(?:e|st|est)>\\1(?:e|st|t|en|est|et)",
-          "before": "sie"
+          "before": "(?<!\\b(?:{modal}|werde|wird|werden|wirst) )sie"
         },
         {
           "pair": "({stem})(?:e|st|t|en|est|et)>\\1(?:e|st|t|en|est|et)",
-          "after": "(?:ich|du|er|es|wir|ihr)"
+          "before": "(?:^|was|wo|wie|wann|woher|wohin|warum|{time}|(?:am|um|im) \\w+(?: uhr)?)",
+          "after": "(?:ich|du|er|wir)"
         },
         {
           "pair": "heissen>heisst|heissst>heisst|heisse>heisst",
-          "before": "(?:er|sie|es|du|mein \\w+|meine \\w+)"
+          "before": "(?:er|es|du|mein \\w+|meine \\w+)"
+        },
+        {
+          "pair": "heissst>heisst|heisse>heisst",
+          "before": "sie"
         }
       ]
     },
@@ -550,7 +799,17 @@
         {
           "pair": ">(?:bin|bist|ist|sind|seid)",
           "before": "(?:ich|du|er|sie|es|wir|ihr|das|(?:der|die|das|mein|meine|dein|deine) \\w+)",
-          "after": "(?!(?:.* )?(?:{part}|{hpart})$)\\w+"
+          "after": "(?:(?:sehr|zu|nicht|so|heute|jetzt|noch) )?(?:{adj}|hier|da|rechts|links|zu hause|(?:aus|in|im|bei|am|auf) \\w+|(?:ein|eine|kein|keine|mein|meine|der|die|das) \\w+|(?:\\d+|{num})(?: (?:jahre|uhr)|$))"
+        },
+        {
+          "pair": ">bin",
+          "before": "ich",
+          "after": "(?:lena|minh|lan|anna|hoa|linh|tom)$"
+        },
+        {
+          "pair": ">ist",
+          "before": "(?:mein|dein|sein|ihr) name",
+          "after": "(?!(?:und|auf|in|hier)\\b)\\w+"
         },
         {
           "pair": "(?:bin|bist|ist|sind|seid)>bin",
@@ -562,11 +821,16 @@
         },
         {
           "pair": "(?:bin|bist|sind|seid)>ist",
-          "before": "(?:er|es|das|(?:der|das|mein|dein) \\w+)"
+          "before": "(?:er|es|(?:der|mein|dein) (?:{masc}|{mascpl})|(?:das|mein|dein) {neut}|mein name)"
+        },
+        {
+          "pair": "(?:sind|seid)>ist",
+          "before": "das",
+          "after": "(?:ein|eine|kein) \\w+"
         },
         {
           "pair": "(?:bin|bist|ist|seid)>sind",
-          "before": "wir"
+          "before": "(?<!und )wir"
         }
       ]
     },
@@ -599,8 +863,8 @@
       ],
       "detect": [
         {
-          "pair": "tischs?>tische|bett(?:e|es)?>betten|haus(?:e|en)?>hauser|kind(?:e|en|s)?>kinder|hund(?:en|s)?>hunde|jahr>jahre|buch(?:e|en|s)?>bucher|tasche>taschen|katze>katzen|frau>frauen|minute>minuten|stunde>stunden|freund>freunde|schwester>schwestern|stuhl>stuhle|monat>monate|tag>tage|woche>wochen|wohnung>wohnungen|foto>fotos|mann>manner",
-          "before": "(?:{num}|\\d+)"
+          "pair": "tischs?>tische|bett(?:e|es)?>betten|haus(?:e|en)?>hauser|kind(?:e|en|s)?>kinder|hund(?:en|s)?>hunde|jahr>jahre|buch(?:e|en|s)?>bucher|tasche>taschen|katze>katzen|frau>frauen|minute>minuten|stunde>stunden|freund>freunde|schwester>schwestern|stuhl>stuhle|monat>monate|tag>tage|woche>wochen|wohnung>wohnungen|foto>fotos|auto>autos|ticket>tickets|karte>karten|flasche>flaschen|tasse>tassen|person>personen|bild>bilder",
+          "before": "(?<!\\b(?:um|zimmer|nummer|linie|platz|seite) )(?:{num}|[2-9]|\\d\\d+)"
         }
       ]
     },
@@ -632,7 +896,7 @@
       "detect": [
         {
           "pair": ">(?:bin|bist|ist|sind|seid)",
-          "after": "(?:.* )?{part}$"
+          "after": "(?:.* )?(?:gegangen|gekommen|gefahren|geflogen|aufgestanden|geblieben)$"
         },
         {
           "pair": ">(?:habe|hast|hat|haben|habt)",
@@ -640,15 +904,34 @@
         },
         {
           "pair": "habe>bin|hast>bist|hat>ist|haben>sind|habt>seid",
-          "after": "(?:.* )?{part}"
+          "after": "(?:(?:.* )?(?:gegangen|gekommen|aufgestanden|geblieben)|(?:(?:gestern|heute|nach|zu|zur|zum|ins?|mit|um|am|schon) .*)?(?:gefahren|geflogen))$"
         },
         {
-          "pair": "bin>habe|bist>hast|ist>hat|sind>haben|seid>habt",
-          "after": "(?:.* )?{hpart}"
+          "pair": "bin>habe|bist>hast|seid>habt",
+          "after": "(?:.* )?{hpart}$"
         },
         {
-          "pair": "({inf})>(?:{part}|{hpart})",
-          "before": "(?:habe|hast|hat|haben|habt|bin|bist|ist|sind)(?: .*)?",
+          "pair": "sind>haben",
+          "before": "wir",
+          "after": "(?:.* )?{hpart}$"
+        },
+        {
+          "pair": "sind>haben",
+          "after": "wir (?:.* )?{hpart}$"
+        },
+        {
+          "pair": "ist>hat",
+          "before": "er",
+          "after": "(?:.* )?{hpart}$"
+        },
+        {
+          "pair": "arbeiten>gearbeitet|wohnen>gewohnt|sprechen>gesprochen|trinken>getrunken|kaufen>gekauft|lernen>gelernt|spielen>gespielt|machen>gemacht|kochen>gekocht|schlafen>geschlafen|lesen>gelesen|sehen>gesehen",
+          "before": "(?:habe|hast|hat|haben|habt)(?: .*)?",
+          "after": "$"
+        },
+        {
+          "pair": "gehen>gegangen|kommen>gekommen|fahren>gefahren",
+          "before": "(?:bin|bist|ist|sind|seid)(?: .*)?",
           "after": "$"
         }
       ]
@@ -656,12 +939,12 @@
     {
       "id": "de:rule:kein",
       "conceptId": "de:concept:ein-kein",
-      "title": "Phủ định một danh từ: kein, không phải nicht",
-      "explain": "Danh từ không có mạo từ hoặc đi với ein thì phủ định bằng kein: Ich habe kein Auto. Đi với der, mein thì dùng nicht: Das ist nicht mein Auto. Động từ, tính từ cũng dùng nicht: Ich komme nicht.",
+      "title": "Phủ định danh từ: thường dùng kein",
+      "explain": "Sau haben, brauchen, danh từ không có mạo từ hoặc đi với ein thường phủ định bằng kein: Ich habe kein Auto. Đi với der, mein hay tên riêng thì dùng nicht: Das ist nicht mein Auto. Với động từ, tính từ cũng vậy: Ich komme nicht.",
       "contrast": {
         "native": "Tôi không có ô tô.",
         "target": "Ich habe kein Auto.",
-        "note": "Tiếng Việt dùng \"không\" cho cả động từ lẫn danh từ. Tiếng Đức dùng kein khi danh từ không đi với der hay mein."
+        "note": "Tiếng Việt dùng \"không\" cho cả động từ lẫn danh từ. Tiếng Đức thường dùng kein khi danh từ không đi với der hay mein."
       },
       "examples": [
         {
@@ -682,10 +965,9 @@
       ],
       "detect": [
         {
-          "pair": "nicht(?: ein(?:e|en)?)?>kein(?:e|en)?"
-        },
-        {
-          "pair": "nicht(?: ein(?:e|en)?)? (\\w+)>kein(?:e|en)? \\1"
+          "pair": "nicht>kein(?:e|en)?",
+          "before": "(?:(?:habe|hast|hat|haben|habt|brauche|braucht|brauchen|mochte|mochten|kaufe|kaufen)(?: (?:ich|er|wir|sie))?|es gibt)",
+          "after": "{thing}(?!.* (?:sondern|aber) )$"
         }
       ]
     },
@@ -721,8 +1003,8 @@
       ],
       "detect": [
         {
-          "pair": "({inf}) (?!(?:{time}|(?:am|um|im) \\w+(?: uhr)?)>)(.+)>\\2 \\1",
-          "before": "(?:.* )?{modal}(?: \\w+)?",
+          "pair": "({inf}) ((?:(?:ein|eine|einen|kein|keine|keinen|das|den|die|mein|meine|meinen|viel) )?(?:{obj}|{masc}|{mascpl}|{fem}|{neut}|{neutpl}))>\\2 \\1",
+          "before": "(?:.* )?{modal}(?: (?!(?:zu|nicht)$)\\w+)?",
           "after": "$"
         }
       ]
@@ -754,19 +1036,24 @@
       ],
       "detect": [
         {
-          "pair": "(?:von|in|um|zu)>aus",
+          "pair": "(?:in|zu|um)>aus",
           "before": "\\w+ komm\\w*",
-          "after": "{city}"
+          "after": "{city}$"
         },
         {
-          "pair": "(?:zu|in|an|um)>nach",
+          "pair": "zu>nach|an>nach",
           "before": "(?:.* )?(?:fahr|geh|flieg|reis)\\w*(?: \\w+)?",
-          "after": "{city}"
+          "after": "{city}$"
         },
         {
-          "pair": "(?:aus|nach|um|zu|an)>in",
-          "before": "(?:.* )?(?:wohn|arbeit|leb|bin|ist)\\w*",
-          "after": "{city}"
+          "pair": "(?:aus|nach|zu|an)>in",
+          "before": "(?:.* )?(?:wohn|leb)\\w*(?: \\w+)?",
+          "after": "{city}$"
+        },
+        {
+          "pair": "(?:nach|zu|an)>in",
+          "before": "(?:.* )?arbeit\\w*(?: \\w+)?",
+          "after": "{city}$"
         }
       ]
     }

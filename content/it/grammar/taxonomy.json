@@ -3,6 +3,186 @@
   "language": "it",
   "unit": "word",
   "classes": {
+    "masc": [
+      "libro",
+      "bambino",
+      "ragazzo",
+      "treno",
+      "museo",
+      "biglietto",
+      "gatto",
+      "cane",
+      "tavolo",
+      "computer",
+      "film",
+      "problema",
+      "vino",
+      "pane",
+      "formaggio",
+      "pollo",
+      "caffe",
+      "cappuccino",
+      "ristorante",
+      "bar",
+      "medico",
+      "dottore",
+      "negozio",
+      "supermercato",
+      "mercato",
+      "cinema",
+      "teatro",
+      "giardino",
+      "passaporto",
+      "giornale",
+      "prezzo",
+      "cellulare",
+      "nome",
+      "cognome",
+      "padre",
+      "fratello",
+      "figlio",
+      "nonno",
+      "marito",
+      "piatto",
+      "bicchiere",
+      "vestito",
+      "cappotto",
+      "maglione",
+      "naso",
+      "viaggio",
+      "giorno",
+      "mese",
+      "riso",
+      "latte",
+      "succo",
+      "panino",
+      "mare",
+      "sole",
+      "letto",
+      "minuto"
+    ],
+    "mascun": [
+      "regalo",
+      "bagno",
+      "calcio",
+      "telefono",
+      "pranzo",
+      "letto",
+      "lavoro",
+      "conto",
+      "gelato"
+    ],
+    "fem": [
+      "casa",
+      "mela",
+      "pizza",
+      "ragazza",
+      "signora",
+      "strada",
+      "mappa",
+      "valigia",
+      "famiglia",
+      "madre",
+      "sorella",
+      "figlia",
+      "nonna",
+      "moglie",
+      "lingua",
+      "settimana",
+      "mattina",
+      "sera",
+      "notte",
+      "birra",
+      "carne",
+      "torta",
+      "patata",
+      "colazione",
+      "tazza",
+      "bottiglia",
+      "camera",
+      "stanza",
+      "sedia",
+      "chiave",
+      "luce",
+      "giacca",
+      "gonna",
+      "scarpa",
+      "borsa",
+      "testa",
+      "bocca",
+      "mano",
+      "gamba",
+      "febbre",
+      "medicina",
+      "farmacia",
+      "piazza",
+      "banca",
+      "chiesa",
+      "palestra",
+      "biblioteca",
+      "fermata",
+      "macchina",
+      "bicicletta",
+      "metropolitana",
+      "nave",
+      "prenotazione",
+      "scuola",
+      "lezione",
+      "classe",
+      "risposta",
+      "penna",
+      "lettera",
+      "pioggia",
+      "musica",
+      "foto",
+      "stazione",
+      "frutta"
+    ],
+    "femun": [
+      "porta",
+      "cucina",
+      "domanda",
+      "posta",
+      "cena"
+    ],
+    "simp": [
+      "zaino",
+      "studente",
+      "sport",
+      "yogurt",
+      "zio",
+      "zucchero",
+      "specchio",
+      "stadio",
+      "straniero"
+    ],
+    "vowm": [
+      "amico",
+      "anno",
+      "albergo",
+      "ospedale",
+      "ufficio",
+      "aereo",
+      "appuntamento",
+      "autobus",
+      "uomo",
+      "orologio",
+      "indirizzo",
+      "italiano",
+      "ombrello"
+    ],
+    "vowf": [
+      "amica",
+      "acqua",
+      "ora",
+      "arancia",
+      "isola",
+      "idea",
+      "insalata",
+      "infermiera",
+      "italiana",
+      "universita"
+    ],
     "num": [
       "due",
       "tre",
@@ -30,7 +210,6 @@
       "bianc",
       "alt",
       "bass",
-      "vecchi",
       "bell",
       "buon",
       "cald",
@@ -40,20 +219,23 @@
       "stanc",
       "apert",
       "chius",
-      "content"
+      "content",
+      "giall"
     ],
-    "stem": [
+    "look": [
+      "nuov",
+      "piccol",
+      "ross",
+      "ner",
+      "bianc",
+      "giall"
+    ],
+    "are": [
       "abit",
       "parl",
       "lavor",
       "mang",
-      "bev",
       "compr",
-      "prend",
-      "cap",
-      "prefer",
-      "dorm",
-      "legg",
       "studi",
       "arriv",
       "gioc",
@@ -62,18 +244,20 @@
       "cucin",
       "ascolt"
     ],
+    "ere": [
+      "bev",
+      "prend",
+      "cap",
+      "prefer",
+      "dorm",
+      "legg"
+    ],
     "noun": [
       "mela",
       "bambino",
       "ragazza",
       "ragazzo",
-      "latte",
       "signora",
-      "succo",
-      "frutta",
-      "formaggio",
-      "pizza",
-      "strada",
       "biglietto",
       "mappa",
       "museo",
@@ -81,7 +265,6 @@
       "casa",
       "scuola",
       "chiave",
-      "nome",
       "tavolo",
       "sedia",
       "porta",
@@ -90,17 +273,12 @@
       "nonna",
       "nonno",
       "moglie",
-      "marito",
-      "madre",
-      "padre",
       "sorella",
       "fratello",
       "figlio",
       "figlia",
-      "film",
       "computer",
       "problema",
-      "foto",
       "minuto",
       "treno",
       "stazione",
@@ -108,26 +286,25 @@
       "telefono",
       "camera",
       "ristorante",
-      "bar",
-      "pane",
-      "vino",
-      "pollo",
-      "riso",
-      "caffe",
-      "calcio",
       "borsa",
       "valigia",
-      "citta",
-      "letto",
-      "conto",
-      "menu",
-      "lavoro",
       "medico",
       "farmacia",
-      "ospedale",
-      "farmaco",
       "giorno",
-      "settimana"
+      "settimana",
+      "anno",
+      "euro",
+      "persona",
+      "ora",
+      "mese",
+      "panino",
+      "gelato",
+      "birra",
+      "bottiglia",
+      "tazza",
+      "bicchiere",
+      "piatto",
+      "letto"
     ],
     "essere": [
       "sono",
@@ -156,14 +333,15 @@
       "mangiato",
       "parlato",
       "dormito",
-      "letto",
       "comprato",
       "lavorato",
       "bevuto",
-      "visto",
-      "fatto",
-      "preso",
       "studiato"
+    ],
+    "name": [
+      "marco",
+      "anna",
+      "paolo"
     ]
   },
   "rules": [
@@ -214,25 +392,49 @@
           "wrong": "I amici sono qui.",
           "right": "Gli amici sono qui.",
           "native": {
-            "vi": "Các bạn đang ở đây.",
+            "vi": "Những người bạn đó đang ở đây.",
             "en": "The friends are here."
           }
         }
       ],
       "detect": [
         {
-          "pair": "(?:il|lo|la)>(?:il|lo|la)",
-          "after": "(?:{noun}|zaino|studente|sport)"
+          "pair": "la>il",
+          "after": "(?:{masc}|telefono)"
         },
         {
-          "pair": "(?:il|lo|la) ([aeiou]\\w+)>l\\1"
+          "pair": "lo>il",
+          "after": "{masc}"
+        },
+        {
+          "pair": "il>la",
+          "after": "(?:{fem}|{femun})"
+        },
+        {
+          "pair": "lo>la",
+          "after": "{fem}"
+        },
+        {
+          "pair": "(?:il|la)>lo",
+          "after": "{simp}"
+        },
+        {
+          "pair": "(?:il|lo|la) ({vowm}|{vowf})>l\\1"
         },
         {
           "pair": "l([b-df-z]\\w+)>(?:il|lo|la) \\1"
         },
         {
-          "pair": "(?:i|gli|le)>(?:i|gli|le)",
-          "after": "(?:amici|case|libri|zaini|studenti|chiavi|ragazzi|ragazze|scarpe|gatti|uova|amiche)"
+          "pair": "(?:gli|le)>i",
+          "after": "(?:libri|ragazzi|gatti|cani|bambini|treni|biglietti)"
+        },
+        {
+          "pair": "(?:i|le)>gli",
+          "after": "(?:amici|zaini|studenti|uomini|occhiali|spaghetti)"
+        },
+        {
+          "pair": "(?:i|gli)>le",
+          "after": "(?:case|chiavi|ragazze|scarpe|uova|amiche|mele|donne)"
         }
       ]
     },
@@ -284,14 +486,22 @@
       ],
       "detect": [
         {
-          "pair": "(?:un|uno|una)>(?:un|uno|una)",
-          "after": "(?:{noun}|zaino|studente|amico|albergo|appuntamento|ospedale)"
+          "pair": "(?:uno|una)>un",
+          "after": "(?:{masc}|{mascun}|{vowm})"
         },
         {
-          "pair": "(?:un|uno) ([aeiou]\\w+)>un\\1"
+          "pair": "(?:un|uno)>una",
+          "after": "(?:{fem}|{femun})"
         },
         {
-          "pair": "un([aeiou]\\w+)>un \\1"
+          "pair": "(?:un|una)>uno",
+          "after": "{simp}"
+        },
+        {
+          "pair": "(?:un|uno) ({vowf})>un\\1"
+        },
+        {
+          "pair": "un({vowm})>un \\1"
         }
       ]
     },
@@ -348,7 +558,13 @@
       "detect": [
         {
           "pair": "{essere}>{avere}",
-          "after": "(?:(?:\\w+ ){0,2}\\w*anni|(?:molta |molto )?(?:fame|sete|sonno|caldo|freddo)$|mal di)"
+          "before": "(?:io|tu|lui|lei|{name}|(?:(?:il |la )?(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane)))",
+          "after": "(?:(?:(?:{num}|\\d+|\\w+) (?:\\w+ )?anni|\\w+anni)|(?:molta |molto )?(?:fame|sete|sonno)$|mal di)"
+        },
+        {
+          "pair": "(?:sono|sei|siamo|siete)>{avere}",
+          "before": "^(?:non)?",
+          "after": "(?:(?:molta |molto )?(?:fame|sete|sonno)$|mal di)"
         }
       ]
     },
@@ -404,13 +620,13 @@
       ],
       "detect": [
         {
-          "pair": "(?:ha|hanno|e|ce|sono)>ci sono",
-          "after": "(?:{num}|molti|molte|i|gli|le)"
+          "pair": "ce>ci sono",
+          "after": "(?:{num}|i|gli|le)"
         },
         {
-          "pair": "(?:ha|hanno|e|ci sono|sono)>ce",
+          "pair": "ci sono>ce",
           "before": "(?:^|qui|qui vicino|non|in .*|a .*)",
-          "after": "(?:un\\w*|il|la|l\\w+) ?\\w*"
+          "after": "(?:(?:un|uno|una|il|la|lo) (?:{masc}|{mascun}|{fem}|{femun}|{simp}|{vowm})|un{vowf}|l(?:{vowm}|{vowf}))(?!.* e )"
         }
       ]
     },
@@ -477,13 +693,22 @@
       ],
       "detect": [
         {
-          "pair": "({stem})(?:o|i|a|e|iamo|ate|ete|ite|ano|ono|are|ere|ire|isco|isci|isce|iscono)>\\1(?:o|i|a|e|iamo|ate|ete|ite|ano|ono|are|ere|ire|isco|isci|isce|iscono)",
-          "before": "(?:io|tu|lui|lei|noi|voi|loro|marco|anna|paolo|(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane))(?: non)?",
+          "pair": "({are})(?:o|i|a|iamo|ate|ano|are)>\\1(?:o|i|a|iamo|ate|ano)|({ere})(?:o|i|e|iamo|ete|ite|ono|ere|ire|isco|isci|isce|iscono)>\\2(?:o|i|e|iamo|ete|ite|ono|isco|isci|isce|iscono)",
+          "before": "(?<!\\b(?:con|di|per|a|da|su|senza|come|tra|fra|puo|vuole|e|il|la|i|le) )(?:io|tu|lui|noi|voi|loro|(?:(?:il |la )?(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane)))(?: non)?",
           "silentOn": "\\w[òéèì]$"
         },
         {
-          "pair": "(?:{essere}|essere)>{essere}|(?:{avere}|avere)>{avere}",
-          "before": "(?:io|tu|lui|lei|noi|voi|marco|anna|paolo)(?: non)?"
+          "pair": "({are})(?:o|ano|iamo|ate|are)>\\1(?:o|i|a|iamo|ate|ano)|({ere})(?:o|i|ono|iamo|ete|ere|ire)>\\2(?:o|i|e|iamo|ete|ite|ono|isco|isci|isce|iscono)",
+          "before": "(?<!\\b(?:con|di|per|a|da|su|senza|come|tra|fra|puo|vuole|e|il|la|i|le) )lei(?: non)?",
+          "silentOn": "\\w[òéèì]$"
+        },
+        {
+          "pair": "(?:sono|sei|siamo|siete|essere)>{essere}|(?:{avere}|avere)>{avere}",
+          "before": "(?<!\\b(?:con|di|per|a|da|su|senza|come|tra|fra|puo|vuole|e|il|la|i|le) )(?:io|tu|lui|noi|voi|loro|(?:(?:il |la )?(?:mio|mia) \\w+|(?:il|la) (?:bambino|ragazzo|ragazza|donna|signora|treno|gatto|cane)))(?: non)?"
+        },
+        {
+          "pair": "(?:sono|siamo|essere)>e|(?:ho|abbiamo|hanno|avere)>ha",
+          "before": "(?<!\\b(?:con|di|per|a|da|su|senza|come|tra|fra|puo|vuole|e|il|la|i|le) )lei(?: non)?"
         }
       ]
     },
@@ -548,11 +773,18 @@
           "after": "(?:i|gli|le) \\w+$"
         },
         {
-          "pair": "(?:piacciono|piaci|piaccio)>piace",
-          "before": "(?:mi|ti|gli|le|ci|vi)"
+          "pair": "(?:piacciono|piaccio)>piace",
+          "before": "(?:mi|ti|gli|le|ci|vi)",
+          "after": "(?:(?:il|lo|la) \\w+$|l(?:{vowm}|{vowf})$|\\w{2,}(?:are|ere|ire)$)"
         },
         {
-          "pair": "io (?:mi )?piac\\w+>mi piac(?:e|ciono)"
+          "pair": "piaci>piace",
+          "before": "mi",
+          "after": "(?:il|lo) (?:{masc}|{mascun}|te)$|la (?:pizza|birra|carne|torta|musica|scuola)$"
+        },
+        {
+          "pair": "io (?:mi )?piac\\w+>mi piac(?:e|ciono)",
+          "after": "(?:il|lo|la|i|gli|le) \\w+$"
         }
       ]
     },
@@ -611,7 +843,16 @@
       "detect": [
         {
           "pair": "({adjo}h?)(?:o|a|i|e)>\\1(?:o|a|i|e)|(vecch)(?:io|ia|i|ie)>\\2(?:io|ia|i|ie)|(grand|gentil|verd)(?:o|a|i|e)>\\3(?:e|i)",
-          "before": "^(?!.*\\b{avere}(?: molt[oa])?$)(?!.*\\b(?:io|tu|sei|siamo|siete|mi)\\b).*\\b(?:il|lo|la|i|gli|le|un|uno|una|mio|mia|{num}|l\\w+|un\\w+)(?: .*)?"
+          "before": "^(?!(?:il|la) (?:sera|notte|mattina|domenica|settimana|giorno|pomeriggio|mattino|lunedi|martedi|mercoledi|giovedi|venerdi|sabato) )(?:(?:il|lo|la|i|gli|le) (?:(?:mio|mia|tuo|tua|suo|sua) )?\\w+|l(?:{vowm}|{vowf}))(?: non)? (?:e|sono)(?: molto)?"
+        },
+        {
+          "pair": "({look}h?)(?:o|a|i|e)>\\1(?:o|a|i|e)|(vecch)(?:io|ia|i|ie)>\\2(?:io|ia|i|ie)|(grand|gentil|verd)(?:o|a|i|e)>\\3(?:e|i)",
+          "before": "(?<!\\b(?:di|a|con|in|da|come|alle) )(?:{num}|un|una|uno|il|la|lo|i|gli|le) (?:{masc}|{mascun}|{fem}|{femun}|libri|ragazzi|gatti|cani|case|scarpe|ragazze|chiavi)"
+        },
+        {
+          "pair": "({look}|bell|buon|vecchi)o>\\1a",
+          "before": "una",
+          "after": "{fem}"
         }
       ]
     },
@@ -667,8 +908,12 @@
       ],
       "detect": [
         {
-          "pair": "(\\w+)[oe]>\\1i|(\\w+)a>\\2e|(\\w+)io>\\3i|(\\w+)a>\\4i",
-          "before": "(?:(?<!\\b(?:alle|dalle|le) )(?:{num}|\\d+)|(?:ho|hai|ha|abbiamo|avete|hanno|ci sono|vorrei) sei)"
+          "pair": "(?={noun}>)(?:(\\w+)[oe]>\\1i|(\\w+)a>\\2e|(\\w+)io>\\3i|(\\w+)a>\\4i)",
+          "before": "(?:(?<!\\b(?:alle|dalle|le|delle|e|ore|numero) )(?:{num}|[2-9]|\\d\\d+)|(?:ho|hai|ha|abbiamo|avete|hanno|ci sono|vorrei) sei)"
+        },
+        {
+          "pair": "libr[eao]>libri|chiav[oa]>chiavi|figlie?o?>figli|cas[oi]>case",
+          "before": "(?:(?<!\\b(?:alle|dalle|le|delle|e|ore|numero) )(?:{num}|[2-9]|\\d\\d+)|(?:ho|hai|ha|abbiamo|avete|hanno|ci sono|vorrei) sei)"
         }
       ]
     },
@@ -726,12 +971,17 @@
           "after": "(?:{moto})[oaie]"
         },
         {
-          "pair": "{essere}>{avere}",
+          "pair": "(?:siamo|siete)>{avere}",
           "after": "{fatto}"
         },
         {
+          "pair": "sono>(?:ho|abbiamo)",
+          "before": "(?:^|io)",
+          "after": "{fatto} (?:il|la|un|una|i|le|a|con)"
+        },
+        {
           "pair": "(\\w+)are>\\1at[oaie]|(\\w+)ire>\\2it[oaie]|leggere>letto|prendere>preso|bere>bevuto|vedere>visto|fare>fatto",
-          "before": "(?:{avere}|{essere})"
+          "before": "(?:{avere}|(?:sono|{name} e|lui e|lei e))"
         }
       ]
     }

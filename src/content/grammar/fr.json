@@ -33,8 +33,6 @@
       "voiture",
       "table",
       "chaise",
-      "porte",
-      "fete",
       "ville",
       "photo",
       "ecole",
@@ -54,6 +52,10 @@
       "semaine",
       "famille",
       "soeur"
+    ],
+    "femun": [
+      "porte",
+      "fete"
     ],
     "masc": [
       "pain",
@@ -80,7 +82,6 @@
       "restaurant",
       "train",
       "film",
-      "livre",
       "jour",
       "matin",
       "soir",
@@ -100,24 +101,8 @@
       "sac",
       "stylo",
       "jardin",
-      "marche",
       "travail",
       "probleme"
-    ],
-    "vowel": [
-      "ai",
-      "aime",
-      "aimes",
-      "habite",
-      "habites",
-      "appelle",
-      "arrive",
-      "attends",
-      "ecoute",
-      "etais",
-      "etudie",
-      "achete",
-      "adore"
     ],
     "stem": [
       "parl",
@@ -180,29 +165,8 @@
       "arrivee",
       "parti",
       "partie",
-      "rentre",
-      "rentree",
       "reste",
-      "restee",
-      "ne",
-      "nee",
-      "monte",
-      "sorti"
-    ],
-    "done": [
-      "mange",
-      "parle",
-      "fait",
-      "habite",
-      "travaille",
-      "achete",
-      "vu",
-      "lu",
-      "bu",
-      "pris",
-      "dormi",
-      "regarde",
-      "ecoute"
+      "restee"
     ]
   },
   "rules": [
@@ -239,8 +203,17 @@
           "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{fem}"
         },
         {
+          "pair": "un>une|mon>ma|ce>cette",
+          "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{femun}"
+        },
+        {
           "pair": "la>le|une>un|ma>mon|cette>ce|de la>du",
           "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{masc}"
+        },
+        {
+          "pair": "la>le|une>un",
+          "before": "(?:^|est|sur)",
+          "after": "livre (?!de\\b|sterling)\\w+"
         }
       ]
     },
@@ -313,7 +286,7 @@
       "detect": [
         {
           "pair": "(?:{etre}|etre)>{etre}|(?:{avoir}|avoir)>{avoir}|(?:{aller}|aller)>{aller}|(?:fais|fait|faisons|faites|font|faire)>(?:fais|fait|faisons|faites|font)",
-          "before": "(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
+          "before": "(?<!\\b(?:avec|pour|chez|sans|de|a|comme|sur) )(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
         },
         {
           "pair": "je (?:as|a|avons|avez|ont|avoir)>jai"
@@ -378,14 +351,14 @@
       ],
       "detect": [
         {
-          "pair": "({stem})(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent|er)",
-          "before": "(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
+          "pair": "({stem})(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent)",
+          "before": "(?<!\\b(?:avec|pour|chez|sans|de|a|comme|sur|peut|veut|peux|veux|doit|va) )(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
         },
         {
           "pair": "(j(?:habit|aim|arriv|ecout|etudi))(?:e|es|ons|ez|ent|er)>\\1e"
         },
         {
-          "pair": "(naim|nhabit)(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent|er)",
+          "pair": "(naim|nhabit)(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent)",
           "before": "(?:je|tu|il|elle|on|nous|vous|ils|elles)"
         }
       ]
@@ -414,11 +387,11 @@
       ],
       "detect": [
         {
-          "pair": "(\\w{3,}?)(?:e|es|ons|ez|ent)>\\1er|(?:fais|fait|faisons|font)>faire",
+          "pair": "({stem})(?:e|es|ons|ez|ent)>\\1er|mange>manger|(?:fais|fait|faisons|font)>faire",
           "before": "{aller}"
         },
         {
-          "pair": "a (\\w+er|faire)>\\1",
+          "pair": "a (?:({stem})er|faire)>(?:\\1er|faire)",
           "before": "{aller}"
         }
       ]
@@ -456,7 +429,16 @@
         },
         {
           "pair": "je suis>jai|{etre}>{avoir}",
-          "after": "{done}"
+          "after": "(?:parle|travaille|dormi)"
+        },
+        {
+          "pair": "je suis>jai",
+          "after": "(?:mange|achete|lu|bu)"
+        },
+        {
+          "pair": "es>as|sommes>avons|etes>avez",
+          "before": "(?:tu|nous|vous)",
+          "after": "(?:mange|achete|lu|bu)"
         }
       ]
     },
@@ -494,7 +476,7 @@
         },
         {
           "pair": "({adje})e>\\1|blanche>blanc|belle>beau|bonne>bon|nouvelle>nouveau|vieille>vieux",
-          "before": "^(?:le|un|mon|ce) \\w+ est(?: tres)?"
+          "before": "^(?:(?:le|un|ce) \\w+|mon {masc}) est(?: tres)?"
         }
       ]
     },
@@ -502,7 +484,7 @@
       "id": "fr:rule:numbers-et-un",
       "conceptId": "fr:concept:numbers-to-sixty",
       "title": "21, 31 … 61: with et",
-      "explain": "Vingt et un, trente et un, soixante et onze take et. Other numbers do not: vingt-deux, trente-quatre. Quatre-vingt-un has no et either.",
+      "explain": "21, 31, 41, 51, 61 and 71 take et: vingt et un, soixante et onze. Other numbers do not: vingt-deux, trente-quatre, quatre-vingt-un.",
       "examples": [
         {
           "wrong": "vingt-un",
