@@ -20,7 +20,7 @@ ingest() {
 
 python3 -I "$G/pt-lex.py" .
 # Full replacement, so a record the generators dropped does not linger. The draft pack is rebuilt from the units.
-rm -f "$STAGED"/content/pt/{assessment,pedagogy,reception,speech,writing,interaction}/* "$STAGED/content/courses/pt-vi.json" content/pt/_drafts/pack.json
+rm -f "$STAGED"/content/pt/{assessment,pedagogy,reception,speech,writing,interaction,stories}/* "$STAGED/content/courses/pt-vi.json" content/pt/_drafts/pack.json
 python3 -I "$G/pt-objectives.py" .
 python3 -I "$G/pt-units.py" .
 # Concept cards and paradigm tables; also writes the staged source registry (original-portuguese-course).
@@ -44,5 +44,8 @@ bun scripts/course-draft.ts syllabus --target pt
 python3 -I "$G/pt-lex.py" . split
 # Every A1 lexeme taught and met at least twice, or the pipeline stops.
 python3 -I "$G/pt-lessons-check.py" .
+# The stories, graded by the syllabus, and the voices of the audio.
+python3 -I "$G/pt-stories.py" .
+bun scripts/stories.ts check --lang pt --staged > /dev/null || { bun scripts/stories.ts check --lang pt --staged | grep ERROR >&2; exit 1; }
 # No broken sentence among the accepted answers that nobody has read.
 python3 -I "$G/pt-nonsense.py" .

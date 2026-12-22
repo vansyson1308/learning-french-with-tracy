@@ -17,6 +17,7 @@
   },
   "functionWords": [
     "ah",
+    "ai",
     "aos",
     "conosco",
     "consigo",
@@ -66,6 +67,7 @@
     "nestes",
     "nisso",
     "nisto",
+    "novecentos",
     "numas",
     "nuns",
     "oh",
@@ -85,7 +87,12 @@
   ],
   "tokenMap": {
     "meses": "pt:w:mes",
-    "ponto": "pt:w:ponto-de-onibus"
+    "ponto": "pt:w:ponto-de-onibus",
+    "ajuda": "pt:w:ajudar",
+    "compra": "pt:w:comprar",
+    "convidados": "pt:w:convidado",
+    "foi": "pt:w:ser",
+    "vira": "pt:w:virar"
   },
   "stories": [
     {
@@ -299,10 +306,10 @@
         },
         {
           "speaker": "N",
-          "text": "Téo come um pão, dois pães, três pães!",
+          "text": "Téo bebe leite e come um pão, dois pães, três pães!",
           "translation": {
-            "vi": "Téo ăn một cái, hai cái, ba cái bánh mì!",
-            "en": "Téo eats one roll, two rolls, three rolls!"
+            "vi": "Téo uống sữa và ăn một cái, hai cái, ba cái bánh mì!",
+            "en": "Téo drinks milk and eats one roll, two rolls, three rolls!"
           }
         },
         {
@@ -315,10 +322,10 @@
         },
         {
           "speaker": "A",
-          "text": "Não, obrigado. Eu como pão com queijo e bebo leite.",
+          "text": "Não, obrigado. Para mim, pão com queijo e leite.",
           "translation": {
-            "vi": "Dạ thôi ạ. Con ăn bánh mì với phô mai và uống sữa.",
-            "en": "No, thank you. I eat bread with cheese and drink milk."
+            "vi": "Dạ thôi ạ. Cho con bánh mì với phô mai và sữa.",
+            "en": "No, thank you. For me, bread with cheese and milk."
           }
         },
         {
@@ -1040,7 +1047,7 @@
         },
         {
           "speaker": "N",
-          "text": "Ele come tudo. E ela come a fruta dos dois!",
+          "text": "Ele come tudo, tudo! E ela come a fruta dos dois!",
           "translation": {
             "vi": "Anh ấy ăn hết. Còn cô ấy ăn trái cây của cả hai!",
             "en": "He eats everything. And she eats the fruit of both!"
@@ -1959,10 +1966,10 @@
         },
         {
           "speaker": "N",
-          "text": "Nesse momento o trem para. Eles esperam uma hora sem saber a razão!",
+          "text": "Mas na outra estação eles esperam uma hora sem saber a razão!",
           "translation": {
-            "vi": "Đúng lúc đó đoàn tàu dừng lại. Họ chờ một tiếng mà không biết vì sao!",
-            "en": "At that moment the train stops. They wait an hour and do not know why!"
+            "vi": "Nhưng đến ga sau, họ chờ một tiếng mà không biết vì sao!",
+            "en": "But at the next station they wait an hour and do not know why!"
           }
         },
         {
@@ -4706,7 +4713,10 @@
       "sourceRef": "original-project",
       "tokenMap": {
         "tuấn": "name",
-        "tuan": "name"
+        "tuan": "name",
+        "pergunta": "pt:w:perguntar",
+        "segundas": "pt:w:segunda-feira",
+        "feiras": "pt:w:segunda-feira"
       }
     },
     {
@@ -4918,7 +4928,8 @@
         "hoa": "name",
         "sílvia": "name",
         "tết": "name",
-        "phở": "function"
+        "phở": "function",
+        "entre": "pt:w:entrar"
       }
     },
     {
@@ -5136,7 +5147,8 @@
       "tokenMap": {
         "rafa": "name",
         "bento": "name",
-        "lua": "name"
+        "lua": "name",
+        "nada": "pt:w:nadar"
       }
     },
     {
@@ -6001,7 +6013,8 @@
       "sourceRef": "original-project",
       "tokenMap": {
         "yến": "name",
-        "otávio": "name"
+        "otávio": "name",
+        "conta": "pt:w:contar"
       }
     },
     {
@@ -6669,7 +6682,8 @@
       "sourceRef": "original-project",
       "tokenMap": {
         "débora": "name",
-        "zeca": "name"
+        "zeca": "name",
+        "máquina": "pt:w:maquina-de-lavar"
       }
     },
     {
@@ -6816,10 +6830,10 @@
         },
         {
           "speaker": "N",
-          "text": "Quando o avião subiu, a voz de Isabel falou: \"Boa tarde a todos. Hoje ninguém ficou para trás!\"",
+          "text": "Quando o avião subiu, a voz de Isabel falou: \"Boa tarde a todos. Hoje ninguém perdeu o voo!\"",
           "translation": {
-            "vi": "Khi máy bay cất cánh, giọng Isabel vang lên: \"Xin chào quý khách. Hôm nay không ai bị bỏ lại!\"",
-            "en": "When the plane went up, Isabel's voice said: \"Good afternoon, everybody. Today nobody was left behind!\""
+            "vi": "Khi máy bay cất cánh, giọng Isabel vang lên: \"Xin chào quý khách. Hôm nay không ai lỡ chuyến cả!\"",
+            "en": "When the plane went up, Isabel's voice said: \"Good afternoon, everybody. Today nobody missed the flight!\""
           }
         }
       ],
@@ -7105,7 +7119,1672 @@
       "sourceRef": "original-project",
       "tokenMap": {
         "alice": "name",
-        "renato": "name"
+        "renato": "name",
+        "confortáveis": "pt:w:confortavel",
+        "foi": "pt:w:ser"
+      }
+    },
+    {
+      "id": "pt.story.a_primeira_aula",
+      "band": "A2-1",
+      "title": "A primeira aula de carro",
+      "blurb": {
+        "vi": "Bà Lourdes sáu mươi lăm tuổi và muốn học lái xe.",
+        "en": "Lourdes is sixty-five and wants to learn to drive."
+      },
+      "newLexemes": [
+        "pt:w:dirigir",
+        "pt:w:estacionar",
+        "pt:w:cinto",
+        "pt:w:acidente"
+      ],
+      "sentences": [
+        {
+          "speaker": "N",
+          "text": "Dona Lourdes tem sessenta e cinco anos e nunca dirigiu um carro.",
+          "translation": {
+            "vi": "Bà Lourdes sáu mươi lăm tuổi và chưa từng lái xe.",
+            "en": "Lourdes is sixty-five and has never driven a car."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "O marido dela sempre dirigia. Mas ele morreu no ano passado, e o carro ficou na garagem.",
+          "translation": {
+            "vi": "Trước đây luôn là chồng bà lái. Nhưng ông mất năm ngoái, và chiếc xe nằm trong nhà để xe.",
+            "en": "Her husband always drove. But he died last year, and the car stayed in the garage."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Um dia ela decidiu aprender. Fábio, o professor, chegou às nove.",
+          "translation": {
+            "vi": "Một hôm bà quyết định đi học. Fábio, thầy dạy lái, đến lúc chín giờ.",
+            "en": "One day she decided to learn. Fábio, the teacher, came at nine."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Bom dia, dona Lourdes! Primeiro, o cinto.",
+          "translation": {
+            "vi": "Chào bác Lourdes! Trước tiên là dây an toàn ạ.",
+            "en": "Good morning, Lourdes! First, the seat belt."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "E depois, a música! O meu marido sempre escutava música.",
+          "translation": {
+            "vi": "Rồi đến nhạc! Chồng tôi lúc nào cũng nghe nhạc.",
+            "en": "And then the music! My husband always listened to music."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Hoje sem música, por favor. Olhe o espelho, e agora vá bem devagar.",
+          "translation": {
+            "vi": "Hôm nay không mở nhạc bác nhé. Bác nhìn gương, rồi đi thật chậm.",
+            "en": "No music today, please. Look in the mirror, and now go very slowly."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "O carro andou um pouco e parou. Andou mais um pouco e parou outra vez.",
+          "translation": {
+            "vi": "Xe đi một đoạn rồi dừng. Đi thêm một đoạn lại dừng.",
+            "en": "The car went a little and stopped. It went a little more and stopped again."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Atrás deles esperavam um ônibus, dois táxis e uma bicicleta.",
+          "translation": {
+            "vi": "Phía sau họ, một chiếc xe buýt, hai chiếc taxi và một chiếc xe đạp đang chờ.",
+            "en": "Behind them a bus, two taxis and a bicycle were waiting."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Eles podem esperar. Eu esperei sessenta e cinco anos!",
+          "translation": {
+            "vi": "Họ chờ được mà. Tôi đã chờ sáu mươi lăm năm rồi đấy!",
+            "en": "They can wait. I waited sixty-five years!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Depois de uma hora, ela já virava à direita e à esquerda sem medo.",
+          "translation": {
+            "vi": "Sau một tiếng, bà đã rẽ phải, rẽ trái không còn sợ.",
+            "en": "After an hour she was turning right and left without fear."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Muito bem! Agora a senhora vai estacionar entre aqueles dois carros. É o mais difícil.",
+          "translation": {
+            "vi": "Giỏi lắm! Giờ bác đỗ xe vào giữa hai chiếc kia nhé. Đây là phần khó nhất.",
+            "en": "Very good! Now you are going to park between those two cars. It is the hardest part."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Dona Lourdes olhou o espelho, virou uma vez, e o carro entrou na vaga. Sem acidente!",
+          "translation": {
+            "vi": "Bà Lourdes nhìn gương, xoay tay lái một lần, và xe vào đúng chỗ. Không va chạm gì!",
+            "en": "Lourdes looked in the mirror, turned once, and the car went into the space. No accident!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Como a senhora fez isso? Os meus alunos precisam de um mês!",
+          "translation": {
+            "vi": "Sao bác làm được thế? Học viên của cháu phải mất cả tháng!",
+            "en": "How did you do that? My students need a month!"
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Durante quarenta anos o meu marido estacionou, e eu, ao lado, dizia como!",
+          "translation": {
+            "vi": "Suốt bốn mươi năm chồng tôi đỗ xe, còn tôi ngồi bên cạnh chỉ cho ông ấy!",
+            "en": "For forty years my husband parked, and I, next to him, told him how!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Fábio riu e ligou a música.",
+          "translation": {
+            "vi": "Fábio bật cười và mở nhạc lên.",
+            "en": "Fábio laughed and turned on the music."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Vì sao trước đây bà Lourdes không lái xe?",
+            "en": "Why did Lourdes not drive before?"
+          },
+          "options": [
+            {
+              "vi": "Bà không có xe",
+              "en": "She had no car"
+            },
+            {
+              "vi": "Chồng bà luôn lái",
+              "en": "Her husband always drove"
+            },
+            {
+              "vi": "Bà bị tai nạn",
+              "en": "She had an accident"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Fábio không cho làm gì trong buổi học?",
+            "en": "What does Fábio not allow in the lesson?"
+          },
+          "options": [
+            {
+              "vi": "Nhìn gương",
+              "en": "Looking in the mirror"
+            },
+            {
+              "vi": "Đi chậm",
+              "en": "Going slowly"
+            },
+            {
+              "vi": "Mở nhạc",
+              "en": "Music"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "infer",
+          "prompt": {
+            "vi": "Vì sao bà đỗ xe giỏi?",
+            "en": "Why does she park so well?"
+          },
+          "options": [
+            {
+              "vi": "Bà đã chỉ cho chồng nhiều năm",
+              "en": "She told her husband how for years"
+            },
+            {
+              "vi": "Bà học ở trường khác",
+              "en": "She learned at another school"
+            },
+            {
+              "vi": "Chỗ đỗ rất rộng",
+              "en": "The space was very big"
+            }
+          ],
+          "answer": 0
+        }
+      ],
+      "sourceRef": "original-project",
+      "tokenMap": {
+        "lourdes": "name",
+        "fábio": "name"
+      }
+    },
+    {
+      "id": "pt.story.a_entrevista",
+      "band": "A2-1",
+      "title": "A entrevista",
+      "blurb": {
+        "vi": "Quang đi phỏng vấn xin việc và gặp một người lạ trong thang máy.",
+        "en": "Quang has a job interview and meets a stranger in the lift."
+      },
+      "newLexemes": [
+        "pt:w:entrevista",
+        "pt:w:vaga",
+        "pt:w:experiencia",
+        "pt:w:salario"
+      ],
+      "sentences": [
+        {
+          "speaker": "N",
+          "text": "Quang tinha uma entrevista às dez, numa empresa do centro. A vaga era de vendedor.",
+          "translation": {
+            "vi": "Quang có buổi phỏng vấn lúc mười giờ ở một công ty trong trung tâm. Vị trí tuyển là nhân viên bán hàng.",
+            "en": "Quang had an interview at ten, at a company in the centre. The job was for a salesman."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Ele vestiu a melhor camisa dele e saiu cedo.",
+          "translation": {
+            "vi": "Anh mặc chiếc sơ mi đẹp nhất và ra khỏi nhà sớm.",
+            "en": "He put on his best shirt and left early."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "No elevador entrou um senhor com muitas caixas.",
+          "translation": {
+            "vi": "Trong thang máy, một ông ôm rất nhiều hộp bước vào.",
+            "en": "In the lift a man came in with a lot of boxes."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "De repente o elevador parou no meio do caminho.",
+          "translation": {
+            "vi": "Bỗng nhiên thang máy dừng lại giữa chừng.",
+            "en": "Suddenly the lift stopped halfway."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Ah, não! De novo!",
+          "translation": {
+            "vi": "Ôi không! Lại thế nữa!",
+            "en": "Oh no! Not again!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "O senhor estava nervoso, e o rosto dele ficou branco.",
+          "translation": {
+            "vi": "Ông ấy hoảng hốt, mặt trắng bệch.",
+            "en": "The man was nervous, and his face went white."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Quang ligou para a recepção e deu uma garrafa de água para o senhor.",
+          "translation": {
+            "vi": "Quang gọi cho lễ tân rồi đưa cho ông chai nước.",
+            "en": "Quang called the reception and gave the man a bottle of water."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Eles sentaram no chão e conversaram. Quang contou uma história engraçada do primeiro emprego dele.",
+          "translation": {
+            "vi": "Họ ngồi xuống sàn và trò chuyện. Quang kể một chuyện buồn cười về công việc đầu tiên của mình.",
+            "en": "They sat on the floor and talked. Quang told a funny story about his first job."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "O senhor riu tanto que esqueceu o medo.",
+          "translation": {
+            "vi": "Ông cười nhiều đến mức quên cả sợ.",
+            "en": "The man laughed so much that he forgot his fear."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Vinte minutos depois a porta abriu. Eram dez e quinze.",
+          "translation": {
+            "vi": "Hai mươi phút sau cửa mở. Đã mười giờ mười lăm.",
+            "en": "Twenty minutes later the door opened. It was a quarter past ten."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Quang correu, mas a sala estava vazia. \"Infelizmente perdi a vaga\", ele pensou.",
+          "translation": {
+            "vi": "Quang chạy đến, nhưng căn phòng trống không. \"Tiếc quá, mình mất cơ hội rồi\", anh nghĩ.",
+            "en": "Quang ran, but the room was empty. \"Unfortunately I lost the job\", he thought."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Desculpe, eu também cheguei atrasado!",
+          "translation": {
+            "vi": "Xin lỗi, tôi cũng đến muộn!",
+            "en": "Sorry, I am late too!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Era o senhor do elevador. Ele sentou atrás da mesa: o chefe era ele!",
+          "translation": {
+            "vi": "Là ông trong thang máy. Ông ngồi xuống sau bàn: chính ông là sếp!",
+            "en": "It was the man from the lift. He sat down behind the desk: he was the boss!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Você tem experiência com pessoas difíceis?",
+          "translation": {
+            "vi": "Cậu có kinh nghiệm với những người khó tính không?",
+            "en": "Do you have experience with difficult people?"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Quang não sabia o que responder, e o senhor sorriu.",
+          "translation": {
+            "vi": "Quang không biết trả lời sao, còn ông thì mỉm cười.",
+            "en": "Quang did not know what to answer, and the man smiled."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Tem, sim. Eu vi! Agora vamos falar do salário.",
+          "translation": {
+            "vi": "Có chứ. Tôi thấy rồi! Giờ ta nói chuyện lương nhé.",
+            "en": "You do. I saw it! Now let us talk about the salary."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Quang làm gì cho ông trong thang máy?",
+            "en": "What does Quang do for the man in the lift?"
+          },
+          "options": [
+            {
+              "vi": "Cầm hộp cho ông",
+              "en": "Holds his boxes"
+            },
+            {
+              "vi": "Đi gọi bác sĩ",
+              "en": "Goes for a doctor"
+            },
+            {
+              "vi": "Đưa nước và kể chuyện",
+              "en": "Gives him water and tells a story"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Khi cửa mở là mấy giờ?",
+            "en": "What time is it when the door opens?"
+          },
+          "options": [
+            {
+              "vi": "10 giờ 15",
+              "en": "10:15"
+            },
+            {
+              "vi": "10 giờ",
+              "en": "10:00"
+            },
+            {
+              "vi": "9 giờ 40",
+              "en": "9:40"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "infer",
+          "prompt": {
+            "vi": "Kết quả buổi phỏng vấn thế nào?",
+            "en": "How does the interview end?"
+          },
+          "options": [
+            {
+              "vi": "Quang đến muộn nên trượt",
+              "en": "Quang fails because he is late"
+            },
+            {
+              "vi": "Quang sẽ được nhận",
+              "en": "Quang will get the job"
+            },
+            {
+              "vi": "Phải hẹn hôm khác",
+              "en": "It is moved to another day"
+            }
+          ],
+          "answer": 1
+        }
+      ],
+      "sourceRef": "original-project",
+      "tokenMap": {
+        "quang": "name",
+        "difíceis": "pt:w:dificil"
+      }
+    },
+    {
+      "id": "pt.story.a_academia",
+      "band": "A2-1",
+      "title": "Um mês de academia",
+      "blurb": {
+        "vi": "Caio trả tiền phòng tập cả năm. Nhưng cầu thang ở nhà thì miễn phí.",
+        "en": "Caio pays for a year at the gym. But the stairs at home are free."
+      },
+      "newLexemes": [
+        "pt:w:academia",
+        "pt:w:economizar",
+        "pt:w:ombro"
+      ],
+      "sentences": [
+        {
+          "speaker": "N",
+          "text": "Em janeiro Caio decidiu mudar de vida. Ele pagou a academia por um ano.",
+          "translation": {
+            "vi": "Tháng Giêng, Caio quyết định thay đổi cuộc sống. Anh đóng tiền phòng tập cho cả năm.",
+            "en": "In January Caio decided to change his life. He paid the gym for a year."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Na promoção custava só novecentos reais.",
+          "translation": {
+            "vi": "Giá khuyến mãi chỉ có chín trăm real.",
+            "en": "On special offer it cost only nine hundred reais."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "No primeiro dia ele correu, nadou na piscina e levantou coisas pesadas.",
+          "translation": {
+            "vi": "Ngày đầu tiên anh chạy, bơi trong bể và nâng vật nặng.",
+            "en": "On the first day he ran, swam in the pool and lifted heavy things."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "No segundo dia ele não conseguiu sair da cama.",
+          "translation": {
+            "vi": "Ngày thứ hai anh không dậy nổi khỏi giường.",
+            "en": "On the second day he could not get out of bed."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Ai, o meu ombro! Ai, o meu joelho!",
+          "translation": {
+            "vi": "Ôi, cái vai của tôi! Ôi, đầu gối của tôi!",
+            "en": "Ouch, my shoulder! Ouch, my knee!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Depois veio a chuva, depois o trabalho, depois o carnaval. Em março, a academia não via Caio há semanas.",
+          "translation": {
+            "vi": "Rồi trời mưa, rồi công việc, rồi carnaval. Đến tháng Ba, đã nhiều tuần phòng tập không thấy Caio đâu.",
+            "en": "Then came the rain, then work, then carnival. In March the gym had not seen Caio for weeks."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Uma tarde o elevador do prédio quebrou. Caio mora no alto, e a vizinha dona Regina também.",
+          "translation": {
+            "vi": "Một buổi chiều, thang máy của tòa nhà hỏng. Caio sống ở tầng cao, bà hàng xóm Regina cũng vậy.",
+            "en": "One afternoon the lift in the building broke down. Caio lives high up, and so does his neighbour Regina."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Ela estava embaixo, com quatro sacolas do mercado.",
+          "translation": {
+            "vi": "Bà đang đứng ở dưới, với bốn túi đồ đi chợ.",
+            "en": "She was downstairs, with four bags from the market."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Ah, Caio, e agora? Eu tenho setenta e dois anos!",
+          "translation": {
+            "vi": "Ôi, Caio ơi, giờ làm sao đây? Bà bảy mươi hai tuổi rồi!",
+            "en": "Oh, Caio, what now? I am seventy-two!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Eu carrego as sacolas, dona Regina.",
+          "translation": {
+            "vi": "Để cháu xách túi cho bà, bà Regina.",
+            "en": "I will carry the bags, Regina."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Eles subiram devagar e conversaram muito. O elevador ficou quebrado por um mês.",
+          "translation": {
+            "vi": "Họ đi lên chậm rãi và trò chuyện rất nhiều. Thang máy hỏng suốt một tháng.",
+            "en": "They went up slowly and talked a lot. The lift stayed broken for a month."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Todos os dias Caio subia com as sacolas dela, e todos os dias tinha bolo na casa dela.",
+          "translation": {
+            "vi": "Ngày nào Caio cũng xách túi của bà lên, và ngày nào ở nhà bà cũng có bánh.",
+            "en": "Every day Caio went up with her bags, and every day there was cake at her home."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Caio, você está mais forte! Você vai à academia?",
+          "translation": {
+            "vi": "Caio, trông cháu khỏe hơn đấy! Cháu đi tập gym à?",
+            "en": "Caio, you are stronger! Do you go to the gym?"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Vou, dona Regina. À academia da nossa escada!",
+          "translation": {
+            "vi": "Vâng, bà Regina. Phòng tập ở cầu thang nhà mình!",
+            "en": "I do, Regina. To the gym on our stairs!"
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Então da próxima vez economize o dinheiro e coma mais bolo!",
+          "translation": {
+            "vi": "Vậy lần sau để dành tiền đi, và ăn thêm bánh!",
+            "en": "Then next time save the money and eat more cake!"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Caio đóng tiền phòng tập bao lâu?",
+            "en": "How long does Caio pay for?"
+          },
+          "options": [
+            {
+              "vi": "Một năm",
+              "en": "A year"
+            },
+            {
+              "vi": "Một tháng",
+              "en": "A month"
+            },
+            {
+              "vi": "Một tuần",
+              "en": "A week"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Thang máy hỏng trong bao lâu?",
+            "en": "How long is the lift broken?"
+          },
+          "options": [
+            {
+              "vi": "Một ngày",
+              "en": "A day"
+            },
+            {
+              "vi": "Một tháng",
+              "en": "A month"
+            },
+            {
+              "vi": "Một năm",
+              "en": "A year"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "infer",
+          "prompt": {
+            "vi": "Điều gì làm Caio khỏe hơn?",
+            "en": "What makes Caio stronger?"
+          },
+          "options": [
+            {
+              "vi": "Bơi ở bể bơi",
+              "en": "Swimming in the pool"
+            },
+            {
+              "vi": "Chạy bộ mỗi sáng",
+              "en": "Running every morning"
+            },
+            {
+              "vi": "Leo cầu thang giúp bà hàng xóm",
+              "en": "Climbing the stairs for his neighbour"
+            }
+          ],
+          "answer": 2
+        }
+      ],
+      "sourceRef": "original-project",
+      "tokenMap": {
+        "caio": "name",
+        "regina": "name",
+        "economize": "pt:w:economizar"
+      }
+    },
+    {
+      "id": "pt.story.o_camarao",
+      "band": "A2-1",
+      "title": "O camarão",
+      "blurb": {
+        "vi": "Ngày nghỉ, Thảo mời bạn ăn tôm. Rồi mặt bạn cô bỗng đỏ lên.",
+        "en": "On her day off Thảo cooks prawns for a friend. Then his face goes red."
+      },
+      "newLexemes": [
+        "pt:w:camarao",
+        "pt:w:alergia",
+        "pt:w:folga",
+        "pt:w:comprimido"
+      ],
+      "sentences": [
+        {
+          "speaker": "N",
+          "text": "Na folga dela, Thảo convidou Edu, um colega do trabalho, para almoçar.",
+          "translation": {
+            "vi": "Vào ngày nghỉ, Thảo mời Edu, đồng nghiệp ở chỗ làm, đến ăn trưa.",
+            "en": "On her day off Thảo invited Edu, a colleague from work, to lunch."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Ela preparou uma receita da mãe: camarão com alho, limão e muita pimenta.",
+          "translation": {
+            "vi": "Cô nấu món của mẹ: tôm với tỏi, chanh và thật nhiều ớt.",
+            "en": "She made her mother's recipe: prawns with garlic, lime and a lot of chilli."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Que lindo prato! O que é?",
+          "translation": {
+            "vi": "Đĩa thức ăn đẹp quá! Món gì thế?",
+            "en": "What a lovely dish! What is it?"
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Experimente! É um segredo da minha família.",
+          "translation": {
+            "vi": "Bạn nếm đi! Bí quyết nhà mình đấy.",
+            "en": "Try it! It is a secret of my family."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Edu comeu um pouco e parou. O rosto dele ficou vermelho, e os olhos também.",
+          "translation": {
+            "vi": "Edu ăn một chút rồi dừng lại. Mặt anh đỏ lên, mắt cũng đỏ.",
+            "en": "Edu ate a little and stopped. His face went red, and his eyes too."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Edu! O que você está sentindo? É a pimenta?",
+          "translation": {
+            "vi": "Edu! Bạn thấy thế nào? Cay quá à?",
+            "en": "Edu! How do you feel? Is it the chilli?"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Tem… tem camarão aqui? Eu tenho alergia a camarão!",
+          "translation": {
+            "vi": "Có… có tôm trong này à? Mình dị ứng tôm!",
+            "en": "Is there… is there prawn in this? I am allergic to prawns!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Thảo não perdeu tempo. Ela ligou para a emergência e explicou tudo.",
+          "translation": {
+            "vi": "Thảo không chần chừ. Cô gọi cấp cứu và giải thích mọi chuyện.",
+            "en": "Thảo did not lose any time. She called the emergency number and explained everything."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "A ambulância chegou rapidamente. Um médico deu um comprimido e muita água para Edu.",
+          "translation": {
+            "vi": "Xe cứu thương đến rất nhanh. Bác sĩ cho Edu một viên thuốc và nhiều nước.",
+            "en": "The ambulance came quickly. A doctor gave Edu a tablet and a lot of water."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Uma hora depois ele já estava melhor.",
+          "translation": {
+            "vi": "Một tiếng sau anh đã đỡ hơn.",
+            "en": "An hour later he was better."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Desculpe, Edu! Eu não perguntei antes. Que vergonha!",
+          "translation": {
+            "vi": "Xin lỗi Edu! Mình không hỏi trước. Ngại quá!",
+            "en": "Sorry, Edu! I did not ask before. I am so ashamed!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "O erro foi meu. Eu não avisei. Mas agora eu estou com fome!",
+          "translation": {
+            "vi": "Lỗi của mình mà. Mình không báo trước. Nhưng giờ mình đói rồi!",
+            "en": "It was my mistake. I did not tell you. But now I am hungry!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Thảo abriu a geladeira. Tinha só arroz, dois ovos e uma cebola.",
+          "translation": {
+            "vi": "Thảo mở tủ lạnh. Chỉ có cơm, hai quả trứng và một củ hành.",
+            "en": "Thảo opened the fridge. There were only rice, two eggs and an onion."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Dez minutos depois, Edu comia arroz com ovo e sorria.",
+          "translation": {
+            "vi": "Mười phút sau, Edu vừa ăn cơm với trứng vừa mỉm cười.",
+            "en": "Ten minutes later Edu was eating rice with egg and smiling."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Este, sim, é o melhor prato da sua família!",
+          "translation": {
+            "vi": "Đây mới là món ngon nhất của nhà bạn!",
+            "en": "Now this is the best dish of your family!"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Thảo nấu món gì đầu tiên?",
+            "en": "What does Thảo cook first?"
+          },
+          "options": [
+            {
+              "vi": "Cá",
+              "en": "Fish"
+            },
+            {
+              "vi": "Tôm",
+              "en": "Prawns"
+            },
+            {
+              "vi": "Gà",
+              "en": "Chicken"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Thảo làm gì khi mặt Edu đỏ lên?",
+            "en": "What does Thảo do when Edu's face goes red?"
+          },
+          "options": [
+            {
+              "vi": "Mở cửa sổ",
+              "en": "Opens the window"
+            },
+            {
+              "vi": "Đưa thêm ớt",
+              "en": "Gives him more chilli"
+            },
+            {
+              "vi": "Gọi cấp cứu",
+              "en": "Calls an ambulance"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "infer",
+          "prompt": {
+            "vi": "Vì sao mặt Edu đỏ lên?",
+            "en": "Why did Edu's face go red?"
+          },
+          "options": [
+            {
+              "vi": "Vì bị dị ứng",
+              "en": "Because of his allergy"
+            },
+            {
+              "vi": "Vì món ăn cay",
+              "en": "Because the food was hot"
+            },
+            {
+              "vi": "Vì anh xấu hổ",
+              "en": "Because he was ashamed"
+            }
+          ],
+          "answer": 0
+        }
+      ],
+      "sourceRef": "original-project",
+      "tokenMap": {
+        "thảo": "name",
+        "edu": "name"
+      }
+    },
+    {
+      "id": "pt.story.a_fila_errada",
+      "band": "A2-1",
+      "title": "A fila errada",
+      "blurb": {
+        "vi": "Kiên xếp hàng một tiếng để mua vé ca nhạc. Nhưng hàng này để làm gì?",
+        "en": "Kiên queues for an hour for a concert ticket. But what is this queue for?"
+      },
+      "newLexemes": [
+        "pt:w:ingresso",
+        "pt:w:promocao",
+        "pt:w:travesseiro"
+      ],
+      "sentences": [
+        {
+          "speaker": "N",
+          "text": "Kiên adora um cantor brasileiro, e o cantor vinha à cidade no sábado.",
+          "translation": {
+            "vi": "Kiên mê một ca sĩ Brazil, và thứ Bảy này ca sĩ đó đến thành phố.",
+            "en": "Kiên loves a Brazilian singer, and the singer was coming to the city on Saturday."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Na quinta-feira ele foi ao teatro para comprar o ingresso. A fila ia até a esquina!",
+          "translation": {
+            "vi": "Hôm thứ Năm anh đến nhà hát mua vé. Hàng người dài đến tận góc phố!",
+            "en": "On Thursday he went to the theatre to buy the ticket. The queue went as far as the corner!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Ele ficou no fim da fila, atrás de uma senhora com uma cadeira pequena.",
+          "translation": {
+            "vi": "Anh đứng cuối hàng, sau một bà mang theo chiếc ghế nhỏ.",
+            "en": "He stood at the end of the queue, behind a lady with a small chair."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Você também veio cedo! Eu espero este dia há um ano.",
+          "translation": {
+            "vi": "Cháu cũng đến sớm nhỉ! Bác chờ ngày này cả năm rồi.",
+            "en": "You came early too! I have waited a year for this day."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Eu também, senhora! Eu conheço todas as músicas dele.",
+          "translation": {
+            "vi": "Cháu cũng thế ạ! Cháu thuộc hết các bài hát của anh ấy.",
+            "en": "Me too, madam! I know all his songs."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "A senhora não entendeu, mas deu um biscoito para ele.",
+          "translation": {
+            "vi": "Bà không hiểu, nhưng cho anh một cái bánh quy.",
+            "en": "The lady did not understand, but gave him a biscuit."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Kiên cantou uma música para ela. Outras pessoas da fila cantaram também.",
+          "translation": {
+            "vi": "Kiên hát cho bà nghe một bài. Những người khác trong hàng cũng hát theo.",
+            "en": "Kiên sang a song for her. Other people in the queue sang too."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Uma hora depois eles finalmente chegaram à porta.",
+          "translation": {
+            "vi": "Một tiếng sau, cuối cùng họ cũng đến cửa.",
+            "en": "An hour later they finally reached the door."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Um travesseiro e dois cobertores, por favor!",
+          "translation": {
+            "vi": "Cho tôi một cái gối và hai cái chăn!",
+            "en": "A pillow and two blankets, please!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Travesseiro? Mas… e o ingresso do cantor?",
+          "translation": {
+            "vi": "Gối ạ? Nhưng… còn vé ca nhạc thì sao?",
+            "en": "A pillow? But… what about the singer's ticket?"
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Que ingresso? Esta é a fila da promoção da loja! O teatro é ao lado, e lá não tem fila.",
+          "translation": {
+            "vi": "Vé nào? Đây là hàng chờ khuyến mãi của cửa hàng mà! Nhà hát ở bên cạnh, bên đó có ai xếp hàng đâu.",
+            "en": "What ticket? This is the queue for the shop's special offer! The theatre is next door, and there is no queue there."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Kiên ficou vermelho, e todos riram.",
+          "translation": {
+            "vi": "Kiên đỏ mặt, và mọi người cùng cười.",
+            "en": "Kiên went red, and everybody laughed."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "No sábado ele escutou o cantor com um cobertor novo nas costas. A noite estava gelada!",
+          "translation": {
+            "vi": "Thứ Bảy, anh nghe ca sĩ hát với chiếc chăn mới khoác trên lưng. Đêm đó lạnh buốt!",
+            "en": "On Saturday he listened to the singer with a new blanket on his back. The night was freezing!"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Bà đứng trước Kiên mang theo gì?",
+            "en": "What does the lady in front of Kiên have with her?"
+          },
+          "options": [
+            {
+              "vi": "Một cây đàn ghi-ta",
+              "en": "A guitar"
+            },
+            {
+              "vi": "Một con chó",
+              "en": "A dog"
+            },
+            {
+              "vi": "Một chiếc ghế",
+              "en": "A chair"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Hàng người đó chờ gì?",
+            "en": "What is the queue for?"
+          },
+          "options": [
+            {
+              "vi": "Khuyến mãi của cửa hàng",
+              "en": "The shop's special offer"
+            },
+            {
+              "vi": "Vé ca nhạc",
+              "en": "Concert tickets"
+            },
+            {
+              "vi": "Xe buýt",
+              "en": "The bus"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "infer",
+          "prompt": {
+            "vi": "Kiên mua gì ở cửa hàng?",
+            "en": "What did Kiên buy at the shop?"
+          },
+          "options": [
+            {
+              "vi": "Một cái gối",
+              "en": "A pillow"
+            },
+            {
+              "vi": "Một cái chăn",
+              "en": "A blanket"
+            },
+            {
+              "vi": "Không mua gì",
+              "en": "Nothing"
+            }
+          ],
+          "answer": 1
+        }
+      ],
+      "sourceRef": "original-project",
+      "tokenMap": {
+        "kiên": "name",
+        "zélia": "name",
+        "foi": "pt:w:ir"
+      }
+    },
+    {
+      "id": "pt.story.dez_reais",
+      "band": "A2-1",
+      "title": "Dez reais",
+      "blurb": {
+        "vi": "Hai người bạn học gặp lại nhau sau ba mươi năm, và một người vẫn nhớ món nợ.",
+        "en": "Two school friends meet after thirty years, and one still remembers a debt."
+      },
+      "newLexemes": [
+        "pt:w:divida",
+        "pt:w:emprestar",
+        "pt:w:rico",
+        "pt:w:pobre"
+      ],
+      "sentences": [
+        {
+          "speaker": "N",
+          "text": "Artur e Simone estudaram juntos na escola de um bairro pobre.",
+          "translation": {
+            "vi": "Artur và Simone học cùng nhau ở một trường trong khu phố nghèo.",
+            "en": "Artur and Simone went to school together in a poor neighbourhood."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Um dia Artur não tinha dinheiro para o ônibus, e Simone emprestou dez reais.",
+          "translation": {
+            "vi": "Một hôm Artur không có tiền đi xe buýt, và Simone cho mượn mười real.",
+            "en": "One day Artur had no money for the bus, and Simone lent him ten reais."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Depois a família dela mudou de cidade, e ele nunca devolveu o dinheiro.",
+          "translation": {
+            "vi": "Sau đó gia đình cô chuyển đi thành phố khác, và anh chưa bao giờ trả lại tiền.",
+            "en": "Then her family moved to another city, and he never gave the money back."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Trinta anos passaram. Artur trabalhou muito e ficou rico.",
+          "translation": {
+            "vi": "Ba mươi năm trôi qua. Artur làm việc chăm chỉ và trở nên giàu có.",
+            "en": "Thirty years passed. Artur worked hard and became rich."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Numa manhã de chuva, ele entrou numa livraria antiga do centro.",
+          "translation": {
+            "vi": "Một sáng mưa, anh bước vào một hiệu sách cổ trong trung tâm.",
+            "en": "One rainy morning he went into an old bookshop in the centre."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Bom dia! Posso ajudar?",
+          "translation": {
+            "vi": "Chào anh! Tôi giúp gì được cho anh?",
+            "en": "Good morning! Can I help you?"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Ele conheceu a voz antes do rosto.",
+          "translation": {
+            "vi": "Anh nhận ra giọng nói trước khi nhận ra khuôn mặt.",
+            "en": "He knew the voice before the face."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Simone? Eu sou o Artur, da escola! Eu tenho uma dívida com você.",
+          "translation": {
+            "vi": "Simone à? Mình là Artur, bạn học đây! Mình còn nợ bạn một món.",
+            "en": "Simone? I am Artur, from school! I owe you a debt."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Uma dívida? Não lembro de nenhuma dívida!",
+          "translation": {
+            "vi": "Nợ à? Mình có nhớ món nợ nào đâu!",
+            "en": "A debt? I do not remember any debt!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Dez reais, para o ônibus. Naquele dia eu fiz a prova mais importante da minha vida.",
+          "translation": {
+            "vi": "Mười real, tiền xe buýt. Hôm đó mình đã thi bài thi quan trọng nhất đời mình.",
+            "en": "Ten reais, for the bus. That day I took the most important exam of my life."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Simone sorriu, mas os olhos dela estavam tristes.",
+          "translation": {
+            "vi": "Simone mỉm cười, nhưng ánh mắt cô buồn.",
+            "en": "Simone smiled, but her eyes were sad."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Infelizmente a livraria fecha neste mês. O aluguel está muito caro.",
+          "translation": {
+            "vi": "Tiếc là tháng này hiệu sách đóng cửa. Tiền thuê đắt quá.",
+            "en": "Unfortunately the bookshop closes this month. The rent is too high."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Artur olhou os livros, as cadeiras velhas e as crianças com livros nas mãos.",
+          "translation": {
+            "vi": "Artur nhìn những quyển sách, mấy chiếc ghế cũ và lũ trẻ đang cầm sách trên tay.",
+            "en": "Artur looked at the books, the old chairs and the children with books in their hands."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Então eu pago a minha dívida: dez anos de aluguel.",
+          "translation": {
+            "vi": "Vậy mình trả nợ nhé: mười năm tiền thuê.",
+            "en": "Then I will pay my debt: ten years of rent."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Dez anos? Eram dez reais!",
+          "translation": {
+            "vi": "Mười năm á? Có mười real thôi mà!",
+            "en": "Ten years? It was ten reais!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Eu sei. Mas naquele dia ninguém me ajudou, só você.",
+          "translation": {
+            "vi": "Mình biết. Nhưng hôm đó chẳng ai giúp mình cả, chỉ có bạn.",
+            "en": "I know. But that day nobody helped me, only you."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Ngày xưa Simone cho Artur mượn bao nhiêu?",
+            "en": "How much did Simone lend Artur?"
+          },
+          "options": [
+            {
+              "vi": "10 real",
+              "en": "10 reais"
+            },
+            {
+              "vi": "100 real",
+              "en": "100 reais"
+            },
+            {
+              "vi": "30 real",
+              "en": "30 reais"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Simone làm việc ở đâu?",
+            "en": "Where does Simone work?"
+          },
+          "options": [
+            {
+              "vi": "Ở trường học",
+              "en": "In a school"
+            },
+            {
+              "vi": "Ở hiệu sách",
+              "en": "In a bookshop"
+            },
+            {
+              "vi": "Ở ngân hàng",
+              "en": "In a bank"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "infer",
+          "prompt": {
+            "vi": "Vì sao mười real quan trọng với Artur?",
+            "en": "Why were the ten reais important to Artur?"
+          },
+          "options": [
+            {
+              "vi": "Anh mua sách bằng tiền đó",
+              "en": "He bought a book with them"
+            },
+            {
+              "vi": "Anh cất đến bây giờ",
+              "en": "He still has them"
+            },
+            {
+              "vi": "Nhờ đó anh kịp đi thi",
+              "en": "They got him to his exam"
+            }
+          ],
+          "answer": 2
+        }
+      ],
+      "sourceRef": "original-project",
+      "tokenMap": {
+        "artur": "name",
+        "simone": "name"
+      }
+    },
+    {
+      "id": "pt.story.a_borboleta_azul",
+      "band": "A2-1",
+      "title": "A borboleta azul",
+      "blurb": {
+        "vi": "Hai chị em đi tìm con bướm xanh cho bài tập ở trường.",
+        "en": "A brother and sister look for a blue butterfly for a school exercise."
+      },
+      "newLexemes": [
+        "pt:w:borboleta",
+        "pt:w:campo",
+        "pt:w:voar"
+      ],
+      "sentences": [
+        {
+          "speaker": "N",
+          "text": "Cecília tem nove anos. Para a aula ela precisa de uma foto de uma borboleta.",
+          "translation": {
+            "vi": "Cecília chín tuổi. Cho bài học, em cần một tấm ảnh chụp bướm.",
+            "en": "Cecília is nine. For her class she needs a photo of a butterfly."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "No sábado o irmão dela, Tomás, levou a menina para o campo, na casa da avó.",
+          "translation": {
+            "vi": "Thứ Bảy, anh trai Tomás đưa em về quê, đến nhà bà.",
+            "en": "On Saturday her brother Tomás took her to the country, to their grandmother's house."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Eu quero uma borboleta azul, bem grande!",
+          "translation": {
+            "vi": "Em muốn một con bướm xanh, thật to!",
+            "en": "I want a blue butterfly, a very big one!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Vamos tentar. Mas não faça barulho.",
+          "translation": {
+            "vi": "Mình thử xem. Nhưng em đừng làm ồn nhé.",
+            "en": "Let us try. But do not make any noise."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Eles andaram durante uma hora e viram dois pássaros, uma vaca e um macaco.",
+          "translation": {
+            "vi": "Hai anh em đi bộ một tiếng và thấy hai con chim, một con bò và một con khỉ.",
+            "en": "They walked for an hour and saw two birds, a cow and a monkey."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "O macaco roubou a banana de Tomás. Cecília riu muito.",
+          "translation": {
+            "vi": "Con khỉ ăn trộm quả chuối của Tomás. Cecília cười mãi.",
+            "en": "The monkey stole Tomás's banana. Cecília laughed a lot."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Depois do almoço, ela finalmente viu uma borboleta azul numa flor, perto do rio.",
+          "translation": {
+            "vi": "Sau bữa trưa, cuối cùng em cũng thấy một con bướm xanh đậu trên bông hoa cạnh sông.",
+            "en": "After lunch she finally saw a blue butterfly on a flower, near the river."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Olhe, Tomás! Rápido, o celular!",
+          "translation": {
+            "vi": "Anh Tomás, nhìn kìa! Điện thoại, nhanh lên!",
+            "en": "Look, Tomás! Quick, the phone!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Tomás tirou o celular do bolso, e o celular caiu no rio.",
+          "translation": {
+            "vi": "Tomás rút điện thoại trong túi ra, và nó rơi xuống sông.",
+            "en": "Tomás took the phone out of his pocket, and the phone fell into the river."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "A borboleta voou. A menina começou a chorar.",
+          "translation": {
+            "vi": "Con bướm bay đi. Cô bé bật khóc.",
+            "en": "The butterfly flew away. The girl began to cry."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "E agora? Eu não tenho nenhuma foto!",
+          "translation": {
+            "vi": "Giờ làm sao đây? Em chẳng có tấm ảnh nào cả!",
+            "en": "What now? I do not have any photo!"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "A avó, que estava no jardim, trouxe papel e lápis de cor.",
+          "translation": {
+            "vi": "Bà đang ở ngoài vườn, mang giấy và bút chì màu ra.",
+            "en": "Their grandmother, who was in the garden, brought paper and coloured pencils."
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Feche os olhos, Cecília. Você ainda vê a borboleta?",
+          "translation": {
+            "vi": "Em nhắm mắt lại đi, Cecília. Em còn thấy con bướm không?",
+            "en": "Close your eyes, Cecília. Can you still see the butterfly?"
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Vejo! Ela é azul, com um pouco de preto.",
+          "translation": {
+            "vi": "Em thấy! Nó màu xanh, có chút đen.",
+            "en": "I can! It is blue, with a little black."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Na segunda-feira, todos os alunos tinham fotos da internet. Só Cecília tinha a borboleta dela.",
+          "translation": {
+            "vi": "Thứ Hai, học sinh nào cũng có ảnh trên mạng. Chỉ Cecília có con bướm của riêng mình.",
+            "en": "On Monday all the pupils had photos from the internet. Only Cecília had her own butterfly."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Con khỉ lấy mất cái gì?",
+            "en": "What does the monkey take?"
+          },
+          "options": [
+            {
+              "vi": "Điện thoại",
+              "en": "The phone"
+            },
+            {
+              "vi": "Quả chuối",
+              "en": "A banana"
+            },
+            {
+              "vi": "Bút chì",
+              "en": "A pencil"
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Điện thoại rơi ở đâu?",
+            "en": "Where does the phone fall?"
+          },
+          "options": [
+            {
+              "vi": "Trong vườn",
+              "en": "In the garden"
+            },
+            {
+              "vi": "Trên đường",
+              "en": "On the road"
+            },
+            {
+              "vi": "Xuống sông",
+              "en": "Into the river"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "infer",
+          "prompt": {
+            "vi": "Cuối cùng Cecília mang gì đến lớp?",
+            "en": "What does Cecília take to class in the end?"
+          },
+          "options": [
+            {
+              "vi": "Một bức tranh em tự vẽ",
+              "en": "A picture she drew"
+            },
+            {
+              "vi": "Ảnh chụp bằng điện thoại",
+              "en": "A photo from the phone"
+            },
+            {
+              "vi": "Ảnh lấy trên mạng",
+              "en": "A photo from the internet"
+            }
+          ],
+          "answer": 0
+        }
+      ],
+      "sourceRef": "original-project",
+      "tokenMap": {
+        "tomás": "name",
+        "cecília": "name"
+      }
+    },
+    {
+      "id": "pt.story.o_jogo_na_quadra",
+      "band": "A2-1",
+      "title": "O último minuto",
+      "blurb": {
+        "vi": "Đội thua mọi trận. Hôm nay có một khán giả đặc biệt.",
+        "en": "The team loses every match. Today there is a special spectator."
+      },
+      "newLexemes": [
+        "pt:w:quadra",
+        "pt:w:time",
+        "pt:w:ganhar",
+        "pt:w:machucar"
+      ],
+      "sentences": [
+        {
+          "speaker": "N",
+          "text": "O time de Dudu joga na quadra do bairro. Eles perderam todos os jogos deste ano.",
+          "translation": {
+            "vi": "Đội của Dudu chơi ở sân của khu phố. Năm nay trận nào họ cũng thua.",
+            "en": "Dudu's team plays on the neighbourhood court. They have lost every match this year."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Hoje era o último, e a avó dele, dona Ivone, veio ver. Ela não entende nada de futebol.",
+          "translation": {
+            "vi": "Hôm nay là trận cuối, và bà nội Ivone đến xem. Bà chẳng hiểu gì về bóng đá.",
+            "en": "Today was the last one, and his grandmother Ivone came to watch. She does not understand football at all."
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Quem são os nossos? Os amarelos?",
+          "translation": {
+            "vi": "Đội nhà mình là đội nào? Áo vàng à?",
+            "en": "Which are ours? The yellow ones?"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Sim, avó. Mas não fique triste. A gente sempre perde.",
+          "translation": {
+            "vi": "Vâng, bà ạ. Nhưng bà đừng buồn nhé. Bọn cháu toàn thua thôi.",
+            "en": "Yes, Grandma. But do not be sad. We always lose."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "No começo, o outro time fez um a zero. Depois um amigo de Dudu machucou o pé.",
+          "translation": {
+            "vi": "Đầu trận, đội kia dẫn một không. Rồi một bạn của Dudu bị đau chân.",
+            "en": "At the beginning the other team made it one-nil. Then a friend of Dudu's hurt his foot."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Porém, dona Ivone levantou e começou a cantar bem alto.",
+          "translation": {
+            "vi": "Thế nhưng bà Ivone đứng dậy và bắt đầu hát thật to.",
+            "en": "However, Ivone stood up and began to sing very loudly."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "Era uma música antiga, muito engraçada. Primeiro as crianças cantaram com ela, depois a quadra toda.",
+          "translation": {
+            "vi": "Đó là một bài hát cũ rất vui nhộn. Đầu tiên lũ trẻ hát theo bà, rồi cả sân cùng hát.",
+            "en": "It was an old, very funny song. First the children sang with her, then the whole court."
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "O outro time parou para olhar. Dudu correu com a bola e… um a um!",
+          "translation": {
+            "vi": "Đội kia đứng lại nhìn. Dudu dẫn bóng chạy và… một đều!",
+            "en": "The other team stopped to look. Dudu ran with the ball and… one all!"
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Isso é bom ou ruim?",
+          "translation": {
+            "vi": "Thế là tốt hay xấu?",
+            "en": "Is that good or bad?"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "No último minuto, a bola chegou ao pé de Dudu. Ele virou, olhou… e dois a um!",
+          "translation": {
+            "vi": "Phút cuối, bóng đến chân Dudu. Cậu xoay người, nhìn… và hai một!",
+            "en": "In the last minute the ball came to Dudu's foot. He turned, looked… and two-one!"
+          }
+        },
+        {
+          "speaker": "A",
+          "text": "Avó! A gente ganhou! Pela primeira vez!",
+          "translation": {
+            "vi": "Bà ơi! Bọn cháu thắng rồi! Lần đầu tiên đấy!",
+            "en": "Grandma! We won! For the first time!"
+          }
+        },
+        {
+          "speaker": "B",
+          "text": "Eu sabia! E quando é o próximo?",
+          "translation": {
+            "vi": "Bà biết ngay mà! Thế bao giờ có trận tiếp?",
+            "en": "I knew it! And when is the next one?"
+          }
+        },
+        {
+          "speaker": "N",
+          "text": "O time deu uma camiseta amarela para ela. Nas costas está escrito: \"Dona Ivone, número doze\".",
+          "translation": {
+            "vi": "Đội tặng bà một chiếc áo phông vàng. Sau lưng áo viết: \"Dona Ivone, số mười hai\".",
+            "en": "The team gave her a yellow T-shirt. On the back it says: \"Dona Ivone, number twelve\"."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Trước trận này đội Dudu thế nào?",
+            "en": "How was Dudu's team before this match?"
+          },
+          "options": [
+            {
+              "vi": "Thắng hai trận",
+              "en": "It had won twice"
+            },
+            {
+              "vi": "Chưa chơi trận nào",
+              "en": "It had not played yet"
+            },
+            {
+              "vi": "Thua mọi trận",
+              "en": "It had lost every match"
+            }
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "locate",
+          "prompt": {
+            "vi": "Bà Ivone làm gì khi đội đang thua?",
+            "en": "What does Ivone do when the team is losing?"
+          },
+          "options": [
+            {
+              "vi": "Hát thật to",
+              "en": "She sings loudly"
+            },
+            {
+              "vi": "Đi về nhà",
+              "en": "She goes home"
+            },
+            {
+              "vi": "Gọi bác sĩ",
+              "en": "She calls a doctor"
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "infer",
+          "prompt": {
+            "vi": "Vì sao áo của bà mang số mười hai?",
+            "en": "Why does her T-shirt have the number twelve?"
+          },
+          "options": [
+            {
+              "vi": "Bà mười hai tuổi",
+              "en": "She is twelve"
+            },
+            {
+              "vi": "Bà như một cầu thủ của đội",
+              "en": "She is like one more player"
+            },
+            {
+              "vi": "Đội thắng mười hai trận",
+              "en": "The team won twelve matches"
+            }
+          ],
+          "answer": 1
+        }
+      ],
+      "sourceRef": "original-project",
+      "tokenMap": {
+        "dudu": "name",
+        "ivone": "name"
       }
     }
   ]
