@@ -34,6 +34,8 @@ const NOMINATIVE = "der|die|das";
 
 function spokenGerman(text: string): string {
   return text
+    // Quotation marks came out as made-up words in 8 of 11 clips of run 51149953631: „Drucken“ was heard as "Thurundurins Papris".
+    .replace(/[„“”"]/gu, "")
     .replace(/(?<!\p{L})ICE(?!\p{L})/gu, "Ih Zeh Eh")
     .replace(/(\d{1,2})[.:](\d{2}) Uhr/gu, (_, h, m) => `${germanNumber(Number(h), true)} Uhr${Number(m) === 0 ? "" : ` ${germanNumber(Number(m))}`}`)
     // An ordinal needs its article, which also tells the ending. "Das ist die 5. Und deiner?" would go wrong; no text has it.

@@ -21,6 +21,7 @@ describe("what a voice is given to say", () => {
       "Heute ist der 21. Mai.": "Heute ist der einundzwanzigste Mai.",
       "Ich nehme Nummer 5. Und du?": "Ich nehme Nummer fünf. Und du?",
       "Der ICE nach München.": "Der Ih Zeh Eh nach München.",
+      "Sie will „Drucken“ anklicken.": "Sie will Drucken anklicken.",
     };
     for (const [text, spoken] of Object.entries(said)) expect(spokenText("de", text)).toBe(spoken);
   });
