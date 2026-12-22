@@ -93,3 +93,42 @@ def speech(slug, family, objs, kind, instruction, target, variants=(), facts=(),
     if refused:
         item["refusedConcepts"] = refused
     return item, clip(clip_id, "word_phrase", [("A", target)], objs, reserved=reserved)
+
+
+# ---- writing
+GREET = ["oi", "olá", "bom dia", "boa tarde", "boa noite", "caro", "cara", "querido", "querida", "prezado", "prezada", "e aí"]
+CLOSE = ["tchau", "até logo", "até sábado", "até domingo", "até amanhã", "até mais", "até lá", "até já", "até breve", "até", "um abraço", "abraços", "abraço", "um beijo", "beijos", "beijo", "obrigado", "obrigada", "atenciosamente", "cordialmente"]
+
+
+def forms(*parts):
+    """Every phrase made of one choice per part ('a|b' = a or b, '' = nothing): forms('moro|vivo', 'em Hanói')."""
+    out = [""]
+    for p in parts:
+        out = [f"{a} {b}".strip() for a in out for b in p.split("|")]
+    return list(dict.fromkeys(out))
+
+
+def slot(sid, vi, en, variants, cue=False, repeatable=False, refused=None):
+    s = {"id": sid, "description": pair(vi, en), "variants": list(dict.fromkeys(v.strip() for v in variants)), "cueProvided": cue}
+    if repeatable:
+        s["repeatable"] = True
+    if refused:
+        s["refused"] = refused
+    return s
+
+
+GREETING = slot("greeting", "lời chào", "a greeting", GREET, repeatable=True)
+CLOSING = slot("closing", "lời chào kết hoặc cảm ơn", "a closing or thanks", CLOSE, repeatable=True)
+
+
+def writing(slug, family, objs, instruction, slots, model, facts=(), size=(3, 30), verbs=None, fields=None, reserved=False):
+    rubric = {"requiredSlots": slots, "minTokens": size[0], "maxTokens": size[1]}
+    if verbs:
+        rubric["requireSentenceVerbs"] = verbs
+    t = {"id": f"pt.write.{slug}", "taskFamily": family, "mode": "guided", "instruction": pair(*instruction)}
+    if facts:
+        t["cueFacts"] = [{"label": pair(a, b), "value": v} for a, b, v in facts]
+    if fields:
+        t["formFields"] = [{"id": a, "label": b, "slotId": c} for a, b, c in fields]
+    t.update({"rubric": rubric, "modelAnswers": [model], "objectiveRefs": [f"pt.obj.{o}" for o in objs], "lexemeRefs": refs(model), "scoredEligibility": reserved, "reserved": reserved, "sourceRef": "original-project"})
+    return t

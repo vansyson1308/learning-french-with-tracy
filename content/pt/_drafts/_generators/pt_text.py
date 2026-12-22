@@ -311,7 +311,7 @@ def _step(vi, t, ix):
         m = len(ph)
         if n > m + 1 and low[-m:] == ph and not question and not (low[-m - 1:-m] and low[-m - 1] in ("ou", "e", "até", "é", "são", "de", "para", "com", "hoje", "amanhã", "horas")) and low[0] not in ("quando",):
             add(t[-m:], t[:-m])
-        if n > m + 1 and low[:m] == ph and not question and low[m] not in ("e", "ou", "é", "de", "à"):
+        if n > m + 1 and low[:m] == ph and not question and low[m] not in ("e", "ou", "é", "de", "à", "horas"):
             add(t[m:], t[:m])
     if low[-2:] == ["por", "favor"] and n > 2:
         add(t[-2:], t[:-2])

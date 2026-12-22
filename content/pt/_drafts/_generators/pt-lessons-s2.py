@@ -191,7 +191,7 @@ f [São] três horas. | Ba giờ rồi. | É, Está, Tem
 f [É] uma hora. | Một giờ rồi. | São, Está, Tem
 f A aula começa [às] sete. | Lớp học bắt đầu lúc bảy giờ. | as, à, no
 f Não trabalho [no] domingo. | Tôi không làm việc Chủ nhật. | na, em, às
-w A loja abre até as seis. | Cửa hàng mở đến sáu giờ. | desde à
+w A loja abre até as seis. | Cửa hàng mở đến sáu giờ. | desde em
 w Tenho médico na quinta-feira. | Thứ Năm tôi có hẹn bác sĩ. | no quarta-feira
 y São nove e meia. | Chín rưỡi. | São nove horas e meia.; São nove e trinta.; Nove e meia.
 x @segunda-feira | Lớp học bắt đầu vào thứ Ba.; Lớp học kết thúc vào thứ Hai.; Thứ Hai không có lớp học.
