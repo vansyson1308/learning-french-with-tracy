@@ -70,6 +70,9 @@ Anh không cần biết ngôn ngữ đó: chỉ nghe xem âm thanh có bị **m�
 ### C3. Đề xuất: trang "Câu khẩn cấp" (từ lần dream 22/12/2026)
 - ☐ **Anh quyết: có thêm vào v1.1 không.** Kiểm tra ba khoá đức, hàn, nhật: không khoá nào dạy "tôi bị dị ứng với …", và khoá tiếng Đức chưa có câu gọi cấp cứu hay "tôi bị lạc". Đề xuất: mỗi khoá một trang khoảng 12 câu có âm thanh (dị ứng chọn từ danh sách có sẵn, cấp cứu, lạc đường, mất giấy tờ, xin gọi giúp công an), qua đúng quy trình duyệt như bài học. Không chặn bản v1.0.
 
+### C4. Tiếng Pháp: vốn từ mỏng nhất
+- ☐ Khoá tiếng Pháp có đủ 108 bài nhưng chỉ dạy 126 từ có thẻ ôn, trong khi tám khoá kia có hơn 600. Lý do: quy tắc giữ tiếng Pháp nguyên từng byte. Hệ quả: từ mới mỗi ngày hết sớm, và truyện hay bài tự nhập có nhiều từ app không tra được. **Đề xuất cho v1.1:** cho phép thêm (không sửa) khoảng 550 từ A1 tiếng Pháp theo đúng cách đã làm với tiếng Ý, giữ nguyên mọi mã `fr:w:*` đang có.
+
 ## D. Một lượt nghiệm thu duy nhất trên điện thoại (bản v1.0 candidate)
 Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm chữ P2a, đi một vòng fr-vi P2b, đi một vòng es-vi P3e, checklist RC4 — RC4 đã gác lại, không test). Bản đi thử 16 bước (khoảng 30 phút) nằm ở cuối `release/V1_ACCEPTANCE.md`; các mục dưới đây là chi tiết thêm:
 - ☐ **Cài đè lên RC3** (không gỡ): tiến độ RC3 (streak, XP, bài đã học, thẻ cần ôn, điểm bắt đầu) còn nguyên.

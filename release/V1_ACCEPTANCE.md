@@ -5,7 +5,7 @@ What the v1.0 candidate must meet (`plan/prompts/00-MASTER-PROMPT-v2.md`) and wh
 <!-- measured:start -->
 | Course | Lessons | A1 words | A1 claim gate | Exam track (format sources) | Stories | Audio | Review |
 |---|---|---|---|---|---|---|---|
-| fr-vi | 108 | 126 | passed | none | 16 | 3.5 MB | none recorded |
+| fr-vi | 108 | 126 | passed | none | 16 | 3.5 MB | AI review recorded, waits for the owner |
 | es-vi | 109 | 627 | passed | es.exam.dele_a1 (recorded) | 52 | 9.5 MB | AI review done or running; beta label until the owner accepts |
 | de-vi | 108 | 690 | passed | de.exam.goethe_a1 (recorded) | 57 | 9.6 MB | AI review done or running; beta label until the owner accepts |
 | it-vi | 108 | 735 | passed | it.exam.cils_a1 (recorded) | 46 | 10.3 MB | AI review done or running; beta label until the owner accepts |

@@ -23,7 +23,7 @@ const json = <T>(rel: string): T | null => (existsSync(safeResolve(rel)) ? (JSON
 const reportDir = (target: string) => (target === "fr" ? "content/reports" : `content/reports/${target}`);
 const mb = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`;
 
-export type CourseRow = { id: string; lessons: number; words: number; a1: boolean; exam: string[]; formatChecked: boolean; stories: number; audioBytes: number; review: "accepted" | "beta" | "none" };
+export type CourseRow = { id: string; lessons: number; words: number; a1: boolean; exam: string[]; formatChecked: boolean; stories: number; audioBytes: number; review: "accepted" | "beta" | "recorded" | "none" };
 
 export function courseRow(id: string): CourseRow | null {
   const bundle = ALL_COURSE_BUNDLES.find((b) => b.id === id);
@@ -43,7 +43,7 @@ export function courseRow(id: string): CourseRow | null {
     formatChecked: existsSync(safeResolve(`content/${target}/exam/FORMAT-SOURCES.md`)),
     stories: stories?.order.length ?? 0,
     audioBytes: size?.languages.find((l) => l.language === target)?.bytes ?? 0,
-    review: courseIsBeta(id) ? "beta" : courseReviewIsAi(id) ? "accepted" : "none",
+    review: courseIsBeta(id) ? "beta" : courseReviewIsAi(id) ? "accepted" : existsSync(safeResolve(`content/${target}/REVIEW-AI.md`)) ? "recorded" : "none",
   };
 }
 
@@ -84,7 +84,7 @@ export function render(options: { apk?: string; dist?: string } = {}): string {
     ...rows.map((r) =>
       typeof r === "string"
         ? `| ${r} | not in the app |  |  |  |  |  |  |`
-        : `| ${r.id} | ${r.lessons} | ${r.words} | ${r.a1 ? "passed" : "not passed"} | ${r.exam.join(", ") || "none"}${r.formatChecked ? " (recorded)" : ""} | ${r.stories} | ${r.audioBytes === 0 ? "device voice" : mb(r.audioBytes)} | ${r.review === "accepted" ? "AI review, accepted by the owner" : r.review === "beta" ? "AI review done or running; beta label until the owner accepts" : "none recorded"} |`
+        : `| ${r.id} | ${r.lessons} | ${r.words} | ${r.a1 ? "passed" : "not passed"} | ${r.exam.join(", ") || "none"}${r.formatChecked ? " (recorded)" : ""} | ${r.stories} | ${r.audioBytes === 0 ? "device voice" : mb(r.audioBytes)} | ${r.review === "accepted" ? "AI review, accepted by the owner" : r.review === "beta" ? "AI review done or running; beta label until the owner accepts" : r.review === "recorded" ? "AI review recorded, waits for the owner" : "none recorded"} |`
     ),
     "",
     "| Condition | Measured | |",
