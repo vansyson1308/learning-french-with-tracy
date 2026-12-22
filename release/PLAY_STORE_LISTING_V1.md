@@ -39,7 +39,7 @@ DÀNH RIÊNG CHO NGƯỜI VIỆT
 • Từ điển cho mọi từ trong khoá.
 
 LUYỆN THEO CẤU TRÚC ĐỀ CÔNG KHAI
-Bậc 2 theo khung 6 bậc Việt Nam (Anh), DELF A1 (Pháp), DELE A1 (Tây Ban Nha), Goethe-Zertifikat A1 (Đức), CILS A1 (Ý), JLPT N5 (Nhật), HSK 1 và 2 (Trung), TOPIK I (Hàn). Câu hỏi do chúng tôi tự viết, không phải đề thật. App không liên kết với đơn vị tổ chức thi nào.
+Bậc 2 theo khung 6 bậc Việt Nam (Anh), DELF A1 (Pháp), DELE A1 (Tây Ban Nha), Goethe-Zertifikat A1 (Đức), CILS A1 (Ý), JLPT N5 (Nhật), HSK 1 và 2 (Trung), TOPIK I (Hàn). Tiếng Bồ Đào Nha có đề A1 riêng của khoá, bằng tiếng Brazil. Câu hỏi do chúng tôi tự viết, không phải đề thật. App không liên kết với đơn vị tổ chức thi nào.
 
 TRUNG THỰC VỀ TRÌNH ĐỘ
 Màn hình Mục tiêu cho một ước tính trình độ A1 theo khung CEFR, dựa trên các bài kiểm tra của chính khoá học. Đây không phải kỳ thi chính thức và không phải chứng chỉ.
@@ -97,7 +97,7 @@ READ, LISTEN, SPEAK, WRITE
 • A dictionary for every word in the course.
 
 PRACTICE BUILT FROM PUBLIC EXAM FORMATS
-Vietnam's level 2 framework (English), DELF A1 (French), DELE A1 (Spanish), Goethe-Zertifikat A1 (German), CILS A1 (Italian), JLPT N5 (Japanese), HSK 1 and 2 (Chinese), TOPIK I (Korean). We wrote the questions; they are not real papers. The app is not connected with any examining body.
+Vietnam's level 2 framework (English), DELF A1 (French), DELE A1 (Spanish), Goethe-Zertifikat A1 (German), CILS A1 (Italian), JLPT N5 (Japanese), HSK 1 and 2 (Chinese), TOPIK I (Korean). Portuguese has an A1 practice paper of the course's own, in Brazilian Portuguese. We wrote the questions; they are not real papers. The app is not connected with any examining body.
 
 HONEST ABOUT LEVELS
 The Goals screen shows a CEFR-aligned A1 estimate from the course's own checks. It is not an official examination and not a certificate.
