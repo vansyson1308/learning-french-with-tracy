@@ -498,11 +498,10 @@ itself.
 ## Ear lab (P5g, 2026-12-22)
 
 - Mandarin has none: the synthetic voices said single characters so badly that a recogniser heard the right word in 10 to 42 % of the clips, and half is needed.
-- English and Japanese use synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
-- Japanese holds out one woman and no man: the voice model has one Japanese man, and he is needed in training. The result screen says so ("nữ: 1, nam: 0").
+- Japanese has none: both contrasts are about length, and the synthetic voices draw out a word said alone. The recogniser heard 11 of 48 short-vowel words and 9 of 48 words with a double consonant as the word asked.
+- English uses synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
 - A contrast with synthetic voices is offered only when a speech recogniser hears at least half of its clips as the word asked, on each side, and at least three times as many as the other word. Clips it heard as neither word stay; `content/reports/ear-lab.json` counts them. No person has listened to the synthetic clips.
 - French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
-- Japanese pitch accent is left out: the voices are not told the accent of a word.
 - A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The word "better" can still be wrong for about 1 in 20 learners who did not improve, per contrast; with four contrasts, for about 1 in 5 on at least one. The check a month later gives no verdict.
 - The check before training comes after the explanation, so what the explanation alone changed is not in "before and after". The checks are the same each time; the app never plays their clips in training, but a learner can remember them.
 - In Korean the recordings are whole sentences of 7 to 15 words. The buttons show only the letters of the sound (ㅅ or ㅆ), because the word would give the answer. The place to listen at was measured by a speech recogniser and can be off by a little.

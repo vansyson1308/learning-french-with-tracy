@@ -119,7 +119,10 @@ What changed before the second extraction:
 |---|---|---|
 | en | 51080403642 | all four contrasts pass. 334 clips, 24 to 32 words each, six voices for training and two for the probe. Applied from the artifact, because the branch had moved. |
 | zh | 51080430430 | **no contrast passes, so Mandarin has no ear lab.** The recogniser heard the word asked in 5 and 8 of 48 clips (tones 2 and 3), 20 and 9 (tones 1 and 4), 9 and 9 (zh ch sh, z c s). Half is needed. |
+| ja | 51089753059 | **no contrast passes, so Japanese has no ear lab either.** Long vowels: 27 of 48 long words heard as the word, but 11 of 48 short ones. Double consonants: 24 of 48 single ones, but 9 of 48 double ones, and 11 heard as the other word. |
 
 **Why Mandarin fails.** The words are single characters, and the voice says a single character badly: 插 was heard as 然后, 祖 as 读. The comparison is by pinyin with tone, so homophones are no reason. The gate stays, and the clips are not in the repository; the technical report is `content/reports/zh/audio-quality-ear.json`.
 
-**What could bring it back (v1.1).** Recordings of people: AISHELL-3 once its licence is settled (`P5g-source.md`). Or words of two syllables, said in a sentence, with the same gate.
+**Why Japanese fails.** The two contrasts are about length, and a voice that says one word alone draws it out: おばさん was heard as おばあさん from two of four voices, 根っこ as 猫 from all four, 雪 as 雪け. A learner would be told "short" while hearing a long sound. Same decision: the gate stays, the clips are not in the repository, the report is `content/reports/ja/audio-quality-ear.json`.
+
+**What could bring them back (v1.1).** Recordings of people: for Mandarin AISHELL-3 once its licence is settled (`P5g-source.md`). Or the word said inside a sentence, where the voices keep length and tone better, with the same gate.
