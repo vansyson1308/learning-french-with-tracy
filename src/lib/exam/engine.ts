@@ -289,9 +289,13 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
  */
 function sectionShare(section: CompiledExamSection, rows: readonly AssessmentItemResult[], taskOf: ReadonlyMap<string, string>): number {
   const weighted = section.tasks.length > 0 && section.tasks.every((t) => t.points !== undefined);
-  if (!weighted) return rows.filter((r) => r.correct === true).length / rows.length;
   // A rubric-scored message part (Goethe Teil 2) earns its credit; every other item is all-or-nothing.
   const value = (r: AssessmentItemResult) => r.credit ?? (r.correct === true ? 1 : 0);
+  if (!weighted) {
+    // P5k: here a credit counts only for a conversation scored by turns; without that flag nothing changes (DELE).
+    const byTurns = new Set(section.tasks.filter((t) => t.pointsPerTurn === true).map((t) => t.id));
+    return rows.reduce((n, r) => n + (byTurns.has(taskOf.get(r.itemId) ?? "") ? value(r) : r.correct === true ? 1 : 0), 0) / rows.length;
+  }
   let earned = 0;
   let total = 0;
   for (const t of section.tasks) {
