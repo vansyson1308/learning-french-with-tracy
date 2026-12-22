@@ -11,6 +11,8 @@ import { ReviewOutlook } from "@/components/memory-cards";
 import { SpeakerButton } from "@/components/speaker-button";
 import { useCourseContent } from "@/lib/content";
 import { courseProfile } from "@/lib/course-profile";
+import { grammarFor } from "@/lib/grammar/content";
+import { ruleRows } from "@/lib/grammar/practice";
 import { examTracksFor } from "@/lib/exam/content";
 import {
   cardForSurface,
@@ -21,6 +23,8 @@ import { BACKLOG_SHOWN_MAX } from "@/lib/learning/memory-view";
 import { dueInDaysAt } from "@/lib/srs";
 import { returning } from "@/lib/streak";
 import { srsEntryFor, wordStatFor } from "@/lib/learning/word-progress";
+import { shadowLearner } from "@/lib/shadowing/learner";
+import { MIN_SENTENCES, shadowingOffered, shadowPool } from "@/lib/shadowing/sentences";
 import { dueListeningReviewCount, dueSpeakingReviewCounts } from "@/lib/session/sources";
 import { dailyQuests, dueSrsWords, memoryWeightsFor, useProgress, type Quest } from "@/lib/store";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
@@ -56,8 +60,13 @@ export default function PracticeScreen() {
     ? dueSpeakingReviewCounts(activeCourseId, courseProgress.cards)
     : { sessionable: 0, total: 0 };
   const quests = dailyQuests(progress);
+  const shadowReady = shadowPool(activeCourseId, shadowLearner(progress)).length >= MIN_SENTENCES;
 
   const hasLexicon = caps.lexicon;
+  // P5e: grammar rules broken in two different sentences.
+  const [openedAt] = React.useState(() => Date.now());
+  const rules = ruleRows({ courseId: activeCourseId, cards: courseProgress.cards, notes: progress.grammar, now: openedAt });
+  const openRules = rules.filter((r) => r.open).length;
 
   const uniqueWords = [
     ...new Map(allWords().map((w) => [w.target, w] as const)).values(),
@@ -164,6 +173,17 @@ export default function PracticeScreen() {
           </View>
         ) : null}
 
+        {caps.ear ? (
+          <View style={styles.card} testID="practice-ear-card">
+            <View style={styles.cardHeader}>
+              <Ionicons name="ear" size={24} color={colors.sky} />
+              <Text style={styles.cardTitle}>{t("ear.title")}</Text>
+            </View>
+            <Text style={styles.cardSubtitle}>{t("ear.practiceBody", { language: targetLanguage })}</Text>
+            <DuoButton label={t("ear.open")} testID="practice-ear" variant="primary" onPress={() => router.push("/ear")} />
+          </View>
+        ) : null}
+
         {caps.speaking ? (
           <View style={styles.card}>
             <View style={styles.cardHeader}>
@@ -188,6 +208,18 @@ export default function PracticeScreen() {
               disabled={dueSpeak.sessionable === 0}
               onPress={() => router.push("/lesson/srs-speaking")}
             />
+          </View>
+        ) : null}
+
+        {shadowingOffered(activeCourseId) ? (
+          <View style={styles.card} testID="practice-shadowing-card">
+            <View style={styles.cardHeader}>
+              <Ionicons name="repeat" size={24} color={colors.skyDark} />
+              <Text style={styles.cardTitle}>{t("shadow.title")}</Text>
+            </View>
+            <Text style={styles.cardSubtitle}>{t("shadow.practiceBody")}</Text>
+            {shadowReady ? null : <Text style={styles.cardSubtitle}>{t("shadow.practiceLater")}</Text>}
+            <DuoButton label={t("shadow.start")} testID="practice-shadowing" variant="primary" disabled={!shadowReady} onPress={() => router.push("/shadowing")} />
           </View>
         ) : null}
 
@@ -241,6 +273,19 @@ export default function PracticeScreen() {
             onPress={() => router.push("/lesson/mistakes")}
           />
         </View>
+
+        {grammarFor(activeCourseId) ? (
+          <View style={styles.card} testID="practice-rules-card">
+            <View style={styles.cardHeader}>
+              <Ionicons name="construct" size={24} color={colors.indigo} />
+              <Text style={[styles.cardTitle, styles.shrink]}>{t("rules.title")}</Text>
+            </View>
+            <Text style={styles.cardSubtitle}>
+              {rules.length === 0 ? t("rules.practiceNone") : openRules > 0 ? t("rules.practiceOpen", { n: openRules }) : t("rules.practiceFixed", { n: rules.length })}
+            </Text>
+            <DuoButton label={t("rules.view")} testID="practice-rules" variant="primary" disabled={rules.length === 0} onPress={() => router.push("/rules")} />
+          </View>
+        ) : null}
 
         {hasLexicon ? (
           <View style={styles.card}>
@@ -367,6 +412,7 @@ const useStyles = makeThemedStyles((colors) => StyleSheet.create({
     gap: 12,
   },
   cardTitle: { fontSize: 19, fontWeight: "800", color: colors.neutral700 },
+  shrink: { flexShrink: 1 },
   cardSubtitle: { fontSize: 14, color: colors.textMuted },
   wordRow: {
     flexDirection: "row",

@@ -60,10 +60,12 @@
         "memoryFits",
         "encounters",
         "storyRecall",
-        "trials"
+        "trials",
+        "grammar",
+        "ear"
       ]
     },
-    "persistVersion": 16
+    "persistVersion": 17
   },
   "fromVersion": 0,
   "invariants": [],
@@ -149,7 +151,11 @@
     "dailyNewWords": 5,
     "dailyXp": 30,
     "dailyXpDay": "2026-01-10",
+    "ear": {
+      "contrasts": {}
+    },
     "encounters": [],
+    "grammar": {},
     "hearts": 3,
     "heartsUpdatedAt": 1767000000000,
     "keepWarm": true,
@@ -254,7 +260,11 @@
       "dailyNewWords": 5,
       "dailyXp": 30,
       "dailyXpDay": "2026-01-10",
+      "ear": {
+        "contrasts": {}
+      },
       "encounters": [],
+      "grammar": {},
       "hearts": 3,
       "heartsUpdatedAt": 1767000000000,
       "keepWarm": true,
@@ -270,5 +280,5 @@
       "uiLanguage": "system"
     }
   },
-  "toVersion": 16
+  "toVersion": 17
 }

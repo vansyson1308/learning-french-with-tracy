@@ -17,7 +17,7 @@ import { hasCapability } from "../course-profile";
 import type { CourseProgress, WordStat } from "../store";
 import { reviewWord } from "../srs";
 
-import { serializeCardKey, type Skill } from "./card-key";
+import { isRuleItemId, serializeCardKey, type Skill } from "./card-key";
 import type { ReviewEvidence } from "./evidence";
 import { gateEvidence } from "./evidence-gate";
 import { fsrsScheduler, schedulerWith } from "./fsrs-adapter";
@@ -182,7 +182,8 @@ function applyScheduled(
 
   // TODAY stats: exactly one bump per card, tied to the one scheduler
   // mutation — teach, mixed practice and finale reinforcement never inflate.
-  if (ev.source === "today" && mutation !== undefined) {
+  // P5e: a grammar rule is no word; it has a card and no word statistics.
+  if (ev.source === "today" && mutation !== undefined && !isRuleItemId(ev.cardKey.itemId)) {
     next = {
       ...next,
       wordStats: {

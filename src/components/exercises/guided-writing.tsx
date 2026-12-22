@@ -8,6 +8,7 @@
 import React from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
+import { WritingHelp } from "@/components/tutor/gate";
 import {
   evaluateWrittenAnswer,
   isWrittenAnswer,
@@ -91,6 +92,10 @@ export function GuidedWriting({
           <Text style={styles.modelLabel}>{t("ex.oneWayToSayIt")}</Text>
           <Text style={styles.modelText}>{exercise.modelAnswers[0]}</Text>
         </View>
+      ) : null}
+
+      {evaluation && !scored ? (
+        <WritingHelp key={exercise.id} targetLanguage={targetLanguage} exercise={exercise} text={text} missing={evaluation.missingSlots.map((slot) => slot.description)} />
       ) : null}
     </View>
   );

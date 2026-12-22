@@ -32,6 +32,8 @@ import { examTracksFor } from "../../src/lib/exam/content";
 import { buildExamSectionSession, selectMockForm } from "../../src/lib/exam/engine";
 import { checkAnswer } from "../../src/lib/grading";
 import { lexemeMetaFor } from "../../src/lib/learning/lexicon-index";
+import { DIAGNOSTIC_TRIALS } from "../../src/lib/ear/checks";
+import { earContrasts } from "../../src/lib/ear/content";
 import { optionTestId, sessionResultTestId } from "../../src/lib/option-test-id";
 import { storyAudioSourceFor, storyFor, storyList } from "../../src/lib/stories/content";
 import { storyCheckLexemes } from "../../src/lib/stories/word-check";
@@ -351,6 +353,43 @@ export function storiesFlow(): { yaml: string; unsupported: string[] } {
   return { yaml: lines.join("\n"), unsupported };
 }
 
+/**
+ * P5g: one contrast of the ear lab: the list, the short check (always the first spelling: nobody can hear in a script,
+ * and the check must not say right or wrong) and what follows it. Then back to the walk course.
+ */
+export function earFlow(courseId: string, contrastId: string): string {
+  return [
+    ...header(`Ear lab: the short check of ${contrastId} (${courseId}), to the explanation or "you hear it".`),
+    ...switchCourse(courseId),
+    ...openLink("ear"),
+    ...waitId("ear-screen"),
+    ...shot("ear-list"),
+    ...scrollTo(literal(`ear-contrast-${contrastId}`)),
+    ...tapId(literal(`ear-contrast-${contrastId}`)),
+    ...waitId("ear-contrast-screen"),
+    ...scrollTo("ear-start"),
+    ...tapId("ear-start"),
+    ...waitId("ear-question"),
+    ...tapId("ear-replay"),
+    ...shot("ear-question"),
+    ...Array.from({ length: DIAGNOSTIC_TRIALS }, () => tapId("ear-option-0")).flat(),
+    ...waitId("ear-explain-.*|ear-status"),
+    ...shot("ear-after-check"),
+    ...switchCourse(WALK_COURSE),
+    `- stopApp`,
+    ``,
+  ].join("\n");
+}
+
+/** The first contrast any shipped course offers; none before its clips are committed. */
+export function earWalk(): { courseId: string; contrastId: string } | null {
+  for (const { id } of ALL_COURSE_BUNDLES) {
+    const first = earContrasts(id)[0];
+    if (first) return { courseId: id, contrastId: first.id };
+  }
+  return null;
+}
+
 /** QC 2026-10-29b ?2.4: the course whose stories have no bundled audio (device voice). */
 export const DEVICE_VOICE_COURSE = "de-vi";
 
@@ -449,6 +488,38 @@ export function speechUnavailableFlow(): string {
     ...waitId("exam-speech-unavailable"),
     ...assertId("exam-speech-skip"),
     ...shot("speech-exam-unavailable"),
+    `- stopApp`,
+    ``,
+  ].join("\n");
+}
+
+/**
+ * "Nói theo" (P5d), on the progress of the RC3 backup: French, placed at unit 6, so the practice is open. One sentence
+ * heard and one recording. The emulator's microphone may give silence or nothing: both ways on are right here, and the
+ * screenshot shows which came. Hearing one's own voice is for a real phone.
+ */
+export function shadowingFlow(): string {
+  return [
+    ...header("Nói theo: hear, say, compare, on the seeded French progress."),
+    ...switchCourse("fr-en"),
+    `- stopApp`,
+    ...openLink("practice"),
+    ...waitId("practice-review-words"),
+    ...scrollTo("practice-shadowing"),
+    ...tapId("practice-shadowing"),
+    ...waitId("shadow-sentence"),
+    ...shot("shadowing"),
+    ...tapId("shadow-hear-model"),
+    ...scrollTo("shadow-record"),
+    ...tapId("shadow-record"),
+    ...waitId("shadow-(stop|failed)"),
+    ...tapId("shadow-stop"),
+    `    optional: true`,
+    ...waitId("shadow-(compare|failed)"),
+    ...shot("shadowing-compare"),
+    ...scrollTo("shadow-next"),
+    ...tapId("shadow-next"),
+    ...waitId("shadow-sentence"),
     `- stopApp`,
     ``,
   ].join("\n");
@@ -685,10 +756,13 @@ export function buildSuite(): { files: Record<string, string>; problems: string[
   const stories = storiesFlow();
   if (stories.unsupported.length) problems.push(`stories: not automatable — ${stories.unsupported.join(", ")}`);
   files["stories.yaml"] = stories.yaml;
+  const ear = earWalk();
+  if (ear) files["ear.yaml"] = earFlow(ear.courseId, ear.contrastId);
   files["speech-unavailable.yaml"] = speechUnavailableFlow();
   const exam = examMockFlow();
   if (exam.unsupported.length) problems.push(`exam mock: not automatable — ${exam.unsupported.join(", ")}`);
   files["exam-mock.yaml"] = exam.yaml;
+  files["shadowing.yaml"] = shadowingFlow();
   files["export.yaml"] = exportFlow();
   files["profile.yaml"] = profileFlow();
   files["diagnostics-opus.yaml"] = opusDiagnosticsFlow();

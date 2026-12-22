@@ -45,10 +45,14 @@
  *   v13 P5i: `encounters` (words met in stories, apart from the review log)
  *       and `storyRecall` (questions inside a story, on by default) arrive.
  *       Every existing learner starts with no encounters.
- *   v16 P3d(pt): the re-key of v8 and v10 for pt, whose registry shipped with
- *       pt-vi after v15; see V16_REKEYED_TARGETS.
  *   v15 P5j: `trials` arrives, the trials of two ways of teaching on the
  *       learner's own words. Every existing learner starts with none.
+ *   v16 P5e: `grammar` arrives: which grammar rules the learner broke and
+ *       when. Every existing learner starts with none.
+ *   v17 P5g: `ear` arrives: checks and sessions of the ear lab, as counts
+ *       and times. Every existing learner starts with none.
+ *   v18 P3d(pt): the re-key of v8 and v10 for pt, whose registry shipped with
+ *       pt-vi after v17; see V18_REKEYED_TARGETS.
  *   v14 P5c: nothing in the blob moves. The learner store beside it holds the
  *       learner's own texts and words from here on; the number makes an older
  *       app refuse a backup whose texts it would silently leave out.
@@ -69,6 +73,7 @@ import {
   grandfatherLastActiveDay,
   grandfatherTodayField,
 } from "../dates";
+import { normalizeGrammar, type GrammarProgress } from "../grammar/progress";
 import { serializeCardKey } from "../learning/card-key";
 import { FR_COURSE_ID, frItemIdFor, isWordMappedFrSurface } from "../learning/ids-fr";
 import { idRegistryForLanguage } from "../learning/ids";
@@ -82,13 +87,14 @@ import { normalizeReadingAid, type ReadingAidSettings } from "../learning/readin
 import { estimateFsrsCardFromSm2 } from "../learning/sm2-migration";
 import { normalizeEncounters, normalizeStoryRecall, type Encounter } from "../stories/encounters";
 import type { SrsEntry } from "../srs";
+import { normalizeEar, type EarState } from "../ear/progress";
 import { normalizeTrials, type Trials } from "../trial/trial";
 import {
   emptyAssessmentState,
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 16;
+export const PERSIST_VERSION = 18;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -173,6 +179,10 @@ export type PersistedProgress = {
   storyRecall?: boolean;
   /** v15 (P5j). */
   trials?: Trials;
+  /** v16 (P5e). */
+  grammar?: GrammarProgress;
+  /** v17 (P5g). */
+  ear?: EarState;
 } & Record<string, unknown>;
 
 /** Route ids that practice sessions historically wrote into completedLessons. */
@@ -494,18 +504,18 @@ export const V8_REKEYED_TARGETS: readonly string[] = ["de", "en", "es", "fr", "i
  * already at v9 without the zh or ko registry, so v8 will not run for it again.
  * v10 therefore covers ko (ko-vi, P4e) and zh (added to the v8 list after RC5
  * was cut). rekeyRegistryCourses is idempotent: progress v8 already re-keyed
- * is untouched. pt came later and has its own step (v16).
+ * is untouched. pt came later and has its own step (v18).
  */
 export const V10_REKEYED_TARGETS: readonly string[] = ["ko", "zh"];
 
 /**
- * Target languages v16 re-keyed against (P3d(pt)). Builds of `main` from v11 to v15 have no pt registry, so
+ * Target languages v18 re-keyed against (P3d(pt)). Builds of `main` from v11 to v17 have no pt registry, so
  * progress of pt-en that they wrote is still keyed by its words, and v8 and v10 will not run for it again.
  */
-export const V16_REKEYED_TARGETS: readonly string[] = ["pt"];
+export const V18_REKEYED_TARGETS: readonly string[] = ["pt"];
 
 /** Every target whose surface-keyed progress a numbered step re-keyed. */
-export const REKEYED_TARGETS: readonly string[] = [...new Set([...V8_REKEYED_TARGETS, ...V10_REKEYED_TARGETS, ...V16_REKEYED_TARGETS])];
+export const REKEYED_TARGETS: readonly string[] = [...new Set([...V8_REKEYED_TARGETS, ...V10_REKEYED_TARGETS, ...V18_REKEYED_TARGETS])];
 
 const DAY_MS = 86_400_000;
 
@@ -662,10 +672,20 @@ export function migrateProgress(
     checkFailureSeam(15);
     state = { ...(state as PersistedProgress), trials: normalizeTrials((state as PersistedProgress).trials) };
   }
-  // v15 → v16 (P3d(pt)): re-key pt progress that v8 could not (its registry came later). Idempotent.
+  // v15 → v16 (P5e): valid notes already present are kept. Idempotent.
   if (fromVersion < 16 && toVersion >= 16) {
     checkFailureSeam(16);
-    state = rekeyRegistryCourses(state as PersistedProgress, V16_REKEYED_TARGETS);
+    state = { ...(state as PersistedProgress), grammar: normalizeGrammar((state as PersistedProgress).grammar) };
+  }
+  // v16 → v17 (P5g): sound results already present are kept. Idempotent.
+  if (fromVersion < 17 && toVersion >= 17) {
+    checkFailureSeam(17);
+    state = { ...(state as PersistedProgress), ear: normalizeEar((state as PersistedProgress).ear) };
+  }
+  // v17 → v18 (P3d(pt)): re-key pt progress that v8 could not (its registry came later). Idempotent.
+  if (fromVersion < 18 && toVersion >= 18) {
+    checkFailureSeam(18);
+    state = rekeyRegistryCourses(state as PersistedProgress, V18_REKEYED_TARGETS);
   }
   return state as PersistedProgress;
 }

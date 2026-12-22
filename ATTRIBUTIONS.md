@@ -105,6 +105,17 @@ Vietnamese glosses and example translations derived from the Vietnamese Wiktiona
 
 > P3a: the primary source of `glosses.vi` / `translations.vi`. Entries that only redirect are skipped; a lexeme without a Vietnamese sense carries the draft marker TODO:vi until the authoring toolkit (P3c) fills it — the marker blocks compile for any -vi course.
 
+## Kokoro-82M voice kokoro-af_bella
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_bella.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
 ## Kokoro-82M voice kokoro-af_heart
 
 - **License:** Apache-2.0
@@ -116,6 +127,50 @@ Course audio for en (no course yet) synthesized with Kokoro-82M (hexgrad, Apache
 
 > Selected by the audio canary ASR audit (mean WER/CER 0.1331 over 12 sampled strings, 0 technical failures). Model weights are never committed.
 
+## Kokoro-82M voice kokoro-af_kore
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_kore.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
+## Kokoro-82M voice kokoro-af_sarah
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/af_sarah.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
+## Kokoro-82M voice kokoro-am_echo
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_echo.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
+## Kokoro-82M voice kokoro-am_fenrir
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_fenrir.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
+
 ## Kokoro-82M voice kokoro-am_michael
 
 - **License:** Apache-2.0
@@ -126,6 +181,17 @@ Course audio for en (no course yet) synthesized with Kokoro-82M (hexgrad, Apache
 Course audio for en (no course yet) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_michael.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
 
 > Selected by the audio canary ASR audit (mean WER/CER 0.1238 over 12 sampled strings, 0 technical failures). Model weights are never committed.
+
+## Kokoro-82M voice kokoro-am_puck
+
+- **License:** Apache-2.0
+- **Source:** https://huggingface.co/hexgrad/Kokoro-82M/tree/f3ff3571791e39611d31c381e3a41a3af07b4987
+- **What:** neural TTS voice used at pipeline time to synthesize bundled course audio
+- **Retrieved:** 2026-12-22
+
+Course audio for the ear lab (en) synthesized with Kokoro-82M (hexgrad, Apache-2.0; kokoro 0.9.4) using the voices/am_puck.pt voice (Apache-2.0). Model and voice pinned at repository revision f3ff3571791e39611d31c381e3a41a3af07b4987; the model card is preserved verbatim in content/audio/model-cards/.
+
+> P5g: one of several synthetic voices of the ear lab, chosen for variety; it had no canary. Every clip passed the technical QA, and none that a recogniser heard as the other word is kept. Model weights are never committed.
 
 ## Kokoro-82M voice kokoro-ef_dora
 
@@ -314,6 +380,17 @@ Chinese course content for Vietnamese speakers by the Learning French with Tracy
 
 > P4d: clean-room authored; Vietnamese learner-facing text pending the D-10 review. The hand-chosen lexicon is recorded under original-lexicon-etl, its readings under cedict. HSK 3.0 levels (ivankra/hsk30) are a build-time anchor only. Ships under the repository's MIT grant like the other course packs.
 
+## Learning French with Tracy — authored ear lab (contrasts, explanations, word pairs)
+
+- **License:** MIT
+- **Source:** https://github.com/vansyson1308/learning-french-with-tracy
+- **What:** authored listening contrasts with Vietnamese explanations and word pairs
+- **Retrieved:** 2026-12-22
+
+Ear lab contrasts, explanations and word pairs authored by the Learning French with Tracy project.
+
+> P5g: no pair list or phonetics text was copied. The recordings and synthetic clips under assets/audio/<lang>-ear/ have sources of their own: the corpus for recordings of people, the voice model for synthetic ones.
+
 ## Learning French with Tracy — authored en-vi course (English for Vietnamese speakers)
 
 - **License:** MIT
@@ -357,6 +434,17 @@ French pedagogy content authored by the Learning French with Tracy project.
 German course content for Vietnamese speakers authored by the Learning French with Tracy project.
 
 > P3d(de): clean-room authored with the P3c authoring toolkit (plan/authoring/), every record validated before compile; Vietnamese learner-facing text pending native review (content/courses/de-vi.profile.json, release/KNOWN_LIMITATIONS.md). Linguistic facts and statistics come from the committed lexicon evidence (content/de/lexicon/derived/, kaikki-en CC BY-SA 4.0 — cited per concept); exam-track items reproduce public Goethe-Zertifikat A1: Start Deutsch 1 formats only, never official items. Ships under the repository's MIT grant like the other course packs.
+
+## Learning French with Tracy — authored grammar rules with mistake detectors
+
+- **License:** MIT
+- **Source:** https://github.com/vansyson1308/learning-french-with-tracy
+- **What:** authored rule cards (Vietnamese and English), examples and deterministic answer patterns per language
+- **Retrieved:** 2026-12-22
+
+Grammar rule cards, example sentences and mistake patterns authored by the Learning French with Tracy project.
+
+> P5e: no error corpus, grammar book or dictionary was copied. Every pattern is checked against all right answers of its own course at compile time. Ships under the repository's MIT grant like the course packs.
 
 ## Learning French with Tracy — authored Hán-Việt readings (ja, zh, ko)
 

@@ -17,8 +17,11 @@ import writing from "../writing/en-writing.json";
 import scenarios from "../interaction/en-scenarios.json";
 import examTracks from "../exam/en-exam-tracks.json";
 import dailyWords from "../lexicon/en-daily.json";
+import grammar from "../grammar/en.json";
 import stories from "../stories/en-stories.json";
 import { STORY_SENTENCE_ASSETS as storyAssets } from "../stories/en-story-assets";
+import ear from "../ear/en-ear.json";
+import { EAR_CLIP_ASSETS as earAssets } from "../ear/en-ear-assets";
 import type { CourseArtifacts } from "../../lib/content-registry";
 
-export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, stories, storyAssets };
+export const ARTIFACTS: CourseArtifacts = { ids, lexiconIndex, lexiconFallback, concepts, objectives, checkpoints, placement, attainment, claim, listening, reading, clipAssets, speech, writing, scenarios, examTracks, dailyWords, grammar, stories, storyAssets, ear, earAssets };

@@ -20,13 +20,17 @@ const LOOKUP: readonly Pairs[] = [
   },
   {
     contrast: "en.ae-e", categories: ["ae", "e"],
-    pairs: [["man", "men"], ["bad", "bed"], ["sad", "said"], ["sat", "set"], ["pan", "pen"], ["land", "lend"], ["sand", "send"], ["band", "bend"], ["bat", "bet"], ["pat", "pet"], ["gas", "guess"], ["lad", "led"], ["track", "trek"], ["flash", "flesh"], ["bag", "beg"], ["dad", "dead"], ["tan", "ten"], ["mat", "met"], ["cattle", "kettle"]],
+    pairs: [["man", "men"], ["bad", "bed"], ["sad", "said"], ["sat", "set"], ["pan", "pen"], ["land", "lend"], ["sand", "send"], ["band", "bend"], ["bat", "bet"], ["pat", "pet"], ["gas", "guess"], ["lad", "led"], ["track", "trek"], ["flash", "flesh"], ["bag", "beg"], ["dad", "dead"], ["tan", "ten"], ["mat", "met"], ["cattle", "kettle"], ["mass", "mess"]],
   },
   {
     contrast: "en.final-voicing", categories: ["voiced", "voiceless"],
     pairs: [["bed", "bet"], ["bad", "bat"], ["side", "sight"], ["ride", "right"], ["ride", "write"], ["wide", "white"], ["road", "wrote"], ["seed", "seat"], ["god", "got"], ["bag", "back"], ["leave", "leaf"], ["save", "safe"], ["prize", "price"], ["eyes", "ice"], ["knees", "niece"], ["plays", "place"], ["raise", "race"], ["rise", "rice"], ["peas", "peace"], ["said", "set"], ["led", "let"], ["need", "neat"], ["hid", "hit"], ["bid", "bit"], ["cold", "colt"], ["send", "sent"], ["build", "built"], ["spend", "spent"], ["lend", "lent"]],
   },
 ];
+
+/** The reviewed pairs of one contrast, each word with its side. */
+export const englishPairs = (contrast: string): { category: string; word: string }[][] =>
+  LOOKUP.filter((t) => t.contrast === contrast).flatMap((t) => t.pairs.map((pair) => pair.map((word, i) => ({ category: t.categories[i]!, word }))));
 
 /**
  * Is a final consonant said as in the word alone? /t d/ change before a vowel or h (flap, linking) and before y (did you),

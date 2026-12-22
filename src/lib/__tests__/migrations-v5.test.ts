@@ -36,8 +36,8 @@ function attempt(checkpointId: string, completedAt: number): PersistedAssessment
 }
 
 describe("v4 → v5: assessment per target language", () => {
-  test("PERSIST_VERSION is 16; course ids split on the first dash", () => {
-    expect(PERSIST_VERSION).toBe(16);
+  test("PERSIST_VERSION is 18; course ids split on the first dash", () => {
+    expect(PERSIST_VERSION).toBe(18);
     expect(targetCodeOfCourseId("fr-en")).toBe("fr");
     expect(targetCodeOfCourseId("fr-vi")).toBe("fr");
     expect(targetCodeOfCourseId("fr")).toBe("fr");

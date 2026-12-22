@@ -32,9 +32,14 @@ export type CourseArtifacts = {
   dailyWords?: unknown;
   /** P5h: bridge links, word pairs with other courses, sound rules. */
   bridge?: unknown;
+  /** P5e: grammar rules with their mistake detectors. */
+  grammar?: unknown;
   /** P5b graded stories + assetKey → bundled sentence audio module. */
   stories?: unknown;
   storyAssets?: Record<string, number>;
+  /** P5g: contrasts of the ear lab + clip key → bundled audio module. */
+  ear?: unknown;
+  earAssets?: Record<string, number>;
 };
 
 const EMPTY: CourseArtifacts = {};

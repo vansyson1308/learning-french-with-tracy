@@ -15,8 +15,10 @@
  */
 
 import type { UiLanguage } from "./i18n/translate";
+import { TUTOR_BUILT } from "./tutor/flag";
+import { PRIVACY_POLICY_VERSION_WITH_AI, WITH_AI, type AiEdits } from "./tutor/policy";
 
-export const PRIVACY_POLICY_VERSION = "1.5";
+export const PRIVACY_POLICY_VERSION = "1.6";
 export const PRIVACY_POLICY_EFFECTIVE = "2026-12-22";
 
 export type PolicySection = { title: string; paragraphs: string[] };
@@ -32,11 +34,11 @@ export const PRIVACY_POLICY_SECTIONS: readonly PolicySection[] = [
   {
     title: "What stays on your device",
     paragraphs: [
-      "Learning progress: which lessons you finished, points and streaks, spaced-repetition scheduling for words you have met, the results of the level checks you take, your placement result, and settings such as theme, app language and daily goal. In stories the app also notes the parts you read or listened to, the words you looked up and your answers to the questions inside a story (at most the latest 500 notes), to choose which words to show or ask. As with every review, the answers also go into your review history, together with the wrong word you chose. If you ask for a review schedule fitted to your memory, it is worked out from your own reviews on the device and kept there. If you start a trial of two ways of learning, the app keeps which of your words were taught which way and whether you remembered them; when the trial ends, only the counts and its dates stay. A result leaves the device only if you share it, and the file holds counts only. This is stored on your device in the app's private storage — a local database for your spaced-repetition cards and review history, and a settings store for everything else — and is not sent anywhere by the app.",
+      "Learning progress: which lessons you finished, points and streaks, spaced-repetition scheduling for words you have met, the results of the level checks you take, your placement result, and settings such as theme, app language and daily goal. In stories the app also notes the parts you read or listened to, the words you looked up and your answers to the questions inside a story (at most the latest 500 notes), to choose which words to show or ask. As with every review, the answers also go into your review history, together with the wrong word you chose. When an answer breaks a grammar rule that the app can explain, the app notes which rule and when (at most ten notes a rule), never what you wrote. If you ask for a review schedule fitted to your memory, it is worked out from your own reviews on the device and kept there. If you start a trial of two ways of learning, the app keeps which of your words were taught which way and whether you remembered them; when the trial ends, only the counts and its dates stay. A result leaves the device only if you share it, and the file holds counts only. If you use the ear lab, the app keeps for each pair of sounds how many answers were right and when; it does not use the microphone. This is stored on your device in the app's private storage — a local database for your spaced-repetition cards and review history, and a settings store for everything else — and is not sent anywhere by the app.",
       "Device backups: on iPhone, a backup of your phone (iCloud or a computer) can include the app's private storage under Apple's own backup terms; on Android the app opts out of automatic app-data backup, so your progress is copied off the phone only when you export a backup yourself. When you import a backup, and once when the app first moves your history into the local database, the app keeps a safety copy of your previous progress as a file in its own documents folder on the device.",
       "Texts you add yourself: when you paste a text or open a file to read it in the app, the app keeps the text, how far you have read, and any word you add with a meaning you wrote. It also notes the parts you read or listened to and the words you looked up in them (at most the latest 200 notes, apart from those for stories). It keeps them in the same private storage, sends them nowhere, and includes them in the backups you make. The file is opened through your device's own file picker, so the app sees only the file you choose. You can delete each text and each word in the app; safety copies and backups made earlier still contain them.",
       "The dictionaries bundled with the app (word data, pronunciation, examples) are read-only content; apart from the words you look up inside a story or a text of your own, using them records nothing about you.",
-      "Nothing you write in writing practice is stored beyond checking your answer and showing you feedback; it is not kept in progress data.",
+      "Nothing you write in writing practice is kept in progress data; it is used to check your answer and show you feedback. At most the grammar rule it broke is noted, as described above.",
     ],
   },
   {
@@ -46,6 +48,7 @@ export const PRIVACY_POLICY_SECTIONS: readonly PolicySection[] = [
       "To understand what you said, the app uses your device's operating-system speech recognition (Apple's speech framework on iPhone, the Android speech recognizer on Android). The app asks for on-device recognition whenever your device supports it and has the speech pack for the language you are learning installed. If it does not, the operating system's service may send the audio to the platform provider (Apple or Google) to be recognized, under that provider's own privacy terms. The app does not operate any speech server and never receives your audio from anyone.",
       "Before a spoken check that could use network-backed recognition, the app tells you so and lets you choose to skip it. Skipping never counts against you.",
       "What the app keeps: the recognized text is used only to check your answer and is held in memory for the current session; it is not written to your progress data or to backups. In practice mode, when your device supports it, a recording of your attempt is saved in a temporary cache folder so you can listen to yourself; it is deleted when you move on and the whole folder is swept at the end of the session. Scored checks never keep a recording.",
+      "In \"Shadowing\", where you say a sentence after a model, no speech recognition runs: your device only records you, so that you can hear yourself after the model. There is one such recording at a time, in the app's temporary cache folder. It is deleted when you record again, go on, close the screen or leave the app, and at the latest the next time the app starts. The app does not judge it, turn it into text or send it anywhere.",
       "You can withdraw microphone or speech-recognition permission at any time in your device's settings. Every lesson, reading, listening and writing feature keeps working without them; only the speaking parts are then skipped.",
     ],
   },
@@ -104,7 +107,7 @@ export const PRIVACY_POLICY_SECTIONS_VI: readonly PolicySection[] = [
   {
     title: "Những gì ở lại trên thiết bị của bạn",
     paragraphs: [
-      "Tiến độ học: bài học bạn đã hoàn thành, điểm và chuỗi ngày, lịch ôn tập ngắt quãng cho các từ bạn đã gặp, kết quả các bài kiểm tra trình độ bạn làm, kết quả kiểm tra đầu vào, và các cài đặt như giao diện, ngôn ngữ hiển thị và mục tiêu hằng ngày. Khi bạn đọc truyện, ứng dụng còn ghi lại phần bạn đã đọc hoặc nghe, những từ bạn tra và câu trả lời của bạn cho các câu hỏi trong truyện (nhiều nhất là 500 ghi chép gần nhất), để chọn từ nào cần hiện nghĩa hoặc cần hỏi. Như mọi lần ôn, các câu trả lời này cũng được ghi vào lịch sử ôn tập, kèm từ bạn chọn nhầm. Nếu bạn yêu cầu một lịch ôn khớp với trí nhớ của mình, lịch đó được tính từ chính các lần ôn của bạn ngay trên thiết bị và được giữ ở đó. Nếu bạn bắt đầu một thử nghiệm so hai cách học, ứng dụng ghi lại từ nào của bạn được học theo cách nào và bạn có nhớ từ đó không; khi thử nghiệm kết thúc, chỉ còn lại các con số và ngày bắt đầu, ngày kết thúc. Kết quả chỉ rời thiết bị khi bạn chia sẻ, và tệp đó chỉ có số lượng. Dữ liệu này được lưu trên thiết bị của bạn trong bộ nhớ riêng của ứng dụng — một cơ sở dữ liệu cục bộ cho thẻ ôn tập ngắt quãng và lịch sử ôn tập, và một kho cài đặt cho mọi thứ còn lại — và không được ứng dụng gửi đi đâu cả.",
+      "Tiến độ học: bài học bạn đã hoàn thành, điểm và chuỗi ngày, lịch ôn tập ngắt quãng cho các từ bạn đã gặp, kết quả các bài kiểm tra trình độ bạn làm, kết quả kiểm tra đầu vào, và các cài đặt như giao diện, ngôn ngữ hiển thị và mục tiêu hằng ngày. Khi bạn đọc truyện, ứng dụng còn ghi lại phần bạn đã đọc hoặc nghe, những từ bạn tra và câu trả lời của bạn cho các câu hỏi trong truyện (nhiều nhất là 500 ghi chép gần nhất), để chọn từ nào cần hiện nghĩa hoặc cần hỏi. Như mọi lần ôn, các câu trả lời này cũng được ghi vào lịch sử ôn tập, kèm từ bạn chọn nhầm. Khi một câu trả lời sai vì một quy tắc ngữ pháp mà ứng dụng giải thích được, ứng dụng ghi lại đó là quy tắc nào và vào lúc nào (nhiều nhất mười ghi chép cho mỗi quy tắc), không bao giờ ghi câu bạn đã viết. Nếu bạn yêu cầu một lịch ôn khớp với trí nhớ của mình, lịch đó được tính từ chính các lần ôn của bạn ngay trên thiết bị và được giữ ở đó. Nếu bạn bắt đầu một thử nghiệm so hai cách học, ứng dụng ghi lại từ nào của bạn được học theo cách nào và bạn có nhớ từ đó không; khi thử nghiệm kết thúc, chỉ còn lại các con số và ngày bắt đầu, ngày kết thúc. Kết quả chỉ rời thiết bị khi bạn chia sẻ, và tệp đó chỉ có số lượng. Nếu bạn dùng phòng luyện tai, ứng dụng giữ lại bạn đã trả lời đúng bao nhiêu câu và vào lúc nào, cho từng nhóm âm; phần này không dùng micrô. Dữ liệu này được lưu trên thiết bị của bạn trong bộ nhớ riêng của ứng dụng — một cơ sở dữ liệu cục bộ cho thẻ ôn tập ngắt quãng và lịch sử ôn tập, và một kho cài đặt cho mọi thứ còn lại — và không được ứng dụng gửi đi đâu cả.",
       "Sao lưu thiết bị: trên iPhone, bản sao lưu điện thoại (iCloud hoặc máy tính) có thể bao gồm bộ nhớ riêng của ứng dụng theo điều khoản sao lưu của Apple; trên Android, ứng dụng không tham gia sao lưu dữ liệu ứng dụng tự động, nên tiến độ của bạn chỉ được sao chép ra khỏi điện thoại khi chính bạn xuất bản sao lưu. Khi bạn nhập một bản sao lưu, và một lần duy nhất khi ứng dụng chuyển lịch sử của bạn vào cơ sở dữ liệu cục bộ, ứng dụng giữ một bản sao an toàn của tiến độ trước đó dưới dạng tệp trong thư mục tài liệu riêng của nó trên thiết bị.",
       "Bài đọc bạn tự thêm: khi bạn dán một văn bản hoặc mở một tệp để đọc trong ứng dụng, ứng dụng giữ văn bản đó, chỗ bạn đã đọc tới, và những từ bạn thêm cùng nghĩa do bạn ghi. Ứng dụng còn ghi lại phần bạn đã đọc hoặc nghe và những từ bạn tra trong các bài này (nhiều nhất là 200 ghi chép gần nhất, tách riêng với truyện). Ứng dụng giữ chúng trong cùng bộ nhớ riêng, không gửi đi đâu cả, và đưa chúng vào các bản sao lưu bạn tạo. Tệp được mở qua trình chọn tệp của chính thiết bị, nên ứng dụng chỉ thấy tệp bạn chọn. Bạn có thể xóa từng bài và từng từ trong ứng dụng; các bản sao an toàn và bản sao lưu tạo trước đó vẫn còn chứa chúng.",
       "Các từ điển đi kèm ứng dụng (dữ liệu từ, cách phát âm, ví dụ) là nội dung chỉ đọc; ngoài những từ bạn tra trong truyện hoặc trong bài đọc của bạn, việc dùng chúng không ghi lại gì về bạn.",
@@ -118,6 +121,7 @@ export const PRIVACY_POLICY_SECTIONS_VI: readonly PolicySection[] = [
       "Để hiểu bạn đã nói gì, ứng dụng dùng tính năng nhận dạng giọng nói của hệ điều hành trên thiết bị (khung nhận dạng giọng nói của Apple trên iPhone, bộ nhận dạng giọng nói của Android trên Android). Ứng dụng yêu cầu nhận dạng ngay trên thiết bị bất cứ khi nào thiết bị của bạn hỗ trợ và đã cài gói nhận dạng cho ngôn ngữ bạn đang học. Nếu không, dịch vụ của hệ điều hành có thể gửi âm thanh đến nhà cung cấp nền tảng (Apple hoặc Google) để nhận dạng, theo điều khoản quyền riêng tư của chính nhà cung cấp đó. Ứng dụng không vận hành máy chủ nhận dạng giọng nói nào và không bao giờ nhận âm thanh của bạn từ bất kỳ ai.",
       "Trước một bài kiểm tra nói có thể dùng nhận dạng qua mạng, ứng dụng sẽ báo cho bạn biết và cho bạn chọn bỏ qua. Bỏ qua không bao giờ bị tính là điểm trừ.",
       "Những gì ứng dụng giữ lại: văn bản được nhận dạng chỉ dùng để kiểm tra câu trả lời và được giữ trong bộ nhớ tạm cho phiên hiện tại; nó không được ghi vào dữ liệu tiến độ hay bản sao lưu. Ở chế độ luyện tập, khi thiết bị hỗ trợ, bản ghi âm lượt thử của bạn được lưu trong một thư mục bộ nhớ đệm tạm thời để bạn nghe lại chính mình; nó bị xóa khi bạn chuyển bước và cả thư mục được dọn sạch khi kết thúc phiên. Các bài kiểm tra có chấm điểm không bao giờ giữ bản ghi âm.",
+      "Trong phần “Nói theo”, khi bạn nói lại một câu theo mẫu, ứng dụng không dùng nhận dạng giọng nói: thiết bị chỉ ghi âm để bạn nghe lại giọng mình sau câu mẫu. Mỗi lúc chỉ có một bản ghi như vậy, trong thư mục bộ nhớ đệm tạm thời của ứng dụng. Nó bị xóa khi bạn nói lại, sang câu khác, đóng màn hình hoặc rời ứng dụng, và chậm nhất là lần mở ứng dụng kế tiếp. Ứng dụng không chấm bản ghi này, không chuyển nó thành văn bản và không gửi nó đi đâu.",
       "Bạn có thể thu hồi quyền micrô hoặc nhận dạng giọng nói bất cứ lúc nào trong cài đặt của thiết bị. Mọi tính năng bài học, đọc, nghe và viết vẫn hoạt động mà không cần các quyền đó; chỉ các phần nói sẽ được bỏ qua.",
     ],
   },
@@ -174,21 +178,28 @@ export const PRIVACY_POLICY_HEADING: Record<UiLanguage, string> = {
   vi: "Chính sách quyền riêng tư",
 };
 
-/** The policy sections in a UI language. */
-export function privacyPolicySections(lang: UiLanguage): readonly PolicySection[] {
-  return BY_LANGUAGE[lang];
+/** P5f. Without EXPO_PUBLIC_TUTOR=1 Metro answers ./tutor/policy with nothing, and `ai` is then never true.
+ *  The new section stands before "Backups", where the text about what can leave the phone ends. */
+const AI_SECTION_AT = 3;
+function withAi(sections: readonly PolicySection[], { replace, section }: AiEdits): PolicySection[] {
+  const edited = sections.map((s) => ({ title: s.title, paragraphs: s.paragraphs.map((p) => replace.reduce((text, [from, to]) => text.replace(from, to), p)) }));
+  return [...edited.slice(0, AI_SECTION_AT), section, ...edited.slice(AI_SECTION_AT)];
+}
+
+/** The policy sections in a UI language, for a build with or without the AI help (default: this build). */
+export function privacyPolicySections(lang: UiLanguage, ai: boolean = TUTOR_BUILT): readonly PolicySection[] {
+  return ai ? withAi(BY_LANGUAGE[lang], WITH_AI[lang]) : BY_LANGUAGE[lang];
 }
 
 /** Version line in a UI language. */
-export function privacyPolicyVersionLine(lang: UiLanguage): string {
-  return lang === "vi"
-    ? `Phiên bản ${PRIVACY_POLICY_VERSION} — hiệu lực từ ${PRIVACY_POLICY_EFFECTIVE}`
-    : `Version ${PRIVACY_POLICY_VERSION} — effective ${PRIVACY_POLICY_EFFECTIVE}`;
+export function privacyPolicyVersionLine(lang: UiLanguage, ai: boolean = TUTOR_BUILT): string {
+  const version = ai ? PRIVACY_POLICY_VERSION_WITH_AI : PRIVACY_POLICY_VERSION;
+  return lang === "vi" ? `Phiên bản ${version} — hiệu lực từ ${PRIVACY_POLICY_EFFECTIVE}` : `Version ${version} — effective ${PRIVACY_POLICY_EFFECTIVE}`;
 }
 
-function renderOne(lang: UiLanguage): string[] {
-  const lines: string[] = [`# ${PRIVACY_POLICY_HEADING[lang]}`, "", privacyPolicyVersionLine(lang), ""];
-  for (const section of BY_LANGUAGE[lang]) {
+function renderOne(lang: UiLanguage, ai: boolean): string[] {
+  const lines: string[] = [`# ${PRIVACY_POLICY_HEADING[lang]}`, "", privacyPolicyVersionLine(lang, ai), ""];
+  for (const section of privacyPolicySections(lang, ai)) {
     lines.push(`## ${section.title}`, "");
     for (const paragraph of section.paragraphs) lines.push(paragraph, "");
   }
@@ -196,6 +207,6 @@ function renderOne(lang: UiLanguage): string[] {
 }
 
 /** The policy as Markdown — English, then Vietnamese (release/PRIVACY_POLICY.md is exactly this). */
-export function renderPrivacyPolicyMarkdown(): string {
-  return [...renderOne("en"), "---", "", ...renderOne("vi")].join("\n");
+export function renderPrivacyPolicyMarkdown(ai: boolean = TUTOR_BUILT): string {
+  return [...renderOne("en", ai), "---", "", ...renderOne("vi", ai)].join("\n");
 }
