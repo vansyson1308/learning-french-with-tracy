@@ -86,26 +86,60 @@ export function ownerListeningLines(lang: string, rows: (ReviewRow & { assetPath
   return rows.map((r) => `- [ ] ${lang}: nghe xem có bị méo/rè không — \`${r.clipId}\` «${r.transcript}»${r.assetPath ? ` (\`${r.assetPath}\`)` : ""}`);
 }
 
-/** From this many words more than its text on, a new clip says something that is not in the script. */
-export const WORDS_BEYOND = 3;
+/** From this many words more or fewer than its text on, a sampled voice said something else than the script. */
+export const WORDS_OFF = 3;
+const MISSING_SHARE = 0.35;
+/** A long text loses its last sentence without reaching that share (run 51098028470: 9 words of 40). */
+const MISSING_WORDS = 5;
 
 const latinWords = (text: string) => text.toLowerCase().split(/[^\p{L}]+/u).filter((w) => /\p{Script=Latin}/u.test(w)).length;
 
 /**
- * How many words the recogniser heard beyond the text. Run 51084502476 kept a line of an exam that went
- * on with made-up words: its length was inside the speaking-rate band. Numbers are left out on both sides
- * only as digits, so "42 euros" for "quarante-deux euros" counts as fewer, never as more. Latin script only.
+ * What a sampled voice (Parler) added to its text or left out, by the recogniser's transcript; null when neither.
+ *
+ * Run 51084502476 kept a line of an exam that went on with made-up words, and run 41364808723 sentences that
+ * stop half way: length and speaking rate were inside the band. The other engines always say the same thing for
+ * a text, so making a clip again changes nothing; they are left to the review list. So are texts of one or two
+ * words, for which the recogniser itself makes sentences up. Digits count as no word: "42 euros" for
+ * "quarante-deux euros" is never more, and each number excuses four missing words.
  */
-export function wordsBeyond(text: string, heard: string): number {
-  return Math.max(0, latinWords(heard) - latinWords(text));
+export function offScript(voiceIds: readonly string[], text: string, heard: string | undefined): string | null {
+  const said = latinWords(text);
+  if (heard === undefined || said < WORDS_OFF || !voiceIds.some((v) => v.startsWith("parler-"))) return null;
+  const more = latinWords(heard) - said;
+  if (more >= WORDS_OFF) return `${more} words beyond the text: "${heard}"`;
+  // One number in digits stands for up to this many words of the text.
+  const missing = -more - 4 * (heard.match(/\d+/g) ?? []).length;
+  if (missing >= MISSING_WORDS || (missing >= WORDS_OFF && missing >= said * MISSING_SHARE)) return `${-more} words of the text missing: "${heard}"`;
+  return null;
 }
 
-/** The assets of an earlier run that a new run must make again: failed the technical checks, or say more than their text. */
+/**
+ * A word or a noun with its article (up to three words) from a sampled voice that the recogniser did not write down as
+ * it stands. offScript leaves these out, because the recogniser guesses on short clips; but another take that it does
+ * understand is the better clip, and 93 of the 394 German nouns of run 51099281017 were not understood ("der Fußball":
+ * "Yes, who's Paul?"). So this never fails a run; `reuse-prune --retake true` makes such clips again.
+ */
+export function misheardWord(voiceIds: readonly string[], text: string, heard: string | undefined): boolean {
+  const said = latinWords(text);
+  if (heard === undefined || said === 0 || said > 3 || /\d/.test(heard) || !voiceIds.some((v) => v.startsWith("parler-"))) return false;
+  const letters = (s: string) => s.toLowerCase().replace(/ß/g, "ss").replace(/[^\p{L}]+/gu, "");
+  return letters(heard) !== letters(text);
+}
+
+/** The assets of an earlier run that a new run must make again: they failed the technical checks or are off their script. */
 export function assetsToMakeAgain(
   tech: readonly { assetKey: string; technical: "pass" | "fail" }[],
-  plan: readonly { clipId: string; assetKey: string; text: string }[],
-  asr: Record<string, { text: string } | undefined>
+  plan: readonly { clipId: string; assetKey: string; text: string; segments: readonly { voiceId: string }[] }[],
+  asr: Record<string, { text: string } | undefined>,
+  retakeWords = false
 ): string[] {
-  const beyond = plan.filter((c) => wordsBeyond(c.text, asr[c.clipId]?.text ?? "") >= WORDS_BEYOND).map((c) => c.assetKey);
-  return [...new Set([...tech.filter((c) => c.technical !== "pass").map((c) => c.assetKey), ...beyond])];
+  const off = plan
+    .filter((c) => {
+      const voices = c.segments.map((s) => s.voiceId);
+      const heard = asr[c.clipId]?.text;
+      return offScript(voices, c.text, heard) !== null || (retakeWords && misheardWord(voices, c.text, heard));
+    })
+    .map((c) => c.assetKey);
+  return [...new Set([...tech.filter((c) => c.technical !== "pass").map((c) => c.assetKey), ...off])];
 }
