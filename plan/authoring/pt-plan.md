@@ -1,5 +1,26 @@
 # P3d(pt) — variety decision and working notes
 
+## Status (2026-12-22, after session 1)
+
+Everything is staged under `content/pt/_drafts/staged/`; nothing is promoted or compiled. Rebuild with `bash content/pt/_drafts/_generators/pt-pipeline.sh` (two runs are byte-identical).
+
+| Layer | State | Source |
+|---|---|---|
+| Lexicon | 1,031 lexemes: A1 864, A2-1 156, Portugal's forms 11; 518 nouns with article, gender and plural | `core-*.txt`, `pt-lex.py`; `_drafts/lexicon/REPORT.md` |
+| Objectives | 35 (14 required for the estimate), claim policy, attainment, RESEARCH.md | `pt-objectives.py`, `pt-policy.py` |
+| Units | 6 sections, 27 units, 108 empty lessons, 194 unit words, guidebooks in Vietnamese; syllabus of 864 A1 lexemes by unit | `pt-units.py` |
+| Concept cards | 20 cards, 36 paradigm tables (16 irregular, 20 regular), cells from `derived/morphology.json` | `pt-concepts.py` |
+| Language plugins | runtime and build rules, pt gates, the regional note on the teach card | `src/lib/languages/pt.ts`, `scripts/lib/languages/{pt,pt-gates}.ts` |
+
+`course-draft validate --target pt` has no error for these layers. What it still lists belongs to later steps: the stub exercises of the 108 empty lessons, `nasal-vowels` not shown by any lesson flow, no `checkpoints.json` and `placement.json` (attainment reads the first), and no `pt-vi` entry in `release/KNOWN_LIMITATIONS.md` (write it when the course is promoted).
+
+**Next step: lessons** (`pt-lessons-s1…s6.py`, model `it-lessons-*`).
+- Each lexeme must be taught at least twice. The syllabus only gives each word a unit; the lessons have to prove the second exposure, so check it with a count.
+- Show `pt:concept:nasal-vowels` in a lesson flow with at least 6 exercises after it and 4 minimal pairs (gate in `pt-gates.ts`).
+- List *Chamo-me …* and *estou a comer* as accepted answers; words of Portugal are handled by `alignAnswerToKey`.
+- Two guidebooks and the cards write the contraction rule as "de + o"; keep that notation out of exercise targets, where the contraction gate reads it as an error.
+- Add `content/pt/languagetool-allow.json` and a pt-vi line to the CI job `languagetool`.
+
 ## Decision (2026-12-22, D-12 applied): `pt-vi` teaches Brazilian Portuguese; Portugal's forms are notes and accepted answers
 
 D-12 (`plan/prompts/QC-2026-10-31.md`) makes pt-PT the text model only if two clean pt-PT speakers pass QA. Today there is at most one, and it cannot run in this repository. So text and audio are pt-BR (Kokoro-82M `pm_alex` and `pf_dora`, Apache-2.0, already chosen by the pt audition in `content/pt/reception/`), and `content/pt/VARIETY.md` says how Portugal's forms are treated. The ACESSO track stays `formatFidelity: "partial"` and says in Vietnamese that the exam itself is European Portuguese.

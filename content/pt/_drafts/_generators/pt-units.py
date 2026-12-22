@@ -179,7 +179,7 @@ Vài từ hay gặp không theo quy tắc: *o dia* (ngày), *o problema* (vấn 
 - *em + o = no*, *em + a = na*: *na mesa* — trên bàn
 - *a + o = ao*, *por + o = pelo*
 
-Tiếng Việt giữ các từ này tách rời. Ở đây chúng luôn viết liền.
+Tiếng Việt giữ các từ này tách rời. Ở đây chúng viết liền.
 """, [("o livro", "📖"), ("a casa", "🏠"), ("a mesa", "🪑"), ("a cadeira", "💺"), ("a porta", "🚪"), ("a janela", "🪟"), ("o amigo", "🧑‍🤝‍🧑"), ("a amiga", "👭"), ("o nome", "📛"), ("a chave", "🔑"), ("a flor", "🌸"), ("o dia", "📆"), ("o problema", "⚠️"), ("o quarto", "🛏️")],
      [("o hay a?", O("articles.gender")), ("Số nhiều", O("articles.plurals", "articles.gender")), ("do, na, ao, pelo", O("articles.contractions")), ("Ôn: mạo từ", O("articles.gender", "articles.contractions", "articles.plurals"))])
 
@@ -245,7 +245,7 @@ unit(2, "unit-d", "ud", "Số từ 0 đến 100", "Đếm, tuổi, giá tiền b
 - 35 — *trinta e cinco*
 - 100 — *cem*
 
-Tiếng Việt nói liền "hai mươi mốt". Ở đây luôn có *e* (và) ở giữa.
+Tiếng Việt nói liền "hai mươi mốt". Ở đây có *e* (và) ở giữa.
 
 ### Số 1 và số 2 có hai giống
 - *um livro*, *uma casa*
@@ -569,7 +569,7 @@ Ai + làm gì + ở đâu: *Minha mãe trabalha no hospital.* Trật tự này g
 - *Gosto de dançar.* — Tôi thích nhảy.
 - *Gosto do Brasil.* — Tôi thích Brazil. Ở đây *de + o* thành *do*.
 
-Đừng dịch từng chữ "tôi thích cà phê". Sau *gostar* luôn cần *de*.
+Đừng dịch từng chữ "tôi thích cà phê". Sau *gostar* phải có *de*.
 """, [("mas", "⚖️"), ("porque", "🤔"), ("também", "➕")],
      [("Ai làm gì?", O("writing.phrases_sentences")), ("Phủ định và câu hỏi", O("writing.phrases_sentences", "syntax.negation_questions")), ("Tôi thích", O("writing.phrases_sentences", "verbs.modals_gostar")), ("Ôn: viết câu", O("writing.phrases_sentences"))])
 
