@@ -299,6 +299,8 @@ describe("sentences a course does not play", () => {
     expect(unfitSentence("ko", say("홍 의원은 웃었다"), names)).toBe("public figure");
     expect(unfitSentence("ko", say("성춘향은 웃었다"), names)).toBeNull();
     expect([isKoreanName("성춘향은", null, names), isKoreanName("변씨의", null, names), isKoreanName("정", "과장은", names), isKoreanName("정부는", null, names)]).toEqual([true, true, true, false]);
+    // A full name without a title, by its shape.
+    expect([isKoreanName("임꺽정", null, names), isKoreanName("박문수는", null, names), isKoreanName("소리가", null, names), isKoreanName("고속도로", null, names)]).toEqual([false, true, false, false]);
   });
 });
 

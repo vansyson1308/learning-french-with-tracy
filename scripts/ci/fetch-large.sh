@@ -21,7 +21,12 @@ mkdir -p "$(dirname "$out")"
 # One line a minute, so that a slow transfer is visible in the log (it stops with this script).
 ( while sleep 60; do printf 'fetch-large: %s bytes\n' "$(stat -c %s "$part" 2>/dev/null || echo 0)"; done ) &
 ticker=$!
-trap 'pkill -P "$ticker" 2>/dev/null; kill "$ticker" 2>/dev/null || true' EXIT
+stop_ticker() {
+  # shellcheck disable=SC2046 # the ids are separate words
+  kill "$ticker" $(pgrep -P "$ticker") 2>/dev/null
+  wait "$ticker" 2>/dev/null
+}
+trap stop_ticker EXIT
 size() { stat -c %s "$part" 2>/dev/null || echo 0; }
 done_with() {
   mv -f "$part" "$out"
@@ -57,10 +62,12 @@ while :; do
       if [ "$after" -le "$before" ]; then break; fi
       barren=0
     done
+    # Mirrors refuse a busy client for minutes at a time: wait longer after each try, six and a half minutes in all.
     barren=$((barren + 1))
-    if [ "$barren" -ge $(($# * 3)) ]; then
+    if [ "$barren" -ge 12 ]; then
       echo "fetch-large: $barren tries in a row brought nothing; stopped at $(size) bytes"
       exit 3
     fi
+    sleep $((${FETCH_PAUSE:-5} * barren))
   done
 done

@@ -531,7 +531,7 @@ function report() {
     const held = holdOut(chosen);
     for (const x of chosen) {
       copyFileSync(workFile(`clips-${stage}/${x.file}`), path.join(out, "clips", x.file));
-      list.push({ contrast: spec.id, category: x.category, word: x.word, ...(x.said ? { said: x.said } : {}), foil: x.foil, voice: x.speaker, sex: x.sex, file: x.file, durationSec: x.durationSec, bytes: x.bytes, heldOut: held.speakers.includes(x.speaker) ? "voice" : held.words.includes(x.word) ? "word" : null });
+      list.push({ contrast: spec.id, category: x.category, word: x.word, ...(x.said ? { said: x.said } : {}), foil: x.foil, voice: x.speaker, sex: x.sex, file: x.file, ...(stage === "utterances" ? { sentence: byId.get(x.utterance)!.text } : {}), durationSec: x.durationSec, bytes: x.bytes, heldOut: held.speakers.includes(x.speaker) ? "voice" : held.words.includes(x.word) ? "word" : null });
     }
     const attempted = judged.attempted[spec.id] ?? 0;
     return {
