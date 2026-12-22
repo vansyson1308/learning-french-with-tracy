@@ -34,7 +34,7 @@ afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v9 → v10: Korean and Chinese re-key", () => {
   test("ko and zh are the v10 targets; the compiled ko registry is the frozen map", () => {
-    expect(PERSIST_VERSION).toBe(10);
+    expect(PERSIST_VERSION).toBe(11);
     expect([...V10_REKEYED_TARGETS].sort()).toEqual(["ko", "zh"]);
     expect(idRegistryForLanguage("ko")?.surfaceToId).toEqual(frozenMap as Record<string, string>);
     expect((koLexicon as { lexemes: { legacySurfaces?: string[] }[] }).lexemes.some((l) => l.legacySurfaces?.length)).toBe(false);
@@ -76,7 +76,7 @@ describe("v9 → v10: Korean and Chinese re-key", () => {
 
   test("progress v8 already re-keyed passes v10 unchanged; the step is idempotent; the failure seam propagates", () => {
     const at9 = migrateProgress(rc3(zhFixture), 3, NOW, 9);
-    expect(migrateProgress(clone(at9), 9, NOW)).toEqual(at9);
+    expect(migrateProgress(clone(at9), 9, NOW, 10)).toEqual(at9);
     const once = migrateProgress(rc3(koFixture), 3, NOW);
     expect(migrateProgress(clone(once), 9, NOW)).toEqual(once);
     __setMigrationFailureForTests(10);

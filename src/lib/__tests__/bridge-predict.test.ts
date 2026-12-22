@@ -156,7 +156,7 @@ describe("TODAY with a bridge", () => {
 
   test("without them the plan is exactly the plan without a bridge", () => {
     const steps = compose({ bridge: bridgeFor("ko-vi"), heldElsewhere: new Set() }).steps;
-    expect(steps.filter((s) => s.type !== "predict")).toEqual(compose().steps);
+    expect<SessionStep[]>(steps.filter((s) => s.type !== "predict")).toEqual(compose().steps);
     expect(guesses(compose({ bridge: null }).steps)).toEqual([]);
   });
 });

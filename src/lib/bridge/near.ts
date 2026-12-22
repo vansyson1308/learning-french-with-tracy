@@ -4,6 +4,7 @@
  * the pairs come from reviewed data (scripts/lib/bridge.ts `nearWords`).
  */
 import type { FsrsCardState } from "../learning/scheduler";
+import { hashSeed } from "../review-builder";
 
 import type { Bridge } from "./content";
 
@@ -31,4 +32,14 @@ export function nearlyKnown(bridge: Bridge | null, held: ReadonlySet<string>, ca
     const via = twins.find((id) => held.has(id));
     return via === undefined ? [] : [{ itemId, via }];
   });
+}
+
+/** The Today card shows from this many words; the check asks at most this many of them. */
+export const NEAR_CARD_MIN = 6;
+export const NEAR_CHECK_SIZE = 6;
+
+/** The words to ask today: spread over the list, another part of it each day. */
+export function nearSample(near: readonly NearWord[], day: string): string[] {
+  const order = near.map((w) => ({ id: w.itemId, at: hashSeed(`${day}|${w.itemId}`) })).sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
+  return order.slice(0, NEAR_CHECK_SIZE).map((w) => w.id);
 }

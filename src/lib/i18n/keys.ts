@@ -231,6 +231,12 @@ export type MessageKey =
   | "listening.noDeviceVoiceHint"
   | "listening.noDeviceVoiceHintIos"
   | "listening.skipNoVoice"
+  | "near.body"
+  | "near.card"
+  | "near.check"
+  | "near.none"
+  | "near.open"
+  | "near.title"
   | "onboarding.courseLabel"
   | "onboarding.courseMeta"
   | "onboarding.dailyGoal"
@@ -390,6 +396,8 @@ export type MessageKey =
   | "profile.importHint"
   | "profile.importTitle"
   | "profile.imported"
+  | "profile.keepWarm"
+  | "profile.keepWarmHint"
   | "profile.language"
   | "profile.language.en"
   | "profile.language.system"
@@ -596,6 +604,9 @@ export type MessageKey =
   | "vocab.sort.course"
   | "vocab.sort.frequency"
   | "vocab.title"
+  | "warm.body"
+  | "warm.open"
+  | "warm.title"
   | "weekday.0"
   | "weekday.1"
   | "weekday.2"
@@ -604,4 +615,4 @@ export type MessageKey =
   | "weekday.5"
   | "weekday.6";
 
-export const MESSAGE_KEY_COUNT = 602;
+export const MESSAGE_KEY_COUNT = 613;

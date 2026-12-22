@@ -13,6 +13,7 @@ import { defaultCourseId } from "./course-profile";
 import { addDays, dayString, localWeek } from "./dates";
 import { serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
+import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
 import type { PrimerPassedRecord } from "./learning/primer-progress";
 import type { ReadingAidSettings } from "./learning/reading-aid";
 import { applyEvidence } from "./learning/engine";
@@ -110,6 +111,8 @@ type ProgressState = {
   readingAid: ReadingAidSettings;
   /** P4c (v9): courses whose script primer checkpoint the learner passed; absent key = not passed. */
   primerPassed: PrimerPassedRecord;
+  /** P5h (v11): Today offers a few reviews of the other language. */
+  keepWarm: boolean;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
   activeDays: Record<string, DayActivity>;
@@ -189,6 +192,7 @@ type ProgressState = {
    * evidence; only a pass is ever stored.
    */
   markPrimerPassed: (courseId: string) => void;
+  setKeepWarm: (on: boolean) => void;
   finishOnboarding: (courseId: string, goal: number) => void;
   /** Commit the pending learner-store buffer (one transaction); safe when empty. */
   flushLearner: () => Promise<void>;
@@ -303,6 +307,7 @@ export const useProgress = create<ProgressState>()(
       dailyNewWords: DAILY_NEW_WORDS_DEFAULT,
       readingAid: {},
       primerPassed: {},
+      keepWarm: KEEP_WARM_DEFAULT,
       courses: {},
       activeDays: {},
       reviewLog: [],
@@ -554,6 +559,7 @@ export const useProgress = create<ProgressState>()(
       setDailyNewWords: (n) => set({ dailyNewWords: normalizeDailyNewWords(n) }),
       setReadingAid: (courseId, on) => set((s) => ({ readingAid: { ...s.readingAid, [courseId]: on } })),
       markPrimerPassed: (courseId) => set((s) => ({ primerPassed: { ...s.primerPassed, [courseId]: true } })),
+      setKeepWarm: (on) => set({ keepWarm: on }),
 
       finishOnboarding: (courseId, goal) => {
         set({ activeCourseId: courseId, dailyGoal: goal, onboardingDone: true });

@@ -5,6 +5,7 @@
  */
 import { create } from "zustand";
 
+import { loadCourse } from "../course-bundle";
 import { hasCapability } from "../course-profile";
 import { loadCourseLearnerSlice } from "../persistence/learner";
 import { targetCodeOfCourse } from "../persistence/learner-types";
@@ -33,7 +34,11 @@ export function otherStartedCourses(activeCourseId: string, courses: Started): s
 export async function loadOtherCourses(activeCourseId: string, courses: Started): Promise<void> {
   try {
     const cards: Loaded["cards"] = {};
-    for (const id of otherStartedCourses(activeCourseId, courses)) cards[id] = (await loadCourseLearnerSlice(id)).cards;
+    for (const id of otherStartedCourses(activeCourseId, courses)) {
+      // The due queue and the glosses of that course need its bundle (P3g).
+      await loadCourse(id);
+      cards[id] = (await loadCourseLearnerSlice(id)).cards;
+    }
     useOtherCourses.setState({ forCourse: activeCourseId, cards, held: heldWords(Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { cards: c }]))) });
   } catch (error) {
     console.warn("bridge: could not read the other courses", error);
