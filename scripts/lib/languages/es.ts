@@ -13,6 +13,7 @@ import { existsSync } from "fs";
 import { es as esRules, spanishNumber } from "../../../src/lib/languages/es";
 import { readJson, safeResolve } from "../pipeline";
 
+import { spanishForms } from "./es-morph";
 import { genericPlugin } from "./generic";
 import type { ArticleRules, BuildLanguagePlugin, MorphVerb, ParadigmSpec } from "./types";
 
@@ -89,5 +90,6 @@ export const es: BuildLanguagePlugin = genericPlugin(
     // D-10 review pass 2: written answers spell digits as Spanish words, so the number words count as known vocabulary.
     numberWords: spanishNumber,
     targetLanguageName: "Spanish",
+    writtenForms: ({ lemma, partOfSpeech, rows }) => [...rows.map((r) => r.mot), ...spanishForms(lemma, partOfSpeech)],
   }
 );

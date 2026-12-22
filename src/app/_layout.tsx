@@ -115,7 +115,10 @@ export default function RootLayout() {
         <Stack.Screen name="lesson/[id]" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="session/today" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="session/story" options={{ presentation: "fullScreenModal" }} />
+        <Stack.Screen name="session/own" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="stories" />
+        <Stack.Screen name="text/index" />
+        <Stack.Screen name="text/[id]" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="story/[id]" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="checkpoint/[id]" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="placement/intro" options={{ presentation: "modal" }} />

@@ -6,6 +6,7 @@
  * tap-to-gloss sheet) of a Vietnamese-native course. Latin-script courses
  * render exactly as before (snapshots taken before the reading layer).
  */
+import { Ionicons } from "@expo/vector-icons";
 import { screen, userEvent, waitFor, within } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/testing-library";
 import React from "react";
@@ -19,6 +20,9 @@ import { useProgress } from "../src/lib/store";
 import type { Pack } from "../src/lib/types";
 
 const Speech = jest.requireMock("expo-speech") as { getAvailableVoicesAsync: jest.Mock };
+
+// An icon is an empty text until its font has loaded; the snapshots have the icons.
+beforeAll(() => Ionicons.loadFont());
 
 beforeEach(() => {
   Speech.getAvailableVoicesAsync.mockReset();
