@@ -35,8 +35,8 @@ Good to know:
 - Two paper formats are in use. The app follows the one where every listening and reading answer is ticked.
 - The questions are in your language; in the real exam they are in French.
 - The course teaches 126 words, so the papers use many words beyond it. Their meaning appears after you answer.
-- The form is marked field by field, 1 point each. For the message, the app checks the points of the task, the greeting, the closing and the length. It cannot mark grammar.
-- In Speaking, the app plays the examiner and looks for the words an answer needs. It does not mark pronunciation or grammar. Part 2 has four word cards; the real exam has six.
+- The form is marked field by field, 1 point each. For the message, the app checks the points of the task, the greeting, the closing and the length. A message of fewer than 20 words earns 0, as in the real exam. It cannot mark grammar.
+- In Speaking, the app plays the examiner and looks for the words an answer needs. Each part is shared out over its turns: a turn you answer at the first try earns its share, and if the app does not understand you twice, the examiner goes on. It does not mark pronunciation or grammar. Part 2 has four word cards; the real exam has six.
 
 The practice is not issued by France Éducation international and does not predict a result; every question is original to the course.
 

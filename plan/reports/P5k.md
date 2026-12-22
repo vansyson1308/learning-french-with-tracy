@@ -9,7 +9,7 @@ Branch `phase-5/fr-delf`. Track `content/fr/exam/delf-a1.json`, written by `cont
 | Track, two forms, practice bank | done |
 | Engine additions, tests, guides | done |
 | Audio: 75 new recordings | **not run** |
-| Review (two answer passes, one language pass, audit) | **not done**: nobody but the author has read the content |
+| Review | one answer pass and one language pass by other agents, 112 findings, 111 carried out, 1 declined; the four new tasks and the audit sample are **not yet read by a second agent**; no native speaker |
 | Pull request | not opened |
 
 ## What a learner gets
@@ -25,12 +25,20 @@ A DELF A1 card on the Practice tab of `fr-vi` and `fr-en`: practice by part, and
 46 items a form, 92 in the bank (Goethe A1 has 70). A pass in the format needs 50 of 100 points and 5 in every part.
 
 ## Vocabulary
-The course teaches 126 words. The listening and reading texts and the examiner's lines use 215 words beyond them (inflected forms counted once; numbers, names and the words of the course's own examples not counted). Each has a Vietnamese and an English gloss, shown only after the answer. The list is `fr_exam_delf_gloss.py`.
+The course teaches 126 words. The listening and reading texts and the examiner's lines use 224 words beyond them (inflected forms counted once; numbers, names and the words of the course's own examples not counted). Each has a Vietnamese and an English gloss, shown only after the answer. The list is `fr_exam_delf_gloss.py`.
 
 ## Engine (all opt-in; no other track changes)
 - `pointsPerField`: a form earns one share per right field, as the DELF marks it. Goethe and DELE forms stay right or wrong as a whole.
 - `glossaryAfterAnswer`: the glosses of a track appear once the item is answered. With it, the validator allows a gloss that contains the answer.
 - `rubric.alsoKnown`: French words that count as known in one task. Without it a natural 40-word message fell under the vocabulary floor, because the course lexicon is small. It fills no point of the task.
+
+- `pointsPerTurn`: a conversation earns a share for every turn answered at the first try. One turn that was not understood used to cost the whole role play, 8.3 of 25 points. After two misses the examiner goes on to the next question. The other tracks keep right or wrong as a whole.
+- `noPointsBelowWords`: a message of fewer words, counted between spaces, earns 0 (19 or fewer in the DELF).
+
+## After the review (22/12/2026)
+- 35 P0, all of them natural answers that the app refused. They were widened by class (names, towns, jobs, nationalities, short replies, three ways to ask a question), and answers to another question are refused.
+- Four tasks were replaced because they came too close to official papers: the phone message of form a, the message of form b, and both role plays (now a flower shop and a bike hire). Two word cards were swapped.
+- Findings, decisions and the answers kept as a regression test: `content/fr/_drafts/review/`, `scripts/__tests__/fr-review-answers.test.ts`.
 
 ## What `fr-en` gains, and nothing else
 A script compared every changed JSON file with `main`: records are added, none is changed or removed.

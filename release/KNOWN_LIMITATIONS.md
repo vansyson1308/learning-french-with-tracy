@@ -336,20 +336,25 @@ itself.
      listening and reading answer is ticked. Which one a session uses is not
      published.
   2. **The questions are in Vietnamese or English**; in the exam they are in French.
-  3. **215 words of the track are beyond the 126 the course teaches.** Their
+  3. **224 words of the track are beyond the 126 the course teaches.** Their
      meaning appears after the answer. Finishing the course is not enough for
      the format.
   4. **The message is not marked on the five official criteria.** The app
      counts the points of the task, greeting, closing, length and known French words. A
      text with wrong grammar keeps its points. The form is compared letter by
-     letter (accents and capitals aside), where the exam forgives spelling that
-     can be understood.
-  5. **Speaking is lenient and coarse.** The app looks for a few words, so "Je
-     suis vietnamien" also passes as the answer to "What is your name?". It does not mark
-     pronunciation or grammar. Each of the three parts is right or wrong as a
-     whole, there are four word cards instead of six, and the role play gives no choice of subject.
+     letter (accents and capitals aside, a few common slips accepted), where the
+     exam forgives spelling that can be understood. As in the exam, a message of
+     fewer than 20 words earns 0. A plain list of the right words still gets its
+     points.
+  5. **Speaking is lenient and coarse.** The app looks for a few words. It refuses
+     the answers to another question that the review tried ("Je suis fatigué" as a
+     name), but not every one, and a rare name, town or job said alone may be
+     refused. It does not mark pronunciation, grammar or politeness. Each part is
+     shared out over its turns, and only a turn answered at the first try counts;
+     there are four word cards instead of six, and the role play gives no choice of subject.
 
-  The texts were written by the coding agent and are not read by a native speaker.
+  The texts were written by the coding agent and checked by two AI reviews
+  (`content/fr/REVIEW-AI.md`). No native speaker has read them.
   Every item is original. The app is not affiliated with France Éducation
   international. Results are an estimated readiness, never a prediction of passing.
 - **Goethe A1 practice (`de-vi`) differs from the real exam in two places.** The track follows the Goethe-Institut

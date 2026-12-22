@@ -2,8 +2,9 @@
 
 > **P5k luyện thi DELF A1 (22/12/2026): nội dung và bộ chấm xong trên `phase-5/fr-delf`, chưa mở PR.** Tiếng Pháp là khoá cuối cùng chưa có phần luyện thi.
 > - Hai đề, mỗi đề 46 câu: 21 nghe, 20 đọc, 2 viết, 3 nói. Định dạng đọc trực tiếp từ trang của France Éducation international ngày 22/12/2026.
-> - 215 từ nằm ngoài 126 từ của khoá; nghĩa hiện ra sau khi trả lời.
-> - Còn lại: chạy audio cho 75 đoạn mới, duyệt bằng AI (hai lượt đáp án, một lượt ngôn ngữ, audit), rồi mở PR.
+> - 224 từ nằm ngoài 126 từ của khoá; nghĩa hiện ra sau khi trả lời.
+> - AI đã duyệt hai lượt: 112 phát hiện, sửa 111. Bốn bài quá gần đề mẫu chính thức đã được thay. Phần Nói nay tính điểm theo từng lượt trả lời.
+> - Còn lại: chạy audio cho 75 đoạn mới, một agent khác đọc bốn bài mới, rồi mở PR. Chưa có người bản ngữ đọc.
 > - Báo cáo: `plan/reports/P5k.md`.
 
 > **P5i truyện là ôn tập (22/12/2026): xong, PR từ `phase-5/story-retrieval`.** Từ đến hạn được hỏi ngay trong truyện, khi người học đang đọc.
