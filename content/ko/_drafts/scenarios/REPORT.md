@@ -1,6 +1,6 @@
 # scenarios — ingest report (ko-vi)
 
-Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 0
+Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 17
 
 ## Records
 
@@ -27,7 +27,23 @@ Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 0
 
 ## Validator errors (fix these records and ingest again)
 
-- none
+- writing: ko-vi:uo-l1-e6: rubric does not mirror task ko.write.o_home
+- writing: ko-vi:uo-l2-e7: rubric does not mirror task ko.write.o_family
+- writing: ko-vi:uo-l3-e8: rubric does not mirror task ko.write.o_all
+- writing: ko-vi:uo-l3-e9: rubric does not mirror task ko.write.o_open
+- writing: ko-vi:up-l1-e8: instruction does not mirror task ko.write.p_link
+- writing: ko-vi:up-l1-e8: rubric does not mirror task ko.write.p_link
+- writing: ko-vi:up-l2-e7: rubric does not mirror task ko.write.p_who
+- writing: ko-vi:up-l3-e6: rubric does not mirror task ko.write.p_open
+- writing: ko-vi:uq-l0-e8: rubric does not mirror task ko.write.q_sick
+- writing: ko-vi:uq-l1-e7: instruction does not mirror task ko.write.q_late
+- writing: ko-vi:uq-l1-e7: rubric does not mirror task ko.write.q_late
+- writing: ko-vi:uq-l2-e6: rubric does not mirror task ko.write.q_reply
+- writing: ko-vi:uq-l3-e7: rubric does not mirror task ko.write.q_open
+- writing: ko-vi:ur-l0-e8: rubric does not mirror task ko.write.r_form_center
+- writing: ko-vi:ur-l2-e7: rubric does not mirror task ko.write.r_form_clinic
+- writing: ko-vi:ur-l3-e6: rubric does not mirror task ko.write.r_note
+- writing: ko-vi:ur-l3-e7: rubric does not mirror task ko.write.r_open
 
 ## Written
 

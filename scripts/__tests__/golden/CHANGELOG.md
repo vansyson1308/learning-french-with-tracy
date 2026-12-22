@@ -1553,3 +1553,9 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — P4e ko-vi: 1만/1천 and unspaced answers fold alike, more negations, unfinished review decisions in ko lessons
 
 - compile: changed  src/content/packs/ko-vi.json
+
+## 2026-12-22 — P4e ko-vi: writing tasks after the second review pass
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/writing/ko-writing.json
