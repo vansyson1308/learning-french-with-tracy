@@ -50,7 +50,7 @@ describe("the store", () => {
 describe("a stored blob of today's version with a damaged part, which no migration touches", () => {
   const start = async (over: Record<string, unknown>) => {
     memoryStorage.clear();
-    memoryStorage.set(PROGRESS_STORAGE_KEY, JSON.stringify({ state: { xp: 77, ...over }, version: PERSIST_VERSION }));
+    memoryStorage.set(PROGRESS_STORAGE_KEY, JSON.stringify({ state: { dailyXp: 77, ...over }, version: PERSIST_VERSION }));
     await useProgress.persist.rehydrate();
     await whenLearnerReady();
     return useProgress.getState();
@@ -66,7 +66,7 @@ describe("a stored blob of today's version with a damaged part, which no migrati
       [{ contrasts: { "ko.s-ss": { diagnosis: good.diagnosis }, "ko.eo-o": good }, suggestedDay: 7 }, { contrasts: { "ko.eo-o": good } }],
     ] as const) {
       const state = await start({ ear });
-      expect({ ear, now: state.ear, xp: state.xp }).toEqual({ ear, now: kept as unknown as EarState, xp: 77 });
+      expect({ ear, now: state.ear, xp: state.dailyXp }).toEqual({ ear, now: kept as unknown as EarState, xp: 77 });
       expect(() => [suggestion(state.ear, ["ko.s-ss", "ko.eo-o"], Date.now()), nextStep(state.ear, "ko.s-ss", Date.now())]).not.toThrow();
     }
   });

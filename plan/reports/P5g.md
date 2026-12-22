@@ -10,7 +10,8 @@ Ngày 2026-12-22 · nhánh `phase-5/ear-lab` · prompt `plan/prompts/P5g-ear-lab
 4. **Người học chỉ được mời luyện khi bài kiểm tra ngắn cho thấy họ nghe lẫn** (dưới 85 %). Ai nghe ra rồi thì app nói luôn là không cần.
 5. **Kết quả "trước và sau" nói đúng những gì bài kiểm tra đo được,** kể cả "chưa thấy tiến bộ" và "có thể do may rủi".
 6. **Không ảnh hưởng gì đến lịch ôn, điểm, thử nghiệm và trình độ ước tính.** Có test chặn việc các phần đó đọc kết quả luyện tai.
-7. **Chưa làm được:** chưa ai nghe các đoạn giọng máy, chưa thử trên điện thoại, phần giải thích phát âm chưa được giáo viên hay nhà ngữ âm xem.
+7. **Đã sửa sau phản biện:** trước đó bài kiểm tra tiếng Hàn có thể đoán đúng mà không cần nghe, và đoạn giọng máy mà máy nhận dạng không hiểu vẫn được dùng. Xem mục "After the refutation".
+8. **Chưa làm được:** chưa ai nghe các đoạn giọng máy, chưa thử trên điện thoại, phần giải thích phát âm chưa được giáo viên hay nhà ngữ âm xem.
 
 ## What changed
 
@@ -26,9 +27,36 @@ Ngày 2026-12-22 · nhánh `phase-5/ear-lab` · prompt `plan/prompts/P5g-ear-lab
 |---|---|---|---|---|
 | en, zh | 3 women, 3 men | 1 woman, 1 man | 24 of 24 | 16 of 24 (en.th-t: 12) |
 | ja | 3 women, 1 man | 1 woman, **no man** | 24 of 24 | 8 of 24 |
-| ko | from the run | from the run | counted by the compiler | counted by the compiler |
+| ko, rehearsed on the corpus text | 6 per contrast | 1 woman, 1 man | 17 to 22 of 24 | 21 to 23 of 24 |
 
 These are the numbers when every clip survives; the screen shows the counts of the clips that shipped.
+
+## After the refutation (2026-12-22)
+
+**1. Korean without sound.** The probe showed the sentence and two spellings. Probe sentences came back in training, a word was almost never both right and wrong, and 21 of 24 ㅅ/ㅆ questions had a wrong option that is no word. Now:
+
+- The buttons carry the letters of the sound (ㅅ / ㅆ, ㅓ / ㅗ, ㄱㄷㅂㅈ / ㄲㄸㅃㅉ), the same for every question of that pair. Not a syllable such as 사 / 싸: 시 is common and 씨 is rare, so a syllable would give the side away again.
+- Before the answer a bar shows where in the sentence to listen, reckoned from the syllables. The sentence comes after the answer, in training only.
+- Voices, words and sentences of a probe are held out of the training of every Korean contrast. The import decides this again for the whole language, so the run that is under way can be used. Validators check it.
+- Synthetic word pairs keep their words on the buttons: each is the right answer as often as the wrong one, and the compiler refuses a list where that is not so.
+
+A learner with the sound off who remembers all feedback, 400 runs on the refuter's Korean data:
+
+| Contrast | Before the fix: after training, "better" | Now, same question remembered | Now, the nearest places on the bar |
+|---|---|---|---|
+| ko.laryngeal | 15.4 of 24, 25 % | 10.5 of 24, 0.8 % | 9.4 of 24, 0 % |
+| ko.s-ss | 13.1 of 24, 13 % | 11.9 of 24, 7.8 % | 9.0 of 24, 0.3 % |
+| ko.eo-o | 14.6 of 24, 18 % | 11.5 of 24, 4 % | 15.4 of 24, **19.5 %** |
+
+The last column is a machine that measures the bar and copies the five nearest places. Its result is one fixed draw per contrast (9.4, 9.0, 15.4; chance is 12 ± 2.4), so ㅓ/ㅗ is within luck, but that one probe would favour it. Over 60 made-up contrasts it gets half right (`ear-sound-off.test.ts`). In training such a learner still reaches 87 to 100 %, because a question of training can come back; that opens mixed voices early and changes no verdict.
+
+**2. The recogniser gate failed open.** Decision: a synthetic contrast is offered only when, on each side, at least **half of all clips that were said** are heard as the word asked, and at least **three times as many** as are heard as the other word. A missing transcript counts as not heard; dropped clips count too. Why half: on single words of the courses the same recognisers are wrong for about 14 % (en), 35 % (ja) and 40 % (zh), so a real sound passes and garbage does not. Why three to one: a voice that does not make the difference is heard as either word by turns. The numbers are chosen before any clip was made. If a language misses the gate, listen before changing it.
+
+**3. The guide** said that the checks use voices and words not heard in training. Every question has one of the two, not both; both guides say so now.
+
+**4 to 9.** Each side and each button is right equally often in a probe, so a habit gives the same count twice. 主 and 山 were trained in another contrast and called new: replaced by 拿 / 哪 and 方 / 放, and a validator refuses the like. Damaged `ear` or `trials` data is cleaned on every start, not only by a migration. A suggested day in the future is ignored. The seam test also refuses reading the ear slice through the store. After a mistake the clip, a changing clip of the other sound by the same voice, and the clip again are played, with both sentences. Only before against after may say "better": with the check a month later as a second chance, a guesser heard it in 8.6 % of cases instead of 5 %. Over four contrasts about one guesser in five still hears it once.
+
+**Voice run.** The English run failed because torch 2.16 has no `torch.jit.script`; the pin came in with `fix/kokoro-torch`. All three languages can be dispatched again, one after the other: a third waiting run cancels the second.
 
 ## Languages left out
 
@@ -63,11 +91,12 @@ bun scripts/golden.ts --update --reason "P5g: Korean clips of the ear lab"
 
 ## Gates
 
-Run on the development VM on 2026-12-22, on this branch with `phase-5/grammar-mistakes` at `1e038594` merged:
+Run on the development VM on 2026-12-22, on this branch with `phase-5/grammar-mistakes` at `1e038594` merged, before the refutation:
 
 - typecheck, lint, `content:validate`, `content:check`, `audio:check` (11,174 files), `release:identity`, goldens: passed.
 - Unit suite once: 4,129 passed, 1 failed. The failure is a five-second time limit in the review-schedule fit, on a machine busy with other work; alone it passes.
 - Integration: `ear` (8), `today`, `trial`, `stories`, `bridge`: 29 passed. The other integration files were not run.
 - **Not run:** the web gate, the five time zones, anything on a device or emulator, the Maestro flow, a real synthesis run, the import of real recordings.
 - **Language and phonetics pass** (AI-simulated reviewer, no sound): 31 findings in `plan/reports/P5g-findings.jsonl` (1 P0, 8 P1, 18 P2, 4 only listening can settle). The P0 was a false cue: ㅅ does not start low, so pitch does not separate it from ㅆ. All P0 and P1 and most P2 are carried out; six English and Japanese pairs were replaced and the held-out pairs of three contrasts chosen again. Not taken: 생- words and 신 are not in the Korean list of words said otherwise, because they would also drop 생각 and 신문.
-- **Not done:** refutation of the engine; the Korean words, which come with the import.
+- **Not done:** the Korean words, which come with the import.
+- **After the refutation:** `gates.sh quick`, `content:validate`, `content:check`, `audio:check` passed; unit suite 4,142 passed, 0 failed, 10 skipped (one time zone); integration `ear` (10), `today-tab`, `trial`, `bridge-two-courses`: 23 passed. Still not run: the web gate, a device, a synthesis with the pinned torch, the Korean import.
