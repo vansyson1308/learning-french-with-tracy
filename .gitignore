@@ -39,9 +39,16 @@ yarn-error.*
 # local App Store / EAS submit config (real contact info stays on your machine)
 store.config.json
 
-# local agent/editor state
-.claude/
+# local agent/editor state — the shared harness (hooks, agents, skills, workflows) ships with
+# the repo because a cloud session only sees what is committed; everything else stays local
+.claude/*
+!.claude/settings.json
+!.claude/agents/
+!.claude/skills/
+!.claude/workflows/
 *.md
+!.claude/agents/*.md
+!.claude/skills/**/*.md
 !README.md
 !SECURITY.md
 # generated from content/sources/registry.json — must ship with the repo

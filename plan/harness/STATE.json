@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "goal": "v1.0 candidate: 9 courses from Vietnamese at A1, the P5 features and the four evidence-based breakthroughs of plan/11-BREAKTHROUGHS.md; then the A2 level (v1.1).",
+  "updated": "2026-12-22",
+  "current": {
+    "id": "P4e",
+    "branch": "phase-4/ko-vi",
+    "next": [
+      "Check out phase-4/ko-vi, merge origin/main (it has #67), run golden --check and gates.sh full",
+      "Re-run content/ko/_drafts/_generators/ko-pipeline.sh, add storyAudio (bundled: false) to the ko reception audio manifest, then author.ts promote --target ko and content:compile (plan/authoring/ko-plan.md section 11)",
+      "Add ko to V8_REKEYED_TARGETS with its fixture and test; check the claim gate, the default course and context coverage",
+      "D-10 review: answer pass, language pass written per unit, fixes, second answer pass, independent audit; report plan/reports/P4e-ko-vi.md; PR"
+    ]
+  },
+  "queue": [
+    { "id": "P4e", "title": "ko-vi and the TOPIK I track", "prompt": "plan/prompts/P4e-ko-vi-topik.md", "status": "in_progress" },
+    { "id": "P5g", "title": "Phòng luyện tai: many human voices, trained by contrast", "prompt": "plan/prompts/P5g-ear-lab.md", "status": "todo" },
+    { "id": "P5h", "title": "Cầu ngôn ngữ: Hán-Việt and cognate bridge across courses", "prompt": "plan/prompts/P5h-language-bridge.md", "status": "todo", "after": ["P4e"] },
+    { "id": "P3d-pt", "title": "pt-vi (D-12 variety rule)", "prompt": "plan/prompts/P3d-author-course-vi.md", "status": "todo" },
+    { "id": "P5a", "title": "FSRS made visible", "prompt": "plan/prompts/P5a-fsrs-visible.md", "status": "todo" },
+    { "id": "P5i", "title": "Truyện là ôn tập: retrieval inside stories, typed encounters", "prompt": "plan/prompts/P5i-story-retrieval.md", "status": "todo", "after": ["P5a"] },
+    { "id": "P5c", "title": "Own-text importer", "prompt": "plan/prompts/P5c-own-text-importer.md", "status": "todo" },
+    { "id": "P5e", "title": "Mistake-driven grammar", "prompt": "plan/prompts/P5e-mistake-driven-grammar.md", "status": "todo" },
+    { "id": "P5j", "title": "App tự chứng minh: on-device self-trials", "prompt": "plan/prompts/P5j-self-trial.md", "status": "todo", "after": ["P5g", "P5h", "P5i"] },
+    { "id": "P5f", "title": "Constrained LLM, opt-in", "prompt": "plan/prompts/P5f-constrained-llm.md", "status": "todo", "after": ["P5e"] },
+    { "id": "P5d", "title": "Pronunciation coach", "prompt": "plan/prompts/P5d-pronunciation-coach.md", "status": "todo", "after": ["P5g"] },
+    { "id": "P6a", "title": "Brand and store preparation", "prompt": "plan/prompts/P6a-brand-store-prep.md", "status": "todo" },
+    { "id": "v1.0", "title": "v1.0 candidate against release/V1_ACCEPTANCE.md", "prompt": "plan/prompts/00-MASTER-PROMPT-v2.md", "status": "todo", "after": ["P4e", "P3d-pt", "P5a", "P5c", "P5d", "P5e", "P5f", "P5g", "P5h", "P5i", "P5j", "P6a"] }
+  ],
+  "research": { "file": "plan/research/QUEUE.md", "pending": ["R4", "R5", "R6"] }
+}
