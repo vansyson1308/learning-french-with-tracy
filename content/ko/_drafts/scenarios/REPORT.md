@@ -1,6 +1,6 @@
 # scenarios — ingest report (ko-vi)
 
-Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 17
+Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 22
 
 ## Records
 
@@ -27,23 +27,28 @@ Records: 20 · schema-valid: 20 · failed: 0 · validator errors after merge: 17
 
 ## Validator errors (fix these records and ingest again)
 
-- writing: ko-vi:uo-l1-e6: rubric does not mirror task ko.write.o_home
-- writing: ko-vi:uo-l2-e7: rubric does not mirror task ko.write.o_family
-- writing: ko-vi:uo-l3-e8: rubric does not mirror task ko.write.o_all
-- writing: ko-vi:uo-l3-e9: rubric does not mirror task ko.write.o_open
-- writing: ko-vi:up-l1-e8: instruction does not mirror task ko.write.p_link
-- writing: ko-vi:up-l1-e8: rubric does not mirror task ko.write.p_link
-- writing: ko-vi:up-l2-e7: rubric does not mirror task ko.write.p_who
-- writing: ko-vi:up-l3-e6: rubric does not mirror task ko.write.p_open
-- writing: ko-vi:uq-l0-e8: rubric does not mirror task ko.write.q_sick
-- writing: ko-vi:uq-l1-e7: instruction does not mirror task ko.write.q_late
-- writing: ko-vi:uq-l1-e7: rubric does not mirror task ko.write.q_late
-- writing: ko-vi:uq-l2-e6: rubric does not mirror task ko.write.q_reply
-- writing: ko-vi:uq-l3-e7: rubric does not mirror task ko.write.q_open
-- writing: ko-vi:ur-l0-e8: rubric does not mirror task ko.write.r_form_center
-- writing: ko-vi:ur-l2-e7: rubric does not mirror task ko.write.r_form_clinic
-- writing: ko-vi:ur-l3-e6: rubric does not mirror task ko.write.r_note
-- writing: ko-vi:ur-l3-e7: rubric does not mirror task ko.write.r_open
+- speech: ko-vi:uk-l1-e10: requiredConcepts differ from item ko.speak.k_thanks
+- speech: ko-vi:uk-l2-e8: requiredConcepts differ from item ko.speak.k_leave_first
+- speech: ko-vi:uk-l2-e10: requiredConcepts differ from item ko.speak.k_excuse
+- speech: ko-vi:uk-l3-e8: requiredConcepts differ from item ko.speak.k_leave_first
+- speech: ko-vi:ul-l0-e9: requiredConcepts differ from item ko.speak.l_name
+- speech: ko-vi:ul-l0-e10: requiredConcepts differ from item ko.speak.l_from
+- speech: ko-vi:ul-l1-e7: requiredConcepts differ from item ko.speak.l_age
+- speech: ko-vi:ul-l1-e8: requiredConcepts differ from item ko.speak.l_work
+- speech: ko-vi:ul-l3-e6: requiredConcepts differ from item ko.speak.l_name
+- speech: ko-vi:ul-l3-e7: requiredConcepts differ from item ko.speak.l_from
+- speech: ko-vi:ul-l3-e8: requiredConcepts differ from item ko.speak.l_work
+- speech: ko-vi:um-l0-e9: acceptedVariants differ from item ko.speak.m_price
+- speech: ko-vi:um-l2-e8: acceptedVariants differ from item ko.speak.m_tickets
+- speech: ko-vi:um-l2-e8: requiredConcepts differ from item ko.speak.m_tickets
+- speech: ko-vi:um-l3-e6: acceptedVariants differ from item ko.speak.m_price
+- speech: ko-vi:un-l0-e8: instruction differs from item ko.speak.n_box
+- speech: ko-vi:un-l1-e8: instruction differs from item ko.speak.n_car
+- speech: ko-vi:un-l1-e9: instruction differs from item ko.speak.n_cat
+- speech: ko-vi:un-l2-e9: requiredConcepts differ from item ko.speak.n_tomorrow
+- speech: ko-vi:un-l3-e6: instruction differs from item ko.speak.n_box
+- speech: ko-vi:un-l3-e7: instruction differs from item ko.speak.n_car
+- speech: ko-vi:un-l3-e8: instruction differs from item ko.speak.n_cat
 
 ## Written
 

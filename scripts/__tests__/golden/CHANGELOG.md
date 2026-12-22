@@ -1559,3 +1559,12 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/assessment/ko-checkpoints.json
 - compile: changed  src/content/packs/ko-vi.json
 - compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — P4e ko-vi: speech items and scenarios after the second review pass
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/reception/ko-listening.json
+- compile: changed  src/content/speech/ko-speech-items.json
