@@ -18,7 +18,7 @@
  * Strict comparison (dictation, conjugation) expands nothing: exact form is the construct.
  */
 import { foldSpokenLatin, latinRules, normalizeLenientLatin, normalizeStrictLatin } from "./base";
-import type { LanguageRules, NegationRules } from "./types";
+import type { LanguageRules, NegationRules, RepairPhrases } from "./types";
 
 const UNITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
@@ -394,10 +394,17 @@ const NEGATION: NegationRules = {
   clauseBreaks: ["but", "because", "so", "and", "or", "although", "though", "if", "when", "while", "since"],
 };
 
+const REPAIR: RepairPhrases = {
+  again: ["Again", "Once more", "One more time", "Repeat", "Repeat that", "Say that again", "Say it again", "Can you say that again", "Could you say that again", "Can you repeat", "Can you repeat that", "Could you repeat that", "Can you please repeat that", "Could you please repeat that"],
+  simpler: ["Slowly", "More slowly", "Slower", "Speak slowly", "Speak more slowly", "Can you speak slowly", "Can you speak more slowly", "Could you speak more slowly", "Can you speak slower", "I don't understand", "I do not understand", "I didn't understand", "I did not understand"],
+  polite: ["please", "sorry", "I'm sorry", "I am sorry", "excuse me"],
+};
+
 export const en: LanguageRules = latinRules(
   { code: "en", ttsLocale: "en-US", recognitionLocale: "en-US" },
   {
     negation: NEGATION,
+    repair: REPAIR,
     numberToWords: englishNumber,
     spellDigits: spellEnglishDigits,
     normalizeLenient: normalizeLenientEnglish,

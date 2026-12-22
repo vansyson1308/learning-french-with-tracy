@@ -139,7 +139,7 @@ Practice → **Practice writing** (and section 5 lessons) gives guided writing t
 
 ## 19. Conversation practice
 
-Practice → **Have a conversation** starts a short spoken exchange with a partner voice: greet, order, ask the way, buy a ticket. Each of your turns is recorded like a speaking exercise; the partner answers what you said. If the partner did not understand, it rephrases once; **Skip this step** moves on. The transcript of the exchange stays on screen so you can read back what was said.
+Practice → **Have a conversation** starts a short spoken exchange with a partner voice: greet, order, ask the way, buy a ticket. Each of your turns is recorded like a speaking exercise; the partner answers what you said. If you did not understand, tap **Hear it again** or, except in the French courses for now, say so in the language you are learning ("Can you say that again, please?"): that is help, not an answer, and costs nothing. If the partner did not understand, it rephrases once; **Skip this step** moves on. The transcript of the exchange stays on screen so you can read back what was said.
 
 ## 20. Reading
 

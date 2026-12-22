@@ -10,7 +10,7 @@
  * Dictation and conjugation stay on the strict form, which spells nothing.
  */
 import { articleTable, foldSpokenLatin, latinRules } from "./base";
-import type { LanguageRules, NegationRules } from "./types";
+import type { LanguageRules, NegationRules, RepairPhrases } from "./types";
 
 const UNITS = ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove"];
 const TEENS = ["dieci", "undici", "dodici", "tredici", "quattordici", "quindici", "sedici", "diciassette", "diciotto", "diciannove"];
@@ -72,11 +72,18 @@ const NEGATION: NegationRules = {
   clauseBreaks: ["ma", "però", "perché", "e", "quando", "se"],
 };
 
+const REPAIR: RepairPhrases = {
+  again: ["Ancora una volta", "Un'altra volta", "Ripeta", "Ripeti", "Può ripetere", "Puoi ripetere", "Lo può ripetere", "Lo puoi ripetere", "Come ha detto"],
+  simpler: ["Piano", "Più piano", "Lentamente", "Più lentamente", "Parli piano", "Parli più piano", "Parla più piano", "Può parlare più piano", "Puoi parlare più piano", "Può parlare più lentamente", "Puoi parlare più lentamente", "Non capisco", "Non ho capito"],
+  polite: ["per favore", "scusi", "scusa", "mi scusi", "mi dispiace"],
+};
+
 export const it: LanguageRules = latinRules(
   { code: "it", ttsLocale: "it-IT", recognitionLocale: "it-IT" },
   {
     ...articleTable(["il", "lo", "la", "l'", "i", "gli", "le"]),
     negation: NEGATION,
+    repair: REPAIR,
     numberToWords: italianNumber,
     spellDigits: spellItalianDigits,
     foldSpoken: (text) => foldSpokenLatin(spokenNumberFormats(text)),

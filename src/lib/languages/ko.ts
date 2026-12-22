@@ -33,7 +33,7 @@ import {
   maximalMatch,
   tokenizeCjk,
 } from "./cjk";
-import type { CourseLexicon, LanguageRules, NegationRules, SlotRunRules, UtteranceFrame } from "./types";
+import type { CourseLexicon, LanguageRules, NegationRules, RepairPhrases, SlotRunRules, UtteranceFrame } from "./types";
 
 // --- jamo -------------------------------------------------------------------
 
@@ -501,11 +501,18 @@ const UTTERANCE_FRAME: UtteranceFrame = {
   closing: ["감사합니다", "고맙습니다"],
 };
 
+const REPAIR: RepairPhrases = {
+  again: ["다시 말해 주세요", "다시 말씀해 주세요", "다시 한번 말해 주세요", "다시 한번 말씀해 주세요", "한 번 더 말해 주세요", "한 번 더 말씀해 주세요"],
+  simpler: ["천천히 말해 주세요", "천천히 말씀해 주세요", "좀 천천히 말해 주세요", "좀 천천히 말씀해 주세요", "조금 천천히 말해 주세요", "조금 천천히 말씀해 주세요", "더 천천히 말해 주세요", "더 천천히 말씀해 주세요", "못 들었어요", "잘 못 들었어요", "이해 못 했어요", "이해가 안 돼요"],
+  polite: ["죄송합니다", "죄송하지만", "죄송한데요", "미안합니다", "미안해요"],
+};
+
 export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
   const dict = lexicon && lexicon.entries.length > 0 ? buildDictionary(lexiconMaps(lexicon, undefined).words, normalizeLenientKorean) : null;
   const fallback = tokenizeCjk("ko-KR", false);
   return {
     code: "ko",
+    repair: REPAIR,
     ttsLocale: "ko-KR",
     recognitionLocale: "ko-KR",
     negation: NEGATION,

@@ -22,6 +22,7 @@ import { SpeakRecordControl } from "@/components/exercises/speak-record-control"
 import { DuoButton } from "@/components/duo-button";
 import { isInteractionAnswer, type Answer, type InteractionAnswer, type SpokenAnswer } from "@/lib/grading";
 import { interactionScenarioFor } from "@/lib/interaction/content";
+import { spokenRepair } from "@/lib/interaction/repair";
 import { languageRulesForCourse } from "@/lib/languages";
 import {
   currentLearnerNode,
@@ -233,18 +234,25 @@ function LoadedScenario({
     !lastPartner.rephrased &&
     lastPartnerNode?.kind === "partner" &&
     lastPartnerNode.rephraseClipId !== undefined;
-  const onRepeat = () => {
+  const repeat = (heard?: string) => {
     if (!lastPartner) return;
-    dispatch({ type: "repeatRequested" });
+    dispatch({ type: "repeatRequested", heard });
     playClip(clipIdForPartnerEntry(scenario, lastPartner), textForPartnerEntry(scenario, lastPartner));
   };
-  const onRephrase = () => {
+  const rephrase = (heard?: string) => {
     if (lastPartnerNode?.kind !== "partner" || !lastPartnerNode.rephraseClipId) return;
-    dispatch({ type: "rephraseRequested" });
+    dispatch({ type: "rephraseRequested", heard });
     playClip(lastPartnerNode.rephraseClipId, lastPartnerNode.rephraseText ?? lastPartnerNode.text);
   };
 
   const onFinal = (value: SpokenAnswer) => {
+    // "Please say that again", said aloud, is the same help as the button: never judged.
+    const move = learnerNode ? spokenRepair(scenario, learnerNode, value.finalTranscript, rules) : null;
+    if (move !== null) {
+      if (canRephrase && (move === "simpler" || !scenario.support.allowRepeat)) rephrase(value.finalTranscript);
+      else repeat(value.finalTranscript);
+      return;
+    }
     dispatch({
       type: "learnerFinal",
       finalTranscript: value.finalTranscript,
@@ -312,7 +320,7 @@ function LoadedScenario({
             <View style={styles.supportRow}>
               {canRepeat ? (
                 <Pressable
-                  onPress={onRepeat}
+                  onPress={() => repeat()}
                   accessibilityRole="button"
                   accessibilityLabel={t("ex.hearAgainLabel")}
                   style={styles.supportButton}
@@ -324,7 +332,7 @@ function LoadedScenario({
               ) : null}
               {canRephrase ? (
                 <Pressable
-                  onPress={onRephrase}
+                  onPress={() => rephrase()}
                   accessibilityRole="button"
                   accessibilityLabel={t("ex.saySimplyLabel")}
                   style={styles.supportButton}

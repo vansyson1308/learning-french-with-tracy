@@ -2,6 +2,9 @@
 
 One line each, newest first, at most 120 lines. The `dream` skill merges duplicates and removes what a hook, a test or a script now enforces.
 
+- 2026-12-22 · Simulation: test an idea with the app's own scheduler settings and look at the whole curve, not the target day. A "40–67 % saving" was cramming under settings the app does not use.
+- 2026-12-22 · Stories: links from story words to lexemes follow the spelling. Harmless for a tap, wrong for a question or an example: use `src/lib/stories/sense.ts` (P5i).
+- 2026-12-22 · Content: a guide text that promises behaviour ("nhờ nói lại không bị trừ điểm") is a specification. Run it.
 - 2026-12-22 · Review: fixes are the weakest part of a reviewed course. The untouched lines of ko had 0.25 % P0+P1, a sample of the fixes had 10 %. Reread every fix, not a sample, and once more after the last batch.
 - 2026-12-22 · Review: when a finding names one sentence, look for the engine rule behind it. Six causes in the shared rules explained most of 38 findings; fixing them in the lists would have left the same hole in the next task.
 - 2026-12-22 · Speed: grading one spoken answer normalized every authored form again (35 ms on this machine, more on a phone). `authoredNormalizer` keeps those results; what the learner said is never kept.
