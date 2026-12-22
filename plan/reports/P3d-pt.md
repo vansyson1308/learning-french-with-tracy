@@ -22,7 +22,14 @@ Progress v18 moves the word counters of the old `pt-en` pack to the pt registry 
 The course stays beta until the owner ticks `ai-review:pt-vi`. No native speaker has read it.
 
 ## Audio
-See the section below; two Kokoro voices, never heard by a person.
+Run 51139818292: 2,972 clips, 2,103 files, 7.8 MB, two Kokoro voices (Alex for words and lessons, Alex and Dora in dialogues). 0 technical failures. No person has heard them.
+- **Opus on every layer**, like Japanese and Chinese: with MP3 the language came to 13.9 MB, over the cap of 12 (`release/ASSET_DELIVERY.md`).
+- **Letters that only Vietnamese has** were spelled out: "phở" was heard as "letra um EDF". `scripts/lib/spoken.ts` gives the voice "fâ", "Huê", "Têt"; the screen keeps the Vietnamese spelling. A plan with such letters now stops for every language.
+- **Applied by hand:** the run made and checked the clips, but its commit gate refused, as its branch lacked the German half of `spoken.ts`. The clips of its artifact were applied here with `scripts/audio.ts apply`.
+- **Still heard differently** in a few short clips: an extra "s" at the end ("Quem é ele?" as "eles"), "o e-mail".
+
+## German voices, repaired in the same pull request
+The Parler voices of German cannot read digits or quotation marks. All 35 clips with a number had shipped as made-up words, and 8 of 11 with a quotation. Numbers now reach the voice as words, the marks are left out, and a clip that adds or loses words fails the run (`offScript`). Words and short phrases the recogniser did not understand were made again (runs 51099281017, 51134032406, 51160615610): 807 of 853 are now heard as written, 654 before.
 
 ## Open
 - Not tried on a phone: the pt-BR recogniser, the system voice for the stories without bundled audio, typing with ã and ç.
