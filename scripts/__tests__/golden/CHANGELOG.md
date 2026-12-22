@@ -1858,3 +1858,14 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/exam/fr-vi-exam-tracks.json
 - compile: changed  src/content/interaction/fr-scenarios.json
 - compile: changed  src/content/interaction/fr-vi-scenarios.json
+
+## 2026-12-22 — audio.yml fr generate (reception) run 51098028470
+
+- compile: changed  content/reports/audio-census.json
+- compile: changed  content/reports/audio-quality.json
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/reception-audio-census.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-clip-assets.ts
+- compile: changed  src/content/reception/fr-listening.json
