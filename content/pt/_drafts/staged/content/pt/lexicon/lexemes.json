@@ -35984,6 +35984,187 @@
       ]
     },
     {
+      "id": "pt:w:livraria",
+      "surface": "a livraria",
+      "lemma": "livraria",
+      "lookupForm": "livraria",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "glosses": {
+        "en": "bookshop",
+        "vi": "hiệu sách"
+      },
+      "topic": "places",
+      "examples": [
+        {
+          "target": "A livraria fica na praça.",
+          "translations": {
+            "en": "The bookshop is on the square.",
+            "vi": "Hiệu sách nằm ở quảng trường."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:parente",
+      "surface": "o parente",
+      "lemma": "parente",
+      "lookupForm": "parente",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "glosses": {
+        "en": "relative",
+        "vi": "họ hàng"
+      },
+      "topic": "family",
+      "examples": [
+        {
+          "target": "Meus parentes moram em Hanói.",
+          "translations": {
+            "en": "My relatives live in Hanoi.",
+            "vi": "Họ hàng của tôi sống ở Hà Nội."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:la-noun",
+      "surface": "a lã",
+      "lemma": "lã",
+      "lookupForm": "lã",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "glosses": {
+        "en": "wool",
+        "vi": "len"
+      },
+      "topic": "clothing",
+      "examples": [
+        {
+          "target": "Este casaco é de lã.",
+          "translations": {
+            "en": "This coat is made of wool.",
+            "vi": "Chiếc áo khoác này bằng len."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:puxar",
+      "surface": "puxar",
+      "lemma": "puxar",
+      "lookupForm": "puxar",
+      "partOfSpeech": "verb",
+      "glosses": {
+        "en": "to pull",
+        "vi": "kéo"
+      },
+      "pronunciation": {
+        "value": "puˈʃa(ʁ)",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 67.1495,
+        "rank": 930,
+        "band": "less-common"
+      },
+      "topic": "everyday",
+      "examples": [
+        {
+          "target": "Puxe a porta, por favor.",
+          "translations": {
+            "en": "Pull the door, please.",
+            "vi": "Làm ơn kéo cửa."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "puxar|verb"
+        },
+        {
+          "source": "frequencywords",
+          "key": "puxar"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
+      "id": "pt:w:empurrar",
+      "surface": "empurrar",
+      "lemma": "empurrar",
+      "lookupForm": "empurrar",
+      "partOfSpeech": "verb",
+      "glosses": {
+        "en": "to push",
+        "vi": "đẩy"
+      },
+      "pronunciation": {
+        "value": "ẽ.puˈʁa(ʁ)",
+        "notation": "ipa",
+        "source": "kaikki-en"
+      },
+      "frequency": {
+        "source": "frequencywords",
+        "rawValue": 52.2905,
+        "rank": 1168,
+        "band": "less-common"
+      },
+      "topic": "everyday",
+      "examples": [
+        {
+          "target": "Não empurre a porta.",
+          "translations": {
+            "en": "Don't push the door.",
+            "vi": "Đừng đẩy cửa."
+          },
+          "source": "original-lexicon-etl",
+          "key": "add"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "source": "kaikki-en",
+          "key": "empurrar|verb"
+        },
+        {
+          "source": "frequencywords",
+          "key": "empurrar"
+        },
+        {
+          "source": "original-lexicon-etl"
+        }
+      ]
+    },
+    {
       "id": "pt:w:vaga",
       "surface": "a vaga",
       "lemma": "vaga",
