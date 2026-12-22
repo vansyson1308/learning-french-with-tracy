@@ -1,5 +1,11 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P5k luyện thi DELF A1 (22/12/2026): nội dung và bộ chấm xong trên `phase-5/fr-delf`, chưa mở PR.** Tiếng Pháp là khoá cuối cùng chưa có phần luyện thi.
+> - Hai đề, mỗi đề 46 câu: 21 nghe, 20 đọc, 2 viết, 3 nói. Định dạng đọc trực tiếp từ trang của France Éducation international ngày 22/12/2026.
+> - 215 từ nằm ngoài 126 từ của khoá; nghĩa hiện ra sau khi trả lời.
+> - Còn lại: chạy audio cho 75 đoạn mới, duyệt bằng AI (hai lượt đáp án, một lượt ngôn ngữ, audit), rồi mở PR.
+> - Báo cáo: `plan/reports/P5k.md`.
+
 > **P5h cầu ngôn ngữ (22/12/2026): xong, PR từ `phase-5/language-bridge`.** Trước khi dạy một từ mới, app cho người học đoán nghĩa từ vốn Hán-Việt hoặc tiếng Anh sẵn có.
 > - 1.296 liên hệ giữa từ của 7 khoá và từ người học đã biết; 294 "bạn giả" được cảnh báo riêng.
 > - Quy tắc âm (ví dụ "-t cuối Hán-Việt thường thành ㄹ") luôn kèm số đếm thật trong khoá.

@@ -61,7 +61,7 @@ MỖI KHOÁ CÓ
 • Nghe có nút nghe chậm, đọc truyện ngắn chạm-để-tra-nghĩa, luyện nói chấm bằng bộ nhận dạng giọng nói của máy, luyện viết có nhận xét chỉ rõ chỗ thiếu, hội thoại ngắn.
 • Từ điển cho mọi từ trong khoá; kiểm tra đầu vào nếu bạn đã học trước.
 • Bài kiểm tra cuối mỗi phần và màn hình Mục tiêu cho thấy bạn đã làm được gì.
-• Luyện theo cấu trúc đề công khai: DELE A1 (Tây Ban Nha), Goethe-Zertifikat A1 (Đức), CILS A1 (Ý), JLPT N5 (Nhật), bậc 2 theo khung 6 bậc Việt Nam (Anh). Không phải đề thật.
+• Luyện theo cấu trúc đề công khai: DELF A1 (Pháp), DELE A1 (Tây Ban Nha), Goethe-Zertifikat A1 (Đức), CILS A1 (Ý), JLPT N5 (Nhật), bậc 2 theo khung 6 bậc Việt Nam (Anh). Không phải đề thật.
 • Tiếng Nhật: hiragana, katakana, kanji có cách đọc, âm Hán-Việt khi có.
 
 TRUNG THỰC VỀ TRÌNH ĐỘ
@@ -98,7 +98,7 @@ IN EVERY COURSE
 • Listening with a slow replay, short stories with tap-to-look-up words, speaking checked by your device's speech recognition, guided writing with feedback that names what is missing, short conversations.
 • A dictionary for every word in the course; a starting-point check if you have studied before.
 • Checkpoints at the end of each section and a Goals screen that shows what you have demonstrated.
-• Exam-format practice built from public exam structures: DELE A1 (Spanish), Goethe-Zertifikat A1 (German), CILS A1 (Italian), JLPT N5 (Japanese), Vietnam's level 2 framework (English). Not real exam papers.
+• Exam-format practice built from public exam structures: DELF A1 (French), DELE A1 (Spanish), Goethe-Zertifikat A1 (German), CILS A1 (Italian), JLPT N5 (Japanese), Vietnam's level 2 framework (English). Not real exam papers.
 • Japanese: hiragana, katakana, kanji with readings, and Sino-Vietnamese readings where they exist.
 
 HONEST ABOUT LEVELS

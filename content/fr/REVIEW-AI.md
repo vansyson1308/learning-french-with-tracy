@@ -66,3 +66,17 @@ Lượt duyệt phát hiện ba lỗi có tính hệ thống, sửa ở engine, 
 Profile `fr-vi` chỉ được ghi `review: { kind: "ai-simulated", … }` sau khi anh
 đánh ☑ dòng `ai-review:fr-vi` trong `plan/OWNER-FINAL-CHECKLIST.md` B. Gate biên
 dịch kiểm tra điều đó (`reviewGateErrors`).
+
+## DELF A1 (P5k, 22/12/2026): CHƯA DUYỆT
+
+Kết quả ở trên không gồm phần luyện thi DELF A1. Phần này do agent viết nội dung soạn; chưa ai khác đọc. Cần duyệt cả tiếng Pháp lẫn tiếng Việt và tiếng Anh:
+
+| Cần đọc | File |
+|---|---|
+| 92 câu, đáp án, nghĩa từ | `content/fr/exam/delf-a1.json` |
+| 16 đoạn nghe `fr.clip.delf_*`, 59 lời thoại `fr.clip.ix_delf_*` | `content/fr/reception/listening.json` |
+| 8 bài đọc `fr.read.delf_*` | `content/fr/reception/reading.json` |
+| 4 bài viết `fr.write.delf_*` | `content/fr/writing/tasks.json` |
+| 6 hội thoại `fr.scenario.delf_*` | `content/fr/interaction/scenarios.json` |
+
+Tất cả sinh từ `content/fr/_drafts/_generators/fr-exam-delf.py` và `fr_exam_delf_gloss.py`: sửa ở đó, chạy lại, rồi `content:compile`. Thử một câu trả lời bằng `bun scripts/grade-answers.ts fr-vi <id> "<câu trả lời>"`. Phát hiện và quyết định ghi vào `content/fr/_drafts/review/findings-delf.json` và `decisions-delf.json`.

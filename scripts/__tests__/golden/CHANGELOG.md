@@ -1743,3 +1743,19 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/bridge/it.json
 - compile: changed  src/content/bridge/ja.json
 - compile: changed  src/content/bridge/zh.json
+
+## 2026-12-22 — P5k: DELF A1 track for fr-en and fr-vi, additions only (75 clips, 8 readings, 6 conversations, exam track; audio pending)
+
+- compile: changed  content/reports/context-coverage.json
+- compile: changed  content/reports/reception-audio-census.json
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/reception/fr-clip-assets.ts
+- compile: changed  src/content/reception/fr-listening.json
+- compile: changed  src/content/reception/fr-reading.json
+- compile: changed  src/content/reception/fr-vi-reading.json
+- compile: new      src/content/exam/fr-exam-tracks.json
+- compile: new      src/content/exam/fr-vi-exam-tracks.json

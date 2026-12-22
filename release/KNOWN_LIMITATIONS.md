@@ -327,6 +327,31 @@ itself.
   their points are coarse. Results are an estimated readiness, never a
   prediction of passing. Section practice draws on both mock forms, so a later
   mock may repeat questions already seen (the app says this).
+- **DELF A1 practice (`fr-vi`, `fr-en`) differs from the real exam (P5k).** The track follows the pages, the
+  candidate's manual (July 2026) and the sample papers of France Éducation
+  international, all read on 2026-12-22 (`content/fr/exam/FORMAT-SOURCES.md`).
+  It keeps the four parts, their times, 25 points each, and the rule of 50 of
+  100 in total with 5 in every part.
+  1. **Only one of the two paper formats in use is there**, the one where every
+     listening and reading answer is ticked. Which one a session uses is not
+     published.
+  2. **The questions are in Vietnamese or English**; in the exam they are in French.
+  3. **215 words of the track are beyond the 126 the course teaches.** Their
+     meaning appears after the answer. Finishing the course is not enough for
+     the format.
+  4. **The message is not marked on the five official criteria.** The app
+     counts the points of the task, greeting, closing, length and known French words. A
+     text with wrong grammar keeps its points. The form is compared letter by
+     letter (accents and capitals aside), where the exam forgives spelling that
+     can be understood.
+  5. **Speaking is lenient and coarse.** The app looks for a few words, so "Je
+     suis vietnamien" also passes as the answer to "What is your name?". It does not mark
+     pronunciation or grammar. Each of the three parts is right or wrong as a
+     whole, there are four word cards instead of six, and the role play gives no choice of subject.
+
+  The texts were written by the coding agent and are not read by a native speaker.
+  Every item is original. The app is not affiliated with France Éducation
+  international. Results are an estimated readiness, never a prediction of passing.
 - **Goethe A1 practice (`de-vi`) differs from the real exam in two places.** The track follows the Goethe-Institut
   Durchführungsbestimmungen (Stand 1 September 2025) and the Start Deutsch 1
   Modellsatz, both read on 2026-10-28 (`content/de/exam/FORMAT-SOURCES.md`).
