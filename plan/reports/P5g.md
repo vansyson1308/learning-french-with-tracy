@@ -109,6 +109,6 @@ What changed before the second extraction:
 
 - `rivalNear`: a word is refused when the sound of the wrong button is heard in the rest of it, or in the syllable right before or behind the asked one, as pronounced (tense after a stop, aspirated with ㅎ, linked). The compiler refuses such a clip too.
 - The mark is the measured time of the asked syllable. It used to be reckoned from the number of syllables. The question now says "âm tiết".
-- 51 of the first 176 sentences are refused: religious texts, news about named people and companies, politics and armed forces, generalisations, cut sentences, non-standard Korean. The extraction leaves refused sentences out, and more topics are filtered.
+- 50 of the first 176 sentences are refused: religious texts, news about named people and companies, politics and armed forces, generalisations, cut sentences, non-standard Korean. The extraction leaves refused sentences out, and more topics are filtered.
 - 사이다 and 세차다 joined the words that are commonly said otherwise than written.
 - Six women and six men are asked for instead of four and four, because reading takes sentences out afterwards.
