@@ -53,11 +53,11 @@ on:
         default: ""
         type: string
       reuse_run:
-        description: "run id of an earlier generate of this language and layer: its clips are reused, except those that failed or left their text"
+        description: "run id of an earlier generate of this language and layer: its clips are used before the committed ones, except those that failed or left their text, so name the newest run"
         required: false
         default: ""
       retake:
-        description: "with reuse_run: also make again the single words and nouns that the recogniser did not hear as written (sampled voices only)"
+        description: "with reuse_run: also make again the words that the recogniser did not hear as written and the clips that lost words (sampled voices only)"
         required: false
         default: false
         type: boolean

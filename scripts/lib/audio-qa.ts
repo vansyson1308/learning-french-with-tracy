@@ -12,6 +12,7 @@
  *    re-synthesis goes to plan/OWNER-FINAL-CHECKLIST.md for a listen.
  */
 
+import { languageRules } from "../../src/lib/languages";
 import { existsSync } from "fs";
 import path from "path";
 
@@ -108,8 +109,9 @@ export function offScript(voiceIds: readonly string[], text: string, heard: stri
   if (heard === undefined || said < WORDS_OFF || !voiceIds.some((v) => v.startsWith("parler-"))) return null;
   const more = latinWords(heard) - said;
   if (more >= WORDS_OFF) return `${more} words beyond the text: "${heard}"`;
-  // One number in digits stands for up to this many words of the text.
-  const missing = -more - 4 * (heard.match(/\d+/g) ?? []).length;
+  // One number in digits, where the text has it in words, stands for up to this many of them.
+  const numbers = (s: string) => (s.match(/\d+/g) ?? []).length;
+  const missing = -more - 4 * Math.max(0, numbers(heard) - numbers(text));
   if (missing >= MISSING_WORDS || (missing >= WORDS_OFF && missing >= said * MISSING_SHARE)) return `${-more} words of the text missing: "${heard}"`;
   return null;
 }
@@ -127,10 +129,26 @@ export function misheardWord(voiceIds: readonly string[], text: string, heard: s
   return letters(heard) !== letters(text);
 }
 
+/** From this many letters fewer than the text on, a word is missing. */
+const LETTERS_CUT = 5;
+
+/**
+ * A longer clip of a sampled voice in which the recogniser heard clearly less than the text: "Kein Problem. Gute
+ * Nacht!" came out as "Gute Nacht!", "eine liebe Dame kennengelernt" without its last word (run 51160615610); or a number
+ * that the text does not have ("zwanzig Euro", heard "20,50 Euro"). Too little for offScript to fail a run on, as the recogniser drops words too; `--retake true` makes such a clip again.
+ */
+export function losesWords(voiceIds: readonly string[], language: string, text: string, heard: string | undefined): boolean {
+  if (heard === undefined || latinWords(text) < WORDS_OFF || !voiceIds.some((v) => v.startsWith("parler-"))) return false;
+  const words = (s: string) => (s.toLowerCase().match(/\d+|\p{L}+/gu) ?? []).map((w) => languageRules(language).spellDigits(w));
+  const letters = (s: string) => words(s).join("").replace(/\d/g, "four").replace(/ /g, "");
+  const numbers = (heard.match(/\d+/g) ?? []).map((n) => languageRules(language).spellDigits(n)).filter((n) => !/\d/.test(n));
+  return letters(text).length - letters(heard).length >= LETTERS_CUT || numbers.some((n) => !letters(text).includes(n.replace(/ /g, "")));
+}
+
 /** The assets of an earlier run that a new run must make again: they failed the technical checks or are off their script. */
 export function assetsToMakeAgain(
   tech: readonly { assetKey: string; technical: "pass" | "fail" }[],
-  plan: readonly { clipId: string; assetKey: string; text: string; segments: readonly { voiceId: string }[] }[],
+  plan: readonly { clipId: string; assetKey: string; language: string; text: string; segments: readonly { voiceId: string }[] }[],
   asr: Record<string, { text: string } | undefined>,
   retakeWords = false
 ): string[] {
@@ -138,7 +156,7 @@ export function assetsToMakeAgain(
     .filter((c) => {
       const voices = c.segments.map((s) => s.voiceId);
       const heard = asr[c.clipId]?.text;
-      return offScript(voices, c.text, heard) !== null || (retakeWords && misheardWord(voices, c.text, heard));
+      return offScript(voices, c.text, heard) !== null || (retakeWords && (misheardWord(voices, c.text, heard) || losesWords(voices, c.language, c.text, heard)));
     })
     .map((c) => c.assetKey);
   return [...new Set([...tech.filter((c) => c.technical !== "pass").map((c) => c.assetKey), ...off])];
