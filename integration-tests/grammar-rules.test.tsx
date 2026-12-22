@@ -5,7 +5,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { SessionScreen } from "../src/components/session/session-screen";
 import { grammarFor } from "../src/lib/grammar/content";
-import { noteHits, type GrammarProgress } from "../src/lib/grammar/progress";
+import { isOpen, noteHits, type GrammarProgress } from "../src/lib/grammar/progress";
 import { fsrsScheduler } from "../src/lib/learning/fsrs-adapter";
 import type { SessionDefinition } from "../src/lib/session/types";
 import { useProgress } from "../src/lib/store";
@@ -65,6 +65,25 @@ test("the rule is shown with the Vietnamese beside it, written again at once, an
   expect(JSON.stringify(useProgress.getState().grammar)).not.toContain("live in");
 });
 
+test("a rule about another right answer brings that answer; of two broken rules only the shown one is noted", () => {
+  world("en-vi");
+  const near = { ...e("n1", "I speak English."), alternatives: ["I am speaking English."] } as Exercise;
+  open(session({ steps: [near, e("n2", "She has a cat.")].map((exercise) => ({ type: "exercise", stepId: exercise.id, exercise })) }));
+  write("I speaking English.");
+  expect(screen.getByTestId("rule-near")).toHaveTextContent(/I am speaking English\./);
+  next();
+  write("I speak English.");
+  next();
+  write("She have cat.");
+  expect(screen.queryByTestId("rule-near")).toBeNull();
+  next();
+  write("She has a cat.");
+  next();
+  const notes = useProgress.getState().grammar;
+  expect(Object.keys(notes).sort()).toEqual(["en:rule:be-needed", RULE]);
+  expect(Object.values(notes).every((note) => !isOpen(note))).toBe(true);
+});
+
 test("a mistake no rule explains shows no rule and asks for nothing extra", () => {
   world("en-vi");
   open(session());
@@ -117,6 +136,12 @@ test("three known rules come mixed, with one line that says why it feels harder;
   expect(screen.getByTestId("rule-box")).toBeTruthy();
   next();
   expect(screen.getByTestId("rule-banner-repair")).toBeTruthy();
+});
+
+test("the preview of Today counts the sentences of a due rule", async () => {
+  world("en-vi", twice([RULE]));
+  renderRouter("./src/app", { initialUrl: "/today" });
+  expect(await screen.findByLabelText("2 lượt ôn")).toBeTruthy();
 });
 
 test("the card in Practice: nothing yet, then how many rules are open; a course without rules has no card", async () => {

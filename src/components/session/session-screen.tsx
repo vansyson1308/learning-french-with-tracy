@@ -355,7 +355,7 @@ export function SessionScreen({
               ) : null}
             </Animated.View>
           )}
-          {controller.brokenRule ? <RuleBox courseId={definition.courseId} rule={controller.brokenRule} again={!repairsUsedUp} /> : null}
+          {controller.brokenRule ? <RuleBox courseId={definition.courseId} rule={controller.brokenRule} near={controller.brokenRuleNear} again={!repairsUsedUp} /> : null}
           {panelItemId !== null && !controller.brokenRule ? (
             <PostAnswerPanel
               courseId={definition.courseId}

@@ -16,7 +16,7 @@
 import { hasCapability } from "../course-profile";
 import { msg, type Message } from "../i18n/message";
 import { normalizeMemoryFits } from "../learning/memory-fit";
-import { isGrammarProgress } from "../grammar/progress";
+import { isGrammarProgress, normalizeGrammar } from "../grammar/progress";
 import { normalizeEncounters } from "../stories/encounters";
 import { normalizeOwnData } from "../own-text/stored";
 import { isPrimerPassedRecord } from "../learning/primer-progress";
@@ -490,8 +490,9 @@ export function stageImport(raw: string, now: Date): StagedImport {
     migrated = migrateProgress(clean, persistVersion, now);
     // Optional: a broken fit falls back to the default schedule, it never costs somebody their backup.
     migrated.memoryFits = normalizeMemoryFits(migrated.memoryFits);
-    // The same for single broken notes of what was met in stories.
+    // The same for single broken notes: what was met in stories, which grammar rules were broken.
     migrated.encounters = normalizeEncounters(migrated.encounters);
+    migrated.grammar = normalizeGrammar(migrated.grammar);
   } catch {
     return { ok: false, reason: msg("backup.reason.upgradeFailed") };
   }

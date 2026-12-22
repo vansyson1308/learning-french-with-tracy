@@ -1,4 +1,4 @@
-/** v15 → v16 migration (P5e): `grammar` arrives, empty; valid notes are kept; backups carry them and reject broken ones. */
+/** v15 → v16 migration (P5e): `grammar` arrives, empty; valid notes are kept; backups carry them, and a damaged note costs only itself. */
 import { afterEach, describe, expect, test } from "bun:test";
 
 import v15Fixture from "../__fixtures__/progress/v15-before-grammar.json";
@@ -6,6 +6,7 @@ import { noteHits, RULE_HITS_MAX, type GrammarProgress } from "../grammar/progre
 import { createEnvelope, runInvariants, stageImport } from "../persistence/backup-core";
 import { learnerDataFromBlob } from "../persistence/learner";
 import { __setMigrationFailureForTests, migrateProgress, PERSIST_VERSION } from "../persistence/migrations";
+import { useProgress } from "../store";
 
 const NOW = new Date(Date.UTC(2026, 11, 22, 12));
 const at = NOW.getTime();
@@ -39,7 +40,18 @@ describe("v15 → v16: grammar rules", () => {
     expect(() => migrateProgress(v15(), 15, NOW)).toThrow();
   });
 
-  test("a v16 backup round-trips them; a v15 backup imports without; broken ones are rejected", () => {
+  test("damaged notes cost only themselves, in a backup and when the app starts", () => {
+    const damaged = { ...grammar, "en:rule:x": {}, "en:rule:y": null, "en:rule:z": { hits: [{ at: "now", ref: "1" }] } };
+    const state = { ...migrateProgress(v15(), 15, NOW), grammar: damaged as unknown as GrammarProgress };
+    const staged = stageImport(JSON.stringify(createEnvelope(state, learnerDataFromBlob(state), PERSIST_VERSION, NOW)), NOW);
+    expect(staged.ok && staged.state.grammar).toEqual(grammar);
+    const { merge } = useProgress.persist.getOptions();
+    const start = (stored: unknown) => merge!({ ...state, grammar: stored }, useProgress.getState()).grammar;
+    expect(start(damaged)).toEqual(grammar);
+    for (const lost of [null, undefined, "x", 1, []]) expect(start(lost)).toEqual({});
+  });
+
+  test("a v16 backup round-trips them; a v15 backup imports without; broken ones never pass the check of a stored state", () => {
     const state = { ...migrateProgress(v15(), 15, NOW), grammar };
     const staged = stageImport(JSON.stringify(createEnvelope(state, learnerDataFromBlob(state), PERSIST_VERSION, NOW)), NOW);
     expect(staged.ok && staged.state.grammar).toEqual(grammar);

@@ -131,8 +131,8 @@ export default function TodayScreen() {
             <View style={styles.previewRow}>
               <PreviewStat
                 icon={<MaterialCommunityIcons name="brain" size={20} color={colors.indigo} />}
-                value={plan.reviewCount}
-                label={t("today.reviews", { n: plan.reviewCount })}
+                value={plan.reviewCount + (plan.ruleCount ?? 0)}
+                label={t("today.reviews", { n: plan.reviewCount + (plan.ruleCount ?? 0) })}
               />
               <PreviewStat
                 icon={<Ionicons name="sparkles" size={20} color={colors.green} />}
