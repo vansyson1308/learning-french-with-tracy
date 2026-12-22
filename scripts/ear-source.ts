@@ -62,10 +62,10 @@ const workFile = (name: string) => path.join(opt("work"), name);
 
 /** While trying: many speakers and words, since QA drops a part. The final set is small (E4: 4–6 voices, plus the two held out). */
 const TRY: BalanceOptions = { women: 10, men: 10, perCell: 8, perWord: 12, level: false };
-const TRY_SHORT: BalanceOptions = { women: 8, men: 8, perCell: 8, perWord: 8, level: false };
+const TRY_SHORT: BalanceOptions = { women: 12, men: 12, perCell: 8, perWord: 12, level: false };
 const FINAL: BalanceOptions = { women: 4, men: 4, perCell: 6, perWord: 4, level: true };
 /** A whole utterance offered as one trial (the stop rule's fallback). */
-const SHORT_UTTERANCE = { minSec: 0.8, maxSec: 6, units: { ko: 26, zh: 20, en: 16 } as Record<string, number> };
+const SHORT_UTTERANCE = { minSec: 0.8, maxSec: 6, units: { ko: 32, zh: 20, en: 16 } as Record<string, number> };
 
 function tar(argv: string[], input?: string): string {
   const r = spawnSync("tar", argv, { encoding: "utf8", input, maxBuffer: 1024 * 1024 * 1024 });

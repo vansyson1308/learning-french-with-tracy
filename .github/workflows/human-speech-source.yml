@@ -181,7 +181,7 @@ jobs:
       # The stop rule: more than half of the cut words failed QA.
       - name: Whole short utterances instead
         if: inputs.mode == 'extract' && env.NEXT == 'utterances'
-        timeout-minutes: 60
+        timeout-minutes: 90
         run: |
           set -euo pipefail
           bun scripts/ear-source.ts cut --lang "$LANG_INPUT" --work "$WORK" --stage utterances
