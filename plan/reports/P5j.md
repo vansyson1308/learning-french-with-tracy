@@ -50,6 +50,6 @@ The schedule brings well-remembered words back later, so the outcome of the bett
 In the cloud session, 2026-12-22, together with P5c and `main` at ad3b8212:
 
 - `gates.sh full` on `7dc798db`: green (types, lint, i18n, goldens, unit, integration, content drift, audio baseline, identity). The run before it had four unit failures: a clock that another test file left changed, a slow fit over its five-second limit, and a new Korean check that was too broad. The tests were repaired; no app code changed for them.
-- `gates.sh web` on `7dc798db`, before those test repairs and the last merge of `main`: green (export, no diagnostics, entry budget, browser smoke, user-guide walk).
+- `gates.sh web`, started on `85085587`, before those test repairs and the last merge of `main`: green (export, no diagnostics, entry budget, browser smoke, user-guide walk).
 
 No phone and no emulator.
