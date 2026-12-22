@@ -72,7 +72,8 @@
                   "nome é",
                   "sou o",
                   "sou a",
-                  "eu sou"
+                  "eu sou",
+                  "sou Minh"
                 ],
                 [
                   "Minh"
@@ -129,7 +130,8 @@
                   "nome é",
                   "sou o",
                   "sou a",
-                  "eu sou"
+                  "eu sou",
+                  "sou Minh"
                 ],
                 [
                   "Minh"
@@ -852,7 +854,13 @@
               "refusedConcepts": [
                 "quero não",
                 "não quero",
-                "não posso"
+                "não posso",
+                "não dá",
+                "não consigo",
+                "domingo não",
+                "trabalho no domingo",
+                "vou trabalhar",
+                "tenho que trabalhar"
               ],
               "next": "t_ok"
             }
@@ -969,7 +977,13 @@
               "refusedConcepts": [
                 "quero não",
                 "não quero",
-                "não posso"
+                "não posso",
+                "não dá",
+                "não consigo",
+                "domingo não",
+                "trabalho no domingo",
+                "vou trabalhar",
+                "tenho que trabalhar"
               ],
               "next": "t_ok"
             }
@@ -2855,7 +2869,12 @@
                 ]
               ],
               "refusedConcepts": [
-                "prefiro a praia"
+                "prefiro a praia",
+                "prefiro ir à praia",
+                "vamos à praia",
+                "quero ir à praia",
+                "cinema é ruim",
+                "não gosto de cinema"
               ],
               "next": "p2"
             }
@@ -2903,7 +2922,12 @@
                 ]
               ],
               "refusedConcepts": [
-                "prefiro a praia"
+                "prefiro a praia",
+                "prefiro ir à praia",
+                "vamos à praia",
+                "quero ir à praia",
+                "cinema é ruim",
+                "não gosto de cinema"
               ],
               "next": "p2"
             }
@@ -3889,7 +3913,9 @@
                 "Claro, obrigado",
                 "Claro obrigada",
                 "Obrigada",
-                "Obrigado"
+                "Obrigado",
+                "Por que não? Obrigado",
+                "Por que não? Obrigada"
               ],
               "requiredConcepts": [
                 [
@@ -4082,7 +4108,9 @@
                 "Claro, obrigado",
                 "Claro obrigada",
                 "Obrigada",
-                "Obrigado"
+                "Obrigado",
+                "Por que não? Obrigado",
+                "Por que não? Obrigada"
               ],
               "requiredConcepts": [
                 [
@@ -4495,6 +4523,7 @@
               ],
               "refusedConcepts": [
                 "eu não moro longe",
+                "não não moro longe",
                 "moro perto",
                 "moro bem perto",
                 "é perto",
@@ -4564,6 +4593,7 @@
               ],
               "refusedConcepts": [
                 "eu não moro longe",
+                "não não moro longe",
                 "moro perto",
                 "moro bem perto",
                 "é perto",
@@ -5499,6 +5529,15 @@
                 "Azul, não gosto de preto",
                 "Azul, não preta",
                 "Azul, a preta não",
+                "Azul, não quero preta",
+                "Azul, não quero a preta",
+                "Quero azul, não quero preta",
+                "Quero a azul, não quero a preta",
+                "Quero a azul, não a preta",
+                "Eu quero a azul não a preta",
+                "Quero azul, não preta",
+                "Eu quero azul não preta",
+                "A azul, não a preta",
                 "Eu quero uma azul",
                 "Quero uma azul",
                 "Eu prefiro azul",
@@ -5511,7 +5550,9 @@
               ],
               "refusedConcepts": [
                 "não quero azul",
-                "azul não"
+                "azul não",
+                "menos azul",
+                "menos a azul"
               ],
               "next": "p2"
             }
@@ -5547,6 +5588,15 @@
                 "Azul, não gosto de preto",
                 "Azul, não preta",
                 "Azul, a preta não",
+                "Azul, não quero preta",
+                "Azul, não quero a preta",
+                "Quero azul, não quero preta",
+                "Quero a azul, não quero a preta",
+                "Quero a azul, não a preta",
+                "Eu quero a azul não a preta",
+                "Quero azul, não preta",
+                "Eu quero azul não preta",
+                "A azul, não a preta",
                 "Eu quero uma azul",
                 "Quero uma azul",
                 "Eu prefiro azul",
@@ -5559,7 +5609,9 @@
               ],
               "refusedConcepts": [
                 "não quero azul",
-                "azul não"
+                "azul não",
+                "menos azul",
+                "menos a azul"
               ],
               "next": "p2"
             }
@@ -6852,6 +6904,9 @@
                 "não estou",
                 "não posso",
                 "amanhã também não",
+                "hoje sim amanhã não",
+                "não consigo",
+                "não vou poder",
                 "outro dia",
                 "depois de amanhã",
                 "tenho que",
@@ -6980,6 +7035,9 @@
                 "não estou",
                 "não posso",
                 "amanhã também não",
+                "hoje sim amanhã não",
+                "não consigo",
+                "não vou poder",
                 "outro dia",
                 "depois de amanhã",
                 "tenho que",
@@ -9893,6 +9951,10 @@
                 "quero descansar",
                 "quero estudar",
                 "quero trabalhar",
+                "trabalho no sábado",
+                "trabalho sábado",
+                "vou trabalhar",
+                "tenho que trabalhar",
                 "quero outro",
                 "domingo é melhor",
                 "outro dia",
@@ -10002,6 +10064,10 @@
                 "quero descansar",
                 "quero estudar",
                 "quero trabalhar",
+                "trabalho no sábado",
+                "trabalho sábado",
+                "vou trabalhar",
+                "tenho que trabalhar",
                 "quero outro",
                 "domingo é melhor",
                 "outro dia",

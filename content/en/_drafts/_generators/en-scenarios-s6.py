@@ -32,7 +32,7 @@ TEACHING = [
  ("restaurant_order", "transaction", PRAC, "Gọi món ở quán ăn", "Gọi món ăn và đồ uống, rồi xin hóa đơn.",
   [("Good evening. What would you like to eat?", "What do you want to eat?", "Hãy gọi món gà và cơm.", "order_food", ["Chicken and rice, please.", "I'd like chicken and rice, please.", "I'd like chicken and rice.", "Chicken rice, please."], [["chicken"], ["rice"]]),
    ("And to drink?", "What would you like to drink?", "Hãy gọi một ly nước.", "order_drink", ["Water, please.", "A glass of water, please.", "I'd like some water, please."], [["water"]]),
-   ("Here you are. Is that all?", "Do you want more?", "Hãy nói thế là đủ và xin hóa đơn.", "ask_check", ["Yes, that's all. The check, please.", "The check, please.", "Can I have the check, please?", "No, thanks. Can I have the check?", "The bill, please.", "Can I have the bill, please?"], [["check", "bill"]])],
+   ("Here you are. Is that all?", "Do you want more?", "Hãy nói thế là đủ và xin hóa đơn.", "ask_check", ["Yes, that's all. The check, please.", "The check, please.", "Can I have the check, please?", "No, thanks. Can I have the check?", "No, the check, please.", "No, the bill, please.", "The bill, please.", "Can I have the bill, please?"], [["check", "bill"]])],
   "Of course. That's twelve dollars.", "No problem. Have a nice evening!"),
  ("ask_directions", "information_exchange", PRAC, "Hỏi đường", "Hỏi một người lạ bưu điện ở đâu, rồi cảm ơn.",
   [("Yes? Can I help you?", "Are you looking for something?", "Hãy hỏi bưu điện ở đâu.", "ask_way", ["Excuse me, where is the post office?", "Where is the post office?", "Sorry, where is the post office?", "How do I get to the post office?"], [["where", "how", "way"], ["post office"]]),

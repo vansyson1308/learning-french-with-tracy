@@ -2393,3 +2393,9 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — P3d-pt: answers without a comma (en, zh, pt conversations)
+
+- compile: changed  src/content/interaction/en-scenarios.json
+- compile: changed  src/content/interaction/pt-scenarios.json
+- compile: changed  src/content/interaction/zh-scenarios.json

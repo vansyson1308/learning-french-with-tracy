@@ -61,3 +61,20 @@
 {"id": "pt.scenario.cp_sabado/l1", "say": "Domingo não posso e sábado também não", "expect": "no match"}
 {"id": "pt.scenario.cap_telefone/l1", "say": "Hoje não dá, mas amanhã eu posso, sim", "expect": "free"}
 {"id": "pt.scenario.cap_telefone/l1", "say": "Hoje não posso e amanhã também não", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Quero a azul, não quero a preta", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "quero a azul não quero a preta", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Azul, não quero preta", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Vermelho, não azul", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Qualquer cor, menos azul", "expect": "no match"}
+{"id": "pt.scenario.cp_festa/l2", "say": "Por que não? Obrigado", "expect": "drink"}
+{"id": "pt.scenario.cp_festa/l2", "say": "Não, obrigado", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p2/l0", "say": "Quero, mas trabalho no sábado", "expect": "no match"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "Hoje sim, amanhã não", "expect": "no match"}
+{"id": "pt.scenario.cap_telefone/l1", "say": "Queria, mas não consigo amanhã", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l2", "say": "Sim, obrigado, mas domingo não dá", "expect": "no match"}
+{"id": "pt.scenario.vizinha/l2", "say": "Gostaria, mas trabalho no domingo, obrigado", "expect": "no match"}
+{"id": "pt.scenario.sabado/l1", "say": "O cinema é ruim, vamos à praia", "expect": "no match"}
+{"id": "pt.scenario.sabado/l0", "say": "Não tenho compromisso, estou livre", "expect": "free"}
+{"id": "pt.scenario.aula/l0", "say": "Sou Minh", "expect": "name"}
+{"id": "pt.scenario.cp_colega/l1", "say": "Não, não moro longe", "expect": "no match"}
+{"id": "pt.scenario.sabado/l0", "say": "Não estou livre", "expect": "no match"}
