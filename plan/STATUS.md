@@ -1,5 +1,21 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **CHẠY TIẾP TRÊN CLOUD (2026-12-22, D-17).** `main` 564f5c7d xanh. Vị trí hiện tại và hàng đợi nằm ở `plan/harness/STATE.json`; cách làm ở `plan/harness/LOOP.md`; quyết định mới ở `plan/prompts/QC-2026-12-22.md`; prompt để dán ở `plan/prompts/00-MASTER-PROMPT-v3.md`.
+> - Mọi gate đã chạy thử trên máy cloud và đều đạt. Xuất bản web cần giới hạn số file mở cùng lúc (`gates.sh web`).
+> - Có bốn đột phá mới dựa trên bằng chứng (`plan/11-BREAKTHROUGHS.md`, prompt P5g–P5j). Ba lượt research Undermind đã xong, ba lượt còn chờ (`plan/research/QUEUE.md`).
+> - Việc đầu tiên: làm nốt ko-vi trên `phase-4/ko-vi`.
+>
+> Các ghi chú bên dưới là lịch sử tới ngày 05/11/2026.
+
+> **TIẾP TỤC theo QC-2026-11-05 (2026-11-05).** `main` 733552b xanh.
+> - **Thứ tự:**
+>   1. zh-vi (§1): nghe chép chấp nhận chữ phồn thể; bộ chấm nhận biết phủ định cho mọi khoá; chạy lại lượt duyệt ngôn ngữ, ghi file dần theo từng unit; sửa theo cả hai lượt; duyệt đáp án lần hai toàn bộ; audit độc lập; bộ đọc audio có biến điệu; audio; PR.
+>   2. ko-vi dùng giọng của thiết bị (§2.1). Adapter Google Cloud TTS để sẵn, chờ anh duyệt mục B2.
+>   3. pt, rồi P5, P6a, v1.0.
+> - **D-16 (Google Play closed test):** đã merge (#65); phần còn lại là việc của anh (checklist F).
+> - **Cập nhật 2026-11-05:**
+>   - **zh-vi** đã xong cả bốn bước: duyệt (audit đạt 0,24 %), bộ đọc audio có biến điệu, audio (run 41928304254, 0 lỗi kỹ thuật, 9,5 MB) và A1 claimable. Báo cáo `plan/reports/P4d-zh-vi.md`. Đã mở PR.
+>   - **ko-vi:** xong phiên 1–3, đã đẩy lên `phase-4/ko-vi`. Gồm 108 bài, 968 bài tập, nhập môn Hangul, nghe bằng giọng của thiết bị, nói, viết và tự kiểm tra. Phiên 4 (kịch bản, TOPIK I, kiểm tra, xếp lớp, truyện) đang chạy.
 > **TẠM DỪNG (2026-11-05, theo yêu cầu của chủ dự án: "67 xanh hết thì merge rồi tạm dừng báo cáo kết quả").** Trạng thái lúc dừng:
 > - **main:** 564f5c7d (đã merge #66 zh-vi và #67 thứ tự khoá audio không phụ thuộc ICU, cả hai 22/22 check xanh).
 >   - Device acceptance trên 749c0143 lần đầu đỏ ở shard API 34 lessons (không cuộn tới được thẻ khoá en-vi). Chạy lại trên cùng commit thì xanh. Đã ghi vào `plan/reports/flakes.md`, kèm việc cần làm tiếp: `switchCourse` mở khoá bằng deep link.
