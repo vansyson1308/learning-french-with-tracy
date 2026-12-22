@@ -1958,3 +1958,15 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      src/content/grammar/ja.json
 - compile: new      src/content/grammar/ko.json
 - compile: new      src/content/grammar/zh.json
+
+## 2026-12-22 — ko ear lab: 178 recordings of people for three contrasts (extract run 51067340214)
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/ear-lab.json
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/course-profiles.json
+- compile: new      content/reports/ear-source.json
+- compile: new      src/content/ear/ko-ear-assets.ts
+- compile: new      src/content/ear/ko-ear.json

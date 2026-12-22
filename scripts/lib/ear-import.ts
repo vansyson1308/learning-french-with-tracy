@@ -100,6 +100,21 @@ export function holdOutForAll<C extends Heldable>(clips: readonly C[]): { clips:
   return { clips: kept, dropped: marked.length - kept.length };
 }
 
+/**
+ * One recording can hold two words of the same contrast ("것이 … 보일지"). It is asked about once: for the word whose
+ * category has the fewest recordings, then for the word that comes first in the alphabet.
+ */
+export function oncePerContrast<C extends Pick<EarClipDoc, "contrast" | "category" | "word" | "key">>(clips: readonly C[]): C[] {
+  const size = (c: C) => new Set(clips.filter((x) => x.contrast === c.contrast && x.category === c.category).map((x) => x.key)).size;
+  const best = new Map<string, C>();
+  for (const c of clips) {
+    const at = `${c.contrast}|${c.key}`;
+    const now = best.get(at);
+    if (now === undefined || size(c) - size(now) < 0 || (size(c) === size(now) && c.word < now.word)) best.set(at, c);
+  }
+  return clips.filter((c) => best.get(`${c.contrast}|${c.key}`) === c);
+}
+
 export function planImport(input: ImportInput): ImportPlan {
   const { lang, contrasts, artifact, corpus } = input;
   const problems: string[] = [];
@@ -134,7 +149,7 @@ export function planImport(input: ImportInput): ImportPlan {
     }];
   });
   // A word that stands twice in its sentence has no one place to listen at.
-  const placed = clips.filter((c) => c.sentence === undefined || placeOf(c) !== null);
+  const placed = oncePerContrast(clips.filter((c) => c.sentence === undefined || placeOf(c) !== null));
   const held = holdOutForAll(placed);
   const registryIds = [corpus?.id ?? "unknown"];
   const all: EarClips = { version: 1, language: lang, source: "human", registryIds, clips: held.clips.sort((a, b) => (a.key < b.key ? -1 : 1)) };

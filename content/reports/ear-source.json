@@ -1,0 +1,185 @@
+{
+  "format": "ear-source",
+  "version": 1,
+  "note": "P5g session A. An item is a distinct word on one side of a contrast, a clip one recording of it. The recogniser check is a technical signal, not a listening test: its language model favours real words. Speakers are counted, never named.",
+  "languages": {
+    "ko": {
+      "corpus": {
+        "id": "zeroth-korean",
+        "licence": "CC-BY-4.0"
+      },
+      "recognisers": {
+        "times": "faster-whisper:small",
+        "check": "sensevoice:FunAudioLLM/SenseVoiceSmall",
+        "note": "two independent recognisers"
+      },
+      "trial": "utterances",
+      "reason": "cut words: 345 of 592 failed QA; whole utterances: 55 of 1027 failed QA",
+      "go": true,
+      "contrasts": [
+        {
+          "id": "ko.laryngeal",
+          "meets": true,
+          "missing": [],
+          "items": 52,
+          "clips": 82,
+          "speakers": 8,
+          "women": 4,
+          "men": 4,
+          "byCategory": {
+            "plain": {
+              "items": 25,
+              "realOption": 10,
+              "swappedOption": 15,
+              "clips": 30,
+              "speakers": 8
+            },
+            "tense": {
+              "items": 8,
+              "realOption": 1,
+              "swappedOption": 7,
+              "clips": 22,
+              "speakers": 8
+            },
+            "aspirated": {
+              "items": 19,
+              "realOption": 3,
+              "swappedOption": 16,
+              "clips": 30,
+              "speakers": 8
+            }
+          },
+          "qa": {
+            "attempted": 354,
+            "passed": 336,
+            "passRate": 0.949,
+            "failed": {
+              "the recogniser did not hear the word in the sentence": 16,
+              "the recogniser heard another sentence": 2
+            },
+            "notCut": {
+              "the sentence is not 0.8 to 6 s long": 35
+            }
+          },
+          "bytes": 821332,
+          "heldOut": {
+            "voices": 2,
+            "words": 11
+          }
+        },
+        {
+          "id": "ko.s-ss",
+          "meets": true,
+          "missing": [],
+          "items": 65,
+          "clips": 94,
+          "speakers": 8,
+          "women": 4,
+          "men": 4,
+          "byCategory": {
+            "s": {
+              "items": 44,
+              "realOption": 3,
+              "swappedOption": 41,
+              "clips": 46,
+              "speakers": 8
+            },
+            "ss": {
+              "items": 21,
+              "realOption": 5,
+              "swappedOption": 16,
+              "clips": 48,
+              "speakers": 8
+            }
+          },
+          "qa": {
+            "attempted": 313,
+            "passed": 294,
+            "passRate": 0.939,
+            "failed": {
+              "the recogniser did not hear the word in the sentence": 14,
+              "the recogniser heard another sentence": 5
+            },
+            "notCut": {
+              "the sentence is not 0.8 to 6 s long": 25
+            }
+          },
+          "bytes": 918784,
+          "heldOut": {
+            "voices": 2,
+            "words": 14
+          }
+        },
+        {
+          "id": "ko.eo-o",
+          "meets": true,
+          "missing": [],
+          "items": 70,
+          "clips": 96,
+          "speakers": 8,
+          "women": 4,
+          "men": 4,
+          "byCategory": {
+            "eo": {
+              "items": 28,
+              "realOption": 14,
+              "swappedOption": 14,
+              "clips": 48,
+              "speakers": 8
+            },
+            "o": {
+              "items": 42,
+              "realOption": 6,
+              "swappedOption": 36,
+              "clips": 48,
+              "speakers": 8
+            }
+          },
+          "qa": {
+            "attempted": 360,
+            "passed": 342,
+            "passRate": 0.95,
+            "failed": {
+              "the recogniser did not hear the word in the sentence": 14,
+              "the recogniser heard another sentence": 4
+            },
+            "notCut": {
+              "the sentence is not 0.8 to 6 s long": 24
+            }
+          },
+          "bytes": 918582,
+          "heldOut": {
+            "voices": 2,
+            "words": 15
+          }
+        }
+      ],
+      "coverage": {
+        "courseWords": 995,
+        "sentences": 3004,
+        "atLeast": {
+          "byToken": {
+            "0.95": 2,
+            "0.90": 4,
+            "0.80": 55
+          },
+          "strict": {
+            "0.95": 1,
+            "0.90": 4,
+            "0.80": 17
+          },
+          "upper": {
+            "0.95": 19,
+            "0.90": 80,
+            "0.80": 396
+          }
+        },
+        "best": {
+          "byToken": 1,
+          "strict": 1,
+          "upper": 1
+        }
+      }
+    }
+  }
+}

@@ -100,3 +100,12 @@ Run on the development VM on 2026-12-22, on this branch with `phase-5/grammar-mi
 - **Language and phonetics pass** (AI-simulated reviewer, no sound): 31 findings in `plan/reports/P5g-findings.jsonl` (1 P0, 8 P1, 18 P2, 4 only listening can settle). The P0 was a false cue: ㅅ does not start low, so pitch does not separate it from ㅆ. All P0 and P1 and most P2 are carried out; six English and Japanese pairs were replaced and the held-out pairs of three contrasts chosen again. Not taken: 생- words and 신 are not in the Korean list of words said otherwise, because they would also drop 생각 and 신문.
 - **Not done:** the Korean words, which come with the import.
 - **After the refutation:** `gates.sh quick`, `content:validate`, `content:check`, `audio:check` passed; unit suite 4,142 passed, 0 failed, 10 skipped (one time zone); integration `ear` (10), `today-tab`, `trial`, `bridge-two-courses`: 23 passed. Still not run: the web gate, a device, a synthesis with the pinned torch, the Korean import.
+
+## Korean recordings of people (22/12/2026)
+
+Imported from extract run 51067340214: 178 clips, 1.69 MB, three contrasts, eight voices in each.
+
+- All 176 sentences were read by a reviewing agent, not by a Korean speaker. Those kept out are religious texts, news about named people, party politics and war, hurtful generalisations, cut or joined sentences and non-standard Korean; `content/ko/ear/sentences.json` gives the reason for each.
+- **Order of decisions, stated openly:** after the first reading, `ko.laryngeal` had 14 of the 16 check questions it needs. Two verdicts were then read again and changed to "use" ("동 지에 실린 …" is a whole sentence, "즉 맨스플레인은 …" criticises a prejudice). The contrast now has exactly 16. The threshold did not change.
+- A recording that holds two words of one contrast is asked about once (`oncePerContrast`).
+- The sentences are news and book language, far above A1. The learner is asked about one sound, not about the meaning.

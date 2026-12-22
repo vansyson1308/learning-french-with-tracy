@@ -6,7 +6,7 @@ import { tmpdir } from "os";
 import path from "path";
 
 import { run } from "../ear-import";
-import { holdOutForAll, SentencesSchema } from "../lib/ear-import";
+import { holdOutForAll, oncePerContrast, SentencesSchema } from "../lib/ear-import";
 import { clipErrors, compileEar, EarClipsSchema, loadContrasts, type EarClipDoc } from "../lib/ear-lab";
 import { CORPORA } from "../lib/ear/corpora";
 import { removeTempDirSync } from "../lib/pipeline";
@@ -168,4 +168,15 @@ test("what is held out is new in every contrast: voices and words are shared, a 
   const held = [...new Set(kept.filter((c) => c.heldOut === "voice").map((c) => c.voice))];
   expect(held).toHaveLength(2);
   for (const contrast of ["ko.s-ss", "ko.eo-o"]) expect(new Set(kept.filter((c) => c.contrast === contrast && c.heldOut === "voice").map((c) => c.sex)).size).toBe(2);
+});
+
+test("a recording with two words of one contrast is asked about once, for the rarer category; another contrast keeps it", () => {
+  const clip = (key: string, contrast: string, category: string, word: string) => ({ key, contrast, category, word });
+  const clips = [
+    clip("k1", "ko.eo-o", "eo", "것이"), clip("k1", "ko.eo-o", "o", "보일지"), clip("k1", "ko.s-ss", "s", "사랑"),
+    clip("k2", "ko.eo-o", "eo", "헐리는"), clip("k2", "ko.eo-o", "eo", "것을"),
+  ];
+  const kept = oncePerContrast(clips);
+  expect(kept.map((c) => `${c.key} ${c.contrast} ${c.word}`)).toEqual(["k1 ko.eo-o 보일지", "k1 ko.s-ss 사랑", "k2 ko.eo-o 것을"]);
+  expect(oncePerContrast([...clips].reverse()).map((c) => c.word).sort()).toEqual(kept.map((c) => c.word).sort());
 });
