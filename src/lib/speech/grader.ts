@@ -230,7 +230,8 @@ export function gradeSpokenAttempt(
     const [first, ...others] = spec.acceptedVariants;
     required =
       (first !== undefined && negated(first)) ||
-      (first === undefined && slots.flat().some(negated)) ||
+      // A slot of negated forms alone ("do not") asks for the negation, whatever the listed answers look like.
+      slots.some((slot) => slot.length > 0 && slot.every(negated)) ||
       others.some((v) => negated(v) && filled(v, true) && !filled(v, false));
     return required;
   };
