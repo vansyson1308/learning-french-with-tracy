@@ -228,7 +228,8 @@ jobs:
               [ -d "$d" ] && EXISTING_DIRS="${EXISTING_DIRS:+$EXISTING_DIRS,}$d"
             done
           fi
-          [ -d /tmp/reuse/tmp/audio-mp3 ] && EXISTING_DIRS="${EXISTING_DIRS:+$EXISTING_DIRS,}/tmp/reuse/tmp/audio-mp3"
+          # First: a clip made again under the key of a committed one is the newer take.
+          [ -d /tmp/reuse/tmp/audio-mp3 ] && EXISTING_DIRS="/tmp/reuse/tmp/audio-mp3${EXISTING_DIRS:+,$EXISTING_DIRS}"
           EXISTING=$([ -n "$EXISTING_DIRS" ] && echo "--existing $EXISTING_DIRS" || echo "")
           bun scripts/audio.ts synth-script --lang "$LANG_INPUT" --layer "$LAYER_INPUT" --plan "$PLAN" --dl "$DL" --wav "$WAV" --out "$OUT" $EXISTING > /tmp/synth.sh
           bash /tmp/synth.sh

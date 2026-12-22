@@ -2055,6 +2055,16 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — pt-vi: no pronoun after the verb behind sempre in accepted answers
 
 - compile: changed  src/content/packs/pt-vi.json
+## 2026-12-22 — audio.yml de generate (all) run 51160615610
+
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/de/audio-quality.json
+- compile: changed  src/content/audio-manifest.ts
+- compile: changed  src/content/audio/de-vi.ts
+- compile: changed  src/content/reception/de-clip-assets.ts
+- compile: changed  src/content/reception/de-listening.json
+- compile: changed  src/content/stories/de-stories.json
+- compile: changed  src/content/stories/de-story-assets.ts
 ## 2026-12-22 — P5k: DELF A1 after the blind measurement (four answer classes)
 
 - compile: changed  src/content/exam/fr-exam-tracks.json
@@ -2247,3 +2257,60 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/reception/fr-listening.json
 - compile: changed  src/content/reception/fr-reading.json
 - compile: changed  src/content/reception/fr-vi-reading.json
+
+## 2026-12-22 — German numbers said as words, unheard German words made again (run 51160615610); merge of main
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/audio-census.json
+- compile: changed  content/reports/audio-quality.json
+- compile: changed  content/reports/audio-size.json
+- compile: changed  content/reports/context-coverage.json
+- compile: changed  content/reports/reception-audio-census.json
+- compile: changed  content/zh/primer/REVIEW.md
+- compile: changed  src/content/artifacts/de-vi.ts
+- compile: changed  src/content/artifacts/en-vi.ts
+- compile: changed  src/content/artifacts/es-vi.ts
+- compile: changed  src/content/artifacts/fr-en.ts
+- compile: changed  src/content/artifacts/fr-vi.ts
+- compile: changed  src/content/artifacts/it-vi.ts
+- compile: changed  src/content/artifacts/ja-vi.ts
+- compile: changed  src/content/artifacts/ko-vi.ts
+- compile: changed  src/content/artifacts/zh-vi.ts
+- compile: changed  src/content/assessment/it-checkpoints.json
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/concepts/zh-concepts.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/interaction/fr-scenarios.json
+- compile: changed  src/content/interaction/fr-vi-scenarios.json
+- compile: changed  src/content/packs/en-vi.json
+- compile: changed  src/content/packs/es-vi.json
+- compile: changed  src/content/packs/it-vi.json
+- compile: changed  src/content/primer/zh.json
+- compile: changed  src/content/reception/fr-clip-assets.ts
+- compile: changed  src/content/reception/fr-listening.json
+- compile: changed  src/content/reception/fr-reading.json
+- compile: changed  src/content/reception/fr-vi-reading.json
+- compile: changed  src/content/speech/it-speech-items.json
+- compile: new      content/reports/ear-lab.json
+- compile: new      content/reports/ear-source.json
+- compile: new      content/reports/en/audio-quality-ear.json
+- compile: new      content/reports/en/audio-recon-ear.json
+- compile: new      content/reports/ja/audio-quality-ear.json
+- compile: new      content/reports/ja/audio-recon-ear.json
+- compile: new      content/reports/zh/audio-quality-ear.json
+- compile: new      content/reports/zh/audio-recon-ear.json
+- compile: new      src/content/ear/en-ear-assets.ts
+- compile: new      src/content/ear/en-ear.json
+- compile: new      src/content/ear/ko-ear-assets.ts
+- compile: new      src/content/ear/ko-ear.json
+- compile: new      src/content/exam/fr-exam-tracks.json
+- compile: new      src/content/exam/fr-vi-exam-tracks.json
+- compile: new      src/content/grammar/de.json
+- compile: new      src/content/grammar/en.json
+- compile: new      src/content/grammar/es.json
+- compile: new      src/content/grammar/fr-vi.json
+- compile: new      src/content/grammar/fr.json
+- compile: new      src/content/grammar/it.json
+- compile: new      src/content/grammar/ja.json
+- compile: new      src/content/grammar/ko.json
+- compile: new      src/content/grammar/zh.json
