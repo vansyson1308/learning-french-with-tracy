@@ -25,7 +25,7 @@
  */
 
 import { msg, type Message } from "../i18n/message";
-import { negationAwareMatcher } from "../languages/negation";
+import { authoredNormalizer, negationAwareMatcher } from "../languages/negation";
 import { withoutOtherPeople } from "../languages/other-person";
 import { alignedMatchKind, bestMatchKind, type MatchKind } from "../languages/reading-input";
 import { slotRunSpans } from "../languages/runs";
@@ -84,6 +84,9 @@ export function normalizeWritten(text: string, rules: LanguageRules): string {
   return rules.normalizeLenient(normalizeSpoken(text, rules));
 }
 
+/** normalizeWritten for authored text, each result kept. */
+const authoredWritten = authoredNormalizer(normalizeWritten);
+
 function tokensOf(normalized: string): string[] {
   return normalized.length === 0 ? [] : normalized.split(" ");
 }
@@ -115,13 +118,13 @@ function slotMatch(raw: string, answerTokens: string[], slot: WritingSlot, rules
   const normalize = (text: string) => normalizeWritten(text, rules);
   const polarity = slot.cueProvided ? {} : rules;
   // Answer-key review pass 2: a plugin may let a slot take insertions and joined tokens (zh 喝一杯咖啡, 138 1234 5678).
-  const plain = negationAwareMatcher(polarity, raw, answerTokens, normalize, rules.slotRuns);
+  const plain = negationAwareMatcher(polarity, raw, answerTokens, normalize, rules.slotRuns, authoredWritten(rules));
   return bestMatchKind(
     slot.variants.map((variant) => {
-      const key = normalizeWritten(variant, rules);
+      const key = authoredWritten(rules)(variant);
       const aligned = align?.(answerTokens.join(" "), key);
       const keyTokens = tokensOf(key);
-      const matches = aligned === undefined ? plain : negationAwareMatcher(polarity, raw, tokensOf(aligned), normalize, rules.slotRuns);
+      const matches = aligned === undefined ? plain : negationAwareMatcher(polarity, raw, tokensOf(aligned), normalize, rules.slotRuns, authoredWritten(rules));
       if (!matches(keyTokens)) return null;
       return aligned === undefined || plain(keyTokens) ? "script" : alignedMatchKind(rules);
     })
@@ -138,7 +141,7 @@ function readingAlignedTokens(answerTokens: string[], readingSlots: WritingSlot[
   let tokens = answerTokens;
   for (const slot of readingSlots) {
     for (const variant of slot.variants) {
-      const key = normalizeWritten(variant, rules);
+      const key = authoredWritten(rules)(variant);
       const aligned = tokensOf(align(tokens.join(" "), key));
       if (containsRun(aligned, tokensOf(key))) {
         tokens = aligned;
@@ -162,7 +165,7 @@ function readingOnlyField(slotIds: string[]): { readingOnlySlotIds?: string[] } 
  */
 function slotRealizations(answerTokens: string[], slot: WritingSlot, rules: LanguageRules): number {
   const spans = slot.variants
-    .flatMap((variant) => slotRunSpans(answerTokens, tokensOf(normalizeWritten(variant, rules)), rules.slotRuns))
+    .flatMap((variant) => slotRunSpans(answerTokens, tokensOf(authoredWritten(rules)(variant)), rules.slotRuns))
     .sort((a, b) => a[0] - b[0]);
   let count = 0;
   let end = -1;
@@ -218,7 +221,7 @@ export function evaluateGuidedWriting(input: {
   const taskTokens = new Set<string>();
   for (const slot of rubric.requiredSlots) {
     for (const v of slot.variants) {
-      for (const t of tokensOf(normalizeWritten(v, rules))) taskTokens.add(t);
+      for (const t of tokensOf(authoredWritten(rules)(v))) taskTokens.add(t);
     }
   }
   // P4c: a slot realized only through the reading notation counts with the words it stands for, and a token
@@ -286,7 +289,7 @@ export function evaluateGuidedWriting(input: {
     const utterance = rules.utteranceReading;
     const answerReading = utterance === undefined ? "" : utterance(normalizeSpoken(input.text, rules));
     const hasVerb = verbs.some((v) => {
-      const key = normalizeWritten(v, rules);
+      const key = authoredWritten(rules)(v);
       if (containsRun(answerTokens, tokensOf(key))) return true;
       if (utterance !== undefined) {
         const verbReading = utterance(normalizeSpoken(v, rules));
@@ -339,7 +342,7 @@ export function evaluateGuidedWriting(input: {
 /** Whether a form field is, as a whole, one of the slot's variants (spacing aside). */
 function isWholeVariant(answerTokens: string[], slot: WritingSlot, rules: LanguageRules): boolean {
   const value = answerTokens.join("");
-  return slot.variants.some((variant) => tokensOf(normalizeWritten(variant, rules)).join("") === value);
+  return slot.variants.some((variant) => tokensOf(authoredWritten(rules)(variant)).join("") === value);
 }
 
 export type FormFieldSpec = { id: string; label: string; slotId: string };

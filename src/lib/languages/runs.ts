@@ -96,7 +96,7 @@ export function slotRunSpans(tokens: readonly string[], needle: readonly string[
     if (a >= tokens.length) return;
     const token = tokens[a]!;
     // consume one whole answer token
-    if (join ? token.length > 0 && text.startsWith(token, c) : boundaries.has(c) || c === 0 ? wordAt(c) === token : false) {
+    if (join && runs?.whole?.(token) !== true ? token.length > 0 && text.startsWith(token, c) : boundaries.has(c) || c === 0 ? wordAt(c) === token : false) {
       walk(start, a + 1, c + token.length, false);
     }
     // a gap of insertions at a slot-word boundary (with joinTokens, anywhere inside the slot)

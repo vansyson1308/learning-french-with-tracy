@@ -158,6 +158,9 @@ export function validateInteraction(input: {
               }
             }
           }
+          const refused = expected.refusedConcepts ?? [];
+          if (refused.length > 0 && !expected.requiredConcepts) err(`${scenario.id}/${node.id}/${expected.intent}: refusedConcepts without requiredConcepts`);
+          if (refused.some((form) => norm(form).length === 0)) err(`${scenario.id}/${node.id}/${expected.intent}: a refused form normalizes to nothing`);
         }
         // A learner node that repairs into ITSELF would loop without a
         // partner turn; the repair target must not be this node.

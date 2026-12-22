@@ -6,12 +6,22 @@ run: the verb with its ending (never a bare stem), the number, the noun in front
 say() gives the endings of one statement together: an item that takes 근무하고 있어요 takes 근무하고 있습니다 too. A turn
 that asks takes the asking kinds only: 은행이 어디입니다 is not a question.
 """
+import re
+
 from ko_text import _eu, _formal, _past, aeo, ends_in_consonant, obj
+
+
+def _n(v):
+    """The stem before an ending in ㄴ: a final ㄹ goes (알다 → 아는데요, 만들다 → 만드나요)."""
+    s = v[:-1]
+    k = ord(s[-1]) - 0xAC00
+    return s[:-1] + chr(ord(s[-1]) - 8) if k % 28 == 8 else s
+
 
 # kind: the endings of one meaning, 해요체 and 합쇼체 side by side; 해요체 is the same for a statement and a question
 ENDINGS = {
-    "now": lambda v: [aeo(v) + "요", _formal(v), v[:-1] + ("은데요" if v in ("좋다", "많다") else "는데요")],
-    "now?": lambda v: [aeo(v) + "요", _formal(v, True), v[:-1] + "나요", v[:-1] + "죠"],
+    "now": lambda v: [aeo(v) + "요", _formal(v), v[:-1] + "은데요" if v in ("좋다", "많다") else _n(v) + "는데요"],
+    "now?": lambda v: [aeo(v) + "요", _formal(v, True), _n(v) + "나요", v[:-1] + "죠"],
     "on": lambda v: [v[:-1] + "고 있어요", v[:-1] + "고 있습니다", v[:-1] + "고 있는데요"],
     "will": lambda v: [_eu(v, "ㄹ") + x for x in (" 거예요", " 겁니다", " 것입니다")],
     "shall": lambda v: [_eu(v, "ㄹ게요"), v[:-1] + "겠습니다"],
@@ -48,6 +58,9 @@ def say(phrases, kinds):
     """The endings `kinds` of every phrase of `phrases`. "일~하다": the noun with and without its object particle."""
     out = []
     for p in phrases.split("|"):
+        # A noun is written together with 하다 / 드리다 only; 휴가쓰다 would conjugate as one verb (휴가싸도).
+        if re.search(r"~(?! |하다|드리다)", p):
+            raise SystemExit(f"say(): write {p.replace('~', '~ ')!r}, with a space")
         for q in ([p.replace("~", ""), obj(p[: p.index("~")]) + " " + p[p.index("~") + 1:].strip()] if "~" in p else [p]):
             head, _, verb = q.rpartition(" ")
             out += [f"{head} {x}".strip() for k in kinds.split() for x in ENDINGS[k](verb)]
@@ -81,6 +94,11 @@ def yes(*rest):
     return join("네|예", "|".join(rest))
 
 
+def ask_be(noun):
+    """N이에요? and its sisters in a question: 입니까, never the statement 입니다."""
+    return "|".join(noun + x for x in (("이에요", "입니까", "이요", "인가요", "이죠") if ends_in_consonant(noun) else ("예요", "입니까", "요", "인가요", "죠")))
+
+
 THANKS = "감사합니다|감사해요|감사드립니다|감사드려요|고맙습니다|고마워요"
 GLAD = "반갑습니다|반가워요|만나서 반갑습니다|만나서 반가워요|잘 부탁드립니다|잘 부탁합니다"
 _NAMES = ("남", "호아", "마이", "란", "민", "흐엉")
@@ -91,11 +109,19 @@ VIETNAM = "|".join([be("베트남 사람"), be("베트남인"), be("베트남"),
 WORK = say("일~하다|일~ 하다|근무하다", "now on") + "|일하는 사람"
 # paying by card, said or asked
 CARD = "|".join([join("카드로", say("하다|계산하다|결제하다|내다|지불하다", "now shall will lets want can? may? if give") + "|돼요|되나요|됩니까|될까요"),
-                 join("카드로", "|계산|결제", "부탁해요|부탁합니다|부탁드려요|부탁드립니다"), join("카드|카드도|카드 결제", "돼요|되나요|됩니까|될까요|가능해요"), "카드 받아요|카드 받으세요|카드 할게요|카드 괜찮아요|카드로 괜찮아요", say("카드 결제하다|카드 계산하다", "shall will want can? may?")])
+                 join("카드로", "|계산|결제", "부탁해요|부탁합니다|부탁드려요|부탁드립니다"), join("카드|카드도|카드 결제", "돼요|되나요|됩니까|될까요|가능해요"), "카드 받아요|카드 받으세요|카드 할게요|카드 괜찮아요|카드로 괜찮아요", say("카드 결제하다|카드 계산하다|카드~ 쓰다|카드~ 사용하다|카드로 돈~ 내다", "shall will want can? may?"),
+                 join("카드로|카드", "계산|결제", "돼요|되나요|됩니까|될까요|가능해요|가능합니까|가능한가요")])
 WHERE = "|".join(["어디예요|어디 있어요|어디에 있어요|어디입니까|어디 있습니까|어디에 있습니까|어디인가요|어디 있나요|어디에 있나요|어디죠|어디인지|어디에 있는지|어디쯤"])
 
 
 def way(place, *more):
-    """Asking where a place is or how to get there."""
-    return G(place, "|".join([WHERE, "근처|어느 쪽|어떻게 가는지|어떻게 해요|어떻게 합니까|어떻게 해야 돼요|어떻게 해야 해요|어떻게 해야 합니까|길 좀|길을 알려 주세요|길을 가르쳐 주세요",
+    """Asking where a place is or how to get there. The place is where one goes: 역에서 화장실이 어디예요 asks for the toilet,
+    시청에서 역에 어떻게 가요 goes the other way."""
+    to, goal = [], []
+    for p in place.split("|"):
+        c = ends_in_consonant(p)
+        ro = p + ("으로" if c and not p.endswith("울") else "로")
+        goal += [f"{p}에", f"{p}까지", ro]
+        to += [p + ("이" if c else "가"), p + ("은" if c else "는"), p + ("을" if c else "를"), f"{p}도", *(f"{p} {x}" for x in ("어디", "어떻게", "가는", "가려면", "가려고", "가고", "찾고", "근처", "위치"))]
+    return G("|".join(to + goal), "|".join([WHERE, join("어떻게", "|".join(goal), say("가다", "now? can? must? if")), "근처|어느 쪽|어떻게 가는지|어떻게 해요|어떻게 합니까|어떻게 해야 돼요|어떻게 해야 해요|어떻게 해야 합니까|길 좀|길을 알려 주세요|길을 가르쳐 주세요",
                               join("어떻게", say("가다", "now? can? must? if")), say("가다", "want try"), say("찾다", "now on"), *more]))

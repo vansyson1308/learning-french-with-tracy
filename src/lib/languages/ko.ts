@@ -241,10 +241,11 @@ export function normalizeLenientKorean(text: string): string {
 const SAME_WORD: readonly [RegExp, string][] = [
   [/(?:(?<![a-z])tv(?![a-z])|티비|티브이)(를|는|가|와|랑)?/g, "텔레비전"],
   [/휴대폰|휴대전화(를|는|가|와|랑)?/g, "핸드폰"],
+  [/얘기/g, "이야기"],
 ];
 const AFTER_CONSONANT: Readonly<Record<string, string>> = { 를: "을", 는: "은", 가: "이", 와: "과", 랑: "이랑" };
 function foldSameWords(text: string): string {
-  return SAME_WORD.reduce((out, [forms, word]) => out.replace(forms, (_m, particle?: string) => word + (particle ? AFTER_CONSONANT[particle] : "")), text);
+  return SAME_WORD.reduce((out, [forms, word]) => out.replace(forms, (_m, particle?: unknown) => word + (typeof particle === "string" ? AFTER_CONSONANT[particle] : "")), text);
 }
 
 /**
@@ -407,6 +408,11 @@ function koreanTokens(folded: string, dict: CjkDictionary): string[] {
 
 const NUMBER_TOKEN = /^(?:[일이삼사오육칠팔구십백천만영]+|0\d+)$/;
 
+/** A number of two or more syllables never joins its counter: 이십일 is no 이십 일 (21일 is not 20일). */
+function isNumberToken(token: string): boolean {
+  return token.length >= 2 && NUMBER_TOKEN.test(token);
+}
+
 // --- answers ----------------------------------------------------------------
 
 /**
@@ -417,14 +423,25 @@ const NUMBER_TOKEN = /^(?:[일이삼사오육칠팔구십백천만영]+|0\d+)$/;
  */
 const SLOT_RUNS: SlotRunRules = {
   joinTokens: true,
+  whole: isNumberToken,
   insertions: {
     words: [
       "은", "는", "이", "가", "을", "를", "도", "좀", "아주", "정말", "진짜", "너무", "매우", "조금", "많이", "잘", "아직", "벌써", "이미", "빨리", "천천히",
-      "자주", "가끔", "항상", "보통", "같이", "함께", "꼭", "다시", "계속", "조금만",
+      "자주", "가끔", "항상", "보통", "같이", "함께", "꼭", "다시", "계속", "조금만", "제일", "가장", "엄청", "꽤", "참", "굉장히",
     ],
     numerals: ["한"],
     measures: ["개", "명", "마리", "장", "병", "잔", "권", "대", "시간", "그릇", "번", "분"],
   },
+};
+
+/**
+ * D-10 recheck: the same between two words of a spoken concept, with the time and manner words and the speaker (공장에서
+ * 매일 일해요, 아니요, 저는 안 아파요). No counters: 서른 명이에요 is no age.
+ */
+const CONCEPT_RUNS: SlotRunRules = {
+  joinTokens: true,
+  whole: isNumberToken,
+  insertions: { words: [...SLOT_RUNS.insertions!.words, "매일", "열심히", "혼자", "지금", "밤에", "아침에", "저녁에", "주말에", "저는"] },
 };
 
 /** 제 친구는 …, 형이 …, 제 친구 이름은 …: said of somebody else, not of the speaker. 아파서, 오니까, 가는데 … close a clause (에서, 께서 do not). */
@@ -439,6 +456,10 @@ const OTHER_PERSON: NonNullable<LanguageRules["otherPerson"]> = {
   subjects: ["이", "가", "께서"],
   clauseEnd: "(?:[^\\s에께]서|니까|데|지만|으면|려고)",
   returns: ["저는", "저도", "제가", "전", "나는", "나도", "내가"],
+  copula: "이?(?:에요|예요)|입니다|이?고|인데",
+  // 날씨, 글씨, 솜씨 and 말씨 are no names with 씨.
+  colleagues: "(?!(?:날|글|솜|말)씨)[가-힣]+ ?씨|[그이저] ?사람|그분|반장님|사장님|선생님|팀장님|부장님|과장님",
+  addressing: "(?:(?<!안녕하)세요|(?<!안녕하)십니까|시나요|시죠)[?.]?$",
 };
 
 const TITLES = ["반장님", "사장님", "선생님", "팀장님", "부장님", "과장님", "기사님", "사모님", "아저씨", "아주머니", "아줌마", "이모님", "여러분"];
@@ -448,8 +469,8 @@ const TITLES = ["반장님", "사장님", "선생님", "팀장님", "부장님",
  * 저기요, 표 두 장 주세요 · 감사합니다, 반장님). No particle is optional: a sentence-final one changes the speech level.
  */
 const UTTERANCE_FRAME: UtteranceFrame = {
-  leading: ["네", "예", "아", "어", "음", "저기", "저기요", "그럼", "여기요"],
-  vocatives: TITLES,
+  leading: ["네", "예", "아", "어", "음", "오", "와", "우와", "앗", "저기", "저기요", "그럼", "여기요", "안녕하세요", "안녕하십니까"],
+  vocatives: [...TITLES, "손님"],
 };
 
 export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
@@ -478,6 +499,7 @@ export function createKoreanRules(lexicon?: CourseLexicon): LanguageRules {
     utteranceReading: (normalized) => normalized.replace(/ /g, ""),
     knownReading: (token) => NUMBER_TOKEN.test(token),
     slotRuns: SLOT_RUNS,
+    conceptRuns: CONCEPT_RUNS,
     formFieldWhole: true,
     otherPerson: OTHER_PERSON,
     yesNo: { yes: ["네", "예"], no: ["아니요", "아니오", "아뇨", "아닙니다", "아니에요"] },

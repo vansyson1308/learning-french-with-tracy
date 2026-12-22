@@ -163,6 +163,8 @@ def speak(slug):
               "modelClipId": it["modelAudioRef"], "allowedAttempts": it["allowedAttempts"]})
     if it.get("requiredConcepts"):
         e["requiredConcepts"] = it["requiredConcepts"]
+    if it.get("refusedConcepts"):
+        e["refusedConcepts"] = it["refusedConcepts"]
     return e, it["objectiveRefs"][0]
 
 

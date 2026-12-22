@@ -387,6 +387,8 @@ export function exerciseSchemas(lang: string) {
     target: z.string().min(1),
     acceptedVariants: z.array(z.string().min(1)).min(1),
     requiredConcepts: z.array(z.array(z.string().min(1)).min(1)).min(1).optional(),
+    /** D-10 recheck: a transcript that holds one of these runs is not graded by its concepts (토요일 where Sunday is asked). */
+    refusedConcepts: z.array(z.string().min(1)).min(1).optional(),
     objectiveTargets,
   });
 
@@ -408,6 +410,8 @@ export function exerciseSchemas(lang: string) {
     target: z.string().min(1),
     acceptedVariants: z.array(z.string().min(1)).min(1),
     requiredConcepts: z.array(z.array(z.string().min(1)).min(1)).min(1).optional(),
+    /** D-10 recheck: a transcript that holds one of these runs is not graded by its concepts (토요일 where Sunday is asked). */
+    refusedConcepts: z.array(z.string().min(1)).min(1).optional(),
     /** Mirror of the item's evidenceLexemeRefs (P8 §15) — pipeline-checked. */
     evidenceLexemeRefs: z.array(lexemeId(lang)),
     /** Learning mode may reveal the target after N non-matching recordings. */
@@ -2116,6 +2120,8 @@ export const speechItemSchema = (lang: string) =>
     acceptedVariants: z.array(z.string().min(1)).min(1),
     /** Concept slots (each = acceptable forms); all must be heard at once. */
     requiredConcepts: z.array(z.array(z.string().min(1)).min(1)).min(1).optional(),
+    /** D-10 recheck: a transcript that holds one of these runs is not graded by its concepts (토요일 where Sunday is asked). */
+    refusedConcepts: z.array(z.string().min(1)).min(1).optional(),
     objectiveRefs: z.array(objectiveId(lang)).min(1),
     /** Course lexemes the item leans on (coverage QA). */
     lexemeRefs: z.array(lexemeId(lang)),
@@ -2229,6 +2235,8 @@ export const InteractionExpectedIntentSchema = z.strictObject({
   intent: z.string().regex(/^[a-z0-9]+(?:_[a-z0-9]+)*$/),
   acceptedVariants: z.array(z.string().min(1)).min(1),
   requiredConcepts: z.array(z.array(z.string().min(1)).min(1)).min(1).optional(),
+    /** D-10 recheck: a transcript that holds one of these runs is not graded by its concepts (토요일 where Sunday is asked). */
+    refusedConcepts: z.array(z.string().min(1)).min(1).optional(),
   next: interactionNodeId,
 });
 

@@ -17,7 +17,7 @@
  * authored as acceptedVariants, not guessed by the grader.
  */
 
-import { expressesNegation, negationAwareMatcher } from "../languages/negation";
+import { authoredNormalizer, expressesNegation, negationAwareMatcher } from "../languages/negation";
 import { withoutOtherPeople } from "../languages/other-person";
 import type { LanguageRules } from "../languages/types";
 
@@ -33,6 +33,11 @@ export type SpeechGradingSpec = {
    * (QC 2026-11-05 §1.2) unless the form itself is a negation.
    */
   requiredConcepts?: string[][];
+  /**
+   * D-10 recheck: runs that must not be in the answer (토요일 for a date on Sunday). A transcript that holds one, not
+   * negated, is not graded by its concepts; whole variants still are.
+   */
+  refusedConcepts?: string[];
 };
 
 export type SpeechGradeResult = {
@@ -69,6 +74,9 @@ export function normalizeSpoken(text: string, rules: LanguageRules): string {
     .map((t) => rules.spellDigits(t))
     .join(" ");
 }
+
+/** normalizeSpoken for authored text, each result kept. */
+const authored = authoredNormalizer(normalizeSpoken);
 
 function tokens(normalized: string): string[] {
   return normalized.length === 0 ? [] : normalized.split(" ");
@@ -149,18 +157,23 @@ function conceptsSatisfied(
   slots: string[][],
   rules: LanguageRules,
   /** The item's own expected text is negated: negation is what it asks for, so no slot is negation-checked. */
-  negationRequired: boolean
+  negationRequired: boolean,
+  refused: readonly string[] = []
 ): boolean {
   if (slots.length === 0) return false;
   const polarity = negationRequired ? {} : rules;
-  const matchTokens = negationAwareMatcher(polarity, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules));
+  const matchTokens = negationAwareMatcher(polarity, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules));
   const matchReading =
     transcriptReading === null
       ? null
       : negationAwareMatcher(polarity, transcript, transcriptReading, (s) => readingOf(normalizeSpoken(s, rules), rules) ?? "");
+  if (refused.length > 0) {
+    const holds = negationAwareMatcher(rules, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules));
+    if (refused.some((form) => holds(tokens(authored(rules)(form))))) return false;
+  }
   return slots.every((slot) =>
     slot.some((form) => {
-      const normalized = normalizeSpoken(form, rules);
+      const normalized = authored(rules)(form);
       if (matchTokens(tokens(normalized))) return true;
       const reading = matchReading === null ? null : readingOf(normalized, rules);
       return reading !== null && matchReading!(tokens(reading));
@@ -183,15 +196,15 @@ export function gradeSpokenAttempt(
   let required: boolean | undefined;
   const negationRequired = () =>
     (required ??= [...spec.acceptedVariants, ...(spec.requiredConcepts ?? []).flat()].some((t) =>
-      expressesNegation(rules, t, (s) => normalizeSpoken(s, rules))
+      expressesNegation(rules, t, authored(rules))
     ));
-  const said = (words: readonly string[] | undefined) => (words ?? []).map((w) => normalizeSpoken(w, rules));
+  const said = (words: readonly string[] | undefined) => (words ?? []).map((w) => authored(rules)(w));
   const noWords = said(rules.yesNo?.no);
   const yesWords = said(rules.yesNo?.yes);
   const opensWithNo = (text: string) => noWords.some((no) => text === no || text.startsWith(`${no} `));
-  const asksYes = yesWords.length > 0 && spec.acceptedVariants.some((v) => yesWords.includes(normalizeSpoken(v, rules)));
+  const asksYes = yesWords.length > 0 && spec.acceptedVariants.some((v) => yesWords.includes(authored(rules)(v)));
   const normalizedVariants = spec.acceptedVariants.map((v) => {
-    const normalized = normalizeSpoken(v, rules);
+    const normalized = authored(rules)(v);
     return { authored: v, normalized, reading: wholeReading(normalized, rules) };
   });
 
@@ -225,7 +238,7 @@ export function gradeSpokenAttempt(
     if (
       spec.requiredConcepts &&
       !(asksYes && opensWithNo(normalized)) &&
-      conceptsSatisfied(own, tokens(ownNormalized), ownReading === null ? null : tokens(ownReading), spec.requiredConcepts, rules, negationRequired())
+      conceptsSatisfied(own, tokens(ownNormalized), ownReading === null ? null : tokens(ownReading), spec.requiredConcepts, rules, negationRequired(), spec.refusedConcepts)
     ) {
       return {
         correct: true,

@@ -55,6 +55,7 @@ export function compileSpeechItemsArtifact(speech: SpeechItems | null, nativeCod
       target: item.target,
       acceptedVariants: item.acceptedVariants,
       ...(item.requiredConcepts ? { requiredConcepts: item.requiredConcepts } : {}),
+      ...(item.refusedConcepts ? { refusedConcepts: item.refusedConcepts } : {}),
       objectiveRefs: item.objectiveRefs,
       lexemeRefs: item.lexemeRefs,
       evidenceLexemeRefs: item.evidenceLexemeRefs,
@@ -204,6 +205,8 @@ export function validateSpeech(input: {
         }
       }
     }
+    if (item.refusedConcepts && !item.requiredConcepts) err(`${item.id}: refusedConcepts without requiredConcepts`);
+    if ((item.refusedConcepts ?? []).some((form) => norm(form).length === 0)) err(`${item.id}: refusedConcepts has a form normalizing to nothing`);
 
     // --- construct validity (§11/§13) ------------------------------------
     if (isPracticeElicitation(item)) {
@@ -287,6 +290,9 @@ export function validateSpeech(input: {
     }
     if (!same(exercise.requiredConcepts, item.requiredConcepts)) {
       err(`${exercise.id}: requiredConcepts differ from item ${item.id}`);
+    }
+    if (!same(exercise.refusedConcepts, item.refusedConcepts)) {
+      err(`${exercise.id}: refusedConcepts differ from item ${item.id}`);
     }
     if (exercise.type === "speakRepetition") {
       if (context === "assessment") {

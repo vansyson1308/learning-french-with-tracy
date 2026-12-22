@@ -91,6 +91,8 @@ export type NegationRules = {
  */
 export type SlotRunRules = {
   joinTokens?: boolean;
+  /** With joinTokens: an answer token for which this holds must be a word of the slot itself, never part of a join. */
+  whole?: (token: string) => boolean;
   insertions?: {
     words: readonly string[];
     numerals?: readonly string[];
@@ -122,6 +124,8 @@ export type LanguageRules = {
   negation?: NegationRules;
   /** Answer-key review pass 2: insertions and joined tokens inside a writing slot. Absent = exact contiguous runs. */
   slotRuns?: SlotRunRules;
+  /** D-10 recheck (ko-vi): the same for a spoken answer's concept forms (공장에서 매일 일해요). Absent = exact contiguous runs. */
+  conceptRuns?: SlotRunRules;
   /**
    * D-10 review pass 2 (ko-vi): a form field must BE one of its slot's variants, apart from spacing and what the
    * normalizer folds; the frames a course accepts (안산이에요) are listed as variants. Absent = the value is found
@@ -142,6 +146,12 @@ export type LanguageRules = {
     subjects: readonly string[];
     returns: readonly string[];
     clauseEnd: string;
+    /** Regular expression source of the copula that may follow a person in an expected text (언니예요). */
+    copula: string;
+    /** Regular expression source of the people one works with (민수 씨, 반장님, 그 사람) … */
+    colleagues?: string;
+    /** … who are not somebody else where an expected text matches this: it speaks to the listener. */
+    addressing: string;
   };
   /**
    * D-10 audit (ko-vi): the words that say yes and no. Where a plain yes is one of an item's accepted answers, an answer

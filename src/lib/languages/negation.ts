@@ -19,6 +19,32 @@ import type { LanguageRules, NegationRules, SlotRunRules } from "./types";
 /** Text → its normalized form with tokens space-separated (normalizeSpoken, normalizeWritten, a reading). */
 export type Normalizer = (text: string) => string;
 
+/** Results kept per normalizer; a course's largest scenario turn has about 2,000 authored forms. */
+const MAX_KEPT = 10_000;
+
+/**
+ * A normalizer for AUTHORED text (variants, concept forms, negators) that remembers its results, because grading one
+ * answer normalizes every form of the item and a Korean turn has hundreds. Never for what a learner said or wrote.
+ */
+export function authoredNormalizer(normalize: (text: string, rules: LanguageRules) => string): (rules: LanguageRules) => Normalizer {
+  const byRules = new WeakMap<LanguageRules, Normalizer>();
+  return (rules) => {
+    const known = byRules.get(rules);
+    if (known) return known;
+    const kept = new Map<string, string>();
+    const remember: Normalizer = (text) => {
+      const before = kept.get(text);
+      if (before !== undefined) return before;
+      if (kept.size >= MAX_KEPT) kept.clear();
+      const normalized = normalize(text, rules);
+      kept.set(text, normalized);
+      return normalized;
+    };
+    byRules.set(rules, remember);
+    return remember;
+  };
+}
+
 /** Sentence punctuation that ends a clause in the raw text (Latin, Spanish inverted marks, CJK full-width). */
 const CLAUSE_PUNCTUATION = /[.,!?;:…¿¡、。，！？；：]+/;
 
@@ -140,18 +166,20 @@ export function negationAwareMatcher(
   tokens: readonly string[],
   normalize: Normalizer,
   /** Answer-key review pass 2: the writing rubric's slot runs (insertions, joined tokens); absent = exact runs. */
-  runs?: SlotRunRules
+  runs?: SlotRunRules,
+  /** The same normalizer for the plugin's own phrases, where the caller keeps their results (authoredNormalizer). */
+  normalizeAuthored: Normalizer = normalize
 ): RunMatcher {
   const negation = rules.negation;
   const plain: RunMatcher = (needle) => slotRunSpans(tokens, needle, runs).length > 0;
   if (negation === undefined) return plain;
   const clauses = raw === null ? tokens.map(() => 0) : clausesOf(raw, tokens, normalize, negation);
   const seq = unitsOf(tokens, clauses, negation.unit);
-  const found = negatorsIn(seq, negation, normalize);
+  const found = negatorsIn(seq, negation, normalizeAuthored);
   return (needle) => {
     const spans = slotRunSpans(tokens, needle, runs);
     if (spans.length === 0) return false;
-    if (found.length === 0 || isNegation(needle, negation, normalize)) return true;
+    if (found.length === 0 || isNegation(needle, negation, normalizeAuthored)) return true;
     return spans.some(([first, end]) => {
       const start = seq.tokenStart[first]!;
       return !negatedSpan(found, negation, seq.clause[start]!, start, seq.tokenStart[end]!);

@@ -315,6 +315,7 @@ export function checkAnswer(exercise: Exercise, answer: Answer, courseId: string
         {
           acceptedVariants: exercise.acceptedVariants,
           requiredConcepts: exercise.requiredConcepts,
+          refusedConcepts: exercise.refusedConcepts,
         },
         rules
       ).correct;
