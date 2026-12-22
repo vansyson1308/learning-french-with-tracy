@@ -10,7 +10,7 @@ import {
   type PlacementResult,
 } from "./assessment/types";
 import { forgetOtherCourses } from "./bridge/other-courses";
-import { noteFixed, noteHits, RULE_FIRST_DAYS, wantsCard, type GrammarProgress, type NewHit } from "./grammar/progress";
+import { normalizeGrammar, noteFixed, noteHits, RULE_FIRST_DAYS, wantsCard, type GrammarProgress, type NewHit } from "./grammar/progress";
 import { defaultCourseId, hasCapability } from "./course-profile";
 import { dayString, localWeek } from "./dates";
 import { isRuleItemId, parseCardKey, serializeCardKey } from "./learning/card-key";
@@ -777,10 +777,16 @@ export const useProgress = create<ProgressState>()(
       partialize: (state) => partializeForPersist(state) as unknown as ProgressState,
       migrate: (persisted, version) =>
         migrateProgress(persisted, version, new Date()) as unknown as ProgressState,
-      // Runs on every start, also without a migration: a damaged part of these two would crash Today and the ear lab.
+      // Migration checks a blob only when its version changes; a broken trial, grammar note or ear result must not stop Today.
       merge: (persisted, current) => {
         const stored = (persisted ?? {}) as Partial<ProgressState>;
-        return { ...current, ...stored, ear: normalizeEar(stored.ear), trials: normalizeTrials(stored.trials) };
+        return {
+          ...current,
+          ...stored,
+          trials: normalizeTrials(stored.trials),
+          grammar: normalizeGrammar(stored.grammar),
+          ear: normalizeEar(stored.ear),
+        };
       },
       onRehydrateStorage: () => (_state, error) => {
         // No readable storage (the static-export render pass in Node, a

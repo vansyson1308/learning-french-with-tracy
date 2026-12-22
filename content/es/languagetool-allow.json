@@ -202,6 +202,18 @@
       "reason": "accepted typed alternative of es-vi:ub-l1-e8: the city Hà Nội typed without Vietnamese diacritics"
     },
     {
+      "rule": "HA_A",
+      "match": "Ha",
+      "text": "Yo vivo en Ha Noi.",
+      "reason": "accepted typed alternative of es-vi:ub-l1-e8: the city Hà Nội typed without Vietnamese diacritics; 'Ha' is part of the name, not a form of haber"
+    },
+    {
+      "rule": "MORFOLOGIK_RULE_ES",
+      "match": "Noi",
+      "text": "Yo vivo en Ha Noi.",
+      "reason": "accepted typed alternative of es-vi:ub-l1-e8: the city Hà Nội typed without Vietnamese diacritics"
+    },
+    {
       "rule": "MORFOLOGIK_RULE_ES",
       "match": "Toby",
       "reason": "story es.story.el_perro_de_ana (band-1, bundled audio): the dog's name, declared as a name in the story's tokenMap"

@@ -1,14 +1,13 @@
 /**
  * The AI-tutor seam + practice entries (P9 §50-§64):
  *
- *  - Production tutor is DISABLED (§109) — no backend exists, the app
- *    makes no network requests of its own, no UI can render a tutor surface.
- *  - §69 "AI cannot grade": nothing in the grading, assessment, learning,
- *    session, writing, speech or interaction layers imports the tutor
- *    module — the import graph makes tutor influence on any score,
- *    scheduler write, placement or attempt structurally impossible.
- *  - P5g: the same for the ear lab: its results reach the store, the backup
- *    and its own screens, and nothing else.
+ *  - P5f: the AI help is not part of a build unless EXPO_PUBLIC_TUTOR=1,
+ *    and no build configuration here sets it.
+ *  - §69 "AI cannot grade": no file of the grading, assessment, learning,
+ *    session, exam, trial, ear, writing, speech or interaction layers can
+ *    load the tutor through any chain of imports (import-graph.ts), and the
+ *    whole app touches it in four listed places. What the gate's components
+ *    are given has no way back: they take no callback.
  *  - §51: no model-vendor API key anywhere in the client source or app
  *    configuration.
  *  - §62-§63: writing practice serves only taught writing steps; the
@@ -22,47 +21,34 @@ import { join } from "path";
 
 import { getPack } from "../content";
 import { MockTutorProvider } from "../tutor/mock-provider";
-import { DisabledTutorProvider, productionTutorProvider } from "../tutor/provider";
+import { TUTOR_BUILT } from "../tutor/flag";
+import type { TutorTask } from "../tutor/provider";
 import {
   buildConversationPracticeSessionDefinition,
   buildWritingPracticeSessionDefinition,
 } from "../session/sources";
 import { interactionScenarioFor } from "../interaction/content";
+import { importGraph, sourceFiles } from "./import-graph";
 
-describe("production tutor is disabled (§109)", () => {
-  test("the production provider is the disabled one and refuses to explain", async () => {
-    const provider = productionTutorProvider();
-    expect(provider.id).toBe("disabled");
-    expect(provider.available).toBe(false);
-    expect(provider instanceof DisabledTutorProvider).toBe(true);
-    await expect(
-      provider.explain({
-        kind: "writing",
-        instruction: "n/a",
-        learnerText: "n/a",
-        deterministicFindings: [],
-      })
-    ).rejects.toThrow(/disabled/);
+describe("the AI help is off by default (P5f)", () => {
+  const read = (path: string) => readFileSync(path, "utf8");
+
+  test("this build has none, and no build configuration turns it on", () => {
+    expect(TUTOR_BUILT).toBe(false);
+    const configs = ["package.json", "eas.json", "app.json", ...readdirSync(".github/workflows").map((f) => join(".github/workflows", f)), ...readdirSync(".").filter((f) => /^\.env/.test(f))];
+    const on = configs.filter((path) => read(path).includes("EXPO_PUBLIC_TUTOR"));
+    // Turning it on is the owner's decision, and then the secure store must come with it (release/TUTOR.md).
+    const hasStore = "expo-secure-store" in (JSON.parse(read("package.json")) as { dependencies: Record<string, string> }).dependencies;
+    expect({ on: on.length > 0, hasStore }).toEqual({ on: false, hasStore: false });
   });
 
   test("the mock is deterministic, structured, and never a verdict (§56/§61)", async () => {
     const mock = new MockTutorProvider();
-    const context = {
-      kind: "writing" as const,
-      instruction: "Write a note to Paul.",
-      learnerText: "Salut Paul",
-      deterministicFindings: ["the train time"],
-    };
-    const first = await mock.explain(context);
-    const second = await mock.explain(context);
-    expect(first).toEqual(second);
-    expect(first.explanations).toEqual([{ point: "the train time" }]);
+    const task: TutorTask = { kind: "hints", targetLanguage: "French", explainIn: "English", instruction: "Write a note to Paul.", missing: ["the train time"], text: "Salut Paul" };
+    const first = await mock.ask(task);
+    expect(first).toEqual(await mock.ask(task));
     // Structured feedback carries no score-like fields at all.
-    expect(Object.keys(first).sort()).toEqual([
-      "encouragement",
-      "explanations",
-      "suggestions",
-    ]);
+    expect(first).toEqual({ ok: true, feedback: { kind: "hints", hints: [{ quote: "", hint: "the train time" }] } });
   });
 });
 
@@ -76,27 +62,77 @@ describe("§69: the import graph makes tutor grading impossible", () => {
     "src/lib/assessment",
     "src/lib/learning",
     "src/lib/session",
+    "src/lib/exam",
+    "src/lib/trial",
+    // P5g, on its own branch: a folder that is not there yet has no files to check.
+    "src/lib/ear",
+    "src/lib/reception",
+    "src/lib/stories",
+    "src/lib/grammar",
+    "src/lib/persistence",
+    "src/lib/backup.ts",
+    "src/lib/review-builder.ts",
+    "src/lib/srs.ts",
   ];
 
-  function sourceFiles(path: string): string[] {
-    const stats = statSync(path, { throwIfNoEntry: false });
-    if (!stats) return [];
-    if (stats.isFile()) return [path];
-    return readdirSync(path)
-      .filter((f) => f.endsWith(".ts") || f.endsWith(".tsx"))
-      .map((f) => join(path, f));
-  }
+  /** The AI help's own files. */
+  const isTutor = (file: string) => /^src\/(?:lib|components)\/tutor\/|^src\/app\/tutor\.tsx$/.test(file);
+  type Graph = ReturnType<typeof importGraph>;
+  const graph = importGraph();
+  const roots = (graph: Graph) => FORBIDDEN_IMPORTERS.flatMap(sourceFiles).filter((file) => [...graph.reaches(file)].some(isTutor));
+  /** Every load that crosses into the AI help, in the whole app. */
+  const doors = (graph: Graph, more: string[] = []) =>
+    [...sourceFiles("src"), ...more].filter((file) => !isTutor(file)).flatMap((file) => graph.loads(file).files.filter(isTutor).map((to) => `${file} -> ${to}`)).sort();
+  const DOORS = [
+    "src/app/(tabs)/profile.tsx -> src/components/tutor/gate.tsx",
+    "src/components/exercises/guided-writing.tsx -> src/components/tutor/gate.tsx",
+    "src/components/session/session-screen.tsx -> src/components/tutor/gate.tsx",
+    // The policy shown is the one of this build: a constant and a text.
+    "src/lib/privacy-policy.ts -> src/lib/tutor/flag.ts",
+    "src/lib/privacy-policy.ts -> src/lib/tutor/policy.ts",
+  ];
 
-  test("no grading/assessment/learning/session module imports the tutor", () => {
-    for (const root of FORBIDDEN_IMPORTERS) {
-      for (const file of sourceFiles(root)) {
-        const source = readFileSync(file, "utf8");
-        expect({ file, importsTutor: /from\s+["'].*tutor/.test(source) }).toEqual({
-          file,
-          importsTutor: false,
-        });
-      }
+  test("no grading, assessment, learning, session, exam or store file can load the tutor, by any chain of imports", () => {
+    // Every root is there, but for the folder of a branch that is not merged yet.
+    expect(FORBIDDEN_IMPORTERS.filter((root) => sourceFiles(root).length === 0 && root !== "src/lib/ear")).toEqual([]);
+    expect(roots(graph)).toEqual([]);
+  });
+
+  test("the whole app loads the tutor in four known places and through its gate only", () => {
+    expect(doors(graph)).toEqual(DOORS);
+  });
+
+  test("no file hides what it loads (a computed path would blind this test)", () => {
+    expect(sourceFiles("src").flatMap((file) => graph.loads(file).opaque.map((what) => `${file}: ${what}`))).toEqual([]);
+  });
+
+  test("the walker sees what fooled the text search before it", () => {
+    const source = (file: string) => readFileSync(file, "utf8");
+    const grading = "src/lib/grading.ts";
+    // 1. A dynamic import, below the first lines, with a comment in it.
+    for (const line of ['void import("./tutor/client");', "void import(/* later */ `./tutor/client`);", 'const c = require("@/lib/tutor/client");', 'import c = require("./tutor/client");', 'export * from "./tutor/client";', 'import { type Vendor, VENDORS } from "./tutor/remote";']) {
+      expect({ line, seen: roots(importGraph({ [grading]: `${source(grading)}\n${line}` })).includes(grading) }).toEqual({ line, seen: true });
     }
+    // 2. A helper with a harmless name between the two.
+    const helper = { "src/lib/words-helper.ts": 'export { createTutorClient as words } from "./tutor/client";', [grading]: `import { words } from "./words-helper";\n${source(grading)}` };
+    expect(roots(importGraph(helper))).toContain(grading);
+    expect(doors(importGraph(helper), ["src/lib/words-helper.ts"])).toContain("src/lib/words-helper.ts -> src/lib/tutor/client.ts");
+    // 3. A component that goes round the gate.
+    const rule = "src/components/session/rule-help.tsx";
+    expect(doors(importGraph({ [rule]: `${source(rule)}\nconst x = require("@/lib/tutor/client");` }))).toContain(`${rule} -> src/lib/tutor/client.ts`);
+    // A path it cannot read is an error, a type is not a load.
+    for (const line of ['void import("./tut" + "or/client");', "const r = require;", 'import "./not-there";']) expect(importGraph({ "src/lib/x.ts": line }).loads("src/lib/x.ts").opaque.length).toBe(1);
+    for (const line of ['import type { Vendor } from "./tutor/remote";', 'import { type Vendor } from "./tutor/remote";', 'let v: import("./tutor/remote").Vendor;', '// import "./tutor/client"']) expect({ line, ...importGraph({ "src/lib/x.ts": line }).loads("src/lib/x.ts") }).toEqual({ line, files: [], opaque: [] });
+  });
+
+  test("the tutor loads none of them, nor the learner's data", () => {
+    const JUDGE = /^src\/lib\/(?:grading|store|assessment|learning|session|exam|trial|ear|speech|persistence|backup|srs)(?:\/|[.-])/;
+    const logic = sourceFiles("src/lib/tutor");
+    expect(logic.length).toBeGreaterThan(5);
+    // Through the language rules: the French numbers, a table without state.
+    for (const file of logic) expect({ file, judges: [...graph.reaches(file)].filter((f) => JUDGE.test(f) && f !== "src/lib/learning/french-numbers.ts") }).toEqual({ file, judges: [] });
+    // The buttons draw on a screen, so they reach the display language in the store; they load no judge themselves.
+    for (const file of [...sourceFiles("src/components/tutor"), "src/app/tutor.tsx"]) expect({ file, judges: graph.loads(file).files.filter((f) => JUDGE.test(f)) }).toEqual({ file, judges: [] });
   });
 
   test("no model-vendor API key appears in the client source or config (§51)", () => {

@@ -1918,6 +1918,27 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — P5j: the simulation report also gives the power with the words of one course; no French output moves
 
 - compile: changed  content/reports/self-trial-simulation.json
+
+## 2026-12-22 — P5e review: grammar rule files reworded and detectors narrowed after three reviews (all languages; French rule files are P5e's own, French course packs unchanged); en-vi, es-vi, it-vi accept five more right answers; a zh concept card no longer says never
+
+- compile: changed  src/content/concepts/zh-concepts.json
+- compile: changed  src/content/grammar/de.json
+- compile: changed  src/content/grammar/en.json
+- compile: changed  src/content/grammar/es.json
+- compile: changed  src/content/grammar/fr-vi.json
+- compile: changed  src/content/grammar/fr.json
+- compile: changed  src/content/grammar/it.json
+- compile: changed  src/content/grammar/ja.json
+- compile: changed  src/content/grammar/ko.json
+- compile: changed  src/content/grammar/zh.json
+- compile: changed  src/content/packs/en-vi.json
+- compile: changed  src/content/packs/es-vi.json
+- compile: changed  src/content/packs/it-vi.json
+
+## 2026-12-22 — P5e review: two sentences of the German and English rule texts reworded
+
+- compile: changed  src/content/grammar/de.json
+- compile: changed  src/content/grammar/en.json
 ## 2026-12-22 — P5c review: Japanese words that are no verbs lose their made-up verb forms; 子ども and 友だち added
 
 - compile: changed  src/content/forms/ja.json
@@ -1932,6 +1953,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/packs/ko-vi.json
 
 ## 2026-12-22 — merge of phase-5/self-trial into phase-5/ear-lab: the ear lab (P5g) and the German story links and Korean answer fix of the other branch, both blessed there
+## 2026-12-22 — merge of phase-5/self-trial into phase-5/grammar-mistakes: the grammar rules (P5e) and the German story links and Korean answer fix of the other branch, both blessed there
 
 - compile: changed  ATTRIBUTIONS.md
 - compile: changed  src/content/artifacts/de-vi.ts
@@ -1949,6 +1971,11 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      content/reports/en/audio-recon-ear.json
 - compile: new      content/reports/ja/audio-recon-ear.json
 - compile: new      content/reports/zh/audio-recon-ear.json
+- compile: changed  src/content/concepts/zh-concepts.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/packs/en-vi.json
+- compile: changed  src/content/packs/es-vi.json
+- compile: changed  src/content/packs/it-vi.json
 - compile: new      src/content/grammar/de.json
 - compile: new      src/content/grammar/en.json
 - compile: new      src/content/grammar/es.json
@@ -1998,3 +2025,30 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      content/reports/en/audio-quality-ear.json
 - compile: new      src/content/ear/en-ear-assets.ts
 - compile: new      src/content/ear/en-ear.json
+## 2026-12-22 — P5e recheck: grammar detectors narrowed to closed lists; es-vi and it-vi accept their right answers with the subject pronoun too
+
+- compile: changed  src/content/assessment/it-checkpoints.json
+- compile: changed  src/content/grammar/de.json
+- compile: changed  src/content/grammar/en.json
+- compile: changed  src/content/grammar/es.json
+- compile: changed  src/content/grammar/fr-vi.json
+- compile: changed  src/content/grammar/fr.json
+- compile: changed  src/content/grammar/it.json
+- compile: changed  src/content/grammar/ja.json
+- compile: changed  src/content/grammar/ko.json
+- compile: changed  src/content/grammar/zh.json
+- compile: changed  src/content/packs/es-vi.json
+- compile: changed  src/content/packs/it-vi.json
+- compile: changed  src/content/speech/it-speech-items.json
+
+## 2026-12-22 — P5e recheck: grammar detectors narrowed to closed lists; es-vi and it-vi accept their right answers with the subject pronoun too
+
+- compile: changed  src/content/grammar/de.json
+
+## 2026-12-22 — es gustar detectors stay silent on the past tense gustó
+
+- compile: changed  src/content/grammar/es.json
+
+## 2026-12-22 — merge of the practice pack into the ear lab
+
+- no golden changed (manifest and snapshots identical)

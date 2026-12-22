@@ -8,6 +8,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { otherStartedCourses } from "@/lib/bridge/other-courses";
 import { runningTrial } from "@/lib/trial/trial";
 import { trialsOf } from "@/lib/trial/available";
+import { TutorSettings } from "@/components/tutor/gate";
 import { useT } from "@/lib/i18n";
 import { objectiveOrder } from "@/lib/assessment/content";
 import { deriveObjectiveStates } from "@/lib/assessment/states";
@@ -313,6 +314,8 @@ export default function ProfileScreen() {
             <Text style={styles.settingsHint}>{t("profile.trialHint")}</Text>
           </Pressable>
         ) : null}
+
+        <TutorSettings />
 
         {courseHasReadingAid(activeCourseId) ? (
           <View style={styles.settingsCard} testID="reading-aid-card">

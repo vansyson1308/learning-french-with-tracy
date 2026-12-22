@@ -1,0 +1,47 @@
+recordings 1126  speakers 209  sounds 21165
+correlation of the distance with the human score 0.408
+share of wrong sounds (score <= 1) 0.045
+
+half / fifth: verdicts that are right / all verdicts, when half / a fifth of the wrong sounds are found
+splits: in how many of 20 groupings of the speakers the 'half' share is at least 75%
+
+sound     n  wrong    AUC      half          fifth        bal.acc  splits
+AA      190     11   0.65      6/34  0.18     3/11  0.27     0.69       0
+AE      641     18   0.81      9/43  0.21      4/4  1.00     0.80       0
+AH     1995    138   0.80    69/363  0.19    28/90  0.31     0.74       0
+AO      346     17   0.92      9/17  0.53      4/8  0.50     0.86       0
+AW      149     13   0.78      7/32  0.22     3/17  0.18     0.82       0
+AY      540     31   0.91     16/49  0.33     7/13  0.54     0.87       0
+B       350      4   too few wrong examples
+CH       75      2   too few wrong examples
+D       833     40   0.88     20/52  0.38     8/15  0.53     0.80       0
+DH      668     36   0.85     18/53  0.34     8/18  0.44     0.79       0
+EH      588     50   0.91     25/45  0.56    10/11  0.91     0.85       0
+ER      316     23   0.86     12/36  0.33     5/17  0.29     0.83       0
+EY      344     37   0.93     19/38  0.50      8/9  0.89     0.88       0
+F       386     10   0.98       5/6  0.83      2/2  1.00     0.94      18
+G       227      5   too few wrong examples
+HH      467     11   0.99       6/8  0.75      3/3  1.00     0.99      11
+IH     1315     54   0.90     27/77  0.35    11/24  0.46     0.85       0
+IY      853     21   0.81     11/54  0.20     5/10  0.50     0.79       0
+JH       77      4   too few wrong examples
+K       646     19   0.81     10/15  0.67      4/7  0.57     0.84       2
+L       838     48   0.89     24/69  0.35    10/23  0.43     0.83       0
+M       613     20   0.82     10/25  0.40      4/5  0.80     0.80       0
+N      1361     46   0.85     23/36  0.64    10/15  0.67     0.84       0
+NG      254     12   0.88       6/9  0.67      3/3  1.00     0.86       1
+OW      335     20   0.82     10/44  0.23     4/12  0.33     0.80       0
+OY        8      0   too few wrong examples
+P       317      7   too few wrong examples
+R       562     36   0.81     18/92  0.20     8/13  0.62     0.75       0
+S       980     30   0.93     15/21  0.71      6/9  0.67     0.87      19
+SH      167     14   0.90      7/10  0.70      3/4  0.75     0.89       3
+T      1747     70   0.86     35/83  0.42    14/29  0.48     0.82       0
+TH      148     11   0.70      6/25  0.24     3/11  0.27     0.72       0
+UH      256     18   0.87      9/12  0.75      4/4  1.00     0.80       6
+UW      634     14   0.80      7/67  0.10     3/15  0.20     0.82       0
+V       354     10   0.79      5/17  0.29     2/11  0.18     0.82       0
+W       737     14   0.93      7/13  0.54      3/4  0.75     0.92       1
+Y       272      3   too few wrong examples
+Z       568     25   0.86     13/20  0.65      5/8  0.62     0.83       0
+ZH        8      2   too few wrong examples

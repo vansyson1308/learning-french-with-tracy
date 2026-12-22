@@ -5,10 +5,12 @@
  * particular never the document area where progress backups live.
  */
 import { beforeEach, describe, expect, test } from "bun:test";
+import { readFileSync } from "fs";
 
 import {
   deleteRecording,
   ensureSpeechCacheDirectory,
+  RECORDER_CACHE_SUBDIRS,
   SPEECH_CACHE_SUBDIR,
   speechCacheDirectory,
   sweepSpeechCache,
@@ -71,6 +73,19 @@ describe("boundary sweep", () => {
     expect([...memFiles.keys()].filter((k) => k.startsWith(`${DIR}/`))).toEqual([]);
     expect(memFiles.get("cache/other-cache/keep.json")).toBe("unrelated cache");
     expect(memFiles.get("document/backup-2026.json")).toBe("progress backup");
+  });
+
+  test("recordings of the plain recorder (P5d) are swept too", () => {
+    for (const dir of RECORDER_CACHE_SUBDIRS) memFiles.set(`cache/${dir}/recording-1.m4a`, "voice");
+    memFiles.set("cache/AudioOther/keep.mp3", "unrelated");
+    expect(sweepSpeechCache()).toBe(2);
+    expect([...memFiles.keys()]).toEqual(["cache/AudioOther/keep.mp3"]);
+  });
+
+  test("the recorder still writes where we sweep: the names stand in the source of the installed expo-audio", () => {
+    const [android, ios] = RECORDER_CACHE_SUBDIRS;
+    expect(readFileSync("node_modules/expo-audio/android/src/main/java/expo/modules/audio/AudioRecorder.kt", "utf8")).toContain(`File(parentDirectory, "${android}")`);
+    expect(readFileSync("node_modules/expo-audio/ios/AudioUtils.swift", "utf8")).toContain(`dir.appendingPathComponent("${ios}")`);
   });
 
   test("an empty (but existing) cache sweeps to 0", () => {

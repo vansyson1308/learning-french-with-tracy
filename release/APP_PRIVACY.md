@@ -44,6 +44,7 @@ Draft App Privacy answer: **"Data Not Collected"** for the app, with
 
 ## Caution
 
-If a future version ever adds an online feature (e.g. an authenticated tutor
-backend), this answer set becomes invalid: the tutor seam is disabled in
-this release precisely so the declaration above stays true.
+These answers hold for a build without `EXPO_PUBLIC_TUTOR`, which is every build
+today. The optional AI help (P5f, `TUTOR.md`) would send the learner's text to a
+provider the learner chose, so a build with it needs a new answer set ("User
+Content", app functionality) and new reviewer notes before it is submitted.

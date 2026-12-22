@@ -6,6 +6,7 @@ import React, { useEffect, useSyncExternalStore } from "react";
 import { ReduceMotion, ReducedMotionConfig } from "react-native-reanimated";
 
 import { isCourseLoaded, loadCourse, onCourseLoaded } from "@/lib/course-bundle";
+import { sweepSpeechCache } from "@/lib/speech/speech-cache";
 import { useProgress } from "@/lib/store";
 import { useResolvedScheme, useThemeColors } from "@/lib/theme";
 
@@ -67,6 +68,11 @@ export default function RootLayout() {
     });
   }, [storeHydrated, activeCourseId]);
 
+  // A recording that a killed app left behind does not outlive the next start.
+  useEffect(() => {
+    sweepSpeechCache();
+  }, []);
+
   useEffect(() => {
     if (hydrated) SplashScreen.hideAsync().catch(() => {});
   }, [hydrated]);
@@ -117,6 +123,7 @@ export default function RootLayout() {
         <Stack.Screen name="session/story" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="session/own" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="stories" />
+        <Stack.Screen name="shadowing" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="text/index" />
         <Stack.Screen name="text/[id]" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="story/[id]" options={{ presentation: "fullScreenModal" }} />

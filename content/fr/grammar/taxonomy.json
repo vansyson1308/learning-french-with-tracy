@@ -32,8 +32,6 @@
       "voiture",
       "table",
       "chaise",
-      "porte",
-      "fete",
       "ville",
       "photo",
       "ecole",
@@ -53,6 +51,10 @@
       "semaine",
       "famille",
       "soeur"
+    ],
+    "femun": [
+      "porte",
+      "fete"
     ],
     "masc": [
       "pain",
@@ -79,7 +81,6 @@
       "restaurant",
       "train",
       "film",
-      "livre",
       "jour",
       "matin",
       "soir",
@@ -99,24 +100,8 @@
       "sac",
       "stylo",
       "jardin",
-      "marche",
       "travail",
       "probleme"
-    ],
-    "vowel": [
-      "ai",
-      "aime",
-      "aimes",
-      "habite",
-      "habites",
-      "appelle",
-      "arrive",
-      "attends",
-      "ecoute",
-      "etais",
-      "etudie",
-      "achete",
-      "adore"
     ],
     "stem": [
       "parl",
@@ -179,29 +164,8 @@
       "arrivee",
       "parti",
       "partie",
-      "rentre",
-      "rentree",
       "reste",
-      "restee",
-      "ne",
-      "nee",
-      "monte",
-      "sorti"
-    ],
-    "done": [
-      "mange",
-      "parle",
-      "fait",
-      "habite",
-      "travaille",
-      "achete",
-      "vu",
-      "lu",
-      "bu",
-      "pris",
-      "dormi",
-      "regarde",
-      "ecoute"
+      "restee"
     ]
   },
   "rules": [
@@ -228,7 +192,7 @@
           "wrong": "Le maison est grande.",
           "right": "La maison est grande.",
           "native": {
-            "vi": "Ngôi nhà to.",
+            "vi": "Ngôi nhà đó to.",
             "en": "The house is big."
           }
         },
@@ -263,8 +227,17 @@
           "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{fem}"
         },
         {
+          "pair": "un>une|mon>ma|ce>cette",
+          "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{femun}"
+        },
+        {
           "pair": "la>le|une>un|ma>mon|cette>ce|de la>du",
           "after": "(?:(?:petite?|grande?|belle|beau|bonne?|joli?e?) )?{masc}"
+        },
+        {
+          "pair": "la>le|une>un",
+          "before": "(?:^|est|sur)",
+          "after": "livre (?!de\\b|sterling)\\w+"
         }
       ]
     },
@@ -276,8 +249,8 @@
         "en": "Before a vowel: l', j', n', d'"
       },
       "explain": {
-        "vi": "Le, la, je, ne, de, que mất nguyên âm cuối trước a, e, i, o, u và h câm: l'eau, j'aime, l'homme.",
-        "en": "Le, la, je, ne, de, que lose their vowel before a, e, i, o, u and silent h: l'eau, j'aime, l'homme."
+        "vi": "Le, la, je, me, te, se, ce, ne, de, que mất nguyên âm cuối trước a, e, i, o, u và h câm: l'eau, j'aime, je m'appelle, l'homme.",
+        "en": "Le, la, je, me, te, se, ce, ne, de, que lose their vowel before a, e, i, o, u and silent h: l'eau, j'aime, je m'appelle, l'homme."
       },
       "examples": [
         {
@@ -292,7 +265,7 @@
           "wrong": "Le homme est grand.",
           "right": "L'homme est grand.",
           "native": {
-            "vi": "Người đàn ông cao.",
+            "vi": "Người đàn ông đó cao.",
             "en": "The man is tall."
           }
         },
@@ -326,12 +299,12 @@
       "id": "fr:rule:etre-avoir",
       "concept": "fr:concept:etre-avoir-present",
       "title": {
-        "vi": "être và avoir theo chủ ngữ",
-        "en": "être and avoir follow the subject"
+        "vi": "être, avoir, aller, faire theo chủ ngữ",
+        "en": "être, avoir, aller, faire follow the subject"
       },
       "explain": {
-        "vi": "Être: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont.",
-        "en": "Être: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont."
+        "vi": "Être: suis, es, est, sommes, êtes, sont. Avoir: ai, as, a, avons, avez, ont. Aller: vais, vas, va, allons, allez, vont. Faire: fais, fais, fait, faisons, faites, font. Thứ tự: je, tu, il, nous, vous, ils.",
+        "en": "Être: suis, es, est, sommes, êtes, sont. Avoir: ai, as, a, avons, avez, ont. Aller: vais, vas, va, allons, allez, vont. Faire: fais, fais, fait, faisons, faites, font. In the order je, tu, il, nous, vous, ils."
       },
       "contrast": {
         "vi": "Tôi ở nhà. Cô ấy ở nhà.",
@@ -344,6 +317,9 @@
         {
           "wrong": "Je est à la maison.",
           "right": "Je suis à la maison.",
+          "accept": [
+            "Je suis chez moi."
+          ],
           "native": {
             "vi": "Tôi ở nhà.",
             "en": "I am at home."
@@ -377,7 +353,7 @@
       "detect": [
         {
           "pair": "(?:{etre}|etre)>{etre}|(?:{avoir}|avoir)>{avoir}|(?:{aller}|aller)>{aller}|(?:fais|fait|faisons|faites|font|faire)>(?:fais|fait|faisons|faites|font)",
-          "before": "(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
+          "before": "(?<!\\b(?:avec|pour|chez|sans|de|a|comme|sur) )(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
         },
         {
           "pair": "je (?:as|a|avons|avez|ont|avoir)>jai"
@@ -392,8 +368,8 @@
         "en": "Age, hunger, thirst, fear: avoir"
       },
       "explain": {
-        "vi": "Người Pháp \"có\" tuổi, \"có\" cơn đói: J'ai vingt ans, j'ai faim. Không dùng être ở đây.",
-        "en": "In French you \"have\" years and hunger: J'ai vingt ans, j'ai faim. Do not use être here."
+        "vi": "Người Pháp \"có\" tuổi, \"có\" cơn đói: J'ai vingt ans, j'ai faim. Avoir besoin de (cần) và avoir raison (đúng) cũng vậy. Không dùng être ở đây.",
+        "en": "In French you \"have\" years and hunger: J'ai vingt ans, j'ai faim. Avoir besoin de (to need) and avoir raison (to be right) work the same way. Do not use être here."
       },
       "examples": [
         {
@@ -482,14 +458,14 @@
       ],
       "detect": [
         {
-          "pair": "({stem})(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent|er)",
-          "before": "(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
+          "pair": "({stem})(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent)",
+          "before": "(?<!\\b(?:avec|pour|chez|sans|de|a|comme|sur|peut|veut|peux|veux|doit|va) )(?:je|tu|il|elle|on|nous|vous|ils|elles)(?: ne)?"
         },
         {
           "pair": "(j(?:habit|aim|arriv|ecout|etudi))(?:e|es|ons|ez|ent|er)>\\1e"
         },
         {
-          "pair": "(naim|nhabit)(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent|er)",
+          "pair": "(naim|nhabit)(?:e|es|ons|ez|ent|er)>\\1(?:e|es|ons|ez|ent)",
           "before": "(?:je|tu|il|elle|on|nous|vous|ils|elles)"
         }
       ]
@@ -533,11 +509,11 @@
       ],
       "detect": [
         {
-          "pair": "(\\w{3,}?)(?:e|es|ons|ez|ent)>\\1er|(?:fais|fait|faisons|font)>faire",
+          "pair": "({stem})(?:e|es|ons|ez|ent)>\\1er|mange>manger|(?:fais|fait|faisons|font)>faire",
           "before": "{aller}"
         },
         {
-          "pair": "a (\\w+er|faire)>\\1",
+          "pair": "a (?:({stem})er|faire)>(?:\\1er|faire)",
           "before": "{aller}"
         }
       ]
@@ -590,7 +566,16 @@
         },
         {
           "pair": "je suis>jai|{etre}>{avoir}",
-          "after": "{done}"
+          "after": "(?:parle|travaille|dormi)"
+        },
+        {
+          "pair": "je suis>jai",
+          "after": "(?:mange|achete|lu|bu)"
+        },
+        {
+          "pair": "es>as|sommes>avons|etes>avez",
+          "before": "(?:tu|nous|vous)",
+          "after": "(?:mange|achete|lu|bu)"
         }
       ]
     },
@@ -617,7 +602,7 @@
           "wrong": "La maison est grand.",
           "right": "La maison est grande.",
           "native": {
-            "vi": "Ngôi nhà to.",
+            "vi": "Ngôi nhà đó to.",
             "en": "The house is big."
           }
         },
@@ -625,7 +610,7 @@
           "wrong": "La vache est blanc.",
           "right": "La vache est blanche.",
           "native": {
-            "vi": "Con bò màu trắng.",
+            "vi": "Con bò đó có màu trắng.",
             "en": "The cow is white."
           }
         },
@@ -633,7 +618,7 @@
           "wrong": "La vie est beau.",
           "right": "La vie est belle.",
           "native": {
-            "vi": "Cuộc đời tươi đẹp.",
+            "vi": "Cuộc sống thật đẹp.",
             "en": "Life is beautiful."
           }
         },
@@ -641,7 +626,7 @@
           "wrong": "Le chat est noire.",
           "right": "Le chat est noir.",
           "native": {
-            "vi": "Con mèo màu đen.",
+            "vi": "Con mèo đó có màu đen.",
             "en": "The cat is black."
           }
         }
@@ -653,7 +638,7 @@
         },
         {
           "pair": "({adje})e>\\1|blanche>blanc|belle>beau|bonne>bon|nouvelle>nouveau|vieille>vieux",
-          "before": "^(?:le|un|mon|ce) \\w+ est(?: tres)?"
+          "before": "^(?:(?:le|un|ce) \\w+|mon {masc}) est(?: tres)?"
         }
       ]
     },
@@ -665,13 +650,16 @@
         "en": "21, 31 … 61: with et"
       },
       "explain": {
-        "vi": "Vingt et un, trente et un, soixante et onze có et. Các số khác không có: vingt-deux, trente-quatre. Quatre-vingt-un cũng không có et.",
-        "en": "Vingt et un, trente et un, soixante et onze take et. Other numbers do not: vingt-deux, trente-quatre. Quatre-vingt-un has no et either."
+        "vi": "21, 31, 41, 51, 61 và 71 có et: vingt et un, soixante et onze. Các số khác không có: vingt-deux, trente-quatre, quatre-vingt-un.",
+        "en": "21, 31, 41, 51, 61 and 71 take et: vingt et un, soixante et onze. Other numbers do not: vingt-deux, trente-quatre, quatre-vingt-un."
       },
       "examples": [
         {
           "wrong": "vingt-un",
           "right": "vingt et un",
+          "accept": [
+            "vingt-et-un"
+          ],
           "native": {
             "vi": "21",
             "en": "21"
@@ -680,6 +668,9 @@
         {
           "wrong": "soixante-onze",
           "right": "soixante et onze",
+          "accept": [
+            "soixante-et-onze"
+          ],
           "native": {
             "vi": "71",
             "en": "71"
@@ -688,6 +679,9 @@
         {
           "wrong": "trente et quatre",
           "right": "trente-quatre",
+          "accept": [
+            "trente quatre"
+          ],
           "native": {
             "vi": "34",
             "en": "34"

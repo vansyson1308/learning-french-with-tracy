@@ -22,7 +22,7 @@ Definitions relied on:
 | Does your app collect or share any of the required user data types? | **No** | No network code in the app; no analytics/ads/crash SDKs; progress stays in app-private storage |
 | Is all of the user data collected by your app encrypted in transit? | n/a (nothing collected) | — |
 | Do you provide a way for users to request that their data is deleted? | n/a for collected data; policy states deleting the app removes all local data | `PRIVACY_POLICY.md` |
-| Data types — Audio ("Voice or sound recordings") | The app declares `RECORD_AUDIO` and captures audio only after the user taps record; audio is handed to the Android speech recognizer (an OS component / Google app service selected by the system), which may process it off device under Google's terms; the developer never receives, stores or shares the audio | Declare **no collection by the developer**; explain in the "app functionality" description; **VERIFY** whether Play requires listing Audio as "collected — ephemeral" when the OS recognizer is network-backed |
+| Data types — Audio ("Voice or sound recordings") | The app declares `RECORD_AUDIO` and captures audio only after the user taps record; in Shadowing the audio stays in a temporary file on the device; in every other speaking exercise audio is handed to the Android speech recognizer (an OS component / Google app service selected by the system), which may process it off device under Google's terms; the developer never receives, stores or shares the audio | Declare **no collection by the developer**; explain in the "app functionality" description; **VERIFY** whether Play requires listing Audio as "collected — ephemeral" when the OS recognizer is network-backed |
 | Data types — Files & docs | none collected. The learner can open a text, subtitle or book file to read it in the app (P5c). It comes through the system picker, is kept in app-private storage and is never transmitted | processing on the device only is not collection; no storage permission |
 | Data types — App activity, App info & performance, Personal info, Messages, Photos/videos, Contacts, Location, Financial, Health, Calendar, Device IDs | none | not read; no SDKs |
 | Security practices — independent security review | not applicable / no | — |
@@ -54,6 +54,22 @@ The closed-testing track needs the complete form. Enter the answers above
 generalised the course wording; data handling is unchanged. Policy 1.4
 (2026-12-22) names two new on-device records, the words met in stories and the
 fitted review schedule. Nothing new leaves the device: the answers stay the same.
+
+## A build with AI help (P5f): not the released app
+
+The answers above are for the build without `EXPO_PUBLIC_TUTOR`, which is every build today: the AI help is not in it.
+A build with it needs new answers before it is uploaded:
+
+| Question | Answer for such a build |
+|---|---|
+| Collects or shares data | **Yes, optional.** The learner's sentence or text goes from the phone to the AI provider the learner chose, when the learner presses the button. We receive nothing |
+| Data type | App activity → Other user-generated content; purpose: app functionality; optional; not processed ephemerally, because providers keep it for a time |
+| Shared | probably exempt as a transfer the user starts and expects; **VERIFY AT SUBMISSION** and answer "shared" in case of doubt |
+| Encrypted in transit | Yes (https only) |
+| Deletion | the key: in the app. A message already sent: only at the provider |
+
+Also needed: privacy policy 2.0, the terms settled with each provider (none allows
+this app's 13+ audience as it is) and an 18+ gate. See `TUTOR.md`, "Terms".
 
 ## Owner-supplied items
 

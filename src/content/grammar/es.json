@@ -4,80 +4,112 @@
   "nativeCode": "vi",
   "unit": "word",
   "classes": {
-    "noun": [
-      "casa",
-      "libro",
-      "mesa",
+    "masc": [
       "perro",
+      "libro",
       "gato",
-      "maleta",
-      "mano",
-      "museo",
-      "estacion",
-      "ciudad",
+      "hombre",
+      "nino",
+      "padre",
+      "hermano",
+      "abuelo",
+      "hijo",
+      "mapa",
       "problema",
       "dia",
       "idioma",
+      "cafe",
+      "pollo",
+      "hotel",
+      "billete",
+      "taxi",
+      "banco",
+      "museo",
+      "tren",
+      "avion",
+      "coche",
+      "autobus",
+      "telefono",
+      "bolso",
+      "zapato",
+      "restaurante",
+      "aeropuerto",
+      "hospital",
+      "mercado",
+      "reloj",
+      "vaso",
+      "plato",
+      "queso",
+      "arroz",
+      "pan",
+      "huevo",
+      "zumo",
+      "pueblo",
+      "ordenador",
+      "numero",
+      "camarero",
+      "amigo",
+      "ano",
+      "mes",
+      "pais",
+      "paquete",
+      "precio",
+      "sombrero",
+      "cine",
+      "teatro",
+      "correo",
+      "viaje"
+    ],
+    "fem": [
+      "casa",
+      "mesa",
+      "maleta",
+      "mano",
+      "estacion",
+      "ciudad",
       "puerta",
       "calle",
       "tienda",
-      "cafe",
       "sopa",
       "manzana",
-      "hotel",
-      "billete",
-      "mapa",
-      "taxi",
-      "banco",
-      "pollo",
-      "carta",
       "plaza",
-      "salida",
-      "entrada",
-      "musica",
-      "nino",
       "nina",
-      "hombre",
       "mujer",
-      "padre",
       "madre",
-      "hermano",
       "hermana",
       "hija",
-      "hijo",
+      "abuela",
       "familia",
-      "zumo",
       "cerveza",
-      "te",
-      "vino",
+      "leche",
       "silla",
       "llave",
-      "telefono",
-      "coche",
-      "tren",
-      "autobus",
       "noche",
-      "tarde",
       "semana",
-      "ano",
-      "hora",
-      "abuela",
-      "abuelo",
       "camisa",
       "habitacion",
       "cama",
       "playa",
       "clase",
-      "trabajo",
-      "restaurante",
-      "aeropuerto",
-      "hospital",
       "farmacia",
-      "bolso",
-      "zapato",
       "ventana",
-      "amigo",
-      "amiga"
+      "amiga",
+      "oficina",
+      "escuela",
+      "iglesia",
+      "moneda",
+      "biblioteca",
+      "universidad",
+      "cabeza",
+      "boca",
+      "fiebre",
+      "medicina",
+      "fruta",
+      "musica",
+      "carta",
+      "salida",
+      "entrada",
+      "hora"
     ],
     "num": [
       "dos",
@@ -116,11 +148,21 @@
       "cerrad",
       "abiert",
       "enferm",
-      "content",
-      "bonit",
-      "fri",
       "larg",
-      "guap"
+      "bonit",
+      "guap",
+      "amarill"
+    ],
+    "look": [
+      "roj",
+      "blanc",
+      "negr",
+      "pequen",
+      "nuev",
+      "viej",
+      "bonit",
+      "guap",
+      "amarill"
     ],
     "stem": [
       "habl",
@@ -134,7 +176,6 @@
       "llev",
       "lleg",
       "escrib",
-      "le",
       "viaj",
       "cen",
       "camin"
@@ -188,13 +229,144 @@
       "vamos",
       "vais",
       "van"
+    ],
+    "place": [
+      "playa",
+      "tienda",
+      "escuela",
+      "farmacia",
+      "estacion",
+      "plaza",
+      "universidad",
+      "oficina",
+      "ciudad",
+      "biblioteca",
+      "iglesia"
+    ],
+    "noun": [
+      "perro",
+      "libro",
+      "gato",
+      "hombre",
+      "nino",
+      "hermano",
+      "abuelo",
+      "hijo",
+      "mapa",
+      "problema",
+      "dia",
+      "hotel",
+      "billete",
+      "taxi",
+      "banco",
+      "museo",
+      "coche",
+      "bolso",
+      "zapato",
+      "restaurante",
+      "hospital",
+      "vaso",
+      "plato",
+      "queso",
+      "pan",
+      "huevo",
+      "zumo",
+      "camarero",
+      "amigo",
+      "ano",
+      "mes",
+      "casa",
+      "mesa",
+      "maleta",
+      "mano",
+      "estacion",
+      "ciudad",
+      "puerta",
+      "tienda",
+      "manzana",
+      "nina",
+      "mujer",
+      "hermana",
+      "hija",
+      "abuela",
+      "cerveza",
+      "silla",
+      "llave",
+      "noche",
+      "semana",
+      "camisa",
+      "habitacion",
+      "cama",
+      "clase",
+      "ventana",
+      "amiga",
+      "hora",
+      "euro",
+      "minuto",
+      "persona",
+      "tren",
+      "avion",
+      "cafe"
+    ],
+    "inf": [
+      "comer",
+      "trabajar",
+      "estudiar",
+      "comprar",
+      "beber",
+      "hablar",
+      "viajar",
+      "cenar",
+      "caminar",
+      "dormir",
+      "ver",
+      "hacer",
+      "salir",
+      "cocinar",
+      "leer",
+      "escribir",
+      "vivir",
+      "tocar",
+      "jugar",
+      "bailar",
+      "nadar",
+      "limpiar",
+      "tomar"
+    ],
+    "thing": [
+      "hotel",
+      "banco",
+      "museo",
+      "restaurante",
+      "estacion",
+      "tienda",
+      "farmacia",
+      "hospital",
+      "casa",
+      "playa",
+      "mercado",
+      "aeropuerto",
+      "plaza",
+      "gato",
+      "perro",
+      "libro",
+      "telefono",
+      "llave",
+      "madre",
+      "padre",
+      "hermano",
+      "hermana",
+      "hijo",
+      "hija",
+      "amigo",
+      "amiga"
     ]
   },
   "rules": [
     {
       "id": "es:rule:article-gender",
       "conceptId": "es:concept:gender-two-classes",
-      "title": "el hay la, un hay una",
+      "title": "el hoặc la, un hoặc una",
       "explain": "Mỗi danh từ có giống cố định: el libro, la casa. Phần lớn từ có đuôi -o đi với el, đuôi -a đi với la, nhưng có ngoại lệ: la mano, el problema.",
       "contrast": {
         "native": "ngôi nhà, quyển sách",
@@ -205,7 +377,7 @@
         {
           "wrong": "El casa es grande.",
           "right": "La casa es grande.",
-          "native": "Ngôi nhà to."
+          "native": "Ngôi nhà đó to."
         },
         {
           "wrong": "Tengo una perro.",
@@ -218,22 +390,33 @@
         {
           "wrong": "El mano es pequeña.",
           "right": "La mano es pequeña.",
-          "native": "Bàn tay nhỏ."
+          "native": "Bàn tay đó nhỏ."
         },
         {
           "wrong": "Es la problema.",
           "right": "Es el problema.",
-          "native": "Đó là vấn đề."
+          "accept": [
+            "Ese es el problema."
+          ],
+          "native": "Đó chính là vấn đề."
         }
       ],
       "detect": [
         {
-          "pair": "el>la|la>el|un>una|una>un|los>las|las>los",
-          "after": "{noun}s?"
+          "pair": "el>la|un>una|los>las",
+          "after": "{fem}s?"
         },
         {
-          "pair": "de el>del|a el>al|del>de la|de la>del|al>a la|a la>al",
-          "after": "{noun}"
+          "pair": "la>el|una>un|las>los",
+          "after": "{masc}(?:e?s)?"
+        },
+        {
+          "pair": "del>de la|al>a la",
+          "after": "{fem}"
+        },
+        {
+          "pair": "de la>del|a la>al",
+          "after": "{masc}"
         }
       ]
     },
@@ -241,7 +424,7 @@
       "id": "es:rule:adjective-agreement",
       "conceptId": "es:concept:plural-agreement",
       "title": "Tính từ theo giống và số của danh từ",
-      "explain": "Tính từ đổi đuôi theo danh từ: el libro rojo, la mesa roja, los libros rojos, las mesas rojas.",
+      "explain": "Tính từ đổi đuôi theo danh từ: el libro rojo, la mesa roja, los libros rojos, las mesas rojas. Tính từ đuôi -e như grande đổi theo số: grande, grandes.",
       "contrast": {
         "native": "ngôi nhà nhỏ, quyển sách nhỏ",
         "target": "la casa pequeña, el libro pequeño",
@@ -251,12 +434,12 @@
         {
           "wrong": "La casa es pequeño.",
           "right": "La casa es pequeña.",
-          "native": "Ngôi nhà nhỏ."
+          "native": "Ngôi nhà đó nhỏ."
         },
         {
           "wrong": "Los libros son rojo.",
           "right": "Los libros son rojos.",
-          "native": "Những quyển sách màu đỏ."
+          "native": "Những quyển sách đó có màu đỏ."
         },
         {
           "wrong": "La tienda está abierto.",
@@ -266,13 +449,20 @@
         {
           "wrong": "Tengo dos perros negro.",
           "right": "Tengo dos perros negros.",
+          "accept": [
+            "Yo tengo dos perros negros."
+          ],
           "native": "Tôi có hai con chó đen."
         }
       ],
       "detect": [
         {
           "pair": "({adjo})[oa]s?>\\1[oa]s?|(grande)>\\2s|(grande)s>\\3",
-          "before": "^(?!.*\\b(?:soy|estoy|eres|estas|somos|estamos|me)\\b).*\\b(?:el|la|los|las|un|una|unos|unas|mi|mis|su|{num}|ella)(?: .*)?"
+          "before": "^(?:(?:el|la|los|las) \\w+|(?:mi|tu|su|mis|sus) (?:{masc}|{fem})(?:e?s)?)(?: no)? (?:es|son|esta|estan)(?: muy| no)?"
+        },
+        {
+          "pair": "({look})[oa]s?>\\1[oa]s?|(grande)>\\2s|(grande)s>\\3",
+          "before": "(?<!\\b(?:de|a|con|en|por|para|como) )(?:{num}|un|una|unos|unas|el|la|los|las) (?:{masc}|{fem})(?:e?s)?"
         }
       ]
     },
@@ -290,6 +480,9 @@
         {
           "wrong": "Tengo dos hermano.",
           "right": "Tengo dos hermanos.",
+          "accept": [
+            "Yo tengo dos hermanos."
+          ],
           "native": "Tôi có hai anh em trai."
         },
         {
@@ -308,8 +501,8 @@
       ],
       "detect": [
         {
-          "pair": "(\\w+)>\\1e?s",
-          "before": "(?:{num}|\\d+)"
+          "pair": "({noun})>\\1e?s",
+          "before": "(?<!\\b(?:las|dia|numero|habitacion|calle|linea) )(?:{num}|[2-9]|\\d\\d+)"
         }
       ]
     },
@@ -317,7 +510,7 @@
       "id": "es:rule:ser-estar",
       "conceptId": "es:concept:ser-estar",
       "title": "ser: là ai, là gì; estar: ở đâu, đang thế nào",
-      "explain": "Estar cho nơi chốn và trạng thái: Estoy en casa, está cerrada. Ser cho nguồn gốc, nghề nghiệp: Soy de Vietnam, soy profesora.",
+      "explain": "Estar cho vị trí của người, vật và cho trạng thái: Estoy en casa, está cerrada. Ser cho nguồn gốc, nghề nghiệp: Soy de Vietnam, soy profesora.",
       "contrast": {
         "native": "Tôi ở nhà. Tôi là y tá.",
         "target": "Estoy en casa. Soy enfermera.",
@@ -336,29 +529,56 @@
           "wrong": "Estoy de Vietnam.",
           "right": "Soy de Vietnam.",
           "accept": [
-            "Yo soy de Vietnam."
+            "Yo soy de Vietnam.",
+            "Soy vietnamita.",
+            "Yo soy vietnamita.",
+            "Vengo de Vietnam."
           ],
-          "native": "Tôi là người Việt Nam."
+          "native": "Tôi đến từ Việt Nam."
         },
         {
           "wrong": "El museo es cerca.",
           "right": "El museo está cerca.",
+          "accept": [
+            "El museo está cerca de aquí."
+          ],
           "native": "Bảo tàng ở gần đây."
         },
         {
-          "wrong": "La puerta es cerrada.",
-          "right": "La puerta está cerrada.",
-          "native": "Cửa đang đóng."
+          "wrong": "Soy bien, gracias.",
+          "right": "Estoy bien, gracias.",
+          "accept": [
+            "Yo estoy bien, gracias."
+          ],
+          "native": "Tôi khỏe, cảm ơn."
         }
       ],
       "detect": [
         {
-          "pair": "(?:{sersg})>(?:{estar})",
-          "after": "(?:en|aqui|ahi|alli|cerca|lejos|al|a la|bien|abiert[oa]s?|cerrad[oa]s?|cansad[oa]s?|enferm[oa]s?)"
+          "pair": "(?:soy|eres|somos|sois)>(?:{estar})",
+          "after": "(?:en (?!total\\b|realidad\\b|fin\\b)\\w+|aqui|cerca|lejos|al lado)"
+        },
+        {
+          "pair": "(?:soy|eres|somos|sois)>(?:{estar})",
+          "after": "bien(?:$| gracias)"
+        },
+        {
+          "pair": "(?:es|son)>(?:esta|estan)",
+          "before": "^(?:(?:el|la|mi|los|las) {thing}s?|madrid|hanoi|vietnam)(?: no)?",
+          "after": "(?:en|cerca|lejos)"
         },
         {
           "pair": "{estar}>{sersg}",
-          "after": "(?:de|un|una|{job}|mi|mis|las|la una|lunes|martes|hoy)"
+          "after": "(?:de (?:vietnam|espana|hanoi|madrid|china|colombia|mexico)|{job}$)"
+        },
+        {
+          "pair": "(?:estoy|estas|estamos)>(?:soy|eres|somos)",
+          "after": "(?:un|una) (?:{job}|hombre|mujer|nino|nina|amigo|amiga|persona|familia)"
+        },
+        {
+          "pair": "esta>(?:es|son)",
+          "before": "(?:^|hoy|ahora)",
+          "after": "(?:la una$|las {num}|lunes|martes|miercoles|jueves|viernes|sabado|domingo)"
         }
       ]
     },
@@ -366,7 +586,7 @@
       "id": "es:rule:tener-age",
       "conceptId": "es:concept:hay-tener",
       "title": "Tuổi, đói, khát, nóng, lạnh: tener",
-      "explain": "Người Tây Ban Nha \"có\" tuổi, \"có\" cơn đói: Tengo veinte años, tengo hambre. Không dùng ser hay estar ở đây.",
+      "explain": "Người Tây Ban Nha \"có\" tuổi, \"có\" cơn đói: Tengo veinte años, tengo hambre. Khi một người thấy nóng, lạnh cũng vậy: tengo frío, không dùng ser hay estar.",
       "examples": [
         {
           "wrong": "Soy veinte años.",
@@ -396,12 +616,22 @@
       "detect": [
         {
           "pair": "(?:{sersg}|{estar})>{tener}",
-          "after": "(?:(?:\\w+ ){0,3}anos|(?:mucha |mucho )?(?:hambre|sed|calor|frio|sueno))"
+          "before": "(?:yo|ella|usted|(?:(?:mi|la) (?:madre|hermana|hija|amiga|abuela|nina|mujer)|(?:mi|el) (?:padre|hermano|hijo|amigo|abuelo|nino|hombre|gato|perro|bebe))|ana|maria)",
+          "after": "(?:(?:(?:{num}|\\d+|veinti\\w+)(?: y \\w+)? anos)|(?:mucha |mucho )?(?:hambre|sed|sueno)|mucho (?:frio|calor)|calor)"
+        },
+        {
+          "pair": "(?:soy|eres|somos|estoy|estas|estamos)>{tener}",
+          "after": "(?:(?:(?:{num}|\\d+|veinti\\w+)(?: y \\w+)? anos)|(?:mucha |mucho )?(?:hambre|sed|sueno)|mucho (?:frio|calor)|calor)"
         },
         {
           "pair": ">{tener}",
-          "before": "(?:yo|tu|el|ella)",
-          "after": "(?:(?:\\w+ ){0,3}anos|(?:mucha |mucho )?(?:hambre|sed|calor|frio|sueno))"
+          "before": "(?:yo|ella)",
+          "after": "(?:(?:(?:{num}|\\d+|veinti\\w+)(?: y \\w+)? anos)|(?:mucha |mucho )?(?:hambre|sed|sueno)|mucho (?:frio|calor)|frio|calor)"
+        },
+        {
+          "pair": ">{tener}",
+          "before": "(?:^|\\w+ )(?:tu|el)",
+          "after": "(?:(?:{num}|\\d+|veinti\\w+)(?: y \\w+)? anos)"
         }
       ]
     },
@@ -409,7 +639,7 @@
       "id": "es:rule:hay",
       "conceptId": "es:concept:hay-tener",
       "title": "Có cái gì ở đâu: hay",
-      "explain": "Hay nói có một thứ gì đó tồn tại: Hay un banco aquí. Tener chỉ dùng khi ai đó sở hữu: Tengo un gato.",
+      "explain": "Hay nói có một thứ gì đó tồn tại: Hay un banco aquí. Tener cần một chủ thể có thứ đó: Tengo un gato.",
       "contrast": {
         "native": "Ở đây có một khách sạn.",
         "target": "Aquí hay un hotel.",
@@ -417,17 +647,20 @@
       },
       "examples": [
         {
-          "wrong": "Tiene un banco cerca.",
+          "wrong": "Está un banco cerca.",
           "right": "Hay un banco cerca.",
+          "accept": [
+            "Hay un banco cerca de aquí."
+          ],
           "native": "Có một ngân hàng ở gần đây."
         },
         {
-          "wrong": "Aquí tiene un hotel.",
-          "right": "Aquí hay un hotel.",
+          "wrong": "Están dos hoteles aquí.",
+          "right": "Hay dos hoteles aquí.",
           "accept": [
-            "Hay un hotel aquí."
+            "Aquí hay dos hoteles."
           ],
-          "native": "Ở đây có một khách sạn."
+          "native": "Ở đây có hai khách sạn."
         },
         {
           "wrong": "Está un museo en la plaza.",
@@ -440,8 +673,8 @@
       ],
       "detect": [
         {
-          "pair": "(?:tiene|tienen|es|son|esta|estan)>hay",
-          "before": "(?:^|no|aqui|alli|donde|en .*)",
+          "pair": "(?:esta|estan)>hay",
+          "before": "(?:^|aqui|alli|donde|en .*)",
           "after": "(?:un|una|dos|tres|cuatro|muchos|muchas|leche|agua|pan)"
         }
       ]
@@ -450,7 +683,7 @@
       "id": "es:rule:verb-person",
       "conceptId": "es:concept:regular-present",
       "title": "Đuôi động từ theo chủ ngữ",
-      "explain": "Yo hablo, tú hablas, ella habla, nosotros hablamos, ellos hablan. Không để động từ ở nguyên thể sau chủ ngữ.",
+      "explain": "Yo hablo, tú hablas, ella habla, nosotros hablamos, vosotros habláis, ellos hablan. Không để động từ ở nguyên thể sau chủ ngữ.",
       "contrast": {
         "native": "Tôi sống, cô ấy sống.",
         "target": "Yo vivo, ella vive.",
@@ -489,12 +722,18 @@
       ],
       "detect": [
         {
-          "pair": "({stem})(?:o|as|a|amos|an|es|e|emos|en|imos|ar|er|ir)>\\1(?:o|as|a|amos|an|es|e|emos|en|imos|ar|er|ir)",
-          "before": "(?:yo|tu|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes|(?:mi|tu|el|la) (?:padre|madre|hermano|hermana|hijo|hija|amigo|amiga|abuelo|abuela|nino|nina|hombre|mujer|gato|perro|bebe)|ana|maria|marcos|lucia|pablo)(?: no)?"
+          "pair": "({stem})(?:o|as|a|amos|an|es|e|emos|en|imos|ar|er|ir)>\\1(?:o|as|a|amos|an|es|e|emos|en|imos)",
+          "before": "(?<!\\b(?:con|de|para|a|sin|por|en|entre|como|puede|quiere|puedo|quiero) )(?:yo|ella|usted|nosotros|nosotras|ellos|ellas|ustedes|(?:(?:mi|la) (?:madre|hermana|hija|amiga|abuela|nina|mujer)|(?:mi|el) (?:padre|hermano|hijo|amigo|abuelo|nino|hombre|gato|perro|bebe)))(?: no)?",
+          "silentOn": "[óéí]$"
+        },
+        {
+          "pair": "(?!(?:trabajo|estudio|camino|viaje|compra|cena|toque)>)(?!\\w+>(?:trabajo|estudio|camino|viaje|toque)$)({stem})(?:o|as|a|amos|an|es|e|emos|en|imos|ar|er|ir)>\\1(?:o|as|a|amos|an|es|e|emos|en|imos)",
+          "before": "(?<!\\b(?:con|de|para|a|sin|por|en|entre|como|puede|quiere|puedo|quiero) )(?:tu|el)(?: no)?",
+          "silentOn": "[óéí]$"
         },
         {
           "pair": "(?:{tener}|tener)>{tener}|(?:{ir}|ir)>{ir}|(?:{sersg}|ser)>{sersg}|(?:{estar}|estar)>{estar}",
-          "before": "(?:yo|tu|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes|(?:mi|tu|el|la) (?:padre|madre|hermano|hermana|hijo|hija|amigo|amiga|abuelo|abuela|nino|nina|hombre|mujer|gato|perro|bebe)|ana|maria|marcos|lucia|pablo)(?: no)?"
+          "before": "(?<!\\b(?:con|de|para|a|sin|por|en|entre|como|puede|quiere|puedo|quiero) )(?:yo|tu|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes|(?:(?:mi|la) (?:madre|hermana|hija|amiga|abuela|nina|mujer)|(?:mi|el) (?:padre|hermano|hijo|amigo|abuelo|nino|hombre|gato|perro|bebe)))(?: no)?"
         }
       ]
     },
@@ -502,7 +741,7 @@
       "id": "es:rule:gustar",
       "conceptId": "es:concept:gustar",
       "title": "Thích: me gusta, me gustan",
-      "explain": "Me gusta với một thứ: Me gusta el té. Me gustan với nhiều thứ: Me gustan los gatos. Không nói yo gusto.",
+      "explain": "Me gusta với một thứ hay một việc: Me gusta el té, me gusta bailar. Me gustan với nhiều thứ: Me gustan los gatos. Không nói yo gusto.",
       "contrast": {
         "native": "Tôi thích cà phê.",
         "target": "Me gusta el café.",
@@ -538,27 +777,39 @@
         {
           "pair": "gusta>gustan",
           "before": "(?:me|te|le|nos|les)",
-          "after": "(?:los|las) \\w+$"
+          "after": "(?:los|las) (?!lunes|martes|miercoles|jueves|viernes|sabados|domingos)\\w+$",
+          "silentOn": "gust[óé]$"
         },
         {
           "pair": "gustan>gusta",
           "before": "(?:me|te|le|nos|les)",
-          "after": "(?:(?:el|la) \\w+$|\\w+[aei]r$)"
+          "after": "(?:(?:el|la) \\w+$|{inf}$)",
+          "silentOn": "gust[óé]$"
         },
         {
-          "pair": "gust(?:o|as|ar|amos)>gusta(?:n)?",
-          "before": "(?:me|te|le|nos|les)"
+          "pair": "gust(?:o|as|ar|amos)>gustan?",
+          "before": "(?:me|te|le|nos|les)",
+          "after": "(?:(?:el|la|los|las) \\w+$|{inf}$)",
+          "silentOn": "gust[óé]$"
         },
         {
-          "pair": "yo (?:me )?gust(?:o|a|ar)>me gustan?|gust(?:o|a|ar)>me gustan?"
+          "pair": "yo (?:me )?gust(?:o|a|ar)>me gustan?",
+          "after": "(?:(?:el|la|los|las) \\w+|{inf})",
+          "silentOn": "gust[óé]$"
+        },
+        {
+          "pair": "gust(?:o|a|ar)>me gustan?",
+          "before": "(?:^|no)",
+          "after": "(?:(?:el|la|los|las) \\w+|{inf})",
+          "silentOn": "gust[óé]$"
         }
       ]
     },
     {
       "id": "es:rule:ir-a-infinitive",
       "conceptId": "es:concept:ir-a-future",
-      "title": "Sắp làm gì: ir + a + nguyên thể",
-      "explain": "Voy a comer, vamos a trabajar. Đừng bỏ a, và động từ sau a giữ nguyên thể.",
+      "title": "Đi đâu, sắp làm gì: ir + a",
+      "explain": "Sau ir, nơi đến và việc sắp làm đều cần a: Voy a la playa, voy a comer. A + el = al: voy al banco. Động từ sau a giữ nguyên thể.",
       "contrast": {
         "native": "Tôi sẽ ăn.",
         "target": "Voy a comer.",
@@ -594,7 +845,7 @@
         {
           "pair": ">a",
           "before": "{ir}",
-          "after": "(?:\\w+(?:ar|er|ir)|la \\w+)"
+          "after": "(?:{inf}|la {place})"
         },
         {
           "pair": "({stem})(?:o|as|a|es|e|amos|emos|imos|an|en)>\\1(?:ar|er|ir)",

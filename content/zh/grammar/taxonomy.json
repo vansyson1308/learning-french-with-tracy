@@ -17,15 +17,6 @@
       "十",
       "几"
     ],
-    "mw": [
-      "本",
-      "张",
-      "只",
-      "件",
-      "双",
-      "条",
-      "辆"
-    ],
     "allmw": [
       "本",
       "张",
@@ -37,9 +28,7 @@
       "把",
       "个",
       "杯",
-      "瓶",
-      "次",
-      "口"
+      "瓶"
     ],
     "adj": [
       "高",
@@ -67,16 +56,21 @@
       "辣",
       "可爱"
     ],
+    "trait": [
+      "高",
+      "忙",
+      "漂亮",
+      "年轻",
+      "热情",
+      "可爱",
+      "高兴"
+    ],
     "verb": [
-      "工作",
-      "上班",
       "吃饭",
-      "休息",
       "加班",
       "学习",
       "睡觉",
       "看电视",
-      "开会",
       "买东西",
       "吃早饭",
       "喝咖啡",
@@ -111,7 +105,14 @@
       "你们",
       "他们"
     ],
-    "noun": [
+    "he": [
+      "我",
+      "他",
+      "她",
+      "我们",
+      "他们"
+    ],
+    "own": [
       "手机",
       "书",
       "朋友",
@@ -125,18 +126,60 @@
       "弟弟",
       "妹妹",
       "车",
-      "包",
-      "鞋",
       "护照",
       "钱包",
       "电话",
       "老师",
       "同事",
-      "家",
       "公司",
       "妻子",
       "丈夫",
       "孩子"
+    ],
+    "noun": [
+      "手机",
+      "书",
+      "朋友",
+      "衣服",
+      "房间",
+      "护照",
+      "钱包",
+      "老师",
+      "同事",
+      "孩子",
+      "票",
+      "猫",
+      "狗",
+      "桌子",
+      "椅子",
+      "苹果",
+      "工人",
+      "学生"
+    ],
+    "thing": [
+      "手机",
+      "书",
+      "衣服",
+      "护照",
+      "钱包",
+      "洗手间",
+      "超市",
+      "银行",
+      "火车站",
+      "医院",
+      "桌子",
+      "椅子",
+      "猫",
+      "狗",
+      "电脑",
+      "学校",
+      "食堂",
+      "车站",
+      "票",
+      "房间",
+      "鞋",
+      "药店",
+      "商店"
     ],
     "place": [
       "里",
@@ -230,15 +273,21 @@
         },
         {
           "pair": "不>没(?:有)?",
-          "before": ".*昨天.*"
+          "before": "^(?:{who}昨天|昨天{who})",
+          "after": "(?:去|来|见)"
         },
         {
           "pair": "没>不",
-          "after": "(?:是|会)"
+          "after": "是"
         },
         {
           "pair": "没>不",
-          "before": ".*明天.*"
+          "after": "会(?:说|做|写|开车|游|汉)"
+        },
+        {
+          "pair": "没>不",
+          "before": "明天(?:{who})?",
+          "after": "(?:去|来|买|见)"
         }
       ]
     },
@@ -246,16 +295,30 @@
       "id": "zh:rule:hen-adjective",
       "concept": "zh:concept:hen-adjective",
       "title": {
-        "vi": "Tính từ: dùng 很, không dùng 是",
-        "en": "Adjectives: 很, not 是"
+        "vi": "Tính từ: 他很高, 今天很冷",
+        "en": "Adjectives: 他很高, 今天很冷"
       },
       "explain": {
-        "vi": "Nói 他很高, 今天很冷. Giữa chủ ngữ và tính từ không có 是. 很 ở đây thường không cần dịch là \"rất\".",
-        "en": "Say 他很高, 今天很冷. There is no 是 between subject and adjective. 很 here often need not mean \"very\"."
+        "vi": "Khi tả, tính từ thường cần 很 đứng trước: 他很高. Chỉ nói 他高 thì nghe như đang so sánh. Không cần 是: 今天是冷 là nhấn mạnh, \"đúng là lạnh\". 很 ở đây thường không cần dịch là \"rất\".",
+        "en": "To describe, an adjective usually needs 很 before it: 他很高. 他高 alone sounds like a comparison. 是 is not needed: 今天是冷 stresses, \"it is cold indeed\". 很 here often need not mean \"very\"."
       },
       "examples": [
         {
-          "wrong": "他是高。",
+          "wrong": "你好吗？我是好。",
+          "right": "你好吗？我很好。",
+          "tiles": [
+            "你好吗",
+            "我",
+            "很",
+            "好"
+          ],
+          "native": {
+            "vi": "Bạn khỏe không? Tôi khỏe.",
+            "en": "How are you? I am fine."
+          }
+        },
+        {
+          "wrong": "他高很。",
           "right": "他很高。",
           "tiles": [
             "他",
@@ -263,12 +326,12 @@
             "高"
           ],
           "native": {
-            "vi": "Anh ấy cao.",
+            "vi": "Anh ấy cao lắm.",
             "en": "He is tall."
           }
         },
         {
-          "wrong": "今天是冷。",
+          "wrong": "今天冷很。",
           "right": "今天很冷。",
           "tiles": [
             "今天",
@@ -276,12 +339,12 @@
             "冷"
           ],
           "native": {
-            "vi": "Hôm nay lạnh.",
+            "vi": "Hôm nay lạnh lắm.",
             "en": "It is cold today."
           }
         },
         {
-          "wrong": "我是忙。",
+          "wrong": "我忙。",
           "right": "我很忙。",
           "tiles": [
             "我",
@@ -296,13 +359,23 @@
       ],
       "detect": [
         {
+          "pair": ">很",
+          "before": "^{he}",
+          "after": "{trait}$"
+        },
+        {
           "pair": "是>很",
-          "after": "{adj}(?!的)(?:$|，)"
+          "before": "(?:^|吗)我",
+          "after": "好$"
         },
         {
           "pair": "是>",
-          "before": "(?:非常|特别)?",
-          "after": "{adj}$"
+          "before": "(?<!不)",
+          "after": "(?:非常|特别){adj}$"
+        },
+        {
+          "pair": "({adj})很>很\\1",
+          "after": "$"
         }
       ]
     },
@@ -314,11 +387,11 @@
         "en": "Number + measure word + noun"
       },
       "explain": {
-        "vi": "Giữa số và danh từ phải có lượng từ, và mỗi loại vật có từ riêng: 三本书, 一件衣服, 两张票, 一双鞋.",
-        "en": "Between a number and a noun there is a measure word, and each kind of thing has its own: 三本书, 一件衣服, 两张票, 一双鞋."
+        "vi": "Giữa số và danh từ thường phải có lượng từ, và mỗi loại vật có từ riêng: 三本书, 一件衣服, 两张票, 一双鞋. 天, 年, 岁 không cần lượng từ: 三天.",
+        "en": "Between a number and a noun there is usually a measure word, and each kind of thing has its own: 三本书, 一件衣服, 两张票, 一双鞋. 天, 年, 岁 need none: 三天."
       },
       "contrast": {
-        "vi": "ba quyển sách, hai cái vé",
+        "vi": "ba quyển sách, hai tấm vé",
         "target": "三本书，两张票",
         "note": {
           "vi": "Tiếng Việt cũng có lượng từ, nhưng cách chia loại khác: \"cái\" không phải lúc nào cũng là 个."
@@ -351,12 +424,12 @@
             "衣服"
           ],
           "native": {
-            "vi": "Tôi mua một bộ quần áo.",
-            "en": "I buy a piece of clothing."
+            "vi": "Tôi mua một cái áo.",
+            "en": "I buy a top."
           }
         },
         {
-          "wrong": "我要两本票。",
+          "wrong": "我要两件票。",
           "right": "我要两张票。",
           "tiles": [
             "我",
@@ -373,17 +446,47 @@
       ],
       "detect": [
         {
-          "pair": ">(?:{mw}|个)",
-          "before": "{num}",
-          "after": "(?!家)(?:{noun}|票|猫|狗|桌子|椅子|鱼|苹果|工人|学生|哥哥|弟弟|东西)"
+          "pair": ">(?:{allmw}|口)",
+          "before": "(?<!第)(?<!星期){num}",
+          "after": "(?:{noun})"
         },
         {
-          "pair": "(?:本|张|件|条|辆|杯|瓶|口)>(?:{mw})|双>(?:本|张|只|件|条|辆)|只>(?:本|张|件|辆)",
+          "pair": "[张件条辆只双杯]>本",
           "before": "(?:{num}|这|那)",
-          "after": "(?!\\S{0,3}狗)"
+          "after": "\\S{0,3}书"
         },
         {
-          "pair": "个>(?:{mw})",
+          "pair": "[本件条辆只双杯]>张",
+          "before": "(?:{num}|这|那)",
+          "after": "\\S{0,3}(?:票|桌子|照片|银行卡|(?<!手)表)|\\S{1,5}的票$"
+        },
+        {
+          "pair": "[本张条辆只双杯]>件",
+          "before": "(?:{num}|这|那)",
+          "after": "(?!\\S{0,3}裙子)\\S{0,4}衣服"
+        },
+        {
+          "pair": "[本张件条辆]>双",
+          "before": "(?:{num}|这|那)",
+          "after": "\\S{0,3}鞋"
+        },
+        {
+          "pair": "[本张件只双]>辆",
+          "before": "(?:{num}|这|那)",
+          "after": "\\S{0,3}车"
+        },
+        {
+          "pair": "[本张件辆双杯]>只",
+          "before": "(?:{num}|这|那)",
+          "after": "\\S{0,3}(?:猫|狗)"
+        },
+        {
+          "pair": "[本张件只辆双杯]>条",
+          "before": "(?:{num}|这|那)",
+          "after": "(?:小|大)?鱼"
+        },
+        {
+          "pair": "个>[本张件双只条]",
           "before": "{num}",
           "after": "\\S{0,5}(?:书|票|衣服|鞋|猫|鱼)"
         }
@@ -397,8 +500,8 @@
         "en": "Two of something: 两, not 二"
       },
       "explain": {
-        "vi": "Trước lượng từ dùng 两: 两个人, 两本书. Khi đếm số và trong số lớn hơn mười dùng 二: 二, 十二, 二十.",
-        "en": "Before a measure word use 两: 两个人, 两本书. For counting and in numbers above ten use 二: 二, 十二, 二十."
+        "vi": "Trước lượng từ dùng 两: 两个人, 两本书. Khi đếm số và trong số từ 10 đến 99 dùng 二: 二, 十二, 二十. Với 百 nói được cả hai; với 千, 万 thường dùng 两.",
+        "en": "Before a measure word use 两: 两个人, 两本书. For counting and in numbers from 10 to 99 use 二: 二, 十二, 二十. With 百 both are said; with 千, 万 mostly 两."
       },
       "contrast": {
         "vi": "hai người, mười hai",
@@ -458,12 +561,22 @@
       "detect": [
         {
           "pair": "二>两",
-          "before": "(?:^|[^十一二三四五六七八九百第])",
-          "after": "(?:{allmw}|点|碗|块|天)"
+          "before": "(?:^|[^十一二三四五六七八九百第期])",
+          "after": "(?:个|张|本|件|只|杯|瓶|点|块|天)"
+        },
+        {
+          "pair": "二>两[个本张件只]",
+          "before": "(?:^|[^十一二三四五六七八九百第期])",
+          "after": "(?:{noun}|包子)"
         },
         {
           "pair": "两>二",
-          "before": "十"
+          "before": "十",
+          "after": "(?:点|个|岁|月|号|$)"
+        },
+        {
+          "pair": "两>二",
+          "after": "十"
         }
       ]
     },
@@ -535,16 +648,29 @@
       ],
       "detect": [
         {
-          "pair": "({noun})的?({who})的?>\\2的?\\1"
+          "pair": "({own})的?({who})的>\\2的?\\1",
+          "after": "(?:$|是|很|在)"
         },
         {
-          "pair": "({noun})({adj})的?>\\2的?\\1"
+          "pair": "(手机|书|衣服|房间|名字|车|护照|钱包|电话)的?({who})>\\2的?\\1",
+          "after": "(?:$|是|很|在)"
         },
         {
-          "pair": "人(越南|中国)>\\1人"
+          "pair": "({own})({who})>\\2的?\\1",
+          "before": "(?:是|有)",
+          "after": "$"
         },
         {
-          "pair": "({noun})(新|旧|大|小)>\\2\\1"
+          "pair": "({own})({adj})的?>\\2的?\\1",
+          "before": "(?:是|有|买|要|穿)(?:{num}|这|那)?(?:{allmw})?"
+        },
+        {
+          "pair": "人(越南|中国)>\\1人",
+          "before": "(?:是|有).{0,2}"
+        },
+        {
+          "pair": "({own})(新|旧|大|小)>\\2\\1",
+          "before": "(?:是|有|买|要)(?:{num}|这|那)?(?:{allmw})?"
         }
       ]
     },
@@ -556,8 +682,8 @@
         "en": "Place and time come before the verb"
       },
       "explain": {
-        "vi": "Thứ tự là: ai, khi nào, ở đâu, làm gì. 我在工厂工作, 我明天去超市.",
-        "en": "The order is who, when, where, what: 我在工厂工作, 我明天去超市."
+        "vi": "Thứ tự là: ai, khi nào, ở đâu, làm gì. 我在工厂工作, 我明天去超市. Riêng 住 thì nơi chốn thường đứng sau: 我住在河内.",
+        "en": "The order is who, when, where, what: 我在工厂工作, 我明天去超市. With 住 the place usually follows: 我住在河内."
       },
       "contrast": {
         "vi": "Tôi làm việc ở nhà máy.",
@@ -568,17 +694,17 @@
       },
       "examples": [
         {
-          "wrong": "我工作在工厂。",
-          "right": "我在工厂工作。",
+          "wrong": "我吃饭在食堂。",
+          "right": "我在食堂吃饭。",
           "tiles": [
             "我",
             "在",
-            "工厂",
-            "工作"
+            "食堂",
+            "吃饭"
           ],
           "native": {
-            "vi": "Tôi làm việc ở nhà máy.",
-            "en": "I work in a factory."
+            "vi": "Tôi ăn ở nhà ăn.",
+            "en": "I eat in the canteen."
           }
         },
         {
@@ -599,27 +725,29 @@
           }
         },
         {
-          "wrong": "我休息在家。",
-          "right": "我在家休息。",
+          "wrong": "我买东西在超市。",
+          "right": "我在超市买东西。",
           "tiles": [
             "我",
             "在",
-            "家",
-            "休息"
+            "超市",
+            "买",
+            "东西"
           ],
           "native": {
-            "vi": "Tôi nghỉ ở nhà.",
-            "en": "I rest at home."
+            "vi": "Tôi mua đồ ở siêu thị.",
+            "en": "I shop at the supermarket."
           }
         }
       ],
       "detect": [
         {
-          "pair": "({verb})(在\\S{1,5})>\\2\\1",
+          "pair": "({verb})(在(?!哪)\\S{1,5})>\\2\\1",
+          "before": "(?:^|{time}|常常)(?:我|他|她|我妈妈|我爸爸|我哥哥|我姐姐|我朋友)(?:{time}|常常)?",
           "after": "$"
         },
         {
-          "pair": "(\\S{2,9}?)({time})>\\2\\1",
+          "pair": "((?:在\\S{1,4})?(?:去|来|上|学|吃|喝|买|看|做|工作|休息|加班|请假|回|见)\\S{0,8}?(?<![到是在的喜欢]))({time})>\\2\\1",
           "before": "(?:^|(?:{who}|我妈妈|我爸爸|我哥哥|我姐姐|我朋友|经理))",
           "after": "$"
         }
@@ -629,12 +757,12 @@
       "id": "zh:rule:ma-question",
       "concept": "zh:concept:questions-ma",
       "title": {
-        "vi": "Đã có từ để hỏi thì không thêm 吗",
-        "en": "A question word needs no 吗"
+        "vi": "Hỏi bằng 什么, 哪儿, 几 thì không thêm 吗",
+        "en": "A question with 什么, 哪儿, 几 needs no 吗"
       },
       "explain": {
-        "vi": "吗 biến câu kể thành câu hỏi có/không: 你是学生吗? Khi đã có 什么, 谁, 哪儿, 几 thì bỏ 吗.",
-        "en": "吗 turns a statement into a yes/no question: 你是学生吗? With 什么, 谁, 哪儿, 几 there is no 吗."
+        "vi": "吗 biến câu kể thành câu hỏi có/không: 你是学生吗? Khi hỏi bằng 什么, 谁, 哪儿, 几 thì bỏ 吗. 你想吃点什么吗? là câu khác: bạn có muốn ăn gì không?",
+        "en": "吗 turns a statement into a yes/no question: 你是学生吗? When you ask with 什么, 谁, 哪儿, 几, leave 吗 out. 你想吃点什么吗? is another question: would you like something to eat?"
       },
       "examples": [
         {
@@ -686,7 +814,7 @@
       "detect": [
         {
           "pair": "吗>",
-          "before": ".*(?:是什么|是谁|在哪儿|在哪里|几点|几个|几号|多少钱|星期几)",
+          "before": "^(?!.*知道).*(?:是什么|是谁|在哪儿|在哪里|几点|几号|多少钱|星期几)",
           "after": "$"
         }
       ]
@@ -757,12 +885,19 @@
       ],
       "detect": [
         {
-          "pair": "(?:有|是)>在",
-          "after": "(?:哪儿|哪里|.*{place}$)"
+          "pair": "有>在",
+          "before": "^{who}",
+          "after": "(?:哪儿|哪里)$"
+        },
+        {
+          "pair": "有>在",
+          "before": "^(?:我的|你的)?{thing}",
+          "after": "(?:哪儿|哪里|(?:桌子|椅子|房间|宿舍|学校|银行|超市|公司|楼|家|包)?{place}$)"
         },
         {
           "pair": "在>有",
-          "before": ".*{place}"
+          "before": ".*{place}",
+          "after": "(?:{thing}|很多|[一两三四五六]{allmw})"
         }
       ]
     },
@@ -839,12 +974,12 @@
       ],
       "detect": [
         {
-          "pair": "(?:很|是|太|非常)>",
-          "before": ".*比.+",
+          "pair": "(?:很|太|非常|是)>",
+          "before": ".*比(?![赛较]).+",
           "after": "{adj}$"
         },
         {
-          "pair": "(?:很)?({adj})(比\\S{1,5})>\\2\\1",
+          "pair": "(?:很)?({adj})(比(?![较赛])\\S{1,5})>\\2\\1",
           "after": "$"
         }
       ]

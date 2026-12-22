@@ -52,6 +52,11 @@ export function acceptedSentences(exercise: Exercise): string[] {
   }
 }
 
+function buildable(exercise: Extract<Exercise, { type: "wordBank" }>): string[][] {
+  const count = (tokens: readonly string[], token: string) => tokens.filter((t) => t === token).length;
+  return [exercise.answer, ...(exercise.alternatives ?? [])].filter((tokens) => tokens.every((t) => count(tokens, t) <= count(exercise.tokens, t)));
+}
+
 /** The sentences the learner made (several only for a text of their own). Empty = nothing to compare. */
 export function answerForms(exercise: Exercise, answer: Answer): AnswerForms[] {
   const keys = acceptedSentences(exercise);
@@ -63,7 +68,8 @@ export function answerForms(exercise: Exercise, answer: Answer): AnswerForms[] {
     case "conjugationCloze":
       return typeof answer === "string" && answer.trim() !== "" ? one(fillSentence(exercise.sentence, answer), "typed") : [];
     case "wordBank":
-      return Array.isArray(answer) ? one(answer.map((i) => exercise.tokens[i] ?? "").join(" "), "tiles") : [];
+      // Only what these tiles can build: a rule may not ask for a word that is not on offer.
+      return Array.isArray(answer) ? one(answer.map((i) => exercise.tokens[i] ?? "").join(" "), "tiles").map((form) => ({ ...form, keys: buildable(exercise).map((tokens) => tokens.join(" ")) })) : [];
     case "fillBlank":
       return typeof answer === "number" && exercise.options[answer] !== undefined ? one(fillSentence(exercise.sentence, exercise.options[answer]!), "chosen") : [];
     case "articleSelect":

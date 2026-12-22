@@ -1,61 +1,46 @@
 /**
  * P5e: the grammar rules describe a mistake AFTER the verdict. Nothing that gives a verdict, a score or a scheduler
- * decision may read them, so a detector can never change one: the import graph makes it impossible.
+ * decision may load them, so a detector can never change one: the import graph makes it impossible.
  */
 import { describe, expect, test } from "bun:test";
-import { existsSync, readdirSync, readFileSync, statSync } from "fs";
-import { dirname, join, relative } from "path";
+import { readFileSync } from "fs";
 
-const ROOT = join(import.meta.dir, "..", "..", "..");
-const LIB = join(ROOT, "src/lib");
-
-const files = (dir: string): string[] =>
-  readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f);
-    if (statSync(p).isDirectory()) return f === "__tests__" || f === "__fixtures__" ? [] : files(p);
-    return /\.tsx?$/.test(f) ? [p] : [];
-  });
-
-function resolve(from: string, spec: string): string | null {
-  const base = spec.startsWith("@/") ? join(ROOT, "src", spec.slice(2)) : spec.startsWith(".") ? join(dirname(from), spec) : null;
-  if (base === null) return null;
-  return [`${base}.ts`, `${base}.tsx`, join(base, "index.ts"), base].find((p) => existsSync(p) && statSync(p).isFile()) ?? null;
-}
-
-/** Run-time imports only: a type has no behaviour. */
-function importsOf(file: string): string[] {
-  const text = readFileSync(file, "utf8").replace(/^\s*(?:import|export)\s+type\s[^;]*;/gm, "");
-  return [...text.matchAll(/(?:from\s+|import\(\s*|require\(\s*|import\s+)["']([^"']+)["']/g)].map((m) => resolve(file, m[1]!)).filter((p): p is string => p !== null);
-}
-
-const reaches = (start: string, seen = new Set<string>()): Set<string> => {
-  if (seen.has(start)) return seen;
-  seen.add(start);
-  if (/\.tsx?$/.test(start) && !start.includes("/src/content/")) importsOf(start).forEach((p) => reaches(p, seen));
-  return seen;
-};
+import { importGraph, sourceFiles } from "./import-graph";
 
 const JUDGES = [
-  "grading.ts",
-  "session/reducer.ts",
-  "session/evidence.ts",
-  "learning/evidence.ts",
-  "learning/evidence-gate.ts",
-  "learning/engine.ts",
-  ...["assessment", "writing", "speech", "exam"].flatMap((d) => (existsSync(join(LIB, d)) ? files(join(LIB, d)).map((f) => relative(LIB, f)) : [])),
+  "src/lib/grading.ts",
+  "src/lib/session/reducer.ts",
+  "src/lib/session/evidence.ts",
+  "src/lib/learning/evidence.ts",
+  "src/lib/learning/evidence-gate.ts",
+  "src/lib/learning/engine.ts",
+  "src/lib/assessment",
+  "src/lib/writing",
+  "src/lib/speech",
+  "src/lib/exam",
 ];
+const isGrammar = (file: string) => file.startsWith("src/lib/grammar/");
+const graph = importGraph();
 
 describe("no verdict can read a grammar rule", () => {
-  for (const judge of JUDGES) {
-    test(judge, () => {
-      const start = join(LIB, judge);
-      expect(existsSync(start)).toBe(true);
-      expect([...reaches(start)].map((f) => relative(LIB, f)).filter((f) => f.startsWith("grammar/"))).toEqual([]);
+  for (const root of JUDGES) {
+    test(root, () => {
+      const files = sourceFiles(root);
+      expect(files.length).toBeGreaterThan(0);
+      for (const file of files) expect({ file, grammar: [...graph.reaches(file)].filter(isGrammar) }).toEqual({ file, grammar: [] });
     });
   }
 
-  test("the detectors import no verdict, no store and no tutor", () => {
-    const seen = new Set(files(join(LIB, "grammar")).filter((f) => /\/(?:detect|answers)\.ts$/.test(f)).flatMap((f) => [...reaches(f)]));
-    expect([...seen].map((f) => relative(LIB, f)).filter((f) => /^(?:grading|store|tutor)/.test(f))).toEqual([]);
+  test("a dynamic import or a helper in between is seen", () => {
+    const grading = readFileSync("src/lib/grading.ts", "utf8");
+    const seen = (overlay: Record<string, string>) => [...importGraph(overlay).reaches("src/lib/grading.ts")].some(isGrammar);
+    expect(seen({ "src/lib/grading.ts": `${grading}\nvoid import("./grammar/detect");` })).toBe(true);
+    expect(seen({ "src/lib/helper.ts": 'export * from "./grammar/detect";', "src/lib/grading.ts": `${grading}\nconst h = require("./helper");` })).toBe(true);
+  });
+
+  test("the detectors load no verdict, no store and no tutor", () => {
+    for (const file of ["src/lib/grammar/detect.ts", "src/lib/grammar/answers.ts"]) {
+      expect({ file, hits: [...graph.reaches(file)].filter((f) => /^src\/lib\/(?:grading|store|tutor)/.test(f)) }).toEqual({ file, hits: [] });
+    }
   });
 });

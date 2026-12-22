@@ -14,7 +14,7 @@ import { existsSync, readFileSync, readdirSync } from "fs";
 import { z } from "zod";
 
 import { acceptedSentences, sentencesOf } from "../../src/lib/grammar/answers";
-import { compileRuleSet, detectRules, fixedPart, grammarUnits, tagsAgainst, type RuleSet } from "../../src/lib/grammar/detect";
+import { accentedWords, compileRuleSet, detectRules, fixedPart, grammarUnits, tagsAgainst, type RuleSet } from "../../src/lib/grammar/detect";
 import { languageRules } from "../../src/lib/languages";
 import type { LanguageRules } from "../../src/lib/languages/types";
 import type { Exercise } from "../../src/lib/types";
@@ -27,7 +27,7 @@ const EXPLAIN_MAX = 260;
 const MAX_LENGTH_GAP = 7;
 
 const native = (max: number) => z.strictObject({ vi: z.string().min(1).max(max), en: z.string().min(1).max(max) });
-const Detector = z.strictObject({ pair: z.string().includes(">"), before: z.string().min(1).optional(), after: z.string().min(1).optional() });
+const Detector = z.strictObject({ pair: z.string().includes(">"), before: z.string().min(1).optional(), after: z.string().min(1).optional(), silentOn: z.string().min(1).optional() });
 const Example = z.strictObject({
   wrong: z.string().min(1),
   right: z.string().min(1),
@@ -104,12 +104,16 @@ export function rightAnswers(lang: string, courseIds: readonly string[]): RightA
   return { groups, sentences: [...new Set(groups.flat())], items };
 }
 
-/** Right sentences that a detector would call wrong beside another right one. Every ordered pair is compared. */
-export function falseTags(set: RuleSet, sentences: readonly string[], rules: LanguageRules): { rule: string; said: string; key: string }[] {
+/** Sentences that share fewer than half of their words are further apart than any correction. */
+const FAR = (shared: number, size: number) => shared * 2 < size - 1;
+
+/** Right sentences that a detector would call wrong beside another right one. Every ordered pair is compared, `far` ones apart. */
+export function falseTags(set: RuleSet, sentences: readonly string[], rules: LanguageRules, far = FAR): { rule: string; said: string; key: string }[] {
   const seen = new Set<string>();
   const folded = sentences.flatMap((text) => {
     const units = grammarUnits(text, set.unit, rules);
-    const id = units.join(" ");
+    // With its accents: "Me gustó el café" and "Me gusto el café" are the same units and two sentences.
+    const id = `${units.join(" ")}|${accentedWords(text).join(" ")}`;
     if (units.length === 0 || seen.has(id)) return [];
     seen.add(id);
     return [{ text, units, bag: new Set(units), fixed: fixedPart(set, units) }];
@@ -119,13 +123,14 @@ export function falseTags(set: RuleSet, sentences: readonly string[], rules: Lan
   folded.forEach((f, i) => f.bag.forEach((u) => (having.get(at(f, u)) ?? having.set(at(f, u), []).get(at(f, u))!).push(i)));
   const out: { rule: string; said: string; key: string }[] = [];
   for (const a of folded) {
-    // Sentences that share fewer than half of their words are further apart than any correction.
     const shared = new Map<number, number>();
     for (const u of a.bag) for (const i of having.get(at(a, u))!) shared.set(i, (shared.get(i) ?? 0) + 1);
     for (const [i, n] of shared) {
       const k = folded[i]!;
-      if (a === k || Math.abs(a.units.length - k.units.length) > MAX_LENGTH_GAP || n * 2 < Math.max(a.bag.size, k.bag.size) - 1) continue;
-      for (const tag of tagsAgainst(set, a.units, k.units)) out.push({ rule: tag.ruleId, said: a.text, key: k.text });
+      if (a === k || Math.abs(a.units.length - k.units.length) > MAX_LENGTH_GAP || far(n, Math.max(a.bag.size, k.bag.size))) continue;
+      // The quick reading knows no accents; what the app would say decides.
+      if (tagsAgainst(set, a.units, k.units).length === 0) continue;
+      for (const tag of detectRules(set, a.text, [k.text], rules)) out.push({ rule: tag.ruleId, said: a.text, key: k.text });
     }
   }
   return out;
