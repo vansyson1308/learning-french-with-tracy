@@ -1,5 +1,13 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **P5i truyện là ôn tập (22/12/2026): xong, PR từ `phase-5/story-retrieval`.** Từ đến hạn được hỏi ngay trong truyện, khi người học đang đọc.
+> - Cứ tám câu có nhiều nhất một câu hỏi, cả truyện nhiều nhất năm, bỏ qua được và một chạm là tắt hẳn.
+> - Đọc, nghe hay tra nghĩa không bao giờ được tính là đã ôn.
+> - App ưu tiên truyện có từ đến hạn, và để truyện vừa đọc trong tuần xếp sau.
+> - Người phản biện tìm ra câu hỏi có đáp án sai nghĩa (từ "Sie"). Giờ app chỉ hỏi khi nghĩa của từ có trong bản dịch của chính câu đó.
+> - Nghiên cứu không cho thấy cách này giúp nhớ hơn đọc bình thường, nên app không hứa điều đó. Chưa thử trên điện thoại thật.
+> - Báo cáo: `plan/reports/P5i.md`.
+
 > **P5a lịch ôn nhìn thấy được (22/12/2026): xong, PR từ `phase-5/fsrs-visible`.** Người học thấy vì sao một từ được hỏi và khi nào nó trở lại.
 > - Tab Luyện tập có dự báo 7 ngày tới. Hồ sơ xếp từ theo bốn mức nhớ.
 > - Đủ 400 lượt ôn thì người học bấm nút để app tính lịch riêng từ lịch sử của họ, ngay trên máy. App chỉ dùng lịch riêng khi nó đoán đúng hơn lịch chung, và quay lại lịch chung được.
