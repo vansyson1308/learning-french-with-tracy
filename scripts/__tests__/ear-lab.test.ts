@@ -70,7 +70,7 @@ describe("what is authored", () => {
     const pairs = doc.contrasts[1]!.pairs!;
     pairs.push(structuredClone(pairs[0]!), { words: [{ word: "犬", reading: "いぬ" }, { word: "猫" }], heldOut: true });
     const errors = contrastErrors(doc).join("\n");
-    expect(errors).toContain("来て is in two pairs");
+    expect(errors).toContain(`${pairs[0]!.words[0]!.word} is in two pairs`);
     expect(errors).toContain("犬 / 猫 differ in more");
     expect(contrastErrors({ ...doc, source: "human" }).join("\n")).toContain("word pairs belong to synthetic");
   });

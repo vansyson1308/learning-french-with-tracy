@@ -30,7 +30,7 @@
           {
             "category": "short",
             "text": {
-              "vi": "Ngắn: nguyên âm chiếm một nhịp, bằng các tiếng khác trong từ. おばさん là cô, bác."
+              "vi": "Ngắn: nguyên âm chiếm một nhịp, bằng các tiếng khác trong từ. おばさん là cô, dì, bác gái."
             }
           },
           {
@@ -41,7 +41,7 @@
           }
         ],
         "listenFor": {
-          "vi": "Gõ nhịp theo từng chữ kana. Nguyên âm dài chiếm hai nhịp, nên cả từ dài thêm một nhịp."
+          "vi": "Gõ nhịp theo từng chữ kana. Nguyên âm dài chiếm hai nhịp, nên cả từ dài thêm một nhịp. Đừng dựa vào giọng lên hay xuống."
         }
       },
       "pairs": [
@@ -62,16 +62,6 @@
             },
             {
               "word": "おじいさん"
-            }
-          ]
-        },
-        {
-          "words": [
-            {
-              "word": "ビル"
-            },
-            {
-              "word": "ビール"
             }
           ]
         },
@@ -102,35 +92,12 @@
         {
           "words": [
             {
-              "word": "地図",
-              "reading": "ちず"
-            },
-            {
-              "word": "チーズ"
-            }
-          ]
-        },
-        {
-          "words": [
-            {
               "word": "靴",
               "reading": "くつ"
             },
             {
               "word": "苦痛",
               "reading": "くつう"
-            }
-          ]
-        },
-        {
-          "words": [
-            {
-              "word": "黒",
-              "reading": "くろ"
-            },
-            {
-              "word": "苦労",
-              "reading": "くろう"
             }
           ]
         },
@@ -159,38 +126,25 @@
         {
           "words": [
             {
-              "word": "茎",
-              "reading": "くき"
+              "word": "琴",
+              "reading": "こと"
             },
             {
-              "word": "空気",
-              "reading": "くうき"
+              "word": "コート"
             }
           ]
         },
         {
           "words": [
             {
-              "word": "時計",
-              "reading": "とけい"
+              "word": "都市",
+              "reading": "とし"
             },
             {
-              "word": "統計",
-              "reading": "とうけい"
+              "word": "投資",
+              "reading": "とうし"
             }
           ]
-        },
-        {
-          "words": [
-            {
-              "word": "好き",
-              "reading": "すき"
-            },
-            {
-              "word": "スキー"
-            }
-          ],
-          "heldOut": true
         },
         {
           "words": [
@@ -202,8 +156,7 @@
               "word": "道路",
               "reading": "どうろ"
             }
-          ],
-          "heldOut": true
+          ]
         },
         {
           "words": [
@@ -215,8 +168,7 @@
               "word": "倉庫",
               "reading": "そうこ"
             }
-          ],
-          "heldOut": true
+          ]
         },
         {
           "words": [
@@ -227,6 +179,53 @@
             {
               "word": "希望",
               "reading": "きぼう"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "ビル"
+            },
+            {
+              "word": "ビール"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "地図",
+              "reading": "ちず"
+            },
+            {
+              "word": "チーズ"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "黒",
+              "reading": "くろ"
+            },
+            {
+              "word": "苦労",
+              "reading": "くろう"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "好き",
+              "reading": "すき"
+            },
+            {
+              "word": "スキー"
             }
           ],
           "heldOut": true
@@ -254,39 +253,27 @@
       ],
       "explain": {
         "intro": {
-          "vi": "Chữ っ nhỏ không phải là một âm mà là một nhịp chờ. Miệng đã khép ở phụ âm sau nhưng chưa bật ra."
+          "vi": "Chữ っ nhỏ không phải là một âm mà là một nhịp chờ. Lưỡi (hoặc môi) đã vào vị trí của phụ âm đứng sau nhưng chưa bật ra."
         },
         "points": [
           {
             "category": "single",
             "text": {
-              "vi": "Không có っ: đọc liền từ tiếng này sang tiếng kia. きて là đến."
+              "vi": "Không có っ: đọc liền từ tiếng này sang tiếng kia. おと là âm thanh."
             }
           },
           {
             "category": "double",
             "text": {
-              "vi": "Có っ: giọng dừng lại một nhịp trước phụ âm. きって gần giống như giữ t ở cuối \"kít\" rồi mới đọc tiếp \"tê\"."
+              "vi": "Có っ: giọng dừng lại một nhịp trước phụ âm. おっと (chồng) gần giống như giữ t ở cuối \"ốt\" rồi mới đọc tiếp \"tô\"."
             }
           }
         ],
         "listenFor": {
-          "vi": "Nghe khoảng lặng ngắn ở giữa từ. Có khoảng lặng bằng một nhịp là có っ."
+          "vi": "Nghe khoảng lặng ngắn ở giữa từ. Có khoảng lặng bằng một nhịp là có っ. Đừng dựa vào giọng lên hay xuống."
         }
       },
       "pairs": [
-        {
-          "words": [
-            {
-              "word": "来て",
-              "reading": "きて"
-            },
-            {
-              "word": "切って",
-              "reading": "きって"
-            }
-          ]
-        },
         {
           "words": [
             {
@@ -296,18 +283,6 @@
             {
               "word": "夫",
               "reading": "おっと"
-            }
-          ]
-        },
-        {
-          "words": [
-            {
-              "word": "過去",
-              "reading": "かこ"
-            },
-            {
-              "word": "括弧",
-              "reading": "かっこ"
             }
           ]
         },
@@ -361,17 +336,6 @@
         {
           "words": [
             {
-              "word": "元",
-              "reading": "もと"
-            },
-            {
-              "word": "もっと"
-            }
-          ]
-        },
-        {
-          "words": [
-            {
               "word": "猫",
               "reading": "ねこ"
             },
@@ -396,12 +360,12 @@
         {
           "words": [
             {
-              "word": "西",
-              "reading": "にし"
+              "word": "柿",
+              "reading": "かき"
             },
             {
-              "word": "日誌",
-              "reading": "にっし"
+              "word": "活気",
+              "reading": "かっき"
             }
           ]
         },
@@ -426,8 +390,7 @@
             {
               "word": "さっき"
             }
-          ],
-          "heldOut": true
+          ]
         },
         {
           "words": [
@@ -439,8 +402,7 @@
               "word": "売った",
               "reading": "うった"
             }
-          ],
-          "heldOut": true
+          ]
         },
         {
           "words": [
@@ -451,6 +413,43 @@
             {
               "word": "買った",
               "reading": "かった"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "来て",
+              "reading": "きて"
+            },
+            {
+              "word": "切って",
+              "reading": "きって"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "過去",
+              "reading": "かこ"
+            },
+            {
+              "word": "括弧",
+              "reading": "かっこ"
+            }
+          ],
+          "heldOut": true
+        },
+        {
+          "words": [
+            {
+              "word": "元",
+              "reading": "もと"
+            },
+            {
+              "word": "もっと"
             }
           ],
           "heldOut": true

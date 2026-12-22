@@ -69,4 +69,5 @@ Run on the development VM on 2026-12-22, on this branch with `phase-5/grammar-mi
 - Unit suite once: 4,129 passed, 1 failed. The failure is a five-second time limit in the review-schedule fit, on a machine busy with other work; alone it passes.
 - Integration: `ear` (8), `today`, `trial`, `stories`, `bridge`: 29 passed. The other integration files were not run.
 - **Not run:** the web gate, the five time zones, anything on a device or emulator, the Maestro flow, a real synthesis run, the import of real recordings.
-- **Not done:** native review and refutation.
+- **Language and phonetics pass** (AI-simulated reviewer, no sound): 31 findings in `plan/reports/P5g-findings.jsonl` (1 P0, 8 P1, 18 P2, 4 only listening can settle). The P0 was a false cue: ㅅ does not start low, so pitch does not separate it from ㅆ. All P0 and P1 and most P2 are carried out; six English and Japanese pairs were replaced and the held-out pairs of three contrasts chosen again. Not taken: 생- words and 신 are not in the Korean list of words said otherwise, because they would also drop 생각 and 신문.
+- **Not done:** refutation of the engine; the Korean words, which come with the import.

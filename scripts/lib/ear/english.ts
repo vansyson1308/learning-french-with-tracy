@@ -20,7 +20,7 @@ const LOOKUP: readonly Pairs[] = [
   },
   {
     contrast: "en.ae-e", categories: ["ae", "e"],
-    pairs: [["man", "men"], ["bad", "bed"], ["sad", "said"], ["sat", "set"], ["pan", "pen"], ["land", "lend"], ["sand", "send"], ["band", "bend"], ["bat", "bet"], ["pat", "pet"], ["gas", "guess"], ["lad", "led"], ["track", "trek"], ["flash", "flesh"], ["bag", "beg"], ["dad", "dead"], ["tan", "ten"], ["mat", "met"], ["cattle", "kettle"]],
+    pairs: [["man", "men"], ["bad", "bed"], ["sad", "said"], ["sat", "set"], ["pan", "pen"], ["land", "lend"], ["sand", "send"], ["band", "bend"], ["bat", "bet"], ["pat", "pet"], ["gas", "guess"], ["lad", "led"], ["track", "trek"], ["flash", "flesh"], ["bag", "beg"], ["dad", "dead"], ["tan", "ten"], ["mat", "met"], ["cattle", "kettle"], ["mass", "mess"]],
   },
   {
     contrast: "en.final-voicing", categories: ["voiced", "voiceless"],

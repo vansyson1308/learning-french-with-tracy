@@ -24,19 +24,19 @@
       ],
       "explain": {
         "intro": {
-          "vi": "Ngoài âm mũi, tiếng Việt chỉ có p, t, c, ch ở cuối và không bật chúng ra. Tiếng Anh có thêm d, g, v, z ở cuối, và chính chỗ đó phân biệt nhiều từ."
+          "vi": "Ở cuối tiếng, tiếng Việt có âm mũi, bán nguyên âm và p, t, c, ch không bật ra. Tiếng Anh có thêm d, g, v, z và cả s, f; chỗ đó phân biệt nhiều từ."
         },
         "points": [
           {
             "category": "voiced",
             "text": {
-              "vi": "bed, bag, prize: dây thanh còn rung khi khép âm cuối. Nguyên âm phía trước được kéo dài rõ rệt."
+              "vi": "bed, bag, prize: dây thanh thường còn rung một chút khi khép âm cuối. Nguyên âm phía trước được kéo dài rõ rệt."
             }
           },
           {
             "category": "voiceless",
             "text": {
-              "vi": "bet, back, price: âm cuối tắt gọn, dây thanh không rung. Nguyên âm phía trước ngắn hơn."
+              "vi": "bet, back: âm cuối tắt gọn. price, leaf: tiếng xì rõ và mạnh. Dây thanh không rung, nguyên âm phía trước ngắn hơn."
             }
           }
         ],
@@ -244,7 +244,7 @@
           {
             "category": "ee",
             "text": {
-              "vi": "sheep: lưỡi nâng cao ra trước, môi hơi dẹt như khi cười. Gần giống i trong \"đi\", kéo dài hơn."
+              "vi": "sheep: lưỡi nâng cao ra trước, môi hơi dẹt như khi cười. Gần giống i trong \"đi\", kéo dài hơn. Trước l (feel), âm này trượt nhẹ sang ơ."
             }
           }
         ],
@@ -452,7 +452,7 @@
           {
             "category": "t",
             "text": {
-              "vi": "tin: đầu lưỡi chặn hơi ở lợi trên rồi bật ra. Gần giống th trong \"thi\" của tiếng Việt."
+              "vi": "tin: đầu lưỡi chặn hơi ở lợi trên rồi bật ra. Gần giống th trong \"thi\" của tiếng Việt. Trước r (tree, true), âm t nghe gần như ch cong lưỡi."
             }
           }
         ],
@@ -534,12 +534,33 @@
         {
           "words": [
             {
+              "word": "thrill"
+            },
+            {
+              "word": "trill"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
+              "word": "thrust"
+            },
+            {
+              "word": "trust"
+            }
+          ]
+        },
+        {
+          "words": [
+            {
               "word": "theme"
             },
             {
               "word": "team"
             }
-          ]
+          ],
+          "heldOut": true
         },
         {
           "words": [
@@ -549,7 +570,8 @@
             {
               "word": "tie"
             }
-          ]
+          ],
+          "heldOut": true
         },
         {
           "words": [
@@ -558,28 +580,6 @@
             },
             {
               "word": "torn"
-            }
-          ],
-          "heldOut": true
-        },
-        {
-          "words": [
-            {
-              "word": "thrill"
-            },
-            {
-              "word": "trill"
-            }
-          ],
-          "heldOut": true
-        },
-        {
-          "words": [
-            {
-              "word": "thrust"
-            },
-            {
-              "word": "trust"
             }
           ],
           "heldOut": true
@@ -613,7 +613,7 @@
           {
             "category": "ae",
             "text": {
-              "vi": "bad: hàm hạ thấp, miệng mở rộng sang hai bên. Âm nằm giữa a và e của tiếng Việt, thường dài hơn."
+              "vi": "bad: hàm hạ thấp, miệng mở rộng sang hai bên. Âm nằm giữa a và e của tiếng Việt, thường dài hơn. Trước n (man, sand), người Mỹ đọc âm này cao hơn và trượt, gần như ê rồi ơ."
             }
           },
           {
@@ -624,7 +624,7 @@
           }
         ],
         "listenFor": {
-          "vi": "Nghe độ mở của miệng: âm ngả về a là bad, e gọn là bed."
+          "vi": "Nghe độ mở của miệng: âm ngả về a là bad, e gọn là bed. Trước n thì nghe độ dài và chỗ trượt: man dài và trượt, men ngắn gọn."
         }
       },
       "pairs": [
@@ -671,20 +671,20 @@
         {
           "words": [
             {
-              "word": "pan"
+              "word": "lad"
             },
             {
-              "word": "pen"
+              "word": "led"
             }
           ]
         },
         {
           "words": [
             {
-              "word": "land"
+              "word": "flash"
             },
             {
-              "word": "lend"
+              "word": "flesh"
             }
           ]
         },
@@ -741,20 +741,20 @@
         {
           "words": [
             {
-              "word": "tan"
+              "word": "mass"
             },
             {
-              "word": "ten"
+              "word": "mess"
             }
           ]
         },
         {
           "words": [
             {
-              "word": "band"
+              "word": "dad"
             },
             {
-              "word": "bend"
+              "word": "dead"
             }
           ],
           "heldOut": true
