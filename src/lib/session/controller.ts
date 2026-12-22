@@ -5,12 +5,14 @@
  * AppState-aware latency — and delegates every session rule to the reducer.
  */
 
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { AppState } from "react-native";
 
 import { speakTarget, useSfx } from "../audio";
 import { behaviorFor } from "../exercise-registry";
 import { evaluateWrittenAnswer, isSpokenAnswer, readingOnlyAnswer } from "../grading";
+import { brokenRules, repairStep, type BrokenRule } from "../grammar/practice";
+import { ruleOfStep, type GrammarRule } from "../grammar/content";
 import { haptics } from "../haptics";
 import { serializeCardKey } from "../learning/card-key";
 import { useProgress, XP_PER_LESSON } from "../store";
@@ -45,6 +47,8 @@ export type SessionController = {
   lastMutated: boolean;
   /** Scheduler mutations so far (undo-adjusted) — drives TODAY XP. */
   assessmentsCompleted: number;
+  /** P5e: after a wrong answer, the grammar rule to show: the one it broke, or the one the step is about. */
+  brokenRule: GrammarRule | null;
   onAnswer: (value: SessionMachineState["answer"]) => void;
   onCheck: () => void;
   /** "I don't know" (§117) — placement only; records a declared gap. */
@@ -178,8 +182,9 @@ export function useSessionController(definition: SessionDefinition): SessionCont
         sfx.playCorrect();
         haptics.success();
       }
-      // Scored assessments never touch the mistakes system, either way (§58).
-      if (!scored) progress.clearMistake(step.exercise.id);
+      // Scored assessments never touch the mistakes system, either way (§58). A repair (P5e) is written with the
+      // answer just seen: the exercise itself still has to be answered.
+      if (!scored && step.rule?.kind !== "repair") progress.clearMistake(step.exercise.id);
     } else {
       if (silentVerdict) {
         haptics.tap();
@@ -187,7 +192,7 @@ export function useSessionController(definition: SessionDefinition): SessionCont
         sfx.playIncorrect();
         haptics.error();
       }
-      if (definition.trackMistakes) {
+      if (definition.trackMistakes && step.rule === undefined) {
         progress.addMistake({
           lessonId: definition.lessonId,
           exerciseId: step.exercise.id,
@@ -247,11 +252,33 @@ export function useSessionController(definition: SessionDefinition): SessionCont
   const onSkip = useCallback(() => skip(), [skip]);
   const onDeclareUnknown = useCallback(() => skip(true), [skip]);
 
+  // P5e: read off the wrong answer once the verdict stands; it changes no verdict, score or card of a word. Scored
+  // sessions never look (nothing is explained there), and an undone answer is noted nowhere.
+  const broken = useMemo<BrokenRule[]>(() => {
+    const step = currentStep(state);
+    const learning = definition.retryPolicy !== "none" && definition.feedbackPolicy !== "minimal" && definition.completion !== "exam";
+    if (state.status !== "wrong" || !learning || !step || step.type !== "exercise") return [];
+    const own = ruleOfStep(definition.courseId, step);
+    if (step.rule?.kind === "repair") return own ? [{ rule: own, ref: "", sentence: step.rule.wrong }] : [];
+    const found = brokenRules(definition.courseId, step.exercise, state.answer);
+    // A sentence about a rule that went wrong in some other way: still that rule's sentence, but nothing to note.
+    return found.length > 0 || !own || !step.rule ? found : [{ rule: own, ref: "", sentence: step.rule.wrong }];
+  }, [state, definition]);
+
   const onContinue = useCallback(() => {
+    const step = currentStep(state);
     setLastMutated(false);
     resetClock();
-    dispatch({ type: "continue" });
-  }, []);
+    if (!step || step.type !== "exercise") return;
+    if (state.status === "correct" && step.rule) progress.ruleFixed(step.rule.id);
+    const first = broken[0];
+    if (state.status !== "wrong" || !first || step.rule?.kind === "repair") {
+      dispatch({ type: "continue" });
+      return;
+    }
+    progress.noteRules(definition.courseId, broken.filter((b) => b.ref !== "").map((b) => ({ rule: b.rule.id, ref: b.ref })));
+    dispatch({ type: "continue", repair: repairStep(definition.courseId, step, state.attempts[step.stepId] ?? 1, first) });
+  }, [state, definition, progress, broken]);
 
   const onTeachContinue = useCallback(() => {
     resetClock();
@@ -313,6 +340,7 @@ export function useSessionController(definition: SessionDefinition): SessionCont
     definition,
     lastMutated,
     assessmentsCompleted,
+    brokenRule: broken[0]?.rule ?? null,
     onAnswer,
     onCheck,
     onSkip,

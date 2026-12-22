@@ -1,6 +1,6 @@
 /**
- * P5e: what is kept about the grammar rules a learner broke. Rule ids, times and a short hash that tells one sentence
- * from another; never what the learner wrote. A rule gets its review card when it was broken in two different sentences
+ * P5e: what is kept about the grammar rules a learner broke. Rule ids, times and a short hash of the course's own
+ * sentence, to tell one task from another; never what the learner wrote, nor a hash of it. A rule gets its review card when it was broken in two different sentences
  * (one slip is no habit), and it counts as open until the learner has typed or built a right sentence after the mistake.
  */
 import { isRuleItemId } from "../learning/card-key";

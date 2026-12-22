@@ -31,11 +31,13 @@ import { ConceptCard } from "@/components/session/concept-card";
 import { ExerciseRenderer } from "@/components/session/exercise-renderer";
 import { PostAnswerPanel } from "@/components/session/post-answer-panel";
 import { PredictCard } from "@/components/session/predict-card";
+import { RuleBanner, RuleBox } from "@/components/session/rule-help";
 import { SessionSummary, type TodaySummaryStats } from "@/components/session/session-summary";
 import { TeachCard } from "@/components/session/teach-card";
 import { WordGlossRow } from "@/components/session/word-gloss";
 import { sinoLinkFor } from "@/lib/bridge/content";
 import { behaviorFor } from "@/lib/exercise-registry";
+import { ruleOfStep } from "@/lib/grammar/content";
 import { exitScreen } from "@/lib/navigation";
 import { useSessionController, type SessionController } from "@/lib/session/controller";
 import { courseProfile } from "@/lib/course-profile";
@@ -45,6 +47,7 @@ import {
   currentStep,
   firstAttemptAccuracy as machineAccuracy,
   isPerfect,
+  REPAIR_TRIES,
   sessionProgress,
 } from "@/lib/session/reducer";
 import type { SessionDefinition } from "@/lib/session/types";
@@ -214,6 +217,8 @@ export function SessionScreen({
   const answered = state.status === "correct" || state.status === "wrong";
   const panelItemId = answered && !minimalFeedback ? panelItemIdFor(definition, step) : null;
   const grammarNote = grammarNoteFor(step, definition.courseId);
+  const repairsUsedUp = step.type === "exercise" && step.rule?.kind === "repair" && (state.attempts[step.stepId] ?? 0) >= REPAIR_TRIES;
+  const stepRule = step.type === "exercise" ? ruleOfStep(definition.courseId, step) : undefined;
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
@@ -262,6 +267,7 @@ export function SessionScreen({
           ) : (
             // P3h: the step's exercise id is exposed for the device-acceptance flows (e2e/maestro).
             <View testID={`exercise-${step.exercise.id}`} collapsable={false}>
+            {stepRule ? <RuleBanner step={step} rule={stepRule} /> : null}
             <ExerciseRenderer
               exercise={step.exercise}
               answer={state.answer}
@@ -349,7 +355,8 @@ export function SessionScreen({
               ) : null}
             </Animated.View>
           )}
-          {panelItemId !== null ? (
+          {controller.brokenRule ? <RuleBox courseId={definition.courseId} rule={controller.brokenRule} again={!repairsUsedUp} /> : null}
+          {panelItemId !== null && !controller.brokenRule ? (
             <PostAnswerPanel
               courseId={definition.courseId}
               itemId={panelItemId}

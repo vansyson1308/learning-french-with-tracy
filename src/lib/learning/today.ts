@@ -124,6 +124,8 @@ export type TodayPlanInput = {
   lookedUp?: readonly string[];
   /** P5i: two look-alike words the learner mixed up twice: one more exercise with both (confusions.ts). */
   confusion?: Confusion | null;
+  /** P5e: sentences of due grammar rules the learner keeps breaking (grammar/practice.ts). They are no word reviews. */
+  ruleSteps?: readonly ExerciseStep[];
 };
 
 export type TodayPlan = {
@@ -298,6 +300,7 @@ export function composeTodayFromSnapshot(args: {
   predictTrial?: Trial;
   lookedUp?: readonly string[];
   confusion?: Confusion | null;
+  ruleSteps?: readonly ExerciseStep[];
   day?: string;
   now?: number;
 }): TodayPlan {
@@ -325,6 +328,7 @@ export function composeTodayFromSnapshot(args: {
     predictTrial: args.predictTrial,
     lookedUp: args.lookedUp,
     confusion: args.confusion,
+    ruleSteps: args.ruleSteps,
     preset: args.preset,
     comeback: args.comeback,
     seed,
@@ -649,6 +653,8 @@ function composeWithQueues(input: TodayPlanInput, queues: DueQueues): TodayPlan 
     const [target, chosen] = [input.confusion.target, input.confusion.chosen].map((id) => wordBySurface.get(surfaceFor(input.courseId, id) ?? ""));
     if (target && chosen) steps.push(contrastStep(input.confusion, { target, chosen }, input.seed));
   }
+
+  steps.push(...(input.ruleSteps ?? []).map((step) => ({ ...step, phase: "mixed" as const })));
 
   // ---- 4. FINALE: small match game, reinforcement only (§44) ------------
   const sessionItems = [...newItems, ...warmupItems];

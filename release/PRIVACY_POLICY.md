@@ -10,13 +10,13 @@ The one exception to "nothing leaves the device" is speaking practice: the app a
 
 ## What stays on your device
 
-Learning progress: which lessons you finished, points and streaks, spaced-repetition scheduling for words you have met, the results of the level checks you take, your placement result, and settings such as theme, app language and daily goal. In stories the app also notes the parts you read or listened to, the words you looked up and your answers to the questions inside a story (at most the latest 500 notes), to choose which words to show or ask. As with every review, the answers also go into your review history, together with the wrong word you chose. If you ask for a review schedule fitted to your memory, it is worked out from your own reviews on the device and kept there. This is stored on your device in the app's private storage — a local database for your spaced-repetition cards and review history, and a settings store for everything else — and is not sent anywhere by the app.
+Learning progress: which lessons you finished, points and streaks, spaced-repetition scheduling for words you have met, the results of the level checks you take, your placement result, and settings such as theme, app language and daily goal. In stories the app also notes the parts you read or listened to, the words you looked up and your answers to the questions inside a story (at most the latest 500 notes), to choose which words to show or ask. As with every review, the answers also go into your review history, together with the wrong word you chose. When an answer breaks a grammar rule that the app can explain, the app notes which rule and when (at most ten notes a rule), never what you wrote. If you ask for a review schedule fitted to your memory, it is worked out from your own reviews on the device and kept there. This is stored on your device in the app's private storage — a local database for your spaced-repetition cards and review history, and a settings store for everything else — and is not sent anywhere by the app.
 
 Device backups: on iPhone, a backup of your phone (iCloud or a computer) can include the app's private storage under Apple's own backup terms; on Android the app opts out of automatic app-data backup, so your progress is copied off the phone only when you export a backup yourself. When you import a backup, and once when the app first moves your history into the local database, the app keeps a safety copy of your previous progress as a file in its own documents folder on the device.
 
 The dictionaries bundled with the app (word data, pronunciation, examples) are read-only content; apart from the words you look up inside a story, using them records nothing about you.
 
-Nothing you write in writing practice is stored beyond checking your answer and showing you feedback; it is not kept in progress data.
+Nothing you write in writing practice is kept in progress data; it is used to check your answer and show you feedback. At most the grammar rule it broke is noted, as described above.
 
 ## Speaking practice and the microphone
 

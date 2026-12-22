@@ -11,6 +11,8 @@ import { ReviewOutlook } from "@/components/memory-cards";
 import { SpeakerButton } from "@/components/speaker-button";
 import { useCourseContent } from "@/lib/content";
 import { courseProfile } from "@/lib/course-profile";
+import { grammarFor } from "@/lib/grammar/content";
+import { ruleRows } from "@/lib/grammar/practice";
 import { examTracksFor } from "@/lib/exam/content";
 import {
   cardForSurface,
@@ -58,6 +60,10 @@ export default function PracticeScreen() {
   const quests = dailyQuests(progress);
 
   const hasLexicon = caps.lexicon;
+  // P5e: grammar rules broken in two different sentences.
+  const [openedAt] = React.useState(() => Date.now());
+  const rules = ruleRows({ courseId: activeCourseId, cards: courseProgress.cards, notes: progress.grammar, now: openedAt });
+  const openRules = rules.filter((r) => r.open).length;
 
   const uniqueWords = [
     ...new Map(allWords().map((w) => [w.target, w] as const)).values(),
@@ -241,6 +247,19 @@ export default function PracticeScreen() {
           />
         </View>
 
+        {grammarFor(activeCourseId) ? (
+          <View style={styles.card} testID="practice-rules-card">
+            <View style={styles.cardHeader}>
+              <Ionicons name="construct" size={24} color={colors.indigo} />
+              <Text style={[styles.cardTitle, styles.shrink]}>{t("rules.title")}</Text>
+            </View>
+            <Text style={styles.cardSubtitle}>
+              {rules.length === 0 ? t("rules.practiceNone") : openRules > 0 ? t("rules.practiceOpen", { n: openRules }) : t("rules.practiceFixed", { n: rules.length })}
+            </Text>
+            <DuoButton label={t("rules.view")} testID="practice-rules" variant="primary" disabled={rules.length === 0} onPress={() => router.push("/rules")} />
+          </View>
+        ) : null}
+
         {hasLexicon ? (
           <View style={styles.card}>
             <View style={styles.cardHeader}>
@@ -366,6 +385,7 @@ const useStyles = makeThemedStyles((colors) => StyleSheet.create({
     gap: 12,
   },
   cardTitle: { fontSize: 19, fontWeight: "800", color: colors.neutral700 },
+  shrink: { flexShrink: 1 },
   cardSubtitle: { fontSize: 14, color: colors.textMuted },
   wordRow: {
     flexDirection: "row",
