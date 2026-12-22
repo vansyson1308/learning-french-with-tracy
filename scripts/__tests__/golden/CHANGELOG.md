@@ -2170,3 +2170,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 
 - compile: changed  content/reports/audio-size.json
 - compile: changed  src/content/course-profiles.json
+
+## 2026-12-22 — P5k: audio sizes with the ear lab
+
+- compile: changed  content/reports/audio-size.json
