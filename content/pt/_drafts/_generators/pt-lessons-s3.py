@@ -63,7 +63,7 @@ RC ug_horario | Ngày nào tiệm bánh đóng cửa? | Chủ nhật và ngày l
 RC ug_horario | Thứ Tư tiệm bánh mở cửa lúc mấy giờ? | 6 giờ | 7 giờ; 14 giờ; 20 giờ
 f A que [horas] abre o banco? | Ngân hàng mở cửa lúc mấy giờ? | dias, minutos, lojas
 w O jogo termina às dez. | Trận đấu kết thúc lúc mười giờ. | começa à
-y A que horas a loja abre? | Cửa hàng mở cửa lúc mấy giờ? | (A que/Que) horas (a loja abre/abre a loja/vocês abrem)?; Quando (a loja abre/abre a loja)?; A loja abre (a que horas/que horas/quando)?; Qual (é/) (o horário/a hora) (da loja/de abertura da loja/de funcionamento da loja)? {loja}
+y A que horas a loja abre? | Cửa hàng mở cửa lúc mấy giờ? | (A que/Que) horas (a loja abre/abre a loja/vocês abrem)?; Quando (a loja abre/abre a loja)?; A loja abre (a que horas/que horas/quando)?; Qual (é/) o horário (da loja/de abertura da loja/de funcionamento da loja)?; Qual (é/) a hora de abertura da loja? {loja}
 """)
 lesson("ug-l3", "data janeiro fevereiro marco abril maio junho", """
 RC ug_curso | Khóa học bắt đầu khi nào? | ngày 3 tháng Ba | ngày 30 tháng Sáu; ngày 3 tháng Năm; ngày 13 tháng Ba

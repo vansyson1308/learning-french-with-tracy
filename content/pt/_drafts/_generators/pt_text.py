@@ -344,7 +344,7 @@ def _more(vi, t, ix):
             add(t[1:])
     # a place at the end or first: tem um banco nesta rua ⇄ nesta rua tem um banco; o hotel fica no centro ⇄ no centro fica o hotel
     k = next((j for j in range(max(1, n - 3), n) if low[j] in IN and (low[j] != "em" or low[j:] == ["em", "casa"])), None)
-    if k is not None and not question and low[0] not in IN | {"porque", "e", "mas", "acho", "não"} and k > 1 and low[k - 1] != "dor" and low[1:2] != ["de"]:
+    if k is not None and not question and low[0] not in IN | {"porque", "e", "mas", "acho", "não"} and k > 1 and low[k - 1] not in ("dor", "dores") and low[1:2] != ["de"]:
         verb = low[k - 1]
         if verb in ("fica", "ficam") and low[0] in DETERMINER:
             add(t[k:], [t[k - 1]], t[:k - 1])
@@ -359,7 +359,7 @@ def _more(vi, t, ix):
         add(t[:1], t[-1:], t[1:-1])
     if low[0] == "tem" and n > 1 and "você" not in v and low[1] not in ("você", "ele", "ela", "certeza"):
         add(["há"], t[1:])
-    if question and low[:1] == ["onde"] and n > 2 and low[1] in ("fica", "é", "está"):
+    if question and low[:1] == ["onde"] and n > 2 and low[1] in ("fica", "é", "está") and low[2] != "que":
         add(t[2:], t[1:2], t[:1])
     if ordered:
         if low[-2:] == ["por", "favor"] and n > 3 and low[0] in ("um", "uma", "o", "a", "dois", "duas", "água"):
@@ -622,7 +622,7 @@ def _step(vi, t, ix):
     if low[:2] == ["por", "favor"] and n > 2:
         add(t[2:], t[:2])
     # questions
-    if question and low[0] in ("onde", "quando") and n > 2:
+    if question and low[0] in ("onde", "quando") and n > 2 and low[1:3] != ["é", "que"]:
         if low[:2] == ["onde", "fica"]:
             for alt in ("é", "está"):
                 add(t[:1], [alt], t[2:])

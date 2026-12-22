@@ -210,7 +210,7 @@ def scenario(slug, family, objs, title, goal, steps, end, miss, voice="B", reser
         first, again = say(str(i), line), say(f"{i}_s", simple)
         seen, accepted = set(), []
         for v in variants:
-            for x in [v] + pt_text.variants(prompt[0], v, IX, 40)[:3]:
+            for x in [v] + [y for y in pt_text.variants(prompt[0], v, IX, 40) if "tu" not in pt_text.fold(y).split()][:3]:  # one form of address in a conversation
                 x = re.sub(r"[.!?]+$", "", x.strip())
                 if pt_text.fold(x) not in seen:
                     seen.add(pt_text.fold(x))

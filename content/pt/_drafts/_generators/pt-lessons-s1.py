@@ -100,7 +100,7 @@ w Um sanduíche de queijo, por favor. | Cho tôi một bánh mì kẹp phô mai 
 y Um sorvete de manga, por favor. | Cho tôi một cốc kem xoài. | Sorvete de manga, por favor; Eu quero sorvete de manga; Um copo de sorvete de manga, por favor; Uma taça de sorvete de manga, por favor; Um copinho de sorvete de manga, por favor
 x @sobremesa | Tôi muốn ăn trái cây trước.; Tráng miệng tôi muốn kem.; Tôi không ăn tráng miệng.
 w Ela come fruta no lanche. | Cô ấy ăn trái cây vào bữa phụ. | bebe na
-v @bolo | trứng cam | (Cái/) bánh sô cô la (là/) của tôi
+v @bolo | trứng cam | (Cái/) bánh sô cô la là của tôi
 f A [comida] do hotel é boa. | Đồ ăn của khách sạn ngon. | banana, manga, água
 n laranja-noun: banana manga fruta
 y Eu como uma banana. | Tôi đang ăn một quả chuối.

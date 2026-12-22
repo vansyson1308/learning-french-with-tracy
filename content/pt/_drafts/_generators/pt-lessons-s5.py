@@ -134,7 +134,7 @@ f O livro está em [cima] da mesa. | Quyển sách ở trên bàn. | dentro, fre
 f O gato está [embaixo] da cama. | Con mèo ở dưới giường. | em cima, atrás, longe
 f O jardim fica [atrás] da casa. | Khu vườn ở phía sau nhà. | em frente, dentro, ao lado
 w Minha casa fica longe daqui. | Nhà tôi xa đây. | perto meu
-y A escola fica perto. | Trường học ở gần. | A escola (fica/é/está) (perto/aqui perto/perto daqui/bem perto/por perto/próximo/próxima/próxima daqui/pertinho/pertinho daqui)
+y A escola fica perto. | Trường học ở gần. | A escola (fica/é/está) (perto/aqui perto/perto daqui/bem perto/por perto/próxima/próxima daqui/pertinho/pertinho daqui); A escola fica próximo
 y A padaria fica ao lado do cinema. | Tiệm bánh ở cạnh rạp chiếu phim. | A padaria (fica/é/está) (ao lado do/do lado do/junto ao/junto do) cinema
 """)
 lesson("ur-l3", "aceitar garcom vendedor fabrica jornal corpo rosto cabelo olho", """
@@ -142,7 +142,7 @@ WR r_clinic
 f A loja [aceita] cartão. | Cửa hàng nhận thẻ. | aceito, assina, paga
 f Ela tem [olhos] castanhos. | Cô ấy có đôi mắt nâu. | cabelo, rosto, olho
 w Meu avô lê o jornal. | Ông tôi đọc báo. | leio uma
-y Estou com dor no corpo. | Tôi bị đau nhức người. | (Eu/) (estou com/tenho/sinto/estou sentindo) (dor/dores) no corpo (todo/); (Eu/) estou com (o/meu/) corpo (doendo/dolorido); (Eu/) tenho o corpo dolorido; (O/) meu corpo (todo/inteiro/) (dói/está doendo/está dolorido/tá doendo); (Dói/Está doendo) (o/) meu corpo (todo/); (Dói-me/Me dói) o corpo (todo/); Estou todo dolorido; Estou toda dolorida
+y Estou com dor no corpo. | Tôi bị đau nhức người. | (Eu/) (estou com/tenho/sinto/estou sentindo) (dor/dores) no corpo (todo/); (Eu/) estou com (o/meu/o meu) corpo (doendo/dolorido); (Eu/) tenho o corpo dolorido; (O/) meu corpo (todo/inteiro/) (dói/está doendo/está dolorido/tá doendo); (Dói/Está doendo) (o/) meu corpo (todo/); (Dói-me/Me dói) o corpo (todo/); Estou todo dolorido; Estou toda dolorida
 y Seu cabelo está bonito. | Tóc bạn đẹp. | O seu cabelo é bonito.; (Você tem/Tu tens/Tens/Tu tem/Tem) (um/o/) cabelo (bonito/lindo); Você tem cabelos (bonitos/lindos); (Os/) (seus/teus) cabelos (são/estão) (bonitos/lindos); Que cabelo (bonito/lindo)!
 s Bạn gọi người phục vụ trong nhà hàng. | Garçom, por favor! | Vendedor, por favor!; Cliente, por favor!; Jornal, por favor!
 """)

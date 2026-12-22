@@ -48,7 +48,7 @@ Accents that differ (*econômico / económico*, *o bebê / o bebé*, *o quilôme
 | possessive | *meu pai* or *o meu pai* | *o meu pai* |
 | "tôi có / có cái gì" | *tem um banco aqui* (spoken), *há* | *há um banco aqui* |
 
-*Tu* also lives in parts of Brazil (the south, the northeast, Rio), often with the verb form of *você*: *tu fala, tu vai*. *Tu falas* is the written standard and Portugal's form. *Você* is the only model of the course. The concept card `pt:concept:persons` says this once; the paradigm tables carry the *tu* form (`pre:2s`) for recognition and no *vós*. Neither *tu falas* nor *tu fala* is ever wrong in a free answer.
+*Tu* also lives in parts of Brazil (the south, the northeast, Rio), often with the verb form of *você*: *tu fala, tu vai*. *Tu falas* is the written standard and Portugal's form. *Você* is the only model of the course. The concept card `pt:concept:persons` says this once; the paradigm tables carry the *tu* form (`pre:2s`) for recognition and no *vós*. Neither *tu falas* nor *tu fala* is ever wrong in a free answer: the rules in `pt_text.py` add both to every typed item with *você*, and in a compliment the pronoun may fall away (*Falas bem*).
 
 ### Two usages inside Brazil
 
