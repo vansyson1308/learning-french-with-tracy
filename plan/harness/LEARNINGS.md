@@ -2,6 +2,7 @@
 
 One line each, newest first, at most 120 lines. The `dream` skill merges duplicates and removes what a hook, a test or a script now enforces.
 
+- 2026-12-22 · CI pins Bun 1.3.11; its zlib packs a repeated line twice as well as 1.4.5, and a test that was green here failed there (#74). `gates.sh full` runs the unit tests on that version when `LFT_BUN` names it, and says so when it does not. Test data for size limits must not be one repeated line.
 - 2026-12-22 · Tests: Bun differs between this machine and CI (1.4.5 here, 1.3.11 there). A test that fails only on CI: fetch the CI version with `npm pack @oven/bun-linux-x64@<version>` and run it with that.
 - 2026-12-22 · Trials: the two ways must be asked under the same conditions. One way was asked later and after more reviews, and "won" by 2–3 points with no real difference. Compare delay and number of reviews of both groups before reading a result.
 - 2026-12-22 · Screens: new information above a main button can push it off the first screen; the emulator walk found it. Put the action first, the chart below.
@@ -30,3 +31,7 @@ One line each, newest first, at most 120 lines. The `dream` skill merges duplica
 - 2026-11-05 · Review agents append findings per unit. A pass kept only in memory was lost once.
 - 2026-11-03 · Scale: the engine holds at 12,000 words and 300 units after nine fixes (`plan/10-LADDER-A1-C2.md` §8). Watch for O(n²) and `localeCompare` on Han, kana and Hangul.
 - 2026-10-28 · Bot commits get no checks by themselves: `bot-commit.sh` dispatches them; push a commit of your own after a bot commit on a feature branch.
+- 2026-12-22: a test that normalises before it compares cannot see what the normalising destroys (gustó = gusto). The check must decide with the function the app calls, not with a faster copy of a part of it.
+- 2026-12-22: gates.sh has no LanguageTool step, so a new accepted answer can turn only CI red. After a change to es, de, it, pt or fr text: unzip the pinned LanguageTool in the scratchpad, start its server on 8081 and run `bun scripts/languagetool.ts --course <id> --server http://localhost:8081`.
+- 2026-12-22: read the bot review threads before `merge`: five of seven P2 findings on PRs #69–#74 were real and had gone unanswered.
+- 2026-12-22: probe every graded turn with "yes" plus a refusal, a bare yes and a bare no, in every language. 26 checkpoint turns took "はい、食べません" for an acceptance, and no reviewer of a single language had tried it.

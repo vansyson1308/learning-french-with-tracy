@@ -223,6 +223,8 @@ walk_vi() {
   flow "screens (vi)" screens-vi.yaml
   flow "today: daily words" today.yaml
   flow "read & listen: story, questions, word check" stories.yaml
+  # P5g: the suite has this flow once a course offers the ear lab.
+  if [ -f "$OUT/flows/ear.yaml" ]; then flow "ear lab: short check of one contrast" ear.yaml; fi
   flow "checkpoint es section 1" checkpoint.yaml
   # Recogniser unavailable: disable every RecognitionService for this flow only.
   RECOGNISERS=$(adb_t shell cmd package query-services -a android.speech.RecognitionService | tr -d '\r' | awk -F= '/^ +packageName=/ {print $2}' | sort -u)
@@ -274,6 +276,14 @@ opus_playback() {
   since "$from" > "$OUT/logs/logcat-opus.txt"
   line=$(grep -o 'LFT_DIAG_OPUS .*' "$OUT/logs/logcat-opus.txt" | tail -1 | tr '|' '/' | cut -c1-300)
   record "opus playback events (app log)" INFO "${line:-no LFT_DIAG_OPUS line in logcat}"
+}
+
+# On the progress the RC3 backup brought (French, placed at unit 6): last, so that it changes nothing before a comparison.
+# A normal run takes about a minute; with its retry a hang costs at most eight.
+shadowing() {
+  adb shell pm grant "$PKG" android.permission.RECORD_AUDIO >/dev/null 2>&1
+  FLOW_TIMEOUT=240 flow "shadowing: one sentence said after the model" shadowing.yaml
+  crash_scan shadowing
 }
 
 backup_round_trip() {
@@ -363,6 +373,7 @@ upgrade_from_rc3() {
     record "upgrade keeps learner data" FAIL "$(tail -3 "$OUT/logs/upgrade-compare.log" | tr '\n' ' ' | cut -c1-200)"
   fi
   crash_scan upgrade
+  shadowing
 }
 
 # ------------------------------------------------------------ the run ---

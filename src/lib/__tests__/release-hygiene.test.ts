@@ -1,6 +1,6 @@
 /**
  * P3g E: release hygiene that a reviewer would otherwise check by hand.
- *  - the app has no network code path (non-negotiable 1; allow-list empty);
+ *  - the app has no network code path (non-negotiable 1) but the opt-in AI help's, which no build of this repository holds;
  *  - every bundled audio file is referenced, every reference has its file;
  *  - CI-only tools (LanguageTool, ASR audits) never reach the app.
  */
@@ -27,7 +27,9 @@ describe("release hygiene (P3g E)", () => {
   test("no network code path in the app (fetch / XMLHttpRequest / WebSocket / EventSource)", () => {
     // Any future opt-in network feature needs consent + policy changes (CLAUDE.md non-negotiable 1)
     // and an explicit entry here.
-    const ALLOW: string[] = [];
+    // P5f: the optional AI help. Consent screen src/app/tutor.tsx, policy privacyPolicy(…, true), and Metro leaves the
+    // file out of every build without EXPO_PUBLIC_TUTOR=1 (scripts/__tests__/tutor-gate.test.ts).
+    const ALLOW: string[] = ["src/lib/tutor/transport.ts"];
     const re = /\bfetch\s*\(|XMLHttpRequest|new\s+WebSocket|EventSource|from\s+["']axios["']/;
     const offenders = APP_SOURCES.filter((f) => re.test(readFileSync(f, "utf8"))).map((f) => path.relative(ROOT, f).replace(/\\/g, "/"));
     expect(offenders.filter((f) => !ALLOW.includes(f))).toEqual([]);

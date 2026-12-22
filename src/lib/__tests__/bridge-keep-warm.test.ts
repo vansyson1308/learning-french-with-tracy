@@ -66,7 +66,8 @@ describe("keep warm", () => {
 
   test("one other course per language, only started ones", () => {
     const started = { completedLessons: { a: true } };
-    expect(otherStartedCourses("ko-vi", { "ko-vi": started, "ko-en": started, "zh-vi": started, "zh-en": started, "ja-vi": { completedLessons: {} } })).toEqual(["zh-vi"]);
+    expect(otherStartedCourses("ko-vi", { "ko-vi": started, "ko-en": started, "zh-vi": started, "zh-en": started, "ja-vi": { completedLessons: {}, xp: 0 } })).toEqual(["zh-vi"]);
+    expect(otherStartedCourses("ko-vi", { "ko-vi": started, "ja-vi": { completedLessons: {}, xp: 12 } })).toEqual(["ja-vi"]);
   });
 });
 

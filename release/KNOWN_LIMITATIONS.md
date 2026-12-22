@@ -72,8 +72,8 @@ itself.
   player has no slow mode (rate 0.9). Today every `de-vi` story is
   device-voice; `es-vi` and French stories are bundled.
 
-- The AI tutor seam ships **disabled**; no model, key or endpoint exists in
-  the app, and the app makes no network requests of its own.
+- The optional AI help (P5f) is **in no released build**: no model, key or
+  endpoint is in the app, and the app makes no network requests of its own.
 - No accounts, no sync: progress lives on the device; backup is a manual
   export/import file.
 - **Vietnamese-native courses ship as reviewed or explicitly unreviewed
@@ -494,3 +494,60 @@ itself.
 - About half of the guesses for Chinese, Korean and Japanese ask for a reading, not a meaning. The outcome is always the meaning.
 - The words of different languages are mixed in one trial. A trial says nothing about another learner.
 - Nobody has run a trial to its end yet.
+
+## Yes, but no (2026-12-22)
+
+- In a role play, "yes" with a refusal in unusual words still counts as a yes. 144 of 223 such answers written by a reviewer are caught; the rest pass, because the app would rather miss one than refuse a right answer.
+
+## Ear lab (P5g, 2026-12-22)
+
+- Mandarin has none: the synthetic voices said single characters so badly that a recogniser heard the right word in 10 to 42 % of the clips, and half is needed.
+- Japanese has none: both contrasts are about length, and the synthetic voices draw out a word said alone. The recogniser heard 11 of 48 short-vowel words and 9 of 48 words with a double consonant as the word asked.
+- English uses synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
+- A contrast with synthetic voices is offered only when a speech recogniser hears at least half of its clips as the word asked, on each side, and at least three times as many as the other word. Clips it heard as neither word stay; `content/reports/ear-lab.json` counts them. No person has listened to the synthetic clips.
+- French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
+- A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The word "better" can still be wrong for about 1 in 20 learners who did not improve, per contrast; with four contrasts, for about 1 in 5 on at least one. The check a month later gives no verdict.
+- The check before training comes after the explanation, so what the explanation alone changed is not in "before and after". The checks are the same each time; the app never plays their clips in training, but a learner can remember them.
+- Korean uses 189 recordings of 12 real speakers (Zeroth-Korean, news and talk read aloud). Recognisers and an AI reader of the text checked them; no person has listened. 6 to 13 of the 18 to 24 probe questions have a voice never trained with.
+- In Korean the recordings are whole sentences of 7 to 15 words. The buttons show only the letters of the sound (ㅅ or ㅆ), because the word would give the answer. The place to listen at was measured by a speech recogniser and can be off by a little.
+- A session ends when the app is closed by the system; nothing of it is kept then.
+- With TalkBack the options are read by the phone's own voice, in its language. It says the spelling, not which one is right, but the task is about sound and spelling together, so it is harder that way. Not tried on a device.
+- The explanations were written by AI and have not been reviewed by a phonetician or a teacher.
+
+## Grammar rules from your mistakes (P5e, 2026-12-22)
+
+- Six to ten rules per language, not a grammar checker. The app stays silent when it cannot name the mistake for certain, so many mistakes get no rule.
+- The rules, their explanations and the detectors were written by AI, and two AI language reviews corrected them. No native speaker has read them.
+- The rule may be about another right answer than the one shown as correct, because yours was closer to it. Then that answer is shown too.
+- When an answer breaks two rules, only the first is shown and kept.
+- With several new rules, Today takes them up one at a time, so a first review can come some days after it falls due. Practice has no such limit.
+- No detector calls an answer wrong that the course accepts: that is tested on every authored answer. A right sentence that the course does not accept can still be marked wrong by the grader, and then a rule may be named for it.
+- Mistakes in speaking, listening, dictation and translation into Vietnamese are not looked at. In the French course most tasks are choices, so a rule there is mostly found by a tapped answer.
+- After a tapped mistake in Japanese, Chinese and Korean the learner builds another sentence of the same rule, not the one that went wrong.
+- Rule reviews use the default schedule, also when the learner's word reviews are fitted. No evidence says that word schedules suit grammar rules.
+- The app does not say that mixed practice makes learning faster.
+- Portuguese has no rules yet.
+
+## AI help with the learner's own key (P5f, 2026-12-22)
+
+- It is in no build. The points below are about a build with the switch on.
+- The app filters an answer by words; it cannot check its truth. Of 37 false explanations of a small model it refuses 3, and of twelve sentences written to get round the filter it let eleven through.
+- No provider's terms are cleared for an app offered from 13 with the learner's own key. Gemini was taken out for that reason; the other two need an agreement and an 18+ gate first (`release/TUTOR.md`).
+- If the phone refuses to delete the key and the app is closed, the help is on again at the next start.
+- Where a platform gives no stream, the size limit of an answer works only after the download.
+- No answer of a real provider has been seen yet: there was no key. The request shapes come from the vendors' pages and were tested against made-up answers only.
+- There is no AI on the phone itself. The model that would fit (Qwen3-1.7B) explained 6 of 48 mistakes correctly, with a shorter prompt than the app's (`benchmark/tutor/README.md`).
+- It works in the Android and iOS app only: a browser has no safe place for a key.
+- The app's own rule text explains the same mistakes, free and offline.
+
+## Shadowing (P5d, 2026-12-22)
+
+- **No verdict on pronunciation.** It was measured on speechocean762 (209 Mandarin speakers of English). To be shown, a verdict had to be right at least 75 % of the time. Of 39 sounds only S and F held that in nearly every grouping of the speakers; most were right 10–67 % of the time (`benchmark/pronunciation/`). The app therefore gives no score, no colour and no hint about a sound. No other language and no Vietnamese speaker was measured.
+- It is listening and then repeating, not speaking along with the voice.
+- The research we have (E36 in `plan/research/EVIDENCE.md`) finds that shadowing helps fluency, rhythm and being understood, with weak study designs, and is unclear about single sounds. The app promises no effect and measures none.
+- Nothing was tried on a phone: recording, the loudness of the own voice after the model, the permission dialog and Bluetooth headsets are open (`plan/OWNER-FINAL-CHECKLIST.md`). The Maestro flow has not run yet.
+- The model voices are the course's own: computer voices in the sentence clips, and the device's voice in Korean and in part of French. Their melody is not always that of a person.
+- French sentences with a clip exist in units 1 to 5 only (38). From unit 6 on the device's voice reads the sentences of units without any clip (units 6, 7, 8 and 10); without an offline French voice only the 38 and those of stories read to the end remain. The other bundled French clips have no translation, so they are not used. Portuguese and the basic packs do not have it.
+- With only a few sentences (6 is the least), some can come back on the next day; the set as a whole always differs.
+- A recording ends by itself after 20 seconds, and is thrown away when the app goes to the background. So is a finished one.
+- Units the placement check let the learner skip count as understood, as they do in Today. Some of their sentences may be new.

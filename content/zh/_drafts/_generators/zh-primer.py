@@ -143,8 +143,8 @@ sections = [
         "id": "four-tones",
         "title": t("Bốn thanh và thanh nhẹ", "The four tones and the neutral tone"),
         "explanation": t(
-            "Người Việt có lợi thế vì đã quen phân biệt thanh. Nhưng thanh tiếng Trung không trùng với thanh tiếng Việt: mỗi thanh dưới đây chỉ ghi thanh tiếng Việt gần nhất để bạn dễ bắt đầu — đó là so sánh gần đúng, không phải cùng một thanh. Hãy chú ý giọng bắt đầu ở độ cao nào và kết thúc ở đâu; các con số (55, 35, 214, 51) ghi độ cao đó trên thang 1 (thấp) đến 5 (cao).",
-            "Vietnamese speakers already hear tones, but Chinese tones are not Vietnamese ones: each tone below names the nearest Vietnamese tone only as a starting point — an approximation, never the same tone. Track where your voice starts and ends; the numbers (55, 35, 214, 51) give that pitch on a scale from 1 (low) to 5 (high).",
+            "Tiếng Việt có thanh, nhưng thanh tiếng Trung không trùng với thanh tiếng Việt: mỗi thanh dưới đây chỉ ghi thanh tiếng Việt gần nhất để bạn dễ bắt đầu — đó là so sánh gần đúng, không phải cùng một thanh. Hãy chú ý giọng bắt đầu ở độ cao nào và kết thúc ở đâu; các con số (55, 35, 214, 51) ghi độ cao đó trên thang 1 (thấp) đến 5 (cao).",
+            "Vietnamese has tones, but Chinese tones are not Vietnamese ones: each tone below names the nearest Vietnamese tone only as a starting point — an approximation, never the same tone. Track where your voice starts and ends; the numbers (55, 35, 214, 51) give that pitch on a scale from 1 (low) to 5 (high).",
         ),
         "tones": [
             {"tone": n, "mark": mark, **({"contour": contour} if contour else {}), "description": desc, "example": ex, "audio": audio(ex["hanzi"])}

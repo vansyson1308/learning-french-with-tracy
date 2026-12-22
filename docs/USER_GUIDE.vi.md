@@ -130,17 +130,42 @@ Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn
 
 Luyện tập → **Ôn từ vựng**, **Ôn nghe** và **Ôn nói** mỗi mục mở một phiên ôn cho kỹ năng đó. Trong phiên ôn, bạn có thể chạm **Hoàn tác lượt ôn này** ngay sau khi trả lời nếu lỡ chạm nhầm. Các lượt ôn nói bị bỏ qua vẫn đến hạn.
 
+**Lỗi thường gặp của bạn.** Khi một câu trả lời sai phạm một trong các quy tắc ngữ pháp mà app nhận ra, app cho xem quy tắc đó. Nếu quy tắc nói về một câu đúng khác, gần với câu của bạn hơn đáp án đang hiện, app cho xem cả câu đó. Nếu lỗi do quen nói kiểu tiếng Việt, app đặt cách nói tiếng Việt cạnh cách nói của ngôn ngữ kia. Sau đó bạn tự làm lại câu ngay. Việc này không đổi kết quả của bạn. Khi bạn sai cùng một quy tắc ở hai câu khác nhau, quy tắc đó hiện ở Luyện tập → **Lỗi thường gặp của bạn**, và từ ngày hôm sau có thể ôn lần đầu. Mục Hôm nay đưa quy tắc mới vào từng cái một, nên khi có nhiều quy tắc, lượt ôn có thể đến muộn hơn vài ngày. Ở Luyện tập bạn đọc được từng quy tắc kèm ví dụ và bấm để luyện bất cứ lúc nào. Quy tắc mới được luyện riêng; khi có ba quy tắc đã ôn hai lần, chúng xen lẫn nhau. Như vậy khó hơn, vì bạn phải tự nhận ra câu nào cần quy tắc nào. App chỉ lưu bạn sai quy tắc nào và lúc nào, không lưu câu bạn viết.
+
 ## 14. Luyện nghe
 
 Bài nghe phát một đoạn ghi âm (**Phát âm thanh**, rồi **Phát lại**). Chạm **Chậm** để nghe lại chậm hơn. Khi luyện tập bạn có thể nghe lại bao nhiêu lần tùy ý; trong bài kiểm tra có chấm điểm, số lượt nghe bị giới hạn và được hiển thị. Trả lời câu hỏi hiểu, rồi **Kiểm tra**.
+
+**Phòng luyện tai.** Một số khoá có những âm rất dễ nghe lẫn. Khi app có đủ đoạn ghi âm cho các âm đó, mục Luyện tập có thẻ **Phòng luyện tai**; khoá chưa có thì không có thẻ này. Phần này cần nghe được tiếng, đeo tai nghe thì dễ nghe hơn. Với mỗi nhóm âm:
+
+1. **Kiểm tra ngắn** 12 câu: bạn nghe một từ hoặc một câu rồi chọn cách viết khớp với âm vừa nghe. Nếu là câu, một thanh ngang chỉ chỗ cần chú ý; chỉ khi luyện, và sau khi bạn trả lời, app mới hiện câu đó. App không báo đúng hay sai. Nếu bạn đúng từ 85 % trở lên thì không cần luyện, và app nói rõ như vậy.
+2. **Cách phân biệt các âm**: lưỡi và hơi ở đâu, so với những âm bạn đã biết.
+3. **Kiểm tra trước khi luyện**, dài hơn, rồi đến các **buổi luyện** khoảng 60 câu, nhiều nhất 10 phút, mỗi ngày một buổi. Lúc đầu bạn nghe từng giọng một; khi đã quen, app trộn các giọng. Chọn sai thì app phát lại đoạn vừa nghe, một đoạn có âm kia, rồi đoạn vừa nghe lần nữa. Buổi dưới 20 câu không được tính.
+4. Sau sáu buổi, bạn làm **lại đúng bài kiểm tra đó**, và thêm một lần nữa sau 30 ngày. App so sánh trước và sau, và nói thẳng khi chưa thấy tiến bộ hoặc khi chênh lệch có thể do may rủi. Lần cuối chỉ là thêm một con số để bạn tham khảo, không có nhận xét.
+
+Trong bài kiểm tra trước và sau khi luyện, câu nào cũng có giọng mới hoặc từ mới, tức là không dùng khi luyện. Không phải lúc nào cũng có cả hai: nhiều câu dùng từ bạn đã luyện, nhưng do một giọng mới đọc. Kết quả cho biết bao nhiêu câu có giọng mới và bao nhiêu câu có từ mới. Bài kiểm tra ngắn lúc đầu thì dùng các đoạn của phần luyện. Nhãn **Giọng máy** nghĩa là đoạn đó không phải người thật đọc. Nghe tốt hơn chưa chắc đã phát âm tốt hơn. Phần này không làm thay đổi lịch ôn, điểm hay trình độ ước tính của bạn. Nếu bài kiểm tra cho thấy bạn còn nghe lẫn, mục Hôm nay có thể nhắc bạn, nhiều nhất mỗi tuần một lần.
 
 ## 15. Luyện nói
 
 Bài nói có hai dạng: **nhắc lại theo mẫu** (bạn nghe một đoạn mẫu và nói lại) và **tự nói** (bạn nhận một tình huống và các dữ kiện, rồi tạo câu). Chạm **Ghi âm câu trả lời**, nói, chạm **Dừng ghi âm**. Ứng dụng hiển thị *Mình nghe được: …* với những gì bộ nhận dạng của thiết bị hiểu, và *Nghe đúng rồi — chạm Kiểm tra để tiếp tục!* hoặc *Chưa đúng lắm. Thử lại, hoặc kiểm tra những gì bạn có.* Bạn có thể **Phát lại bản ghi của tôi** trước khi quyết định. Bạn có hai lượt thử; sau đó đáp án mẫu được hiển thị.
 
+### Nói theo
+
+Luyện tập → **Nói theo** là chỗ nói lại câu theo mẫu, bao nhiêu lần tùy bạn. Phần này mở ra khi bạn học xong một hoặc hai chương, ở các khóa có lịch ôn; nếu bài kiểm tra điểm bắt đầu xếp bạn vào chương sau, phần này mở ngay hoặc sau khi học thêm chừng đó.
+
+1. Chạm **Nghe câu mẫu**. Dòng chữ ngắn phía trên câu gợi ý nên để ý điều gì: nhịp, chỗ ngắt hay giọng lên xuống của cả câu.
+2. Chạm nút micrô, nói câu đó, rồi chạm lần nữa để dừng. Ứng dụng phát câu mẫu rồi đến bản ghi của bạn. **Nghe lại cả hai** để so thêm lần nữa.
+3. Nói lại, hoặc sang **Câu tiếp theo**. Bạn tự quyết.
+
+Phần này không chấm điểm. Chúng tôi đã đo thử xem ứng dụng có chấm được từng âm không: nó sẽ sai quá thường xuyên, nên ứng dụng không chấm. Phần này không cho XP, không làm thay đổi lịch ôn hay ước tính trình độ của bạn.
+
+Mỗi lượt có nhiều nhất tám câu bạn đã gặp: từ các chương đã học xong hoặc được xếp qua, và các truyện đã đọc hết. Ngày mai là một bộ câu khác. Ở khóa tiếng Hàn, câu mẫu do giọng của thiết bị đọc. Ở tiếng Pháp, giọng của thiết bị đọc các câu từ chương 6 trở đi, nếu máy có giọng tiếng Pháp ngoại tuyến; nếu không, bạn chỉ gặp các câu có sẵn âm thanh.
+
+Ở đây không có nhận dạng giọng nói. Bản ghi chỉ ở trên thiết bị và bị xóa khi bạn nói lại, sang câu khác, đóng màn hình hoặc rời ứng dụng. Nếu bạn không cho dùng micrô, hoặc thiết bị không ghi âm được, bạn vẫn nghe câu mẫu và nói theo được, chỉ không nghe lại được giọng mình.
+
 ## 16. Quyền micrô
 
-Bài nói đầu tiên xin quyền **micrô** và **nhận dạng giọng nói**. Nếu bạn từ chối, bài tập hiển thị **Cho phép micrô**, hoặc **Mở Cài đặt** khi hệ thống không hỏi lại nữa; mọi bước nói đều có **Bỏ qua bước này**. *(chưa kiểm chứng bằng tiếng Việt)*
+Bài nói đầu tiên xin quyền **micrô** và **nhận dạng giọng nói**; phần Nói theo chỉ xin quyền micrô, khi bạn chạm nút micrô lần đầu. Nếu bạn từ chối, bài tập hiển thị **Cho phép micrô**, hoặc **Mở Cài đặt** khi hệ thống không hỏi lại nữa; mọi bước nói đều có **Bỏ qua bước này**. *(chưa kiểm chứng bằng tiếng Việt)*
 
 - iPhone: Cài đặt → Quyền riêng tư & Bảo mật → Micrô, và Cài đặt → Quyền riêng tư & Bảo mật → Nhận dạng giọng nói.
 - Android: Cài đặt → Ứng dụng → Learning French with Tracy → Quyền → Micrô.

@@ -46,6 +46,8 @@ export function evidencePlanFor(
   // no FSRS mutation, no wordStats, no review-log noise. Their outcomes are
   // recorded as assessment state by the completion policy instead.
   if (definition.kind === "checkpoint" || definition.kind === "placement") return null;
+  // P5e: written again with the answer just shown: no evidence about any card.
+  if (step.rule?.kind === "repair") return null;
   if (step.evidence) return step.evidence;
 
   const exercise = step.exercise;

@@ -40,6 +40,20 @@ export type StepEvidencePlan = {
   skill?: Skill;
 };
 
+/**
+ * P5e: this step is about a grammar rule. "repair" = written again right after the correction (no evidence, no
+ * progress, not part of the plan); "block" = sentences of one rule in a row; "mixed" = several rules together, so the
+ * screen does not name the rule before the answer.
+ */
+export type RuleStep = {
+  id: string;
+  /** The wrong sentence shown above the task. */
+  wrong: string;
+  kind: "repair" | "block" | "mixed";
+  /** The first mixed step of a session: one line says why mixing feels harder. */
+  first?: true;
+};
+
 export type ExerciseStep = {
   type: "exercise";
   /** Unique within the session; retry re-queues the same stepId. */
@@ -57,6 +71,7 @@ export type ExerciseStep = {
   glossary?: { surface: string; gloss: string }[];
   /** Exam message parts (QC 2026-10-29 §1.5): score the first answer in points with this rubric spec. */
   writingPoints?: MessagePointsSpec;
+  rule?: RuleStep;
 };
 
 export type TeachStep = {

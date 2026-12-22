@@ -358,7 +358,11 @@ function LoadedScenario({
             onFinal={onFinal}
             onOutcome={onOutcome}
             onSkip={speech.onSpeechSkip}
-            onBeforeRecord={() => player.pause()}
+            onBeforeRecord={() => {
+              player.pause();
+              // A line still waiting for the device voice must not start into the open microphone.
+              playedCountRef.current = partnerTurns.length;
+            }}
           />
         </View>
       ) : null}

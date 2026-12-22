@@ -6,7 +6,7 @@ writing and short spoken conversations, spaced review, and no account,
 no ads and no analytics.
 
 - **Free.** No purchases, subscriptions or advertising (see `release/MONETIZATION_POLICY_V1.md`).
-- **Private.** Progress lives on your device; backups are files you export yourself. The app makes no network requests of its own. Speaking exercises use your device's own speech recogniser, which may use the internet if your device has no on-device French model — the app tells you before the first attempt. Full policy: `release/PRIVACY_POLICY.md` (also inside the app under Profile → Privacy).
+- **Private.** Progress lives on your device; backups are files you export yourself. The app makes no network requests of its own. (The source also holds an optional AI help that uses your own key; it is switched off at build time and is in no released app: `release/TUTOR.md`.) Speaking exercises use your device's own speech recogniser, which may use the internet if your device has no on-device French model — the app tells you before the first attempt. Full policy: `release/PRIVACY_POLICY.md` (also inside the app under Profile → Privacy).
 - **Honest.** The A1 estimate is derived from the course's own checks. It is not an official or certified CEFR result.
 
 ## Lineage

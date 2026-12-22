@@ -48,6 +48,8 @@ import { validateEnglishFields } from "./english-fields";
 import { validateCjkPoolReadings } from "./cjk-readings/pool";
 import { compileFormsFiles } from "./forms";
 import { compileBridgeFiles, validateBridge } from "./bridge";
+import { compileEarFiles, validateEar } from "./ear-lab";
+import { compileGrammarFile, hasTaxonomy, loadTaxonomy, validateGrammar } from "./grammar";
 import { compileHanVietFiles, validateHanViet } from "./hanviet";
 import { compileScriptPrimerFiles, validateScriptPrimers } from "./script-primer";
 import { compileContextCoverageReport, computeContextCoverage, contextGateErrors, contextGatePath, type ContextGate } from "./context-coverage";
@@ -612,11 +614,26 @@ export function validateAllSources(): string[] {
   errors.push(...validateHanViet());
   // P5h: the bridge files: every Han word decided, links with notes, readings against Unihan.
   errors.push(...validateBridge());
+  // P5g: the ear lab: explanations, word pairs, and every committed clip against its contrast.
+  errors.push(...validateEar());
+  // P5e: grammar rules: no detector may read a right sentence of its language as a mistake.
+  errors.push(...validateGrammar(grammarCourses(packs).map(({ lang, courses }) => ({ lang, courseIds: courses.map((c) => c.courseId) }))));
   // P4b stage 4: every ja/zh/ko candidate-pool entry has a confirmed reading or a listed reason.
   errors.push(...validateCjkPoolReadings());
   // P4b stage 5: script primers (kana / tones / Hangul) against the plugins' own rules.
   errors.push(...validateScriptPrimers());
   return errors;
+}
+
+/** The full courses of every language that has a rule file (its primary course is named by the language alone). */
+function grammarCourses(packs: LoadedPack[]): { lang: string; courses: { courseId: string; prefix: string; nativeCode: string }[] }[] {
+  return discoverTargets(packs)
+    .filter((lang) => hasTaxonomy(lang) && !isEvidenceOnlyTarget(lang, packs))
+    .map((lang) => {
+      const nativeCode = artifactNativeCode(lang, packs);
+      const primary = { courseId: `${lang}-${nativeCode}`, prefix: lang, nativeCode };
+      return { lang, courses: [primary, ...secondaryNativeCourses(lang, packs).map((c) => ({ ...c, prefix: c.courseId }))] };
+    });
 }
 
 export type CompiledArtifacts = {
@@ -974,6 +991,13 @@ export function compileAllArtifacts(): CompiledArtifacts {
 
   // P5h: the bridge of each language (src/content/bridge/<lang>.json), read by its Vietnamese course's profile.
   files.push(...compileBridgeFiles());
+  // P5g: ear lab contrasts with enough clips (src/content/ear/<lang>-ear.json) and the report on all of them.
+  files.push(...compileEarFiles());
+  // P5e: the grammar rules of each full course, with the learner's language resolved.
+  for (const { lang, courses } of grammarCourses(loaded)) {
+    const file = loadTaxonomy(lang);
+    for (const c of courses) files.push(compileGrammarFile(file, c.prefix, c.nativeCode));
+  }
   // P5c: written forms per target language, read when the learner opens a text of their own.
   files.push(...compileFormsFiles(discoverTargets(loaded).filter((lang) => !isEvidenceOnlyTarget(lang, loaded) && !isTestOnlyTarget(lang, loaded))));
 

@@ -89,8 +89,12 @@ export const GENERATED_TARGETS = [
   "src/content/hanviet",
   // P5h: bridge links, word pairs of two courses and computed rules (scripts/lib/bridge.ts).
   "src/content/bridge",
+  // P5e: grammar rules with their mistake detectors (scripts/lib/grammar.ts).
+  "src/content/grammar",
   // P5c: written forms of the lexicon's words, for the learner's own texts (scripts/lib/forms.ts).
   "src/content/forms",
+  // P5g: the contrasts of the ear lab with enough clips, and their asset modules (scripts/lib/ear-lab.ts).
+  "src/content/ear",
   "content/hanviet/REVIEW.md",
   // P4b stage 5: script primers + their D-10 review sheets (scripts/lib/script-primer.ts).
   "src/content/primer",
@@ -860,6 +864,9 @@ export function validateRegistry(): ValidationResult {
     }
   }
   if (!covered("content/bridge/") || !covered("src/content/bridge/")) errors.push("provenance gap: the language bridge has no registered source");
+  const ears = readdirSync(safeResolve("content")).map((lang) => `content/${lang}/ear/contrasts.json`).filter((rel) => existsSync(safeResolve(rel)));
+  for (const rel of [...ears, "src/content/ear/"]) if (!covered(rel)) errors.push(`provenance gap: ${rel} has no registered source`);
+  if (!covered("src/content/grammar/")) errors.push("provenance gap: the grammar rules have no registered source");
   if (!covered("assets/audio/")) errors.push("provenance gap: assets/audio/ uncovered");
   errors.push(...scopeErrors(registry.sources, registry.policy));
   errors.push(...lineageErrors(registry.sources));
@@ -881,14 +888,18 @@ export function pendingApprovalErrors(registry: Pick<SourceRegistry, "sources" |
   return errors;
 }
 
-/** Every voice a manifest marks as selected: pack layer and each language's reception layer. */
+/** Every voice a manifest marks as selected: pack layer, each language's reception layer and ear lab. */
 function selectedVoices(): ManifestVoice[] {
   const voices = (readJson("content/audio/pack-audio-manifest.json") as { voices: ManifestVoice[] }).voices;
   const reception = readdirSync(safeResolve("content"))
     .map((lang) => `content/${lang}/reception/audio-source-manifest.json`)
     .filter((rel) => existsSync(safeResolve(rel)))
     .flatMap((rel) => (readJson(rel) as { voices: ManifestVoice[] }).voices);
-  return [...voices, ...reception].filter((v) => v.status === "selected");
+  const ear = readdirSync(safeResolve("content"))
+    .map((lang) => `content/${lang}/ear/voices.json`)
+    .filter((rel) => existsSync(safeResolve(rel)))
+    .flatMap((rel) => (readJson(rel) as { voices: ManifestVoice[] }).voices);
+  return [...voices, ...reception, ...ear].filter((v) => v.status === "selected");
 }
 
 export function loadRegistry(): SourceRegistry {

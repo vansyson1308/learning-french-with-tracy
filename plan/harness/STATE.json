@@ -3,15 +3,13 @@
   "goal": "v1.0 candidate: 9 courses from Vietnamese at A1, the P5 features and the four evidence-based breakthroughs of plan/11-BREAKTHROUGHS.md; then the A2 level (v1.1).",
   "updated": "2026-12-22",
   "current": {
-    "id": "P5e",
-    "branch": "phase-5/grammar-mistakes",
+    "id": "P5k",
+    "branch": "phase-5/fr-delf",
     "next": [
-      "P5c and P5j share one pull request from phase-5/self-trial (it also carries fix/german-story-links, a Korean answer-key fix and fix/kokoro-torch): wait for every check, merge, confirm main",
-      "P5e: phase-5/grammar-mistakes, review findings are being fixed (plan/reports/P5e-findings-*.jsonl), then PR",
-      "P5g: phase-5/ear-lab, refuter findings are being fixed; then audio.yml layer=ear for en, zh, ja one at a time (concurrency group audio: a third waiting run cancels the second); ko: extract run of human-speech-source.yml on main, then scripts/ear-import.ts",
-      "P3d-pt: phase-4/pt-vi, audit 1.7 % graded, 0.7 % language, 13 % of the fixes: fix, let a fresh reader read ALL fixes, audio, stories, exam track, promotion",
-      "P5k: phase-5/fr-delf in work. P5f: phase-5/tutor in work (on-device model rejected by its benchmark, bring-your-own-key behind a flag that is off)",
-      "P5d: phone scoring rejected unless plan/reports/P5d.md says otherwise; build shadowing. Then P6a and release/V1_ACCEPTANCE.md (branch phase-6/v1-acceptance, scripts/v1-acceptance.ts)"
+      "P5k: phase-5/fr-delf, voices are in; gates, PR, merge",
+      "phase-5/de-spoken-numbers: voice run 51099281017, then de.story.mit_dem_zug_nach_wien#22 again; gates, PR",
+      "P3d-pt: phase-4/pt-merge holds the merge with main and the English bridge; take in phase-4/pt-vi after voice run 51098032742; gates, LanguageTool, PR",
+      "P6a and v1.0: branch phase-6/v1-acceptance; last, after every other merge"
     ]
   },
   "queue": [
@@ -25,7 +23,7 @@
       "id": "P5g",
       "title": "Phòng luyện tai: many human voices, trained by contrast",
       "prompt": "plan/prompts/P5g-ear-lab.md",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "P5h",
@@ -67,7 +65,7 @@
       "id": "P5e",
       "title": "Mistake-driven grammar",
       "prompt": "plan/prompts/P5e-mistake-driven-grammar.md",
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "P5j",
@@ -90,7 +88,7 @@
       "id": "P5f",
       "title": "Constrained LLM, opt-in",
       "prompt": "plan/prompts/P5f-constrained-llm.md",
-      "status": "in_progress",
+      "status": "done",
       "after": [
         "P5e"
       ]
@@ -99,7 +97,7 @@
       "id": "P5d",
       "title": "Pronunciation coach",
       "prompt": "plan/prompts/P5d-pronunciation-coach.md",
-      "status": "todo",
+      "status": "done",
       "after": [
         "P5g"
       ]

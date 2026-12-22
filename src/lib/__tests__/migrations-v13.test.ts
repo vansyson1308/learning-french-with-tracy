@@ -23,7 +23,7 @@ const met: Encounter[] = [
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v12 → v13: words met in stories", () => {
-  test("PERSIST_VERSION is 15", () => expect(PERSIST_VERSION).toBe(15));
+  test("PERSIST_VERSION is 17", () => expect(PERSIST_VERSION).toBe(17));
 
   test("an existing learner starts with none, and with questions on; nothing else changes", () => {
     const { encounters, storyRecall, ...rest } = migrateProgress(v12(), 12, NOW, 13);

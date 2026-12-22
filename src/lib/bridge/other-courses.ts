@@ -19,13 +19,16 @@ const EMPTY: Loaded = { forCourse: null, cards: {}, glossCourses: {}, held: new 
 
 export const useOtherCourses = create<Loaded>()(() => EMPTY);
 
-type Started = Readonly<Record<string, { completedLessons?: Record<string, unknown> } | undefined>>;
+type Started = Readonly<Record<string, { completedLessons?: Record<string, unknown>; xp?: number } | undefined>>;
+
+/** A course learned only through Today finishes no lesson of the path, but it has points. */
+const started = (course: Started[string]) => Object.keys(course?.completedLessons ?? {}).length > 0 || (course?.xp ?? 0) > 0;
 
 /** The learner's other started courses, one per language (cards are shared per language, D-4). */
 export function otherStartedCourses(activeCourseId: string, courses: Started): string[] {
   const seen = new Set([targetCodeOfCourse(activeCourseId)]);
   return Object.keys(courses)
-    .filter((id) => hasCapability(id, "fsrs") && Object.keys(courses[id]?.completedLessons ?? {}).length > 0)
+    .filter((id) => hasCapability(id, "fsrs") && started(courses[id]))
     .filter((id) => {
       const target = targetCodeOfCourse(id);
       return seen.has(target) ? false : (seen.add(target), true);

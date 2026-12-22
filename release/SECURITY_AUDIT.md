@@ -40,9 +40,9 @@ license for the lexicon (CC BY-SA 4.0) is separate and documented in
 - `expo-speech-recognition` wraps the OS speech APIs; it contains no
   network client. `expo-audio`'s only `fetch` is in its **web** build
   (loading audio sources by URL); the app plays bundled assets.
-- The optional tutor is `DisabledTutorProvider`; there is no provider that
-  could make a request, and an import-graph test proves grading code cannot
-  import the tutor module.
+- The optional AI help (P5f) is left out of every build at build time and
+  refuses to send without the flag; an import-graph test proves grading code
+  cannot import it. Threat model: `TUTOR.md`.
 
 ## Supply-chain controls
 

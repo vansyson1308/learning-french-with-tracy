@@ -15,6 +15,7 @@ import { syllabusWords } from "@/lib/learning/daily-words";
 import { SessionScreen } from "@/components/session/session-screen";
 import { courseProfile, hasCapability, lessonRouteCapability } from "@/lib/course-profile";
 import { useCourseContent } from "@/lib/content";
+import { buildRuleSessionDefinition } from "@/lib/grammar/practice";
 import { dayString } from "@/lib/dates";
 import {
   buildConversationPracticeSessionDefinition,
@@ -35,16 +36,16 @@ import { useProgress } from "@/lib/store";
  * course that has no such content.
  */
 export default function LessonScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, rule } = useLocalSearchParams<{ id: string; rule?: string }>();
   const activeCourseId = useProgress((s) => s.activeCourseId);
   const needs = lessonRouteCapability(id ?? "");
   if (needs && !hasCapability(activeCourseId, needs)) return <Redirect href="/" />;
-  return <LessonScreenBody id={id ?? ""} activeCourseId={activeCourseId} />;
+  return <LessonScreenBody id={id ?? ""} rule={rule} activeCourseId={activeCourseId} />;
 }
 
-function LessonScreenBody({ id, activeCourseId }: { id: string; activeCourseId: string }) {
+function LessonScreenBody({ id, rule, activeCourseId }: { id: string; rule?: string; activeCourseId: string }) {
   const { pack, getLesson, allWords } = useCourseContent(activeCourseId);
-  const { languageName } = useT();
+  const { t, languageName } = useT();
 
   const definition = useMemo<SessionDefinition>(() => {
     // Session content is frozen at entry: read the store imperatively so
@@ -103,6 +104,10 @@ function LessonScreenBody({ id, activeCourseId }: { id: string; activeCourseId: 
         seedKey: dayString(new Date()),
       });
     }
+    // P5e: grammar rules the learner keeps breaking, all of them or the one picked on the screen.
+    if (id === "rules") {
+      return buildRuleSessionDefinition({ courseId: state.activeCourseId, cards: courseProgress.cards, notes: state.grammar, now: new Date().getTime(), only: rule });
+    }
     const ref = getLesson(id);
     if (!ref) {
       return {
@@ -128,11 +133,12 @@ function LessonScreenBody({ id, activeCourseId }: { id: string; activeCourseId: 
     // Store data is intentionally read via getState (not subscribed) — only
     // a new route or course switch starts a new session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, activeCourseId]);
+  }, [id, rule, activeCourseId]);
 
   return (
     <SessionScreen
       definition={definition}
+      emptyMessage={id === "rules" ? t("rules.nothing") : undefined}
       targetLanguage={languageName(courseProfile(activeCourseId).targetCode, pack.targetLanguage)}
     />
   );

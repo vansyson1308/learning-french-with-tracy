@@ -19,10 +19,10 @@ const trials: Trials = {
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v14 → v15: trials", () => {
-  test("PERSIST_VERSION is 15", () => expect(PERSIST_VERSION).toBe(15));
+  test("PERSIST_VERSION is 17", () => expect(PERSIST_VERSION).toBe(17));
 
   test("an existing learner starts with none; nothing else changes", () => {
-    const { trials: none, ...rest } = migrateProgress(v14(), 14, NOW);
+    const { trials: none, grammar: _g, ear: _ear, ...rest } = migrateProgress(v14(), 14, NOW); // grammar: v16, ear: v17
     expect(none).toEqual({});
     expect(JSON.stringify(rest)).toBe(JSON.stringify(v14()));
   });
