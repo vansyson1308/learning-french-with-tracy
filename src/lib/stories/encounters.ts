@@ -25,6 +25,15 @@ export type Encounter = PassiveEncounter | GlossTap | InTextAnswer;
 
 /** The store keeps the latest ones only: about 60 KB at most, some months of daily stories. */
 export const ENCOUNTERS_MAX = 500;
+/**
+ * P5c: the notes of a text the learner brought, whose words can be looked up by the hundred, have a cap of their own,
+ * so that they never push out what is known of the stories. Of the same word in the same text the latest look-up stays.
+ */
+export const OWN_ENCOUNTERS_MAX = 200;
+const OWN_TEXT_STORY = "own:";
+/** The `story` of an encounter in an own text. */
+export const encounterIdOf = (textId: string) => `${OWN_TEXT_STORY}${textId}`;
+const isOwn = (e: Encounter) => e.story.startsWith(OWN_TEXT_STORY);
 export const STORY_RECALL_DEFAULT = true;
 
 const whole = (n: unknown): n is number => typeof n === "number" && Number.isInteger(n) && n >= 0;
@@ -46,17 +55,26 @@ export function isEncounter(value: unknown): value is Encounter {
   }
 }
 
-export const isEncounters = (value: unknown): value is Encounter[] => Array.isArray(value) && value.length <= ENCOUNTERS_MAX && value.every(isEncounter);
+export const isEncounters = (value: unknown): value is Encounter[] => Array.isArray(value) && value.length <= ENCOUNTERS_MAX + OWN_ENCOUNTERS_MAX && value.every(isEncounter);
 
 /** The valid entries of a stored value, latest kept. */
 export function normalizeEncounters(value: unknown): Encounter[] {
-  return Array.isArray(value) ? value.filter(isEncounter).slice(-ENCOUNTERS_MAX) : [];
+  return Array.isArray(value) ? capped(value.filter(isEncounter)) : [];
 }
 
 export const normalizeStoryRecall = (value: unknown): boolean => (typeof value === "boolean" ? value : STORY_RECALL_DEFAULT);
 
 export function appendEncounters(log: readonly Encounter[], added: readonly Encounter[]): Encounter[] {
-  return [...log, ...added].slice(-ENCOUNTERS_MAX);
+  return capped([...log, ...added]);
+}
+
+/** The latest of each kind, in their order. */
+function capped(log: readonly Encounter[]): Encounter[] {
+  let stories = log.filter((e) => !isOwn(e)).length - ENCOUNTERS_MAX;
+  const same = (e: Encounter) => `${e.kind}|${e.courseId}|${e.story}|${"lexeme" in e ? e.lexeme : `${e.from}-${e.to}`}`;
+  const latest = new Map(log.flatMap((e, i) => (isOwn(e) ? [[same(e), i] as const] : [])));
+  const own = new Set([...latest.values()].sort((a, b) => a - b).slice(-OWN_ENCOUNTERS_MAX));
+  return log.filter((e, i) => (isOwn(e) ? own.has(i) : stories-- <= 0));
 }
 
 /** Sentence numbers → contiguous ranges, in order. */

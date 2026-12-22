@@ -7,6 +7,7 @@ import { addOwnText, deleteOwnText, deleteOwnWord, ownLibrary, readOwnText, relo
 import { newOwnWord } from "../own-text/own-words";
 import { __setLearnerStoreForTests, learnerStore, pendingLearnerBatch } from "../persistence/learner";
 import { useProgress } from "../store";
+import { ENCOUNTERS_MAX, isEncounters, normalizeEncounters, OWN_ENCOUNTERS_MAX } from "../stories/encounters";
 import { asyncStorageMock, memoryStorage } from "./helpers/mocks";
 
 const add = (sentences = ["Hola."], title = "Bài") => addOwnText({ lang: "es", title, source: "paste", sentences });
@@ -73,6 +74,25 @@ describe("texts", () => {
     expect(JSON.stringify(useProgress.getState())).not.toContain("Secreto");
     useProgress.getState().forgetEncounters(`own:${a.id}`);
     expect(useProgress.getState().encounters.map((e) => e.story)).toEqual(["es.story.x"]);
+  });
+});
+
+describe("notes of what was looked up", () => {
+  test("a text has its own share: hundreds of look-ups push out no story, and the same word counts once", () => {
+    const progress = () => useProgress.getState();
+    progress().recordEncounters([{ kind: "passive-read", at: 1, courseId: "es-vi", story: "es.story.x", from: 0, to: 9 }]);
+    const tap = (at: number, lexeme: string) => progress().recordEncounters([{ kind: "gloss-tap", at, courseId: "es-vi", story: "own:t1", sentence: at % 40, lexeme }]);
+    for (let i = 0; i < 700; i++) tap(10 + i, `es:w:${i % 3 === 0 ? "casa" : i}`);
+    const log = progress().encounters;
+    expect(log.some((e) => e.story === "es.story.x")).toBe(true);
+    expect(log.filter((e) => e.story === "own:t1")).toHaveLength(OWN_ENCOUNTERS_MAX);
+    const casa = log.filter((e) => "lexeme" in e && e.lexeme === "es:w:casa");
+    expect(casa.map((e) => e.at)).toEqual([709]);
+    expect(isEncounters(log)).toBe(true);
+    expect(normalizeEncounters(log)).toEqual(log);
+    // The stories keep their own cap beside a full text.
+    progress().recordEncounters(Array.from({ length: ENCOUNTERS_MAX + 3 }, (_, i) => ({ kind: "passive-listen" as const, at: 1000 + i, courseId: "es-vi", story: "es.story.y", from: 0, to: 0 })));
+    expect(progress().encounters).toHaveLength(ENCOUNTERS_MAX + OWN_ENCOUNTERS_MAX);
   });
 });
 

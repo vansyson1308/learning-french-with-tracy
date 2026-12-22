@@ -1,6 +1,6 @@
 /**
  * P5c: the learner's own texts and words as the learner store and a backup hold them. Everything read back goes
- * through `normalizeOwnData`: one broken entry is left out, it never costs somebody the rest or a backup.
+ * through `readOwnData`: one broken entry is set aside, it never costs somebody the rest, the cards or a backup.
  */
 import { validateFsrsCard } from "../learning/fsrs-adapter";
 
@@ -63,13 +63,30 @@ function wordOf(value: unknown): OwnWord[] {
 
 const byId = <T extends { id: string }>(items: T[]) => [...new Map(items.map((i) => [i.id, i])).values()];
 
+/** The valid entries, and the others as they are. */
+export function readOwnData(value: unknown): OwnData & { damaged: unknown[] } {
+  const v = (value ?? {}) as { texts?: unknown; words?: unknown };
+  const texts: unknown[] = Array.isArray(v.texts) ? v.texts : [];
+  const words: unknown[] = Array.isArray(v.words) ? v.words : [];
+  return {
+    texts: byId(texts.flatMap(textOf)),
+    words: byId(words.flatMap(wordOf)),
+    damaged: [...texts.filter((t) => textOf(t).length === 0), ...words.filter((w) => wordOf(w).length === 0)],
+  };
+}
+
 /** Undefined when nothing valid is there, so that data without own texts keeps its earlier shape. */
 export function normalizeOwnData(value: unknown): OwnData | undefined {
-  const v = value as { texts?: unknown; words?: unknown } | null | undefined;
-  if (!v || typeof v !== "object") return undefined;
-  const own: OwnData = {
-    texts: byId(Array.isArray(v.texts) ? v.texts.flatMap(textOf) : []),
-    words: byId(Array.isArray(v.words) ? v.words.flatMap(wordOf) : []),
-  };
+  const { texts, words } = readOwnData(value);
+  const own = { texts, words };
   return isEmptyOwn(own) ? undefined : own;
+}
+
+/** One stored JSON value, or undefined where it cannot be read. */
+export function parseStored(json: string): unknown {
+  try {
+    return JSON.parse(json);
+  } catch {
+    return undefined;
+  }
 }
