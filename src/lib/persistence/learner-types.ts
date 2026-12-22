@@ -14,6 +14,8 @@
 
 import type { ReviewLogEntry } from "../learning/review-log";
 import type { FsrsCardState } from "../learning/scheduler";
+import type { OwnWord } from "../own-text/own-words";
+import type { OwnData, OwnText, OwnTextHead } from "../own-text/stored";
 
 /**
  * Course ids are `<target>-<native>`; FSRS cards are shared per TARGET
@@ -51,6 +53,8 @@ export type LearnerData = {
   cards: LearnerCards;
   /** Every entry, oldest first (the store itself is append-only; undo deletes). */
   reviewLog: ReviewLogEntry[];
+  /** P5c: the learner's own texts and words; absent when there are none. */
+  own?: OwnData;
 };
 
 export function emptyLearnerData(): LearnerData {
@@ -152,6 +156,15 @@ export interface LearnerStore {
   exportAll(): Promise<LearnerData>;
   /** Replace everything atomically (import / rollback). */
   replaceAll(data: LearnerData): Promise<void>;
+  /** P5c: the learner's own texts, newest first, without their sentences. */
+  ownTexts(): Promise<OwnTextHead[]>;
+  ownText(id: string): Promise<OwnText | null>;
+  putOwnText(text: OwnText): Promise<void>;
+  setOwnTextPlace(id: string, readTo: number): Promise<void>;
+  deleteOwnText(id: string): Promise<void>;
+  ownWords(): Promise<OwnWord[]>;
+  putOwnWord(word: OwnWord): Promise<void>;
+  deleteOwnWord(id: string): Promise<void>;
   getMeta(key: string): Promise<string | null>;
   setMeta(key: string, value: string): Promise<void>;
 }
@@ -163,5 +176,5 @@ export const LEARNER_META = {
   blobImportedAt: "blobImportedAt",
 } as const;
 
-/** 2 (P2b): cards keyed by target language; 1 (P1d): cards keyed by course. */
-export const LEARNER_SCHEMA_VERSION = 2;
+/** 3 (P5c): own texts and words; 2 (P2b): cards keyed by target language; 1 (P1d): cards keyed by course. */
+export const LEARNER_SCHEMA_VERSION = 3;

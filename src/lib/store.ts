@@ -18,6 +18,8 @@ import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
 import { FSRS_W } from "./learning/fsrs-defaults";
 import { cardHistories, type FitResult } from "./learning/fsrs-fit";
 import { isMemoryFit, memoryFitOf, replan, runFit, type MemoryFit, type MemoryFits } from "./learning/memory-fit";
+import { reviewOwnWord } from "./own-text/library";
+import { isOwnWordId } from "./own-text/own-words";
 import { appendEncounters, STORY_RECALL_DEFAULT, type Encounter } from "./stories/encounters";
 import type { PrimerPassedRecord } from "./learning/primer-progress";
 import type { ReadingAidSettings } from "./learning/reading-aid";
@@ -207,6 +209,8 @@ type ProgressState = {
   markPrimerPassed: (courseId: string) => void;
   setKeepWarm: (on: boolean) => void;
   setStoryRecall: (on: boolean) => void;
+  /** P5c: remove the encounters of a text the learner deletes. */
+  forgetEncounters: (story: string) => void;
   /** P5i: add to the story encounters. Touches no card and no review log. */
   recordEncounters: (added: readonly Encounter[]) => void;
   /**
@@ -525,6 +529,8 @@ export const useProgress = create<ProgressState>()(
           );
           return false;
         }
+        // P5c: a word the learner added keeps its schedule apart from every course card.
+        if (isOwnWordId(ev.cardKey.itemId)) return reviewOwnWord(ev, memoryWeightsFor(get(), get().activeCourseId));
         set((state) => {
           const courseId = state.activeCourseId;
           const out = applyEvidence({
@@ -612,6 +618,7 @@ export const useProgress = create<ProgressState>()(
       recordEncounters: (added) => {
         if (added.length > 0) set((s) => ({ encounters: appendEncounters(s.encounters ?? [], added) }));
       },
+      forgetEncounters: (story) => set((s) => ({ encounters: (s.encounters ?? []).filter((e) => e.story !== story) })),
       fitMemory: async (courseId) => {
         const target = targetCodeOfCourse(courseId);
         const before = get().reviewLog;

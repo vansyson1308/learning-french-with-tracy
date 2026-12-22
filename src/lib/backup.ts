@@ -31,6 +31,7 @@ import {
   PERSIST_VERSION,
   type PersistedProgress,
 } from "./persistence/migrations";
+import { reloadOwnLibrary } from "./own-text/library";
 import { currentUiLanguage } from "./i18n";
 import { msg, type Message } from "./i18n/message";
 import { translate } from "./i18n/translate";
@@ -181,6 +182,7 @@ export async function commitImport(
     } catch {
       // the rollback file still holds the learner half
     }
+    await reloadOwnLibrary();
     if (previous.raw) {
       resetLearnerMemory();
       await AsyncStorage.setItem(PROGRESS_STORAGE_KEY, previous.raw);
@@ -202,6 +204,7 @@ export async function commitImport(
 
     const store = await learnerStore();
     await store.replaceAll(learner);
+    await reloadOwnLibrary();
     const newRaw = JSON.stringify({ state: stripLearnerData(state), version: PERSIST_VERSION });
     // Memory must not carry the OLD learner data into the bootstrap: the
     // bootstrap treats inline cards/log as a pre-v4 blob and would import
@@ -219,6 +222,7 @@ export async function commitImport(
     const stored = readBack ? (JSON.parse(readBack) as { state?: PersistedProgress; version?: number }) : null;
     const live = useProgress.getState();
     const counts = await store.counts();
+    const ownKept = (await store.ownTexts()).length === (learner.own?.texts.length ?? 0) && (await store.ownWords()).length === (learner.own?.words.length ?? 0);
     const expectedCards = Object.values(learner.cards).reduce((n, byKey) => n + Object.keys(byKey).length, 0);
     const verified =
       stored?.version === PERSIST_VERSION &&
@@ -228,6 +232,7 @@ export async function commitImport(
       live.activeCourseId === state.activeCourseId &&
       live.streak === state.streak &&
       Object.keys(live.courses).length === Object.keys(state.courses).length &&
+      ownKept &&
       counts.cards === expectedCards &&
       counts.reviewLog === learner.reviewLog.length;
     if (!verified) {
