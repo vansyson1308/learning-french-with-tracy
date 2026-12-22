@@ -88,8 +88,8 @@ obj("script.hangul", "written_reception", True, [], [("PRE_A1", "supports", "ove
     "Assessed by the Hangul primer checkpoint. Reading words and sentences belongs to the reading objectives.")
 obj("script.hanviet", "written_reception", False, ["script.hangul"], [("A1", "supports", "vocabulary-range")], "lex",
     ("Sino-Korean words and Hán-Việt", "Từ Hán-Hàn và âm Hán-Việt"),
-    ("I can see that many Korean words share a Sino-Vietnamese root with Vietnamese — 가족 \"gia tộc\", 안전 \"an toàn\", 기숙사 \"ký túc xá\" — and use it to remember their meaning.",
-     "Tôi có thể nhận ra nhiều từ tiếng Hàn có chung gốc Hán-Việt với tiếng Việt — 가족 gia tộc, 안전 an toàn, 기숙사 ký túc xá — và dùng nó để nhớ nghĩa."),
+    ("I can see that many Korean words share a Chinese root with Vietnamese words — 가족 \"gia tộc\", 안전 \"an toàn\", 기숙사 \"ký túc xá\" — and use the Sino-Vietnamese reading to remember their meaning.",
+     "Tôi có thể nhận ra nhiều từ tiếng Hàn có chung gốc Hán với từ tiếng Việt — 가족 gia tộc, 안전 an toàn, 기숙사 ký túc xá — và dùng âm Hán-Việt để nhớ nghĩa."),
     "Hangul only; hanja are shown as a reading aid, never taught to write. Native Korean words have no Hán-Việt reading.")
 obj("reading.familiar_words", "written_reception", True, ["script.hangul"], [("PRE_A1", "direct", "overall-reading-comprehension"), ("A1", "supports", "overall-reading-comprehension")], "read",
     ("Reading familiar words and phrases", "Đọc từ và cụm từ quen thuộc"),
@@ -108,9 +108,9 @@ obj("sentences.copula", "grammar", True, [], [("A1", "supports", "grammatical-ac
     ("I can say what or who something is with N이에요 / N예요, its negative 아니에요, and the formal 입니다 — 저는 베트남 사람이에요.",
      "Tôi có thể nói ai, cái gì là gì bằng N이에요 / N예요, phủ định 아니에요 và dạng trang trọng 입니다 — 저는 베트남 사람이에요."))
 obj("particles.core", "grammar", True, ["sentences.copula"], [("A1", "supports", "grammatical-accuracy")], "lex",
-    ("The core particles", "Các tiểu từ cơ bản"),
+    ("The core particles", "Các trợ từ cơ bản"),
     ("I can use the particles 은/는, 이/가, 을/를, 에, 에서, 도, 하고, (으)로 in learned patterns — 공장에서 일해요, 일곱 시에 가요 — where Vietnamese shows the role by word order.",
-     "Tôi có thể dùng các tiểu từ 은/는, 이/가, 을/를, 에, 에서, 도, 하고, (으)로 theo mẫu đã học — 공장에서 일해요, 일곱 시에 가요 — ở chỗ tiếng Việt chỉ dựa vào trật tự từ."),
+     "Tôi có thể dùng các trợ từ 은/는, 이/가, 을/를, 에, 에서, 도, 하고, (으)로 theo mẫu đã học — 공장에서 일해요, 일곱 시에 가요 — ở chỗ tiếng Việt chỉ dựa vào trật tự từ."),
     "은/는 and 이/가 are taught as set patterns at A1, not as a full contrast. Each particle's form after a consonant or a vowel is practised.")
 obj("verbs.haeyo_present", "grammar", True, ["particles.core"], [("A1", "supports", "grammatical-accuracy")], "lex",
     ("Verbs in the 해요 style", "Động từ ở thể 해요"),
@@ -146,7 +146,7 @@ obj("wants.goshipda", "grammar", False, ["verbs.haeyo_present"], [("A2", "suppor
      "Tôi có thể nói việc mình muốn làm bằng -고 싶어요 và điều mình thích bằng 좋아해요 hoặc 이/가 좋아요."),
     "Learned patterns with common verbs and nouns; kept at A2 supports.")
 obj("politeness.speech_levels", "grammar", True, ["verbs.haeyo_present"], [("A1", "supports", "sociolinguistic-appropriateness")], "lex",
-    ("Speech levels: 해요, 합니다, 반말", "Mức độ lời nói: 해요, 합니다, 반말"),
+    ("Speech levels: 해요, 합니다, 반말", "Ba kiểu nói: 해요, 합니다, 반말"),
     ("I can speak in the polite 해요 style, use the formal 합니다 style in set phrases and at work (알겠습니다, 수고하셨습니다), and recognize 반말 between friends.",
      "Tôi có thể nói kiểu lịch sự 해요, dùng kiểu trang trọng 합니다 trong câu cố định và ở chỗ làm (알겠습니다, 수고하셨습니다), và nhận ra 반말 giữa bạn bè."),
     "반말 is recognition only. Honorific verbs (계세요, 드세요) are taught in set phrases, not as a system.")

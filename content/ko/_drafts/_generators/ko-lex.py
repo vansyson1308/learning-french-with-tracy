@@ -41,6 +41,13 @@ NAMES = ["민수", "지영", "수진", "준호", "김", "이", "박", "흐엉", 
 UNMAPPED = {}
 # The 37 Hán-Việt pairs P4b authored in content/hanviet/ko.json; ko-lex.py keeps them and adds hanviet-ko.txt.
 P4B_WORDS = set("가족 경제 공부 교실 국가 대학 대학교 도서관 동물 문제 문화 병원 사진 생일 선생 세계 시간 시장 식당 신문 약국 여행 영화 운동 은행 음악 의사 일본 전화 주말 중국 지하철 친구 학교 학생 한국 회사".split())
+# False friends among them; the notes are for the reviewer (build side), like those of hanviet-ko.txt. What the learner
+# reads about false friends is the card ko:concept:hanviet-loanwords and the guidebooks.
+P4B_NOTES = {
+    "공부": "False friend: 공부 (工夫) is studying (việc học); Vietnamese công phu means painstaking, elaborate.",
+    "시장": "Partly a false friend: 시장 (市場) at A1 is a street market (chợ); Vietnamese thị trường is the market in the economic sense.",
+    "가족": "False friend: 가족 (家族) is a family (gia đình); Vietnamese gia tộc is a clan.",
+}
 UNIT_ORDER = ["1", "2", "3", "4", "5", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v"]
 # Where a lexeme no unit's word list teaches first unlocks in the daily words. Keys: topic, or topic:partOfSpeech.
 TOPIC_UNITS = {
@@ -360,6 +367,8 @@ def hanviet_merge(hv):
     path = f"{ROOT}/content/hanviet/ko.json"
     table = json.load(open(path, encoding="utf-8"))
     entries = {e["word"]: e for e in table["entries"] if e["word"] in P4B_WORDS}
+    for word, note in P4B_NOTES.items():
+        entries[word]["note"] = note
     for e in hv:
         entries[e["word"]] = {k: e[k] for k in ("word", "hanja", "reading", "kind", "note") if k in e}
     ordered = [entries[w] for w in sorted(entries)]
