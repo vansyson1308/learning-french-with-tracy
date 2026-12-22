@@ -5,6 +5,9 @@
  * wrapping row — a nested span has no native view, so it could be neither
  * a screen-reader element nor a test target.
  *
+ * P5c: a text of the learner's own is shown by the same row, without a
+ * translation (we have none) and with a mark on words not learned yet.
+ *
  * CJK courses: a word with a reading is laid out by RubyText (furigana over
  * it) inside its own pressable, and the sentence carries the romaji line
  * while the course shows it — the lessons' display. Without a reading
@@ -13,28 +16,34 @@
 
 import { Ionicons } from "@expo/vector-icons";
 import React, { useMemo } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, View, type StyleProp, type TextStyle } from "react-native";
 
 import { RubyText } from "@/components/reading/ruby-text";
 import { useT } from "@/lib/i18n";
 import { readingLine, type ScriptReading } from "@/lib/learning/script-reading";
 import { readingTokens, type CompiledStorySentence, type ReadingToken } from "@/lib/stories/content";
 import { makeThemedStyles, radius, useThemeColors } from "@/lib/theme";
+import type { PieceMark } from "@/lib/own-text/course-text";
 import type { StoryReadingAid } from "@/lib/use-reading-aid";
 
+export type ReaderSentence = Pick<CompiledStorySentence, "speaker" | "text" | "pieces"> & { translation?: string };
+
 export function SentenceRow(props: {
-  sentence: CompiledStorySentence;
+  sentence: ReaderSentence;
   index: number;
   active: boolean;
   showTranslation: boolean;
   newLexemes: ReadonlySet<string>;
+  /** P5c: how a word of an own text stands with the learner. */
+  marks?: ReadonlyMap<string, PieceMark>;
   selectedLexeme: string | null;
   /** P5i: the word the question after this sentence is about. */
   askedLexeme?: string;
   /** P5i: due words of this sentence that the learner has probably forgotten, with their meaning. */
   glosses?: readonly { surface: string; gloss: string }[];
   canPlay: boolean;
-  onToggleTranslation: () => void;
+  /** Absent when the sentence has no translation. */
+  onToggleTranslation?: () => void;
   onPlay: () => void;
   onWord: (lexemeId: string) => void;
   /** The course's reading layer (CJK); null or absent renders the plain row. */
@@ -49,19 +58,26 @@ export function SentenceRow(props: {
   const romaji = useMemo(() => reading?.romaji(sentence.pieces), [reading, sentence]);
   const hasRuby = scripts?.some((s) => s !== undefined) ?? false;
   const dialogue = sentence.speaker !== "N";
+  const wordStyle = (lexemeId: string | undefined) => {
+    const isNew = !!lexemeId && props.newLexemes.has(lexemeId) && styles.newWord;
+    const mark = lexemeId === undefined ? undefined : props.marks?.get(lexemeId);
+    return mark === undefined ? isNew : [mark === "unknown" ? styles.unknownWord : styles.learningWord, isNew];
+  };
   const isMarked = (lexemeId: string) => props.selectedLexeme === lexemeId || props.askedLexeme === lexemeId;
 
   return (
     <View style={[styles.row, props.active && styles.rowActive]} testID={`story-sentence-${index + 1}`}>
-      <Pressable
-        onPress={props.onToggleTranslation}
-        accessibilityRole="button"
-        accessibilityLabel={`${t("stories.translation")} ${index + 1}`}
-        testID={`story-translate-${index + 1}`}
-        style={styles.number}
-      >
-        <Text style={styles.numberText}>{index + 1}</Text>
-      </Pressable>
+      {props.onToggleTranslation ? (
+        <Pressable
+          onPress={props.onToggleTranslation}
+          accessibilityRole="button"
+          accessibilityLabel={`${t("stories.translation")} ${index + 1}`}
+          testID={`story-translate-${index + 1}`}
+          style={styles.number}
+        >
+          <Text style={styles.numberText}>{index + 1}</Text>
+        </Pressable>
+      ) : null}
       <View style={styles.body}>
         <View style={hasRuby ? [styles.words, styles.wordsRuby] : styles.words}>
           {dialogue ? <Text style={[styles.text, styles.dialogue]}>— </Text> : null}
@@ -72,7 +88,7 @@ export function SentenceRow(props: {
                 token={tok}
                 script={scripts[i]!}
                 dialogue={dialogue}
-                isNew={!!tok.lexemeId && props.newLexemes.has(tok.lexemeId)}
+                markStyle={wordStyle(tok.lexemeId)}
                 selected={!!tok.lexemeId && isMarked(tok.lexemeId)}
                 onWord={props.onWord}
               />
@@ -87,7 +103,7 @@ export function SentenceRow(props: {
               >
                 <Text
                   style={[
-                    props.newLexemes.has(tok.lexemeId) && styles.newWord,
+                    wordStyle(tok.lexemeId),
                     isMarked(tok.lexemeId) && styles.selectedWord,
                   ]}
                 >
@@ -142,14 +158,14 @@ function RubyToken(props: {
   token: ReadingToken;
   script: TokenScript;
   dialogue: boolean;
-  isNew: boolean;
+  markStyle: StyleProp<TextStyle>;
   selected: boolean;
   onWord: (lexemeId: string) => void;
 }) {
   const styles = useStyles();
   const { token, script, dialogue } = props;
   const plain = [styles.text, dialogue && styles.dialogue];
-  const wordStyle = [...plain, props.isNew && styles.newWord, props.selected && styles.selectedWord];
+  const wordStyle = [...plain, props.markStyle, props.selected && styles.selectedWord];
   const content = (
     <>
       {script.word ? (
@@ -203,6 +219,8 @@ const useStyles = makeThemedStyles((colors) => ({
   text: { fontSize: 19, lineHeight: 28, color: colors.text },
   dialogue: { fontStyle: "italic" as const },
   newWord: { color: colors.indigo, fontWeight: "800" as const, textDecorationLine: "underline" as const },
+  unknownWord: { textDecorationLine: "underline" as const, textDecorationColor: colors.indigo },
+  learningWord: { backgroundColor: colors.neutral100 },
   selectedWord: { backgroundColor: colors.selectedBg, color: colors.selectedText },
   translation: { fontSize: 15, lineHeight: 21, color: colors.textMuted },
   play: { paddingTop: 4 },

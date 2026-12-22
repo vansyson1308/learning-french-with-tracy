@@ -12,7 +12,7 @@ import { existsSync } from "fs";
 import { de as deRules, germanNumber } from "../../../src/lib/languages/de";
 import { readJson, safeResolve } from "../pipeline";
 
-import { germanPluralForms, germanVerbForms } from "./de-morph";
+import { germanPluralForms, germanPluralNote, germanVerbForms } from "./de-morph";
 import { germanCourseErrors, loadGermanGateData, scenarioRegisterErrors } from "./de-gates";
 import { genericPlugin } from "./generic";
 import type { ArticleRules, BuildLanguagePlugin, MorphVerb, ParadigmSpec } from "./types";
@@ -108,7 +108,7 @@ export const de: BuildLanguagePlugin = genericPlugin(
     // -nen last: "einen" is ein + -en, not Ei + -nen.
     writtenForms: ({ lemma, partOfSpeech, rows, rowsOf, plural }) => [
       ...(partOfSpeech === "verb" && rows.length < 4 ? germanVerbForms(lemma, rowsOf) : rows.map((r) => r.mot)),
-      ...(plural === undefined ? [] : germanPluralForms(lemma, plural)),
+      ...(partOfSpeech !== "noun" ? [] : [plural ?? germanPluralNote(lemma)].flatMap((note) => (note === undefined ? [] : germanPluralForms(lemma, note)))),
     ],
     storyEndings: [
       [/ern$/, ""],

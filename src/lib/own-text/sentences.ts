@@ -13,10 +13,13 @@ const ABBREVIATION =
 /** Lines of a plain text file → paragraphs: lines wrapped at a fixed width are joined again. */
 export function paragraphsOfText(text: string): string[] {
   const out: string[] = [];
-  let open = "";
+  // Pieces, not one growing string: only its last character is ever looked at, and a file can be one paragraph.
+  let open: string[] = [];
+  let end = "";
   const flush = () => {
-    if (open !== "") out.push(open);
-    open = "";
+    if (open.length > 0) out.push(open.join(""));
+    open = [];
+    end = "";
   };
   let lastWidth = 0;
   for (const raw of text.split(/\r\n?|[\n\f\u2028\u2029\u0085]/)) {
@@ -25,10 +28,12 @@ export function paragraphsOfText(text: string): string[] {
       flush();
       continue;
     }
-    const cjk = CJK.test(open.slice(-1));
-    const wrapped = open !== "" && lastWidth >= (cjk ? 20 : 50) && !/[.!?…。！？:："”»」』]$/.test(open);
+    const cjk = CJK.test(end);
+    const wrapped = open.length > 0 && lastWidth >= (cjk ? 20 : 50) && !/[.!?…。！？:："”»」』]/.test(end);
     if (!wrapped) flush();
-    open = open === "" ? line : cjk ? open + line : `${open} ${line}`;
+    if (open.length > 0 && !cjk) open.push(" ");
+    open.push(line);
+    end = line.slice(-1);
     lastWidth = line.length;
   }
   flush();

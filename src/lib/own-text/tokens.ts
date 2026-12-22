@@ -8,10 +8,11 @@
  * lexicon (the story segmenter), with Intl.Segmenter only for the stretches no entry covers.
  */
 import { keyDictionary, lookaheadMatch } from "../languages/cjk";
-import { isKoreanAuxiliary, koreanUnit } from "../languages/ko-reading";
+import { AFTER_NOUN, isKoreanAuxiliary, KOREAN_NOUN_OR_PREDICATE, koreanUnit } from "../languages/ko-reading";
 import type { LanguageRules } from "../languages/types";
 import type { LexemeMeta } from "../learning/lexicon-index";
 
+import { UNREADABLE } from "./decode";
 import type { LanguageForms } from "./forms";
 
 export type TextToken = {
@@ -21,6 +22,8 @@ export type TextToken = {
   kind: "word" | "own" | "outside" | "function" | "text";
   /** word, own: every entry this form can belong to. */
   ids?: readonly string[];
+  /** word: the place in the sentence speaks for another word that we do not have; the ids stay possible. */
+  unsure?: true;
   /** outside: the form as a dictionary would list it, as far as the spelling tells. */
   key?: string;
 };
@@ -38,12 +41,12 @@ export const tokenKey = (text: string) => text.normalize("NFC").toLowerCase().re
 const LETTER = /\p{L}/u;
 const HAN_ONLY = /^\p{Script=Han}+$/u;
 /** A run of letters with its inner apostrophes and hyphens: l'homme, don't, allez-vous. */
-const LATIN_UNIT = /\p{L}[\p{L}\p{M}]*(?:['’‑-][\p{L}\p{M}]+)*['’]?/gu;
-const HANGUL_UNIT = /[\p{L}\p{M}]+/gu;
+const LATIN_UNIT = /[\p{L}\ufffd][\p{L}\p{M}\ufffd]*(?:['’‑-][\p{L}\p{M}\ufffd]+)*['’]?/gu;
+const HANGUL_UNIT = /[\p{L}\p{M}\ufffd]+/gu;
 const INFLECTING = new Set(["noun", "adjective", "determiner", "pronoun", "numeral"]);
 /** Particles whose removal is safe on a word we do not know; 이 and 가 end too many nouns (고양이). */
 const SAFE_PARTICLE = /^([가-힣]{2,}?)(?:에서는|에게서|에서|에게|한테|으로|까지|부터|하고|은|는|을|를|에|의)$/;
-/** A shorter kana reading would match inside other words. */
+/** A shorter kana reading would match inside other words; it counts only for a whole stretch nothing else covers. */
 const MIN_KANA_READING = 3;
 
 type Index = {
@@ -53,6 +56,8 @@ type Index = {
   inflected: Map<string, string[]>;
   pos: Map<string, string>;
   functionWords: ReadonlySet<string>;
+  /** Kana readings shorter than MIN_KANA_READING. */
+  shortReadings: Map<string, string[]>;
   own: ReadonlyMap<string, string>;
 };
 
@@ -66,6 +71,7 @@ function push(map: Map<string, string[]>, key: string, id: string): void {
 function buildIndex(lexemes: readonly LexemeMeta[], forms: LanguageForms, script: Script, ownWords: readonly OwnWordForms[]): Index {
   const heads = new Map<string, string[]>();
   const inflected = new Map<string, string[]>();
+  const shortReadings = new Map<string, string[]>();
   const pos = new Map<string, string>();
   const unspaced = script === "japanese" || script === "han";
   const norm = (form: string) => (unspaced ? tokenKey(form).replace(/\s+/g, "") : tokenKey(form).replace(/\s+/g, " ").trim());
@@ -73,23 +79,27 @@ function buildIndex(lexemes: readonly LexemeMeta[], forms: LanguageForms, script
     pos.set(l.id, l.pos);
     for (const form of [l.lookupForm, l.lemma, l.traditional, ...(l.regionalVariants ?? []).map((v) => v.surface)]) if (form !== undefined) push(heads, norm(form), l.id);
     const kana = l.reading?.kana;
-    if (kana !== undefined && [...kana].length >= MIN_KANA_READING) push(inflected, norm(kana), l.id);
+    // One syllable alone says nothing.
+    if (kana !== undefined && [...kana].length > 1) push([...kana].length >= MIN_KANA_READING ? inflected : shortReadings, norm(kana), l.id);
     for (const form of forms.forms[l.id]?.split(" ") ?? []) push(inflected, form, l.id);
   }
   const own = new Map<string, string>();
   for (const w of ownWords) for (const key of w.keys) own.set(norm(key), w.id);
-  return { heads, inflected, pos, functionWords: new Set(forms.functionWords), own };
+  return { heads, inflected, pos, functionWords: new Set(forms.functionWords), shortReadings, own };
 }
 
-/** What one written form is: a dictionary form and an inflected form of another entry both count. */
+/**
+ * What one written form is: a dictionary form and an inflected form of another entry both count. A word the learner
+ * added comes after the course's own, so that it never hides one of them.
+ */
 function lookUp(key: string, index: Index): Omit<TextToken, "text"> | null {
-  const own = index.own.get(key);
-  if (own !== undefined) return { kind: "own", ids: [own] };
   const head = index.heads.get(key);
   // An article or clitic that is also an inflected form of some entry is still the article ("la", "des").
   if (head === undefined && index.functionWords.has(key)) return { kind: "function" };
   const ids = [...new Set([...(head ?? []), ...(index.inflected.get(key) ?? [])])];
-  return ids.length > 0 ? { kind: "word", ids } : null;
+  if (ids.length > 0) return { kind: "word", ids };
+  const own = index.own.get(key);
+  return own === undefined ? null : { kind: "own", ids: [own] };
 }
 
 const SPACE = /^\s+$/;
@@ -127,7 +137,8 @@ function spacedReader(index: Index, unitPattern: RegExp, resolve: (unit: string,
     let start = true;
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i]!;
-      if (!part.unit) {
+      // A word with an unreadable character is no word we could name.
+      if (!part.unit || part.text.includes(UNREADABLE)) {
         out.push({ text: part.text, kind: "text" });
         continue;
       }
@@ -148,18 +159,63 @@ function spacedReader(index: Index, unitPattern: RegExp, resolve: (unit: string,
   };
 }
 
+/**
+ * "un bus" is no form of boire: a verb form right after a word that stands before nouns is a noun we do not have.
+ * Where the verb is still possible ("il la mange") it stays, marked as unsure. The infinitive can be a noun itself.
+ */
+function besideDeterminer(tokens: TextToken[], index: Index, before: NonNullable<LanguageRules["beforeNoun"]>): TextToken[] {
+  let previous: TextToken | null = null;
+  let earlier: TextToken | null = null;
+  const onlyVerb = (t: TextToken | null) => t?.kind === "word" && t.ids!.every((id) => index.pos.get(id) === "verb");
+  return tokens.map((t) => {
+    if (t.kind === "text") {
+      if (!SPACE.test(t.text)) previous = earlier = null;
+      return t;
+    }
+    const word = previous === null ? "" : tokenKey(previous.text);
+    let out = t;
+    const key = tokenKey(t.text);
+    if (onlyVerb(t) && !index.heads.has(key)) {
+      // An object pronoun stands before its verb, never between two of them: "cierra la compra".
+      const clear = before.clear.includes(word) || (before.unclear.includes(word) && before.clear.length > 0 && onlyVerb(earlier));
+      const own = clear || before.unclear.includes(word) ? index.own.get(key) : undefined;
+      if (own !== undefined) out = { text: t.text, kind: "own", ids: [own] };
+      else if (clear) out = { text: t.text, kind: "outside", key };
+      // "l'a", "les ai": two letters are the auxiliary.
+      else if (before.unclear.includes(word) && key.length > 2) out = { ...t, unsure: true };
+    } else if (t.kind === "word" && t.ids!.length > 1 && before.clear.includes(word)) {
+      // "al río" is the river, not a form of reír.
+      const nominal = t.ids!.filter((id) => index.pos.get(id) !== "verb");
+      if (nominal.length > 0) out = { ...t, ids: nominal };
+    }
+    earlier = previous;
+    previous = out;
+    return out;
+  });
+}
+
 const isCapital = (text: string) => /^\p{Lu}/u.test(text);
 
 function latinResolver(index: Index, rules: LanguageRules, endings: readonly (readonly [RegExp, string])[]) {
-  const whole = (key: string): Omit<TextToken, "text"> | null => {
-    const direct = lookUp(key, index);
-    if (direct !== null) return direct;
+  const byEnding = (key: string, fits: (id: string, head: string) => boolean): Omit<TextToken, "text"> | null => {
+    // The longest word wins: "Reisen" is Reise + n, not Reis + en.
+    let best: { head: string; ids: string[] } | null = null;
     for (const [re, to] of endings) {
       if (!re.test(key)) continue;
-      const ids = (index.heads.get(key.replace(re, to)) ?? []).filter((id) => INFLECTING.has(index.pos.get(id) ?? ""));
-      if (ids.length > 0) return { kind: "word", ids };
+      const head = key.replace(re, to);
+      if (best !== null && head.length <= best.head.length) continue;
+      const ids = (index.heads.get(head) ?? []).filter((id) => INFLECTING.has(index.pos.get(id) ?? "") && fits(id, head));
+      if (ids.length > 0) best = { head, ids };
     }
-    return null;
+    return best === null ? null : { kind: "word", ids: best.ids };
+  };
+  const whole = (key: string): Omit<TextToken, "text"> | null => {
+    const direct = lookUp(key, index);
+    if (direct === null) return byEnding(key, () => true);
+    // A verb form can hide a noun or adjective that only adds an ending: "Reisen" (reisen, die Reise), "meine".
+    if (direct.kind !== "word" || direct.ids!.some((id) => index.pos.get(id) !== "verb")) return direct;
+    const more = byEnding(key, (id, head) => key.startsWith(head) || index.pos.get(id) !== "noun");
+    return more === null ? direct : { kind: "word", ids: [...new Set([...direct.ids!, ...more.ids!])] };
   };
   /** German writes nouns with a capital, so inside a sentence the case tells "Essen" from "essen". */
   const byCase = (found: Omit<TextToken, "text">, text: string, start: boolean): Omit<TextToken, "text"> => {
@@ -167,10 +223,15 @@ function latinResolver(index: Index, rules: LanguageRules, endings: readonly (re
     const fitting = found.ids.filter((id) => (index.pos.get(id) === "noun") === isCapital(text));
     return fitting.length > 0 ? { ...found, ids: fitting } : found;
   };
+  /** A verb form with a capital inside a sentence is a noun we do not have ("die Suche"), or opens a quotation. */
+  const nominal = (found: Omit<TextToken, "text">, text: string, start: boolean): Omit<TextToken, "text"> =>
+    rules.nounsCapitalised === true && !start && /^\p{Lu}(?!\p{Lu})/u.test(text) && found.kind === "word" && !index.heads.has(tokenKey(text)) && found.ids!.every((id) => index.pos.get(id) === "verb")
+      ? { ...found, unsure: true }
+      : found;
   const resolve = (text: string, start: boolean): TextToken[] => {
     const key = tokenKey(text);
     const found = whole(key);
-    if (found !== null) return [{ text, ...byCase(found, text, start) }];
+    if (found !== null) return [{ text, ...nominal(byCase(found, text, start), text, start) }];
     const base = rules.contractionBase?.(key);
     if (base !== undefined) return [{ text, ...(whole(base) ?? { kind: "outside" as const, key: base }) }];
     const quote = key.indexOf("'");
@@ -199,22 +260,30 @@ function latinResolver(index: Index, rules: LanguageRules, endings: readonly (re
 
 function koreanResolver(index: Index, stems: Record<string, string>) {
   const nouns = new Map<string, string[]>();
+  const pronouns = new Set<string>();
+  /** Particles have entries of their own, but written alone 하고 is a form of 하다. */
+  const particles = new Set<string>();
   for (const [form, ids] of index.heads) {
     const nominal = ids.filter((id) => !["verb", "adjective", "expression", "interjection", "other", "conjunction"].includes(index.pos.get(id) ?? ""));
+    // Counters (시, 층, 살) take particles too; the particles themselves are no nouns.
+    if (!AFTER_NOUN.test(form)) nominal.push(...ids.filter((id) => index.pos.get(id) === "other"));
+    else if (ids.every((id) => index.pos.get(id) === "other")) particles.add(form);
     if (nominal.length > 0 && !form.includes(" ")) nouns.set(form, nominal);
+    if (ids.some((id) => index.pos.get(id) === "pronoun")) pronouns.add(form);
   }
-  const words = { nouns, predicates: Object.entries(stems).filter(([id]) => index.pos.has(id)) };
+  const words = { nouns, pronouns, predicates: Object.entries(stems).filter(([id]) => index.pos.has(id)) };
   const cache = new Map<string, Omit<TextToken, "text">>();
   return (text: string): TextToken[] => {
     const key = tokenKey(text);
     let found = cache.get(key);
     if (found === undefined) {
       const direct = lookUp(key, index);
-      const ids = direct === null ? koreanUnit(key, words) : [];
+      const either = direct?.kind === "word" && KOREAN_NOUN_OR_PREDICATE.has(key);
+      const ids = direct === null || either || particles.has(key) ? koreanUnit(key, words) : [];
       const bare = SAFE_PARTICLE.exec(key)?.[1] ?? key;
       const own = index.own.get(bare);
-      if (direct !== null) found = direct;
-      else if (ids.length > 0) found = { kind: "word", ids };
+      if (direct !== null && (ids.length === 0 || direct.kind !== "word")) found = direct;
+      else if (ids.length > 0) found = { kind: "word", ids: either ? [...new Set([...direct.ids!, ...ids])] : ids };
       else if (own !== undefined) found = { kind: "own", ids: [own] };
       else if (isKoreanAuxiliary(key)) found = { kind: "function" };
       else found = { kind: "outside", key: bare };
@@ -226,8 +295,8 @@ function koreanResolver(index: Index, stems: Record<string, string>) {
 
 const CONTENT = new Set(["noun", "verb", "adjective"]);
 
-function unspacedReader(index: Index, segmenter: Segmenter | null): (sentence: string) => TextToken[] {
-  const dict = keyDictionary([...index.heads.keys(), ...index.inflected.keys(), ...index.functionWords, ...index.own.keys()]);
+function unspacedReader(index: Index, segmenter: Segmenter | null, unlisted: ReadonlySet<string>): (sentence: string) => TextToken[] {
+  const dict = keyDictionary([...index.heads.keys(), ...index.inflected.keys(), ...index.functionWords, ...index.own.keys(), ...unlisted]);
   const outside = (text: string): TextToken => ({ text, kind: "outside", key: tokenKey(text) });
   const words = (text: string): string[] => (segmenter === null ? [text] : [...segmenter.segment(text)].map((s) => s.segment));
 
@@ -235,7 +304,7 @@ function unspacedReader(index: Index, segmenter: Segmenter | null): (sentence: s
   const uncovered = (text: string): TextToken[] =>
     (text.match(/\p{Script=Han}+|\p{Script=Katakana}[\p{Script=Katakana}ー]*|\p{Script=Hiragana}[\p{Script=Hiragana}ー]*|[^\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}]+/gu) ?? [text])
       .flatMap((run) => (run.length > 2 ? words(run) : [run]))
-      .map((w) => (LETTER.test(w) ? outside(w) : { text: w, kind: "text" as const }));
+      .map((w) => (index.shortReadings.has(w) ? { text: w, kind: "word" as const, ids: index.shortReadings.get(w)! } : LETTER.test(w) ? outside(w) : { text: w, kind: "text" as const }));
 
   /**
    * 花生 is a peanut, not a flower and a birth: a word the device knows, of single Han characters that each are a
@@ -296,6 +365,9 @@ function unspacedReader(index: Index, segmenter: Segmenter | null): (sentence: s
         if (found !== null) {
           flush();
           out.push({ text, ...found });
+        } else if (unlisted.has(text)) {
+          flush();
+          out.push(outside(text));
         } else if (LETTER.test(text) || (open !== "" && text === "ー")) open += text;
         else {
           flush();
@@ -343,11 +415,13 @@ export function createTextReader(args: {
   let tokenize: (sentence: string) => TextToken[];
   if (script === "latin") {
     const endings = (forms.endings ?? []).map(([re, to]) => [new RegExp(re, "u"), to] as const);
-    tokenize = spacedReader(index, LATIN_UNIT, latinResolver(index, rules, endings));
+    const read = spacedReader(index, LATIN_UNIT, latinResolver(index, rules, endings));
+    const before = rules.beforeNoun;
+    tokenize = before === undefined ? read : (sentence) => besideDeterminer(read(sentence), index, before);
   } else if (script === "hangul") {
     tokenize = spacedReader(index, HANGUL_UNIT, koreanResolver(index, forms.stems ?? {}));
   } else {
-    tokenize = unspacedReader(index, args.segmenter ?? null);
+    tokenize = unspacedReader(index, args.segmenter ?? null, new Set(rules.unlistedWords));
   }
   return { tokenize: (sentence) => merged(tokenize(sentence)), nounsCapitalised: rules.nounsCapitalised === true };
 }

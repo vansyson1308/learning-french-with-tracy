@@ -240,7 +240,7 @@
 | P4e | ko-vi + TOPIK I | – | not started | | |
 | P4f | en-vi + bậc 2 track (QĐ 1481), not VSTEP | `phase-4/en-vi` | content and AI review done, audio and CI pending; see `plan/reports/P4f-en-vi.md` | | |
 | P5a | FSRS visible | – | not started | | |
-| P5c | own-text importer | – | not started | | |
+| P5c | own-text importer | `phase-5/importer` (on `phase-5/story-retrieval`) | built, not merged; no device used | 2026-12-22 | paste, txt, srt, vtt, epub (own reader, no new library); forms data per language in `src/content/forms/`; the story reader reused; own texts and words in the learner store and backups (persist v14, learner schema 3); `plan/reports/P5c.md` |
 | P5e | mistake-driven grammar | – | not started | | |
 | P5d | pronunciation coach (en + one more) | – | not started | | |
 | P5f | constrained LLM tutor (opt-in, off by default) | – | not started | | |

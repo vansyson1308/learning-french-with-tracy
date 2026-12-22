@@ -84,6 +84,7 @@ Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm 
 - ☐ Báo Claude kết quả (ĐẠT / LỖI + ảnh chụp). Lỗi P0/P1 → Claude sửa → candidate tiếp theo (cùng khoá).
 - ☐ **Nhắc học theo giờ người học tự đặt (P5a): có làm không?** Hiện app không gửi thông báo nào. Muốn có, app cần thêm thư viện `expo-notifications` và quyền thông báo của Android, nên phải sửa phần khai báo quyền trên cửa hàng. Đề xuất: chưa làm trong v1.0; nếu tester đóng thử nghiệm hỏi thì làm ở bản sau, tắt sẵn, mỗi ngày tối đa một lần, chỉ theo giờ người học đặt.
 - ☐ Xem lịch ôn trên điện thoại thật: Luyện tập (bảng 7 ngày), Hồ sơ → "Trí nhớ từ vựng", dòng "Vì sao hỏi lúc này" sau một câu trả lời; cỡ chữ lớn nhất không bị cắt (P5a).
+- ☐ **Bài đọc của bạn (P5c)** trên điện thoại thật: Luyện tập → Đọc & nghe → "Đọc bài của riêng bạn". Dán một bài báo; mở một tệp `.srt` và một sách `.epub` (từ Tệp và từ Drive); chạm vài từ; học 3 từ; tự ghi nghĩa một từ app không có (bàn phím không được che ô nhập); nghe bằng giọng của máy; xóa bài. Bài dài mở có bị giật không? (P5c)
 
 ## E. Thông tin cửa hàng (P6a)
 - ☐ Xác nhận email hỗ trợ (`release/support-contact.json` hiện là `duymank250997@gmail.com`, tạm thời) và tên nhà phát triển hiển thị trên cửa hàng.
