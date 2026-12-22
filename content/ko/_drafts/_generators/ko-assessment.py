@@ -17,7 +17,7 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ko_layers import DRAFTS, INDEX, PROBLEMS, check, check_vi, read_jsonl, report, write_jsonl  # noqa: E402
 from ko_paradigms import TABLES  # noqa: E402
-from ko_text import cloze_forms, fold, variants  # noqa: E402
+from ko_text import cloze_forms, dictation_spacings, fold, variants  # noqa: E402
 
 OBJECTIVES = {o["id"]: o for o in read_jsonl(f"{DRAFTS}/objectives/OUTPUT.jsonl")}
 
@@ -146,7 +146,7 @@ def dict_(clip):
     text = " ".join(s["text"] for s in CLIPS[cid]["segments"]) if cid in CLIPS else "?"
     if re.search(r"\d", text):
         PROBLEMS.append(f"dictation {clip}: a number has two spellings")
-    return {"type": "dictation", "clipId": cid, "answer": text, "alternatives": [text.replace(" ", "")] if " " in text else []}
+    return {"type": "dictation", "clipId": cid, "answer": text, "alternatives": dictation_spacings(text)}
 
 
 def speak(slug):
@@ -161,6 +161,10 @@ def speak(slug):
     e.update({"target": it["target"], "acceptedVariants": it["acceptedVariants"], "evidenceLexemeRefs": it["evidenceLexemeRefs"],
               "revealTargetAfterAttempts": it["assistancePolicy"]["revealTargetAfterAttempts"], "allowContextualBias": it["assistancePolicy"]["allowContextualBias"],
               "modelClipId": it["modelAudioRef"], "allowedAttempts": it["allowedAttempts"]})
+    if it.get("requiredConcepts"):
+        e["requiredConcepts"] = it["requiredConcepts"]
+    if it.get("refusedConcepts"):
+        e["refusedConcepts"] = it["refusedConcepts"]
     return e, it["objectiveRefs"][0]
 
 
@@ -237,7 +241,7 @@ s2 = items("s2", [
  ("part_e_time", (fill("일곱 시___ 일어나요.", "에", ["에서", "를", "가"], "Tôi dậy lúc bảy giờ."), PC)),
  ("haeyo_go", (conj("매일 아침 공장에 ___.", "Sáng nào tôi cũng đi đến nhà máy.", "가다", "haeyo:pre"), HV)),
  ("haeyo_buy", (conj("편의점에서 물을 ___.", "Tôi mua nước ở cửa hàng tiện lợi.", "사다", "haeyo:pre"), HV)),
- ("haeyo_drink", (fill("물을 ___.", "마셔요", ["마시요", "먹어요", "가요"], "Tôi uống nước."), HV)),
+ ("haeyo_drink", (fill("물을 ___.", "마셔요", ["마시요", "사요", "가요"], "Tôi uống nước."), HV)),
  ("haeyo_listen", (fill("저녁에 한국 노래를 ___.", "들어요", ["듣어요", "봐요", "자요"], "Buổi tối tôi nghe bài hát Hàn Quốc."), HV)),
  ("exist_time", (fill("오늘은 시간___ 없어요.", "이", ["을", "에", "를"], "Hôm nay tôi không có thời gian."), EX)),
  ("exist_bed", (sel("Trong phòng có giường.", "방에 침대가 있어요.", ["방에서 침대가 있어요.", "방에 침대를 있어요.", "방에 침대가 없어요."], N2T), EX)),
@@ -259,7 +263,7 @@ s2 = items("s2", [
  ("q_name", (sel("Bạn tên là gì?", "이름이 뭐예요?", ["이름이 어디예요?", "이름이 누구예요?", "이름이 얼마예요?"], N2T), QW)),
  # 해요체 / 합쇼체: which register a situation asks for (unit a; essential, §64). Each form has one 합쇼체 and one 해요체
  # item; an item that asks for the most formal sentence offers the same statement in the other styles.
- ("pol_meeting", (sel("Trong buổi họp, bạn tự giới thiệu với giám đốc. Câu nào trang trọng nhất?", "저는 남입니다.", ["저는 남이에요.", "나는 남이야.", "저는 남이 아니에요."], N2T), PL)),
+ ("pol_meeting", (sel("Trong buổi họp, bạn tự giới thiệu với giám đốc. Câu nào trang trọng nhất?", "저는 훙입니다.", ["저는 훙이에요.", "나는 훙이야.", "저는 훙이 아니에요."], N2T), PL)),
  ("pol_bank", (sel("Nhân viên ngân hàng chào khách. Câu nào trang trọng nhất?", "안녕하십니까?", ["안녕히 계세요.", "안녕하세요?", "잘 먹겠습니다."], N2T), PL)),
  ("pol_daily", (sel("Một đồng nghiệp lớn tuổi hỏi buổi sáng bạn hay uống gì. Bạn trả lời lịch sự: \"Tôi uống cà phê.\"", "커피를 마셔요.", ["커피를 마십니까?", "커피를 마셔.", "커피를 마시십시오."], N2T), PL)),
  ("pol_job", (sel("Chủ nhà hỏi bạn làm việc ở đâu. Bạn trả lời lịch sự: \"Tôi làm việc ở nhà máy.\"", "공장에서 일해요.", ["공장에서 일해.", "공장에서 일하세요.", "공장에서 일합니까?"], N2T), PL)),

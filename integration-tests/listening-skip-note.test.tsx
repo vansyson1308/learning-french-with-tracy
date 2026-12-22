@@ -47,13 +47,29 @@ describe("listening skipped for lack of a voice", () => {
     const listening = new Set(track.sections.filter((s) => s.skill === "listening").map((s) => s.id));
     const heard = track.items.filter((i) => form.itemIds.includes(i.id) && listening.has(i.sectionId)).map((i) => i.id);
     const read = form.itemIds.filter((id) => !heard.includes(id));
+    const skipped = Object.fromEntries(heard.map((id) => [id, true]));
     const itemResults = itemResultsFor(read, Object.fromEntries(read.map((id) => [id, true])));
     await render(
-      <ExamResults track={track} mode="mock" formId={form.formId} itemResults={itemResults} listening={examListeningSkips(track, form.itemIds, itemResults)} targetLanguage="Korean" onDone={() => {}} />
+      <ExamResults track={track} mode="mock" formId={form.formId} itemResults={itemResults} listening={examListeningSkips(track, skipped, itemResults)} targetLanguage="Korean" onDone={() => {}} />
     );
     expect(screen.getByText(new RegExp(`\\b${heard.length}\\b.*Korean`))).toBeTruthy();
     expect(screen.getByTestId("listening-not-judged")).toBeTruthy();
     expect(screen.getByText(track.readiness.incomplete)).toBeTruthy();
     for (const band of track.readiness.bands) expect(screen.queryByText(band.label)).toBeNull();
+  });
+
+  test("TOPIK mock with one listening item answered: no listening points, no band", async () => {
+    const track = examTracksFor("ko-vi")[0];
+    const form = track.forms[0];
+    const section = track.sections.find((s) => s.skill === "listening")!;
+    const heard = track.items.filter((i) => form.itemIds.includes(i.id) && i.sectionId === section.id).map((i) => i.id);
+    const skipped = Object.fromEntries(heard.slice(1).map((id) => [id, true]));
+    const itemResults = itemResultsFor(form.itemIds, Object.fromEntries(form.itemIds.filter((id) => !skipped[id]).map((id) => [id, true])), undefined, skipped);
+    await render(
+      <ExamResults track={track} mode="mock" formId={form.formId} itemResults={itemResults} listening={examListeningSkips(track, skipped, itemResults)} targetLanguage="Korean" onDone={() => {}} />
+    );
+    expect(screen.queryByTestId(`exam-section-score-${section.id}`)).toBeNull();
+    expect(screen.getByTestId(`exam-section-too-few-${section.id}`)).toBeTruthy();
+    expect(screen.getByText(track.readiness.incomplete)).toBeTruthy();
   });
 });

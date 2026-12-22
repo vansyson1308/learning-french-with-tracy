@@ -292,7 +292,7 @@ could not confirm the characters the note names — those lines need the reviewe
 | 시청 | 市廳 | thị sảnh | note (廳) | 廳: Unihan 17.0.0 lists no kVietnamese reading for 廳 (a gap in the data); sảnh is its standard Hán-Việt reading. |
 | 시험 | 試驗 | thí nghiệm | Unihan | False friend: 시험 (試驗) is an exam; Vietnamese thí nghiệm is an experiment. |
 | 식당 | 食堂 | thực đường | note (食) | 食: Unihan 17.0.0 has no kVietnamese for 食; thực is its standard Hán-Việt reading. |
-| 식사 | 食事 | thực sự | note (食) | False friend: 식사 (食事) is a meal; Vietnamese thực sự means "really, truly". 食: Unihan 17.0.0 lists no kVietnamese reading for 食 (a gap in the data); thực is its standard Hán-Việt reading. |
+| 식사 | 食事 | thực sự | note (食) | False friend: 식사 (食事) is a meal; the living Vietnamese thực sự ("really, truly") is another compound (實事), so the reading gives no hint. 食: Unihan 17.0.0 lists no kVietnamese reading for 食 (a gap in the data); thực is its standard Hán-Việt reading. |
 | 신문 | 新聞 | tân văn | note (聞) | 聞: Unihan 17.0.0 has no kVietnamese for 聞; văn (to hear) is its Hán-Việt reading. |
 | 신분증 | 身分證 | thân phận chứng | note (分) | 分: Unihan 17.0.0 lists only phân for 分 (a Nôm or variant reading); phận is its standard Hán-Việt reading. |
 | 신청서 | 申請書 | thân thỉnh thư | note (申) | 申: Unihan 17.0.0 lists no kVietnamese reading for 申 (a gap in the data); thân is its standard Hán-Việt reading. |
@@ -337,7 +337,7 @@ could not confirm the characters the note names — those lines need the reviewe
 | 입구 | 入口 | nhập khẩu | Unihan | False friend: 입구 (入口) is an entrance; Vietnamese nhập khẩu means import. |
 | 자동차 | 自動車 | tự động xa | Unihan |  |
 | 자전거 | 自轉車 | tự chuyển xa | Unihan |  |
-| 작년 | 昨年 | tác niên | note (昨 年) | 昨: Unihan 17.0.0 lists no kVietnamese reading for 昨 (a gap in the data); tác is its standard Hán-Việt reading. 年: Unihan 17.0.0 lists only nên for 年 (a Nôm or variant reading); niên is its standard Hán-Việt reading. |
+| 작년 | 昨年 | tạc niên | note (昨 年) | 昨: Unihan 17.0.0 lists no kVietnamese reading for 昨 (a gap in the data); tạc is its standard Hán-Việt reading. 年: Unihan 17.0.0 lists only nên for 年 (a Nôm or variant reading); niên is its standard Hán-Việt reading. |
 | 작업 | 作業 | tác nghiệp | Unihan |  |
 | 작업복 | 作業服 | tác nghiệp phục | Unihan |  |
 | 재료 | 材料 | tài liệu | note (材) | False friend: 재료 (材料) is material or ingredients; Vietnamese tài liệu means documents. 材: Unihan 17.0.0 lists no kVietnamese reading for 材 (a gap in the data); tài is its standard Hán-Việt reading. |
@@ -351,7 +351,7 @@ could not confirm the characters the note names — those lines need the reviewe
 | 주간 | 晝間 | trú gian | note (晝) | 晝: Unihan 17.0.0 lists no kVietnamese reading for 晝 (a gap in the data); trú is its standard Hán-Việt reading. |
 | 주말 | 週末 | chu mạt | Unihan |  |
 | 주사 | 注射 | chú xạ | Unihan |  |
-| 주소 | 住所 | trú sở | note (所) | 所: Unihan 17.0.0 lists only sỡ for 所 (a Nôm or variant reading); sở is its standard Hán-Việt reading. |
+| 주소 | 住所 | trụ sở | note (住 所) | False friend: 주소 (住所) is an address; Vietnamese trụ sở is the head office of an organisation. 所: Unihan 17.0.0 lists only sỡ for 所 (a Nôm or variant reading); sở is its standard Hán-Việt reading. |
 | 주의 | 注意 | chú ý | Unihan |  |
 | 주차장 | 駐車場 | trú xa trường | Unihan |  |
 | 중국 | 中國 | Trung Quốc | Unihan |  |

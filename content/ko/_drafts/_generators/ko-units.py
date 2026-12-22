@@ -296,7 +296,7 @@ Khoá tiếng Hàn chưa có âm thanh thu sẵn. Các câu nghe được đọc
 *봄* xuân, *여름* hè, *가을* thu, *겨울* đông. Mùa đông ở Hàn Quốc rất lạnh, thường dưới 0 độ — người từ miền Nam Việt Nam cần chuẩn bị áo ấm.
 
 ### Mẹo nghe
-- Nghe từ khóa trước: *비*, *추워요*.
+- Nghe từ khoá trước: *비*, *추워요*.
 - Đuôi *-아요 / -어요* ở cuối câu, đừng bỏ lỡ phần trước nó.
 - Bấm nghe chậm khi luyện tập; trong bài kiểm tra chỉ được nghe hai lần.
 
@@ -342,7 +342,7 @@ unit(3, "unit-h", "uh", "Thông báo trên tàu điện và xe buýt", "Ga sau, 
 - *내리실 문은 오른쪽입니다.* — Cửa xuống ở bên phải.
 - *갈아타실 분은* … — Hành khách muốn đổi tuyến …
 
-Thông báo dùng kiểu trang trọng *-ㅂ니다* và kính ngữ *-시-*: bạn chỉ cần nhận ra từ khóa (*이번*, *다음*, *역*, *내리*, *갈아타*).
+Thông báo dùng kiểu trang trọng *-ㅂ니다* và kính ngữ *-시-*: bạn chỉ cần nhận ra từ khoá (*이번*, *다음*, *역*, *내리*, *갈아타*).
 
 ### Động từ
 - *타다* — lên (xe): *버스를 타요* (dùng *을 / 를*, khác tiếng Việt "đi xe buýt")
@@ -409,7 +409,7 @@ Nội quy hay dùng:
 unit(4, "unit-k", "uk", "Chào hỏi ở chỗ làm", "Nói lời chào trang trọng với giám đốc, tổ trưởng, đồng nghiệp.", """
 ## Ba kiểu nói
 
-1. *합니다* — trang trọng: *알겠습니다*, *수고하셨습니다*, *감사합니다*. Dùng với giám đốc (*사장님*), trong cuộc họp, khi báo cáo.
+1. *합니다* — trang trọng: *알겠습니다*, *감사합니다*, *죄송합니다*. Dùng với giám đốc (*사장님*), trong cuộc họp, khi báo cáo.
 2. *해요* — lịch sự thân thiện: dùng hằng ngày với đồng nghiệp, người bán hàng.
 3. *반말* — nói thân mật với bạn thân hoặc người nhỏ tuổi hơn đã thân với mình. **Đừng** dùng với cấp trên, cũng đừng dùng với đồng nghiệp trẻ mới quen.
 

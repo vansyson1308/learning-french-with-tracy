@@ -63,7 +63,14 @@ export function ExamResults({
             </Text>
           ) : null}
           {score.sections
-            .filter((s) => s.points === null && mode === "mock")
+            .filter((s) => s.points === null && s.administered > 0)
+            .map((s) => (
+              <Text key={s.id} style={styles.rowMuted} testID={`exam-section-too-few-${s.id}`}>
+                {t("exam.results.sectionTooFew", { section: s.title, correct: s.correct, total: s.administered })}
+              </Text>
+            ))}
+          {score.sections
+            .filter((s) => s.administered === 0 && mode === "mock")
             .map((s) => (
               <Text key={s.id} style={styles.rowMuted}>
                 {t("exam.results.sectionNotTaken", { section: s.title })}

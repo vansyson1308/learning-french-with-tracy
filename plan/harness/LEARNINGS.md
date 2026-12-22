@@ -2,6 +2,13 @@
 
 One line each, newest first, at most 120 lines. The `dream` skill merges duplicates and removes what a hook, a test or a script now enforces.
 
+- 2026-12-22 · Review: fixes are the weakest part of a reviewed course. The untouched lines of ko had 0.25 % P0+P1, a sample of the fixes had 10 %. Reread every fix, not a sample, and once more after the last batch.
+- 2026-12-22 · Review: when a finding names one sentence, look for the engine rule behind it. Six causes in the shared rules explained most of 38 findings; fixing them in the lists would have left the same hole in the next task.
+- 2026-12-22 · Speed: grading one spoken answer normalized every authored form again (35 ms on this machine, more on a phone). `authoredNormalizer` keeps those results; what the learner said is never kept.
+- 2026-12-22 · Review: after 330 fixes the second answer pass of ko still found 92 P0, and a check of 705 logged decisions found 13 only partly carried out. "Accepted" in a decision log is not "done": check decisions against the promoted content before the audit.
+- 2026-12-22 · Review: hand-written answer lists do not scale to a free word order. Write rules that generate renderings, cap what the rules add per item, and sample the lists: a rule fed itself once ("가 줘 줘 주세요").
+- 2026-12-22 · Review: every widening needs a wrong answer that must still fail. Review answers live in `review/answers/*.jsonl` and are graded by the real engines in CI.
+- 2026-12-22 · Scoring: a rule that removes items from a score needs a floor. With skipped listening left out, 1 right answer of 30 scored a full section until the refuter tried it; `MIN_ADMINISTERED_SHARE` now holds it.
 - 2026-12-22 · Research: a search report can say more than the paper. Two of 24 rows were too strong until the abstract was read (in-story recall, spacing of related words). Read at least the abstract before a claim shapes a feature.
 - 2026-12-22 · Git: the cloud clone tracks one branch, so `origin/<branch>` can be stale or missing after a push. Trust `git ls-remote`, or fetch with an explicit refspec.
 - 2026-12-22 · Cloud: a failed `expo export` leaves `dist/` empty; the browser test then fails on `onboarding-course-fr-en`, which looks like an app bug and is not.

@@ -6,9 +6,9 @@
     "id": "P4e",
     "branch": "phase-4/ko-vi",
     "next": [
-      "Re-run content/ko/_drafts/_generators/ko-pipeline.sh, add storyAudio (bundled: false) to the ko reception audio manifest, then author.ts promote --target ko and content:compile (plan/authoring/ko-plan.md section 11)",
-      "Add ko to V8_REKEYED_TARGETS with its fixture and test; check the claim gate, the default course and context coverage",
-      "D-10 review: answer pass, language pass written per unit, fixes, second answer pass, independent audit; report plan/reports/P4e-ko-vi.md; PR"
+      "Last recheck of the ko answer keys (refix-d): apply its findings in content/ko/_drafts/_generators, promote, golden --update, add content/ko/_drafts/review/{findings,decisions,answers}/refix-d.jsonl; then fill content/ko/REVIEW-AI.md and plan/reports/P4e-ko-vi.md",
+      "gates.sh full and web, PR from phase-4/ko-vi, ready, wait, merge, confirm main; state.ts done P4e; dream",
+      "Then in this order, each on its pushed branch: phase-5/ear-source (P5g session A: refuter findings, PR, dispatch probe then extract for ko and zh), phase-5/language-bridge (P5h: merge main, recompile, gates, refuter, PR), phase-5/fsrs-visible (P5a: refuter findings, gates, PR), phase-5/story-retrieval (P5i, in work), phase-4/pt-vi (P3d-pt: voice decision, lexicon, units in work)"
     ]
   },
   "queue": [

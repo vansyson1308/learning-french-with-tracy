@@ -1,0 +1,19 @@
+{"id": "ko-vi:u3-l0-e7", "severity": "P2", "decision": "accept", "change": "tile 먹어요 → 가요 (also ko-vi:u3-l3-e6)", "reason": ""}
+{"id": "ko-vi:ui-l1-e9", "severity": "P2", "decision": "accept", "change": "the question asks what the customer wants and what the shop answers: four options, one per pair", "reason": ""}
+{"id": "ko-vi:uu-l1-e3", "severity": "P2", "decision": "accept", "change": "option 약 없어요? → 약 주세요?", "reason": ""}
+{"id": "ko.scenario.pharmacy/l1", "severity": "P0", "decision": "accept", "change": "two concept groups: how often (몇 번, 몇 번씩, 얼마나 자주, 어떻게) and the verb, in any order and with the medicine between them; also l1b", "reason": ""}
+{"id": "ko.scenario.a1cap_first_day/l0", "severity": "P1", "decision": "accept", "change": "네 저는 only before what a newcomer is (a name, Vietnam, 새로, 신입, 오늘); engine: where a plain 네 is an answer, one that opens with 아니요 contradicts it (LanguageRules.yesNo). Also l0b. Sibling found while testing: 응에안 and 안산 were split into tokens and the 안 switched the negation check off for the whole turn (also l_from, cp4_vietnamese, cp6_new_colleague/l1); expressesNegation now reads the spacing of the authored form", "reason": ""}
+{"id": "ko.exam.topik_i/formatSource", "severity": "P1", "decision": "adapt", "change": "… Quy chế vận hành TOPIK số 204 của NIIED (ban hành ngày 12/9/2024; khoá học đọc ngày 5/11/2026)", "reason": "both dates kept: the day of reading tells the learner how old the check is"}
+{"id": "ko.write.r_open", "severity": "P2", "decision": "adapt", "change": "the slot is described as what it checks: ít nhất một câu tiếng Hàn", "reason": "an open, unscored task refuses no topic (decision of the check of decisions), so the label changes, not the menu"}
+{"id": "ko.write.r_form_center", "severity": "P2", "decision": "accept", "change": "engine: +82 (and +82 (0)) folds to 0, so every form with a phone takes every spacing", "reason": ""}
+{"id": "ko.write.p_neg", "severity": "P2", "decision": "decline", "change": "", "reason": "the task is unscored and asks for the negation; 이 / 을 is a particle slip, which the writing tasks let pass everywhere (KNOWN_LIMITATIONS)"}
+{"id": "ko.speak.k_sugo", "severity": "P2", "decision": "accept", "change": "고생했어요, 고생했습니다, 고생 많았어요, 고생 많았습니다, 수고 많았습니다 added", "reason": ""}
+{"id": "ko-vi:ug-l1-e5", "severity": "P2", "decision": "adapt", "change": "여기 / 여기는 들어올 수 없어요 added", "reason": "출입 금지 and 로 are not taught before this unit"}
+{"id": "ko:w:anjeonhwa", "severity": "P2", "decision": "adapt", "change": "the Vietnamese says what the Korean says: Trong nhà máy, chúng tôi đi giày bảo hộ.", "reason": "-아야 하다 comes later"}
+{"id": "ko:w:naegwa", "severity": "P2", "decision": "accept", "change": "감기에 걸리면 내과에 가세요.", "reason": ""}
+{"id": "ko:w:geon-gang", "severity": "P2", "decision": "accept", "change": "one spelling in every generator: khoẻ, tuỳ, hoá, khoá", "reason": ""}
+{"id": "ko.story.a11a_call_home#7", "severity": "P2", "decision": "accept", "change": "죄송해요", "reason": ""}
+{"id": "ko.story.a12b_birthday_noraebang#19", "severity": "P2", "decision": "adapt", "change": "그리고 계속 노래해요. / Rồi Hương hát tiếp.", "reason": "끝 is not a word of the course"}
+{"id": "ko.story.a12b_broken_charger#8", "severity": "P2", "decision": "accept", "change": "Điện thoại của tôi bị trục trặc.", "reason": ""}
+{"id": "ko.story.a21b_lost_bag_police#24", "severity": "P1", "decision": "accept", "change": "린은 혼자 핸드폰을 들고 기다렸어요. / Linh một mình cầm điện thoại chờ đợi.", "reason": ""}
+{"id": "ko.story.a21b_farewell_dinner#26", "severity": "P2", "decision": "accept", "change": "Tuấn ơi, em về bình an nhé.", "reason": ""}

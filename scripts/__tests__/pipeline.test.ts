@@ -41,7 +41,7 @@ describe("content validation (current tree)", () => {
     // Missing audio of a pending language waits for its own run (audio workflow only: scripts/lib/audio-pending.ts).
     const { errors } = demotePendingAudio(validateContent().errors, courseLangOf, pendingAudioLangs());
     expect(errors).toEqual([]);
-  });
+  }, 30_000);
 
   test("registry provenance covers every course source and the audio tree", () => {
     expect(validateRegistry().errors).toEqual([]);

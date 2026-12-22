@@ -347,7 +347,7 @@ export function SessionScreen({
                 }
               />
               {definition.kind === "placement" && !selfAdvancing ? (
-                <DuoButton label={t("session.idk")} variant="white" onPress={controller.onSkip} testID="session-idk" />
+                <DuoButton label={t("session.idk")} variant="white" onPress={controller.onDeclareUnknown} testID="session-idk" />
               ) : null}
             </>
           ) : (

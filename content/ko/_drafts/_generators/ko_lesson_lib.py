@@ -26,7 +26,7 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from ko_paradigms import TABLES  # noqa: E402
-from ko_text import Index, closure, cloze_forms, fold, load_lexicon, variants  # noqa: E402
+from ko_text import Index, closure, cloze_forms, dictation_spacings, fold, load_lexicon, variants  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -155,6 +155,16 @@ def Y(vi, ko, *alts, plain=False):
         if fold(x) not in seen:
             seen.add(fold(x))
             more.append(x)
+    # A rule that feeds itself shows as a word said twice or as a list that explodes (2026-12-22: 가 줘 줘 주세요).
+    for x in more:
+        toks = re.sub(r"[.,?!]", "", x).split()
+        if any(a == b for a, b in zip(toks, toks[1:])):
+            PROBLEMS.append(f"{ko}: accepted answer {x[:60]!r} repeats a word")
+            break
+    # Counted are the answers the RULES added; the ones written out in the lesson file cannot run away.
+    added = len(more) - len({fold(x) for x in alts} - {fold(ko)})
+    if added > 480:
+        PROBLEMS.append(f"{ko}: rules added {added} accepted answers; a variant rule runs away")
     e = {"type": "typeAnswer", "mode": "produceTarget", "prompt": vi, "audioTarget": ko, "answer": ko, "alternatives": more}
     return _mark(e, plain)
 
@@ -183,7 +193,8 @@ def W(vi, ko, extra, alts=(), plain=False, end=None):
     alts = list(alts)
     # Every other line the tiles build that is a rendering of the key or of a given alternative (a tile left out, another
     # order: D-10 P0 family) is right too.
-    fair = closure(vi, " ".join(ans), INDEX).union(*(closure(vi, " ".join(a.split("|")), INDEX) for a in alts))
+    mark = punct if punct == "?" else ""
+    fair = closure(vi, " ".join(ans) + mark, INDEX).union(*(closure(vi, " ".join(a.split("|")) + mark, INDEX) for a in alts))
     given = {"|".join(ans), *alts}
     for n in range(1, min(len(e["tokens"]), 6) + 1):
         for line in itertools.permutations(e["tokens"], n):
@@ -256,22 +267,6 @@ def RC(reading, q, ans, wrong):
     return {"type": "readingComprehension", "readingId": f"ko.read.{reading}", "question": q, "options": [{"text": t} for t in o], "correct": p}
 
 
-def dictation_spacings(text):
-    """The accepted spacings of a dictated text beside its own: none at all, and an auxiliary written to its verb
-    (말해주세요, 할거예요), which the spelling rules allow or everybody writes."""
-    if " " not in text:
-        return []
-    out = []
-    gaps = [m.start() for m in re.finditer(r"(?<=[가-힣]) (?=(?:주세요|주십시오|거예요|있어요)(?:[.?!]|$))", text)]
-    for n in range(1, len(gaps) + 1):
-        for drop in itertools.combinations(gaps, n):
-            out.append("".join(c for i, c in enumerate(text) if i not in drop))
-    if text.startswith("다시 말해 "):
-        out.append(text.replace("다시 말해", "다시말해", 1))
-    out.append(text.replace(" ", ""))
-    return [x for i, x in enumerate(out) if x not in out[:i]]
-
-
 def D(clip):
     """dictation of a clip: the key is its transcript; the alternatives are the same text without spaces or with an
     auxiliary written to its verb (strict
@@ -300,6 +295,10 @@ def SP(slug, more=()):
         e["cueEmoji"] = pr["cueEmoji"]
     if "cueFacts" in pr:
         e["cueFacts"] = [{"label": f["label"]["vi"], "value": f["value"]} for f in pr["cueFacts"]]
+    if it.get("requiredConcepts"):
+        e["requiredConcepts"] = it["requiredConcepts"]
+    if it.get("refusedConcepts"):
+        e["refusedConcepts"] = it["refusedConcepts"]
     return e
 
 

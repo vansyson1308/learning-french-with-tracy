@@ -2797,21 +2797,22 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "몇 명이에요?"
+          "text": "모두 몇 분이세요?"
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
+        "ko:w:modu",
         "ko:w:myeot",
-        "ko:w:myeong"
+        "ko:w:bun"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "39fba9ad7ca11ff83f17",
+      "assetKey": "aae14a0f31b7494afdcd",
       "durationSec": null
     },
     "ko.clip.ix_restaurant_order_1": {
@@ -2845,7 +2846,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "뭐 먹을 거예요?"
+          "text": "뭐 드시겠어요?"
         }
       ],
       "objectiveRefs": [
@@ -2853,13 +2854,13 @@
       ],
       "lexemeRefs": [
         "ko:w:mwo",
-        "ko:w:meokda"
+        "ko:w:deulda"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "37f407c76313fbb14c74",
+      "assetKey": "9e509e8f37dc0c0cd2a8",
       "durationSec": null
     },
     "ko.clip.ix_restaurant_order_end": {
@@ -3260,7 +3261,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "이 약이에요."
+          "text": "이 약이에요. 질문 있으세요?"
         }
       ],
       "objectiveRefs": [
@@ -3268,13 +3269,15 @@
       ],
       "lexemeRefs": [
         "ko:w:i",
-        "ko:w:yak"
+        "ko:w:yak",
+        "ko:w:jilmun",
+        "ko:w:itda"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "3c6fff92bec09e403ecd",
+      "assetKey": "e085012a58db4b5851eb",
       "durationSec": null
     },
     "ko.clip.ix_pharmacy_end": {
@@ -3423,25 +3426,23 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "이 약을 하루에 세 번 드세요."
+          "text": "처방전을 드릴게요. 약국에 가세요."
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.practical_needs"
       ],
       "lexemeRefs": [
-        "ko:w:i",
-        "ko:w:yak",
-        "ko:w:haru",
-        "ko:w:se",
-        "ko:w:beon",
-        "ko:w:deulda"
+        "ko:w:cheobangjeon",
+        "ko:w:deurida",
+        "ko:w:yakguk",
+        "ko:w:gada"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "01f507ccab2ab5ba9e1c",
+      "assetKey": "05805dd90561c438cdc5",
       "durationSec": null
     },
     "ko.clip.ix_call_sick_miss": {
@@ -3894,7 +3895,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "안녕하세요. 이름이 뭐예요?"
+          "text": "안녕하세요. 이름이 어떻게 되세요?"
         }
       ],
       "objectiveRefs": [
@@ -3903,13 +3904,14 @@
       "lexemeRefs": [
         "ko:w:annyeonghaseyo",
         "ko:w:ireum",
-        "ko:w:mwo"
+        "ko:w:eotteoke",
+        "ko:w:doeda"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "fd4d39dfef9be2f5e8db",
+      "assetKey": "4d70bfa440baaa54bea0",
       "durationSec": null
     },
     "ko.clip.ix_cp6_interview_0_s": {
@@ -3942,7 +3944,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "한국어를 할 수 있어요?"
+          "text": "한국어 하세요?"
         }
       ],
       "objectiveRefs": [
@@ -3950,14 +3952,13 @@
       ],
       "lexemeRefs": [
         "ko:w:han-gugeo",
-        "ko:w:hada",
-        "ko:w:itda"
+        "ko:w:hada"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "7a20fc3834be721f8a7d",
+      "assetKey": "a1e4caddad5540753745",
       "durationSec": null
     },
     "ko.clip.ix_cp6_interview_1_s": {
@@ -4479,20 +4480,21 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "공장입니다."
+          "text": "네, 안산 공장입니다. 말씀하세요."
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
+        "ko:w:ne",
         "ko:w:gongjang"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "b53b129c7dacb7787123",
+      "assetKey": "4ed828a04973d9717303",
       "durationSec": null
     },
     "ko.clip.ix_cp6_call_office_1": {
@@ -4626,7 +4628,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "주말에 쉬었어요?"
+          "text": "주말에 어디 갔어요?"
         }
       ],
       "objectiveRefs": [
@@ -4634,13 +4636,14 @@
       ],
       "lexemeRefs": [
         "ko:w:jumal",
-        "ko:w:swida"
+        "ko:w:eodi",
+        "ko:w:gada"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "ecc079c40e2dcfcf8a78",
+      "assetKey": "b97b5b2f8a4ae072a244",
       "durationSec": null
     },
     "ko.clip.ix_cp6_weekend_1": {
@@ -4862,21 +4865,20 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "반장님에게 말하세요."
+          "text": "반장님께 말씀하세요."
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "ko:w:banjangnim",
-        "ko:w:malhada"
+        "ko:w:banjangnim"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "3b2f537efdd2f1c5f9dd",
+      "assetKey": "1770fc1068ef1d7d79c8",
       "durationSec": null
     },
     "ko.clip.ix_a1cap_first_day_0": {
@@ -4956,20 +4958,21 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "안전모요."
+          "text": "안전모가 있어요?"
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "ko:w:anjeonmo"
+        "ko:w:anjeonmo",
+        "ko:w:itda"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "d31251ebe6c4ccf21fe4",
+      "assetKey": "c2409bc2030eeab6ea75",
       "durationSec": null
     },
     "ko.clip.ix_a1cap_first_day_end": {
@@ -5026,7 +5029,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "안녕하세요. 옆 방 사람이에요?"
+          "text": "안녕하세요. 옆방에 사세요?"
         }
       ],
       "objectiveRefs": [
@@ -5034,15 +5037,14 @@
       ],
       "lexemeRefs": [
         "ko:w:annyeonghaseyo",
-        "ko:w:yeop",
         "ko:w:bang",
-        "ko:w:saram"
+        "ko:w:sada"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "cc75be861a8cb0356fcb",
+      "assetKey": "62f0fd3ac250d2d80c60",
       "durationSec": null
     },
     "ko.clip.ix_a1cap_neighbor_0_s": {
@@ -5051,21 +5053,21 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "옆에 살아요?"
+          "text": "옆방에 살아요?"
         }
       ],
       "objectiveRefs": [
         "ko.obj.interaction.everyday_conversation"
       ],
       "lexemeRefs": [
-        "ko:w:yeop",
+        "ko:w:bang",
         "ko:w:salda"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "2f41204cfc5ebc725af4",
+      "assetKey": "132876b333adddd5c154",
       "durationSec": null
     },
     "ko.clip.ix_a1cap_neighbor_1": {
@@ -5074,7 +5076,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "마이 씨는 무슨 일을 해요?"
+          "text": "마이 씨는 무슨 일을 하세요?"
         }
       ],
       "objectiveRefs": [
@@ -5090,7 +5092,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "af37916e1444ef8d406f",
+      "assetKey": "2ba6788d8b23039e7044",
       "durationSec": null
     },
     "ko.clip.ix_a1cap_neighbor_1_s": {
@@ -5099,7 +5101,7 @@
       "transcriptLines": [
         {
           "speaker": "B",
-          "text": "어디에서 일해요?"
+          "text": "어디에서 일하세요?"
         }
       ],
       "objectiveRefs": [
@@ -5113,7 +5115,7 @@
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "3ef159490fe3040cd1e0",
+      "assetKey": "2f0f0be488cf8aa5ed82",
       "durationSec": null
     },
     "ko.clip.ix_a1cap_neighbor_end": {
@@ -5194,7 +5196,7 @@
       "transcriptLines": [
         {
           "speaker": "A",
-          "text": "일요일에 바빠요?"
+          "text": "일요일에 시간 괜찮아요?"
         }
       ],
       "objectiveRefs": [
@@ -5202,13 +5204,14 @@
       ],
       "lexemeRefs": [
         "ko:w:iryoil",
-        "ko:w:bappeuda"
+        "ko:w:sigan",
+        "ko:w:gwaenchanayo"
       ],
       "scoredPlaybackPolicy": {
         "maxPlays": 2,
         "rate": 1
       },
-      "assetKey": "49b374b3118e54ab3d34",
+      "assetKey": "b5515f3c8424d4622678",
       "durationSec": null
     },
     "ko.clip.ix_a1cap_friend_plan_1": {

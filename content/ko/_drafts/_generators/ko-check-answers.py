@@ -33,7 +33,7 @@ lessons/parts/*.jsonl into lessons/OUTPUT.jsonl, then flags, built up front from
     guided slot realized in the model answer, every form value a variant of its slot; every teaching reading, clip,
     speech item and writing task used by a lesson.
 10. (coordinator 2026-11-05, session 4) every writing slot lists its 해요 and 합니다 forms where they apply: a 해요
-    variant its 합쇼체 rendering, a bare noun of a guided slot its copula in both styles (남이에요 / 남입니다).
+    variant its 합쇼체 rendering (of a proposal: -(으)ㅂ시다), a bare noun of a guided slot its copula in both styles (남이에요 / 남입니다).
 11. (session 4) every checkpoint and placement exercise goes through rules 1-10, and a Section 1 bank item holds no
     typed Korean.
 12. (coordinator 2026-11-05, session 5) a register item names its listener: an exercise whose wrong option is a 반말
@@ -123,6 +123,7 @@ def _jsonl(step):
 
 
 KO = re.compile(r"[가-힣ㄱ-ㅣ]")
+AFTER = re.compile(r"먹은 (?:후|뒤|다음)$")
 LATIN_OR_VI = re.compile(r"[A-Za-zăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]", re.I)
 CLIPS, READINGS, SPEECH, WRITING = _jsonl("listening"), _jsonl("readings"), _jsonl("speech"), _jsonl("writing")
 USED = {"clips": set(), "readings": set(), "speech": set(), "writing": set()}
@@ -169,6 +170,7 @@ def layer_rules(eid, e):
             for v in slot["variants"]:
                 if LATIN_OR_VI.search(v):
                     flag(eid, "writing-script", f"slot {slot['id']}: {v!r} is not Korean")
+    # 먹은 후 / 뒤 / 다음 (after eating) opens the next clause; it is no predicate, so it takes no copula (AFTER).
     # Rule 10 (coordinator 2026-11-05, session 4): a slot lists its 해요 and 합니다 forms where they apply — a 해요
     # variant its 합쇼체 rendering, a bare noun its copula in both styles (남이에요 / 남입니다).
     if t == "guidedWriting":
@@ -176,10 +178,11 @@ def layer_rules(eid, e):
             have = {_bare(v) for v in slot["variants"]}
             for v in slot["variants"]:
                 for f in _formal_forms("", v, INDEX):
-                    if _bare(f) not in have:
+                    # A proposal (봐요: let's) is -(으)ㅂ시다 in 합쇼체, not the statement 봅니다.
+                    if _bare(f) not in have and _bare(re.sub(r"니다$", "시다", f)) not in have:
                         flag(eid, "slot-levels", f"slot {slot['id']}: {v!r} is listed, its 합쇼체 {f!r} is not")
                 last = v.split(" ")[-1]
-                if e["writingMode"] == "guided" and INDEX.nounish(last) and last != "씨" and "," not in v:
+                if e["writingMode"] == "guided" and INDEX.nounish(last) and last != "씨" and "," not in v and not AFTER.search(v):
                     cop = v + ("이에요" if ends_in_consonant(last) else "예요")
                     if _bare(cop) not in have or _bare(v + "입니다") not in have:
                         flag(eid, "slot-levels", f"slot {slot['id']}: the noun {v!r} lacks {cop!r} or {v + '입니다'!r}")

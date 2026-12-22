@@ -47,6 +47,7 @@ is fully satisfied; it becomes `v1.0.0`.
 
 ## Notes
 
+- **P4e (2026-12-22): scoring changes for every course, after RC5.** Listening items the phone cannot play leave the score; an exam section needs at least half of its items before it gives points; placement no longer blames the phone for an "I don't know". Learner data moves to progress v10 (ko and zh counters re-keyed). Any device result recorded on RC5 or earlier must be repeated on the next RC. ko-vi and TOPIK I are new; they bundle no audio.
 - **D-16 (2026-11-05): Google Play closed test.** RC5 is the first build for the Play closed-testing track (no production before v1.0). Play-installed builds are signed with Google's app-signing key, so they cannot update a sideloaded RC (RC3) — testers export a backup, uninstall, install from Play, import (`docs/PLAY_TESTER_GUIDE_VI.md`). Privacy policy 1.3 changes wording only (multi-course), so the app shows the new version on the Privacy screen.
 - **D-11 (2026-11-02): French and German audio re-rendered for voice lineage.** The owner authorised this one change to French audio (QC 2026-10-31 D-11 §3). French text and learner data are unchanged; audio is not persisted. Goldens re-blessed by the audio runs (French 41333693701, German 41397563989) under the reason "D-11 voice lineage". French audio 8.11 MB → 3.48 MB, German 8.42 MB → 9.56 MB. The next RC carries it; no device result is claimed.
 
