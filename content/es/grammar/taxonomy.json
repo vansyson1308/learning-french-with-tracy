@@ -922,26 +922,31 @@
         {
           "pair": "gusta>gustan",
           "before": "(?:me|te|le|nos|les)",
-          "after": "(?:los|las) (?!lunes|martes|miercoles|jueves|viernes|sabados|domingos)\\w+$"
+          "after": "(?:los|las) (?!lunes|martes|miercoles|jueves|viernes|sabados|domingos)\\w+$",
+          "silentOn": "gust[óé]$"
         },
         {
           "pair": "gustan>gusta",
           "before": "(?:me|te|le|nos|les)",
-          "after": "(?:(?:el|la) \\w+$|{inf}$)"
+          "after": "(?:(?:el|la) \\w+$|{inf}$)",
+          "silentOn": "gust[óé]$"
         },
         {
           "pair": "gust(?:o|as|ar|amos)>gustan?",
           "before": "(?:me|te|le|nos|les)",
-          "after": "(?:(?:el|la|los|las) \\w+$|{inf}$)"
+          "after": "(?:(?:el|la|los|las) \\w+$|{inf}$)",
+          "silentOn": "gust[óé]$"
         },
         {
           "pair": "yo (?:me )?gust(?:o|a|ar)>me gustan?",
-          "after": "(?:(?:el|la|los|las) \\w+|{inf})"
+          "after": "(?:(?:el|la|los|las) \\w+|{inf})",
+          "silentOn": "gust[óé]$"
         },
         {
           "pair": "gust(?:o|a|ar)>me gustan?",
           "before": "(?:^|no)",
-          "after": "(?:(?:el|la|los|las) \\w+|{inf})"
+          "after": "(?:(?:el|la|los|las) \\w+|{inf})",
+          "silentOn": "gust[óé]$"
         }
       ]
     },

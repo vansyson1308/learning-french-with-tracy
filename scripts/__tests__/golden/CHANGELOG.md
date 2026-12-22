@@ -1914,3 +1914,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — P5e recheck: grammar detectors narrowed to closed lists; es-vi and it-vi accept their right answers with the subject pronoun too
 
 - compile: changed  src/content/grammar/de.json
+
+## 2026-12-22 — es gustar detectors stay silent on the past tense gustó
+
+- compile: changed  src/content/grammar/es.json

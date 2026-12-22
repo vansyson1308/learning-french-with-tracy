@@ -101,3 +101,16 @@ After the recheck, on `ae30ae2b` (later edits touch only `plan/reports/`): `scri
 ## Left for the owner
 
 Thirty real wrong answers per language, if available, and a look at the rule box on a real phone with large text. Both optional.
+
+## Blind measurement on unseen answers (22/12/2026)
+
+A fresh agent (an AI, not a speaker) wrote 25 right sentences and 25 single mistakes per language for eight languages, without seeing the detectors' tests, and 111 more right sentences.
+
+| | tagged |
+|---|---|
+| right sentences | 1 of 311 |
+| mistakes, right rule | 139 of 200 |
+| mistakes, wrong rule | 0 of 200 |
+| mistakes, silent | 61 of 200 |
+
+The one false alarm: "Me gustó el café." (I liked the coffee) was read as "gusto", because accents are folded. All five detectors of that rule are now silent on the past tense. The check of right neighbours could not see it: it folded accents before it compared. It now decides with the function the app uses. A sweep of about 31,700 accented verb forms in course sentences (es, it, de) found no other right sentence that is tagged.

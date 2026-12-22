@@ -87,8 +87,8 @@ function es(): string[] {
   const nums = words("dos tres cuatro cinco seis siete ocho nueve diez veinte", "k");
   const adj = forms("m f", "rojo roja|blanco blanca|negro negra|bueno buena|malo mala|alto alta|bajo baja|pequeño pequeña|nuevo nueva|viejo vieja|caro cara|barato barata|bonito bonita|frío fría");
   return [
-    ...fill(pl(m), "El {n} está aquí.\nLos {p} están aquí.\nTengo un {n}.\nTengo el {n}.\nTengo dos {p}.\nEs un {n}.\nEs mi {n}.\nHay un {n}.\nHay un {n} aquí.\n¿Dónde está el {n}?\nVeo el {n}.\nMe gusta el {n}.\nMe gustan los {p}.\nVoy al {n}.\nEl color del {n} es bonito.\nUn {n} es suficiente.\nMis {p} están aquí."),
-    ...fill(pl(f), "La {n} está aquí.\nLas {p} están aquí.\nTengo una {n}.\nTengo la {n}.\nTengo dos {p}.\nEs una {n}.\nEs mi {n}.\nHay una {n}.\nHay una {n} aquí.\n¿Dónde está la {n}?\nVeo la {n}.\nMe gusta la {n}.\nMe gustan las {p}.\nVoy a la {n}.\nEl color de la {n} es bonito.\nMis {p} están aquí."),
+    ...fill(pl(m), "El {n} está aquí.\nLos {p} están aquí.\nTengo un {n}.\nTengo el {n}.\nTengo dos {p}.\nEs un {n}.\nEs mi {n}.\nHay un {n}.\nHay un {n} aquí.\n¿Dónde está el {n}?\nVeo el {n}.\nMe gusta el {n}.\nMe gustó el {n}.\nMe gustan los {p}.\nVoy al {n}.\nEl color del {n} es bonito.\nUn {n} es suficiente.\nMis {p} están aquí."),
+    ...fill(pl(f), "La {n} está aquí.\nLas {p} están aquí.\nTengo una {n}.\nTengo la {n}.\nTengo dos {p}.\nEs una {n}.\nEs mi {n}.\nHay una {n}.\nHay una {n} aquí.\n¿Dónde está la {n}?\nVeo la {n}.\nMe gusta la {n}.\nMe gustó la {n}.\nMe gustan las {p}.\nVoy a la {n}.\nEl color de la {n} es bonito.\nMis {p} están aquí."),
     ...fill(verbs, "Yo {yo} hoy.\nTú {tu} hoy.\nÉl {el} hoy.\nElla {el} hoy.\nUsted {el} hoy.\nNosotros {nos} hoy.\nEllos {ellos} hoy.\nMi madre {el} hoy.\nCon ella {yo} mucho.\nCon él {yo} mucho.\nCon ella {el} mucho.\nA las ocho {el} en casa.\nA las ocho {tu} en casa.\nA las ocho {yo} en casa.\nA las ocho y veinte {el} en casa.\nA las ocho y veinte {tu} en casa.\nEl día dos {el} en casa.\nEl día dos {tu} en casa.\nVoy a {inf}.\nVoy a {inf} hoy.\nMe gusta {inf}.\nQuiero {inf}.\nYo {p1} ayer.\nÉl {p3} ayer.\nElla {p3} ayer.\nMi madre {p3} ayer.\nPara ella {yo} mucho.\nPuede {inf}.\nElla puede {inf}.\nPara mí {inf} es bueno.\nLa clase dos {el} mucho."),
     ...fill(nums, "Tengo {k}.\nSon las {k}.\nTengo {k} años.\nEstán las {k}.\nVivo en la calle {k}.\nLa habitación {k} es grande.\nHace {k} años.\nSoy de los {k}.\nSomos {k}."),
     ...fill(adj, "El libro es {m}.\nLa casa es {f}.\nEs un libro {m}.\nEs una casa {f}.\nLa casa del libro {m} es {f}.\nEl libro de la casa {f} es {m}.\nUna casa de color {m}.\nEl gato y la casa son {m}s.\nLas casas son {f}s.\nLos libros son {m}s."),
@@ -97,7 +97,7 @@ function es(): string[] {
     ...fill(words("puerta tienda farmacia"), "La {n} está cerrada.\nLa {n} es cerrada por la noche.\nLa {n} está abierta.\nLa {n} es abierta por Ana."),
     ...fill(words("Vietnam España Hanoi Madrid"), "Soy de {n}.\nEstoy en {n}.\nVengo de {n}.\nYo vengo de {n}.\nMi padre es de {n}.\nMi padre está en {n}.\nVoy a {n}."),
     ...fill(words("perro gato hotel banco"), "Está el {n}.\nHay un {n} cerca.\nEl {n} está cerca.\nEs un {n} cerca de mi casa.\nTiene un {n} cerca.\nTiene un {n}.\nHay un {n}."),
-    ...fill(words("me te le nos les", "o"), "{o} gusta el café.\n{o} gustan los gatos.\n{o} gusta mucho.\n{o} gusto mucho.\n{o} gusta el café y el té.\n{o} gustan el café y el té.\n{o} gusta bailar."),
+    ...fill(words("me te le nos les", "o"), "{o} gusta el café.\n{o} gustan los gatos.\n{o} gusta mucho.\n{o} gusto mucho.\n{o} gusta el café y el té.\n{o} gustan el café y el té.\n{o} gusta bailar.\n{o} gustó el café.\n{o} gustó la casa.\n{o} gustó bailar.\n{o} gustaron los gatos."),
   ];
 }
 

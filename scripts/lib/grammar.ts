@@ -14,7 +14,7 @@ import { existsSync, readFileSync, readdirSync } from "fs";
 import { z } from "zod";
 
 import { acceptedSentences, sentencesOf } from "../../src/lib/grammar/answers";
-import { compileRuleSet, detectRules, fixedPart, grammarUnits, tagsAgainst, type RuleSet } from "../../src/lib/grammar/detect";
+import { accentedWords, compileRuleSet, detectRules, fixedPart, grammarUnits, tagsAgainst, type RuleSet } from "../../src/lib/grammar/detect";
 import { languageRules } from "../../src/lib/languages";
 import type { LanguageRules } from "../../src/lib/languages/types";
 import type { Exercise } from "../../src/lib/types";
@@ -112,7 +112,8 @@ export function falseTags(set: RuleSet, sentences: readonly string[], rules: Lan
   const seen = new Set<string>();
   const folded = sentences.flatMap((text) => {
     const units = grammarUnits(text, set.unit, rules);
-    const id = units.join(" ");
+    // With its accents: "Me gustó el café" and "Me gusto el café" are the same units and two sentences.
+    const id = `${units.join(" ")}|${accentedWords(text).join(" ")}`;
     if (units.length === 0 || seen.has(id)) return [];
     seen.add(id);
     return [{ text, units, bag: new Set(units), fixed: fixedPart(set, units) }];
@@ -127,7 +128,9 @@ export function falseTags(set: RuleSet, sentences: readonly string[], rules: Lan
     for (const [i, n] of shared) {
       const k = folded[i]!;
       if (a === k || Math.abs(a.units.length - k.units.length) > MAX_LENGTH_GAP || far(n, Math.max(a.bag.size, k.bag.size))) continue;
-      for (const tag of tagsAgainst(set, a.units, k.units)) out.push({ rule: tag.ruleId, said: a.text, key: k.text });
+      // The quick reading knows no accents; what the app would say decides.
+      if (tagsAgainst(set, a.units, k.units).length === 0) continue;
+      for (const tag of detectRules(set, a.text, [k.text], rules)) out.push({ rule: tag.ruleId, said: a.text, key: k.text });
     }
   }
   return out;

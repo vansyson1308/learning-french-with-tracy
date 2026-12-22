@@ -247,12 +247,12 @@ export function tagsAgainst(set: RuleSet, answer: readonly string[], key: readon
   return first && second ? [first, second] : [];
 }
 
-const accentedWords = (text: string) => new Set(text.toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? []);
+export const accentedWords = (text: string): string[] => text.toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? [];
 
 /** The rule set for one pair of texts: without the detectors that an accent in only one of them silences. */
 function audible(set: RuleSet, answer: string, key: string): RuleSet {
   if (!set.detectors.some((d) => d.silentOn)) return set;
-  const [a, k] = [accentedWords(answer), accentedWords(key)];
+  const [a, k] = [new Set(accentedWords(answer)), new Set(accentedWords(key))];
   const only = [...[...a].filter((w) => !k.has(w)), ...[...k].filter((w) => !a.has(w))];
   const detectors = set.detectors.filter((d) => !d.silentOn || !only.some((w) => d.silentOn!.test(w)));
   return detectors.length === set.detectors.length ? set : { ...set, detectors, known: new Map() };
