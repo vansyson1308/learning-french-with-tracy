@@ -10,7 +10,7 @@ import {
   type PlacementResult,
 } from "./assessment/types";
 import { defaultCourseId } from "./course-profile";
-import { addDays, dayString, localWeek } from "./dates";
+import { dayString, localWeek } from "./dates";
 import { serializeCardKey } from "./learning/card-key";
 import { DAILY_NEW_WORDS_DEFAULT, normalizeDailyNewWords } from "./learning/daily-words-setting";
 import { KEEP_WARM_DEFAULT } from "./learning/keep-warm-setting";
@@ -37,6 +37,7 @@ import {
   type UiLanguagePreference,
 } from "./persistence/migrations";
 import { isDue, reviewWord, type SrsEntry } from "./srs";
+import { streakAfterToday, streakStatus } from "./streak";
 
 export const XP_PER_LESSON = 15;
 export const XP_PERFECT_BONUS = 5;
@@ -231,15 +232,7 @@ function bumpDailyXp(state: ProgressState, amount: number, today: string) {
 
 /** Streak/day fields shared by lesson completion, replays and practice. */
 function activityBase(state: ProgressState, now: Date) {
-  const today = dayString(now);
-  const yesterday = dayString(addDays(now, -1));
-  const streak =
-    state.lastActiveDay === today
-      ? state.streak
-      : state.lastActiveDay === yesterday
-        ? state.streak + 1
-        : 1;
-  return { today, streak };
+  return { today: dayString(now), streak: streakAfterToday(state, now) };
 }
 
 function pruneDays(days: Record<string, DayActivity>) {
@@ -693,18 +686,15 @@ export function dailyXpToday(state: Pick<ProgressState, "dailyXp" | "dailyXpDay"
 }
 
 /**
- * The streak as it should be displayed *now*: the stored value goes stale if a
- * full day was missed (it's only recomputed on lesson completion).
+ * The streak as it should be displayed *now*: 0 while a longer pause rests it (two days off a week are free, see
+ * streak.ts); the stored value is only recomputed when the learner practises.
  */
 export function currentStreak(
-  state: Pick<ProgressState, "streak" | "lastActiveDay">,
+  state: Pick<ProgressState, "streak" | "lastActiveDay" | "activeDays">,
   now = new Date()
 ) {
-  const today = dayString(now);
-  const yesterday = dayString(addDays(now, -1));
-  return state.lastActiveDay === today || state.lastActiveDay === yesterday
-    ? state.streak
-    : 0;
+  const status = streakStatus(state, now);
+  return status.kind === "running" ? status.days : 0;
 }
 
 /** True once a lesson or practice session finished today (lights the flame). */
