@@ -4,11 +4,6 @@
   "nativeCode": "vi",
   "unit": "word",
   "classes": {
-    "third": [
-      "he",
-      "she",
-      "it"
-    ],
     "kin": [
       "mother",
       "father",
@@ -23,18 +18,7 @@
       "manager",
       "teacher",
       "mom",
-      "dad",
-      "lan",
-      "mai",
-      "minh",
-      "nam",
-      "anna"
-    ],
-    "other": [
-      "i",
-      "you",
-      "we",
-      "they"
+      "dad"
     ],
     "day": [
       "monday",
@@ -118,7 +102,6 @@
       "key",
       "ticket",
       "bus",
-      "room",
       "house",
       "bed",
       "chair",
@@ -134,15 +117,12 @@
       "job",
       "map",
       "umbrella",
-      "egg",
-      "apple",
       "computer",
       "uniform",
-      "engineer",
       "appointment",
-      "manager",
       "shop",
-      "hotel"
+      "hotel",
+      "jacket"
     ],
     "adj": [
       "red",
@@ -154,47 +134,11 @@
       "black",
       "blue",
       "green",
-      "hot",
-      "cold",
       "good",
       "nice",
       "beautiful",
-      "clean",
       "long",
-      "short",
-      "happy",
-      "tired"
-    ],
-    "verb": [
-      "work",
-      "live",
-      "like",
-      "love",
-      "want",
-      "need",
-      "eat",
-      "drink",
-      "go",
-      "have",
-      "speak",
-      "know",
-      "play",
-      "read",
-      "watch",
-      "come",
-      "cook",
-      "wash",
-      "sleep",
-      "study",
-      "help",
-      "understand"
-    ],
-    "likeverb": [
-      "like",
-      "love",
-      "want",
-      "need",
-      "enjoy"
+      "short"
     ],
     "plur": [
       "cat",
@@ -250,8 +194,6 @@
       "hour",
       "minute",
       "night",
-      "coffee",
-      "tea",
       "bottle",
       "cup",
       "box",
@@ -265,12 +207,10 @@
       "shoe",
       "window",
       "door",
-      "meal",
       "cake",
       "banana",
       "orange",
       "tomato",
-      "potato",
       "letter",
       "email",
       "message",
@@ -287,6 +227,229 @@
       "customer",
       "guest"
     ],
+    "tverb": [
+      "work",
+      "live",
+      "like",
+      "love",
+      "want",
+      "need",
+      "eat",
+      "drink",
+      "speak",
+      "know",
+      "play",
+      "read",
+      "watch",
+      "come",
+      "cook",
+      "wash",
+      "sleep",
+      "help",
+      "understand",
+      "start",
+      "open",
+      "close",
+      "cost",
+      "buy",
+      "sell",
+      "see",
+      "teach",
+      "drive",
+      "walk",
+      "wait",
+      "call",
+      "listen",
+      "learn",
+      "write",
+      "wear",
+      "take",
+      "give",
+      "make",
+      "get",
+      "leave",
+      "arrive",
+      "begin",
+      "finish",
+      "stop",
+      "pay",
+      "visit"
+    ],
+    "edverb": [
+      "work",
+      "live",
+      "like",
+      "love",
+      "want",
+      "need",
+      "play",
+      "watch",
+      "cook",
+      "wash",
+      "help",
+      "start",
+      "open",
+      "visit",
+      "call",
+      "finish",
+      "learn",
+      "listen",
+      "walk",
+      "talk"
+    ],
+    "base": [
+      "work",
+      "want",
+      "need",
+      "eat",
+      "drink",
+      "go",
+      "have",
+      "speak",
+      "know",
+      "play",
+      "understand",
+      "sleep",
+      "study",
+      "help",
+      "love",
+      "watch"
+    ],
+    "thirds": [
+      "works",
+      "wants",
+      "needs",
+      "eats",
+      "drinks",
+      "goes",
+      "has",
+      "speaks",
+      "knows",
+      "plays",
+      "understands",
+      "sleeps",
+      "studies",
+      "helps",
+      "loves",
+      "watches",
+      "lives"
+    ],
+    "verb": [
+      "work",
+      "live",
+      "like",
+      "love",
+      "want",
+      "need",
+      "eat",
+      "drink",
+      "go",
+      "have",
+      "speak",
+      "know",
+      "play",
+      "read",
+      "watch",
+      "come",
+      "cook",
+      "wash",
+      "sleep",
+      "study",
+      "help",
+      "understand"
+    ],
+    "likeverb": [
+      "like",
+      "love",
+      "want",
+      "need",
+      "enjoy"
+    ],
+    "food": [
+      "tea",
+      "coffee",
+      "rice",
+      "music",
+      "milk",
+      "beer",
+      "soup",
+      "fruit",
+      "noodles",
+      "bread"
+    ],
+    "state": [
+      "tired",
+      "happy",
+      "sad",
+      "angry",
+      "hungry",
+      "thirsty",
+      "sick",
+      "busy",
+      "ready",
+      "late",
+      "big",
+      "small",
+      "new",
+      "old",
+      "young",
+      "beautiful",
+      "nice",
+      "good",
+      "bad",
+      "expensive",
+      "cheap",
+      "hot",
+      "cold",
+      "important",
+      "married",
+      "single",
+      "sorry",
+      "afraid",
+      "tall",
+      "short",
+      "long",
+      "strong",
+      "difficult",
+      "easy",
+      "delicious",
+      "heavy",
+      "vietnamese",
+      "far"
+    ],
+    "ed": [
+      "cook",
+      "work",
+      "walk",
+      "play",
+      "watch",
+      "clean",
+      "visit",
+      "talk",
+      "call",
+      "start",
+      "wash",
+      "stay",
+      "help",
+      "finish"
+    ],
+    "did": [
+      "go",
+      "work",
+      "eat",
+      "drink",
+      "buy",
+      "see",
+      "come",
+      "sleep",
+      "cook",
+      "watch",
+      "play",
+      "study",
+      "visit",
+      "call",
+      "do"
+    ],
     "poss": [
       "my",
       "your",
@@ -302,7 +465,7 @@
       "id": "en:rule:third-person-s",
       "conceptId": "en:concept:present-do-does",
       "title": "He, she, it: động từ thêm -s",
-      "explain": "Với he, she, it hay một người, một vật, động từ thường ở hiện tại thêm -s: she works, he goes, it has. Với I, you, we, they thì không thêm.",
+      "explain": "Với he, she, it hay một người, một vật, một động từ thường (không phải can, will) ở thì hiện tại thêm -s: she works, he goes, it has. Với I, you, we, they thì không thêm.",
       "contrast": {
         "native": "Cô ấy làm việc. Tôi làm việc.",
         "target": "She works. I work.",
@@ -335,16 +498,21 @@
       ],
       "detect": [
         {
-          "pair": "(?!(?:read|put|cut|cost|let|hit|shut|set|hurt)>)(?:have>has|do>does|go>goes|(\\w+)y>\\1ies|(\\w{2,})>\\2e?s)",
-          "before": "(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna)(?: (?:always|often|usually|sometimes|never|also|really))?"
+          "pair": "(?:have>has|do>does|go>goes|(stud|carr)y>\\1ies|({tverb})>\\2e?s)",
+          "before": "(?:he|she|it|(?:my|your|his|her|our|their) {kin})(?: (?:always|often|usually|sometimes|never|also|really))?"
+        },
+        {
+          "pair": "(?:have>has|go>goes|({tverb})>\\1e?s)",
+          "before": "^(?:anna|lan|hoa|minh|mai|nam|tom)"
         },
         {
           "pair": "do>does",
-          "after": "(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna) \\w+.*"
+          "before": "(?:^|what|where|when|how|why)",
+          "after": "(?:he|she|it|(?:my|your|his|her|our|their) {kin}) (?!and\\b)\\w+"
         },
         {
-          "pair": "has>have|does>do|goes>go|(?!mrs>)(\\w+[^s])s>\\1",
-          "before": "{other}"
+          "pair": "has>have|does>do|goes>go|({tverb})e?s>\\1",
+          "before": "(?<!\\bof )(?:i|you|we|they)"
         }
       ]
     },
@@ -386,7 +554,7 @@
       "detect": [
         {
           "pair": "(?:not|no)>(?:do|does|did) not",
-          "before": "(?:{other}|(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna))",
+          "before": "(?:i|you|we|they|(?:he|she|(?:my|your|his|her|our|their) {kin}))",
           "after": "{verb}"
         },
         {
@@ -394,8 +562,8 @@
           "after": "{verb}"
         },
         {
-          "pair": "has>have|goes>go|went>go|had>have|came>come|ate>eat|(\\w+?)e?s>\\1|(\\w+)ed>\\2",
-          "before": "(?:do|does|did)(?: (?:you|he|she|it|they|we|i|{poss} {kin}|{kin}))?(?: not)?"
+          "pair": "has>have|goes>go|went>go|had>have|came>come|ate>eat|({tverb})e?s>\\1|({edverb})e?d>\\2",
+          "before": "(?:do|does|did)(?: (?:you|he|she|it|they|we|i|{poss} {kin}|the \\w+)(?: not)?| not)"
         }
       ]
     },
@@ -434,20 +602,50 @@
       "detect": [
         {
           "pair": ">(?:am|is|are)",
-          "before": "\\w+",
-          "after": "\\w+"
+          "before": "(?<!\\b(?:something|anything|nothing|all|and) )(?:i|you|he|she|it|we|they|this|that|these|those|(?:the|this|that|these|those|{poss}) (?!same|only|most|best)\\w+|lan|mai|minh|anna|tom)",
+          "after": "(?:(?:very|so|too|not|really|always) )?(?:{state}|(?:a|an|the|my|your|his|her|our|their) \\w+|(?:from|in|at|on|near|about|under|behind) \\w+|here|(?!(?:morning|evening|meeting|bring|sing|ring|swing|spring|king|building|wedding|anything|nothing|something|everything)\\b)\\w+ing)"
+        },
+        {
+          "pair": ">(?:am|is|are)",
+          "before": "(?:where|who|how|how old|how much|what)",
+          "after": "(?:you|he|she|it|they|the|my|your|his|her|this|that|these|those)"
+        },
+        {
+          "pair": ">(?:am|is)",
+          "before": "(?:i|he|she)",
+          "after": "(?:lan|hoa|minh|mai|nam|anna|tom)$"
+        },
+        {
+          "pair": ">are",
+          "before": "(?:we|they|you)",
+          "after": "(?:students|nurses|workers|teachers|friends|doctors)$"
+        },
+        {
+          "pair": ">is",
+          "before": "(?:my|your|his|her) name",
+          "after": "(?!(?:and|on|in|here|at)\\b)\\w+"
+        },
+        {
+          "pair": ">(?:am|is)",
+          "before": "(?:i|he|she|it|{poss} {kin})",
+          "after": "(?:{num}|\\d+)(?: (?:{num}|years|dollars|o ?clock))?"
+        },
+        {
+          "pair": ">(?:is|are)",
+          "before": "there",
+          "after": "(?:a|an|some|no|many|{many}|\\d+) \\w+"
         },
         {
           "pair": "(?:is|are)>am",
-          "before": "i"
+          "before": "(?<!and )i"
         },
         {
           "pair": "(?:am|are)>is",
-          "before": "(?:{third}|this|that|(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna))"
+          "before": "(?<!and )(?:he|she|it|this|(?:my|your|his|her|our|their) {kin}|{poss} name)"
         },
         {
           "pair": "(?:am|is)>are",
-          "before": "(?:you|we|they|these|those)"
+          "before": "(?<!\\bof )(?:you|we|they|these|those)"
         }
       ]
     },
@@ -479,16 +677,27 @@
       "detect": [
         {
           "pair": "(?:am|is|are)>",
-          "before": "(?:{other}|(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna))",
-          "after": "(?:{verb}|works|lives|likes|loves|wants|needs|eats|drinks|goes|has|speaks|knows|plays|cooks)"
+          "before": "(?:i|you|we|they)",
+          "after": "{base}"
         },
         {
-          "pair": "(?:am|is|are) (\\w+)>\\1s",
-          "before": "(?:{other}|(?:{third}|(?:my|your|his|her|our|their) {kin}|lan|mai|minh|anna))"
+          "pair": "(?:am|is|are)>",
+          "before": "(?:i|you|we|they|(?:he|she|(?:my|your|his|her|our|their) {kin}))",
+          "after": "{thirds}"
+        },
+        {
+          "pair": "am>",
+          "before": "i",
+          "after": "like {food}"
+        },
+        {
+          "pair": "is (?:({base})>\\1s|(?:go|watch)>(?:goes|watches)|have>has|study>studies)",
+          "before": "(?:he|she|(?:my|your|his|her|our|their) {kin})"
         },
         {
           "pair": "(?:am|is|are) not>(?:do|does|did) not",
-          "after": "{verb}"
+          "before": "(?:i|you|we|they|(?:he|she|(?:my|your|his|her|our|their) {kin}))",
+          "after": "(?:{base}|like {food})"
         }
       ]
     },
@@ -530,11 +739,16 @@
       "detect": [
         {
           "pair": ">(?:a|an)",
-          "before": "(?:is|am|have|has|need|want|buy|see|do not have|does not have|there is|like|not)",
-          "after": "(?:(?:{adj}) )?{count}"
+          "before": "(?:is|am|have|has|need|want|buy|see|(?:is|am) not|there is)",
+          "after": "(?:{adj} )?{count}(?:$| (?:in|at|on|with|now|here|too|please|near)\\b)"
         },
         {
-          "pair": "a>an|an>a"
+          "pair": "a>an",
+          "after": "(?:hour|(?!(?:uni|use|usu|eu|one|once|ur)\\w*)[aeiou]\\w+)"
+        },
+        {
+          "pair": "an>a",
+          "after": "(?:uni\\w+|h(?!our|otel|istor|erb|onest|ono|eir)\\w{2,}|[b-dfgj-np-tv-z]\\w*[aeiou]\\w*)"
         }
       ]
     },
@@ -568,7 +782,8 @@
       "detect": [
         {
           "pair": "(?:child|childs|childrens)>children|(?:man|mans)>men|(?:woman|womans)>women|(?:person|persons)>people|(bab|famil|cit|countr|part|lad)y>\\1ies|({plur})>\\2e?s",
-          "before": "(?:{many}|\\d+)(?: {adj})?"
+          "before": "(?<!\\b(?:number|room|table|bus|gate|platform|page|line|floor|question|lesson|unit|at) )(?:{many}|[2-9]|\\d\\d+)(?: {adj})?",
+          "after": "(?:$|(?:in|at|on|for|from|please|now|here|with|to|every|are|and|but|or|of|today|ago|later)\\b|old$)"
         }
       ]
     },
@@ -601,7 +816,8 @@
       ],
       "detect": [
         {
-          "pair": "(?!(?:am|is|are|was|were|be|do|does|did|how|very|so|too|not) )(\\w+) ({adj})>\\2 \\1"
+          "pair": "({count}|{plur}s) ({adj})>\\2 \\1",
+          "before": "(?<!\\b(?:paint|paints|painted|make|makes|keep|cut|leave|get|find|call) )(?:a|an|two|three|four|five|many|some)"
         }
       ]
     },
@@ -609,7 +825,7 @@
       "id": "en:rule:very-much",
       "conceptId": "en:concept:adjectives-very-too",
       "title": "Rất thích: like … very much",
-      "explain": "Một mình very không đứng trước động từ. Nói I like it very much hoặc I really like it. Very đứng trước tính từ: very good.",
+      "explain": "Không đặt mỗi very trước động từ. Nói I like it very much hoặc I really like it. Very đứng trước tính từ: very good.",
       "contrast": {
         "native": "Tôi rất thích trà.",
         "target": "I like tea very much.",
@@ -687,11 +903,15 @@
       "detect": [
         {
           "pair": "(?:in|at)>on",
-          "after": "{day}s?"
+          "after": "{day}s?(?:$| (?:and|or|at|morning|afternoon|evening|night|with|because)\\b)"
         },
         {
           "pair": "(?:in|on)>at",
-          "after": "(?:(?:{num}|\\d+) (?:o ?clock|am|pm|thirty)|(?:{num}|\\d+)$|night$)"
+          "after": "(?:(?:{num}|\\d+) (?:o ?clock|am|pm|thirty)|night$)"
+        },
+        {
+          "pair": "on>at",
+          "after": "(?:{num}|\\d+)$"
         },
         {
           "pair": "(?:on|at)>in",
@@ -737,13 +957,29 @@
       ],
       "detect": [
         {
-          "pair": "goe?s?>went|ha(?:ve|s)>had|buys?>bought|eats?>ate|sees?>saw|comes?>came|drinks?>drank|gets?>got|sleeps?>slept|makes?>made|do(?:es)?>did|takes?>took|(?:am|is)>was|are>were|(\\w+?)s?>\\1e?d",
-          "before": "(?:yesterday|last \\w+).* ?\\w+"
+          "pair": "goe?s?>went|ha(?:ve|s)>had|buys?>bought|eats?>ate|sees?>saw|comes?>came|drinks?>drank|gets?>got|sleeps?>slept|makes?>made|takes?>took|({ed})s?>\\1e?d",
+          "before": "^(?:yesterday|last (?:night|week|month|year)) (?:i|you|he|she|it|we|they|(?:the|{poss}) \\w+|lan|mai|minh|anna)(?: (?:also|often|only))?",
+          "after": "(?!.*\\b(?:than|since|from|of|after|before|until|like|as|that|who|which|what|about|because|for|when|if)\\b)\\w+"
         },
         {
-          "pair": "goe?s?>went|ha(?:ve|s)>had|buys?>bought|eats?>ate|sees?>saw|comes?>came|drinks?>drank|gets?>got|sleeps?>slept|makes?>made|do(?:es)?>did|takes?>took|(?:am|is)>was|are>were|(\\w+?)s?>\\1e?d",
-          "before": "\\w+",
-          "after": "(?:.* )?(?:yesterday|last (?:night|week|month|year)|ago)"
+          "pair": "goe?s?>went|ha(?:ve|s)>had|buys?>bought|eats?>ate|sees?>saw|comes?>came|drinks?>drank|gets?>got|sleeps?>slept|makes?>made|takes?>took|({ed})s?>\\1e?d",
+          "before": "^(?:i|you|he|she|it|we|they|(?:the|{poss}) \\w+|lan|mai|minh|anna)(?: (?:also|often|only))?",
+          "after": "(?!.*\\b(?:than|since|from|of|after|before|until|like|as|that|who|which|what|about|because|for|when|if)\\b)(?!.*\\b(?:i|you|he|she|we|they|bought|made|left|came|saw|took|got|seen|been|gone|eaten|done|had|\\w{2,}ed (?:yesterday|last (?:night|week|month|year)))\\b)(?:\\w+ ){0,6}(?:(?:yesterday|last (?:night|week|month|year))|\\w+ \\w+ ago)$"
+        },
+        {
+          "pair": "(?:am|is)>was|are>were",
+          "before": "^(?:i|you|he|she|it|we|they|(?:the|{poss}) \\w+|lan|mai|minh|anna)(?: (?:also|often|only))?",
+          "after": "(?!.*\\b(?:than|since|from|of|after|before|until|like|as|that|who|which|what|about|because|for|when|if)\\b)(?!(?:the|a|an|{poss}|this|that) )(?!.*\\b(?:i|you|he|she|we|they)\\b)(?:\\w+ ){0,4}(?:yesterday|last (?:night|week|month|year))$"
+        },
+        {
+          "pair": "(?:am|is)>was|are>were",
+          "before": "^(?:yesterday|last (?:night|week|month|year)) (?:i|you|he|she|it|we|they|(?:the|{poss}) \\w+|lan|mai|minh|anna)(?: (?:also|often|only))?",
+          "after": "(?!.*\\b(?:than|since|from|of|after|before|until|like|as|that|who|which|what|about|because|for|when|if)\\b)\\w+"
+        },
+        {
+          "pair": "do(?:es)?>did",
+          "before": "^(?:(?:what|where|who|how) )?",
+          "after": "(?:i|you|he|she|we|they) {did}(?: \\w+){0,5} (?:yesterday|last (?:night|week|month|year))$"
         }
       ]
     }

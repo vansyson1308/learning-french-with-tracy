@@ -1894,3 +1894,23 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: new      src/content/grammar/ja.json
 - compile: new      src/content/grammar/ko.json
 - compile: new      src/content/grammar/zh.json
+
+## 2026-12-22 — P5e recheck: grammar detectors narrowed to closed lists; es-vi and it-vi accept their right answers with the subject pronoun too
+
+- compile: changed  src/content/assessment/it-checkpoints.json
+- compile: changed  src/content/grammar/de.json
+- compile: changed  src/content/grammar/en.json
+- compile: changed  src/content/grammar/es.json
+- compile: changed  src/content/grammar/fr-vi.json
+- compile: changed  src/content/grammar/fr.json
+- compile: changed  src/content/grammar/it.json
+- compile: changed  src/content/grammar/ja.json
+- compile: changed  src/content/grammar/ko.json
+- compile: changed  src/content/grammar/zh.json
+- compile: changed  src/content/packs/es-vi.json
+- compile: changed  src/content/packs/it-vi.json
+- compile: changed  src/content/speech/it-speech-items.json
+
+## 2026-12-22 — P5e recheck: grammar detectors narrowed to closed lists; es-vi and it-vi accept their right answers with the subject pronoun too
+
+- compile: changed  src/content/grammar/de.json

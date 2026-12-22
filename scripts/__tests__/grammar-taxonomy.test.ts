@@ -13,17 +13,19 @@ import { languageRules } from "../../src/lib/languages";
 import type { Exercise } from "../../src/lib/types";
 import { falseTags, loadTaxonomy, renderTaxonomy, rightAnswers, taxonomyErrors, tilesOf, validateGrammar, type TaxonomyFile } from "../lib/grammar";
 import { readJson } from "../lib/pipeline";
+import { HAND, neighbours } from "./helpers-grammar-neighbours";
 
-/** Language → its courses, and floors just under what was measured on 2026-12-22 (right sentences; tagged wrong answers), so lost coverage shows. */
+/** Language → its courses, and floors just under what was measured on 2026-12-22 (right sentences; tagged wrong answers), so lost coverage
+ * shows. de, ja, ko and zh went down on the same day: the tags that left were on answers that are right in some reading (パンで食べます, 今天是冷). */
 const COURSES: Record<string, { courseIds: string[]; right: number; tagged: number }> = {
-  de: { courseIds: ["de-vi"], right: 4900, tagged: 200 },
+  de: { courseIds: ["de-vi"], right: 4900, tagged: 195 },
   en: { courseIds: ["en-vi"], right: 4200, tagged: 140 },
   es: { courseIds: ["es-vi"], right: 4300, tagged: 65 },
   fr: { courseIds: ["fr-en", "fr-vi"], right: 1180, tagged: 85 },
   it: { courseIds: ["it-vi"], right: 3100, tagged: 240 },
-  ja: { courseIds: ["ja-vi"], right: 4000, tagged: 130 },
-  ko: { courseIds: ["ko-vi"], right: 13000, tagged: 210 },
-  zh: { courseIds: ["zh-vi"], right: 4300, tagged: 100 },
+  ja: { courseIds: ["ja-vi"], right: 4000, tagged: 115 },
+  ko: { courseIds: ["ko-vi"], right: 13000, tagged: 205 },
+  zh: { courseIds: ["zh-vi"], right: 4300, tagged: 95 },
 };
 
 const conceptsOf = (lang: string) => new Set((readJson(`content/${lang}/pedagogy/concepts.json`) as { concepts: { id: string }[] }).concepts.map((c) => c.id));
@@ -179,8 +181,8 @@ const NAMED: Record<string, [said: string, key: string, rule: string][]> = {
   es: [["Voy la playa.", "Voy a la playa.", "ir-a-infinitive"], ["Me gustan bailar.", "Me gusta bailar.", "gustar"], ["Ella vivo en Madrid.", "Ella vive en Madrid.", "verb-person"]],
   it: [["Ho due problema.", "Ho due problemi.", "plural-after-number"], ["Ho sei libro.", "Ho sei libri.", "plural-after-number"], ["Lei lavoro a Roma.", "Lei lavora a Roma.", "verb-person"]],
   fr: [["Nous allez au cinéma.", "Nous allons au cinéma.", "etre-avoir"], ["Je me appelle Lan.", "Je m'appelle Lan.", "elision"], ["Je suis besoin de toi.", "J'ai besoin de toi.", "avoir-age"]],
-  ja: [["パンで食べます。", "パンを食べます。", "object-wo"], ["部屋に子供があります。", "部屋に子供がいます。", "aru-iru"], ["日本で住んでいます。", "日本に住んでいます。", "place-de-ni"], ["昨日は寒いです。", "昨日は寒かったです。", "past-ending"]],
-  zh: [["他是非常高。", "他非常高。", "hen-adjective"], ["他高很。", "他很高。", "hen-adjective"], ["我有两十块。", "我有二十块。", "er-liang"], ["这个比那个是贵。", "这个比那个贵。", "bi-comparison"]],
+  ja: [["水に飲みます。", "水を飲みます。", "object-wo"], ["パンが食べます。", "パンを食べます。", "object-wo"], ["工場に働きます。", "工場で働きます。", "place-de-ni"], ["部屋に子供があります。", "部屋に子供がいます。", "aru-iru"], ["日本で住んでいます。", "日本に住んでいます。", "place-de-ni"], ["昨日は寒いです。", "昨日は寒かったです。", "past-ending"]],
+  zh: [["他高。", "他很高。", "hen-adjective"], ["我忙。", "我很忙。", "hen-adjective"], ["他是非常高。", "他非常高。", "hen-adjective"], ["他高很。", "他很高。", "hen-adjective"], ["我有两十块。", "我有二十块。", "er-liang"], ["这个比那个是贵。", "这个比那个贵。", "bi-comparison"]],
   ko: [["어제 머리가 아파요.", "어제 머리가 아팠어요.", "past-ending"], ["의사 아니예요.", "의사 아니에요.", "copula-shape"], ["지금 이 시예요.", "지금 두 시예요.", "native-sino-numbers"]],
 };
 describe("sentences the reviewers found", () => {
@@ -192,4 +194,27 @@ describe("sentences the reviewers found", () => {
       for (const [said, key, rule] of NAMED[lang] ?? []) expect([said, ...tags(said, key)]).toEqual([said, `${lang}:rule:${rule}`]);
     });
   }
+});
+
+/** More than two words apart (one in a short sentence) is no slip beside that sentence, and there are millions of such pairs. */
+const NOT_NEAR = (shared: number, size: number) => size - shared > (size > 4 ? 2 : 1);
+
+describe("right neighbours: the course's own words in the slots of every rule's right side", () => {
+  for (const [lang, { courseIds }] of Object.entries(COURSES)) {
+    test(`${lang}: no right sentence is called wrong beside another`, () => {
+      const set = compileRuleSet(loadTaxonomy(lang));
+      const rules = languageRules(lang);
+      const built = neighbours(lang);
+      expect(built.length).toBeGreaterThan(1000);
+      expect(HAND[lang]!.length).toBeGreaterThanOrEqual(15);
+      expect(HAND[lang]!.flatMap(([said, key]) => detectRules(set, said, [key], rules).map((t) => `${t.ruleId}: ${said} | ${key}`))).toEqual([]);
+      expect(falseTags(set, [...new Set([...built, ...rightAnswers(lang, courseIds).sentences])], rules, NOT_NEAR)).toEqual([]);
+    }, 60_000);
+  }
+
+  test("a detector that only knows the reviewer's sentence is found out", () => {
+    const loose = compileRuleSet({ ...loadTaxonomy("ja"), rules: [{ id: "ja:rule:x", detect: [{ pair: "ます>ました", before: ".*昨日(?!から|の).*", after: "$" }] }] });
+    const found = falseTags(loose, neighbours("ja"), languageRules("ja"), NOT_NEAR).map((t) => t.said);
+    expect(found).toContain("昨日買ったパンを食べます。");
+  }, 60_000);
 });

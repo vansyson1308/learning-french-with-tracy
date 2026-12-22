@@ -104,8 +104,11 @@ export function rightAnswers(lang: string, courseIds: readonly string[]): RightA
   return { groups, sentences: [...new Set(groups.flat())], items };
 }
 
-/** Right sentences that a detector would call wrong beside another right one. Every ordered pair is compared. */
-export function falseTags(set: RuleSet, sentences: readonly string[], rules: LanguageRules): { rule: string; said: string; key: string }[] {
+/** Sentences that share fewer than half of their words are further apart than any correction. */
+const FAR = (shared: number, size: number) => shared * 2 < size - 1;
+
+/** Right sentences that a detector would call wrong beside another right one. Every ordered pair is compared, `far` ones apart. */
+export function falseTags(set: RuleSet, sentences: readonly string[], rules: LanguageRules, far = FAR): { rule: string; said: string; key: string }[] {
   const seen = new Set<string>();
   const folded = sentences.flatMap((text) => {
     const units = grammarUnits(text, set.unit, rules);
@@ -119,12 +122,11 @@ export function falseTags(set: RuleSet, sentences: readonly string[], rules: Lan
   folded.forEach((f, i) => f.bag.forEach((u) => (having.get(at(f, u)) ?? having.set(at(f, u), []).get(at(f, u))!).push(i)));
   const out: { rule: string; said: string; key: string }[] = [];
   for (const a of folded) {
-    // Sentences that share fewer than half of their words are further apart than any correction.
     const shared = new Map<number, number>();
     for (const u of a.bag) for (const i of having.get(at(a, u))!) shared.set(i, (shared.get(i) ?? 0) + 1);
     for (const [i, n] of shared) {
       const k = folded[i]!;
-      if (a === k || Math.abs(a.units.length - k.units.length) > MAX_LENGTH_GAP || n * 2 < Math.max(a.bag.size, k.bag.size) - 1) continue;
+      if (a === k || Math.abs(a.units.length - k.units.length) > MAX_LENGTH_GAP || far(n, Math.max(a.bag.size, k.bag.size))) continue;
       for (const tag of tagsAgainst(set, a.units, k.units)) out.push({ rule: tag.ruleId, said: a.text, key: k.text });
     }
   }
