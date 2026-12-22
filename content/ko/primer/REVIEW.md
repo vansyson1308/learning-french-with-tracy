@@ -11,7 +11,7 @@ Review every Vietnamese line: correct, natural, clear for a beginner? The kana /
 | where | vi | en |
 |---|---|---|
 | title | Bảng chữ Hangul | Hangul |
-| intro | Hangul là chữ ghi âm: mỗi chữ cái (jamo) là một phụ âm hoặc một nguyên âm, và các jamo xếp lại thành một khối vuông ứng với một âm tiết. Thuộc 14 phụ âm và 10 nguyên âm cơ bản là bạn đã đánh vần được phần lớn chữ Hàn. | Hangul is an alphabet: each letter (jamo) is a consonant or a vowel, and the letters stack into a square block for each syllable. Learn the 14 basic consonants and 10 basic vowels and you can sound out most Korean words. |
+| intro | Hangul là chữ ghi âm: mỗi chữ cái (jamo) là một phụ âm hoặc một nguyên âm, và các jamo xếp lại thành một khối vuông ứng với một âm tiết. Bắt đầu với 14 phụ âm và 10 nguyên âm cơ bản, rồi đến phụ âm căng và bật hơi, nguyên âm ghép, phụ âm cuối và cách đọc liền. Cuối cùng là một bài kiểm tra nhanh. Bấm vào một chữ để nghe. | Hangul is an alphabet: each letter (jamo) is a consonant or a vowel, and the letters stack into a square block for each syllable. Start with the 14 basic consonants and 10 vowels, then the tense and aspirated consonants, the compound vowels, the final consonants and how words are read together. A quick check comes last. Tap a letter to hear it. |
 | jamo-and-blocks.title | Phụ âm, nguyên âm và cách ghép khối | Consonants, vowels and how blocks are built |
 | jamo-and-blocks.explanation | Mỗi khối luôn bắt đầu bằng một phụ âm. Âm tiết mở đầu bằng nguyên âm thì dùng ㅇ (không đọc) làm phụ âm đầu: 아 đọc là «a». Phụ âm cuối khối gọi là batchim và luôn nằm ở dưới cùng. | Every block starts with a consonant. A syllable that begins with a vowel takes the silent ㅇ as its first letter: 아 is read “a”. A final consonant, called batchim, always sits at the bottom. |
 | jamo-and-blocks.가 | Nguyên âm dọc (ㅏ ㅑ ㅓ ㅕ ㅣ) đứng bên phải phụ âm. | A vertical vowel (ㅏ ㅑ ㅓ ㅕ ㅣ) stands to the right of the consonant. |
@@ -19,3 +19,82 @@ Review every Vietnamese line: correct, natural, clear for a beginner? The kana /
 | jamo-and-blocks.한 | Phụ âm cuối (batchim) nằm dưới cùng: ㅎ + ㅏ + ㄴ = 한, chữ đầu của 한국 (Hàn Quốc). | The final consonant (batchim) goes underneath: ㅎ + ㅏ + ㄴ = 한, the first syllable of 한국 (Korea). |
 | jamo-and-blocks.note1 | ㅓ (eo) đọc gần «ơ», ㅡ (eu) gần «ư», ㅗ (o) như «ô», ㅜ (u) như «u». Đừng đọc eo thành «e-o»: đó chỉ là cách viết Latinh của một nguyên âm. | ㅓ (eo) is close to an open “uh”, ㅡ (eu) is said with spread lips; eo and eu are single vowels, not two letters. |
 | jamo-and-blocks.note2 | ㄱ ㄷ ㅂ ㅈ ở đầu từ nghe gần «c, t, p, ch» nhẹ; giữa hai nguyên âm thì kêu thành g, d, b, j. Vì vậy 가 viết là ga nhưng nghe gần «ca». | ㄱ ㄷ ㅂ ㅈ at the start of a word sound close to a soft k, t, p, ch; between vowels they are voiced (g, d, b, j). |
+| tense-aspirated.title | Phụ âm căng và bật hơi: 가, 까, 카 | Tense and aspirated consonants: 가, 까, 카 |
+| tense-aspirated.explanation | Năm phụ âm ㄱ ㄷ ㅂ ㅅ ㅈ có thêm dạng căng, viết đôi: ㄲ ㄸ ㅃ ㅆ ㅉ. Âm căng đọc siết cổ, không có hơi, gần «c, t, p» rất gọn của tiếng Việt. Bốn phụ âm ㅋ ㅌ ㅍ ㅊ (đã học) là âm bật hơi, có luồng hơi mạnh như «th» của tiếng Việt; ㅋ là «c» kèm hơi mạnh, không phải «kh». Ba âm này làm đổi nghĩa: 달 (mặt trăng), 딸 (con gái), 탈 (mặt nạ). So sánh với tiếng Việt chỉ là gần đúng; hãy nghe và nhại lại. | ㄱ ㄷ ㅂ ㅅ ㅈ each have a tense form, written double: ㄲ ㄸ ㅃ ㅆ ㅉ, said with a tight throat and no breath. ㅋ ㅌ ㅍ ㅊ (already learnt) are aspirated, with a strong puff like Vietnamese th; ㅋ is a k with a puff, not Vietnamese kh. The three change the meaning: 달 (moon), 딸 (daughter), 탈 (mask). Vietnamese comparisons are only approximate; listen and repeat. |
+| tense-aspirated.row1 | Thường · căng · bật hơi | Plain · tense · aspirated |
+| tense-aspirated.row5 | ㅅ chỉ có dạng căng ㅆ, không có dạng bật hơi | ㅅ has a tense ㅆ but no aspirated form |
+| tense-aspirated.row6 | Cặp từ chỉ khác một âm | Words that differ in one sound |
+| tense-aspirated.달 | mặt trăng | moon |
+| tense-aspirated.딸 | con gái | daughter |
+| tense-aspirated.탈 | mặt nạ | mask |
+| tense-aspirated.불 | lửa | fire |
+| tense-aspirated.뿔 | sừng | horn |
+| tense-aspirated.풀 | cỏ | grass |
+| tense-aspirated.방 | phòng | room |
+| tense-aspirated.빵 | bánh mì | bread |
+| tense-aspirated.note1 | Mẹo: đặt bàn tay trước miệng. Với 카, 타, 파 bạn thấy hơi thổi mạnh; với 까, 따, 빠 gần như không có hơi. | Hold your hand before your mouth: 카 타 파 push air, 까 따 빠 almost none. |
+| tense-aspirated.note2 | RR viết âm căng bằng hai chữ (kk, tt, pp, ss, jj), nhưng đó là một âm, không phải hai. | RR writes a tense consonant with two letters, but it is one sound. |
+| compound-vowels.title | Nguyên âm ghép | Compound vowels |
+| compound-vowels.explanation | Mười một nguyên âm ghép từ các nét đã học. ㅐ và ㅔ ngày nay đọc gần như nhau, gần «e» của tiếng Việt. Thêm một nét ngắn là có âm «y»: ㅒ «ye», ㅖ «ye». ㅗ hoặc ㅜ đứng trước làm âm «w»: ㅘ «oa», ㅝ «uơ», ㅟ «uy». ㅙ, ㅚ, ㅞ nghe gần giống nhau, gần «uê». ㅢ đọc «ưi» ở đầu từ; sau phụ âm thường đọc «i»; làm trợ từ 의 thường đọc «ê». | Eleven vowels are built from the strokes you know. ㅐ and ㅔ sound nearly the same today. An extra short stroke adds a y-sound: ㅒ, ㅖ. A leading ㅗ or ㅜ adds a w-sound: ㅘ, ㅝ, ㅟ. ㅙ, ㅚ, ㅞ sound much alike. ㅢ is a quick «eu-i» at the start of a word, usually «i» after a consonant, and «e» as the particle 의. |
+| compound-vowels.row4 | Trong từ | In words |
+| compound-vowels.사과 | quả táo | apple |
+| compound-vowels.회사 | công ty | company |
+| compound-vowels.의자 | cái ghế | chair |
+| compound-vowels.왜 | tại sao | why |
+| compound-vowels.note1 | Trên bàn phím, ㅐ và ㅔ có phím riêng (giữ Shift để gõ ㅒ, ㅖ). Các chữ có ㅗ, ㅜ, ㅡ đứng trước gõ bằng hai phím: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ, ㅡ + ㅣ = ㅢ. | On a keyboard ㅐ and ㅔ have their own keys (Shift for ㅒ, ㅖ). Those that start with ㅗ, ㅜ, ㅡ take two: ㅗ + ㅏ = ㅘ, ㅜ + ㅓ = ㅝ, ㅡ + ㅣ = ㅢ. |
+| final-consonants.title | Phụ âm cuối (받침): bảy âm | Final consonants (받침): seven sounds |
+| final-consonants.explanation | Phụ âm ở đáy khối gọi là 받침. Viết có nhiều chữ, nhưng đọc chỉ có bảy âm cuối. Sáu âm tiếng Việt có sẵn: «k» (như «các»), «n», «t» (như «hát»), «m», «p» (như «họp»), «ng»; chúng cũng không bật ra: miệng khép lại rồi dừng. Âm thứ bảy, «l», tiếng Việt không có ở cuối: đầu lưỡi chạm lợi trên và giữ nguyên. ㄱ ㅋ ㄲ đọc «k»; ㅅ ㅆ ㅈ ㅊ ㅌ (và ㄷ) đọc «t»; ㅂ ㅍ đọc «p». | A consonant at the bottom of a block is a 받침. Many letters are written there, but only seven final sounds are said. Vietnamese has six of them, also unreleased: k, n, t, m, p, ng. The seventh, l, never ends a Vietnamese word: touch the gum with the tongue tip and hold. ㄱ ㅋ ㄲ read k; ㅅ ㅆ ㅈ ㅊ ㅌ (and ㄷ) read t; ㅂ ㅍ read p. |
+| final-consonants.row1 | Đọc «k» | Read k |
+| final-consonants.국 | canh | soup |
+| final-consonants.부엌 | bếp | kitchen |
+| final-consonants.밖 | bên ngoài | outside |
+| final-consonants.row2 | Đọc «t» | Read t |
+| final-consonants.옷 | quần áo | clothes |
+| final-consonants.낮 | ban ngày | daytime |
+| final-consonants.꽃 | hoa | flower |
+| final-consonants.row3 | Đọc «p» | Read p |
+| final-consonants.밥 | cơm | rice |
+| final-consonants.앞 | phía trước | front |
+| final-consonants.row4 | ㄴ ㄹ ㅁ ㅇ giữ âm của chúng | ㄴ ㄹ ㅁ ㅇ keep their sound |
+| final-consonants.산 | núi | mountain |
+| final-consonants.물 | nước | water |
+| final-consonants.몸 | cơ thể | body |
+| final-consonants.강 | sông | river |
+| final-consonants.note1 | Với 물, 달: nói «l» rồi giữ lưỡi ở đó, đừng đọc thành «n» và đừng thêm nguyên âm phía sau. | For 물 and 달, say l and keep the tongue there: not n, and no extra vowel after it. |
+| double-finals.title | Hai phụ âm cuối | Double final consonants |
+| double-finals.explanation | Một số khối có hai phụ âm ở đáy: 값, 닭, 앉다. Đứng một mình hoặc trước phụ âm, thường chỉ đọc một trong hai chữ: 값 [갑], 닭 [닥], 여덟 [여덜]. Trước nguyên âm thì chữ thứ hai thường nối sang khối sau: 읽어요 [일거요]. Học cách đọc cùng với từ. | Some blocks carry two consonants at the bottom: 값, 닭, 앉다. Alone or before a consonant only one is usually read: 값 [갑], 닭 [닥], 여덟 [여덜]. Before a vowel the second usually moves on: 읽어요 [일거요]. Learn the reading with the word. |
+| double-finals.값 | giá | price |
+| double-finals.닭 | con gà | chicken |
+| double-finals.여덟 | tám | eight |
+| double-finals.row2 | Trong động từ, tính từ | In verbs and adjectives |
+| double-finals.앉다 | ngồi | to sit |
+| double-finals.없다 | không có | not to have |
+| double-finals.읽다 | đọc | to read |
+| double-finals.많다 | nhiều | many |
+| sound-changes.title | Đọc liền: nối âm và biến âm | Reading words together: liaison and sound changes |
+| sound-changes.explanation | Tiếng Hàn đọc liền các khối, nên vài âm đổi khi đứng cạnh nhau. Chữ viết không đổi; chỉ cách đọc đổi. Dòng trong ngoặc vuông là cách đọc. Bạn không cần thuộc tên quy tắc: nghe nhiều rồi sẽ quen. | Korean reads blocks together, so some sounds change side by side. The spelling never changes, only the sound; the brackets show how a word is said. You need not learn the rule names: listening makes them familiar. |
+| sound-changes.row1 | Nối âm (연음): phụ âm cuối nối sang nguyên âm sau, trừ ㅇ (영어, 병원) | Liaison (연음): a final moves onto the next vowel, except ㅇ (영어, 병원) |
+| sound-changes.한국어 | tiếng Hàn | Korean |
+| sound-changes.음악 | âm nhạc | music |
+| sound-changes.옷이 | quần áo (chủ ngữ) | clothes (subject) |
+| sound-changes.row2 | Mũi hoá (비음화): ㅂ ㄱ trước ㄴ ㅁ đọc thành ㅁ ㅇ | Nasalisation (비음화): ㅂ ㄱ before ㄴ ㅁ become ㅁ ㅇ |
+| sound-changes.합니다 | làm (trang trọng) | do (formal) |
+| sound-changes.감사합니다 | cảm ơn | thank you |
+| sound-changes.한국말 | tiếng Hàn | Korean |
+| sound-changes.row3 | ㅎ cạnh ㄱ ㄷ ㅂ ㅈ làm chúng bật hơi; ㅎ ở cuối khối thì câm trước nguyên âm | ㅎ next to ㄱ ㄷ ㅂ ㅈ aspirates them; a final ㅎ is silent before a vowel |
+| sound-changes.좋다 | tốt | good |
+| sound-changes.축하합니다 | chúc mừng | congratulations |
+| sound-changes.좋아요 | tốt | good |
+| sound-changes.row4 | ㅌ trước 이 đọc thành ㅊ | ㅌ before 이 becomes ㅊ |
+| sound-changes.같이 | cùng nhau | together |
+| sound-changes.row5 | Căng hoá (경음화): sau ㄱ ㄷ ㅂ, phụ âm thường đọc căng — RR không ghi | Tensing (경음화): after ㄱ ㄷ ㅂ a plain consonant turns tense — RR does not show it |
+| sound-changes.학교 | trường học | school |
+| sound-changes.식당 | quán ăn | restaurant |
+| sound-changes.학생 | học sinh | student |
+| sound-changes.note1 | Dòng RR dưới chữ Hàn trong bài học ghi nối âm và mũi hoá (hamnida), nhưng không ghi căng hoá (hakgyo). | The RR line in the lessons shows liaison and nasalisation (hamnida) but not tensing (hakgyo). |
+| checkpoint.title | Kiểm tra nhanh chữ Hangul | Quick Hangul check |
+| checkpoint.intro | 20 câu: đọc chữ rồi chọn cách đọc La-tinh (RR), nghe rồi chọn chữ. Đúng từ 16 câu là qua. Làm lại bao nhiêu lần cũng được; bài học không bị khoá. | 20 questions: read a block and pick its RR, listen and pick the Hangul. 16 correct passes. Retake it as often as you like; no lesson is locked. |
+| checkpoint.passed | Bạn đã qua! Bạn đã đọc được chữ Hangul. Dòng La-tinh (RR) dưới chữ Hàn trong bài học vẫn hiện để giúp bạn khi cần. | You passed! You can read Hangul. The RR line under Korean text stays in the lessons to help when you need it. |
+| checkpoint.passedBadge | Đã qua bài kiểm tra Hangul | Hangul check passed |
+| checkpoint.entryRecommended | Nên làm trước bài 1: bảng chữ Hangul và một bài kiểm tra nhanh. | Best before lesson 1: the Hangul tables and a quick check. |
+| checkpoint.entryPassed | Đã qua bài kiểm tra Hangul — xem lại bảng chữ lúc nào cũng được. | Hangul check passed — review the tables any time. |

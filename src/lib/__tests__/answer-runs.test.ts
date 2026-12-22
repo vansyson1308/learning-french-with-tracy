@@ -123,9 +123,9 @@ describe("(c) the frame of a whole spoken answer (zh plugin data)", () => {
   });
 });
 
-describe("every other plugin declares no slot runs and no frame: outcomes unchanged", () => {
+describe("every plugin but zh and ko (P4e review) declares no slot runs and no frame: outcomes unchanged", () => {
   test("no data", () => {
-    for (const code of ["fr", "en", "es", "de", "it", "pt", "vi", "ja", "ko"]) {
+    for (const code of ["fr", "en", "es", "de", "it", "pt", "vi", "ja"]) {
       const rules = languageRules(code);
       expect(rules.slotRuns).toBeUndefined();
       expect(rules.utteranceFrame).toBeUndefined();
@@ -142,5 +142,14 @@ describe("every other plugin declares no slot runs and no frame: outcomes unchan
   test("ja stays as it was (no opt-in)", () => {
     const ja = languageRules("ja");
     expect(says(ja, "ありがとうね", ["ありがとう"])).toBe(false);
+  });
+});
+
+describe("ko plugin data: one of the thing may stand inside a slot, another number may not", () => {
+  const koL = languageRules("ko").withLexicon!({ entries: ["침대", "이", "가", "한", "두", "세", "네", "개"].map((surface) => ({ surface })) });
+  test("침대 있어요 finds 침대가 한 개 있어요 and 침대 한 개가 있어요, not 두 개 / 세 개", () => {
+    const bed = [slot("bed", ["침대 있어요"])];
+    for (const text of ["침대가 있어요.", "침대가 한 개 있어요.", "침대 한 개가 있어요.", "침대가 1개 있어요."]) expect(matched(koL, text, bed)).toEqual(["bed"]);
+    for (const text of ["침대가 두 개 있어요.", "침대 세 개가 있어요.", "침대가 4개 있어요."]) expect(matched(koL, text, bed)).toEqual([]);
   });
 });

@@ -1,0 +1,49 @@
+{"id": "ko.cpi.s1.num_cheap", "severity": "P1", "decision": "adapt", "change": "Section 1: 이거 팔천 원이에요. → Cái này giá tám nghìn won. Section 2 now samples ko.obj.numbers.two_systems, 2 items a form: a 세 시 십 분 + 스무 살, b 여덟 시 이십 분 + 세 명. Placement has a cluster numbers_native (네 시, anchor ud-l0); ko.pli.s1.price is 구천 원 (삼천 원 was a lesson item)", "reason": "one native item a form is under the 2-item floor, and a clock time needs both systems at once"}
+{"id": "ko.cpi.s2.haeyo_go", "severity": "P0", "decision": "accept", "change": "lead: conj() in ko-assessment.py must take the automatic 합쇼체 alternative of ko_text.py for haeyo cells (haeyo_go, haeyo_buy, ko.pli.s2.study)"}
+{"id": "ko.cpi.s2.hangul_cha", "severity": "P1", "decision": "accept", "change": "Chữ nào có cách viết La-tinh (RR) là \"cha\"? / \"ga\"?; the two RR items are now one in each form"}
+{"id": "ko.cpi.s2.pol_meeting", "severity": "P1", "decision": "adapt", "change": "저는 남입니다. against 저는 남이에요. / 나는 남이야. / 저는 남이 아니에요.", "reason": "저는 with 남이야 mixes two styles; 나는 남이야 is a real 반말 sentence"}
+{"id": "ko.cpi.s2.pol_bank", "severity": "P1", "decision": "accept", "change": "Nhân viên ngân hàng chào khách. Câu nào trang trọng nhất? Also: pol_sorry replaced by pol_job (공장에서 일해요.), so each form has one 합쇼체 and one 해요체 item"}
+{"id": "ko.cpi.s2.pol_daily", "severity": "P2", "decision": "accept", "change": "Một đồng nghiệp lớn tuổi hỏi buổi sáng bạn hay uống gì. …"}
+{"id": "ko.cpi.s2.type_study", "severity": "P0", "decision": "adapt", "change": "한국말, 배우다 and -고 있어요 with their 합쇼체 forms and 저는 are accepted", "reason": "나는 is left out: variants() in ko_text.py puts 저는 before it and accepts 저는 나는 … (lead)"}
+{"id": "ko.read.cp3_notice_staff", "severity": "P1", "decision": "adapt", "change": "lead: ko-reception-s3.py — remove the last block 사장님 of cp3_notice_staff; cp3_msg_leader: remove 반장님 and set the title 반장님 문자. No question depends on them", "reason": "사장 / 반장 are not lexemes"}
+{"id": "ko.cpi.s3.dict_helmet", "severity": "P2", "decision": "accept", "change": "ann_helmet: listening comprehension on the same clip, \"Bạn phải làm gì?\" → đội mũ bảo hộ"}
+{"id": "ko.cpi.s3.msg_time", "severity": "P2", "decision": "accept", "change": "Both questions on a text are in one form: a msg_lan, notice_shop, text_friend; b msg_leader, notice_staff (now reading.notices_info), text_week; one sign in each form (비상구 / 출입 금지). New questions leader_bring, staff_closed, sign_exit; shop_pay dropped. two_forms() stops the pipeline if a record is in both forms"}
+{"id": "ko.cpi.s3.req_write", "severity": "P2", "decision": "accept", "change": "-아/어 주십시오 with and without the space, for the 3 clozes (rule in conj())"}
+{"id": "ko.speak.cp4_vietnamese", "severity": "P0", "decision": "accept", "change": "lead: ko-speech-s4.py — requiredConcepts as proposed"}
+{"id": "ko.speak.cp4_thanks_water", "severity": "P0", "decision": "accept", "change": "lead: ko-speech-s4.py — requiredConcepts for the listed items"}
+{"id": "ko.speak.cp4_price_tea", "severity": "P0", "decision": "accept", "change": "lead: engine (digit prices above 100) and ko-speech-s4.py — variants of cp4_price_tea and a1cap_price_coffee"}
+{"id": "ko.speak.cp4_tickets_three", "severity": "P0", "decision": "accept", "change": "lead: ko-speech-s4.py — requiredConcepts and variants as proposed"}
+{"id": "ko.speak.cp4_desc_dog", "severity": "P0", "decision": "accept", "change": "lead: ko-speech-s4.py — requiredConcepts and variants of the 4 describe items"}
+{"id": "ko.speak.pl_big_car", "severity": "P0", "decision": "accept", "change": "lead: ko-speech-s4.py — requiredConcepts with 차"}
+{"id": "ko.speak.cp4_desc_bag", "severity": "P2", "decision": "accept", "change": "lead: ko-speech-s4.py — remove the bare adjective variants"}
+{"id": "ko.speak.cp4_job", "severity": "P1", "decision": "accept", "change": "lead: ko-speech-s4.py — cue \"nhân viên công ty\", target 저는 회사원이에요"}
+{"id": "ko.write.cp5_note_late", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — slots late and sorry"}
+{"id": "ko.write.cp5_mail_shift", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — slot rest"}
+{"id": "ko.write.cp5_note_sick", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — slot rest of cp5_note_sick and a1cap_mail_absent"}
+{"id": "ko.write.cp5_note_movie", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — slot invite"}
+{"id": "ko.write.cp5_room", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — slots bed and small"}
+{"id": "ko.write.cp5_like_music", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — slot like"}
+{"id": "ko.write.cp5_profile_hoa", "severity": "P1", "decision": "accept", "change": "lead: ko-writing-s5.py — -이고 / -고 forms of the names"}
+{"id": "ko.write.a1cap_mail_absent", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — repeatable noun, time and name slots"}
+{"id": "ko.write.cp5_sister", "severity": "P1", "decision": "accept", "change": "lead: ko-writing-s5.py — slot sister (언니); also Thuỷ → Thúy"}
+{"id": "ko.write.cp5_form_center", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — phone numbers without hyphens"}
+{"id": "ko.cpi.s5.neg_movie", "severity": "P0", "decision": "adapt", "change": "영화는 안 봐요 and its forms (저는, -지 않아요, 합쇼체) are accepted", "reason": "나는 영화를 안 봐요 is left out: variants() turns it into 저는 나는 … (lead)"}
+{"id": "ko.scenario.a1cap_friend_plan/l0b", "severity": "P0", "decision": "accept", "change": "lead: ko-scenarios-s6.py — rephrase and concepts"}
+{"id": "ko.scenario.cp6_pharmacy/l1", "severity": "P0", "decision": "accept", "change": "lead: ko-scenarios-s6.py — question forms for question nodes"}
+{"id": "ko.scenario.cp6_store_pay/l1", "severity": "P0", "decision": "accept", "change": "lead: ko-scenarios-s6.py — receipt concepts"}
+{"id": "ko.scenario.a1cap_first_day/l0", "severity": "P0", "decision": "accept", "change": "lead: ko-scenarios-s6.py — concepts of l0 and l1"}
+{"id": "ko.scenario.cp6_way_bank/l0", "severity": "P0", "decision": "accept", "change": "lead: ko-scenarios-s6.py — concepts of l0 and l1"}
+{"id": "ko.scenario.cp6_new_colleague/l0", "severity": "P0", "decision": "accept", "change": "lead: ko-scenarios-s6.py — -(이)라고 해요 / 합니다"}
+{"id": "ko.scenario.a1cap_neighbor/l1", "severity": "P0", "decision": "accept", "change": "lead: ko-scenarios-s6.py — 공장에 다녀요 and the others"}
+{"id": "ko.scenario.cp6_clinic_cough/l1", "severity": "P0", "decision": "accept", "change": "lead: ko-scenarios-s6.py — concepts of l0 and l1"}
+{"id": "ko.scenario.cp6_weekend/l0", "severity": "P1", "decision": "accept", "change": "lead: ko-scenarios-s6.py — the past verb is required"}
+{"id": "ko.scenario.cp6_pharmacy/l0", "severity": "P1", "decision": "accept", "change": "lead: ko-scenarios-s6.py — 아프다 is required"}
+{"id": "ko.scenario.cp6_call_office/l0", "severity": "P1", "decision": "accept", "change": "lead: ko-scenarios-s6.py — concepts of l0 and l1"}
+{"id": "ko.scenario.cp6_store_pay/l0", "severity": "P2", "decision": "accept", "change": "lead: ko-scenarios-s6.py — payment concepts"}
+{"id": "ko.read.a1cap_invite", "severity": "P1", "decision": "accept", "change": "lead: ko-reception-s3.py — 일곱 시부터예요. 올 수 있어요? (keys unchanged)"}
+{"id": "ko.write.a1cap_note_station", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — slot meet"}
+{"id": "ko.write.a1cap_note_home", "severity": "P0", "decision": "accept", "change": "lead: ko-writing-s5.py — slots home and place"}
+{"id": "ko.write.a1cap_note_bus", "severity": "P1", "decision": "accept", "change": "lead: ko-writing-s5.py — slot arrive"}
+{"id": "ko.cpi.s5.profile_mai", "severity": "P1", "decision": "accept", "change": "Form a: profile_hoa + profile_tuan; form b: profile_mai + profile_hung"}
+{"id": "ko.cpi.s5.form_bank", "severity": "P2", "decision": "accept", "change": "lead: ko-writing-s5.py — cp5_form_bank: 생년월일 or 외국인 등록 번호 in place of the address"}
+{"id": "ko.cpi.s5.neg_coffee", "severity": "P2", "decision": "adapt", "change": "\"Tôi không uống được cà phê.\" → 저는 커피를 못 마셔요., with 안 마셔요 / 많이 마셔요 / 차를 못 마셔요", "reason": "with 못 as the key, form a (neg_breakfast 안 + neg_coffee 못) mirrors form b (neg_movie 안 + neg_cannot 못)"}

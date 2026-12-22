@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "pipelineVersion": 3,
+  "storyPipelineVersion": 4,
+  "storyAudio": {
+    "bundled": false,
+    "reason": "ko has no clean recorded voice (content/audio/voice-casts.json: no-clean-voice, D-11): every story is read with the device's ko-KR voice, labelled \"Giọng đọc của máy\", or as text only (release/ASSET_DELIVERY.md)."
+  },
+  "note": "Korean has no bundled voice: no candidate passed the voice lineage gate (D-11, content/audio/voice-casts.json). Listening, dictation, speech models, partner lines and stories are read by the device's ko-KR voice (profile deviceVoiceScoredListening, QC 2026-11-05 §2). Google Cloud TTS is prepared and off until the owner decides B2.",
+  "engines": "content/audio/engines.json",
+  "voices": [],
+  "excludedVoices": []
+}

@@ -124,9 +124,20 @@ describe("courseProfile", () => {
     expect(courseProfile("zh-vi").capabilities.fsrs).toBe(true);
   });
 
+  test("ko-en (standalone since ko-vi) ships the Korean lexicon read-only: lexicon on, scheduler unchanged", () => {
+    const p = courseProfile("ko-en");
+    expect(p.role).toBe("standalone");
+    expect(p.idPrefix).toBe("ko:w:");
+    expect(p.capabilities.lexicon).toBe(true);
+    expect(p.capabilities.fsrs).toBe(false);
+    expect(p.capabilities.dailySession).toBe(false);
+    expect(courseProfile("ko-vi").role).toBeUndefined();
+    expect(courseProfile("ko-vi").capabilities.fsrs).toBe(true);
+  });
+
   test("every inherited course has no rich capability and no artifacts", () => {
     for (const course of catalog.courses) {
-      if (["fr-en", "fr-vi", "es-en", "es-vi", "de-en", "de-vi", "it-en", "it-vi", "en-vi", "ja-en", "ja-vi", "zh-en", "zh-vi"].includes(course.id)) continue;
+      if (["fr-en", "fr-vi", "es-en", "es-vi", "de-en", "de-vi", "it-en", "it-vi", "en-vi", "ja-en", "ja-vi", "zh-en", "zh-vi", "ko-en", "ko-vi"].includes(course.id)) continue;
       const p = courseProfile(course.id);
       for (const flag of ALL_FLAGS) expect(p.capabilities[flag]).toBe(false);
       expect(p.artifacts).toEqual({});

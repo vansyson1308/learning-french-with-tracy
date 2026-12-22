@@ -1,0 +1,3 @@
+{"id": "ko.write.p_ask", "severity": "P0", "decision": "accept", "change": "questions only: 어디 사세요, 어디에 사십니까, 어디에 삽니까, 집이 어디예요, 집이 어디세요 ...; 어디에 삽니다 and 어디에 사십시오 fail. Model 어디에 사세요?"}
+{"id": "ko.write.q_sick", "severity": "P0", "decision": "accept", "change": "rest: 쉬어도 될까요, 쉬어도 됩니까, 쉴 수 있을까요, 쉴 수 있어요; 쉬어도 됩니다 removed. Same list in cp5_note_sick, cp5_mail_shift and a1cap_mail_absent"}
+{"id": "ko.write.r_form_clinic", "severity": "P2", "decision": "accept", "change": "cue 'ngày 20 tháng 9 (viết 9월 20일)', model 란 | 9월 20일 | 010-8765-4321; cp5_form_clinic 4월 5일. The Hangul spelling still passes"}

@@ -691,8 +691,10 @@ export function validateStories(input: {
   const index = buildLexemeIndex(lang, input.lexicon, loadVerbForms(lang), resolutionBands);
   if (!input.syllabus) err("the target has no syllabus — stories are graded by syllabus band");
 
+  // No bundled story audio (ko: no clean recorded voice): the cast names no recorded voice, so there is none to look up.
+  const policy = input.storyAudio ?? storyAudioPolicy(lang);
   for (const [speaker, cast] of Object.entries(stories.voiceCast)) {
-    if (input.receptionVoices && !input.receptionVoices.has(cast.voiceId)) err(`voiceCast.${speaker} uses ${cast.voiceId}, not a voice of the reception manifest`);
+    if (policy.kind !== "none" && input.receptionVoices && !input.receptionVoices.has(cast.voiceId)) err(`voiceCast.${speaker} uses ${cast.voiceId}, not a voice of the reception manifest`);
   }
   const voiceOf = (s: "N" | "A" | "B") => `${stories.voiceCast[s].voiceId}|${stories.voiceCast[s].speaker}`;
 
@@ -746,7 +748,6 @@ export function validateStories(input: {
   // read with the device voice and need no asset): once a generation run has
   // produced story sentences, every sentence of a bundled story must resolve
   // to its committed asset; before that, text-only.
-  const policy = input.storyAudio ?? storyAudioPolicy(lang);
   const declared = storyAudioProblems(stories, policy);
   for (const e of declared.errors) err(e);
   for (const w of declared.warnings) warnings.push(`stories (${lang}): ${w}`);

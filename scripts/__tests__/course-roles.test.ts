@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "fs";
+import { readFileSync } from "fs";
 
 import { resolveCourseRoles, type CourseRole } from "../lib/course-roles";
 import { deriveProfiles, nativeArtifactPrefix, primaryNativeCodeOf } from "../lib/course-profiles";
@@ -123,14 +123,11 @@ describe("course roles (P3d)", () => {
     expect(derive(false)["zh-en"].hiddenFromOnboarding).toBe(true);
   });
 
-  test("P4a: in the shipped catalogue only the legacy es-en, de-en, it-en, ja-en (and zh-en, once zh-vi is compiled) are hidden from onboarding", () => {
+  test("P4a: in the shipped catalogue only the legacy es-en, de-en, it-en, ja-en, zh-en and ko-en are hidden from onboarding", () => {
     const shipped = JSON.parse(readFileSync("src/content/course-profiles.json", "utf8")) as {
       profiles: Record<string, { hiddenFromOnboarding?: boolean }>;
     };
     const hidden = Object.entries(shipped.profiles).filter(([, p]) => p.hiddenFromOnboarding).map(([id]) => id);
-    // zh-vi reaches src/content with the first zh compile (the audio bot commit; P4d): zh is A1-claimable then
-    // (a dry compile in memory, 2026-11-05), so zh-en leaves onboarding like ja-en.
-    const zhCompiled = existsSync("src/content/ids/zh.json");
-    expect(hidden).toEqual(["de-en", "es-en", "it-en", "ja-en", ...(zhCompiled ? ["zh-en"] : [])]);
+    expect(hidden).toEqual(["de-en", "es-en", "it-en", "ja-en", "ko-en", "zh-en"]);
   });
 });

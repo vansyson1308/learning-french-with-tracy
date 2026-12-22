@@ -3,6 +3,7 @@
  * pass every rule; each rule rejects the mistake it exists for.
  */
 import { describe, expect, test } from "bun:test";
+import { existsSync } from "fs";
 
 import { ScriptPrimerSchema, type ScriptPrimer } from "../../content/schema";
 import { readJson, romajiUntilPrimerErrors } from "../lib/pipeline";
@@ -39,7 +40,7 @@ describe("committed primers", () => {
     expect(validateScriptPrimers()).toEqual([]);
     for (const lang of PRIMER_LANGS) expect(validateScriptPrimerData(lang, load(lang))).toEqual([]);
   });
-  test("ja: full hiragana and katakana (46 + 25 dakuten + 33 yōon each) with っ and long vowels, and a 20-item checkpoint; zh 4 tones + neutral, 10 minimal pairs, 10 sound contrasts, 3 sandhi rules and a 20-item checkpoint; ko 14 + 10 jamo and 3 blocks", () => {
+  test("ja: full hiragana and katakana (46 + 25 dakuten + 33 yōon each) with っ and long vowels, and a 20-item checkpoint; zh 4 tones + neutral, 10 minimal pairs, 10 sound contrasts, 3 sandhi rules and a 20-item checkpoint; ko 14 + 10 jamo, 3 blocks, 5 sound sections and a 20-item checkpoint", () => {
     const ja = load("ja").sections.filter((s) => s.kind === "kanaTable") as Section<"kanaTable">[];
     const cells = (id: string) => ja.find((s) => s.id === id)!.rows.flatMap((r) => r.cells).filter((c) => c !== null).length;
     for (const script of ["hiragana", "katakana"]) {
@@ -53,8 +54,7 @@ describe("committed primers", () => {
     expect(checkpoint.items).toHaveLength(20);
     expect(checkpoint.passMark).toBe(16);
     expect(new Set(checkpoint.items.map((i) => i.kind))).toEqual(new Set(["kanaToRomaji", "soundToKana"]));
-    expect(load("ko").checkpoint).toBeUndefined();
-    const tones = section(load("zh"), "tones");
+        const tones = section(load("zh"), "tones");
     expect(tones.tones.map((t) => t.tone)).toEqual([1, 2, 3, 4, 5]);
     expect(tones.minimalPairs).toHaveLength(10);
     expect(section(load("zh"), "soundContrasts").contrasts).toHaveLength(10);
@@ -69,6 +69,13 @@ describe("committed primers", () => {
     expect(ko.consonants.map((c) => c.jamo)).toEqual(BASIC_CONSONANTS);
     expect(ko.vowels.map((v) => v.jamo)).toEqual(BASIC_VOWELS);
     expect(ko.blocks).toHaveLength(3);
+    const sounds = load("ko").sections.filter((s) => s.kind === "hangulSounds") as Section<"hangulSounds">[];
+    expect(sounds.map((s) => s.id)).toEqual(["tense-aspirated", "compound-vowels", "final-consonants", "double-finals", "sound-changes"]);
+    expect(sounds.slice(0, 4).map((s) => s.jamo?.length)).toEqual([5, 11, 15, 9]);
+    const koCheckpoint = load("ko").checkpoint!;
+    expect(koCheckpoint.items).toHaveLength(20);
+    expect(koCheckpoint.passMark).toBe(16);
+    expect(new Set(koCheckpoint.items.map((i) => i.kind))).toEqual(new Set(["hangulToRr", "soundToHangul"]));
   });
   test("compiled once per language with a D-10 review sheet listing every Vietnamese text", () => {
     const files = compileScriptPrimerFiles();
@@ -162,7 +169,11 @@ describe("checkpoint rules (P4c)", () => {
     ).toContain("always in the same position");
     expect(errorsAfter("zh", (p) => (p.checkpoint = structuredClone(load("ja").checkpoint))).join()).toContain("a kanaToRomaji item belongs to a kana primer");
     expect(errorsAfter("ja", (p) => (p.checkpoint = structuredClone(load("zh").checkpoint))).join()).toContain("a soundToPinyin item belongs to a tones primer");
-    expect(errorsAfter("ko", (p) => (p.checkpoint = structuredClone(load("zh").checkpoint))).join()).toContain("only a kana or a tones primer has a checkpoint");
+    // Merge of P4d and P4e: a Hangul primer may have a checkpoint, but only of Hangul items.
+    expect(errorsAfter("ko", (p) => (p.checkpoint = structuredClone(load("zh").checkpoint))).join()).toContain("a soundToPinyin item belongs to a tones primer");
+    expect(errorsAfter("ko", (p) => ((p.sections = p.sections.filter((s) => s.kind !== "hangulBlocks")), (p.checkpoint = structuredClone(load("zh").checkpoint)))).join()).toContain(
+      "only a kana, a tones or a Hangul primer has a checkpoint"
+    );
   });
 });
 
@@ -246,6 +257,70 @@ describe("hangul rules", () => {
         s.vowels = s.vowels.filter((v) => v.jamo !== "ㅜ");
       }).join()
     ).toContain("block 구 uses ㅜ, which the section does not teach");
+  });
+});
+
+/**
+ * P4e: the extended Hangul primer (tense consonants, compound vowels, 받침, double finals, sound changes and a
+ * checkpoint). Authored by content/ko/_drafts/_generators/ko-primer.py into the staged layer until ko-vi is promoted;
+ * once promoted, the committed primer is that file.
+ */
+describe("hangul sounds and the Hangul checkpoint (P4e)", () => {
+  const STAGED = "content/ko/_drafts/staged/content/ko/primer/script-primer.json";
+  const extended = (): ScriptPrimer => ScriptPrimerSchema.parse(readJson(existsSync(STAGED) ? STAGED : primerSourceRel("ko")));
+  const changed = (edit: (p: ScriptPrimer) => void) => {
+    const copy = structuredClone(extended());
+    edit(copy);
+    return validateScriptPrimerData("ko", copy).join("\n");
+  };
+  const sounds = (p: ScriptPrimer, id: string) => p.sections.find((s) => s.id === id) as Section<"hangulSounds">;
+  type Item = NonNullable<ScriptPrimer["checkpoint"]>["items"][number];
+  const hangulItem = <K extends "hangulToRr" | "soundToHangul">(p: ScriptPrimer, kind: K) => p.checkpoint!.items.find((i) => i.kind === kind) as Extract<Item, { kind: K }>;
+
+  test("the extended primer passes every rule: 5 sound sections, the 11 compound vowels, the 5 tense consonants, the 9 double finals, 20 items", () => {
+    const p = extended();
+    expect(validateScriptPrimerData("ko", p)).toEqual([]);
+    expect(p.sections.filter((s) => s.kind === "hangulSounds").map((s) => s.id)).toEqual(["tense-aspirated", "compound-vowels", "final-consonants", "double-finals", "sound-changes"]);
+    expect(sounds(p, "compound-vowels").jamo).toHaveLength(11);
+    expect(sounds(p, "tense-aspirated").jamo?.map((j) => j.jamo)).toEqual([..."ㄲㄸㅃㅆㅉ"]);
+    expect(sounds(p, "double-finals").jamo).toHaveLength(9);
+    expect(p.checkpoint?.items).toHaveLength(20);
+    expect(p.checkpoint?.messages?.passed.vi).toContain("RR");
+  });
+  test("a letter's RR in its position comes from the RR rules", () => {
+    expect(changed((p) => (sounds(p, "tense-aspirated").jamo![0]!.rr = "gg"))).toContain('ㄲ as an initial is "kk" in RR, not "gg"');
+    expect(changed((p) => (sounds(p, "compound-vowels").jamo![10]!.rr = "eui"))).toContain('ㅢ as a vowel is "ui" in RR, not "eui"');
+    expect(changed((p) => (sounds(p, "double-finals").jamo![0]!.rr = "ks"))).toContain('ㄳ as a final is "k" in RR, not "ks"');
+    expect(changed((p) => (sounds(p, "double-finals").jamo![0]!.position = "initial"))).toContain("ㄳ cannot be an initial");
+  });
+  test("an example's RR, its audio, and a pronounced spelling that does not read as the word", () => {
+    expect(changed((p) => (sounds(p, "tense-aspirated").rows[0]!.items[1]!.rr = "gga"))).toContain('까 is "kka" in RR, not "gga"');
+    expect(changed((p) => (sounds(p, "tense-aspirated").rows[0]!.items[1]!.audio.say = "가"))).toContain('audio of 까 says "가"');
+    expect(changed((p) => (sounds(p, "sound-changes").rows[1]!.items[0]!.said = "합니다"))).toContain("must be other hangul");
+    expect(changed((p) => (sounds(p, "sound-changes").rows[1]!.items[0]!.said = "함미다"))).toContain('whose RR "hammida" is not the word\'s "hamnida"');
+  });
+  test("tensing is checked as plain → tense initials, since RR does not write it", () => {
+    expect(changed((p) => (sounds(p, "sound-changes").rows[4]!.items[0]!.said = "학교"))).toContain("must be other hangul");
+    expect(changed((p) => (sounds(p, "sound-changes").rows[4]!.items[0]!.said = "학쿄"))).toContain("is not a tensing of plain initials");
+    expect(changed((p) => delete sounds(p, "sound-changes").rows[4]!.items[0]!.tensed)).toContain('whose RR "hakkkyo" is not the word\'s "hakgyo"');
+  });
+  test("checkpoint: the key is the RR reading, options are RR, no two Hangul options sound alike, every jamo is taught", () => {
+    expect(changed((p) => (hangulItem(p, "hangulToRr").options[hangulItem(p, "hangulToRr").correct] = "gga"))).toContain('까 reads "kka", not "gga"');
+    expect(changed((p) => (hangulItem(p, "hangulToRr").options[0] = "까"))).toContain('option "까" is not RR');
+    expect(
+      changed((p) => {
+        const i = hangulItem(p, "soundToHangul");
+        i.options = ["같이", "가치"];
+        i.audio.say = "같이";
+        i.correct = 0;
+      })
+    ).toContain("two options sound the same");
+    expect(changed((p) => (p.sections = p.sections.filter((s) => s.id !== "tense-aspirated")))).toContain("ㄸ is not taught by the primer");
+    expect(changed((p) => (hangulItem(p, "soundToHangul").audio.say = "달"))).toContain('audio says "달"');
+  });
+  test("Hangul items need a Hangul primer, kana items a kana primer", () => {
+    expect(validateScriptPrimerData("zh", { ...structuredClone(load("zh")), checkpoint: structuredClone(extended().checkpoint) }).join()).toContain("a hangulToRr item belongs to a Hangul primer");
+    expect(validateScriptPrimerData("ko", { ...structuredClone(extended()), checkpoint: structuredClone(load("ja").checkpoint) }).join()).toContain("a kanaToRomaji item belongs to a kana primer");
   });
 });
 

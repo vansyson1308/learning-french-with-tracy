@@ -173,47 +173,241 @@ could not confirm the characters the note names — those lines need the reviewe
 | 飛行機 | ひこうき | phi hành cơ | note (行) | 行: Unihan 17.0.0 kVietnamese lists only hàng; hành (to go) is the reading here. 機: kVietnamese may list only cơ in another sense; cơ (machine) is its reading here. |
 | 食堂 | しょくどう | thực đường | note (食) | 食: Unihan 17.0.0 has no kVietnamese for 食; thực is its standard Hán-Việt reading. |
 
-## ko — Tiếng Hàn / Korean (37)
+## ko — Tiếng Hàn / Korean (231)
 
 | word | hanja | Hán-Việt | check | note |
 |---|---|---|---|---|
-| 가족 | 家族 | gia tộc | Unihan |  |
+| 가격 | 價格 | giá cách | Unihan |  |
+| 가수 | 歌手 | ca thủ | Unihan |  |
+| 가족 | 家族 | gia tộc | Unihan | False friend: 가족 (家族) is a family (gia đình); Vietnamese gia tộc is a clan. |
+| 간호사 | 看護師 | khán hộ sư | Unihan |  |
+| 감기 | 感氣 | cảm khí | Unihan |  |
+| 건강 | 健康 | kiện khang | Unihan |  |
+| 건물 | 建物 | kiến vật | Unihan |  |
+| 검사 | 檢査 | kiểm tra | note (檢) | 檢: Unihan 17.0.0 lists only ghém for 檢 (a Nôm or variant reading); kiểm is its standard Hán-Việt reading. |
+| 결근 | 缺勤 | khuyết cần | Unihan |  |
+| 결혼 | 結婚 | kết hôn | note (婚) | 婚: Unihan 17.0.0 lists no kVietnamese reading for 婚 (a gap in the data); hôn is its standard Hán-Việt reading. |
 | 경제 | 經濟 | kinh tế | note (濟) | 濟: Unihan 17.0.0 has no kVietnamese for 濟; tế is the standard Hán-Việt reading. |
-| 공부 | 工夫 | công phu | Unihan |  |
+| 경찰 | 警察 | cảnh sát | note (警) | 警: Unihan 17.0.0 lists only khểnh for 警 (a Nôm or variant reading); cảnh is its standard Hán-Việt reading. |
+| 경찰서 | 警察署 | cảnh sát thự | note (警 署) | 警: Unihan 17.0.0 lists only khểnh for 警 (a Nôm or variant reading); cảnh is its standard Hán-Việt reading. 署: Unihan 17.0.0 lists only thợ for 署 (a Nôm or variant reading); thự is its standard Hán-Việt reading. |
+| 경험 | 經驗 | kinh nghiệm | Unihan |  |
+| 계단 | 階段 | giai đoạn | Unihan | False friend: 계단 (階段) is a staircase; Vietnamese giai đoạn means a stage or phase. |
+| 계란 | 鷄卵 | kê noãn | note (鷄 卵) | 鷄: Unihan 17.0.0 lists no kVietnamese reading for 鷄 (a gap in the data); kê is its standard Hán-Việt reading. 卵: Unihan 17.0.0 lists no kVietnamese reading for 卵 (a gap in the data); noãn is its standard Hán-Việt reading. |
+| 계약 | 契約 | khế ước | Unihan |  |
+| 계약서 | 契約書 | khế ước thư | Unihan |  |
+| 계좌 | 計座 | kế toạ | note (計 座) | 計: Unihan 17.0.0 lists only kể for 計 (a Nôm or variant reading); kế is its standard Hán-Việt reading. 座: Unihan 17.0.0 lists only toà for 座 (a Nôm or variant reading); toạ is its standard Hán-Việt reading. |
+| 고등학생 | 高等學生 | cao đẳng học sinh | Unihan | False friend: 고등학생 (高等學生) is a high-school pupil (học sinh cấp ba); Vietnamese cao đẳng is a junior college. |
+| 고향 | 故鄕 | cố hương | Unihan |  |
+| 공구 | 工具 | công cụ | Unihan |  |
+| 공부 | 工夫 | công phu | Unihan | False friend: 공부 (工夫) is studying (việc học); Vietnamese công phu means painstaking, elaborate. |
+| 공원 | 公園 | công viên | Unihan |  |
+| 공장 | 工場 | công trường | Unihan | False friend: 공장 (工場) is a factory; Vietnamese công trường is a construction site. |
+| 공항 | 空港 | không cảng | Unihan |  |
+| 공휴일 | 公休日 | công hưu nhật | Unihan |  |
+| 교대 | 交代 | giao đại | Unihan |  |
 | 교실 | 敎室 | giáo thất | Unihan |  |
+| 교환 | 交換 | giao hoán | note (換) | 換: Unihan 17.0.0 lists no kVietnamese reading for 換 (a gap in the data); hoán is its standard Hán-Việt reading. |
+| 구급차 | 救急車 | cứu cấp xa | Unihan |  |
 | 국가 | 國家 | quốc gia | Unihan |  |
+| 근로자 | 勤勞者 | cần lao giả | note (者) | 者: Unihan 17.0.0 lists no kVietnamese reading for 者 (a gap in the data); giả is its standard Hán-Việt reading. |
+| 근무 | 勤務 | cần vụ | Unihan | False friend: 근무 (勤務) is being on duty (làm việc, trực ca); Vietnamese cần vụ is an officer's orderly. |
+| 금연 | 禁煙 | cấm yên | note (煙) | 煙: Unihan 17.0.0 lists no kVietnamese reading for 煙 (a gap in the data); yên is its standard Hán-Việt reading. |
+| 금요일 | 金曜日 | kim diệu nhật | note (曜) | 曜: Unihan 17.0.0 lists no kVietnamese reading for 曜 (a gap in the data); diệu is its standard Hán-Việt reading. |
+| 금지 | 禁止 | cấm chỉ | Unihan |  |
+| 기계 | 機械 | cơ giới | Unihan |  |
+| 기분 | 氣分 | khí phân | Unihan |  |
+| 기숙사 | 寄宿舍 | ký túc xá | note (寄) | 寄: Unihan 17.0.0 lists only gửi for 寄 (a Nôm or variant reading); ký is its standard Hán-Việt reading. |
+| 기차 | 汽車 | khí xa | note (汽) | False friend: 기차 (汽車) is a train in Korean; in Chinese 汽車 is a car. 汽: Unihan 17.0.0 lists no kVietnamese reading for 汽 (a gap in the data); khí is its standard Hán-Việt reading. |
+| 남자 | 男子 | nam tử | note (子) | 子: Unihan 17.0.0 lists only tí for 子 (a Nôm or variant reading); tử is its standard Hán-Việt reading. |
+| 남편 | 男便 | nam tiện | Unihan |  |
+| 내과 | 內科 | nội khoa | Unihan |  |
+| 내년 | 來年 | lai niên | note (年) | 年: Unihan 17.0.0 lists only nên for 年 (a Nôm or variant reading); niên is its standard Hán-Việt reading. |
+| 내일 | 來日 | lai nhật | Unihan |  |
+| 냉장고 | 冷藏庫 | lãnh tàng khố | note (冷 藏 庫) | 冷: Unihan 17.0.0 lists only lạnh for 冷 (a Nôm or variant reading); lãnh is its standard Hán-Việt reading. 藏: Unihan 17.0.0 lists no kVietnamese reading for 藏 (a gap in the data); tàng is its standard Hán-Việt reading. 庫: Unihan 17.0.0 lists only kho for 庫 (a Nôm or variant reading); khố is its standard Hán-Việt reading. |
+| 농부 | 農夫 | nông phu | Unihan |  |
+| 농장 | 農場 | nông trường | Unihan | Partly a false friend: 농장 (農場) is any farm (trang trại), private ones too; Vietnamese nông trường is a large state farm. |
+| 단어 | 單語 | đơn ngữ | Unihan |  |
+| 대답 | 對答 | đối đáp | Unihan |  |
+| 대사관 | 大使館 | đại sứ quán | Unihan |  |
+| 대피 | 待避 | đãi tị | Unihan |  |
 | 대학 | 大學 | đại học | Unihan |  |
 | 대학교 | 大學校 | đại học hiệu | Unihan |  |
+| 대학생 | 大學生 | đại học sinh | Unihan |  |
 | 도서관 | 圖書館 | đồ thư quán | Unihan |  |
+| 도시 | 都市 | đô thị | Unihan |  |
+| 동료 | 同僚 | đồng liêu | Unihan |  |
 | 동물 | 動物 | động vật | Unihan |  |
+| 두통 | 頭痛 | đầu thống | Unihan |  |
+| 매일 | 每日 | mỗi nhật | Unihan |  |
+| 매주 | 每週 | mỗi chu | Unihan |  |
+| 면접 | 面接 | diện tiếp | note (面) | 面: Unihan 17.0.0 lists no kVietnamese reading for 面 (a gap in the data); diện is its standard Hán-Việt reading. |
+| 면허증 | 免許證 | miễn hứa chứng | Unihan |  |
+| 명절 | 名節 | danh tiết | Unihan |  |
+| 모자 | 帽子 | mạo tử | note (帽 子) | 帽: Unihan 17.0.0 lists only mão for 帽 (a Nôm or variant reading); mạo is its standard Hán-Việt reading. 子: Unihan 17.0.0 lists only tí for 子 (a Nôm or variant reading); tử is its standard Hán-Việt reading. |
+| 목요일 | 木曜日 | mộc diệu nhật | note (曜) | 曜: Unihan 17.0.0 lists no kVietnamese reading for 曜 (a gap in the data); diệu is its standard Hán-Việt reading. |
+| 문자 | 文字 | văn tự | Unihan | False friend: 문자 (文字) is a text message here; Vietnamese văn tự is a script or a written deed. |
 | 문제 | 問題 | vấn đề | note (問 題) | 問, 題: Unihan 17.0.0 has no kVietnamese for either; vấn đề is the standard Hán-Việt reading. |
 | 문화 | 文化 | văn hoá | Unihan |  |
+| 물건 | 物件 | vật kiện | Unihan |  |
+| 미국 | 美國 | Mỹ quốc | note (美) | 美: Unihan 17.0.0 lists only mỉ for 美 (a Nôm or variant reading); mỹ is its standard Hán-Việt reading. |
+| 미용실 | 美容室 | mỹ dung thất | note (美) | 美: Unihan 17.0.0 lists only mỉ for 美 (a Nôm or variant reading); mỹ is its standard Hán-Việt reading. |
+| 박물관 | 博物館 | bác vật quán | Unihan |  |
+| 반찬 | 飯饌 | phạn soạn | note (飯) | 飯: Unihan 17.0.0 lists no kVietnamese reading for 飯 (a gap in the data); phạn is its standard Hán-Việt reading. |
+| 백화점 | 百貨店 | bách hoá điếm | Unihan |  |
+| 번호 | 番號 | phiên hiệu | Unihan | Partly a false friend: 번호 (番號) is any number (số), such as a phone or room number; Vietnamese phiên hiệu is a military unit's designation. |
 | 병원 | 病院 | bệnh viện | Unihan |  |
+| 보험 | 保險 | bảo hiểm | Unihan |  |
+| 보호구 | 保護具 | bảo hộ cụ | Unihan |  |
+| 부품 | 部品 | bộ phẩm | Unihan |  |
+| 불량 | 不良 | bất lương | Unihan | False friend: 불량 (不良) is a defective item; Vietnamese bất lương means dishonest. |
+| 비상구 | 非常口 | phi thường khẩu | Unihan | False friend: 비상 (非常) here means emergency; Vietnamese phi thường means extraordinary. |
+| 비행기 | 飛行機 | phi hành cơ | note (行) | 行: Unihan 17.0.0 lists only hàng for 行 (a Nôm or variant reading); hành is its standard Hán-Việt reading. |
+| 사고 | 事故 | sự cố | Unihan | False friend: 사고 (事故) is an accident (tai nạn); Vietnamese sự cố is closer to an incident or a breakdown. |
+| 사무실 | 事務室 | sự vụ thất | Unihan |  |
+| 사업장 | 事業場 | sự nghiệp trường | Unihan |  |
 | 사진 | 寫眞 | tả chân | Unihan |  |
+| 상자 | 箱子 | tương tử | note (箱 子) | 箱: Unihan 17.0.0 lists only rương for 箱 (a Nôm or variant reading); tương is its standard Hán-Việt reading. 子: Unihan 17.0.0 lists only tí for 子 (a Nôm or variant reading); tử is its standard Hán-Việt reading. |
+| 상처 | 傷處 | thương xứ | note (處) | 處: Unihan 17.0.0 lists only xử for 處 (a Nôm or variant reading); xứ is its standard Hán-Việt reading. |
+| 생선 | 生鮮 | sinh tiên | Unihan |  |
 | 생일 | 生日 | sinh nhật | Unihan |  |
+| 생활 | 生活 | sinh hoạt | Unihan | Partly a false friend: 생활 (生活) is life, living (cuộc sống); Vietnamese sinh hoạt is daily activity. |
+| 서류 | 書類 | thư loại | Unihan |  |
 | 선생 | 先生 | tiên sinh | Unihan |  |
 | 세계 | 世界 | thế giới | Unihan |  |
+| 세탁기 | 洗濯機 | tẩy trạc cơ | note (濯) | 濯: Unihan 17.0.0 lists no kVietnamese reading for 濯 (a gap in the data); trạc is its standard Hán-Việt reading. |
+| 소녀 | 少女 | thiếu nữ | note (少 女) | 少: Unihan 17.0.0 lists only thiểu for 少 (a Nôm or variant reading); thiếu is its standard Hán-Việt reading. 女: Unihan 17.0.0 lists only nữa for 女 (a Nôm or variant reading); nữ is its standard Hán-Việt reading. |
+| 소년 | 少年 | thiếu niên | note (少 年) | 少: Unihan 17.0.0 lists only thiểu for 少 (a Nôm or variant reading); thiếu is its standard Hán-Việt reading. 年: Unihan 17.0.0 lists only nên for 年 (a Nôm or variant reading); niên is its standard Hán-Việt reading. |
+| 소화기 | 消火器 | tiêu hoả khí | Unihan |  |
+| 소화제 | 消化劑 | tiêu hoá tễ | Unihan |  |
+| 송금 | 送金 | tống kim | Unihan |  |
+| 수수료 | 手數料 | thủ số liệu | Unihan |  |
+| 수업 | 授業 | thụ nghiệp | Unihan |  |
+| 수영장 | 水泳場 | thuỷ vịnh trường | note (泳) | 泳: Unihan 17.0.0 lists no kVietnamese reading for 泳 (a gap in the data); vịnh is its standard Hán-Việt reading. |
+| 수요일 | 水曜日 | thuỷ diệu nhật | note (曜) | 曜: Unihan 17.0.0 lists no kVietnamese reading for 曜 (a gap in the data); diệu is its standard Hán-Việt reading. |
+| 수확 | 收穫 | thu hoạch | Unihan |  |
+| 숙제 | 宿題 | túc đề | note (題) | 題: Unihan 17.0.0 lists no kVietnamese reading for 題 (a gap in the data); đề is its standard Hán-Việt reading. |
 | 시간 | 時間 | thời gian | note (時) | 時: Unihan 17.0.0 kVietnamese lists only thì; thời is the reading in 時間 (thời gian). |
-| 시장 | 市場 | thị trường | Unihan |  |
+| 시내 | 市內 | thị nội | Unihan |  |
+| 시장 | 市場 | thị trường | Unihan | Partly a false friend: 시장 (市場) at A1 is a street market (chợ); Vietnamese thị trường is the market in the economic sense. |
+| 시청 | 市廳 | thị sảnh | note (廳) | 廳: Unihan 17.0.0 lists no kVietnamese reading for 廳 (a gap in the data); sảnh is its standard Hán-Việt reading. |
+| 시험 | 試驗 | thí nghiệm | Unihan | False friend: 시험 (試驗) is an exam; Vietnamese thí nghiệm is an experiment. |
 | 식당 | 食堂 | thực đường | note (食) | 食: Unihan 17.0.0 has no kVietnamese for 食; thực is its standard Hán-Việt reading. |
+| 식사 | 食事 | thực sự | note (食) | False friend: 식사 (食事) is a meal; the living Vietnamese thực sự ("really, truly") is another compound (實事), so the reading gives no hint. 食: Unihan 17.0.0 lists no kVietnamese reading for 食 (a gap in the data); thực is its standard Hán-Việt reading. |
 | 신문 | 新聞 | tân văn | note (聞) | 聞: Unihan 17.0.0 has no kVietnamese for 聞; văn (to hear) is its Hán-Việt reading. |
+| 신분증 | 身分證 | thân phận chứng | note (分) | 分: Unihan 17.0.0 lists only phân for 分 (a Nôm or variant reading); phận is its standard Hán-Việt reading. |
+| 신청서 | 申請書 | thân thỉnh thư | note (申) | 申: Unihan 17.0.0 lists no kVietnamese reading for 申 (a gap in the data); thân is its standard Hán-Việt reading. |
+| 신호등 | 信號燈 | tín hiệu đăng | Unihan |  |
+| 안경 | 眼鏡 | nhãn kính | note (鏡) | 鏡: Unihan 17.0.0 lists only kẻng for 鏡 (a Nôm or variant reading); kính is its standard Hán-Việt reading. |
+| 안전 | 安全 | an toàn | Unihan |  |
+| 안전모 | 安全帽 | an toàn mạo | note (帽) | 帽: Unihan 17.0.0 lists only mão for 帽 (a Nôm or variant reading); mạo is its standard Hán-Việt reading. |
+| 안전화 | 安全靴 | an toàn ngoa | note (靴) | 靴: Unihan 17.0.0 lists no kVietnamese reading for 靴 (a gap in the data); ngoa is its standard Hán-Việt reading. |
+| 야간 | 夜間 | dạ gian | Unihan |  |
+| 야근 | 夜勤 | dạ cần | Unihan |  |
 | 약국 | 藥局 | dược cục | Unihan |  |
+| 여권 | 旅券 | lữ khoán | note (券) | 券: Unihan 17.0.0 lists no kVietnamese reading for 券 (a gap in the data); khoán is its standard Hán-Việt reading. |
+| 여자 | 女子 | nữ tử | note (女 子) | 女: Unihan 17.0.0 lists only nữa for 女 (a Nôm or variant reading); nữ is its standard Hán-Việt reading. 子: Unihan 17.0.0 lists only tí for 子 (a Nôm or variant reading); tử is its standard Hán-Việt reading. |
 | 여행 | 旅行 | lữ hành | note (行) | 行: Unihan 17.0.0 kVietnamese lists only hàng; hành (to go, travel) is the reading in 旅行. |
+| 연장 | 延長 | diên trường | note (延) | 延: Unihan 17.0.0 lists only dang for 延 (a Nôm or variant reading); diên is its standard Hán-Việt reading. |
+| 영수증 | 領收證 | lĩnh thu chứng | note (領) | 領: Unihan 17.0.0 lists only lãnh for 領 (a Nôm or variant reading); lĩnh is its standard Hán-Việt reading. |
+| 영어 | 英語 | Anh ngữ | Unihan |  |
 | 영화 | 映畫 | ánh hoạ | Unihan |  |
+| 오전 | 午前 | ngọ tiền | Unihan |  |
+| 오후 | 午後 | ngọ hậu | Unihan |  |
+| 외국 | 外國 | ngoại quốc | Unihan |  |
+| 외국인 | 外國人 | ngoại quốc nhân | Unihan |  |
+| 요리사 | 料理師 | liệu lý sư | Unihan |  |
+| 요일 | 曜日 | diệu nhật | note (曜) | 曜: Unihan 17.0.0 lists no kVietnamese reading for 曜 (a gap in the data); diệu is its standard Hán-Việt reading. |
+| 용접 | 鎔接 | dung tiếp | note (鎔) | 鎔: Unihan 17.0.0 lists no kVietnamese reading for 鎔 (a gap in the data); dung is its standard Hán-Việt reading. |
+| 우유 | 牛乳 | ngưu nhũ | note (乳) | 乳: Unihan 17.0.0 lists only vú for 乳 (a Nôm or variant reading); nhũ is its standard Hán-Việt reading. |
+| 우체국 | 郵遞局 | bưu đệ cục | note (郵) | 郵: Unihan 17.0.0 lists no kVietnamese reading for 郵 (a gap in the data); bưu is its standard Hán-Việt reading. |
 | 운동 | 運動 | vận động | Unihan |  |
+| 운전 | 運轉 | vận chuyển | Unihan | False friend: 운전 (運轉) is driving a vehicle; Vietnamese vận chuyển means to transport. |
+| 월급 | 月給 | nguyệt cấp | Unihan |  |
+| 월요일 | 月曜日 | nguyệt diệu nhật | note (曜) | 曜: Unihan 17.0.0 lists no kVietnamese reading for 曜 (a gap in the data); diệu is its standard Hán-Việt reading. |
+| 위험 | 危險 | nguy hiểm | Unihan |  |
 | 은행 | 銀行 | ngân hàng | Unihan |  |
+| 음식 | 飮食 | ẩm thực | note (食) | 食: Unihan 17.0.0 lists no kVietnamese reading for 食 (a gap in the data); thực is its standard Hán-Việt reading. |
 | 음악 | 音樂 | âm nhạc | note (樂) | 樂: Unihan 17.0.0 kVietnamese lists only lạc; nhạc (music) is the reading in 音樂. |
+| 응급실 | 應急室 | ứng cấp thất | Unihan |  |
 | 의사 | 醫師 | y sư | Unihan |  |
+| 의자 | 椅子 | ỷ tử | note (椅 子) | 椅: Unihan 17.0.0 lists no kVietnamese reading for 椅 (a gap in the data); ỷ is its standard Hán-Việt reading. 子: Unihan 17.0.0 lists only tí for 子 (a Nôm or variant reading); tử is its standard Hán-Việt reading. |
 | 일본 | 日本 | Nhật Bản | Unihan |  |
+| 일요일 | 日曜日 | nhật diệu nhật | note (曜) | 曜: Unihan 17.0.0 lists no kVietnamese reading for 曜 (a gap in the data); diệu is its standard Hán-Việt reading. |
+| 일주일 | 一週日 | nhất chu nhật | Unihan |  |
+| 입구 | 入口 | nhập khẩu | Unihan | False friend: 입구 (入口) is an entrance; Vietnamese nhập khẩu means import. |
+| 자동차 | 自動車 | tự động xa | Unihan |  |
+| 자전거 | 自轉車 | tự chuyển xa | Unihan |  |
+| 작년 | 昨年 | tạc niên | note (昨 年) | 昨: Unihan 17.0.0 lists no kVietnamese reading for 昨 (a gap in the data); tạc is its standard Hán-Việt reading. 年: Unihan 17.0.0 lists only nên for 年 (a Nôm or variant reading); niên is its standard Hán-Việt reading. |
+| 작업 | 作業 | tác nghiệp | Unihan |  |
+| 작업복 | 作業服 | tác nghiệp phục | Unihan |  |
+| 재료 | 材料 | tài liệu | note (材) | False friend: 재료 (材料) is material or ingredients; Vietnamese tài liệu means documents. 材: Unihan 17.0.0 lists no kVietnamese reading for 材 (a gap in the data); tài is its standard Hán-Việt reading. |
 | 전화 | 電話 | điện thoại | note (電) | 電: Unihan 17.0.0 has no kVietnamese for 電; điện is its standard Hán-Việt reading. |
+| 전화번호 | 電話番號 | điện thoại phiên hiệu | note (電) | Partly a false friend: 번호 (番號) is any number (số điện thoại here); Vietnamese phiên hiệu is a military unit's designation. 電: Unihan 17.0.0 lists no kVietnamese reading for 電 (a gap in the data); điện is its standard Hán-Việt reading. |
+| 정류장 | 停留場 | đình lưu trường | Unihan |  |
+| 정리 | 整理 | chỉnh lý | Unihan |  |
+| 제품 | 製品 | chế phẩm | Unihan |  |
+| 조립 | 組立 | tổ lập | Unihan |  |
+| 조퇴 | 早退 | tảo thoái | Unihan |  |
+| 주간 | 晝間 | trú gian | note (晝) | 晝: Unihan 17.0.0 lists no kVietnamese reading for 晝 (a gap in the data); trú is its standard Hán-Việt reading. |
 | 주말 | 週末 | chu mạt | Unihan |  |
+| 주사 | 注射 | chú xạ | Unihan |  |
+| 주소 | 住所 | trụ sở | note (住 所) | False friend: 주소 (住所) is an address; Vietnamese trụ sở is the head office of an organisation. 所: Unihan 17.0.0 lists only sỡ for 所 (a Nôm or variant reading); sở is its standard Hán-Việt reading. |
+| 주의 | 注意 | chú ý | Unihan |  |
+| 주차장 | 駐車場 | trú xa trường | Unihan |  |
 | 중국 | 中國 | Trung Quốc | Unihan |  |
+| 증상 | 症狀 | chứng trạng | Unihan |  |
+| 지각 | 遲刻 | trì khắc | Unihan |  |
+| 지도 | 地圖 | địa đồ | Unihan |  |
 | 지하철 | 地下鐵 | địa hạ thiết | Unihan |  |
+| 직업 | 職業 | chức nghiệp | Unihan |  |
+| 직원 | 職員 | chức viên | Unihan |  |
+| 진료 | 診療 | chẩn liệu | Unihan |  |
+| 진통제 | 鎭痛劑 | trấn thống tễ | Unihan |  |
+| 질문 | 質問 | chất vấn | note (問) | False friend: 질문 (質問) is an ordinary question; Vietnamese chất vấn means to interrogate. 問: Unihan 17.0.0 lists no kVietnamese reading for 問 (a gap in the data); vấn is its standard Hán-Việt reading. |
+| 창고 | 倉庫 | thương khố | note (倉 庫) | 倉: Unihan 17.0.0 lists no kVietnamese reading for 倉 (a gap in the data); thương is its standard Hán-Việt reading. 庫: Unihan 17.0.0 lists only kho for 庫 (a Nôm or variant reading); khố is its standard Hán-Việt reading. |
+| 창문 | 窓門 | song môn | Unihan |  |
+| 채소 | 菜蔬 | thái sơ | note (菜 蔬) | 菜: Unihan 17.0.0 lists no kVietnamese reading for 菜 (a gap in the data); thái is its standard Hán-Việt reading. 蔬: Unihan 17.0.0 lists no kVietnamese reading for 蔬 (a gap in the data); sơ is its standard Hán-Việt reading. |
+| 책상 | 冊床 | sách sàng | Unihan |  |
+| 처방전 | 處方箋 | xử phương tiên | Unihan |  |
+| 청소 | 淸掃 | thanh tảo | note (淸) | 淸: Unihan 17.0.0 lists no kVietnamese reading for 淸 (a gap in the data); thanh is its standard Hán-Việt reading. |
+| 체류 | 滯留 | trệ lưu | note (滯) | 滯: Unihan 17.0.0 lists only sệ for 滯 (a Nôm or variant reading); trệ is its standard Hán-Việt reading. |
+| 추석 | 秋夕 | thu tịch | Unihan |  |
+| 축구 | 蹴球 | xúc cầu | note (蹴) | 蹴: Unihan 17.0.0 lists no kVietnamese reading for 蹴 (a gap in the data); xúc is its standard Hán-Việt reading. |
+| 출구 | 出口 | xuất khẩu | Unihan | False friend: 출구 (出口) is an exit; Vietnamese xuất khẩu means export. |
+| 출근 | 出勤 | xuất cần | Unihan |  |
+| 출입 | 出入 | xuất nhập | Unihan |  |
+| 취미 | 趣味 | thú vị | Unihan | False friend: 취미 (趣味) is a hobby; Vietnamese thú vị means interesting. |
+| 치과 | 齒科 | xỉ khoa | Unihan |  |
 | 친구 | 親舊 | thân cựu | note (舊) | 舊: Unihan 17.0.0 has no kVietnamese for 舊; cựu (old) is its standard Hán-Việt reading. |
+| 침대 | 寢臺 | tẩm đài | note (寢 臺) | 寢: Unihan 17.0.0 lists no kVietnamese reading for 寢 (a gap in the data); tẩm is its standard Hán-Việt reading. 臺: Unihan 17.0.0 lists no kVietnamese reading for 臺 (a gap in the data); đài is its standard Hán-Việt reading. |
+| 토요일 | 土曜日 | thổ diệu nhật | note (曜) | 曜: Unihan 17.0.0 lists no kVietnamese reading for 曜 (a gap in the data); diệu is its standard Hán-Việt reading. |
+| 통장 | 通帳 | thông trướng | Unihan |  |
+| 퇴근 | 退勤 | thoái cần | Unihan |  |
+| 편의점 | 便宜店 | tiện nghi điếm | Unihan |  |
+| 평일 | 平日 | bình nhật | Unihan |  |
+| 포장 | 包裝 | bao trang | Unihan |  |
 | 학교 | 學校 | học hiệu | Unihan |  |
 | 학생 | 學生 | học sinh | Unihan |  |
 | 한국 | 韓國 | Hàn Quốc | note (韓) | 韓: Unihan 17.0.0 has no kVietnamese for 韓; Hàn is its standard Hán-Việt reading. |
+| 한국어 | 韓國語 | Hàn Quốc ngữ | note (韓) | 韓: Unihan 17.0.0 lists no kVietnamese reading for 韓 (a gap in the data); hàn is its standard Hán-Việt reading. |
+| 할인 | 割引 | cát dẫn | note (割) | 割: Unihan 17.0.0 lists only cắt for 割 (a Nôm or variant reading); cát is its standard Hán-Việt reading. |
+| 현금 | 現金 | hiện kim | Unihan |  |
+| 형제 | 兄弟 | huynh đệ | Unihan |  |
+| 화요일 | 火曜日 | hoả diệu nhật | note (曜) | 曜: Unihan 17.0.0 lists no kVietnamese reading for 曜 (a gap in the data); diệu is its standard Hán-Việt reading. |
+| 화장실 | 化粧室 | hoá trang thất | Unihan | Literally "make-up room"; it is the ordinary word for a restroom. |
+| 화재 | 火災 | hoả tai | Unihan |  |
+| 환불 | 還拂 | hoàn phất | Unihan |  |
+| 환자 | 患者 | hoạn giả | note (者) | 者: Unihan 17.0.0 lists no kVietnamese reading for 者 (a gap in the data); giả is its standard Hán-Việt reading. |
+| 환전 | 換錢 | hoán tiền | note (換) | 換: Unihan 17.0.0 lists no kVietnamese reading for 換 (a gap in the data); hoán is its standard Hán-Việt reading. |
 | 회사 | 會社 | hội xã | Unihan |  |
+| 회사원 | 會社員 | hội xã viên | Unihan |  |
+| 회의 | 會議 | hội nghị | Unihan | Partly a false friend: 회의 (會議) is any work meeting (cuộc họp); Vietnamese hội nghị is a large conference. |
+| 회의실 | 會議室 | hội nghị thất | Unihan | Partly a false friend: 회의 (會議) is any work meeting (cuộc họp); Vietnamese hội nghị is a large conference. |
+| 횡단보도 | 橫斷步道 | hoành đoạn bộ đạo | note (橫) | 橫: Unihan 17.0.0 lists no kVietnamese reading for 橫 (a gap in the data); hoành is its standard Hán-Việt reading. |
+| 휴가 | 休暇 | hưu hạ | Unihan |  |
+| 휴게실 | 休憩室 | hưu khế thất | note (憩) | 憩: Unihan 17.0.0 lists no kVietnamese reading for 憩 (a gap in the data); khế is its standard Hán-Việt reading. |
+| 휴식 | 休息 | hưu tức | Unihan |  |
+| 휴일 | 休日 | hưu nhật | Unihan |  |
 
 ## zh — Tiếng Trung / Chinese (199)
 

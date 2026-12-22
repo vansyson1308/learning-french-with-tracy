@@ -1,0 +1,150 @@
+{
+  "generator": "scripts/lib/assessment-reports.ts",
+  "placementVersion": 1,
+  "maxItems": 28,
+  "totalItems": 22,
+  "allComfortableLessonId": "ko-vi:un-l0",
+  "stages": [
+    {
+      "id": "ko.pstage.foundations",
+      "clusters": [
+        {
+          "id": "ko.pcluster.greetings",
+          "objectiveId": "ko.obj.greetings.basic",
+          "anchorLessonId": "ko-vi:u0-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "ko.pcluster.everyday",
+          "objectiveId": "ko.obj.vocab.everyday_basics",
+          "anchorLessonId": "ko-vi:u2-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "ko.pcluster.reading",
+          "objectiveId": "ko.obj.reading.familiar_words",
+          "anchorLessonId": "ko-vi:u3-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "ko.pcluster.numbers",
+          "objectiveId": "ko.obj.numbers.two_systems",
+          "anchorLessonId": "ko-vi:u4-l0",
+          "itemCount": 1
+        }
+      ]
+    },
+    {
+      "id": "ko.pstage.building_blocks",
+      "clusters": [
+        {
+          "id": "ko.pcluster.particles",
+          "objectiveId": "ko.obj.particles.core",
+          "anchorLessonId": "ko-vi:ua-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "ko.pcluster.haeyo",
+          "objectiveId": "ko.obj.verbs.haeyo_present",
+          "anchorLessonId": "ko-vi:ub-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "ko.pcluster.exist",
+          "objectiveId": "ko.obj.existence.itda",
+          "anchorLessonId": "ko-vi:uc-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "ko.pcluster.numbers_native",
+          "objectiveId": "ko.obj.numbers.two_systems",
+          "anchorLessonId": "ko-vi:ud-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "ko.pcluster.hangul",
+          "objectiveId": "ko.obj.script.hangul",
+          "anchorLessonId": "ko-vi:ue-l0",
+          "itemCount": 1
+        }
+      ]
+    },
+    {
+      "id": "ko.pstage.reception",
+      "clusters": [
+        {
+          "id": "ko.pcluster.listen_words",
+          "objectiveId": "ko.obj.listening.familiar_words",
+          "anchorLessonId": "ko-vi:uf-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "ko.pcluster.read_notices",
+          "objectiveId": "ko.obj.reading.notices_info",
+          "anchorLessonId": "ko-vi:ug-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "ko.pcluster.read_messages",
+          "objectiveId": "ko.obj.reading.short_messages",
+          "anchorLessonId": "ko-vi:ug-l2",
+          "itemCount": 1
+        },
+        {
+          "id": "ko.pcluster.listen_announcements",
+          "objectiveId": "ko.obj.listening.announcements",
+          "anchorLessonId": "ko-vi:uh-l0",
+          "itemCount": 2
+        }
+      ]
+    },
+    {
+      "id": "ko.pstage.production",
+      "clusters": [
+        {
+          "id": "ko.pcluster.speak_formulaic",
+          "objectiveId": "ko.obj.speaking.formulaic",
+          "anchorLessonId": "ko-vi:uk-l0",
+          "itemCount": 1
+        },
+        {
+          "id": "ko.pcluster.speak_intro",
+          "objectiveId": "ko.obj.speaking.self_intro",
+          "anchorLessonId": "ko-vi:ul-l0",
+          "itemCount": 2
+        },
+        {
+          "id": "ko.pcluster.speak_describe",
+          "objectiveId": "ko.obj.speaking.describe",
+          "anchorLessonId": "ko-vi:un-l0",
+          "itemCount": 1
+        }
+      ]
+    }
+  ],
+  "objectivesNotProbed": [
+    "ko.obj.interaction.everyday_conversation",
+    "ko.obj.interaction.practical_needs",
+    "ko.obj.listening.short_dialogues",
+    "ko.obj.listening.short_info",
+    "ko.obj.negation.an_mot",
+    "ko.obj.politeness.speech_levels",
+    "ko.obj.pronunciation.batchim_sounds",
+    "ko.obj.questions.question_words",
+    "ko.obj.reading.short_texts",
+    "ko.obj.script.hanviet",
+    "ko.obj.sentences.copula",
+    "ko.obj.speaking.give_info",
+    "ko.obj.strategy.hanviet_loanwords",
+    "ko.obj.verbs.past_future",
+    "ko.obj.verbs.requests_rules",
+    "ko.obj.vocab.time_calendar",
+    "ko.obj.vocab.work_korea",
+    "ko.obj.wants.goshipda",
+    "ko.obj.writing.form_filling",
+    "ko.obj.writing.hangul_input",
+    "ko.obj.writing.personal_info",
+    "ko.obj.writing.phrases_sentences",
+    "ko.obj.writing.short_message"
+  ]
+}

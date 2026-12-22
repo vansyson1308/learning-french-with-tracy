@@ -175,6 +175,8 @@ function writingSlotSchema<D extends z.ZodTypeAny>(description: D) {
     cueProvided: z.boolean(),
     /** The slot may be realized in several places without counting as keyword stuffing: a letter's closing ("Thank you. Best regards"). */
     repeatable: z.boolean().optional(),
+    /** Runs that say the slot of something else (ko 내일 쉬어도 돼요 where today is asked for); src/lib/writing/rubric.ts. */
+    refused: z.array(z.string().min(1)).min(1).optional(),
   });
 }
 
@@ -387,6 +389,8 @@ export function exerciseSchemas(lang: string) {
     target: z.string().min(1),
     acceptedVariants: z.array(z.string().min(1)).min(1),
     requiredConcepts: z.array(z.array(z.string().min(1)).min(1)).min(1).optional(),
+    /** D-10 recheck: a transcript that holds one of these runs is not graded by its concepts (토요일 where Sunday is asked). */
+    refusedConcepts: z.array(z.string().min(1)).min(1).optional(),
     objectiveTargets,
   });
 
@@ -408,6 +412,8 @@ export function exerciseSchemas(lang: string) {
     target: z.string().min(1),
     acceptedVariants: z.array(z.string().min(1)).min(1),
     requiredConcepts: z.array(z.array(z.string().min(1)).min(1)).min(1).optional(),
+    /** D-10 recheck: a transcript that holds one of these runs is not graded by its concepts (토요일 where Sunday is asked). */
+    refusedConcepts: z.array(z.string().min(1)).min(1).optional(),
     /** Mirror of the item's evidenceLexemeRefs (P8 §15) — pipeline-checked. */
     evidenceLexemeRefs: z.array(lexemeId(lang)),
     /** Learning mode may reveal the target after N non-matching recordings. */
@@ -729,6 +735,15 @@ export const CourseProfileOverrideSchema = z.strictObject({
    * (validated in scripts/lib/pipeline.ts romajiUntilPrimerErrors).
    */
   romajiUntilPrimer: z.boolean().optional(),
+  /**
+   * QC 2026-11-05 §2.1 (ko-vi): grade listening items through the device's
+   * own voice (the transcript is known, so the item is valid) when a local
+   * voice for the course's TTS locale is installed; otherwise the item is
+   * shown as "no device voice" and skipped, never counted wrong. Only valid
+   * with pack audio policy "device-tts" (scripts/lib/pipeline.ts
+   * deviceVoiceListeningErrors); a bundled clip always wins.
+   */
+  deviceVoiceScoredListening: z.boolean().optional(),
   enabled: z
     .strictObject({
       fsrs: z.boolean().optional(),
@@ -1000,6 +1015,43 @@ export const HangulSectionSchema = z.strictObject({
   notes: z.array(PrimerTextSchema).optional(),
 });
 
+/**
+ * P4e: Hangul beyond the basic jamo — the tense and aspirated consonants,
+ * the compound vowels, the double finals and the sound changes. `jamo` lists
+ * the letters the section adds with their RR in one position (a consonant
+ * before a vowel, a vowel, a final); `rows` are example sets (가 까 카, a
+ * word with a sound change). `said` spells a word as it is pronounced
+ * (합니다 → 함니다); its RR is the word's RR, except for tensing
+ * (`tensed`), which RR does not write.
+ */
+export const HangulSoundsSectionSchema = z.strictObject({
+  kind: z.literal("hangulSounds"),
+  id: primerSectionId,
+  title: PrimerTextSchema,
+  explanation: PrimerTextSchema,
+  jamo: z.array(z.strictObject({ jamo: z.string().length(1), position: z.enum(["initial", "vowel", "final"]), rr: z.string().min(1), name: z.string().min(1).optional() })).optional(),
+  rows: z
+    .array(
+      z.strictObject({
+        label: PrimerTextSchema.optional(),
+        items: z
+          .array(
+            z.strictObject({
+              text: z.string().min(1),
+              rr: z.string().min(1),
+              said: z.string().min(1).optional(),
+              tensed: z.literal(true).optional(),
+              gloss: PrimerTextSchema.optional(),
+              audio: PrimerAudioSchema,
+            })
+          )
+          .min(1),
+      })
+    )
+    .min(1),
+  notes: z.array(PrimerTextSchema).optional(),
+});
+
 const checkpointItemId = z.string().regex(/^c[0-9]{2}$/);
 const checkpointOptions = z.array(z.string().min(1)).min(2).max(4);
 
@@ -1007,19 +1059,28 @@ const checkpointOptions = z.array(z.string().min(1)).min(2).max(4);
  * P4c: the primer's checkpoint. Kana primers: read a kana and pick its rōmaji,
  * or hear a sound and pick the kana (minimal pairs are sound items with two
  * options). P4d, tone primers: hear a word and pick its pinyin (a tone or a
- * sound to tell apart; minimal pairs again with two options). Passing
- * (`passMark` correct) is the only thing it records: the course's persisted
- * `primerPassed`.
+ * sound to tell apart; minimal pairs again with two options). P4e, Hangul
+ * primers: read a block or word and pick its RR, or hear it and pick the
+ * Hangul. Passing (`passMark` correct) is the only thing it records: the
+ * course's persisted `primerPassed`. `messages` (optional) are the primer's
+ * own words for the pass and the Learn-tab entry, for a primer whose pass
+ * turns nothing off (Hangul: the RR line stays); without them the app's
+ * wording for the primer's kind is used.
  */
 export const PrimerCheckpointSchema = z.strictObject({
   title: PrimerTextSchema,
   intro: PrimerTextSchema,
   passMark: z.number().int().min(1),
+  messages: z
+    .strictObject({ passed: PrimerTextSchema, passedBadge: PrimerTextSchema, entryRecommended: PrimerTextSchema, entryPassed: PrimerTextSchema })
+    .optional(),
   items: z
     .array(
       z.discriminatedUnion("kind", [
         z.strictObject({ kind: z.literal("kanaToRomaji"), id: checkpointItemId, kana: z.string().min(1), options: checkpointOptions, correct: z.number().int().min(0) }),
         z.strictObject({ kind: z.literal("soundToKana"), id: checkpointItemId, audio: PrimerAudioSchema, options: checkpointOptions, correct: z.number().int().min(0) }),
+        z.strictObject({ kind: z.literal("hangulToRr"), id: checkpointItemId, text: z.string().min(1), options: checkpointOptions, correct: z.number().int().min(0) }),
+        z.strictObject({ kind: z.literal("soundToHangul"), id: checkpointItemId, audio: PrimerAudioSchema, options: checkpointOptions, correct: z.number().int().min(0) }),
         z.strictObject({ kind: z.literal("soundToPinyin"), id: checkpointItemId, audio: PrimerAudioSchema, options: checkpointOptions, correct: z.number().int().min(0) }),
       ])
     )
@@ -1034,7 +1095,7 @@ export const ScriptPrimerSchema = z.strictObject({
   id: z.string().regex(/^(ja|zh|ko)\.primer\.script$/),
   title: PrimerTextSchema,
   intro: PrimerTextSchema,
-  sections: z.array(z.discriminatedUnion("kind", [KanaTableSectionSchema, TonesSectionSchema, SoundContrastsSectionSchema, ToneSandhiSectionSchema, StrokesSectionSchema, HangulSectionSchema])).min(1),
+  sections: z.array(z.discriminatedUnion("kind", [KanaTableSectionSchema, TonesSectionSchema, SoundContrastsSectionSchema, ToneSandhiSectionSchema, StrokesSectionSchema, HangulSectionSchema, HangulSoundsSectionSchema])).min(1),
   checkpoint: PrimerCheckpointSchema.optional(),
 });
 export type ScriptPrimer = z.infer<typeof ScriptPrimerSchema>;
@@ -1440,10 +1501,37 @@ export const SCOPED_LICENSES: Readonly<Record<string, "data" | "font">> = {
  * a source whose exact redistribution terms are ambiguous cannot be
  * registered, so its data cannot be ingested. That is the gate, by design.
  */
+/**
+ * QC 2026-11-05 §2.2: licence categories recorded but NOT allowlisted — they
+ * await the owner's approval (OWNER-FINAL-CHECKLIST B2). A `sources` entry can
+ * never use one (its licence must be on LICENSE_ALLOWLIST), so nothing under
+ * such a category can ship; the registry lists the candidate under
+ * `pendingApproval` with its terms, covering no path.
+ */
+export const PENDING_LICENCE_CATEGORIES = ["commercial-tts-output"] as const;
+
 export const SourceRegistrySchema = z.strictObject({
   /** Licence decisions beyond the plain allowlist (QC 2026-11-03 §2): one entry per scoped licence. */
   policy: z
     .array(z.strictObject({ licence: z.enum(LICENSE_ALLOWLIST), scope: z.enum(["data", "font"]), decision: z.string().min(1), note: z.string().min(10) }))
+    .optional(),
+  /** Candidates under a pending licence category (QC 2026-11-05 §2.2): recorded, never usable, covering nothing. */
+  pendingApproval: z
+    .array(
+      z.strictObject({
+        id,
+        name: z.string().min(1),
+        kind: z.string().min(1),
+        licenceCategory: z.enum(PENDING_LICENCE_CATEGORIES),
+        url: z.string().min(1),
+        termsUrl: z.string().regex(/^https:\/\//),
+        /** The clause on using the output, under 15 words, as the terms word it. */
+        termsQuote: z.string().min(1).refine((q) => q.split(/\s+/).filter(Boolean).length < 15, "under 15 words"),
+        retrievedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        decision: z.string().min(1),
+        notes: z.string().optional(),
+      })
+    )
     .optional(),
   sources: z
     .array(
@@ -2034,6 +2122,8 @@ export const speechItemSchema = (lang: string) =>
     acceptedVariants: z.array(z.string().min(1)).min(1),
     /** Concept slots (each = acceptable forms); all must be heard at once. */
     requiredConcepts: z.array(z.array(z.string().min(1)).min(1)).min(1).optional(),
+    /** D-10 recheck: a transcript that holds one of these runs is not graded by its concepts (토요일 where Sunday is asked). */
+    refusedConcepts: z.array(z.string().min(1)).min(1).optional(),
     objectiveRefs: z.array(objectiveId(lang)).min(1),
     /** Course lexemes the item leans on (coverage QA). */
     lexemeRefs: z.array(lexemeId(lang)),
@@ -2147,6 +2237,8 @@ export const InteractionExpectedIntentSchema = z.strictObject({
   intent: z.string().regex(/^[a-z0-9]+(?:_[a-z0-9]+)*$/),
   acceptedVariants: z.array(z.string().min(1)).min(1),
   requiredConcepts: z.array(z.array(z.string().min(1)).min(1)).min(1).optional(),
+    /** D-10 recheck: a transcript that holds one of these runs is not graded by its concepts (토요일 where Sunday is asked). */
+    refusedConcepts: z.array(z.string().min(1)).min(1).optional(),
   next: interactionNodeId,
 });
 

@@ -1,0 +1,105 @@
+{"id": "ko.story.micro_first_meeting#11", "severity": "P1", "decision": "accept", "change": "반장님, 이분은 누구예요?"}
+{"id": "ko.story.micro_first_meeting#17", "severity": "P1", "decision": "accept", "change": "저기 저분은 …? / 저분은 제 친구예요. / 저분도 근로자예요?; 저분 declared as a function word"}
+{"id": "ko.story.micro_first_meeting#14", "severity": "P1", "decision": "accept", "change": "이분 이름은 뭐예요?"}
+{"id": "ko.story.micro_first_meeting#23", "severity": "P1", "decision": "adapt", "change": "네, 저도 잘 부탁드립니다. (the 감사합니다 line now ends in 잘 부탁드립니다)", "reason": "The reply had to answer the new closing line of finding 5, so 아니에요 is no longer needed."}
+{"id": "ko.story.micro_first_meeting#22", "severity": "P2", "decision": "adapt", "change": "감사합니다. 잘 부탁드립니다. / 네, 저도 잘 부탁드립니다.", "reason": "반장님 dropped here only: a further new-word token would break the 95 % coverage of the micro-story."}
+{"id": "ko.story.micro_first_meeting#9", "severity": "P2", "decision": "adapt", "change": "저는 여기 반장이에요. The narrator line that repeated it is gone; the wife line is 제 아내는 회사원이에요.", "reason": "도 no longer had anything to refer to."}
+{"id": "ko.story.micro_family_photo#14", "severity": "P1", "decision": "accept", "change": "할머니하고 할아버지는 어디에 계세요? / 할머니하고 할아버지는 베트남에 계세요."}
+{"id": "ko.story.micro_family_photo#21", "severity": "P1", "decision": "adapt", "change": "좋은 가족이에요! / 감사합니다.", "reason": "A second 사진 and 정말 would push the micro-story under 95 % coverage; the compliment does the same work."}
+{"id": "ko.story.micro_family_photo#18", "severity": "P2", "decision": "accept", "change": "\"Em ruột em à?\" / \"Người này là em trai chồng em.\""}
+{"id": "ko.story.a11a_dorm_roommate#18", "severity": "P1", "decision": "adapt", "change": "남 씨 침대, 남 씨 책상, 남 씨 가방, 남 씨 방; the narration of the five Nam stories says 남 씨 everywhere", "reason": "남은 / 남이 / 남도 carry the same double reading as 남의."}
+{"id": "ko.story.a11a_dorm_roommate#10", "severity": "P1", "decision": "adapt", "change": "dorm: 어떤 사람일까요?; late friend: 뚜언 씨는 지금 어디에 있을까요? / 아마 오늘 만나는 거를 잊어버린 거 같아요.", "reason": "안 and -았을까요 are outside the band of that story; the wording used is a natural self-question and guess in level."}
+{"id": "ko.story.a11a_dorm_roommate#24", "severity": "P1", "decision": "adapt", "change": "dorm: 김치찌개를 만들게요 / 만들었어요; lost wallet: 누나가 요리할 거야. 김치찌개 어때?; new apartment: 맛있는 저녁을 준비했어요", "reason": "만들다 has no free new-word slot in the last two stories."}
+{"id": "ko.story.a11a_dorm_roommate#27", "severity": "P1", "decision": "adapt", "change": "남 씨 가방에는 베트남 과자가 있었어요.", "reason": "꺼내다 is not in the lexicon; the reviewer offered this wording."}
+{"id": "ko.story.a11a_dorm_roommate#29", "severity": "P1", "decision": "accept", "change": "이 과자 아주 맛있어요."}
+{"id": "ko.story.a11a_dorm_roommate#12", "severity": "P2", "decision": "accept", "change": "Nam's seven lines are speaker A"}
+{"id": "ko.story.a11a_dorm_roommate#16", "severity": "P2", "decision": "accept", "change": "그러면 제가 형이네요. = Vậy là anh hơn tuổi em rồi."}
+{"id": "ko.story.a11a_mart_breakfast#25", "severity": "P1", "decision": "accept", "change": "그러면 거스름돈으로 커피도 주세요."}
+{"id": "ko.story.a11a_mart_breakfast#2", "severity": "P1", "decision": "accept", "change": "speaker A: 오늘은 아침을 꼭 먹고 싶어요."}
+{"id": "ko.story.a11a_mart_breakfast#2", "severity": "P2", "decision": "accept", "change": "린은 오늘도 일하러 가요."}
+{"id": "ko.story.a11a_mart_breakfast#1", "severity": "P2", "decision": "accept", "change": "Linh in every translation, blurb and question"}
+{"id": "ko.story.a11a_mart_breakfast#16", "severity": "P2", "decision": "accept", "change": "Trứng loại nhỏ … / Trứng nhỏ cũng được."}
+{"id": "ko.story.a11a_mart_breakfast#14", "severity": "P2", "decision": "adapt", "change": "린은 커피를 사지 않았어요.; question 3 asks why she does not buy the coffee at first", "reason": "제자리 is not in the lexicon."}
+{"id": "ko.story.a11a_call_home#30", "severity": "P1", "decision": "accept", "change": "네, 어머니. 안녕히 주무세요."}
+{"id": "ko.story.a11a_call_home#21", "severity": "P2", "decision": "adapt", "change": "그래, 아버지도 여기 계셔. 동생도 있어.", "reason": "응 is not in the lexicon, and 그래 is a natural yes from a mother."}
+{"id": "ko.story.a11a_call_home#17", "severity": "P2", "decision": "adapt", "change": "밥은 잘 먹어? / 좋은 친구가 있네! 정말 좋네. / 우리 아들이 제일 좋아. / 밥 많이 먹고 잘 자.", "reason": "최고 is not in the lexicon; 많이 자 fixed in the same sweep."}
+{"id": "ko.story.a11a_kimchi_stew/title", "severity": "P1", "decision": "accept", "change": "title: 매운 김치찌개"}
+{"id": "ko.story.a11a_kimchi_stew#33", "severity": "P1", "decision": "accept", "change": "다음 주 토요일에는 훙 씨가 만들어 주세요."}
+{"id": "ko.story.a11a_kimchi_stew#11", "severity": "P2", "decision": "accept", "change": "린은 김치찌개를 만들고 있었어요."}
+{"id": "ko.story.a11a_kimchi_stew#31", "severity": "P2", "decision": "accept", "change": "훙 씨 반찬도 정말 맛있어요."}
+{"id": "ko.story.a11a_kimchi_stew#28", "severity": "P2", "decision": "accept", "change": "\"Em mời chị ạ!\", \"Chị ơi, em ăn ngon lắm. Em cảm ơn chị.\", lunch story \"Em mời anh ạ.\""}
+{"id": "ko.story.a11a_park_walk#5", "severity": "P1", "decision": "adapt", "change": "씨 on every adult name used as an address or mentioned in a 해요체 dialogue line of the A1-1 stories", "reason": "Same rule; an A1-1 story that does not declare 씨 as new maps it as a function word (씨 sits in the second half of the A1 syllabus). The lost-wallet pair is brother and sister: 반말, finding 37."}
+{"id": "ko.story.a11a_park_walk/q3", "severity": "P1", "decision": "adapt", "change": "\"Vì sao bây giờ Chủ nhật Tuấn không còn ngủ trong phòng nữa?\" → \"Vì anh thấy vui khi đi dạo công viên cùng mọi người\"", "reason": "Asks about the last line of the story, which the text answers; the distractors stay plausible."}
+{"id": "ko.story.a11a_park_walk#10", "severity": "P1", "decision": "adapt", "change": "지영은 / 뚜언은 아직 오지 않았어요.", "reason": "안 is above band A1-1; -지 않았어요 says the same."}
+{"id": "ko.story.a11a_park_walk#24", "severity": "P1", "decision": "accept", "change": "아이스크림은 뚜언이 샀어요."}
+{"id": "ko.story.a11a_park_walk#13", "severity": "P2", "decision": "adapt", "change": "괜찮아요. 아들이에요? 반가워요!", "reason": "The reviewer's in-level alternative; 귀엽다 has no free new-word slot."}
+{"id": "ko.story.a11a_park_walk#1", "severity": "P2", "decision": "accept", "change": "주말에 보통 방에서 자요. / 주말에는 보통 뭐 해요? (주말 is a new word of the story in place of 동료)"}
+{"id": "ko.story.a11a_lost_wallet#5", "severity": "P1", "decision": "adapt", "change": "Hương speaks 반말 to Cường, declared older>younger; vocative 꾸엉아", "reason": "-(으)ㄹ게 and 응 are not on the 반말 allowlist: 누나가 요리할 거야, and \"가방에도 없어.\" alone."}
+{"id": "ko.story.a11a_lost_wallet#2", "severity": "P1", "decision": "adapt", "change": "흐엉의 집에는 남동생 꾸엉도 있어요. 두 사람은 한국에서 같이 일해요.", "reason": "살다 is above the band and the five new-word slots are full."}
+{"id": "ko.story.a11a_lost_wallet#6", "severity": "P1", "decision": "accept", "change": "아니요, 못 봤어요. (못 declared new)"}
+{"id": "ko.story.a11a_lost_wallet#8", "severity": "P2", "decision": "adapt", "change": "지갑에 돈하고 카드가 있어. 오늘 꼭 필요해.", "reason": "큰일 is not in the lexicon."}
+{"id": "ko.story.a11b_night_class#26", "severity": "P1", "decision": "adapt", "change": "선생님은 두 사람의 이야기를 아주 좋아했어요. / 투이하고 훙도 같이 웃었어요. / 남 씨는 어머니하고 이야기를 정말 많이 했어요.", "reason": "기분 is above the band of the two other stories and has no room under the coverage rule."}
+{"id": "ko.story.a11b_night_class#27", "severity": "P2", "decision": "adapt", "change": "The dialogue is before the way home; the story ends with 그래도 오늘 많이 말하고 많이 공부했어요.", "reason": "가다 became 오다 (와서, 같이 와요), since they are still at the class."}
+{"id": "ko.story.a11b_night_class#7", "severity": "P2", "decision": "accept", "change": "오늘 흐엉 씨는 일을 아주 많이 했어요."}
+{"id": "ko.story.a11b_market_change#22", "severity": "P1", "decision": "adapt", "change": "이 거스름돈은 제 돈이 아니에요. 아저씨 돈이에요.", "reason": "안 주셔도 돼요 is above the band; this cannot be misheard as \"no change to give\"."}
+{"id": "ko.story.a11b_market_change#23", "severity": "P1", "decision": "adapt", "change": "아저씨는 돈을 다시 봤어요. 이제 알았어요.", "reason": "그리고 is above the band."}
+{"id": "ko.story.a11b_market_change#21", "severity": "P2", "decision": "accept", "change": "제가 만 천 원을 드렸어요."}
+{"id": "ko.story.a11b_market_change#18", "severity": "P2", "decision": "accept", "change": "tiền thừa throughout the story"}
+{"id": "ko.story.a11b_market_change#24", "severity": "P2", "decision": "accept", "change": "the seller says \"cháu\" throughout"}
+{"id": "ko.story.a11b_market_change#9", "severity": "P2", "decision": "accept", "change": "이 사과는 다 해서 만 원이에요."}
+{"id": "ko.story.a11b_baby_gift#13", "severity": "P2", "decision": "accept", "change": "우리 지금 얼마 있어요? / 돈이 많지 않아요."}
+{"id": "ko.story.a11b_baby_gift#24", "severity": "P2", "decision": "accept", "change": "두 사람은 그 옷을 샀어요."}
+{"id": "ko.story.a11b_baby_gift#19", "severity": "P2", "decision": "adapt", "change": "마트에는 아기 컵도 있고 아기 숟가락도 있었어요.", "reason": "모자 is above the band; 컵 is in it."}
+{"id": "ko.story.a11b_baby_gift#5", "severity": "P2", "decision": "decline", "change": "민수는 요즘 일하고 바로 집에 가요. (unchanged)", "reason": "일하고 바로 집에 가다 is ordinary spoken Korean; 끝나다 and 퇴근하다 are above the band."}
+{"id": "ko.story.a11b_new_apartment#18", "severity": "P2", "decision": "accept", "change": "방은 정말 좋아요. 그런데 에어컨에 문제가 있어요."}
+{"id": "ko.story.a11b_new_apartment#26", "severity": "P2", "decision": "accept", "change": "남 씨는 그 에어컨을 켰어요. 이번 에어컨은 소리가 작았어요."}
+{"id": "ko.story.a11b_new_apartment#5", "severity": "P2", "decision": "adapt", "change": "이번 집은 아주 좋아요. 남 씨 방은 삼 층에 있어요. / 집 밖에는 작은 공원도 있어요.; blurb \"phòng mới\"", "reason": "원룸 is not in the lexicon; the word 아파트 is dropped, as the reviewer allowed."}
+{"id": "ko.story.a11b_new_apartment#10", "severity": "P2", "decision": "adapt", "change": "남 씨는 먼저 책상하고 의자를 방에 놓았어요.", "reason": "짐 is not in the lexicon."}
+{"id": "ko.story.a11b_late_friend#13", "severity": "P1", "decision": "accept", "change": "무슨 일이 있어요?"}
+{"id": "ko.story.a11b_late_friend#22", "severity": "P1", "decision": "adapt", "change": "곧 뚜언이 카페에 왔어요.", "reason": "With 카페 of finding 60."}
+{"id": "ko.story.a11b_late_friend#3", "severity": "P1", "decision": "accept", "change": "카페 in the whole story, declared as a function word (not in the lexicon)"}
+{"id": "ko.story.a11b_late_friend#14", "severity": "P2", "decision": "accept", "change": "토요일 밤에 늦게까지 일했어요. (first sentence dropped)"}
+{"id": "ko.story.a11b_late_friend#4", "severity": "P2", "decision": "accept", "change": "린은 조금 일찍 카페에 왔어요. (일찍 declared new)"}
+{"id": "ko.story.a11b_blue_cups#3", "severity": "P1", "decision": "adapt", "change": "오늘은 토요일이에요. 다음 주 토요일에 … / 토요일이 됐어요. 친구 다섯 명이 왔어요.", "reason": "Today is named as well, so the week can be followed."}
+{"id": "ko.story.a11b_blue_cups#9", "severity": "P1", "decision": "adapt", "change": "베트남에서는 파란색하고 초록색의 이름이 같아요. = Trong tiếng Việt, cả hai màu này đều gọi là «xanh». / 둘 다 이름이 같아요", "reason": "의 instead of a second 이 subject."}
+{"id": "ko.story.a11b_blue_cups#31", "severity": "P2", "decision": "accept", "change": "친구들에게 / 친구들도"}
+{"id": "ko.story.a11b_blue_cups#24", "severity": "P2", "decision": "adapt", "change": "이번에는 호아가 파란색 컵을 찾았어요. / 마트에서 컵을 바꿔 줬어요.", "reason": "Order as proposed; 직원 is above the band and there is no room for it."}
+{"id": "ko.story.a12a_first_day_factory#20", "severity": "P1", "decision": "adapt", "change": "부품을 옮길 때는 장갑도 끼세요. 하지만 이 기계를 사용할 때는 장갑을 벗으세요. 기계가 아주 빨라요. 장갑이 기계에 들어가면 정말 위험해요.", "reason": "The fix plus the rule itself. KOSHA guide M-98-2012 cites 제95조 장갑의 사용 금지 for drilling machines; the story says only what the foreman asks at this machine."}
+{"id": "ko.story.a12a_first_day_factory#37", "severity": "P2", "decision": "accept", "change": "일은 힘들지만 …; 흐엉의 일은 …; 란의 일은 …"}
+{"id": "ko.story.a12a_first_day_factory#32", "severity": "P2", "decision": "accept", "change": "남 씨는 일을 정말 빨리 배우네요."}
+{"id": "ko.story.a12a_first_day_factory#7", "severity": "P2", "decision": "adapt", "change": "One spelling each: Ji-yeong, Min-su, Jun-ho, Ji-min, Su-jin, Seo-yeon", "reason": "The hyphenated spelling is the one the later stories already use most."}
+{"id": "ko.story.a12a_machine_stops#23", "severity": "P1", "decision": "adapt", "change": "반장님, 그런데 왜 큰 소리가 났어요?", "reason": "A third 기계 / 멈추다 token would break the 95 % coverage; the sound is named in the story."}
+{"id": "ko.story.a12a_machine_stops#15", "severity": "P1", "decision": "accept", "change": "잘했어요. / 좋은 생각이에요."}
+{"id": "ko.story.a12a_machine_stops#35", "severity": "P1", "decision": "accept", "change": "흐엉 씨, 오늘 정말 잘했어요. 고마워요."}
+{"id": "ko.story.a12a_machine_stops#19", "severity": "P2", "decision": "adapt", "change": "반장님은 기계를 아주 잘 봤어요. / 부품을 잘 봤어요 (both lines of the defect story)", "reason": "자세히 is not in the lexicon."}
+{"id": "ko.story.a12a_lunch_spicy#18", "severity": "P1", "decision": "accept", "change": "조금 괜찮아졌어요 / 손이 많이 좋아졌어요 / 목이 조금 좋아졌어요 / 몸이 조금 좋아졌어요"}
+{"id": "ko.story.a12a_lunch_spicy#30", "severity": "P1", "decision": "adapt", "change": "아주머니는 웃었어요. 그리고 국하고 계란을 많이 줬어요.", "reason": "-(으)면서 is above the level; the alternative the reviewer gave."}
+{"id": "ko.story.a12a_lunch_spicy#27", "severity": "P1", "decision": "accept", "change": "Cô ơi, cháu không ăn được cay lắm ạ."}
+{"id": "ko.story.a12a_lunch_spicy#22", "severity": "P2", "decision": "accept", "change": "민수 씨는 안 매워요?"}
+{"id": "ko.story.a12a_lunch_spicy#35", "severity": "P2", "decision": "accept", "change": "매일 조금씩 연습할 거예요."}
+{"id": "ko.story.a12a_lunch_spicy#17", "severity": "P2", "decision": "accept", "change": "우유를 마시면 좀 괜찮을 거예요."}
+{"id": "ko.story.a12a_salary_day_off#7", "severity": "P1", "decision": "adapt", "change": "이 서류를 확인하세요. 이번 달 월급하고 일한 시간이에요.; the application paper is 휴가 서류", "reason": "명세서 is not in the lexicon and would have no gloss; the wrong name 월급 서류 is gone."}
+{"id": "ko.story.a12a_salary_day_off#25", "severity": "P1", "decision": "accept", "change": "여동생 결혼식도 … / 여동생 결혼식에 갈 수 있어요."}
+{"id": "ko.story.a12a_salary_day_off#23", "severity": "P1", "decision": "adapt", "change": "그래서 처음 삼 주는 안 돼요. = Vì vậy ba tuần đầu thì không được.", "reason": "초 and 첫 are not in the lexicon; wording of the assessment reviewer."}
+{"id": "ko.story.a12a_salary_day_off#26", "severity": "P2", "decision": "accept", "change": "그래요? 정말 잘됐네요."}
+{"id": "ko.story.a12a_salary_day_off#29", "severity": "P2", "decision": "accept", "change": "퇴근 후에 뚜언은 어머니에게 전화했어요."}
+{"id": "ko.story.a12a_salary_day_off#20", "severity": "P2", "decision": "adapt", "change": "지영 씨는 반장님하고 이야기를 오래 했어요.", "reason": "이야기하다 is not in the lexicon, 이야기 is."}
+{"id": "ko.story.a12a_cut_hand_pharmacy#22", "severity": "P1", "decision": "adapt", "change": "그리고 오늘은 손을 물에 넣지 마세요. = Với lại hôm nay em đừng nhúng tay vào nước.", "reason": "상처 is an A2-1 word; with it the story falls under 95 % coverage."}
+{"id": "ko.story.a12a_cut_hand_pharmacy#29", "severity": "P2", "decision": "adapt", "change": "저녁에 린은 기숙사에서 그 약을 사용했어요.", "reason": "The washing is gone; 바르다 is an A2-1 word."}
+{"id": "ko.story.a12a_cut_hand_pharmacy#7", "severity": "P2", "decision": "adapt", "change": "상자를 옮길 때 손을 다쳤어요.", "reason": "-(으)ㄹ 때 gives the cause in one sentence and is in level."}
+{"id": "ko.story.a12a_cut_hand_pharmacy#18", "severity": "P2", "decision": "adapt", "change": "거기에는 아주 친절한 아주머니가 있었어요. 아주머니는 린의 손을 보고 …", "reason": "약사 is not in the lexicon; 직원 is no longer said."}
+{"id": "ko.story.a12a_cold_clinic#9", "severity": "P1", "decision": "adapt", "change": "훙은 먼저 접수를 했어요. / 서류에 이름과 전화번호를 썼어요.", "reason": "The reviewer's second wording; the next line no longer points at a place."}
+{"id": "ko.story.a12a_cold_clinic#21", "severity": "P1", "decision": "accept", "change": "\"아\" 해 보세요."}
+{"id": "ko.story.a12a_cold_clinic#18", "severity": "P1", "decision": "accept", "change": "훙은 의사 선생님을 만났어요. inserted; 알겠습니다, 선생님. 감사합니다."}
+{"id": "ko.story.a12a_cold_clinic#17", "severity": "P2", "decision": "accept", "change": "Anh Hùng, mời anh đi lối này."}
+{"id": "ko.story.a12a_farm_summer_heat#19", "severity": "P1", "decision": "adapt", "change": "제가 미리 말하지 않았어요. (미리 declared new)", "reason": "Same meaning, without 말을 안 하다 (which can mean \"kept silent\")."}
+{"id": "ko.story.a12a_farm_summer_heat#21", "severity": "P2", "decision": "accept", "change": "여름에는 낮에 일하면 너무 위험해요."}
+{"id": "ko.story.a12a_farm_summer_heat/blurb", "severity": "P2", "decision": "accept", "change": "\"Làm việc dưới nắng hè mà không đội mũ, …\""}
+{"id": "ko.story.a12a_defect_check#18", "severity": "P1", "decision": "accept", "change": "아마 기계에 문제가 있을 거예요."}
+{"id": "ko.story.a12a_defect_check#22", "severity": "P2", "decision": "accept", "change": "손님이 아주 불편할 거예요."}
+{"id": "ko.story.a12a_defect_check#12", "severity": "P2", "decision": "accept", "change": "란 씨, 정말 잘 찾았어요."}
+{"id": "ko.story.a12a_defect_check#20", "severity": "P2", "decision": "accept", "change": "공장이 조용해졌어요."}
+{"id": "ko.story.a12b_subway_transfer#7", "severity": "P0", "decision": "adapt", "change": "사당역에서 이 호선으로 갈아타야 해요.; 이 호선 and \"tuyến số hai\" throughout, question 1 included", "reason": "The transfer station is named. The 한 시간 반 travel time could not be checked and is replaced by 시간이 오래 걸려요."}
+{"id": "ko.story.a12b_subway_transfer#12", "severity": "P1", "decision": "accept", "change": "그래서 투이는 역 이름을 못 들어요."}
+{"id": "ko.story.a12b_subway_transfer#19", "severity": "P2", "decision": "adapt", "change": "사당역에서 이 호선으로 갈아타면 돼요.", "reason": "The name of the station is clearer than a count of stops."}
+{"id": "ko.story.a12b_subway_transfer#13", "severity": "P2", "decision": "accept", "change": "시간이 많이 지났어요."}

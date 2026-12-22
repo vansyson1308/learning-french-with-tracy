@@ -28,6 +28,7 @@ export type CompiledSpeechItem = {
   target: string;
   acceptedVariants: string[];
   requiredConcepts?: string[][];
+  refusedConcepts?: string[];
   objectiveRefs: string[];
   lexemeRefs: string[];
   evidenceLexemeRefs: string[];
@@ -112,6 +113,7 @@ export function speakExerciseForItem(
     ...(item.requiredConcepts !== undefined
       ? { requiredConcepts: item.requiredConcepts }
       : {}),
+    ...(item.refusedConcepts !== undefined ? { refusedConcepts: item.refusedConcepts } : {}),
     evidenceLexemeRefs: item.evidenceLexemeRefs,
     revealTargetAfterAttempts: item.assistancePolicy.revealTargetAfterAttempts,
     allowContextualBias: item.assistancePolicy.allowContextualBias,

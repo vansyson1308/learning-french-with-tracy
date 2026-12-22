@@ -35,6 +35,8 @@
  *       learner starts with an empty map (the checkpoint did not exist), so
  *       a course whose profile sets `romajiUntilPrimer` shows its romaji line
  *       until the learner passes. Nothing else moves.
+ *   v10 P4e: the same re-key for ko and zh, whose registries shipped after
+ *       a v9 build could be on a device (RC5); see V10_REKEYED_TARGETS.
  *   v5  P2b: assessment becomes PER TARGET LANGUAGE (`assessmentByTarget`,
  *       decision D-4; attempts and placement record their courseId).
  *   v4  P1d: assessment becomes PER COURSE (`assessmentByCourse`, the v3
@@ -67,7 +69,7 @@ import {
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 9;
+export const PERSIST_VERSION = 10;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -458,8 +460,19 @@ function migrateV6toV7(persisted: PersistedProgress): PersistedProgress {
  */
 export const V8_REKEYED_TARGETS: readonly string[] = ["de", "en", "es", "fr", "it", "ja", "zh"];
 
+/**
+ * Target languages v10 re-keyed against (P4e). A build made from `main` between
+ * v8 and here (RC5, the D-16 closed test) may be on a device: its progress is
+ * already at v9 without the zh or ko registry, so v8 will not run for it again.
+ * v10 therefore covers ko (ko-vi, P4e) and zh (added to the v8 list after RC5
+ * was cut). rekeyRegistryCourses is idempotent: progress v8 already re-keyed
+ * is untouched. A registry added before the next device build (pt) may join
+ * this list; one added after it needs the next numbered step.
+ */
+export const V10_REKEYED_TARGETS: readonly string[] = ["ko", "zh"];
+
 /** Every target whose surface-keyed progress a numbered step re-keyed. */
-export const REKEYED_TARGETS: readonly string[] = [...V8_REKEYED_TARGETS];
+export const REKEYED_TARGETS: readonly string[] = [...new Set([...V8_REKEYED_TARGETS, ...V10_REKEYED_TARGETS])];
 
 const DAY_MS = 86_400_000;
 
@@ -529,6 +542,11 @@ function migrateV8toV9(persisted: PersistedProgress): PersistedProgress {
   return { ...persisted, primerPassed: normalizePrimerPassed(persisted.primerPassed) };
 }
 
+/** v9 → v10 (P4e): re-key ko and zh progress that v8 could not (their registries came later). */
+function migrateV9toV10(persisted: PersistedProgress): PersistedProgress {
+  return rekeyRegistryCourses(persisted, V10_REKEYED_TARGETS);
+}
+
 /** Run every step from `fromVersion` up to `toVersion` (default: latest). */
 export function migrateProgress(
   persisted: unknown,
@@ -572,6 +590,10 @@ export function migrateProgress(
   if (fromVersion < 9 && toVersion >= 9) {
     checkFailureSeam(9);
     state = migrateV8toV9(state as PersistedProgress);
+  }
+  if (fromVersion < 10 && toVersion >= 10) {
+    checkFailureSeam(10);
+    state = migrateV9toV10(state as PersistedProgress);
   }
   return state as PersistedProgress;
 }

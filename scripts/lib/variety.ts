@@ -18,7 +18,7 @@ const SKIP_KEYS = new Set([
   "relations", "confusables", "pronunciation", "frequency", "topic", "glosses",
 ]);
 /** Accepted-answer lists: regional forms belong here. */
-const ACCEPT_KEYS = new Set(["alternatives", "acceptedVariants", "variants", "requiredConcepts"]);
+const ACCEPT_KEYS = new Set(["alternatives", "acceptedVariants", "variants", "requiredConcepts", "refusedConcepts", "refused"]);
 
 export type RegionalForm = { word: string; region: string; equivalent: string };
 

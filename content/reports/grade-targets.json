@@ -564,11 +564,11 @@
     },
     "ko-en": {
       "total": 220,
-      "withGradeTargets": 0,
+      "withGradeTargets": 140,
       "byType": {
         "select": {
           "total": 120,
-          "withGradeTargets": 0
+          "withGradeTargets": 120
         },
         "wordBank": {
           "total": 40,
@@ -580,10 +580,72 @@
         },
         "match": {
           "total": 20,
-          "withGradeTargets": 0
+          "withGradeTargets": 20
         },
         "typeAnswer": {
           "total": 20,
+          "withGradeTargets": 0
+        }
+      }
+    },
+    "ko-vi": {
+      "total": 976,
+      "withGradeTargets": 264,
+      "byType": {
+        "select": {
+          "total": 362,
+          "withGradeTargets": 163
+        },
+        "match": {
+          "total": 101,
+          "withGradeTargets": 101
+        },
+        "wordBank": {
+          "total": 115,
+          "withGradeTargets": 0
+        },
+        "fillBlank": {
+          "total": 124,
+          "withGradeTargets": 0
+        },
+        "typeAnswer": {
+          "total": 99,
+          "withGradeTargets": 0
+        },
+        "conjugationCloze": {
+          "total": 23,
+          "withGradeTargets": 0
+        },
+        "listeningComprehension": {
+          "total": 41,
+          "withGradeTargets": 0
+        },
+        "dictation": {
+          "total": 5,
+          "withGradeTargets": 0
+        },
+        "readingComprehension": {
+          "total": 36,
+          "withGradeTargets": 0
+        },
+        "speakRepetition": {
+          "total": 9,
+          "withGradeTargets": 0
+        },
+        "speakProduction": {
+          "total": 33,
+          "withGradeTargets": 0
+        },
+        "guidedWriting": {
+          "total": 18,
+          "withGradeTargets": 0
+        },
+        "simpleForm": {
+          "total": 2,
+          "withGradeTargets": 0
+        },
+        "interactionScenario": {
+          "total": 8,
           "withGradeTargets": 0
         }
       }

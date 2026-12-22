@@ -1,0 +1,305 @@
+{
+  "generator": "scripts/lib/assessment-reports.ts",
+  "policyVersion": 2,
+  "minItemsForAssessed": 3,
+  "breadthPolicy": {
+    "minItemsPerDirectObjective": 3,
+    "minDistinctInputsPerDirectObjective": 2,
+    "minTaskFamiliesPerDomain": 2,
+    "minDistinctScalesPerDomain": 2
+  },
+  "levels": [
+    {
+      "level": "PRE_A1",
+      "claimable": false,
+      "domains": [
+        {
+          "domain": "spoken_reception",
+          "status": "insufficient_breadth",
+          "directAssessedObjectives": [
+            "ko.obj.listening.familiar_words"
+          ],
+          "breadth": {
+            "taskFamilies": [
+              "dictation",
+              "listeningComprehension"
+            ],
+            "scaleNames": [
+              "Overall listening comprehension"
+            ],
+            "distinctInputsByObjective": {
+              "ko.obj.listening.familiar_words": 4
+            }
+          }
+        },
+        {
+          "domain": "written_reception",
+          "status": "insufficient_breadth",
+          "directAssessedObjectives": [
+            "ko.obj.reading.familiar_words"
+          ],
+          "breadth": {
+            "taskFamilies": [
+              "select"
+            ],
+            "scaleNames": [
+              "Overall reading comprehension"
+            ],
+            "distinctInputsByObjective": {
+              "ko.obj.reading.familiar_words": 4
+            }
+          }
+        },
+        {
+          "domain": "spoken_production",
+          "status": "no_direct_objective",
+          "directAssessedObjectives": []
+        },
+        {
+          "domain": "written_production",
+          "status": "no_direct_objective",
+          "directAssessedObjectives": []
+        },
+        {
+          "domain": "interaction",
+          "status": "no_direct_objective",
+          "directAssessedObjectives": []
+        }
+      ],
+      "coveredCompetences": [
+        "ko.obj.greetings.basic",
+        "ko.obj.vocab.everyday_basics"
+      ],
+      "unassessedDomains": [
+        "spoken_reception",
+        "written_reception",
+        "spoken_production",
+        "written_production",
+        "interaction"
+      ],
+      "evidenceLimitations": [
+        "Listening is assessed at this level, but the evidence does not yet span enough task families or scales for a claim.",
+        "Reading is assessed at this level, but the evidence does not yet span enough task families or scales for a claim.",
+        "Spoken production is not assessed (no direct assessment exists at this level).",
+        "Written production is not assessed (no direct assessment exists at this level).",
+        "Interaction is not assessed (no direct assessment exists at this level)."
+      ]
+    },
+    {
+      "level": "A1",
+      "claimable": true,
+      "domains": [
+        {
+          "domain": "spoken_reception",
+          "status": "covered",
+          "directAssessedObjectives": [
+            "ko.obj.listening.announcements",
+            "ko.obj.listening.short_dialogues",
+            "ko.obj.listening.short_info"
+          ],
+          "breadth": {
+            "taskFamilies": [
+              "dictation",
+              "listeningComprehension"
+            ],
+            "scaleNames": [
+              "Listening to announcements and instructions",
+              "Listening to audio media and recordings",
+              "Understanding conversation between other speakers"
+            ],
+            "distinctInputsByObjective": {
+              "ko.obj.listening.short_info": 8,
+              "ko.obj.listening.announcements": 6,
+              "ko.obj.listening.short_dialogues": 4
+            }
+          }
+        },
+        {
+          "domain": "written_reception",
+          "status": "covered",
+          "directAssessedObjectives": [
+            "ko.obj.reading.notices_info",
+            "ko.obj.reading.short_messages",
+            "ko.obj.reading.short_texts"
+          ],
+          "breadth": {
+            "taskFamilies": [
+              "readingComprehension",
+              "select"
+            ],
+            "scaleNames": [
+              "Overall reading comprehension",
+              "Reading correspondence",
+              "Reading for orientation"
+            ],
+            "distinctInputsByObjective": {
+              "ko.obj.reading.short_messages": 4,
+              "ko.obj.reading.notices_info": 4,
+              "ko.obj.reading.short_texts": 2
+            }
+          }
+        },
+        {
+          "domain": "spoken_production",
+          "status": "covered",
+          "directAssessedObjectives": [
+            "ko.obj.speaking.describe",
+            "ko.obj.speaking.formulaic",
+            "ko.obj.speaking.give_info",
+            "ko.obj.speaking.self_intro"
+          ],
+          "breadth": {
+            "taskFamilies": [
+              "description",
+              "formulaic_exchange",
+              "information_giving",
+              "self_introduction"
+            ],
+            "scaleNames": [
+              "Overall oral production",
+              "Sustained monologue: describing experience",
+              "Sustained monologue: giving information"
+            ],
+            "distinctInputsByObjective": {
+              "ko.obj.speaking.formulaic": 4,
+              "ko.obj.speaking.self_intro": 4,
+              "ko.obj.speaking.give_info": 8,
+              "ko.obj.speaking.describe": 4
+            }
+          }
+        },
+        {
+          "domain": "written_production",
+          "status": "covered",
+          "directAssessedObjectives": [
+            "ko.obj.writing.form_filling",
+            "ko.obj.writing.personal_info",
+            "ko.obj.writing.phrases_sentences",
+            "ko.obj.writing.short_message"
+          ],
+          "breadth": {
+            "taskFamilies": [
+              "personal_profile",
+              "short_message",
+              "simple_description",
+              "simple_form"
+            ],
+            "scaleNames": [
+              "Correspondence",
+              "Notes, messages and forms",
+              "Overall written interaction",
+              "Overall written production"
+            ],
+            "distinctInputsByObjective": {
+              "ko.obj.writing.personal_info": 4,
+              "ko.obj.writing.phrases_sentences": 4,
+              "ko.obj.writing.short_message": 8,
+              "ko.obj.writing.form_filling": 4
+            }
+          }
+        },
+        {
+          "domain": "interaction",
+          "status": "covered",
+          "directAssessedObjectives": [
+            "ko.obj.interaction.everyday_conversation",
+            "ko.obj.interaction.practical_needs"
+          ],
+          "breadth": {
+            "taskFamilies": [
+              "conversation",
+              "information_exchange",
+              "transaction"
+            ],
+            "scaleNames": [
+              "Conversation (spoken interaction)",
+              "Information exchange",
+              "Obtaining goods and services",
+              "Overall oral interaction"
+            ],
+            "distinctInputsByObjective": {
+              "ko.obj.interaction.everyday_conversation": 8,
+              "ko.obj.interaction.practical_needs": 4
+            }
+          }
+        }
+      ],
+      "coveredCompetences": [
+        "ko.obj.existence.itda",
+        "ko.obj.greetings.basic",
+        "ko.obj.negation.an_mot",
+        "ko.obj.numbers.two_systems",
+        "ko.obj.particles.core",
+        "ko.obj.politeness.speech_levels",
+        "ko.obj.questions.question_words",
+        "ko.obj.sentences.copula",
+        "ko.obj.verbs.haeyo_present",
+        "ko.obj.verbs.requests_rules",
+        "ko.obj.vocab.everyday_basics"
+      ],
+      "unassessedDomains": [],
+      "evidenceLimitations": [
+        "Listening evidence uses clear synthesized standard-French audio with limited speaker and accent diversity."
+      ]
+    },
+    {
+      "level": "A2",
+      "claimable": false,
+      "domains": [
+        {
+          "domain": "spoken_reception",
+          "status": "no_direct_objective",
+          "directAssessedObjectives": []
+        },
+        {
+          "domain": "written_reception",
+          "status": "no_direct_objective",
+          "directAssessedObjectives": []
+        },
+        {
+          "domain": "spoken_production",
+          "status": "no_direct_objective",
+          "directAssessedObjectives": []
+        },
+        {
+          "domain": "written_production",
+          "status": "no_direct_objective",
+          "directAssessedObjectives": []
+        },
+        {
+          "domain": "interaction",
+          "status": "no_direct_objective",
+          "directAssessedObjectives": []
+        }
+      ],
+      "coveredCompetences": [],
+      "unassessedDomains": [
+        "spoken_reception",
+        "written_reception",
+        "spoken_production",
+        "written_production",
+        "interaction"
+      ],
+      "evidenceLimitations": [
+        "Listening is not assessed (no direct assessment exists at this level).",
+        "Reading is not assessed (no direct assessment exists at this level).",
+        "Spoken production is not assessed (no direct assessment exists at this level).",
+        "Written production is not assessed (no direct assessment exists at this level).",
+        "Interaction is not assessed (no direct assessment exists at this level)."
+      ]
+    }
+  ],
+  "wording": "CEFR-aligned estimate — not an official CEFR examination or certification.",
+  "courses": [
+    {
+      "courseId": "ko-en",
+      "nativeCode": "en",
+      "inherits": true
+    },
+    {
+      "courseId": "ko-vi",
+      "nativeCode": "vi",
+      "inherits": true
+    }
+  ]
+}

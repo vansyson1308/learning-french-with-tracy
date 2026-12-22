@@ -15,6 +15,7 @@ export const COURSE_LOADERS: Record<string, () => Promise<CourseBundle>> = {
   "ja-en": () => import("./courses/ja-en").then((m) => m.COURSE),
   "ja-vi": () => import("./courses/ja-vi").then((m) => m.COURSE),
   "ko-en": () => import("./courses/ko-en").then((m) => m.COURSE),
+  "ko-vi": () => import("./courses/ko-vi").then((m) => m.COURSE),
   "pt-en": () => import("./courses/pt-en").then((m) => m.COURSE),
   "zh-en": () => import("./courses/zh-en").then((m) => m.COURSE),
   "zh-vi": () => import("./courses/zh-vi").then((m) => m.COURSE),

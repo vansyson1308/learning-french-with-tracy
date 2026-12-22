@@ -16,7 +16,7 @@ import { Flag } from "@/components/flag";
 import { useCourseContent } from "@/lib/content";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
 import { primerPassedFor } from "@/lib/learning/primer-progress";
-import { coursePrimer, isKanaPrimer } from "@/lib/script-primer";
+import { coursePrimer, isKanaPrimer, primerText } from "@/lib/script-primer";
 import {
   activeToday,
   assessmentFor,
@@ -74,13 +74,20 @@ export default function LearnScreen() {
   const hasPrimer = primer !== null;
   // P4c: a primer with a checkpoint is recommended first (never required: Section 1 stays open). P4d: the kana
   // primer's texts speak of kana and romaji; a tones primer (zh) has its own, and keeps its readings when passed.
+  // P4e: a primer whose pass turns nothing off (Hangul) words its entry itself.
   const kanaPrimer = primer !== null && isKanaPrimer(primer);
+  const primerMessages = primer?.checkpoint?.messages;
+  const nativeCode = courseProfile(activeCourseId).nativeCode;
   const primerSubtitle =
     primer?.checkpoint === undefined
       ? t("primer.entrySubtitle")
       : primerPassedFor(progress.primerPassed, activeCourseId)
-        ? t(kanaPrimer ? "primer.entryPassed" : "primer.entryPassedGeneric")
-        : t(kanaPrimer ? "primer.entryRecommended" : "primer.entryRecommendedGeneric");
+        ? primerMessages
+          ? primerText(primerMessages.entryPassed, nativeCode)
+          : t(kanaPrimer ? "primer.entryPassed" : "primer.entryPassedGeneric")
+        : primerMessages
+          ? primerText(primerMessages.entryRecommended, nativeCode)
+          : t(kanaPrimer ? "primer.entryRecommended" : "primer.entryRecommendedGeneric");
 
   // Units cycle through the palette across the whole course.
   const unitColor = new Map<string, (typeof unitPalette)[number]>();
@@ -140,6 +147,13 @@ export default function LearnScreen() {
           <View style={styles.betaBanner} testID="ai-review-note" accessibilityRole="text">
             <Ionicons name="information-circle-outline" size={18} color={colors.orange} />
             <Text style={styles.betaText}>{t("learn.aiReviewNote")}</Text>
+          </View>
+        ) : null}
+        {courseProfile(activeCourseId).deviceVoiceScoredListening ? (
+          // QC 2026-11-05 §2.1: the honest label — listening uses the device voice, no recorded audio yet.
+          <View style={styles.betaBanner} testID="device-voice-note" accessibilityRole="text">
+            <Ionicons name="phone-portrait-outline" size={18} color={colors.orange} />
+            <Text style={styles.betaText}>{t("learn.deviceVoiceNote", { language: langName })}</Text>
           </View>
         ) : null}
         {showPlacementEntry ? (

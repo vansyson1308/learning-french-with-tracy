@@ -1,0 +1,19 @@
+{"id": "ko-vi:u1-l2-e3", "say": "저는 호아예요 만나서 반갑습니다", "expect": true}
+{"id": "ko-vi:u1-l2-e3", "say": "저는 만나서 반갑습니다 호아예요", "expect": false}
+{"id": "ko-vi:uj-l1-e4", "say": "문 좀 닫으세요", "expect": true}
+{"id": "ko-vi:uj-l1-e4", "say": "문을 좀 닫으세요", "expect": true}
+{"id": "ko-vi:uj-l1-e4", "say": "문 좀 닫으십시오", "expect": true}
+{"id": "ko-vi:uj-l1-e4", "say": "문을 여세요", "expect": false}
+{"id": "ko-vi:um-l3-e3", "say": "사무실 오 층이에요", "expect": true}
+{"id": "ko-vi:um-l3-e3", "say": "사무실 5층이에요", "expect": true}
+{"id": "ko-vi:um-l3-e3", "say": "사무실 오 층입니다", "expect": true}
+{"id": "ko-vi:um-l3-e3", "say": "사무실 육 층이에요", "expect": false}
+{"id": "ko-vi:uq-l0-e5", "say": "죄송해요. 오늘 늦게 도착할 겁니다", "expect": true}
+{"id": "ko-vi:uq-l0-e5", "say": "죄송해요. 오늘은 좀 늦습니다", "expect": true}
+{"id": "ko-vi:uq-l0-e5", "say": "죄송해요. 저는 오늘 지각할 겁니다", "expect": true}
+{"id": "ko-vi:uq-l0-e5", "say": "죄송해요. 제가 오늘 늦을 것 같습니다", "expect": true}
+{"id": "ko-vi:uq-l0-e5", "say": "미안해요. 오늘 늦게 도착할 겁니다", "expect": true}
+{"id": "ko-vi:uq-l0-e5", "say": "미안해요. 오늘은 좀 늦습니다", "expect": true}
+{"id": "ko-vi:uq-l0-e5", "say": "미안해요. 저는 오늘 지각할 겁니다", "expect": true}
+{"id": "ko-vi:uq-l0-e5", "say": "미안해요. 제가 오늘 늦을 것 같습니다", "expect": true}
+{"id": "ko-vi:uq-l0-e5", "say": "죄송해요. 오늘 일찍 갑니다", "expect": false}

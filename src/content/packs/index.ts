@@ -11,6 +11,7 @@ import it_vi from "./it-vi.json";
 import ja_en from "./ja-en.json";
 import ja_vi from "./ja-vi.json";
 import ko_en from "./ko-en.json";
+import ko_vi from "./ko-vi.json";
 import pt_en from "./pt-en.json";
 import zh_en from "./zh-en.json";
 import zh_vi from "./zh-vi.json";
@@ -29,6 +30,7 @@ export const PACKS: Record<string, Pack> = {
   "ja-en": ja_en as Pack,
   "ja-vi": ja_vi as Pack,
   "ko-en": ko_en as Pack,
+  "ko-vi": ko_vi as Pack,
   "pt-en": pt_en as Pack,
   "zh-en": zh_en as Pack,
   "zh-vi": zh_vi as Pack,

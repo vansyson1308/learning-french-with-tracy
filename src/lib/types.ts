@@ -188,6 +188,8 @@ export type SpeakRepetitionExercise = {
   target: string;
   acceptedVariants: string[];
   requiredConcepts?: string[][];
+  /** Runs that take the concept match away (speech/grader.ts). */
+  refusedConcepts?: string[];
   objectiveTargets?: string[];
 };
 
@@ -207,6 +209,8 @@ export type SpeakProductionExercise = {
   target: string;
   acceptedVariants: string[];
   requiredConcepts?: string[][];
+  /** Runs that take the concept match away (speech/grader.ts). */
+  refusedConcepts?: string[];
   /** Lexemes whose |speak cards this step may grade (P8 §15; ⊆ the item's). */
   evidenceLexemeRefs: string[];
   revealTargetAfterAttempts: number | null;

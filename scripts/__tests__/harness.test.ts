@@ -3,7 +3,8 @@
  * missing harness file fails here instead of silently leaving the run without its rules.
  */
 import { describe, expect, test } from "bun:test";
-import { existsSync, readdirSync, readFileSync } from "fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "fs";
+import { tmpdir } from "os";
 import { join } from "path";
 
 import { commandVerdict, fileVerdict } from "../cloud/guard.mjs";
@@ -118,4 +119,39 @@ describe("guard", () => {
     }
     for (const f of ["content/courses/ko-vi.json", "src/lib/content.ts", "release/ANDROID_SIGNING.md"]) expect(fileVerdict(f), f).toBeNull();
   });
+});
+
+describe("stop check", () => {
+  test("single-branch clone: pushed work passes; unpushed and uncommitted work is sent back once", () => {
+    const dir = mkdtempSync(join(tmpdir(), "lft-stop-"));
+    const git = (cwd: string, ...args: string[]) => {
+      const r = Bun.spawnSync(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...args], { cwd });
+      if (r.exitCode !== 0) throw new Error(`git ${args.join(" ")}: ${r.stderr}`);
+    };
+    const stop = (cwd: string, input = "{}") =>
+      Bun.spawnSync(["node", join(ROOT, "scripts/cloud/stop-check.mjs")], {
+        cwd,
+        env: { ...process.env, CLAUDE_CODE_REMOTE: "true", CLAUDE_PROJECT_DIR: cwd },
+        stdin: Buffer.from(input),
+      }).exitCode;
+    try {
+      git(dir, "init", "-q", "--bare", "-b", "main", "o.git");
+      git(dir, "init", "-q", "-b", "main", "seed");
+      git(join(dir, "seed"), "commit", "-q", "--allow-empty", "-m", "a");
+      git(join(dir, "seed"), "push", "-q", join(dir, "o.git"), "main");
+      git(dir, "clone", "-q", "--single-branch", "-b", "main", join(dir, "o.git"), "w");
+      const w = join(dir, "w");
+      expect(stop(w)).toBe(0);
+      git(w, "switch", "-q", "-c", "work");
+      git(w, "commit", "-q", "--allow-empty", "-m", "b");
+      expect(stop(w)).toBe(2);
+      expect(stop(w, '{"stop_hook_active":true}')).toBe(0);
+      git(w, "push", "-q", "origin", "work");
+      expect(stop(w)).toBe(0);
+      writeFileSync(join(w, "f.txt"), "x");
+      expect(stop(w)).toBe(2);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 30_000);
 });

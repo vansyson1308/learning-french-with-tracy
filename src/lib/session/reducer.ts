@@ -53,6 +53,8 @@ export type SessionMachineState = {
    * appear in neither firstResults nor wrongCounts.
    */
   skipped: Record<string, boolean>;
+  /** The skipped steps where the learner pressed "I don't know" — not a device that could not play or record. */
+  declaredUnknown?: Record<string, true>;
   finished: boolean;
 };
 
@@ -66,7 +68,7 @@ export type SessionAction =
     }
   | { type: "answer"; value: Answer }
   | { type: "check" }
-  | { type: "skip" }
+  | { type: "skip"; declaredUnknown?: true }
   | { type: "matchComplete"; wrongAttempts: number }
   | { type: "teachContinue" }
   | { type: "continue" }
@@ -223,6 +225,7 @@ export function sessionReducer(
           ...state,
           attempts: { ...state.attempts, [step.stepId]: attempt + 1 },
           skipped: { ...state.skipped, [step.stepId]: true },
+          ...(action.declaredUnknown ? { declaredUnknown: { ...state.declaredUnknown, [step.stepId]: true as const } } : {}),
           completedCount: state.completedCount + 1,
         },
         false

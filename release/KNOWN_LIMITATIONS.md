@@ -197,6 +197,49 @@ itself.
   listening questions are shown in Vietnamese, two five-for-five matching groups have a sixth
   option, and HSK 2 书写 is typed with the pinyin keyboard and shows the incomplete character as ？
   plus its remaining part (`content/zh/exam/FORMAT-SOURCES.md`).
+- **`ko-vi` (Korean for Vietnamese speakers, P4e) ships unreviewed by a native speaker**,
+  on the same terms as `ja-vi`: `allowUnreviewed: true` and `betaUntilReviewed` in
+  `content/courses/ko-vi.profile.json`. All Korean and Vietnamese in the course is
+  AI-written and was checked by the AI review of D-10 (`content/ko/REVIEW-AI.md`), which is
+  not a native speaker's review; the owner's acceptance `ai-review:ko-vi` is pending. What
+  is known now:
+  - **audio**: ko-vi bundles no audio (D-11: no Korean voice with a clean lineage;
+    QC 2026-11-05 §2). Its pack audio policy is `device-tts` and its profile sets
+    `deviceVoiceScoredListening`: listening and dictation are graded through the phone's own
+    Korean voice when a local one is installed. Without one, the item says "chưa có giọng
+    đọc trên máy", gives the install hint and is skipped, never counted wrong. The
+    result then says how many listening items were skipped and why; with none answered it
+    makes no statement about listening and none about a whole level (every course, QC
+    2026-12-22 §1.1). Numbers written as digits (3번, 2호선, 010-…) are read as the phone's
+    voice reads them. Device voices differ in quality,
+    speed and dialogue (one voice reads both parts, the second at a lower pitch); none has
+    been heard on a phone. Google Cloud TTS is prepared and off until the owner approves it
+    (`OWNER-FINAL-CHECKLIST.md` B2);
+  - **homographs**: one lexeme per surface, so 개 is "con chó" (the ko-en word) and the
+    counter 개 is taught in a concept card; likewise 이 ("này", not the Sino 2), 네 ("vâng",
+    not the counter form of 4), 눈 ("mắt", not snow), 안 ("không", not inside); sense-keyed
+    lexemes are post-v1.0 (coordinator 2026-11-05);
+  - **word lookup** (stories, readings): a tap shows the one lexeme a surface has, so the
+    counter 개 shows "con chó" and 말 ("lời nói") shows "con ngựa" — the stories avoid both
+    senses; a compound numeral (이천, 스물두) has no lexeme and shows its head (천 "nghìn",
+    스물 "hai mươi"), not its full value;
+  - **반말** appears only in story dialogue lines of a declared relation (a parent to a child,
+    close friends of one age, an older sibling to a younger one), with the endings -아/어,
+    -야/이야, -자, -지, -네, each glossed at its first occurrence; never in narration, in an
+    answer the learner gives, or in a scenario turn. Elsewhere the course speaks 해요체;
+  - **readings**: RR comes from the project's rules (scripts/lib/cjk-readings/korean-rr.ts);
+    521 of 995 lexemes have no independent romanization to confirm it;
+  - **Hán-Việt** readings are shown only for Sino-Korean words; 194 course words were
+    added, many with a note because Unihan 17.0.0 lists only a Nôm reading for basic
+    characters. They were checked against Unihan, not by a Vietnamese teacher of Korean.
+  - **graded answers**: writing is judged by its ideas, so a small particle or copula slip can
+    pass (마이이에요), and in speech a right phrase followed by a denial of something else can pass
+    (비빔밥 두 개 안 먹어요). Rare renderings of a right answer may still be refused; 4,000+ reviewed
+    answers, right and wrong, are graded by the real engines in the tests;
+  - **word lookup, 새**: "new" shows the lexeme "con chim" (bird), and false-friend notes of
+    Hán-Việt entries are not shown in the app yet (P5h).
+  Level results are estimates aligned to CEFR, not certificates, and TOPIK levels are not
+  CEFR levels.
 - **`it-vi` (Italian for Vietnamese speakers, P3d(it)) ships unreviewed**, on the
   same terms as `de-vi`: `allowUnreviewed: true` and `betaUntilReviewed` in
   `content/courses/it-vi.profile.json`. The owner signs

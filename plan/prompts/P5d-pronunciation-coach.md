@@ -14,5 +14,11 @@ Export a small CTC phone model for the first language (speechocean762 for benchm
 ## Session C — pedagogy + UI
 Vietnamese-speaker error taxonomy per target (from `plan/authoring/briefs/<target>-vi.md`; e.g. en: final consonants, /θ ð/, stress; fr: nasal vowels, /ʁ/, liaison; es: rr, b/v; zh: tones; ja: pitch, long vowels; ko: tensed consonants, batchim); tips `{vi,en}` keyed to phones; UI: waveform-free, simple per-word colour + "nghe lại giọng mẫu / so sánh" (model vs you, your audio kept in memory only); shadowing mode (play model → record → score → repeat) in Practice; anti-gaming: random cue sentences, first attempt scored; accessibility labels.
 
+## Added 2026-12-22 (EVIDENCE E3, E36, E37)
+- Gate per sound, on held-out human-rated speech: feedback on a sound ships only when right/wrong agreement is ≥ 75 % for that sound. Sounds below it get the model voice and shadowing, no verdict. The study behind this number is small (30 learners, 66 % was enough); 75 % is our margin, record it as such.
+- Reuse the contrasts and human clips of P5g: a sound the learner cannot hear yet is trained there first.
+- Claims stop at "được nghe rõ hơn khi luyện"; nothing about spontaneous speech.
+- If no clean phone model passes for English after sessions A and B, ship shadowing with the human clips and record P5d as reduced, with a line in the owner's checklist.
+
 ## Definition of Done
 Pack install/uninstall on the owner's phone; offline recognition works for the first language's speech items; GOP benchmark report committed; feature flag default off until two devices pass; privacy policy/Data safety note for the download (a user-initiated download from GitHub is a network request — declare it); CI green; `plan/STATUS.md`.

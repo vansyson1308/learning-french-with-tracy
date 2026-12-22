@@ -16,6 +16,7 @@ import { DuoButton } from "@/components/duo-button";
 import { SessionScreen } from "@/components/session/session-screen";
 import { buildCheckpointAttempt } from "@/lib/assessment/checkpoint";
 import { checkpointFor } from "@/lib/assessment/content";
+import { listeningSkips } from "@/lib/assessment/listening-skips";
 import { buildCheckpointSessionDefinition } from "@/lib/session/sources";
 import type { SessionDefinition } from "@/lib/session/types";
 import {
@@ -200,6 +201,8 @@ function CheckpointScreenBody({ courseId }: { courseId: string }) {
         <CheckpointResults
           courseId={courseId}
           checkpointTitle={checkpoint.title}
+          listening={listeningSkips(controller.state.steps, controller.state.firstResults, controller.state.skipped)}
+          targetLanguage={targetLanguage}
           attempt={buildCheckpointAttempt({
             plan: definition.assessment!,
             firstResults: controller.state.firstResults,

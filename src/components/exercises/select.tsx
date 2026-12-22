@@ -5,6 +5,7 @@ import { RubyText } from "@/components/reading/ruby-text";
 import { useT } from "@/lib/i18n";
 import { SpeakerButton } from "@/components/speaker-button";
 import type { ScriptReading } from "@/lib/learning/script-reading";
+import { audioRevealsAnswer } from "@/lib/learning/answer-audio";
 import { speakTarget } from "@/lib/audio";
 import { useProgress } from "@/lib/store";
 import { useReadingAid } from "@/lib/use-reading-aid";
@@ -67,7 +68,7 @@ export function Select({
       <Text style={styles.title}>{title}</Text>
 
       <View style={styles.promptRow}>
-        {exercise.audioTarget ? <SpeakerButton text={exercise.audioTarget} /> : null}
+        {exercise.audioTarget && (status !== "none" || !audioRevealsAnswer(exercise)) ? <SpeakerButton text={exercise.audioTarget} /> : null}
         {!isListen ? (
           <View>
             {promptScript ? (

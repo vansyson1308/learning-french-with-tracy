@@ -1426,3 +1426,215 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/audio/ja-en.ts
 - compile: changed  src/content/audio/ja-vi.ts
 - compile: changed  src/content/audio/zh-vi.ts
+
+## 2026-12-22 — P4e: ko-vi promoted and compiled (ko-en standalone); progress v10 re-keys ko and zh
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/hanviet/REVIEW.md
+- compile: changed  content/ko/primer/REVIEW.md
+- compile: changed  content/reports/grade-targets.json
+- compile: changed  src/content/artifacts/index.ts
+- compile: changed  src/content/artifacts/ko-en.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/catalog.json
+- compile: changed  src/content/course-bundles.ts
+- compile: changed  src/content/course-loaders.ts
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/flags.ts
+- compile: changed  src/content/hanviet/ko.json
+- compile: changed  src/content/ids/index.ts
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/packs/index.ts
+- compile: changed  src/content/packs/ko-en.json
+- compile: changed  src/content/primer/ko.json
+- compile: new      content/reports/ko/cefr-alignment.json
+- compile: new      content/reports/ko/cefr-claim-gate.json
+- compile: new      content/reports/ko/checkpoint-coverage.json
+- compile: new      content/reports/ko/context-coverage.json
+- compile: new      content/reports/ko/course-objective-coverage.json
+- compile: new      content/reports/ko/lexicon-quality.json
+- compile: new      content/reports/ko/lexicon-source-audit.json
+- compile: new      content/reports/ko/placement-coverage.json
+- compile: new      content/reports/ko/reception-audio-census.json
+- compile: new      content/reports/ko/stories-coverage.json
+- compile: new      src/content/artifacts/ko-vi.ts
+- compile: new      src/content/assessment/ko-attainment.json
+- compile: new      src/content/assessment/ko-checkpoints.json
+- compile: new      src/content/assessment/ko-claim.json
+- compile: new      src/content/assessment/ko-objectives.json
+- compile: new      src/content/assessment/ko-placement.json
+- compile: new      src/content/concepts/ko-concepts.json
+- compile: new      src/content/courses/ko-vi.ts
+- compile: new      src/content/exam/ko-exam-tracks.json
+- compile: new      src/content/ids/ko.json
+- compile: new      src/content/interaction/ko-scenarios.json
+- compile: new      src/content/lexicon/ko-daily.json
+- compile: new      src/content/lexicon/ko-en-index.json
+- compile: new      src/content/lexicon/ko-en-web-fallback.json
+- compile: new      src/content/lexicon/ko-index.json
+- compile: new      src/content/lexicon/ko-web-fallback.json
+- compile: new      src/content/packs/ko-vi.json
+- compile: new      src/content/reception/ko-clip-assets.ts
+- compile: new      src/content/reception/ko-listening.json
+- compile: new      src/content/reception/ko-reading.json
+- compile: new      src/content/speech/ko-speech-items.json
+- compile: new      src/content/stories/ko-stories.json
+- compile: new      src/content/stories/ko-story-assets.ts
+- compile: new      src/content/writing/ko-writing.json
+- compile: new      lexicon-db:ko-en:ko-en-lexicon-v3-b583f092bc93f588.db
+- compile: new      lexicon-db:ko:ko-lexicon-v3-c6707f097d5bd0f1.db
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
+
+## 2026-12-22 — P4e ko-vi: D-10 pass 1 fixes to lessons, stories, checkpoints and exam; one announcement dictation in checkpoint 3
+
+- compile: changed  content/hanviet/REVIEW.md
+- compile: changed  content/ko/primer/REVIEW.md
+- compile: changed  content/reports/ko/cefr-claim-gate.json
+- compile: changed  content/reports/ko/checkpoint-coverage.json
+- compile: changed  content/reports/ko/context-coverage.json
+- compile: changed  content/reports/ko/course-objective-coverage.json
+- compile: changed  content/reports/ko/lexicon-quality.json
+- compile: changed  content/reports/ko/lexicon-source-audit.json
+- compile: changed  content/reports/ko/placement-coverage.json
+- compile: changed  content/reports/ko/reception-audio-census.json
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-objectives.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/concepts/ko-concepts.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/exam/ko-exam-tracks.json
+- compile: changed  src/content/ids/ko.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/ko-daily.json
+- compile: changed  src/content/lexicon/ko-en-index.json
+- compile: changed  src/content/lexicon/ko-en-web-fallback.json
+- compile: changed  src/content/lexicon/ko-index.json
+- compile: changed  src/content/lexicon/ko-web-fallback.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/primer/ko.json
+- compile: changed  src/content/reception/ko-listening.json
+- compile: changed  src/content/reception/ko-reading.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/stories/ko-stories.json
+- compile: changed  src/content/writing/ko-writing.json
+- compile: new      lexicon-db:ko-en:ko-en-lexicon-v3-35f4fac7dbfb88d0.db
+- compile: new      lexicon-db:ko:ko-lexicon-v3-3070525450929ed0.db
+- compile: missing  lexicon-db:ko-en:ko-en-lexicon-v3-b583f092bc93f588.db
+- compile: missing  lexicon-db:ko:ko-lexicon-v3-c6707f097d5bd0f1.db
+
+## 2026-12-22 — ko-vi review pass 2: accepted-answer rules, writing rubrics, speech concepts and scenario slots; story names; no other course touched
+
+- compile: changed  content/reports/ko/context-coverage.json
+- compile: changed  content/reports/ko/lexicon-quality.json
+- compile: changed  content/reports/ko/reception-audio-census.json
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/ko-index.json
+- compile: changed  src/content/lexicon/ko-web-fallback.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/reception/ko-listening.json
+- compile: changed  src/content/reception/ko-reading.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/stories/ko-stories.json
+- compile: changed  src/content/writing/ko-writing.json
+- compile: new      lexicon-db:ko:ko-lexicon-v3-bfee78548e9183f0.db
+- compile: missing  lexicon-db:ko:ko-lexicon-v3-3070525450929ed0.db
+
+## 2026-12-22 — P4e ko-vi: 1만/1천 and unspaced answers fold alike, more negations, unfinished review decisions in ko lessons
+
+- compile: changed  src/content/packs/ko-vi.json
+
+## 2026-12-22 — P4e ko-vi: writing tasks after the second review pass
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — P4e ko-vi: speech items and scenarios after the second review pass
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/reception/ko-listening.json
+- compile: changed  src/content/speech/ko-speech-items.json
+
+## 2026-12-22 — ko-vi independent audit: fixes of its findings
+
+- compile: changed  content/reports/ko/lexicon-quality.json
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/exam/ko-exam-tracks.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/lexicon/ko-en-index.json
+- compile: changed  src/content/lexicon/ko-en-web-fallback.json
+- compile: changed  src/content/lexicon/ko-index.json
+- compile: changed  src/content/lexicon/ko-web-fallback.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/stories/ko-stories.json
+- compile: changed  src/content/writing/ko-writing.json
+- compile: new      lexicon-db:ko-en:ko-en-lexicon-v3-02ef3066750d9ea1.db
+- compile: new      lexicon-db:ko:ko-lexicon-v3-a57be6c9dc92ce0d.db
+- compile: missing  lexicon-db:ko-en:ko-en-lexicon-v3-35f4fac7dbfb88d0.db
+- compile: missing  lexicon-db:ko:ko-lexicon-v3-bfee78548e9183f0.db
+
+## 2026-12-22 — ko: recheck of fixes, list B
+
+- compile: changed  content/reports/ko/stories-coverage.json
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/stories/ko-stories.json
+
+## 2026-12-22 — ko-vi: the 38 findings of the recheck of fix list A (spoken concepts as runs, colleagues in the other-person filter, refusedConcepts)
+
+- compile: changed  content/hanviet/REVIEW.md
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/hanviet/ko.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — ko-vi: recheck of fix list A
+
+- compile: changed  src/content/interaction/ko-scenarios.json
+
+## 2026-12-22 — ko-vi second recheck (refix-c): 31 findings on spoken, scenario and writing answers; WritingSlot.refused
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/assessment/ko-placement.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — ko: second-to-last answer-key recheck (refix-d), 16 findings
+
+- compile: changed  src/content/assessment/ko-checkpoints.json
+- compile: changed  src/content/interaction/ko-scenarios.json
+- compile: changed  src/content/packs/ko-vi.json
+- compile: changed  src/content/speech/ko-speech-items.json
+- compile: changed  src/content/writing/ko-writing.json
+
+## 2026-12-22 — ko: answer-key recheck refix-d, the two interview answers kept apart
+
+- no golden changed (manifest and snapshots identical)
+
+## 2026-12-22 — ko: answer-key recheck refix-d, the two interview answers kept apart
+
+- compile: changed  src/content/interaction/ko-scenarios.json

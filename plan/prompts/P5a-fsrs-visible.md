@@ -8,5 +8,10 @@ Read `CLAUDE.md`, `plan/05-RESEARCH-MARKET.md` §3.1, §3.5, §4.5, `src/lib/lea
 3. Streak: free freezes (2 banked, refilled weekly), "streak paused" instead of "lost" wording, no streak notifications; daily goal in minutes-or-items; remove any copy that pressures. Tests for the freeze logic across TZ lanes.
 4. Docs: `docs/USER_GUIDE*.md`, `release/ASSESSMENT_DOSSIER.md` (retention estimates are not level claims).
 
+## Added 2026-12-22 (EVIDENCE E39–E42; wins over the text above where they differ)
+- **Coming back.** After a pause of 3 days or more, Today opens with a small first session (about 5 minutes, the most useful due cards) and no count of what was missed. The backlog is spread over the next days.
+- **Reminders** only when the learner sets a time; off by default; one a day at most.
+- **Progress** shows days practised, course position and measured results (checkpoints, probes). Minutes may be shown as a fact, never as progress or as a level.
+
 ## Definition of Done
 Goldens: scheduling outputs unchanged with default parameters; optimizer tests; UI snapshot tests; CI green; `plan/STATUS.md`.

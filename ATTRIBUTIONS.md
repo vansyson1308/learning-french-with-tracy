@@ -391,6 +391,17 @@ Japanese course content for Vietnamese speakers by the Learning French with Trac
 
 > P4c: clean-room authored; Vietnamese learner-facing text pending the D-10 review. The hand-chosen lexicon is recorded under original-lexicon-etl, its readings under jmdict-furigana. JLPT levels (OpenJLPT) are a build-time anchor only. Ships under the repository's MIT grant like the other course packs.
 
+## Learning French with Tracy — authored ko-vi course (Korean for Vietnamese speakers)
+
+- **License:** MIT
+- **Source:** https://github.com/vansyson1308/learning-french-with-tracy
+- **What:** authored teaching content (course pack, guidebooks, concept explanations, readings, listening scripts, speech and writing tasks, scenarios, assessment, exam-track items)
+- **Retrieved:** 2026-11-05
+
+Korean course content for Vietnamese speakers by the Learning French with Tracy project.
+
+> P4e: clean-room authored; Vietnamese learner-facing text pending the D-10 review. The hand-chosen lexicon is recorded under original-lexicon-etl, its RR readings are the project's own rule output. Ships under the repository's MIT grant like the other course packs.
+
 ## Lexicon ETL v2 authored selection (this project)
 
 - **License:** original

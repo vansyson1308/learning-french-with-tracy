@@ -13,6 +13,7 @@
 
 import { messagePointsSpecFor, type MessagePointsSpec } from "../writing/message-points";
 import { administrationSeed, shuffleScoredOptions } from "../assessment/option-order";
+import type { ListeningSkips } from "../assessment/listening-skips";
 import type { AssessmentItemResult, CheckpointAttempt } from "../assessment/types";
 import type { SessionDefinition, SessionStep } from "../session/types";
 import type { Exercise } from "../types";
@@ -185,13 +186,44 @@ export function buildExamSectionSession(args: {
   };
 }
 
-/** Item results from a session's first attempts; items never reached (time up) are `null`. */
-export function itemResultsFor(itemIds: readonly string[], firstResults: Record<string, boolean>, firstCredits?: Record<string, number>): AssessmentItemResult[] {
-  return itemIds.map((itemId) => ({
+/**
+ * The LISTENING items of a sitting that were skipped because they could not be heard (QC 2026-12-22 §1.1). A skipped
+ * speaking item is not among them: it stays an unanswered item, as before.
+ */
+export function skippedListening(track: CompiledExamTrack, skipped: Readonly<Record<string, boolean>> | undefined): Record<string, true> {
+  const listening = new Set(track.sections.filter((s) => s.skill === "listening").map((s) => s.id));
+  return Object.fromEntries(track.items.filter((i) => listening.has(i.sectionId) && skipped?.[i.id] === true).map((i) => [i.id, true as const]));
+}
+
+/**
+ * Item results from a session's first attempts; items never reached (time up) are `null`. An item in `skipped`
+ * (skippedListening) was never administered: it is left out, so it is no evidence and never a zero (P4e: a device-voice
+ * course without a voice reports reading only). When items were skipped and none was answered, the section was not
+ * administered at all: items the clock then ran out on are left out too (QC 2026-12-22 §1.1: with no listening item
+ * answered there is no statement about listening).
+ */
+export function itemResultsFor(
+  itemIds: readonly string[],
+  firstResults: Record<string, boolean>,
+  firstCredits?: Record<string, number>,
+  skipped?: Readonly<Record<string, boolean>>
+): AssessmentItemResult[] {
+  if (itemIds.some((id) => skipped?.[id] === true) && itemIds.every((id) => firstResults[id] === undefined)) return [];
+  return itemIds.filter((itemId) => skipped?.[itemId] !== true).map((itemId) => ({
     itemId,
     correct: firstResults[itemId] === undefined ? null : firstResults[itemId],
     ...(firstResults[itemId] !== undefined && firstCredits?.[itemId] !== undefined ? { credit: firstCredits[itemId] } : {}),
   }));
+}
+
+/** Listening items of a sitting: how many were skipped (never the ones the clock ran out on) and how many were answered. */
+export function examListeningSkips(track: CompiledExamTrack, skipped: Readonly<Record<string, boolean>>, itemResults: readonly AssessmentItemResult[]): ListeningSkips {
+  const listening = new Set(track.sections.filter((s) => s.skill === "listening").map((s) => s.id));
+  const sectionOf = new Map(track.items.map((i) => [i.id, i.sectionId]));
+  return {
+    skipped: Object.keys(skippedListening(track, skipped)).length,
+    answered: itemResults.filter((r) => r.correct !== null && listening.has(sectionOf.get(r.itemId) ?? "")).length,
+  };
 }
 
 export function buildExamAttempt(args: {
@@ -224,11 +256,17 @@ export type ExamSectionScore = {
   maxPoints: number;
   administered: number;
   correct: number;
-  /** null when the section was not taken (e.g. speaking without a capable device). */
+  /**
+   * null when the section was not taken (e.g. speaking without a capable device), or when so few of its items were
+   * administered (listening items skipped) that their share says nothing about the section: MIN_ADMINISTERED_SHARE.
+   */
   points: number | null;
 };
 export type ExamGroupScore = { id: string; title: string; points: number | null; max: number; min: number; reachesThreshold: boolean | null };
 export type ExamScore = { sections: ExamSectionScore[]; groups: ExamGroupScore[]; complete: boolean; band: CompiledExamBand | null };
+
+/** Points stand for a whole section: at least half of a form's items must have been put to the learner. */
+export const MIN_ADMINISTERED_SHARE = 0.5;
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -260,8 +298,8 @@ function sectionShare(section: CompiledExamSection, rows: readonly AssessmentIte
  * reaches the format's threshold only at ≥ its minimum. The readiness band
  * comes from the WEAKEST rule's share (groups, section minimums, total) —
  * never from a total alone. With a rule unmeasured (a section not taken, or
- * any section when the format requires every one) the score is incomplete
- * and NO band is given.
+ * any section when the format requires every one, or the listening section:
+ * QC 2026-12-22 §1.1) the score is incomplete and NO band is given.
  */
 export function scoreExam(track: CompiledExamTrack, itemResults: readonly AssessmentItemResult[]): ExamScore {
   const bySection = new Map<string, AssessmentItemResult[]>();
@@ -272,10 +310,13 @@ export function scoreExam(track: CompiledExamTrack, itemResults: readonly Assess
     bySection.set(sid, [...(bySection.get(sid) ?? []), r]);
   }
   const taskOf = new Map(track.items.map((i) => [i.id, i.taskId]));
+  const formSize = (sectionId: string) =>
+    Math.min(...track.forms.map((f) => f.itemIds.filter((id) => sectionOf.get(id) === sectionId).length));
   const sections: ExamSectionScore[] = track.sections.map((s) => {
     const rows = bySection.get(s.id) ?? [];
+    const enough = rows.length > 0 && rows.length >= formSize(s.id) * MIN_ADMINISTERED_SHARE;
     const correct = rows.filter((r) => r.correct === true).length;
-    return { id: s.id, title: s.title, maxPoints: s.maxPoints, administered: rows.length, correct, points: rows.length === 0 ? null : round1(sectionShare(s, rows, taskOf) * s.maxPoints) };
+    return { id: s.id, title: s.title, maxPoints: s.maxPoints, administered: rows.length, correct, points: !enough ? null : round1(sectionShare(s, rows, taskOf) * s.maxPoints) };
   });
   const sectionScore = new Map(sections.map((s) => [s.id, s]));
   const groups: ExamGroupScore[] = track.passRule.groups.map((g) => {
@@ -285,7 +326,8 @@ export function scoreExam(track: CompiledExamTrack, itemResults: readonly Assess
     return { id: g.id, title: g.title, points, max: g.max, min: g.min, reachesThreshold: points === null ? null : points >= g.min };
   });
   const checks = ruleChecks(track, sections, groups);
-  const complete = checks.every((c) => c.points !== null) && (!track.passRule.everySectionTaken || sections.every((s) => s.points !== null));
+  const listeningTaken = track.sections.every((s) => s.skill !== "listening" || sectionScore.get(s.id)?.points !== null);
+  const complete = checks.every((c) => c.points !== null) && listeningTaken && (!track.passRule.everySectionTaken || sections.every((s) => s.points !== null));
   let band: CompiledExamBand | null = null;
   if (complete && checks.length > 0) {
     // The weakest rule decides — never a total alone.

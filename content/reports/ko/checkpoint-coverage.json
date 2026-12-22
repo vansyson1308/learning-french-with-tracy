@@ -1,0 +1,126 @@
+{
+  "generator": "scripts/lib/assessment-reports.ts",
+  "checkpoints": [
+    {
+      "id": "ko.checkpoint.section-1",
+      "checkpointVersion": 1,
+      "sectionId": "ko-vi:section-1",
+      "itemCount": 16,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "ko.obj.greetings.basic": 4,
+        "ko.obj.numbers.two_systems": 4,
+        "ko.obj.reading.familiar_words": 4,
+        "ko.obj.vocab.everyday_basics": 4
+      }
+    },
+    {
+      "id": "ko.checkpoint.section-2",
+      "checkpointVersion": 1,
+      "sectionId": "ko-vi:section-2",
+      "itemCount": 36,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "ko.obj.existence.itda": 4,
+        "ko.obj.numbers.two_systems": 4,
+        "ko.obj.particles.core": 4,
+        "ko.obj.politeness.speech_levels": 4,
+        "ko.obj.questions.question_words": 4,
+        "ko.obj.script.hangul": 4,
+        "ko.obj.sentences.copula": 4,
+        "ko.obj.verbs.haeyo_present": 4,
+        "ko.obj.writing.hangul_input": 4
+      }
+    },
+    {
+      "id": "ko.checkpoint.section-3",
+      "checkpointVersion": 1,
+      "sectionId": "ko-vi:section-3",
+      "itemCount": 36,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "ko.obj.listening.announcements": 6,
+        "ko.obj.listening.familiar_words": 4,
+        "ko.obj.listening.short_dialogues": 4,
+        "ko.obj.listening.short_info": 4,
+        "ko.obj.reading.notices_info": 6,
+        "ko.obj.reading.short_messages": 4,
+        "ko.obj.reading.short_texts": 4,
+        "ko.obj.verbs.requests_rules": 4
+      }
+    },
+    {
+      "id": "ko.checkpoint.section-4",
+      "checkpointVersion": 1,
+      "sectionId": "ko-vi:section-4",
+      "itemCount": 16,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "ko.obj.speaking.describe": 4,
+        "ko.obj.speaking.formulaic": 4,
+        "ko.obj.speaking.give_info": 4,
+        "ko.obj.speaking.self_intro": 4
+      }
+    },
+    {
+      "id": "ko.checkpoint.section-5",
+      "checkpointVersion": 1,
+      "sectionId": "ko-vi:section-5",
+      "itemCount": 20,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "ko.obj.negation.an_mot": 4,
+        "ko.obj.writing.form_filling": 4,
+        "ko.obj.writing.personal_info": 4,
+        "ko.obj.writing.phrases_sentences": 4,
+        "ko.obj.writing.short_message": 4
+      }
+    },
+    {
+      "id": "ko.checkpoint.section-6",
+      "checkpointVersion": 1,
+      "sectionId": "ko-vi:section-6",
+      "itemCount": 8,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "ko.obj.interaction.everyday_conversation": 4,
+        "ko.obj.interaction.practical_needs": 4
+      }
+    },
+    {
+      "id": "ko.checkpoint.a1-capstone",
+      "checkpointVersion": 1,
+      "sectionId": "ko-vi:section-6",
+      "itemCount": 20,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "ko.obj.interaction.everyday_conversation": 4,
+        "ko.obj.listening.short_info": 4,
+        "ko.obj.reading.short_messages": 4,
+        "ko.obj.speaking.give_info": 4,
+        "ko.obj.writing.short_message": 4
+      }
+    }
+  ]
+}

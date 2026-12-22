@@ -6,6 +6,7 @@ import { courseProfile } from "@/lib/course-profile";
 import type { ScriptReading } from "@/lib/learning/script-reading";
 import { useT } from "@/lib/i18n";
 import { SpeakerButton } from "@/components/speaker-button";
+import { audioRevealsAnswer } from "@/lib/learning/answer-audio";
 import { speakTarget } from "@/lib/audio";
 import { useProgress } from "@/lib/store";
 import { makeThemedStyles, radius, useResolvedScheme, useThemeColors } from "@/lib/theme";
@@ -55,7 +56,7 @@ export function TypeAnswer({
       <Text style={styles.title}>{title}</Text>
 
       <View style={styles.promptRow}>
-        {exercise.audioTarget ? <SpeakerButton text={exercise.audioTarget} /> : null}
+        {exercise.audioTarget && (status !== "none" || !audioRevealsAnswer(exercise)) ? <SpeakerButton text={exercise.audioTarget} /> : null}
         {isListen ? null : promptScript ? (
           <RubyText text={exercise.prompt} reading={promptScript} textStyle={styles.prompt} />
         ) : (

@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { RubyText } from "@/components/reading/ruby-text";
 import { useT } from "@/lib/i18n";
+import { audioRevealsAnswer } from "@/lib/learning/answer-audio";
 import type { ScriptReading } from "@/lib/learning/script-reading";
 import { SpeakerButton } from "@/components/speaker-button";
 import { haptics } from "@/lib/haptics";
@@ -42,7 +43,7 @@ export function WordBank({ exercise, answer, onAnswer, status, scriptOf = () => 
       <Text style={styles.title}>{t("ex.translateSentence")}</Text>
 
       <View style={styles.promptRow}>
-        {exercise.audioTarget ? <SpeakerButton text={exercise.audioTarget} /> : null}
+        {exercise.audioTarget && (status !== "none" || !audioRevealsAnswer(exercise)) ? <SpeakerButton text={exercise.audioTarget} /> : null}
         {promptScript ? (
           <RubyText text={exercise.prompt} reading={promptScript} textStyle={styles.prompt} />
         ) : (

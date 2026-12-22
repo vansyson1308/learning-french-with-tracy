@@ -22,6 +22,7 @@ import {
 } from "@/lib/assessment/placement";
 import { useCourseContent } from "@/lib/content";
 import type { SessionController } from "@/lib/session/controller";
+import { isListeningType, placementListeningSkips } from "@/lib/assessment/listening-skips";
 import type { SessionMachineState } from "@/lib/session/reducer";
 import { buildPlacementStageSessionDefinition } from "@/lib/session/sources";
 import { probeSpeechCapabilityOnce } from "@/lib/speech/use-speech-session";
@@ -40,10 +41,7 @@ function stageAnswers(state: SessionMachineState): PlacementAnswers {
     skipped: state.skipped,
     audioStepIds: new Set(
       exerciseSteps
-        .filter(
-          (s) =>
-            s.exercise.type === "listeningComprehension" || s.exercise.type === "dictation"
-        )
+        .filter((s) => isListeningType(s.exercise.type))
         .map((s) => s.stepId)
     ),
     speechStepIds: new Set(
@@ -76,11 +74,11 @@ function StageBridge({
   onStageDone,
 }: {
   controller: SessionController;
-  onStageDone: (answers: PlacementAnswers) => void;
+  onStageDone: (answers: PlacementAnswers, declaredUnknown: Record<string, true>) => void;
 }) {
   const { state } = controller;
   useEffect(() => {
-    onStageDone(stageAnswers(state));
+    onStageDone(stageAnswers(state), state.declaredUnknown ?? {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return null;
@@ -107,6 +105,7 @@ function PlacementRunScreenBody({ courseId }: { courseId: string }) {
 
   const [stageIndex, setStageIndex] = useState(0);
   const [answers, setAnswers] = useState<PlacementAnswers>({});
+  const [declaredUnknown, setDeclaredUnknown] = useState<Record<string, true>>({});
   const [finished, setFinished] = useState(false);
 
   // Scored speech is capability-gated (P8 §22): probed once up front; a
@@ -170,6 +169,12 @@ function PlacementRunScreenBody({ courseId }: { courseId: string }) {
         courseId={courseId}
         recommendation={recommendation}
         recommendedRef={recommendedRef}
+        listening={placementListeningSkips(
+          plan.stages.flatMap((stage) => stage.clusters.flatMap((cluster) => cluster.items)),
+          answers,
+          declaredUnknown
+        )}
+        targetLanguage={languageName(profile.targetCode, profile.targetLanguage)}
         onStartHere={() => storeResult(recommendedFloorIndex)}
         onStartFromBeginning={() => storeResult(0)}
       />
@@ -184,7 +189,8 @@ function PlacementRunScreenBody({ courseId }: { courseId: string }) {
         <StageBridge
           key={stage.id}
           controller={controller}
-          onStageDone={(stageResult) => {
+          onStageDone={(stageResult, unknown) => {
+            setDeclaredUnknown((prev) => ({ ...prev, ...unknown }));
             advanceFrom(stageIndex, { ...answers, ...stageResult });
           }}
         />
