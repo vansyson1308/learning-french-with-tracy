@@ -1,0 +1,184 @@
+{
+  "note": "P5g session A: open human-speech corpora the workflow human-speech-source.yml may fetch. A pin (bytes + sha256) is written only from a file that was downloaded in full and hashed; `pin: null` means nobody has, and extract refuses. `licence` is what the source page says, quoted in `pageQuote`; what else is known or not is in plan/reports/P5g-source.md. Extract also needs `licenceSettled: true`: it is set only with a `licenceSource` that nothing contradicts. A corpus enters content/sources/registry.json only when its clips are committed.",
+  "corpora": [
+    {
+      "id": "zeroth-korean",
+      "lang": "ko",
+      "name": "Zeroth-Korean",
+      "page": "https://www.openslr.org/40/",
+      "licence": "CC-BY-4.0",
+      "pageQuote": "License: Attribution 4.0 International (CC BY 4.0)",
+      "attribution": "Zeroth-Korean speech corpus by the Zeroth Project (Lucas Jo, Atlas Guide Inc.; Wonkyum Lee, Gridspace Inc.), CC BY 4.0",
+      "licenceSettled": true,
+      "licenceSource": "https://www.openslr.org/40/ and the project's README (github.com/goodatlas/zeroth: audio CC BY 4.0), read 2026-12-22; nothing found that contradicts them",
+      "reader": "zeroth",
+      "checksums": null,
+      "archives": [
+        {
+          "name": "zeroth_korean.tar.gz",
+          "path": "resources/40/zeroth_korean.tar.gz",
+          "pin": {
+            "bytes": 10339720618,
+            "sha256": "6e109897f4d866eb1a3d31cbb2220c0b5e3dc74704208189ecc3bec787740e5f",
+            "lastModified": "Tue, 20 Mar 2018 01:13:28 GMT",
+            "from": "`ear-source.ts probe` on 2026-12-22 on the development VM (full download through scripts/ci/fetch.sh, https://openslr.elda.org); no runner probe yet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aishell-3",
+      "lang": "zh",
+      "name": "AISHELL-3",
+      "page": "https://www.openslr.org/93/",
+      "licence": "Apache-2.0",
+      "pageQuote": "License: Apache License v.2.0",
+      "attribution": "AISHELL-3 speech corpus by Beijing Shell Shell Technology Co., Ltd., Apache License 2.0",
+      "licenceSource": "for Apache-2.0: https://www.openslr.org/93/, the publisher's card on Hugging Face, the Interspeech 2021 paper; not settled: https://opendata.aishelltech.com/ restricts the publisher's AISHELL-2 and FFSVC2020 to research and does not name AISHELL-3",
+      "reader": "aishell3",
+      "checksums": null,
+      "archives": [
+        {
+          "name": "data_aishell3.tgz",
+          "path": "resources/93/data_aishell3.tgz",
+          "pin": {
+            "bytes": 19057141777,
+            "sha256": "be2507d431ad59419ec871e60674caedb2b585f84ffa01fe359784686db0e0cc",
+            "lastModified": "Wed, 18 Nov 2020 13:11:21 GMT",
+            "from": "`ear-source.ts probe` on 2026-12-22 on the development VM (full download through scripts/ci/fetch.sh, https://openslr.elda.org); no runner probe yet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "librispeech-clean",
+      "lang": "en",
+      "name": "LibriSpeech dev-clean and test-clean",
+      "page": "https://www.openslr.org/12/",
+      "licence": "CC-BY-4.0",
+      "pageQuote": "License: CC BY 4.0",
+      "attribution": "LibriSpeech ASR corpus (Vassil Panayotov, Guoguo Chen, Daniel Povey, Sanjeev Khudanpur), from LibriVox recordings, CC BY 4.0",
+      "licenceSettled": true,
+      "licenceSource": "https://www.openslr.org/12/ and LICENSE.TXT inside both archives (CC BY 4.0), read 2026-12-22",
+      "reader": "librispeech",
+      "checksums": "https://www.openslr.org/resources/12/md5sum.txt",
+      "archives": [
+        {
+          "name": "dev-clean.tar.gz",
+          "path": "resources/12/dev-clean.tar.gz",
+          "pin": {
+            "bytes": 337926286,
+            "sha256": "76f87d090650617fca0cac8f88b9416e0ebf80350acb97b343a85fa903728ab3",
+            "lastModified": "Tue, 03 Oct 2017 20:33:02 GMT",
+            "from": "`ear-source.ts probe` on 2026-12-22 on the development VM (full download through scripts/ci/fetch.sh); the published md5 matched; no runner probe yet"
+          }
+        },
+        {
+          "name": "test-clean.tar.gz",
+          "path": "resources/12/test-clean.tar.gz",
+          "pin": {
+            "bytes": 346663984,
+            "sha256": "39fde525e59672dc6d1551919b1478f724438a95aa55f874b576be21967e6c23",
+            "lastModified": "Tue, 03 Oct 2017 21:33:01 GMT",
+            "from": "`ear-source.ts probe` on 2026-12-22 on the development VM (full download through scripts/ci/fetch.sh); the published md5 matched; no runner probe yet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mls-french",
+      "lang": "fr",
+      "name": "Multilingual LibriSpeech, French (Opus)",
+      "page": "https://www.openslr.org/94/",
+      "licence": "CC-BY-4.0",
+      "pageQuote": "License: CC BY 4.0",
+      "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
+      "reader": null,
+      "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
+      "archives": [
+        {
+          "name": "mls_french_opus.tar.gz",
+          "url": "https://dl.fbaipublicfiles.com/mls/mls_french_opus.tar.gz",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "mls-german",
+      "lang": "de",
+      "name": "Multilingual LibriSpeech, German (Opus)",
+      "page": "https://www.openslr.org/94/",
+      "licence": "CC-BY-4.0",
+      "pageQuote": "License: CC BY 4.0",
+      "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
+      "reader": null,
+      "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
+      "archives": [
+        {
+          "name": "mls_german_opus.tar.gz",
+          "url": "https://dl.fbaipublicfiles.com/mls/mls_german_opus.tar.gz",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "mls-spanish",
+      "lang": "es",
+      "name": "Multilingual LibriSpeech, Spanish (Opus)",
+      "page": "https://www.openslr.org/94/",
+      "licence": "CC-BY-4.0",
+      "pageQuote": "License: CC BY 4.0",
+      "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
+      "reader": null,
+      "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
+      "archives": [
+        {
+          "name": "mls_spanish_opus.tar.gz",
+          "url": "https://dl.fbaipublicfiles.com/mls/mls_spanish_opus.tar.gz",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "mls-italian",
+      "lang": "it",
+      "name": "Multilingual LibriSpeech, Italian (Opus)",
+      "page": "https://www.openslr.org/94/",
+      "licence": "CC-BY-4.0",
+      "pageQuote": "License: CC BY 4.0",
+      "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
+      "reader": null,
+      "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
+      "archives": [
+        {
+          "name": "mls_italian_opus.tar.gz",
+          "url": "https://dl.fbaipublicfiles.com/mls/mls_italian_opus.tar.gz",
+          "pin": null
+        }
+      ]
+    },
+    {
+      "id": "mls-portuguese",
+      "lang": "pt",
+      "name": "Multilingual LibriSpeech, Portuguese (Opus; Brazilian or European per speaker, check first)",
+      "page": "https://www.openslr.org/94/",
+      "licence": "CC-BY-4.0",
+      "pageQuote": "License: CC BY 4.0",
+      "attribution": "Multilingual LibriSpeech (Pratap et al. 2020), from LibriVox recordings, CC BY 4.0",
+      "licenceSource": "only the source page, https://www.openslr.org/94/; the archive's own licence file has not been read",
+      "reader": null,
+      "checksums": "https://dl.fbaipublicfiles.com/mls/md5sum.txt",
+      "archives": [
+        {
+          "name": "mls_portuguese_opus.tar.gz",
+          "url": "https://dl.fbaipublicfiles.com/mls/mls_portuguese_opus.tar.gz",
+          "pin": null
+        }
+      ]
+    }
+  ]
+}
