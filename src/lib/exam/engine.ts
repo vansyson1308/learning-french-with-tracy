@@ -13,6 +13,7 @@
 
 import { messagePointsSpecFor, type MessagePointsSpec } from "../writing/message-points";
 import { administrationSeed, shuffleScoredOptions } from "../assessment/option-order";
+import type { ListeningSkips } from "../assessment/listening-skips";
 import type { AssessmentItemResult, CheckpointAttempt } from "../assessment/types";
 import type { SessionDefinition, SessionStep } from "../session/types";
 import type { Exercise } from "../types";
@@ -189,7 +190,9 @@ export function buildExamSectionSession(args: {
  * Item results from a session's first attempts; items never reached (time up) are `null`. An item SKIPPED through the
  * session's device channel (no device voice for a listening item, no speech recognition; session/reducer.ts skipAllowed:
  * outside placement only device-dependent steps can be skipped) was never administered: it is left out, so it is no
- * evidence and never a zero (P4e: a device-voice course without a voice reports reading only).
+ * evidence and never a zero (P4e: a device-voice course without a voice reports reading only). When items were skipped
+ * and none was answered, the section was not administered at all: items the clock then ran out on are left out too
+ * (QC 2026-12-22 §1.1: with no listening item answered there is no statement about listening).
  */
 export function itemResultsFor(
   itemIds: readonly string[],
@@ -197,11 +200,24 @@ export function itemResultsFor(
   firstCredits?: Record<string, number>,
   skipped?: Readonly<Record<string, boolean>>
 ): AssessmentItemResult[] {
+  if (itemIds.some((id) => skipped?.[id] === true) && itemIds.every((id) => firstResults[id] === undefined)) return [];
   return itemIds.filter((itemId) => skipped?.[itemId] !== true).map((itemId) => ({
     itemId,
     correct: firstResults[itemId] === undefined ? null : firstResults[itemId],
     ...(firstResults[itemId] !== undefined && firstCredits?.[itemId] !== undefined ? { credit: firstCredits[itemId] } : {}),
   }));
+}
+
+/** Listening items this sitting offered: how many were left out (the device could not play them) and how many were answered. */
+export function examListeningSkips(track: CompiledExamTrack, offeredItemIds: readonly string[], itemResults: readonly AssessmentItemResult[]): ListeningSkips {
+  const listening = new Set(track.sections.filter((s) => s.skill === "listening").map((s) => s.id));
+  const ids = new Set(track.items.filter((i) => listening.has(i.sectionId)).map((i) => i.id));
+  const offered = offeredItemIds.filter((id) => ids.has(id));
+  const byId = new Map(itemResults.map((r) => [r.itemId, r]));
+  return {
+    skipped: offered.filter((id) => !byId.has(id)).length,
+    answered: offered.filter((id) => (byId.get(id)?.correct ?? null) !== null).length,
+  };
 }
 
 export function buildExamAttempt(args: {
@@ -270,8 +286,8 @@ function sectionShare(section: CompiledExamSection, rows: readonly AssessmentIte
  * reaches the format's threshold only at ≥ its minimum. The readiness band
  * comes from the WEAKEST rule's share (groups, section minimums, total) —
  * never from a total alone. With a rule unmeasured (a section not taken, or
- * any section when the format requires every one) the score is incomplete
- * and NO band is given.
+ * any section when the format requires every one, or the listening section:
+ * QC 2026-12-22 §1.1) the score is incomplete and NO band is given.
  */
 export function scoreExam(track: CompiledExamTrack, itemResults: readonly AssessmentItemResult[]): ExamScore {
   const bySection = new Map<string, AssessmentItemResult[]>();
@@ -295,7 +311,8 @@ export function scoreExam(track: CompiledExamTrack, itemResults: readonly Assess
     return { id: g.id, title: g.title, points, max: g.max, min: g.min, reachesThreshold: points === null ? null : points >= g.min };
   });
   const checks = ruleChecks(track, sections, groups);
-  const complete = checks.every((c) => c.points !== null) && (!track.passRule.everySectionTaken || sections.every((s) => s.points !== null));
+  const listeningTaken = track.sections.every((s) => s.skill !== "listening" || sectionScore.get(s.id)?.points !== null);
+  const complete = checks.every((c) => c.points !== null) && listeningTaken && (!track.passRule.everySectionTaken || sections.every((s) => s.points !== null));
   let band: CompiledExamBand | null = null;
   if (complete && checks.length > 0) {
     // The weakest rule decides — never a total alone.

@@ -18,6 +18,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { DuoButton } from "@/components/duo-button";
 import { ExamResults } from "@/components/exam/exam-results";
 import { SessionScreen } from "@/components/session/session-screen";
+import type { ListeningSkips } from "@/lib/assessment/listening-skips";
 import type { AssessmentItemResult } from "@/lib/assessment/types";
 import { useCourseContent } from "@/lib/content";
 import { courseProfile, hasCapability } from "@/lib/course-profile";
@@ -26,6 +27,7 @@ import {
   buildExamAttempt,
   buildExamSectionSession,
   examAttemptId,
+  examListeningSkips,
   examWeakAreas,
   isExamAttemptOf,
   itemResultsFor,
@@ -68,6 +70,8 @@ function RecordAndShow({
   sectionId,
   formId,
   itemResults,
+  listening,
+  targetLanguage,
   startedAt,
 }: {
   track: CompiledExamTrack;
@@ -75,6 +79,8 @@ function RecordAndShow({
   sectionId?: string;
   formId: string;
   itemResults: AssessmentItemResult[];
+  listening: ListeningSkips;
+  targetLanguage: string;
   startedAt: number;
 }) {
   const record = useProgress((s) => s.recordCheckpointAttempt);
@@ -90,6 +96,8 @@ function RecordAndShow({
       mode={mode}
       formId={formId}
       itemResults={itemResults}
+      listening={listening}
+      targetLanguage={targetLanguage}
       onPracticeWeak={() => router.replace({ pathname: "/exam/run", params: { track: track.id, mode: "weak" } })}
       onDone={() => router.back()}
     />
@@ -247,9 +255,21 @@ function PracticeRun({ courseId, track, sectionId }: { courseId: string; track: 
     <SessionScreen
       definition={definition}
       targetLanguage={targetLanguage}
-      renderFinished={(controller) => (
-        <RecordAndShow track={track} mode="practice" sectionId={sectionId} formId="bank" itemResults={itemResultsFor(itemIds, controller.state.firstResults, controller.state.firstCredits, controller.state.skipped)} startedAt={startedAt} />
-      )}
+      renderFinished={(controller) => {
+        const itemResults = itemResultsFor(itemIds, controller.state.firstResults, controller.state.firstCredits, controller.state.skipped);
+        return (
+          <RecordAndShow
+            track={track}
+            mode="practice"
+            sectionId={sectionId}
+            formId="bank"
+            itemResults={itemResults}
+            listening={examListeningSkips(track, itemIds, itemResults)}
+            targetLanguage={targetLanguage}
+            startedAt={startedAt}
+          />
+        );
+      }}
     />
   );
 }
@@ -288,7 +308,18 @@ function MockRun({ courseId, track }: { courseId: string; track: CompiledExamTra
   const section = phase.kind === "done" ? undefined : track.sections[phase.index];
   const noVoice = useListeningWithoutVoice(courseId, section);
   if (phase.kind === "done" || section === undefined) {
-    return <RecordAndShow track={track} mode="mock" formId={form.formId} itemResults={phase.kind === "done" ? phase.itemResults : []} startedAt={startedAt} />;
+    const itemResults = phase.kind === "done" ? phase.itemResults : [];
+    return (
+      <RecordAndShow
+        track={track}
+        mode="mock"
+        formId={form.formId}
+        itemResults={itemResults}
+        listening={examListeningSkips(track, form.itemIds, itemResults)}
+        targetLanguage={targetLanguage}
+        startedAt={startedAt}
+      />
+    );
   }
 
   if (phase.kind === "intro") {

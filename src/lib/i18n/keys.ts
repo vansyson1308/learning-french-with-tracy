@@ -403,6 +403,8 @@ export type MessageKey =
   | "quest.perfect"
   | "quest.xp"
   | "reading.showMeaning"
+  | "results.listeningNotJudged"
+  | "results.listeningSkipped"
   | "rubric.checkField"
   | "rubric.dontForget"
   | "rubric.fillField"
@@ -579,4 +581,4 @@ export type MessageKey =
   | "weekday.5"
   | "weekday.6";
 
-export const MESSAGE_KEY_COUNT = 577;
+export const MESSAGE_KEY_COUNT = 579;

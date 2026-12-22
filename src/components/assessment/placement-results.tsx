@@ -10,8 +10,10 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useT } from "@/lib/i18n";
+import { ListeningSkipNote } from "@/components/assessment/listening-skip-note";
 import { DuoButton } from "@/components/duo-button";
 import { objectiveFor } from "@/lib/assessment/content";
+import type { ListeningSkips } from "@/lib/assessment/listening-skips";
 import type { ClusterOutcome, PlacementRecommendation } from "@/lib/assessment/placement";
 import type { LessonRef } from "@/lib/content";
 import { makeThemedStyles, radius } from "@/lib/theme";
@@ -24,6 +26,8 @@ export function PlacementResults({
   courseId,
   recommendation,
   recommendedRef,
+  listening,
+  targetLanguage,
   onStartHere,
   onStartFromBeginning,
 }: {
@@ -31,6 +35,8 @@ export function PlacementResults({
   recommendation: PlacementRecommendation;
   /** Resolved lesson ref for the recommended starting lesson. */
   recommendedRef: LessonRef | undefined;
+  listening: ListeningSkips;
+  targetLanguage: string;
   onStartHere: () => void;
   onStartFromBeginning: () => void;
 }) {
@@ -98,6 +104,8 @@ export function PlacementResults({
             <Text style={styles.note}>{t("placementResults.audioNote")}</Text>
           </View>
         )}
+
+        <ListeningSkipNote skips={listening} language={targetLanguage} />
 
         <Text style={styles.note}>{t("placementResults.note")}</Text>
 

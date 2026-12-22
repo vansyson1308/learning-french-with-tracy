@@ -8,7 +8,9 @@ import React from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { ListeningSkipNote } from "@/components/assessment/listening-skip-note";
 import { DuoButton } from "@/components/duo-button";
+import type { ListeningSkips } from "@/lib/assessment/listening-skips";
 import type { AssessmentItemResult } from "@/lib/assessment/types";
 import { examRuleChecks, examWeakAreas, scoreExam, type CompiledExamTrack, type ExamMode } from "@/lib/exam/engine";
 import { useT } from "@/lib/i18n";
@@ -21,6 +23,8 @@ export function ExamResults({
   mode,
   formId,
   itemResults,
+  listening,
+  targetLanguage,
   onPracticeWeak,
   onDone,
 }: {
@@ -28,6 +32,8 @@ export function ExamResults({
   mode: ExamMode;
   formId: string;
   itemResults: AssessmentItemResult[];
+  listening: ListeningSkips;
+  targetLanguage: string;
   onPracticeWeak?: () => void;
   onDone: () => void;
 }) {
@@ -64,6 +70,8 @@ export function ExamResults({
               </Text>
             ))}
         </View>
+
+        <ListeningSkipNote skips={listening} language={targetLanguage} />
 
         {mode === "mock" ? (
           <>

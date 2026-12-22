@@ -8,8 +8,10 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useT } from "@/lib/i18n";
+import { ListeningSkipNote } from "@/components/assessment/listening-skip-note";
 import { DuoButton } from "@/components/duo-button";
 import { objectiveFor, splitObjectiveResults } from "@/lib/assessment/content";
+import type { ListeningSkips } from "@/lib/assessment/listening-skips";
 import type { CheckpointAttempt } from "@/lib/assessment/types";
 import { makeThemedStyles, radius } from "@/lib/theme";
 
@@ -21,11 +23,15 @@ export function CheckpointResults({
   courseId,
   attempt,
   checkpointTitle,
+  listening,
+  targetLanguage,
   onDone,
 }: {
   courseId: string;
   attempt: CheckpointAttempt;
   checkpointTitle: string;
+  listening: ListeningSkips;
+  targetLanguage: string;
   onDone: () => void;
 }) {
   const styles = useStyles();
@@ -38,6 +44,8 @@ export function CheckpointResults({
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>{checkpointTitle}</Text>
         <Text style={styles.subtitle} testID="checkpoint-first-try">{t("checkpointResults.firstTry", { correct, total: attempt.itemResults.length })}</Text>
+
+        <ListeningSkipNote skips={listening} language={targetLanguage} />
 
         {strong.length > 0 && (
           <View style={styles.group}>
