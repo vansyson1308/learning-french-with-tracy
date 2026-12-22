@@ -479,12 +479,12 @@ itself.
 - **No course shows it yet.** It appears for a language once its clips are committed: Korean needs the recordings of people, English, Mandarin and Japanese the run with synthetic voices.
 - English, Mandarin and Japanese use synthetic voices, labelled "Giọng máy". It is not known whether they train the ear for real speakers. The probe with new synthetic voices does not show what the learner hears from people.
 - Japanese holds out one woman and no man: the voice model has one Japanese man, and he is needed in training. The result screen says so ("nữ: 1, nam: 0").
-- Which clips a speech recogniser heard as neither of the two words is in `content/reports/ear-lab.json`; those clips stay. No person has listened to the synthetic clips.
+- A contrast with synthetic voices is offered only when a speech recogniser hears at least half of its clips as the word asked, on each side, and at least three times as many as the other word. Clips it heard as neither word stay; `content/reports/ear-lab.json` counts them. No person has listened to the synthetic clips.
 - French, German, Spanish and Italian have no ear lab: the allowlisted voices are fewer than two women and two men. Portuguese has no course for Vietnamese speakers.
 - Japanese pitch accent is left out: the voices are not told the accent of a word.
-- A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The rule "better" can still be wrong in about 1 of 20 checks of a learner who did not improve.
+- A check has at most 24 questions. A small real improvement therefore reads as "may be luck". The word "better" can still be wrong for about 1 in 20 learners who did not improve, per contrast; with four contrasts, for about 1 in 5 on at least one. The check a month later gives no verdict.
 - The check before training comes after the explanation, so what the explanation alone changed is not in "before and after". The checks are the same each time; the app never plays their clips in training, but a learner can remember them.
-- Many wrong options in Korean are spellings and not words. Questions whose wrong option is a real word come first.
+- In Korean the recordings are whole sentences of 7 to 15 words. The buttons show only the letters of the sound (ㅅ or ㅆ), because the word would give the answer. The place to listen at is reckoned from the number of syllables, not measured.
 - A session ends when the app is closed by the system; nothing of it is kept then.
 - With TalkBack the options are read by the phone's own voice, in its language. It says the spelling, not which one is right, but the task is about sound and spelling together, so it is harder that way. Not tried on a device.
 - The explanations were written by AI and have not been reviewed by a phonetician or a teacher.
