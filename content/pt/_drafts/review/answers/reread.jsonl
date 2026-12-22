@@ -1,0 +1,76 @@
+{"id": "pt.write.simulado_a_mensagem", "say": "Oi, João! Você quer vir à minha casa no domingo? O almoço é às 12 horas. Até domingo!", "expect": true}
+{"id": "pt.write.simulado_a_mensagem", "say": "Olá, João! Queremos almoçar com você em nossa casa no domingo ao meio-dia. Até logo!", "expect": true}
+{"id": "pt.write.simulado_a_mensagem", "say": "Oi, João! O almoço é na sua casa no domingo ao meio-dia. Até logo!", "expect": false}
+{"id": "pt.scenario.simulado_a_p2/l2", "say": "Eu não tenho dinheiro. Posso pagar com cartão?", "expect": "card"}
+{"id": "pt.scenario.simulado_a_p2/l2", "say": "Desculpe, não tenho dinheiro. Vocês aceitam cartão?", "expect": "card"}
+{"id": "pt.scenario.simulado_a_p2/l2", "say": "Esqueci o dinheiro. Posso pagar com cartão?", "expect": "card"}
+{"id": "pt.scenario.simulado_a_p2/l2", "say": "Não tenho cartão", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p2/l2", "say": "Esqueci meu cartão", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p1/l2", "say": "Eu trabalho num restaurante com meu irmão", "expect": "job"}
+{"id": "pt.scenario.simulado_a_p1/l2", "say": "Eu trabalho no restaurante do meu pai", "expect": "job"}
+{"id": "pt.scenario.simulado_a_p1/l2", "say": "Trabalho num restaurante com meu marido", "expect": "job"}
+{"id": "pt.scenario.simulado_a_p1/l2", "say": "Eu trabalho num restaurante. Gosto de trabalhar lá", "expect": "job"}
+{"id": "pt.scenario.simulado_a_p1/l2", "say": "Meu irmão trabalha num restaurante", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p1/l2", "say": "Meu marido trabalha num restaurante", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p1/l2", "say": "Sim, eu tenho uma irmã. Não tenho irmãos", "expect": "sister"}
+{"id": "pt.scenario.simulado_b_p1/l2", "say": "Tenho uma irmã, não tenho irmão", "expect": "sister"}
+{"id": "pt.scenario.simulado_b_p1/l2", "say": "Não tenho irmã", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p2/l2", "say": "Na frente do cinema, ao lado do restaurante", "expect": "place"}
+{"id": "pt.scenario.simulado_b_p2/l2", "say": "Na frente do restaurante", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p2/l2b", "say": "Eu não tenho dinheiro. Posso pagar com cartão?", "expect": "card"}
+{"id": "pt.scenario.simulado_a_p2/l2b", "say": "Desculpe, não tenho dinheiro. Vocês aceitam cartão?", "expect": "card"}
+{"id": "pt.scenario.simulado_a_p2/l2b", "say": "Esqueci o dinheiro. Posso pagar com cartão?", "expect": "card"}
+{"id": "pt.scenario.simulado_a_p2/l2b", "say": "Não tenho cartão", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p2/l2b", "say": "Esqueci meu cartão", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p1/l2b", "say": "Eu trabalho num restaurante com meu irmão", "expect": "job"}
+{"id": "pt.scenario.simulado_a_p1/l2b", "say": "Eu trabalho no restaurante do meu pai", "expect": "job"}
+{"id": "pt.scenario.simulado_a_p1/l2b", "say": "Trabalho num restaurante com meu marido", "expect": "job"}
+{"id": "pt.scenario.simulado_a_p1/l2b", "say": "Eu trabalho num restaurante. Gosto de trabalhar lá", "expect": "job"}
+{"id": "pt.scenario.simulado_a_p1/l2b", "say": "Meu irmão trabalha num restaurante", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p1/l2b", "say": "Meu marido trabalha num restaurante", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p1/l2b", "say": "Sim, eu tenho uma irmã. Não tenho irmãos", "expect": "sister"}
+{"id": "pt.scenario.simulado_b_p1/l2b", "say": "Tenho uma irmã, não tenho irmão", "expect": "sister"}
+{"id": "pt.scenario.simulado_b_p1/l2b", "say": "Não tenho irmã", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p2/l2b", "say": "Na frente do cinema, ao lado do restaurante", "expect": "place"}
+{"id": "pt.scenario.simulado_b_p2/l2b", "say": "Na frente do restaurante", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p1/l0", "say": "Meu nome é Lan. Como o senhor se chama?", "expect": "name"}
+{"id": "pt.scenario.simulado_a_p1/l0", "say": "Lan. E você, como você se chama?", "expect": "name_2"}
+{"id": "pt.scenario.simulado_a_p1/l0", "say": "Meu nome é Lan. Sou professora", "expect": "name"}
+{"id": "pt.scenario.simulado_a_p1/l0", "say": "Meu amigo se chama Nam", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p1/l0", "say": "Meu nome é Nam. Como o senhor se chama?", "expect": "name"}
+{"id": "pt.scenario.simulado_b_p1/l0", "say": "Nam. E você, como você se chama?", "expect": "name_2"}
+{"id": "pt.scenario.simulado_b_p1/l0", "say": "Meu nome é Nam. Sou professor", "expect": "name"}
+{"id": "pt.scenario.simulado_b_p1/l0", "say": "Meu amigo se chama Nam", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p2/l0", "say": "Quero, sim! Não vou trabalhar no sábado", "expect": "yes"}
+{"id": "pt.scenario.simulado_b_p2/l0", "say": "Sim, mas não vou poder", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p2/l0", "say": "Quero, mas não posso", "expect": "no match"}
+{"id": "pt.scenario.simulado_a_p1/l0b", "say": "Meu nome é Lan. Como o senhor se chama?", "expect": "name"}
+{"id": "pt.scenario.simulado_a_p1/l0b", "say": "Lan. E você, como você se chama?", "expect": "name_2"}
+{"id": "pt.scenario.simulado_a_p1/l0b", "say": "Meu nome é Lan. Sou professora", "expect": "name"}
+{"id": "pt.scenario.simulado_a_p1/l0b", "say": "Meu amigo se chama Nam", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p1/l0b", "say": "Meu nome é Nam. Como o senhor se chama?", "expect": "name"}
+{"id": "pt.scenario.simulado_b_p1/l0b", "say": "Nam. E você, como você se chama?", "expect": "name_2"}
+{"id": "pt.scenario.simulado_b_p1/l0b", "say": "Meu nome é Nam. Sou professor", "expect": "name"}
+{"id": "pt.scenario.simulado_b_p1/l0b", "say": "Meu amigo se chama Nam", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p2/l0b", "say": "Quero, sim! Não vou trabalhar no sábado", "expect": "yes"}
+{"id": "pt.scenario.simulado_b_p2/l0b", "say": "Sim, mas não vou poder", "expect": "no match"}
+{"id": "pt.scenario.simulado_b_p2/l0b", "say": "Quero, mas não posso", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Azul, não gosto de preto", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Azul, não preta", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1", "say": "Azul não", "expect": "no match"}
+{"id": "pt.scenario.cp_loja/l1b", "say": "Azul, não gosto de preto", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1b", "say": "Azul, não preta", "expect": "colour"}
+{"id": "pt.scenario.cp_loja/l1b", "say": "Azul não", "expect": "no match"}
+{"id": "pt.write.q_meet", "say": "Oi, Carla! Na sexta eu estou cheia de trabalho. Que tal no domingo no café? Até logo!", "expect": true}
+{"id": "pt-vi:us-l0-e8", "say": "Vamos, o ônibus está chegando!", "expect": true}
+{"id": "pt-vi:us-l0-e8", "say": "Vamos, o ônibus está vindo!", "expect": true}
+{"id": "pt-vi:us-l0-e8", "say": "Vamos, o ônibus está parado!", "expect": false}
+{"id": "pt.write.cp5_note_train", "say": "Pedro, o trem sai às nove horas.", "expect": true}
+{"id": "pt.write.cp5_note_train", "say": "O trem sai às nove horas.", "expect": false}
+{"id": "pt.write.cap_note_bus", "say": "Paulo, o ônibus sai às sete da manhã.", "expect": true}
+{"id": "pt.write.cap_note_bus", "say": "Paulo, o ônibus sai às seis da manhã.", "expect": false}
+{"id": "pt.write.r_note", "say": "Boa noite. Não tem água no chuveiro do quarto 12. Obrigada.", "expect": true}
+{"id": "pt.write.r_note", "say": "Boa noite. Não tem água na cama do quarto 12. Obrigada.", "expect": false}
+{"id": "pt.write.p_like", "say": "Eu gosto de jogar futebol, mas correr eu não gosto.", "expect": true}
+{"id": "pt.write.p_like", "say": "Eu gosto de correr, mas não gosto de jogar futebol, não.", "expect": false}
+{"id": "pt-vi:uv-l1-e3", "say": "Vamos às sete ao cinema", "expect": true}

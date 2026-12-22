@@ -36,7 +36,7 @@ f A senhora fala [inglês]? | Bà có nói tiếng Anh không ạ? | leite, grup
 w Eu falo inglês. | Tôi nói tiếng Anh. | bebo fala
 f Nosso [grupo] fala inglês. | Nhóm chúng tôi nói tiếng Anh. | água, pão, menino
 s Bạn hỏi quốc tịch của một người. | Qual é a sua nacionalidade? | Qual é a sua maçã?; Você bebe água?; O senhor come pão?
-y A criança come uma maçã. | Đứa trẻ đang ăn một quả táo.
+y A criança come uma maçã. | Đứa trẻ ăn một quả táo.
 m crianca bebe rapaz moca vizinha
 """)
 # ---- unit 2: greetings
@@ -90,7 +90,7 @@ c articles
 f Eu como arroz e [feijão]. | Tôi ăn cơm với đậu. | café, vinho, copo
 w Eu não como carne. | Tôi không ăn thịt. | bebo sim
 w A salada tem tomate e cebola. | Món salad có cà chua và hành tây. | uma sopa
-y Eu como um ovo. | Tôi đang ăn một quả trứng. {comer}
+y Eu como um ovo. | Tôi ăn một quả trứng. {comer}
 f Gosto de [batata] frita. | Tôi thích khoai tây chiên. | sopa, sal, queijo
 """)
 lesson("u2-l2", "fruta banana laranja-noun manga bolo chocolate sorvete sobremesa pizza pao-de-queijo fome comida", """
@@ -103,7 +103,7 @@ w Ela come fruta no lanche. | Cô ấy ăn trái cây vào bữa phụ. | bebe n
 v @bolo | trứng cam | (Cái/) bánh sô cô la là của tôi
 f A [comida] do hotel é boa. | Đồ ăn của khách sạn ngon. | banana, manga, água
 n laranja-noun: banana manga fruta
-y Eu como uma banana. | Tôi đang ăn một quả chuối.
+y Eu como uma banana. | Tôi ăn một quả chuối.
 """)
 lesson("u2-l3", "almoco jantar jantar-verb almocar cardapio prato pedir tomar cortar preparar cozinhar", """
 s Trong nhà hàng, bạn muốn xem thực đơn. | O cardápio, por favor. | A sopa, por favor.; O garfo, por favor.; A comida, por favor.

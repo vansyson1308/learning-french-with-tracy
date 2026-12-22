@@ -78,7 +78,7 @@ k abrir pre:3s | A loja ___ às nove. | Cửa hàng mở cửa lúc chín giờ.
 c persons
 f A gente [estuda] à tarde. | Bọn mình học vào buổi chiều. | estudamos, estudo, estudam
 w Meu filho lê bem. | Con trai tôi đọc tốt. | escreve minha
-y Eu escrevo meu nome. | Tôi đang viết tên của tôi. | Eu estou escrevendo meu nome.
+y Eu escrevo meu nome. | Tôi viết tên của tôi.
 x @viver | Ông tôi làm việc ở nông thôn.; Ông tôi sống ở thành phố.; Bà tôi sống ở nông thôn.
 f [Feche] a porta, por favor. | Đóng cửa giúp tôi với. | Abra, Leia, Escreva
 """)

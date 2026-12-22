@@ -12,7 +12,7 @@ LC us_moca | Carla là ai? | đồng nghiệp hoặc bạn học của anh (em) 
 f Eu [conheço] seu irmão. | Tôi quen anh trai của bạn. | conhece, sei, conhecer
 f Está quente hoje, [né]? | Hôm nay nóng nhỉ? | sim, já, só
 w Tem um banco nesta rua. | Trên phố này có một ngân hàng. | é uma
-y Vamos, o ônibus chegou! | Đi thôi, xe buýt đến rồi! | (Vamos/Vamos lá/Vamos embora/Vamos logo/Vambora/Bora/Anda), (o/nosso/o nosso) ônibus (chegou/já chegou/já veio/veio/está aqui)!; (Vamos/Vamos lá/Vamos embora/Bora), (já/) chegou o ônibus!; Vamos, lá vem o ônibus!
+y Vamos, o ônibus chegou! | Đi thôi, xe buýt đến rồi! | (Vamos/Vamos lá/Vamos embora/Vamos logo/Vambora/Bora/Anda), (o/nosso/o nosso) ônibus (chegou/já chegou/já veio/veio/está aqui/está chegando/já está chegando/está vindo/está a chegar)!; (Vamos/Vamos lá/Vamos embora/Bora), (já/) chegou o ônibus!; Vamos, lá vem o ônibus!
 """)
 lesson("us-l1", "casar saude ficar compra roupa", """
 s Bạn hỏi thăm sức khỏe một ông cụ hàng xóm. | Como vai o senhor? | Como se chama o senhor?; Quantos anos tem o senhor?; De onde é o senhor?
@@ -118,7 +118,7 @@ lesson("uv-l1", "", """
 f Sim, [estou] livre. | Có, tôi rảnh. | sou, tenho, vou
 s Bạn thích đi xem phim hơn đi biển. | Prefiro o cinema. | Prefiro a praia.; Não gosto de cinema.; O cinema fica na praia.
 s Bạn đề nghị hẹn lúc bảy giờ tối. | Pode ser às sete da noite? | Pode ser às sete da manhã?; Pode ser em sete dias?; São sete da noite?
-w Vamos ao cinema às sete. | Chúng mình đi xem phim lúc bảy giờ nhé. | na são
+w Vamos ao cinema às sete. | Chúng mình đi xem phim lúc bảy giờ nhé. | na são | Vamos às sete ao cinema.
 y Até sábado! | Hẹn gặp lại thứ Bảy! | (Tchau,/Então/Então,/) até (o/) sábado!; (A gente se vê/Nos vemos/Te vejo/Vejo você/Vejo-te/Vemo-nos) (no/) sábado!
 m livre sabado hoje ate-amanha a-que-horas
 IX sabado

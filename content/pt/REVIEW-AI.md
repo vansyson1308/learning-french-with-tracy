@@ -19,13 +19,14 @@ Khoá dạy tiếng Bồ Đào Nha của Brazil (`content/pt/VARIETY.md`).
 | Truyện | cả 41 truyện, câu hỏi và liên kết từ | 0 | 29 | 38 | 0 | 67 |
 | Luyện đề A1 | cả 2 đề, 50 câu, và mọi lời nói về kỳ thi ACESSO | 6 | 19 | 15 | 0 | 40 |
 | Soát lại bản sửa | 284 bản ghi của 294 bản sửa P0/P1, thêm 60 bản sửa khác | 0 | 5 | 32 | 0 | 37 |
-| **Tổng** | | **129** | **224** | **273** | **5** | **631** |
+| Đọc lại lần cuối, người đọc mới | truyện, đề luyện thi, các bản sửa sau cùng | 6 | 8 | 10 | 0 | 24 |
+| **Tổng** | | **135** | **232** | **283** | **5** | **655** |
 
 Ba lượt đầu và lượt soát lại ngôn ngữ cộng lại là 460 lỗi.
 
 | Quyết định | Số lỗi |
 |---|---|
-| Đã sửa | 614 |
+| Đã sửa | 638 |
 | Sửa một phần, có ghi phần còn lại | 13 |
 | Từ chối, có lý do | 4 |
 
@@ -51,9 +52,9 @@ người đọc khác đọc hết, không lấy mẫu:
 - không có P0. Có 24 P2 trong số đó và 8 P2 trong mẫu 60 bản sửa khác.
 
 Theo cách tính thứ hai, tỉ lệ vẫn cao hơn giới hạn 2 %. 37 lỗi này đã sửa (2 lỗi chỉ sửa một phần), và một phép kiểm mới
-(`pt-twins.py`) tìm những mục cùng câu đích mà danh sách đáp án khác nhau. **Lần sửa cuối này chưa có người đọc lại.**
+(`pt-twins.py`) tìm những mục cùng câu đích mà danh sách đáp án khác nhau. Lần sửa này đã được một người đọc mới (cũng là AI) xem lại: xem dòng "Đọc lại lần cuối".
 
-Truyện và phần luyện đề được viết sau audit. Mỗi phần có một lượt đọc trọn; chưa ai đọc lại sau khi sửa.
+Truyện và phần luyện đề được viết sau audit. Sau khi sửa, một người đọc mới đọc lại cả hai và tìm thêm 24 lỗi, trong đó 6 P0 là câu đúng bị từ chối trong đề luyện thi. Cả 24 đã sửa. 76 câu thử của lượt này nằm trong `answers/reread.jsonl` và chạy ở mỗi lần kiểm thử. **24 bản sửa này chưa có ai đọc lại.**
 
 ## Luyện đề A1: thử bộ chấm
 
@@ -72,11 +73,11 @@ mất phần điểm của lượt nói hoặc của ô đó, không mất cả 
 
 ## Kiểm bằng máy
 
-- 6.997 câu trả lời đúng và sai trong `content/pt/_drafts/review/answers/`, chấm lại bằng bộ chấm thật ở mỗi lần chạy CI
+- 7.073 câu trả lời đúng và sai trong `content/pt/_drafts/review/answers/`, chấm lại bằng bộ chấm thật ở mỗi lần chạy CI
   (`scripts/__tests__/pt-answers.test.ts`).
 - LanguageTool 6.6 đọc mọi chuỗi tiếng Bồ Đào Nha; trường hợp được phép nằm trong `content/pt/languagetool-allow.json`, mỗi
   trường hợp có lý do.
-- `pt-nonsense.py` đọc mọi câu mà quy tắc sinh ra (7.208 câu) và dừng khi gặp câu đáng ngờ chưa có ai đọc.
+- `pt-nonsense.py` đọc mọi câu mà quy tắc sinh ra (7.166 câu) và dừng khi gặp câu đáng ngờ chưa có ai đọc.
 
 ## Chưa chắc và giới hạn đã biết
 
