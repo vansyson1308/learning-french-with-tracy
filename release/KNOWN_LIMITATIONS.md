@@ -442,3 +442,9 @@ itself.
 - French and German audio comes from voices whose whole lineage passes the licence allowlist (`release/AUDIO_PROVENANCE_FINAL.md`). German and the French second voice use Parler-TTS, whose speech some listeners find less natural than the Piper voices it replaced; the clips passed the technical QA and the ASR audit, but nobody has listened to them on a phone yet.
 - Korean and Chinese have no bundled audio: MeloTTS declares no training data. `ko-en` and `zh-en` use the device voice. Korean has no clean voice in the pipeline today.
 
+## Review schedule made visible (P5a, 2026-12-22)
+- Estimated recall, "Word memory" and the seven-day forecast come from the scheduler's model of single words. They were not checked against what learners remember outside the app, and they say nothing about a language level.
+- A schedule fitted to the learner needs 400 reviews made a day or more after the one before. It is kept only when it predicts the latest reviews better than the default; for many learners it will not, and the app then says that it keeps the default.
+- On the web tier the fit reads the whole review log from one JSON document; on a phone it reads it from SQLite.
+- There are no reminders. The evidence allows only a time the learner sets (E40), and that needs a notification library and an Android permission: the owner decides (`plan/OWNER-FINAL-CHECKLIST.md`).
+- The daily goal is counted in XP (about one point an answered item), not in minutes.

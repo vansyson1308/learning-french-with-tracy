@@ -102,9 +102,15 @@ Mỗi từ tiếng Pháp trong khóa có một mục: từ loại, giống, các
 
 Ứng dụng lập lịch ôn bằng thuật toán ôn tập ngắt quãng (FSRS). Mỗi từ, âm và cụm từ bạn gặp có một thẻ nhớ; mỗi lần bạn trả lời, ngày ôn tiếp theo của thẻ dịch chuyển — sớm hơn khi bạn gặp khó, muộn hơn khi bạn đã nhớ. Bạn không bao giờ phải tự chấm; câu trả lời của bạn là bằng chứng. Thanh độ nhớ trên một từ cho biết khả năng bạn nhớ nó ngay lúc này.
 
+**Xem lịch ôn.** Tab Luyện tập cho biết mỗi ngày trong bảy ngày tới có bao nhiêu từ đến hạn, và app ước tính ngay lúc này bạn nhớ khoảng bao nhiêu phần trăm số từ đã ôn. Nếu có nhiều từ đang chờ, app chia ra những ngày tới, mỗi ngày khoảng mười từ. Sau mỗi câu trả lời và trong trang chi tiết của từ, dòng **Vì sao hỏi lúc này** cho biết lần ôn trước cách đây bao lâu, ước tính khả năng bạn còn nhớ, và khi nào từ trở lại. Hồ sơ → **Trí nhớ từ vựng** xếp các từ theo thời gian còn dễ nhớ lại: dưới 7 ngày, dưới 30, dưới 90 và lâu hơn. Các con số này là ước tính của lịch ôn, không nói lên trình độ của bạn.
+
+**Lịch ôn theo trí nhớ của bạn.** Lịch mặc định được tính từ lịch sử ôn của rất nhiều người. Khi bạn có đủ 400 lượt ôn cách lượt trước ít nhất một ngày, nút Hồ sơ → **Chỉnh theo trí nhớ của tôi** tính một lịch từ chính lịch sử của bạn, ngay trên máy, trong khoảng hai giây. App chỉ dùng lịch đó nếu nó đoán đúng hơn lịch mặc định trên những lượt ôn gần nhất được để riêng ra kiểm tra. Các lượt ôn đã xếp vẫn giữ ngày. **Dùng lại lịch mặc định** để bỏ lịch riêng. Mỗi ngôn ngữ có một lịch.
+
 ## 12. Hôm nay
 
 Tab **Hôm nay** xây một phiên từ những gì trí nhớ của bạn cần: các lượt ôn đến hạn trước (dễ quên nhất trước), rồi nội dung mới từ chương hiện tại, rồi luyện tập hỗn hợp, rồi một màn ghép từ ngắn để kết thúc. Chọn **Độ dài phiên học** — 5, 10 hoặc 15 phút — và chạm **Bắt đầu phiên hôm nay**. Trên thiết bị ghi âm được, công tắc **Lúc này không nói được** xuất hiện phía trên nút: bật lên thì các lượt ôn nói được để ngoài phiên đó và vẫn đến hạn.
+
+**Khi quay lại sau một thời gian nghỉ.** Nếu bạn nghỉ hơn ba ngày, tab Hôm nay mở đầu bằng một phiên nhỏ: khoảng năm phút, hỏi trước những từ có lẽ bạn vẫn còn nhớ, không có từ mới. Các từ còn lại được chia ra những ngày tới. App không bao giờ báo bạn đã bỏ lỡ bao nhiêu.
 
 Với tiếng Pháp, `es-vi`, `de-vi`, `it-vi` và `en-vi`, phiên Hôm nay còn thêm **từ mới mỗi ngày** từ danh sách từ của khóa — chỉ lấy từ những chương bạn đã học tới, theo thứ tự khóa dạy. Chọn số từ ở Hồ sơ → Đang học → **Từ mới mỗi ngày** (0–15, mặc định 5; chọn 0 để tắt).
 
@@ -181,7 +187,7 @@ Ngoài ước tính, màn hình Mục tiêu cho bạn **Tìm điểm bắt đầ
 
 ## 26. XP, chuỗi ngày và hoạt động
 
-Hồ sơ hiển thị **Chuỗi ngày**, **XP khóa học**, **XP hôm nay**, **Cần xem lại**, **Bài đã học** và **Từ đã học**, cùng dải hoạt động bảy ngày. Một ngày được tính vào chuỗi khi bạn hoàn thành một bài học hoặc một phiên Hôm nay (theo ngày lịch địa phương). Phiên luyện tập cho một lượng XP cố định nhỏ hơn và không bao giờ tính là bài đã hoàn thành.
+Hồ sơ hiển thị **Chuỗi ngày**, **XP khóa học**, **XP hôm nay**, **Cần xem lại**, **Bài đã học** và **Từ đã học**, cùng dải hoạt động bảy ngày. Một ngày được tính vào chuỗi khi bạn hoàn thành một bài học hoặc một phiên Hôm nay (theo ngày lịch địa phương). Mỗi tuần nghỉ hai ngày thì chuỗi vẫn giữ. Nghỉ lâu hơn thì **chuỗi đang nghỉ**: app vẫn ghi chuỗi gần nhất, và một chuỗi mới bắt đầu khi bạn học tiếp. App không gửi thông báo. Hồ sơ còn cho biết trong 30 ngày qua bạn học bao nhiêu ngày, và bạn đã thể hiện bao nhiêu mục tiêu trong các bài kiểm tra. Phiên luyện tập cho một lượng XP cố định nhỏ hơn và không bao giờ tính là bài đã hoàn thành.
 
 ## 27. Xuất bản sao lưu
 

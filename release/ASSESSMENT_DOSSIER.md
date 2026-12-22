@@ -21,6 +21,12 @@ without trusting the app.
   to the CEFR* page). Linking is the provider's responsibility; this
   dossier is that provider's account.
 
+- The numbers of the review schedule (estimated recall, days until a word
+  fades, "Word memory" bands, a schedule fitted to the learner; P5a) are
+  predictions of the scheduler about single words. They are not
+  measurements of ability, they are never inputs to a level estimate, and
+  the app says so beside them.
+
 ## 2. Construct definition
 
 Communicative language activities at A1 in five domains, following the
