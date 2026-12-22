@@ -235,13 +235,13 @@ type ProgressState = {
   ruleFixed: (rule: string) => void;
   /** P5c: remove the encounters of a text the learner deletes. */
   forgetEncounters: (story: string) => void;
-  /** P5i: add to the story encounters. Touches no card and no review log. */
   /** P5g: results of the ear lab. Each is written only when that step is due. */
   recordEarDiagnosis: (id: string, right: number, total: number) => void;
   recordEarProbe: (contrast: EarContrast, kind: ProbeKind, right: number) => void;
   recordEarSession: (id: string, done: Pick<TrainingState, "asked" | "right" | "mode">) => void;
   /** Today shows its suggestion on one day, then not again for a week. */
   markEarSuggested: () => void;
+  /** P5i: add to the story encounters. Touches no card and no review log. */
   recordEncounters: (added: readonly Encounter[]) => void;
   /**
    * P5a: fit the schedule of a course's language to the whole stored review history. Only ever called from the Profile

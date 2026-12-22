@@ -2070,3 +2070,10 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  content/reports/audio-size.json
 - compile: changed  content/reports/ear-lab.json
 - compile: changed  src/content/attributions.json
+
+## 2026-12-22 — zh: no claim that a tonal mother tongue makes Mandarin tones easy (E7); ja ear report; French unchanged
+
+- compile: changed  content/zh/primer/REVIEW.md
+- compile: changed  src/content/concepts/zh-concepts.json
+- compile: changed  src/content/primer/zh.json
+- compile: new      content/reports/ja/audio-quality-ear.json

@@ -33,3 +33,4 @@ One line each, newest first, at most 120 lines. The `dream` skill merges duplica
 - 2026-10-28 · Bot commits get no checks by themselves: `bot-commit.sh` dispatches them; push a commit of your own after a bot commit on a feature branch.
 - 2026-12-22: a test that normalises before it compares cannot see what the normalising destroys (gustó = gusto). The check must decide with the function the app calls, not with a faster copy of a part of it.
 - 2026-12-22: gates.sh has no LanguageTool step, so a new accepted answer can turn only CI red. After a change to es, de, it, pt or fr text: unzip the pinned LanguageTool in the scratchpad, start its server on 8081 and run `bun scripts/languagetool.ts --course <id> --server http://localhost:8081`.
+- 2026-12-22: read the bot review threads before `merge`: five of seven P2 findings on PRs #69–#74 were real and had gone unanswered.
