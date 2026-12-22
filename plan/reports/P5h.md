@@ -35,7 +35,7 @@ Two reviewers with a fresh context read every link, one for the Han-based course
 A reviewer with a fresh context: no P0, 3 P1, 9 P2, all fixed. The P1s: two Mandarin tone rules left out the syllables in -c, -ch, -p, -t without saying so (sắc → 4 is right in 67 of 75 characters without them, 79 of 113 with them: the rule now states the condition, and a test recounts it from the authored file); Giữ ấm offered the twin of a word right after it was taught; the bridge data was not in the source registry (now `original-language-bridge`, and the compiler refuses a bridge without a source). They also read all 294 false friends and most `same` and `shifted` links: one wrong reading (爱好 is ái hiếu) and one wrong trap (it turno), both fixed.
 
 ## Gates
-@@gates@@
+`scripts/cloud/gates.sh full` (typecheck, lint, i18n, golden, unit, integration, content, audio, identity) and `web` (export, no-diagnostics, entry budget, browser smoke, guide walk) pass locally; the pull request lists the CI results. Not run: a device or a screen reader.
 
 ## Limits
 - No wording says that the bridge makes learning faster: the evidence is mixed (`plan/research/EVIDENCE.md`). P5j may measure it.
