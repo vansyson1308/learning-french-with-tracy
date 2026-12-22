@@ -424,6 +424,17 @@ Selection of the curriculum lexemes, topic assignment, confusable relations, sur
 
 > P3a: scripts/lexicon-author.ts writes content/<lang>/lexemes.json (frozen ids) and content/<lang>/lexicon/lexemes.json from the committed derived evidence; REVIEW.md per language records what a human still has to check (TODO:vi, auto-confusables, untranslated examples).
 
+## Learning French with Tracy — authored pt-vi course (Brazilian Portuguese for Vietnamese speakers)
+
+- **License:** MIT
+- **Source:** https://github.com/vansyson1308/learning-french-with-tracy
+- **What:** authored teaching content (course pack, guidebooks, concept explanations, readings, listening scripts, speech and writing tasks, scenarios, assessment, exam-track items)
+- **Retrieved:** 2026-12-22
+
+Portuguese course content for Vietnamese speakers by the Learning French with Tracy project.
+
+> P3d-pt: clean-room authored; Vietnamese learner-facing text pending the D-10 review. The hand-chosen lexicon is recorded under original-lexicon-etl. Ships under the repository's MIT grant like the other course packs.
+
 ## Learning French with Tracy — authored es-vi course (Spanish for Vietnamese speakers)
 
 - **License:** MIT

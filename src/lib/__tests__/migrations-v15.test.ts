@@ -19,7 +19,7 @@ const trials: Trials = {
 afterEach(() => __setMigrationFailureForTests(null));
 
 describe("v14 → v15: trials", () => {
-  test("PERSIST_VERSION is 15", () => expect(PERSIST_VERSION).toBe(15));
+  test("PERSIST_VERSION is 16", () => expect(PERSIST_VERSION).toBe(16));
 
   test("an existing learner starts with none; nothing else changes", () => {
     const { trials: none, ...rest } = migrateProgress(v14(), 14, NOW);

@@ -123,11 +123,11 @@ describe("course roles (P3d)", () => {
     expect(derive(false)["zh-en"].hiddenFromOnboarding).toBe(true);
   });
 
-  test("P4a: in the shipped catalogue only the legacy es-en, de-en, it-en, ja-en, zh-en and ko-en are hidden from onboarding", () => {
+  test("P4a: in the shipped catalogue only the legacy es-en, de-en, it-en, ja-en, zh-en, ko-en and pt-en are hidden from onboarding", () => {
     const shipped = JSON.parse(readFileSync("src/content/course-profiles.json", "utf8")) as {
       profiles: Record<string, { hiddenFromOnboarding?: boolean }>;
     };
     const hidden = Object.entries(shipped.profiles).filter(([, p]) => p.hiddenFromOnboarding).map(([id]) => id);
-    expect(hidden).toEqual(["de-en", "es-en", "it-en", "ja-en", "ko-en", "zh-en"]);
+    expect(hidden).toEqual(["de-en", "es-en", "it-en", "ja-en", "ko-en", "pt-en", "zh-en"]);
   });
 });

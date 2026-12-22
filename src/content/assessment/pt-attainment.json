@@ -1,0 +1,45 @@
+{
+  "generator": "scripts/compile-content.ts",
+  "level": "A1",
+  "domains": [
+    {
+      "domain": "spoken_reception",
+      "requiredObjectiveIds": [
+        "pt.obj.listening.announcements",
+        "pt.obj.listening.short_dialogues",
+        "pt.obj.listening.short_info"
+      ]
+    },
+    {
+      "domain": "written_reception",
+      "requiredObjectiveIds": [
+        "pt.obj.reading.notices_info",
+        "pt.obj.reading.short_messages",
+        "pt.obj.reading.short_texts"
+      ]
+    },
+    {
+      "domain": "spoken_production",
+      "requiredObjectiveIds": [
+        "pt.obj.speaking.formulaic",
+        "pt.obj.speaking.give_info",
+        "pt.obj.speaking.self_intro"
+      ]
+    },
+    {
+      "domain": "written_production",
+      "requiredObjectiveIds": [
+        "pt.obj.writing.personal_info",
+        "pt.obj.writing.phrases_sentences",
+        "pt.obj.writing.short_message"
+      ]
+    },
+    {
+      "domain": "interaction",
+      "requiredObjectiveIds": [
+        "pt.obj.interaction.everyday_conversation",
+        "pt.obj.interaction.practical_needs"
+      ]
+    }
+  ]
+}

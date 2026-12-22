@@ -11,7 +11,7 @@ import { spanishForms, spanishPlural } from "../lib/languages/es-morph";
 import { koreanStems } from "../lib/languages/ko-stems";
 import { readJson } from "../lib/pipeline";
 
-const LANGUAGES = ["de", "en", "es", "fr", "it", "ja", "ko", "zh"];
+const LANGUAGES = ["de", "en", "es", "fr", "it", "ja", "ko", "pt", "zh"];
 const formsOf = (lang: string) => readJson(`${FORMS_ARTIFACT_ROOT}/${lang}.json`) as LanguageForms;
 const has = (lang: string, id: string, form: string) => (formsOf(lang).forms[`${lang}:w:${id}`] ?? "").split(" ").includes(form);
 

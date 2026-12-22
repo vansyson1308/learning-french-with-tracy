@@ -1,0 +1,75 @@
+{
+  "contentHash": "7c86b8023581fc75",
+  "totals": {
+    "lexemes": 1049
+  },
+  "externalSource": {
+    "id": "frequencywords",
+    "retrievalStatus": "retrieved",
+    "matchStatusCounts": {
+      "source-unavailable": 980,
+      "not-applicable": 69
+    }
+  },
+  "coverage": {
+    "partOfSpeech": 1049,
+    "gender": 529,
+    "pronunciation": 732,
+    "frequency": 732,
+    "examples": 1049,
+    "topic": 1049,
+    "confusables": 0
+  },
+  "breakdowns": {
+    "partOfSpeech": {
+      "noun": 529,
+      "expression": 69,
+      "verb": 164,
+      "interjection": 6,
+      "pronoun": 23,
+      "determiner": 67,
+      "preposition": 28,
+      "conjunction": 11,
+      "adverb": 46,
+      "adjective": 106
+    },
+    "topic": {
+      "people": 91,
+      "food": 87,
+      "greetings": 30,
+      "animals": 15,
+      "travel": 71,
+      "places": 66,
+      "everyday": 202,
+      "time": 84,
+      "shopping": 45,
+      "numbers": 38,
+      "technology": 17,
+      "family": 26,
+      "colors": 13,
+      "weather": 15,
+      "feelings": 29,
+      "home": 52,
+      "clothing": 26,
+      "body": 40,
+      "work": 30,
+      "school": 33,
+      "nature": 12,
+      "leisure": 27
+    },
+    "sourceRefs": {
+      "kaikki-en": 732,
+      "frequencywords": 732,
+      "original-lexicon-etl": 1049
+    }
+  },
+  "conflicts": {
+    "articleGenderConflicts": 0,
+    "duplicateIds": 0,
+    "duplicateSurfaces": 0
+  },
+  "candidatePool": {
+    "present": false,
+    "reason": "run lexicon:source:extract to generate"
+  }
+}

@@ -1,0 +1,811 @@
+{
+  "version": 1,
+  "language": "pt",
+  "order": [
+    "pt:concept:gender-endings",
+    "pt:concept:articles",
+    "pt:concept:plurals",
+    "pt:concept:contractions",
+    "pt:concept:ser-estar-ter",
+    "pt:concept:present-regular",
+    "pt:concept:persons",
+    "pt:concept:key-irregulars",
+    "pt:concept:gostar-de",
+    "pt:concept:negation-questions",
+    "pt:concept:preterite",
+    "pt:concept:numbers",
+    "pt:concept:time-money",
+    "pt:concept:adjective-agreement",
+    "pt:concept:nasal-vowels",
+    "pt:concept:brazilian-sounds",
+    "pt:concept:stress-accents",
+    "pt:concept:politeness",
+    "pt:concept:brazil-portugal",
+    "pt:concept:false-friends"
+  ],
+  "byId": {
+    "pt:concept:gender-endings": {
+      "id": "pt:concept:gender-endings",
+      "title": "Giống của danh từ: nhìn đuôi mà đoán",
+      "shortRule": "-o gần như luôn là giống đực, -a thường là giống cái, -ção và -dade hầu hết là giống cái.",
+      "explanation": "Mỗi danh từ (substantivo) có một giống (gênero): đực hoặc cái. Tiếng Việt không có giống, nên bạn học luôn danh từ cùng mạo từ. Trong dữ liệu từ điển của khóa học, đuôi -o (không kể -ão) là giống đực ở 99,5 %. Đuôi -a là giống cái ở 87,6 %, đuôi -ção ở 99,3 % và đuôi -ade ở 97,3 %. Các đuôi khác không cho biết chắc: o nome là giống đực, a chave là giống cái.",
+      "examples": [
+        {
+          "pt": "o livro",
+          "vi": "quyển sách",
+          "note": "đuôi -o"
+        },
+        {
+          "pt": "a mesa",
+          "vi": "cái bàn",
+          "note": "đuôi -a"
+        },
+        {
+          "pt": "a estação",
+          "vi": "nhà ga",
+          "note": "đuôi -ção"
+        },
+        {
+          "pt": "a chave",
+          "vi": "chìa khóa",
+          "note": "đuôi -e: phải nhớ"
+        }
+      ],
+      "exceptions": [
+        "Hay gặp nhất: o dia, o mapa, o problema là giống đực; a mão, a foto, a moto là giống cái."
+      ],
+      "memoryHint": "Học «a mão», đừng học «mão».",
+      "objectives": [
+        "pt.obj.articles.gender"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        },
+        {
+          "source": "kaikki-en",
+          "key": "gender-stats"
+        }
+      ]
+    },
+    "pt:concept:articles": {
+      "id": "pt:concept:articles",
+      "title": "Mạo từ: o, a, os, as và um, uma",
+      "shortRule": "o/a khi người nghe biết là cái nào; um/uma khi nói đến lần đầu hoặc nói \"một\".",
+      "explanation": "Mạo từ (artigo) đứng trước danh từ và theo giống, theo số của nó. Mạo từ xác định là o, a, os, as; mạo từ không xác định là um, uma. Tiếng Việt nói \"tôi mua bánh mì\", còn ở đây, nói chung chung thì không cần mạo từ: Eu compro pão. Một cái là um pão, cái đã nhắc tới là o pão. Tên nghề nghiệp sau ser không cần mạo từ: Sou professora.",
+      "examples": [
+        {
+          "pt": "O homem come uma maçã.",
+          "vi": "Người đàn ông ăn một quả táo."
+        },
+        {
+          "pt": "A menina tem um gato.",
+          "vi": "Cô bé có một con mèo."
+        },
+        {
+          "pt": "Os livros estão na mesa.",
+          "vi": "Những quyển sách ở trên bàn."
+        }
+      ],
+      "exceptions": [
+        "Hầu hết tên nước có mạo từ: o Brasil, o Vietnã. Vài nước không có: Portugal, Cuba, Singapura.",
+        "Trước tên người, nhiều vùng ở Brazil nói a Ana, o Pedro; nhiều vùng khác thì không."
+      ],
+      "memoryHint": "Ai cũng biết cái nào: o, a. Chưa ai biết: um, uma.",
+      "objectives": [
+        "pt.obj.articles.gender"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:plurals": {
+      "id": "pt:concept:plurals",
+      "title": "Số nhiều: -s, -es, -ões, -éis",
+      "shortRule": "Sau nguyên âm thêm -s; sau r, z thêm -es; -ão thường thành -ões; -l thành -is.",
+      "explanation": "Tiếng Việt thêm \"những, các\" và giữ nguyên danh từ. Ở đây mạo từ, danh từ và cả tính từ đều đổi: o carro novo → os carros novos. Phần lớn từ chỉ thêm -s. Từ có đuôi -m đổi thành -ns: o homem → os homens. Từ có đuôi -l đổi l thành is: o hotel → os hotéis, o animal → os animais; riêng fácil → fáceis, difícil → difíceis.",
+      "examples": [
+        {
+          "pt": "as casas",
+          "vi": "những ngôi nhà",
+          "note": "a casa + s"
+        },
+        {
+          "pt": "as flores",
+          "vi": "những bông hoa",
+          "note": "a flor + es"
+        },
+        {
+          "pt": "os aviões",
+          "vi": "những chiếc máy bay",
+          "note": "o avião"
+        },
+        {
+          "pt": "os hotéis",
+          "vi": "những khách sạn",
+          "note": "o hotel"
+        }
+      ],
+      "exceptions": [
+        "Vài từ -ão đổi khác: o pão → os pães, a mão → as mãos, o irmão → os irmãos.",
+        "Từ có đuôi -s không nhấn giữ nguyên: o ônibus → os ônibus."
+      ],
+      "memoryHint": "Nghe tiếng «s» ở mạo từ là biết ngay số nhiều.",
+      "objectives": [
+        "pt.obj.articles.plurals"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:contractions": {
+      "id": "pt:concept:contractions",
+      "title": "Giới từ dính vào mạo từ: do, na, ao, pelo",
+      "shortRule": "de + o = do, em + a = na, a + o = ao, por + o = pelo: không viết rời.",
+      "explanation": "Bốn giới từ de, em, a, por viết liền với mạo từ xác định đứng sau. Chữ cuối vẫn cho biết giống và số: do, da, dos, das; no, na, nos, nas. Tiếng Việt nói \"ở trong thành phố\" bằng các từ rời; ở đây hai từ thành một: na cidade. De và em cũng dính vào ele, este, esse: dele (của anh ấy), neste (ở … này).",
+      "examples": [
+        {
+          "pt": "Sou do Vietnã.",
+          "vi": "Tôi là người Việt Nam.",
+          "note": "de + o"
+        },
+        {
+          "pt": "Moro na cidade.",
+          "vi": "Tôi sống ở thành phố.",
+          "note": "em + a"
+        },
+        {
+          "pt": "Vou ao mercado.",
+          "vi": "Tôi đi chợ.",
+          "note": "a + o"
+        },
+        {
+          "pt": "O carro dele é azul.",
+          "vi": "Xe của anh ấy màu xanh dương.",
+          "note": "de + ele"
+        }
+      ],
+      "exceptions": [
+        "Em um và num đều đúng: Moro em um apartamento.",
+        "a + a viết là à: Vou à praia.",
+        "Khi nói, người Brazil hay dùng vou no mercado; khi viết hãy dùng ao."
+      ],
+      "memoryHint": "Thấy do, na, ao: tách ra là có mạo từ bên trong.",
+      "objectives": [
+        "pt.obj.articles.contractions"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:ser-estar-ter": {
+      "id": "pt:concept:ser-estar-ter",
+      "title": "Là, đang, có: ser, estar, ter",
+      "shortRule": "ser: ai, cái gì, từ đâu; estar: lúc này thế nào, ở đâu; ter: có.",
+      "explanation": "Ser nói điều ít thay đổi: tên, nghề, quê, tính cách. Estar nói tình trạng hoặc chỗ ở lúc này: Estou cansado. Tiếng Việt nói \"cô ấy mệt\" không cần động từ; ở đây phải có estar: Ela está cansada. Ter nghĩa là có, và ở Brazil tem cũng nói một nơi có gì: Tem um banco aqui. Với nhà cửa, địa điểm cố định, dùng ficar hoặc ser: O banco fica ali, O banco é ali.",
+      "examples": [
+        {
+          "pt": "Eu sou professora.",
+          "vi": "Tôi là giáo viên.",
+          "note": "nghề: ser"
+        },
+        {
+          "pt": "Ele está em casa.",
+          "vi": "Anh ấy đang ở nhà.",
+          "note": "chỗ ở lúc này: estar"
+        },
+        {
+          "pt": "Nós temos dois filhos.",
+          "vi": "Chúng tôi có hai con."
+        },
+        {
+          "pt": "Tem um parque aqui.",
+          "vi": "Ở đây có một công viên."
+        }
+      ],
+      "exceptions": [
+        "Tuổi, đói, khát dùng ter hoặc estar com: Tenho vinte anos. Estou com fome."
+      ],
+      "memoryHint": "Mai còn đúng: ser. Mai có thể khác: estar.",
+      "objectives": [
+        "pt.obj.verbs.ser_estar_ter_present"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        },
+        {
+          "source": "kaikki-en",
+          "key": "verb-morphology"
+        }
+      ]
+    },
+    "pt:concept:present-regular": {
+      "id": "pt:concept:present-regular",
+      "title": "Ba nhóm động từ ở thì hiện tại",
+      "shortRule": "Bỏ -ar, -er, -ir rồi thêm đuôi: falo, fala; como, come; abro, abre.",
+      "explanation": "Tiếng Việt giữ nguyên \"nói\" cho mọi người; ở đây động từ đổi đuôi theo chủ ngữ. Đó là chia động từ (conjugação). Bạn chỉ cần bốn đuôi: eu falo, você fala, nós falamos, vocês falam. Nhóm -er và -ir dùng -e, -em: come, comem; abre, abrem. Hai nhóm này chỉ khác nhau ở nós: comemos, abrimos.",
+      "examples": [
+        {
+          "pt": "Eu falo português.",
+          "vi": "Tôi nói tiếng Bồ Đào Nha."
+        },
+        {
+          "pt": "Você mora aqui?",
+          "vi": "Bạn sống ở đây à?"
+        },
+        {
+          "pt": "Nós comemos em casa.",
+          "vi": "Chúng tôi ăn ở nhà."
+        },
+        {
+          "pt": "As lojas abrem às nove.",
+          "vi": "Các cửa hàng mở cửa lúc chín giờ."
+        }
+      ],
+      "exceptions": [
+        "Vài động từ đổi chữ ở dạng eu: dormir → durmo, preferir → prefiro.",
+        "tem và vem là số ít; số nhiều viết têm, vêm."
+      ],
+      "memoryHint": "Đuôi -o: tôi. Đuôi -mos: chúng tôi. Đuôi -m: nhiều người.",
+      "objectives": [
+        "pt.obj.verbs.regular_present"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        },
+        {
+          "source": "kaikki-en",
+          "key": "verb-morphology"
+        }
+      ]
+    },
+    "pt:concept:persons": {
+      "id": "pt:concept:persons",
+      "title": "Ai nói với ai: eu, você, a gente",
+      "shortRule": "você và a gente đi với cùng một dạng động từ như ele, ela.",
+      "explanation": "Tiếng Việt có anh, chị, em, cô, chú; ở Brazil você dùng được với hầu hết mọi người. Động từ đi với você giống hệt động từ đi với ele, ela: você fala, ela fala. Khi nói chuyện, người Brazil thường dùng a gente thay cho nós, và động từ ở số ít: A gente mora aqui. Với eu và nós, bạn có thể bỏ chủ ngữ (sujeito) vì đuôi động từ đã rõ. Me, te, lhe nghĩa là tôi, bạn, ông/bà khi nhận hành động; hiện giờ bạn chỉ cần nhận ra chúng.",
+      "examples": [
+        {
+          "pt": "Você trabalha no sábado?",
+          "vi": "Bạn có làm việc thứ Bảy không?"
+        },
+        {
+          "pt": "A gente come às sete.",
+          "vi": "Chúng tôi ăn lúc bảy giờ."
+        },
+        {
+          "pt": "Moro em Recife.",
+          "vi": "Tôi sống ở Recife.",
+          "note": "bỏ eu"
+        },
+        {
+          "pt": "Ela me ajuda.",
+          "vi": "Cô ấy giúp tôi.",
+          "note": "me đứng trước động từ"
+        }
+      ],
+      "exceptions": [
+        "Ở vài vùng của Brazil bạn sẽ nghe tu, thường với động từ như của você: tu fala, tu vai. Dạng tu falas là chuẩn viết và là cách nói ở Bồ Đào Nha."
+      ],
+      "memoryHint": "você = dạng của ela; a gente = chúng tôi, nhưng động từ số ít.",
+      "objectives": [
+        "pt.obj.verbs.regular_present",
+        "pt.obj.speaking.self_intro"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:key-irregulars": {
+      "id": "pt:concept:key-irregulars",
+      "title": "Muốn, có thể, sắp: querer, poder, ir",
+      "shortRule": "quero, posso, vou + động từ nguyên thể; động từ thứ hai không chia.",
+      "explanation": "Bốn động từ này không theo quy tắc và được dùng hằng ngày: querer: quero, quer; poder: posso, pode; ir: vou, vai; fazer: faço, faz. Sau quero, posso, vou, động từ thứ hai giữ nguyên thể (infinitivo): Posso entrar? Tiếng Việt đặt \"sẽ\" trước động từ; ở đây vou làm việc đó cho những việc sắp tới: Vou viajar amanhã. Không thêm giới từ vào giữa.",
+      "examples": [
+        {
+          "pt": "Quero comprar pão.",
+          "vi": "Tôi muốn mua bánh mì."
+        },
+        {
+          "pt": "Você pode repetir?",
+          "vi": "Bạn nhắc lại được không?"
+        },
+        {
+          "pt": "Vamos jantar às oito.",
+          "vi": "Chúng ta sẽ ăn tối lúc tám giờ."
+        },
+        {
+          "pt": "O que você faz?",
+          "vi": "Bạn làm nghề gì?"
+        }
+      ],
+      "exceptions": [
+        "Khi gọi món, eu queria lịch sự hơn eu quero."
+      ],
+      "memoryHint": "Động từ đầu chia, động từ sau đứng yên.",
+      "objectives": [
+        "pt.obj.verbs.modals_gostar",
+        "pt.obj.verbs.regular_present"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        },
+        {
+          "source": "kaikki-en",
+          "key": "verb-morphology"
+        }
+      ]
+    },
+    "pt:concept:gostar-de": {
+      "id": "pt:concept:gostar-de",
+      "title": "Thích: gostar đi với de",
+      "shortRule": "gosto de + danh từ hoặc động từ: Gosto de café. Gosto de dançar.",
+      "explanation": "Tiếng Việt nói thẳng \"tôi thích cà phê\"; ở đây giữa hai từ phải có de: Gosto de café. Nếu danh từ có mạo từ, de dính vào nó: Gosto do Brasil. Trước một động từ, bạn cũng dùng de, và động từ giữ nguyên thể: Gosto de cozinhar. Khi hỏi, de đứng đầu câu: De que você gosta?, khi nói thường là Do que você gosta? Động từ adorar (rất thích) và amar (yêu) không cần de.",
+      "examples": [
+        {
+          "pt": "Eu gosto de música.",
+          "vi": "Tôi thích âm nhạc."
+        },
+        {
+          "pt": "Ela gosta de nadar.",
+          "vi": "Cô ấy thích bơi."
+        },
+        {
+          "pt": "Não gosto do frio.",
+          "vi": "Tôi không thích trời lạnh.",
+          "note": "de + o"
+        },
+        {
+          "pt": "Eu adoro praia.",
+          "vi": "Tôi rất thích biển.",
+          "note": "adorar: không có de"
+        }
+      ],
+      "exceptions": [
+        "Trả lời ngắn thì không có de: – Você gosta? – Gosto."
+      ],
+      "memoryHint": "Gosto… de! Hai từ này đi cùng nhau.",
+      "objectives": [
+        "pt.obj.verbs.modals_gostar"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:negation-questions": {
+      "id": "pt:concept:negation-questions",
+      "title": "Nói \"không\" và đặt câu hỏi",
+      "shortRule": "não đứng trước động từ (và trước me, se nếu có); câu hỏi giữ nguyên trật tự và lên giọng.",
+      "explanation": "Để nói \"không\", đặt não trước động từ: Não falo inglês. Tiếng Việt thêm \"có… không\" để hỏi; ở đây câu hỏi giống hệt câu kể, chỉ lên giọng: Você fala inglês? Từ để hỏi đứng đầu câu: onde (ở đâu), quando (khi nào), quanto (bao nhiêu), quem (ai), o que (cái gì), como (thế nào). Thêm né? ở cuối là \"phải không?\". Khi trả lời, người Brazil hay nhắc lại động từ: Quero, Falo.",
+      "examples": [
+        {
+          "pt": "Eu não como carne.",
+          "vi": "Tôi không ăn thịt."
+        },
+        {
+          "pt": "Onde você mora?",
+          "vi": "Bạn sống ở đâu?"
+        },
+        {
+          "pt": "Você é do Vietnã, né?",
+          "vi": "Bạn là người Việt Nam, phải không?"
+        },
+        {
+          "pt": "Não, não quero.",
+          "vi": "Không, tôi không muốn.",
+          "note": "não đầu trả lời, não sau phủ định"
+        }
+      ],
+      "exceptions": [
+        "Khi có nada hoặc nunca đứng sau động từ, vẫn giữ não: Não quero nada."
+      ],
+      "memoryHint": "Não trước động từ, giọng lên ở cuối.",
+      "objectives": [
+        "pt.obj.syntax.negation_questions"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:preterite": {
+      "id": "pt:concept:preterite",
+      "title": "Việc đã xong: falei, comi, fui",
+      "shortRule": "Việc đã xong đổi đuôi động từ: eu falei, você falou; eu comi, você comeu.",
+      "explanation": "Tiếng Việt nói \"tôi đã ăn\"; ở đây chính động từ đổi dạng: como → comi. Thì này tên là pretérito perfeito. Nhóm -ar: falei, falou. Nhóm -er: comi, comeu. Nhóm -ir: abri, abriu. Vài dạng hay gặp phải nhớ riêng: fui, foi (đi hoặc là), fiz, fez (làm), tive, teve (có). Từ như ontem (hôm qua) giúp bạn nhận ra quá khứ.",
+      "examples": [
+        {
+          "pt": "Ontem eu trabalhei.",
+          "vi": "Hôm qua tôi đã đi làm."
+        },
+        {
+          "pt": "Ela comprou uma mala.",
+          "vi": "Cô ấy đã mua một chiếc va li."
+        },
+        {
+          "pt": "Eu fui ao médico.",
+          "vi": "Tôi đã đi khám bác sĩ."
+        },
+        {
+          "pt": "O que você fez ontem?",
+          "vi": "Hôm qua bạn đã làm gì?"
+        }
+      ],
+      "exceptions": [
+        "Fui và foi thuộc cả ir (đi) và ser (là); câu cho biết nghĩa nào.",
+        "Nós falamos có thể là hiện tại hoặc quá khứ."
+      ],
+      "memoryHint": "-ei / -ou với -ar; -i / -eu với -er; -i / -iu với -ir.",
+      "objectives": [
+        "pt.obj.verbs.preterite_recognition"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        },
+        {
+          "source": "kaikki-en",
+          "key": "verb-morphology"
+        }
+      ]
+    },
+    "pt:concept:numbers": {
+      "id": "pt:concept:numbers",
+      "title": "Số đếm: chữ e ở giữa",
+      "shortRule": "Hàng chục + e + hàng đơn vị: trinta e cinco. Số 1 và 2 theo giống.",
+      "explanation": "Từ 21 trở đi, giữa hàng chục và hàng đơn vị có e: vinte e um, noventa e nove. Tiếng Việt nói liền \"ba mươi lăm\"; ở đây là \"ba mươi và năm\": trinta e cinco. Từ 1 đến 100, chỉ số một và số hai (cả 21, 22…) đổi theo giống: um livro, uma casa; dois livros, duas casas. Đúng một trăm là cem. Trong số điện thoại, seis thường được đọc là meia.",
+      "examples": [
+        {
+          "pt": "vinte e um",
+          "vi": "hai mươi mốt"
+        },
+        {
+          "pt": "duas mulheres",
+          "vi": "hai người phụ nữ",
+          "note": "duas: giống cái"
+        },
+        {
+          "pt": "Tenho trinta e dois anos.",
+          "vi": "Tôi ba mươi hai tuổi."
+        },
+        {
+          "pt": "A senha tem seis números.",
+          "vi": "Mật khẩu có sáu chữ số."
+        }
+      ],
+      "exceptions": [
+        "Bạn sẽ thấy cả quatorze và catorze (14): hai cách viết đều đúng.",
+        "Từ 200, hàng trăm cũng đổi theo giống: duzentos, duzentas.",
+        "Ở Brazil tầng sát đất là o térreo; o primeiro andar thường là tầng ngay trên đó, biển ghi 1º. Khóa này dịch tầng theo số trên biển: segundo andar (2º) là tầng hai."
+      ],
+      "memoryHint": "Đọc chữ e như nhịp cầu: vinte – e – três.",
+      "objectives": [
+        "pt.obj.numbers.0_100"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:time-money": {
+      "id": "pt:concept:time-money",
+      "title": "Giờ, ngày và tiền",
+      "shortRule": "É uma hora, são duas horas; às oito; no sábado, na segunda; dez reais.",
+      "explanation": "Nói giờ bằng são: São três horas. Riêng một giờ, buổi trưa và nửa đêm dùng é: É uma hora. \"Lúc mấy giờ\" là às: às oito e meia; riêng à uma, ao meio-dia, à meia-noite. Tiếng Việt nói \"tám giờ kém mười\"; ở Brazil người ta nói dez para as oito. Trước tên ngày đặt no hoặc na: no domingo, na terça. Tiền của Brazil là o real, số nhiều reais: R$ 5,50 đọc là cinco reais e cinquenta.",
+      "examples": [
+        {
+          "pt": "São nove e meia.",
+          "vi": "Chín rưỡi."
+        },
+        {
+          "pt": "A aula começa às sete.",
+          "vi": "Lớp học bắt đầu lúc bảy giờ."
+        },
+        {
+          "pt": "Não trabalho no domingo.",
+          "vi": "Tôi không làm việc Chủ nhật."
+        },
+        {
+          "pt": "O café custa seis reais.",
+          "vi": "Cà phê giá sáu real."
+        }
+      ],
+      "exceptions": [
+        "Tên tháng không có mạo từ và không viết hoa: em maio."
+      ],
+      "memoryHint": "Một giờ: é. Từ hai giờ: são.",
+      "objectives": [
+        "pt.obj.vocab.time_calendar",
+        "pt.obj.numbers.0_100",
+        "pt.obj.speaking.give_info"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:adjective-agreement": {
+      "id": "pt:concept:adjective-agreement",
+      "title": "Tính từ và từ sở hữu đổi theo danh từ",
+      "shortRule": "o carro novo, a casa nova, as casas novas; meu pai, minha mãe.",
+      "explanation": "Tính từ (adjetivo) thường đứng sau danh từ, giống tiếng Việt: uma casa bonita là \"một ngôi nhà đẹp\". Nhưng nó phải hợp giống và số: -o thành -a với giống cái, thêm -s với số nhiều. Tính từ đuôi -e có một dạng cho cả hai giống: grande, số nhiều grandes. Đuôi phụ âm thường cũng vậy: feliz, azul; nhưng inglês → inglesa, trabalhador → trabalhadora. Từ sở hữu cũng theo vật, không theo người: Lan nói meu carro và minha casa.",
+      "examples": [
+        {
+          "pt": "um quarto pequeno",
+          "vi": "một căn phòng nhỏ"
+        },
+        {
+          "pt": "uma cidade pequena",
+          "vi": "một thành phố nhỏ"
+        },
+        {
+          "pt": "Minhas irmãs são altas.",
+          "vi": "Các chị em gái của tôi đều cao."
+        },
+        {
+          "pt": "Seu irmão está cansado?",
+          "vi": "Anh trai bạn có mệt không?"
+        }
+      ],
+      "exceptions": [
+        "Bom hay đứng trước danh từ: um bom amigo. Giống cái của bom là boa, của mau là má.",
+        "Seu cũng có thể là \"của anh ấy\"; để rõ, nói o carro dele."
+      ],
+      "memoryHint": "Nhìn đuôi danh từ, rồi chép sang tính từ.",
+      "objectives": [
+        "pt.obj.speaking.describe",
+        "pt.obj.articles.gender"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:nasal-vowels": {
+      "id": "pt:concept:nasal-vowels",
+      "title": "Nguyên âm mũi: ã, ão, im, um",
+      "shortRule": "Dấu ~ hoặc chữ m, n cuối âm tiết làm nguyên âm ra mũi: mão khác mau.",
+      "explanation": "Nguyên âm mũi (vogal nasal) cho hơi đi ra cả miệng và mũi. Chữ viết báo bằng dấu ~ (lã, pão) hoặc m, n cuối âm tiết (sim, mundo). Dấu ~ trông giống dấu ngã của tiếng Việt, nhưng nó không đổi cao độ của giọng. Khi chữ m đứng cuối, môi không khép; bạn chỉ nghe hơi ra mũi. Đổi âm mũi là đổi nghĩa: a mão là bàn tay, còn mau là xấu.",
+      "examples": [
+        {
+          "pt": "a mão",
+          "vi": "bàn tay",
+          "note": "khác mau (xấu)"
+        },
+        {
+          "pt": "a lã",
+          "vi": "len",
+          "note": "khác lá (ở đó, xa)"
+        },
+        {
+          "pt": "Sim, tudo bem.",
+          "vi": "Vâng, mọi thứ ổn.",
+          "note": "sim, bem: không khép môi"
+        },
+        {
+          "pt": "O mundo é grande.",
+          "vi": "Thế giới này rộng lớn.",
+          "note": "mudo là câm"
+        }
+      ],
+      "exceptions": [],
+      "memoryHint": "Bịt mũi lại: nếu âm bị nghẹt, bạn nói đúng.",
+      "objectives": [
+        "pt.obj.pronunciation.nasal_sounds"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:brazilian-sounds": {
+      "id": "pt:concept:brazilian-sounds",
+      "title": "Các chữ đọc khác tiếng Việt: lh, nh, r, te, l",
+      "shortRule": "rr và r đầu từ gần giống \"h\"; te, ti gần giống \"chi\"; l cuối gần giống \"u\".",
+      "explanation": "Nh gần giống \"nh\" tiếng Việt, đó là một lợi thế: a galinha. Lh gần giống \"li\" đọc nhanh: a filha. Chữ r đầu từ và rr gần giống \"h\": a rua, o carro; r giữa hai nguyên âm rung nhẹ: caro. Ở phần lớn Brazil, ti ở mọi vị trí và te cuối từ gần giống \"chi\"; di ở mọi vị trí và de cuối từ gần giống chữ j trong \"jeans\": a tia, a noite; o dia, a cidade. Chữ l cuối âm tiết gần giống \"u\": o Brasil.",
+      "examples": [
+        {
+          "pt": "o carro caro",
+          "vi": "chiếc xe đắt tiền",
+          "note": "rr như h, r rung nhẹ"
+        },
+        {
+          "pt": "a filha",
+          "vi": "con gái",
+          "note": "a fila là hàng người xếp"
+        },
+        {
+          "pt": "Boa noite!",
+          "vi": "Chào buổi tối!",
+          "note": "te gần giống chi"
+        },
+        {
+          "pt": "O hotel fica no Brasil.",
+          "vi": "Khách sạn ở Brazil.",
+          "note": "l cuối gần giống u"
+        }
+      ],
+      "exceptions": [
+        "Cách đọc r và s khác nhau theo vùng; người nghe vẫn hiểu bạn.",
+        "r cuối từ đọc nhẹ; ở động từ nguyên thể (falar, comer) nhiều người Brazil gần như bỏ hẳn."
+      ],
+      "memoryHint": "Một r giữa từ: rung nhẹ. Hai rr: thở ra như h.",
+      "objectives": [
+        "pt.obj.pronunciation.nasal_sounds",
+        "pt.obj.listening.familiar_words"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:stress-accents": {
+      "id": "pt:concept:stress-accents",
+      "title": "Trọng âm và các dấu",
+      "shortRule": "Thường nhấn âm tiết gần cuối; có dấu ´, ^ thì nhấn ngay chỗ đó.",
+      "explanation": "Mỗi từ có một âm tiết (sílaba) được nói mạnh hơn. Từ đuôi -a, -e, -o không dấu thường nhấn âm tiết gần cuối: casa nhấn ở ca. Từ đuôi -r, -l, -z, -i, -u thường nhấn âm tiết cuối: falar nhấn ở lar. Có dấu ´ hoặc ^ thì nhấn ở đó: café, você. Dấu ở tiếng Việt là thanh; ở đây ´ cho âm mở, ^ cho âm khép: a avó là bà, o avô là ông. Chữ ç đọc như \"x\".",
+      "examples": [
+        {
+          "pt": "a avó e o avô",
+          "vi": "bà và ông",
+          "note": "ó mở, ô khép"
+        },
+        {
+          "pt": "Ele é médico.",
+          "vi": "Anh ấy là bác sĩ.",
+          "note": "é là \"là\", e là \"và\""
+        },
+        {
+          "pt": "o coração",
+          "vi": "trái tim",
+          "note": "ç đọc như x"
+        },
+        {
+          "pt": "Você está aqui?",
+          "vi": "Bạn ở đây à?",
+          "note": "esta không dấu là \"này\""
+        }
+      ],
+      "exceptions": [
+        "Từ có đuôi ã, ão không có dấu khác thường nhấn ở cuối: a irmã, a estação."
+      ],
+      "memoryHint": "Không dấu: gần cuối. Có dấu: đúng chỗ dấu.",
+      "objectives": [
+        "pt.obj.spelling.accents_cedilla",
+        "pt.obj.writing.familiar_words"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:politeness": {
+      "id": "pt:concept:politeness",
+      "title": "Lịch sự: obrigado, obrigada và o senhor",
+      "shortRule": "Nam nói obrigado, nữ nói obrigada. Với người lớn tuổi: o senhor, a senhora.",
+      "explanation": "Lời cảm ơn theo giống của người nói: bạn là nữ thì nói obrigada. Tiếng Việt chọn anh, chị, cô, chú theo tuổi; ở Brazil chỉ có hai bậc: você cho hầu hết mọi người, o senhor và a senhora cho người lớn tuổi hoặc nơi trang trọng. Động từ không đổi: você quer, o senhor quer. Muốn đi qua hoặc hỏi một câu, nói com licença; làm phiền hay có lỗi thì nói desculpe.",
+      "examples": [
+        {
+          "pt": "Muito obrigada!",
+          "vi": "Cảm ơn nhiều! (nữ nói)"
+        },
+        {
+          "pt": "O senhor quer um café?",
+          "vi": "Bác dùng cà phê không ạ?"
+        },
+        {
+          "pt": "Com licença, por favor.",
+          "vi": "Xin phép cho tôi qua ạ."
+        },
+        {
+          "pt": "Desculpe, estou atrasado.",
+          "vi": "Xin lỗi, tôi đến muộn."
+        }
+      ],
+      "exceptions": [
+        "Bạn bè hay nói desculpa hoặc valeu (cảm ơn, thân mật)."
+      ],
+      "memoryHint": "Cảm ơn: nhìn vào chính mình. Xưng hô: nhìn người đối diện.",
+      "objectives": [
+        "pt.obj.greetings.basic",
+        "pt.obj.speaking.formulaic"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:brazil-portugal": {
+      "id": "pt:concept:brazil-portugal",
+      "title": "Brazil và Bồ Đào Nha khác nhau thế nào?",
+      "shortRule": "Một ngôn ngữ, vài từ và cách đọc khác nhau; khóa học dạy cách nói của Brazil.",
+      "explanation": "Người hai nước hiểu nhau, giống như người Hà Nội và người Sài Gòn. Ở Brazil bạn nghe você fala; ở Bồ Đào Nha, bạn bè thường nói tu falas. Vài đồ vật có tên khác: xe buýt là ônibus ở Brazil và autocarro ở Bồ Đào Nha. Bồ Đào Nha đọc nguyên âm yếu rất ngắn, nên lúc đầu khó nghe hơn. Khóa học dạy và phát âm theo Brazil. Từ của Bồ Đào Nha hiện trong ghi chú, và bạn gõ từ đó thì vẫn được chấp nhận.",
+      "examples": [
+        {
+          "pt": "Você pega o ônibus?",
+          "vi": "Bạn đi xe buýt à?",
+          "note": "cách nói của Brazil"
+        },
+        {
+          "pt": "Estou comendo.",
+          "vi": "Tôi đang ăn.",
+          "note": "Bồ Đào Nha: Estou a comer."
+        },
+        {
+          "pt": "Me chamo Lan.",
+          "vi": "Tôi tên là Lan.",
+          "note": "Bồ Đào Nha: Chamo-me Lan."
+        }
+      ],
+      "exceptions": [
+        "Kỳ thi ACESSO (A1) dùng tiếng Bồ Đào Nha của châu Âu. Nếu định thi, bạn hãy nghe thêm giọng Bồ Đào Nha."
+      ],
+      "memoryHint": "Khác giọng, khác vài từ, vẫn một ngôn ngữ.",
+      "objectives": [
+        "pt.obj.strategy.cognates_false_friends",
+        "pt.obj.vocab.places_travel"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    },
+    "pt:concept:false-friends": {
+      "id": "pt:concept:false-friends",
+      "title": "Từ quốc tế và \"bạn giả\"",
+      "shortRule": "Từ giống tiếng Anh giúp đoán nghĩa, nhưng puxar là kéo, livraria là hiệu sách.",
+      "explanation": "Tiếng Việt có \"tắc xi\", \"cà phê\"; tiếng Bồ Đào Nha có o táxi, o café, nên bạn đoán được nhiều từ. Từ tiếng Anh đuôi -tion thường có đuôi -ção ở đây: a informação. Hãy đoán trước rồi kiểm tra bằng cả câu. \"Bạn giả\" (falso cognato) là từ trông quen nhưng nghĩa khác: puxar là kéo, a livraria là hiệu sách, o parente là họ hàng, a pasta là cặp tài liệu.",
+      "examples": [
+        {
+          "pt": "Puxe a porta.",
+          "vi": "Hãy kéo cửa.",
+          "note": "không phải đẩy"
+        },
+        {
+          "pt": "Meus parentes moram em Huế.",
+          "vi": "Họ hàng của tôi sống ở Huế.",
+          "note": "bố mẹ là os pais"
+        },
+        {
+          "pt": "Estudo na biblioteca.",
+          "vi": "Tôi học ở thư viện.",
+          "note": "livraria là hiệu sách"
+        }
+      ],
+      "exceptions": [
+        "legal nghĩa là hay, tuyệt khi nói chuyện; trong văn bản luật mới là hợp pháp."
+      ],
+      "memoryHint": "Câu nghe vô lý? Có thể bạn vừa gặp một \"bạn giả\".",
+      "objectives": [
+        "pt.obj.strategy.cognates_false_friends"
+      ],
+      "sourceRefs": [
+        {
+          "source": "original-portuguese-course"
+        }
+      ]
+    }
+  }
+}

@@ -229,10 +229,10 @@ describe("scoring and estimated readiness", () => {
   });
 
   test("P5k: a conversation with pointsPerTurn earns a share per turn answered at the first try; without the flag it stays all-or-nothing", () => {
-    const [track] = examTracksFor("fr-vi");
+    const [track] = examTracksFor("pt-vi");
     const run = (t: CompiledExamTrack, matchedFirstTry: number, technicallyIncomplete = false) => {
-      const step = buildExamSectionSession({ courseId: "fr-vi", track: t, sectionId: "speaking", formId: "a", mode: "mock", attemptSeed: 0 }).steps[0]!;
-      const started = sessionReducer(emptySessionState(), { type: "start", sessionId: "s", courseId: "fr-vi", steps: [step] });
+      const step = buildExamSectionSession({ courseId: "pt-vi", track: t, sectionId: "speaking", formId: "a", mode: "mock", attemptSeed: 0 }).steps[0]!;
+      const started = sessionReducer(emptySessionState(), { type: "start", sessionId: "s", courseId: "pt-vi", steps: [step] });
       const answered = sessionReducer(started, { type: "answer", value: { interaction: true, goalMet: true, passedFirstTry: matchedFirstTry === 4, scoredTurns: 4, matchedFirstTry, supportUsed: 0, repairMoves: 0, technicallyIncomplete } });
       const checked = sessionReducer(answered, { type: "check" });
       return [checked.firstCredits?.[step.stepId], checked.firstResults[step.stepId]];

@@ -1811,3 +1811,63 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 ## 2026-12-22 — ko: 나이 is a noun, not 나 + 이; 14 wrong accepted answers removed
 
 - compile: changed  src/content/packs/ko-vi.json
+
+## 2026-12-22 — pt-vi promoted; pt-en keyed by the pt registry; progress v16
+
+- compile: changed  ATTRIBUTIONS.md
+- compile: changed  content/reports/grade-targets.json
+- compile: changed  src/content/artifacts/index.ts
+- compile: changed  src/content/artifacts/pt-en.ts
+- compile: changed  src/content/attributions.json
+- compile: changed  src/content/catalog.json
+- compile: changed  src/content/course-bundles.ts
+- compile: changed  src/content/course-loaders.ts
+- compile: changed  src/content/course-profiles.json
+- compile: changed  src/content/flags.ts
+- compile: changed  src/content/forms/loaders.ts
+- compile: changed  src/content/ids/index.ts
+- compile: changed  src/content/lexicon/db-assets.ts
+- compile: changed  src/content/packs/index.ts
+- compile: changed  src/content/packs/pt-en.json
+- compile: new      content/reports/pt/cefr-alignment.json
+- compile: new      content/reports/pt/cefr-claim-gate.json
+- compile: new      content/reports/pt/checkpoint-coverage.json
+- compile: new      content/reports/pt/context-coverage.json
+- compile: new      content/reports/pt/course-objective-coverage.json
+- compile: new      content/reports/pt/lexicon-quality.json
+- compile: new      content/reports/pt/lexicon-source-audit.json
+- compile: new      content/reports/pt/placement-coverage.json
+- compile: new      content/reports/pt/reception-audio-census.json
+- compile: new      content/reports/pt/stories-coverage.json
+- compile: new      src/content/artifacts/pt-vi.ts
+- compile: new      src/content/assessment/pt-attainment.json
+- compile: new      src/content/assessment/pt-checkpoints.json
+- compile: new      src/content/assessment/pt-claim.json
+- compile: new      src/content/assessment/pt-objectives.json
+- compile: new      src/content/assessment/pt-placement.json
+- compile: new      src/content/concepts/pt-concepts.json
+- compile: new      src/content/courses/pt-vi.ts
+- compile: new      src/content/exam/pt-exam-tracks.json
+- compile: new      src/content/forms/pt.json
+- compile: new      src/content/ids/pt.json
+- compile: new      src/content/interaction/pt-scenarios.json
+- compile: new      src/content/lexicon/pt-daily.json
+- compile: new      src/content/lexicon/pt-en-index.json
+- compile: new      src/content/lexicon/pt-en-web-fallback.json
+- compile: new      src/content/lexicon/pt-index.json
+- compile: new      src/content/lexicon/pt-web-fallback.json
+- compile: new      src/content/packs/pt-vi.json
+- compile: new      src/content/reception/pt-clip-assets.ts
+- compile: new      src/content/reception/pt-listening.json
+- compile: new      src/content/reception/pt-reading.json
+- compile: new      src/content/speech/pt-speech-items.json
+- compile: new      src/content/stories/pt-stories.json
+- compile: new      src/content/stories/pt-story-assets.ts
+- compile: new      src/content/writing/pt-writing.json
+- compile: new      lexicon-db:pt-en:pt-en-lexicon-v3-e6f39b04955621f6.db
+- compile: new      lexicon-db:pt:pt-lexicon-v3-7c86b8023581fc75.db
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/fresh.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/multi-course.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-flat-legacy.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
+- runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json

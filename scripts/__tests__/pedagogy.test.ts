@@ -201,9 +201,9 @@ describe("validateLessonFlows — every rule fires", () => {
     );
   });
 
-  test("concept steps outside the French course fail", () => {
+  test("concept steps in a language without authored pedagogy fail", () => {
     expect(
-      flowErrors("pt-en", [{ concept: "fr:concept:test-rule" }, { exercise: "e1" }]).join("\n")
+      flowErrors("zz-en", [{ concept: "fr:concept:test-rule" }, { exercise: "e1" }]).join("\n")
     ).toMatch(/needs? authored pedagogy/);
   });
 });
@@ -425,7 +425,7 @@ describe("validateConjugationClozes — every rule fires", () => {
     );
   });
 
-  test("conjugationCloze outside the French course fails", () => {
-    expect(clozeErrors("pt-en").join("\n")).toMatch(/needs? authored pedagogy/);
+  test("conjugationCloze in a language without authored pedagogy fails", () => {
+    expect(clozeErrors("zz-en").join("\n")).toMatch(/needs? authored pedagogy/);
   });
 });

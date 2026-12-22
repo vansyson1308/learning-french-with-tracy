@@ -69,8 +69,8 @@ describe("articleSelect validation rules", () => {
     expect(collect({ ...en, articles: ["a", "a"] })).toContain("duplicate articles");
   });
 
-  test("articleSelect outside the French course fails", () => {
-    // P3d(de), P3d(it): German and Italian have authored pedagogy (de-vi, it-vi); Portuguese has none yet.
-    expect(errorsFor("pt-en", drill()).join("\n")).toContain("needs authored pedagogy");
+  test("articleSelect in a language without authored pedagogy fails", () => {
+    // Every shipped language has authored pedagogy since pt-vi: a made-up one stands for a new language.
+    expect(errorsFor("zz-en", drill()).join("\n")).toContain("needs authored pedagogy");
   });
 });

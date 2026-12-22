@@ -20,7 +20,7 @@ describe("an own text in a course", () => {
   test("offered where there is a lexicon and a schedule", () => {
     expect(ownTextsOffered("es-vi")).toBe(true);
     expect(ownTextsOffered("fr-en")).toBe(true);
-    // Portuguese has no word list yet.
+    // A basic course has a word list and no schedule.
     expect(ownTextsOffered("pt-en")).toBe(false);
   });
 
