@@ -1,6 +1,6 @@
 # P3d(pt): pt-vi (Brazilian Portuguese for Vietnamese speakers) and an A1 practice
 
-Branch `phase-4/pt-merge`. Generators under `content/pt/_drafts/_generators/`; the working plan is `plan/authoring/pt-plan.md`, the variety rule `content/pt/VARIETY.md`.
+Branch `phase-4/pt-audio`. Generators under `content/pt/_drafts/_generators/`; the working plan is `plan/authoring/pt-plan.md`, the variety rule `content/pt/VARIETY.md`.
 
 ## Content
 - **Lexicon:** 1,049 lexemes with a Vietnamese gloss, gender, plural and an example. 11 are Portugal's words, shown and accepted, not taught.
