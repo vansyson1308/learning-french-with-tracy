@@ -17,7 +17,7 @@ import type { SessionStep } from "../session/types";
 import type { Word } from "../types";
 
 const NOW = Date.UTC(2026, 11, 22, 8);
-const COURSES = ["ja-vi", "ko-vi", "zh-vi", "de-vi", "es-vi", "fr-vi", "it-vi"];
+const COURSES = ["ja-vi", "ko-vi", "zh-vi", "de-vi", "es-vi", "fr-vi", "it-vi", "pt-vi"];
 const keep = <T,>(items: T[]) => [...items];
 const all = () => true;
 const card = (state: FsrsCardState["state"] = "review"): FsrsCardState => ({ due: NOW + 86_400_000, stability: 9, difficulty: 5, scheduled_days: 9, learning_steps: 0, reps: 3, lapses: 0, state, last_review: NOW - 86_400_000 });
@@ -39,7 +39,7 @@ const questionsOf = (courseId: string, holds: (id: string) => boolean = all) => 
 describe("the bridge of a course", () => {
   test("every Vietnamese course with reviewed links has one; English courses have none", () => {
     for (const id of COURSES) expect([id, bridgeFor(id) !== null]).toEqual([id, true]);
-    for (const id of ["fr-en", "ko-en", "en-vi"]) expect([id, bridgeFor(id)]).toEqual([id, null]);
+    for (const id of ["fr-en", "ko-en", "pt-en", "en-vi"]) expect([id, bridgeFor(id)]).toEqual([id, null]);
   });
 });
 

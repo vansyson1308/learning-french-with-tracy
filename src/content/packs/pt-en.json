@@ -107,7 +107,10 @@
                       "emoji": "🥛"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:homem"
+                  ]
                 },
                 {
                   "type": "select",
@@ -133,7 +136,10 @@
                       "emoji": "💧"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:mulher"
+                  ]
                 },
                 {
                   "type": "select",
@@ -159,7 +165,10 @@
                       "emoji": "🙋"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:menino"
+                  ]
                 },
                 {
                   "type": "select",
@@ -185,7 +194,10 @@
                       "emoji": "👧"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:homem"
+                  ]
                 },
                 {
                   "type": "select",
@@ -211,7 +223,10 @@
                       "emoji": "🥛"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:mulher"
+                  ]
                 },
                 {
                   "type": "select",
@@ -233,7 +248,10 @@
                       "text": "comer"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:homem"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -317,6 +335,13 @@
                       "target": "o leite",
                       "native": "the milk"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:homem",
+                    "pt:w:mulher",
+                    "pt:w:menino",
+                    "pt:w:eu-sou",
+                    "pt:w:leite"
                   ]
                 },
                 {
@@ -358,7 +383,10 @@
                       "emoji": "🍎"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:menina"
+                  ]
                 },
                 {
                   "type": "select",
@@ -384,7 +412,10 @@
                       "emoji": "🍽️"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:maca"
+                  ]
                 },
                 {
                   "type": "select",
@@ -410,7 +441,10 @@
                       "emoji": "🍎"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:pao"
+                  ]
                 },
                 {
                   "type": "select",
@@ -436,7 +470,10 @@
                       "emoji": "👦"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:menina"
+                  ]
                 },
                 {
                   "type": "select",
@@ -462,7 +499,10 @@
                       "emoji": "🥤"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:maca"
+                  ]
                 },
                 {
                   "type": "select",
@@ -484,7 +524,10 @@
                       "text": "beber"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:maca"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -568,6 +611,13 @@
                       "target": "o menino",
                       "native": "the boy"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:menina",
+                    "pt:w:maca",
+                    "pt:w:pao",
+                    "pt:w:agua",
+                    "pt:w:menino"
                   ]
                 },
                 {
@@ -609,7 +659,10 @@
                       "emoji": "💧"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:agua"
+                  ]
                 },
                 {
                   "type": "select",
@@ -635,7 +688,10 @@
                       "emoji": "👦"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:leite"
+                  ]
                 },
                 {
                   "type": "select",
@@ -661,7 +717,10 @@
                       "emoji": "💧"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:eu-sou"
+                  ]
                 },
                 {
                   "type": "select",
@@ -687,7 +746,10 @@
                       "emoji": "💧"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:agua"
+                  ]
                 },
                 {
                   "type": "select",
@@ -713,7 +775,10 @@
                       "emoji": "🍎"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:leite"
+                  ]
                 },
                 {
                   "type": "select",
@@ -735,7 +800,10 @@
                       "text": "eu sou"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:eu-sou"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -819,6 +887,13 @@
                       "target": "a mulher",
                       "native": "the woman"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:agua",
+                    "pt:w:leite",
+                    "pt:w:eu-sou",
+                    "pt:w:pao",
+                    "pt:w:mulher"
                   ]
                 },
                 {
@@ -860,7 +935,10 @@
                       "emoji": "👉"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:voce-e"
+                  ]
                 },
                 {
                   "type": "select",
@@ -886,7 +964,10 @@
                       "emoji": "🍞"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:comer"
+                  ]
                 },
                 {
                   "type": "select",
@@ -912,7 +993,10 @@
                       "emoji": "🍽️"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:beber"
+                  ]
                 },
                 {
                   "type": "select",
@@ -938,7 +1022,10 @@
                       "emoji": "👉"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:voce-e"
+                  ]
                 },
                 {
                   "type": "select",
@@ -964,7 +1051,10 @@
                       "emoji": "🥤"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:comer"
+                  ]
                 },
                 {
                   "type": "select",
@@ -986,7 +1076,10 @@
                       "text": "a água"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:voce-e"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -1070,6 +1163,13 @@
                       "target": "o leite",
                       "native": "the milk"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:voce-e",
+                    "pt:w:comer",
+                    "pt:w:beber",
+                    "pt:w:menina",
+                    "pt:w:leite"
                   ]
                 },
                 {
@@ -1181,7 +1281,10 @@
                       "emoji": "👋"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:ola"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1207,7 +1310,10 @@
                       "emoji": "👋"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:bom-dia"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1233,7 +1339,10 @@
                       "emoji": "👍"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:boa-tarde"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1255,7 +1364,10 @@
                       "text": "boa tarde"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:ola"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1281,7 +1393,10 @@
                       "emoji": "🌅"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:bom-dia"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1303,7 +1418,10 @@
                       "text": "tchau"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:ola"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -1389,6 +1507,13 @@
                       "target": "obrigado",
                       "native": "thank you"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:ola",
+                    "pt:w:bom-dia",
+                    "pt:w:boa-tarde",
+                    "pt:w:como-vai",
+                    "pt:w:obrigado"
                   ]
                 },
                 {
@@ -1430,7 +1555,10 @@
                       "emoji": "🌅"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:boa-noite"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1452,7 +1580,10 @@
                       "text": "you're welcome"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:tchau"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1478,7 +1609,10 @@
                       "emoji": "🙏"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:por-favor"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1500,7 +1634,10 @@
                       "text": "tchau"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:boa-noite"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1526,7 +1663,10 @@
                       "emoji": "☀️"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:tchau"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1548,7 +1688,10 @@
                       "text": "como vai"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:tchau"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -1634,6 +1777,13 @@
                       "target": "obrigado",
                       "native": "thank you"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:boa-noite",
+                    "pt:w:tchau",
+                    "pt:w:por-favor",
+                    "pt:w:ola",
+                    "pt:w:obrigado"
                   ]
                 },
                 {
@@ -1675,7 +1825,10 @@
                       "emoji": "😊"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:obrigado"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1697,7 +1850,10 @@
                       "text": "goodbye"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:de-nada"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1723,7 +1879,10 @@
                       "emoji": "👀"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:tudo-bem"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1749,7 +1908,10 @@
                       "emoji": "🙏"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:obrigado"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1775,7 +1937,10 @@
                       "emoji": "😊"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:de-nada"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1797,7 +1962,10 @@
                       "text": "tudo bem"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:tudo-bem"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -1881,6 +2049,13 @@
                       "target": "desculpe",
                       "native": "excuse me"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:obrigado",
+                    "pt:w:de-nada",
+                    "pt:w:tudo-bem",
+                    "pt:w:boa-tarde",
+                    "pt:w:desculpe"
                   ]
                 },
                 {
@@ -1922,7 +2097,10 @@
                       "emoji": "🙏"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:como-vai"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1948,7 +2126,10 @@
                       "emoji": "👋"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:ate-logo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -1974,7 +2155,10 @@
                       "emoji": "🤔"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:desculpe"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2000,7 +2184,10 @@
                       "emoji": "👋"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:como-vai"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2026,7 +2213,10 @@
                       "emoji": "💐"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:ate-logo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2048,7 +2238,10 @@
                       "text": "como vai"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:como-vai"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -2130,6 +2323,13 @@
                       "target": "por favor",
                       "native": "please"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:como-vai",
+                    "pt:w:ate-logo",
+                    "pt:w:desculpe",
+                    "pt:w:bom-dia",
+                    "pt:w:por-favor"
                   ]
                 },
                 {
@@ -2226,7 +2426,10 @@
                       "emoji": "🥩"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:cafe"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2252,7 +2455,10 @@
                       "emoji": "🍚"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:arroz"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2278,7 +2484,10 @@
                       "emoji": "🍞"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:ovo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2304,7 +2513,10 @@
                       "emoji": "🍞"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:cafe"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2330,7 +2542,10 @@
                       "emoji": "💧"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:arroz"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2352,7 +2567,10 @@
                       "text": "o arroz"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:cafe"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -2438,6 +2656,13 @@
                       "target": "o sumo",
                       "native": "the juice"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:cafe",
+                    "pt:w:arroz",
+                    "pt:w:ovo",
+                    "pt:w:peixe",
+                    "pt:w:sumo"
                   ]
                 },
                 {
@@ -2479,7 +2704,10 @@
                       "emoji": "🧀"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:queijo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2505,7 +2733,10 @@
                       "emoji": "🥛"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:fruta"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2531,7 +2762,10 @@
                       "emoji": "🥛"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:sumo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2557,7 +2791,10 @@
                       "emoji": "🧃"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:queijo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2583,7 +2820,10 @@
                       "emoji": "☕"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:fruta"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2605,7 +2845,10 @@
                       "text": "o arroz"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:fruta"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -2689,6 +2932,13 @@
                       "target": "o arroz",
                       "native": "the rice"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:queijo",
+                    "pt:w:fruta",
+                    "pt:w:sumo",
+                    "pt:w:peixe",
+                    "pt:w:arroz"
                   ]
                 },
                 {
@@ -2730,7 +2980,10 @@
                       "emoji": "🥛"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:pao"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2756,7 +3009,10 @@
                       "emoji": "🐟"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:agua"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2782,7 +3038,10 @@
                       "emoji": "🍰"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:leite"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2808,7 +3067,10 @@
                       "emoji": "🥩"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:pao"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2834,7 +3096,10 @@
                       "emoji": "💧"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:agua"
+                  ]
                 },
                 {
                   "type": "select",
@@ -2856,7 +3121,10 @@
                       "text": "o arroz"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:leite"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -2938,6 +3206,13 @@
                       "target": "a carne",
                       "native": "the meat"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:pao",
+                    "pt:w:agua",
+                    "pt:w:leite",
+                    "pt:w:fruta",
+                    "pt:w:carne"
                   ]
                 },
                 {
@@ -2979,7 +3254,10 @@
                       "emoji": "🧀"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:carne"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3005,7 +3283,10 @@
                       "emoji": "☕"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:peixe"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3031,7 +3312,10 @@
                       "emoji": "🍎"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:bolo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3057,7 +3341,10 @@
                       "emoji": "🥛"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:carne"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3083,7 +3370,10 @@
                       "emoji": "☕"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:peixe"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3105,7 +3395,10 @@
                       "text": "o sumo"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:carne"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -3191,6 +3484,13 @@
                       "target": "o café",
                       "native": "the coffee"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:carne",
+                    "pt:w:peixe",
+                    "pt:w:bolo",
+                    "pt:w:sumo",
+                    "pt:w:cafe"
                   ]
                 },
                 {
@@ -3297,7 +3597,10 @@
                       "emoji": "🐕"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:cachorro"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3323,7 +3626,10 @@
                       "emoji": "🐟"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:gato"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3349,7 +3655,10 @@
                       "emoji": "🦆"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:cavalo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3375,7 +3684,10 @@
                       "emoji": "🦆"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:cachorro"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3401,7 +3713,10 @@
                       "emoji": "🐰"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:gato"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3423,7 +3738,10 @@
                       "text": "o peixe"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:cachorro"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -3507,6 +3825,13 @@
                       "target": "o porco",
                       "native": "the pig"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:cachorro",
+                    "pt:w:gato",
+                    "pt:w:cavalo",
+                    "pt:w:pato",
+                    "pt:w:porco"
                   ]
                 },
                 {
@@ -3548,7 +3873,10 @@
                       "emoji": "🐈"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:passaro"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3574,7 +3902,10 @@
                       "emoji": "🐟"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:peixe"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3600,7 +3931,10 @@
                       "emoji": "🐖"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:vaca"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3626,7 +3960,10 @@
                       "emoji": "🐰"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:passaro"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3652,7 +3989,10 @@
                       "emoji": "🐓"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:peixe"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3674,7 +4014,10 @@
                       "text": "o cavalo"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:peixe"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -3758,6 +4101,13 @@
                       "target": "o gato",
                       "native": "the cat"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:passaro",
+                    "pt:w:peixe",
+                    "pt:w:vaca",
+                    "pt:w:galinha",
+                    "pt:w:gato"
                   ]
                 },
                 {
@@ -3799,7 +4149,10 @@
                       "emoji": "🐖"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:porco"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3825,7 +4178,10 @@
                       "emoji": "🐓"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:ovelha"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3851,7 +4207,10 @@
                       "emoji": "🐑"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:coelho"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3877,7 +4236,10 @@
                       "emoji": "🐖"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:porco"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3903,7 +4265,10 @@
                       "emoji": "🐖"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:ovelha"
+                  ]
                 },
                 {
                   "type": "select",
@@ -3925,7 +4290,10 @@
                       "text": "o coelho"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:coelho"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -4013,6 +4381,13 @@
                       "target": "o cavalo",
                       "native": "the horse"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:porco",
+                    "pt:w:ovelha",
+                    "pt:w:coelho",
+                    "pt:w:passaro",
+                    "pt:w:cavalo"
                   ]
                 },
                 {
@@ -4054,7 +4429,10 @@
                       "emoji": "🐄"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:pato"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4080,7 +4458,10 @@
                       "emoji": "🐓"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:galo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4106,7 +4487,10 @@
                       "emoji": "🐓"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:galinha"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4132,7 +4516,10 @@
                       "emoji": "🐈"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:pato"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4158,7 +4545,10 @@
                       "emoji": "🐔"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:galo"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4180,7 +4570,10 @@
                       "text": "o pássaro"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:pato"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -4264,6 +4657,13 @@
                       "target": "o porco",
                       "native": "the pig"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:pato",
+                    "pt:w:galo",
+                    "pt:w:galinha",
+                    "pt:w:vaca",
+                    "pt:w:porco"
                   ]
                 },
                 {
@@ -4375,7 +4775,10 @@
                       "emoji": "🚉"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:aeroporto"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4401,7 +4804,10 @@
                       "emoji": "🏨"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:hotel"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4427,7 +4833,10 @@
                       "emoji": "🚌"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:trem"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4453,7 +4862,10 @@
                       "emoji": "✈️"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:aeroporto"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4479,7 +4891,10 @@
                       "emoji": "🏛️"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:hotel"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4501,7 +4916,10 @@
                       "text": "a rua"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:aeroporto"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -4587,6 +5005,13 @@
                       "target": "o mapa",
                       "native": "the map"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:aeroporto",
+                    "pt:w:hotel",
+                    "pt:w:trem",
+                    "pt:w:rua",
+                    "pt:w:mapa"
                   ]
                 },
                 {
@@ -4628,7 +5053,10 @@
                       "emoji": "🚌"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:onibus"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4654,7 +5082,10 @@
                       "emoji": "🚌"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:taxi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4680,7 +5111,10 @@
                       "emoji": "🏨"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:estacao"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4706,7 +5140,10 @@
                       "emoji": "🏛️"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:onibus"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4732,7 +5169,10 @@
                       "emoji": "🧳"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:taxi"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4754,7 +5194,10 @@
                       "text": "o táxi"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:taxi"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -4842,6 +5285,13 @@
                       "target": "a passagem",
                       "native": "the ticket"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:onibus",
+                    "pt:w:taxi",
+                    "pt:w:estacao",
+                    "pt:w:rua",
+                    "pt:w:passagem"
                   ]
                 },
                 {
@@ -4883,7 +5333,10 @@
                       "emoji": "📖"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:museu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4909,7 +5362,10 @@
                       "emoji": "🛣️"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:rua"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4935,7 +5391,10 @@
                       "emoji": "📖"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:mapa"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4961,7 +5420,10 @@
                       "emoji": "🚌"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:museu"
+                  ]
                 },
                 {
                   "type": "select",
@@ -4987,7 +5449,10 @@
                       "emoji": "🏛️"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:rua"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5009,7 +5474,10 @@
                       "text": "o trem"
                     }
                   ],
-                  "correct": 2
+                  "correct": 2,
+                  "gradeTargets": [
+                    "pt:w:mapa"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -5103,6 +5571,13 @@
                       "target": "o táxi",
                       "native": "the taxi"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:museu",
+                    "pt:w:rua",
+                    "pt:w:mapa",
+                    "pt:w:passagem",
+                    "pt:w:taxi"
                   ]
                 },
                 {
@@ -5144,7 +5619,10 @@
                       "emoji": "🎫"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:passagem"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5170,7 +5648,10 @@
                       "emoji": "🏨"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:mala"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5196,7 +5677,10 @@
                       "emoji": "🎫"
                     }
                   ],
-                  "correct": 1
+                  "correct": 1,
+                  "gradeTargets": [
+                    "pt:w:guia"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5222,7 +5706,10 @@
                       "emoji": "🏨"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:passagem"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5248,7 +5735,10 @@
                       "emoji": "🧳"
                     }
                   ],
-                  "correct": 3
+                  "correct": 3,
+                  "gradeTargets": [
+                    "pt:w:mala"
+                  ]
                 },
                 {
                   "type": "select",
@@ -5270,7 +5760,10 @@
                       "text": "a estação"
                     }
                   ],
-                  "correct": 0
+                  "correct": 0,
+                  "gradeTargets": [
+                    "pt:w:passagem"
+                  ]
                 },
                 {
                   "type": "wordBank",
@@ -5360,6 +5853,13 @@
                       "target": "a rua",
                       "native": "the street"
                     }
+                  ],
+                  "gradeTargets": [
+                    "pt:w:passagem",
+                    "pt:w:mala",
+                    "pt:w:guia",
+                    "pt:w:taxi",
+                    "pt:w:rua"
                   ]
                 },
                 {

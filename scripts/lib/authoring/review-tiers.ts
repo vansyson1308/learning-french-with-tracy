@@ -77,6 +77,15 @@ const TIER_LANGUAGES: Record<string, TierLanguage> = {
     otherEn: "Austrian and Swiss forms",
   },
   fr: { self: "français", vi: "tiếng Pháp", en: "French" },
+  pt: {
+    self: "português",
+    vi: "tiếng Bồ Đào Nha",
+    en: "Portuguese",
+    standardVi: "tiếng Bồ Đào Nha của Brazil (português do Brasil)",
+    standardEn: "Brazilian Portuguese (português do Brasil)",
+    otherVi: "Từ dùng ở Bồ Đào Nha",
+    otherEn: "European Portuguese forms",
+  },
 };
 
 function tierLanguage(pack: PackSource): TierLanguage {

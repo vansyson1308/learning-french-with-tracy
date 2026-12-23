@@ -256,8 +256,10 @@ export function validateLexiconData(input: {
     // Example-sentence evidence (gendered determiners before the lookup
     // form, anywhere in the authored examples corpus) must agree too.
     if (lex.partOfSpeech === "noun" && lex.gender !== undefined && lex.gender !== "both" && lex.gender !== "unknown") {
+      // Two nouns of one form (pt o caixa "checkout", a caixa "box"): an article of the other one is no contradiction.
+      const twins = lexicon.lexemes.filter((l) => l.id !== lex.id && l.partOfSpeech === "noun" && l.lookupForm === lex.lookupForm).map((l) => l.gender);
       for (const evidence of plugin.genderEvidenceInText(exampleCorpus, lex.lookupForm)) {
-        if (evidence !== lex.gender) {
+        if (evidence !== lex.gender && !twins.includes(evidence)) {
           err(`${where}: example text shows a ${evidence} article before "${lex.lookupForm}" but authored gender is ${lex.gender}`);
         }
       }

@@ -6,8 +6,8 @@ policy in `STORE_METADATA_FINAL.md` (no "certified", no "100 % offline", no
 "native speaker recordings", no user counts, no competitor names) and the
 course facts at `main` 733552b: six main courses with an A1 claim gate that
 says *claimable* (`content/reports/<lang>/cefr-claim-gate.json`), all
-explained in Vietnamese; French also explained in English. zh-vi and ko-vi
-came later (P4d, P4e) and are **not** in this text; the v1.0 listing adds them (P6a). The small legacy packs still visible in
+explained in Vietnamese; French also explained in English. zh-vi, ko-vi
+and pt-vi came later (P4d, P4e, P3d(pt)) and are **not** in this text; the v1.0 listing adds them (P6a). The small legacy packs still visible in
 the app (Korean, Portuguese, Chinese — 5 units, explained in English) are not
 advertised and are not used in screenshots.
 

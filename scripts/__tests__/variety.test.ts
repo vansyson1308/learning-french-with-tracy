@@ -39,3 +39,22 @@ describe("Spanish variety (P3e)", () => {
     expect(regionalFormHits(ok, forms, "x")).toEqual([]);
   });
 });
+
+describe("Portuguese regional forms (P3d-pt)", () => {
+  const portugal = [
+    { word: "paragem", region: "portugal", equivalent: "o ponto de ônibus" },
+    { word: "telemóvel", region: "portugal", equivalent: "o celular" },
+    { word: "pequeno-almoço", region: "portugal", equivalent: "o café da manhã" },
+    { word: "casa de banho", region: "portugal", equivalent: "o banheiro" },
+    { word: "sumo", region: "portugal", equivalent: "o suco" },
+  ];
+  const hit = (sentence: string) => regionalFormHits({ sentence }, portugal, "x").length;
+
+  test("Portuguese plurals and compounds are found", () => {
+    for (const text of ["A paragem é aqui.", "Há duas paragens.", "Os telemóveis são caros.", "Dois pequenos-almoços, por favor.", "Onde ficam as casas de banho?", "Um sumo."]) expect([text, hit(text)]).toEqual([text, 1]);
+  });
+
+  test("a word that only starts or ends like a regional form is not one", () => {
+    for (const text of ["O consumo é alto.", "Um sumô.", "A casa de Ana.", "Uma paragemã."]) expect([text, hit(text)]).toEqual([text, 0]);
+  });
+});

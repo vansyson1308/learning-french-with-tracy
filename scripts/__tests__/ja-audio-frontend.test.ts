@@ -361,7 +361,7 @@ describe("re-render gate: the front-end version is part of every ja Kokoro key",
       expect(phonemeFrontendSpec(lang)).toBeNull();
       expect(frontendRecipeForEngine(lang, "kokoro")).toBeNull();
       expect(packClipRecipe({ language: lang, engine: "kokoro", text: "x y z w", pipelineVersion: 3, synthesis: null })).toBeNull();
-      expect(receptionClipRecipe(lang, `${lang}.clip.none`, ["kokoro-ef_dora"], null)).toBeNull();
+      expect(receptionClipRecipe(lang, `${lang}.clip.none`, ["kokoro-ef_dora"], null, "mp3")).toBeNull();
       expect(storyClipRecipe(lang, ["kokoro-ef_dora"], "mp3", engines.encoding)).toBeNull();
     }
   });

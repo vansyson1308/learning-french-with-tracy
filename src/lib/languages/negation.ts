@@ -143,10 +143,12 @@ function clausesOf(raw: string, tokens: readonly string[], normalize: Normalizer
   const byPunctuation =
     flat.length === tokens.length && flat.every((t, i) => t === tokens[i]) ? pieces.flatMap((ts, c) => ts.map(() => c)) : tokens.map(() => 0);
   const breaks = new Set((negation.clauseBreaks ?? []).flatMap((b) => split(normalize(b))));
+  const starts = new Set((negation.clauseStarts?.words ?? []).flatMap((w) => split(normalize(w))));
+  const notAfter = new Set((negation.clauseStarts?.notAfter ?? []).flatMap((w) => split(normalize(w))));
   const out: number[] = [];
   let id = 0;
   tokens.forEach((token, i) => {
-    if (i > 0 && (byPunctuation[i] !== byPunctuation[i - 1] || breaks.has(token))) id += 1;
+    if (i > 0 && (byPunctuation[i] !== byPunctuation[i - 1] || breaks.has(token) || (starts.has(token) && !notAfter.has(tokens[i - 1]!)))) id += 1;
     out.push(id);
   });
   return out;
@@ -170,7 +172,9 @@ export function negationAwareMatcher(
   /** The same normalizer for the plugin's own phrases, where the caller keeps their results (authoredNormalizer). */
   normalizeAuthored: Normalizer = normalize,
   /** Whether an occurrence counts at all (the writing rubric's refused runs); absent = every one. */
-  counts: (span: Span) => boolean = () => true
+  counts: (span: Span) => boolean = () => true,
+  /** Negated forms the item itself lists ("pas rouge", 不忙), where one is said, its negator denies only its own words. */
+  listed: readonly string[] = []
 ): RunMatcher {
   const negation = rules.negation;
   const spansOf = (needle: readonly string[]) => slotRunSpans(tokens, needle, runs).filter(counts);
@@ -178,7 +182,8 @@ export function negationAwareMatcher(
   if (negation === undefined) return plain;
   const clauses = raw === null ? tokens.map(() => 0) : clausesOf(raw, tokens, normalize, negation);
   const seq = unitsOf(tokens, clauses, negation.unit);
-  const found = negatorsIn(seq, negation, normalizeAuthored);
+  const own = listed.flatMap((form) => occurrences(seq, phraseUnits(form, normalizeAuthored, negation.unit)));
+  const found = negatorsIn(seq, negation, normalizeAuthored).filter((n) => !own.some(([start, end]) => start <= n.start && n.end <= end));
   return (needle) => {
     const spans = spansOf(needle);
     if (spans.length === 0) return false;

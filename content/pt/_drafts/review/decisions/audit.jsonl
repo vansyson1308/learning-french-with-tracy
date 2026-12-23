@@ -1,0 +1,27 @@
+{"id": "pt-vi:uu-l0-e8", "finding": 1, "decision": "fixed", "how": "the place after à direita or à esquerda may stand first, with fica or está (rule in pt_text._more)"}
+{"id": "pt.speak.l_age", "finding": 2, "decision": "fixed", "how": "tô, tá, pra, pro, num and cê are written out by the Portuguese rules for typed text, speech and writing (SHORT_FORMS in src/lib/languages/pt.ts); vinte cinco added"}
+{"id": "pt.speak.l_rep_live", "finding": 3, "decision": "fixed", "how": "a name written with a capital inside a sentence is no course word (Index.ids); the same look at every ambiguous form also corrected como, andar, limpo, leve, saia, compras, conta"}
+{"id": "pt-vi:u3-l3-e6", "finding": 4, "decision": "fixed", "how": "rule: chó and mèo do not give the sex, so cachorra and gata count"}
+{"id": "pt-vi:uf-l2-e8", "finding": 5, "decision": "fixed", "how": "rule: agora / bây giờ is also neste momento, no momento, first or last"}
+{"id": "pt.write.o_name", "finding": 6, "decision": "fixed", "how": "Lan é meu nome, Lan é o meu nome"}
+{"id": "pt-vi:up-l3-e9", "finding": 7, "decision": "fixed", "how": "rule: a thing one carries (bolsa, chave, mochila, celular …) may take meu or minha when the Vietnamese names no owner; also dentro da minha bolsa"}
+{"id": "pt-vi:us-l0-e4", "finding": 8, "decision": "fixed", "how": "anh (em) trai của người nói"}
+{"id": "pt-vi:uu-l0-e7", "finding": 9, "decision": "fixed", "how": "Có người hỏi đường, here and in uk-l2"}
+{"id": "pt:w:banana", "finding": 10, "decision": "fixed", "how": "Tôi muốn một tá chuối."}
+{"id": "pt:w:inverno", "finding": 11, "decision": "fixed", "how": "O inverno no sul do Brasil é frio. = Mùa đông ở miền nam Brazil lạnh."}
+{"id": "pt:w:outono", "finding": 12, "decision": "fixed", "how": "No Brasil o outono começa em março. = Ở Brazil, …; the guidebook of unit j has a line on the seasons"}
+{"id": "pt:w:sentir", "finding": 13, "decision": "fixed", "how": "Eu me sinto bem hoje. = Hôm nay tôi thấy khỏe."}
+{"id": "pt:w:braco", "finding": 14, "decision": "fixed", "how": "Meu braço direito dói. = Tay phải của tôi bị đau."}
+{"id": "pt-vi:unit-p.gb#4", "finding": 15, "decision": "fixed", "how": "trước động từ (và trước me, se nếu có), in the guidebook and in the card"}
+{"id": "pt-vi:ur-l2-e3", "finding": 16, "decision": "fixed", "how": "está estragado, avariado, queimado, a ducha, tá through the short forms, valeu in the shared closing"}
+{"id": "pt-vi:u1-l1-e9", "finding": 17, "decision": "fixed", "how": "every request for a drink also with quero / queria / gostaria de + beber or tomar (_requests), copo com água; sorvete with tomar"}
+{"id": "pt.scenario.farmacia_remedio/l2", "finding": 18, "decision": "fixed", "how": "posso brings poderia, poderíamos, consigo, gostaria de, queria into every concept group (NEIGHBOURS in pt_layers.py); quero pagar here"}
+{"id": "pt.scenario.farmacia_remedio/l2", "finding": 19, "decision": "fixed", "how": "the progressive rule skips como after tem or há and before an infinitive; every accepted string of the course was searched for such sentences"}
+{"id": "pt.write.cap_note_cafe", "finding": 20, "decision": "fixed", "how": "slot() is repeatable unless a slot says otherwise: its wordings are one fact; o barzinho added"}
+{"id": "pt-vi:um-l3-e10", "finding": 21, "decision": "fixed", "how": "a statement left without its end by a moved phrase is dropped (dangling); ocorre added"}
+{"id": "pt-vi:uq-l3-e8", "finding": 22, "decision": "fixed", "how": "10:00, 10h00, 10 h and 10h are one time in a typed answer (normalizeLenientPortuguese, figuresToWords), with or without horas in the key"}
+{"id": "pt-vi:uo-l2-e9", "finding": 23, "decision": "fixed", "how": "rule: em + month is also no mês de + month"}
+{"id": "pt.scenario.trabalho_doente/l1", "finding": 24, "decision": "fixed", "how": "gripe and um resfriado beside doente"}
+{"id": "pt.write.cp5_tuan", "finding": 25, "decision": "fixed", "how": "trabalho de engenheiro, engenheiro do vietnã"}
+{"id": "pt-vi:u2-l2-e6", "finding": 26, "decision": "fixed", "how": "tomar in the request frames; sabor manga"}
+{"id": "pt.scenario.cap_telefone/l1", "finding": 27, "decision": "fixed", "how": "livre brings disponível; com certeza added"}

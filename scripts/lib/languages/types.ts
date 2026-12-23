@@ -81,6 +81,11 @@ export type ArticleRules = {
    * surface never loses a leading word to the splitter ("a few" stays whole).
    */
   genderless?: true;
+  /**
+   * P3d-pt: surfaces that open with an article's letters but not with an article (pt "a gente", the preposition of
+   * "a pé", "o que"): the splitter keeps them whole.
+   */
+  wholeSurfaces?: readonly string[];
 };
 
 /** A paradigm-evidence row: a form with its analysis atoms (e.g. "ind:pre:1"). */
@@ -173,6 +178,8 @@ export type BuildLanguagePlugin = BuildLanguage & {
    * Stem changes (umlaut plurals) are never guessed — tokenMap.
    */
   storyEndings?: readonly (readonly [RegExp, string])[];
+  /** Stories: the words of a multi-word lexeme may be joined by hyphens (Portuguese "segunda-feira", "guarda-chuva"); default false. */
+  storyHyphens?: boolean;
   /** Nouns are written with a capital letter (German): the letter chooses between a noun and another word of the same form. */
   capitalNouns?: boolean;
   /**

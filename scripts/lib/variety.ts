@@ -29,9 +29,18 @@ export function regionalForms(lexicon: RichLexicon): RegionalForm[] {
     .map((l) => ({ word: l.lookupForm.toLowerCase(), region: l.variety!.region, equivalent: bySurface.get(l.variety!.equivalent) ?? l.variety!.equivalent }));
 }
 
+/** One word of a regional form and its plurals: -s / -es, and Portuguese -m → -ns (paragens), -el → -éis (telemóveis). */
+function wordPattern(word: string): string {
+  const plain = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (word.endsWith("m")) return `${plain(word.slice(0, -1))}(?:m|ns)`;
+  if (word.endsWith("el")) return `${plain(word.slice(0, -2))}(?:el|[eé]is)`;
+  return `${plain(word)}(?:s|es)?`;
+}
+
 function matcher(forms: RegionalForm[]): (text: string) => RegionalForm | undefined {
-  const L = "a-záéíóúñüA-ZÁÉÍÓÚÑÜ";
-  const rx = forms.map((f) => ({ f, re: new RegExp(`(?<![${L}])${f.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es)?(?![${L}])`, "i") }));
+  // Each part of a compound may carry the plural (casas de banho, pequenos-almoços); a function word cannot (de).
+  const pattern = (form: string) => form.split(/([ -])/).map((w) => (/^[ -]$/.test(w) || w.length <= 2 ? w : wordPattern(w))).join("");
+  const rx = forms.map((f) => ({ f, re: new RegExp(`(?<!\\p{L})${pattern(f.word)}(?!\\p{L})`, "iu") }));
   return (text) => rx.find(({ re }) => re.test(text))?.f;
 }
 

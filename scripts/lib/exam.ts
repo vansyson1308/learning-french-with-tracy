@@ -342,6 +342,7 @@ export function compileExamTracksArtifact(tracks: ExamTrack[], lang: string, nat
     ...(track.formatFidelity !== undefined ? { formatFidelity: track.formatFidelity } : {}),
     ...(track.glossaryAfterAnswer !== undefined ? { glossaryAfterAnswer: track.glossaryAfterAnswer } : {}),
     title: text(track.title, `${track.id}.title`),
+    ...(track.cardNote !== undefined ? { cardNote: text(track.cardNote, `${track.id}.cardNote`) } : {}),
     description: text(track.description, `${track.id}.description`),
     formatSource: {
       publisher: track.formatSource.publisher,

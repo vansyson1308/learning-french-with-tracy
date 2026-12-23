@@ -95,6 +95,8 @@ export type CompiledExamTrack = {
   /** P5k: glossaries appear only once the item is answered. */
   glossaryAfterAnswer?: true;
   title: string;
+  /** Shown on the Practice card in place of the usual line. */
+  cardNote?: string;
   description: string;
   formatSource: { publisher: string; references: { url: string; title: string; retrieved?: string }[]; checkedAgainstOfficialGuide: boolean; checkedBy?: string; checkedAt?: string; note: string };
   sections: CompiledExamSection[];

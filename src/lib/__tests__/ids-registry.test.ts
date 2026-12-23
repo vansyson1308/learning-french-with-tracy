@@ -66,8 +66,8 @@ describe("generated id registry", () => {
   });
 
   test("courses without a registry keep raw surfaces (legacy behaviour)", () => {
-    // ja-en, zh-en and ko-en have one since ja-vi, zh-vi and ko-vi shipped theirs (migrations-v8-*.test.ts, migrations-v10-ko.test.ts).
-    for (const courseId of ["pt-en", "zz-zz"]) {
+    // Every shipped language has one since pt-vi (migrations-v16-pt.test.ts); a new language starts without.
+    for (const courseId of ["yy-en", "zz-zz"]) {
       expect(hasIdRegistry(courseId)).toBe(false);
       expect(idPrefix(courseId)).toBe("");
       expect(itemIdFor(courseId, "el agua")).toBe("el agua");

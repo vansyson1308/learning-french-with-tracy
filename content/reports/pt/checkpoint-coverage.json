@@ -1,0 +1,129 @@
+{
+  "generator": "scripts/lib/assessment-reports.ts",
+  "checkpoints": [
+    {
+      "id": "pt.checkpoint.section-1",
+      "checkpointVersion": 1,
+      "sectionId": "pt-vi:section-1",
+      "itemCount": 12,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "pt.obj.greetings.basic": 3,
+        "pt.obj.reading.familiar_words": 3,
+        "pt.obj.vocab.everyday_basics": 3,
+        "pt.obj.vocab.places_travel": 3
+      }
+    },
+    {
+      "id": "pt.checkpoint.section-2",
+      "checkpointVersion": 1,
+      "sectionId": "pt-vi:section-2",
+      "itemCount": 30,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "pt.obj.articles.contractions": 2,
+        "pt.obj.articles.gender": 3,
+        "pt.obj.articles.plurals": 2,
+        "pt.obj.numbers.0_100": 3,
+        "pt.obj.pronunciation.nasal_sounds": 2,
+        "pt.obj.spelling.accents_cedilla": 2,
+        "pt.obj.strategy.cognates_false_friends": 2,
+        "pt.obj.syntax.negation_questions": 2,
+        "pt.obj.verbs.modals_gostar": 2,
+        "pt.obj.verbs.preterite_recognition": 2,
+        "pt.obj.verbs.regular_present": 3,
+        "pt.obj.verbs.ser_estar_ter_present": 3,
+        "pt.obj.vocab.time_calendar": 2,
+        "pt.obj.writing.familiar_words": 9
+      }
+    },
+    {
+      "id": "pt.checkpoint.section-3",
+      "checkpointVersion": 1,
+      "sectionId": "pt-vi:section-3",
+      "itemCount": 22,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "pt.obj.listening.announcements": 4,
+        "pt.obj.listening.familiar_words": 3,
+        "pt.obj.listening.short_dialogues": 3,
+        "pt.obj.listening.short_info": 3,
+        "pt.obj.reading.notices_info": 3,
+        "pt.obj.reading.short_messages": 3,
+        "pt.obj.reading.short_texts": 3
+      }
+    },
+    {
+      "id": "pt.checkpoint.section-4",
+      "checkpointVersion": 1,
+      "sectionId": "pt-vi:section-4",
+      "itemCount": 12,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "pt.obj.speaking.describe": 3,
+        "pt.obj.speaking.formulaic": 3,
+        "pt.obj.speaking.give_info": 3,
+        "pt.obj.speaking.self_intro": 3
+      }
+    },
+    {
+      "id": "pt.checkpoint.section-5",
+      "checkpointVersion": 1,
+      "sectionId": "pt-vi:section-5",
+      "itemCount": 11,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "pt.obj.writing.form_filling": 2,
+        "pt.obj.writing.personal_info": 3,
+        "pt.obj.writing.phrases_sentences": 3,
+        "pt.obj.writing.short_message": 3
+      }
+    },
+    {
+      "id": "pt.checkpoint.section-6",
+      "checkpointVersion": 1,
+      "sectionId": "pt-vi:section-6",
+      "itemCount": 6,
+      "criteria": {
+        "minItemsPerObjective": 3,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "pt.obj.interaction.everyday_conversation": 3,
+        "pt.obj.interaction.practical_needs": 3
+      }
+    },
+    {
+      "id": "pt.checkpoint.a1-capstone",
+      "checkpointVersion": 1,
+      "sectionId": "pt-vi:section-6",
+      "itemCount": 20,
+      "criteria": {
+        "minItemsPerObjective": 2,
+        "demonstratedShare": 0.66
+      },
+      "objectives": {
+        "pt.obj.interaction.everyday_conversation": 4,
+        "pt.obj.listening.short_info": 4,
+        "pt.obj.reading.short_messages": 4,
+        "pt.obj.speaking.give_info": 4,
+        "pt.obj.writing.short_message": 4
+      }
+    }
+  ]
+}

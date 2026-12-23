@@ -73,9 +73,9 @@ export type ExerciseStep = {
   glossaryAfterAnswer?: true;
   /** Exam message parts (QC 2026-10-29 §1.5): score the first answer in points with this rubric spec. */
   writingPoints?: WritingPointsSpec;
+  rule?: RuleStep;
   /** P5k: an exam conversation scored by the share of its turns answered at the first try. */
   pointsPerTurn?: true;
-  rule?: RuleStep;
 };
 
 export type TeachStep = {

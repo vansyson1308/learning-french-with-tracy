@@ -1,0 +1,798 @@
+{
+  "version": 1,
+  "language": "pt",
+  "tables": [
+    {
+      "lemma": "ser",
+      "gloss": {
+        "vi": "là (bản chất, lâu dài)",
+        "en": "to be (permanent)"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "ser",
+        "pre:1s": "sou",
+        "pre:2s": "és",
+        "pre:3s": "é",
+        "pre:1p": "somos",
+        "pre:3p": "são",
+        "pas:1s": "fui",
+        "pas:3s": "foi",
+        "ger": "sendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "estar",
+      "gloss": {
+        "vi": "đang, ở (tạm thời)",
+        "en": "to be (temporary, location)"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "estar",
+        "pre:1s": "estou",
+        "pre:2s": "estás",
+        "pre:3s": "está",
+        "pre:1p": "estamos",
+        "pre:3p": "estão",
+        "pas:1s": "estive",
+        "pas:3s": "esteve",
+        "ger": "estando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "ter",
+      "gloss": {
+        "vi": "có",
+        "en": "to have"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "ter",
+        "pre:1s": "tenho",
+        "pre:2s": "tens",
+        "pre:3s": "tem",
+        "pre:1p": "temos",
+        "pre:3p": "têm",
+        "pas:1s": "tive",
+        "pas:3s": "teve",
+        "ger": "tendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "ir",
+      "gloss": {
+        "vi": "đi",
+        "en": "to go"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "ir",
+        "pre:1s": "vou",
+        "pre:2s": "vais",
+        "pre:3s": "vai",
+        "pre:1p": "vamos",
+        "pre:3p": "vão",
+        "pas:1s": "fui",
+        "pas:3s": "foi",
+        "ger": "indo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "fazer",
+      "gloss": {
+        "vi": "làm",
+        "en": "to do, to make"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "fazer",
+        "pre:1s": "faço",
+        "pre:2s": "fazes",
+        "pre:3s": "faz",
+        "pre:1p": "fazemos",
+        "pre:3p": "fazem",
+        "pas:1s": "fiz",
+        "pas:3s": "fez",
+        "ger": "fazendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "poder",
+      "gloss": {
+        "vi": "có thể, được phép",
+        "en": "can, may"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "poder",
+        "pre:1s": "posso",
+        "pre:2s": "podes",
+        "pre:3s": "pode",
+        "pre:1p": "podemos",
+        "pre:3p": "podem",
+        "pas:1s": "pude",
+        "pas:3s": "pôde",
+        "ger": "podendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "querer",
+      "gloss": {
+        "vi": "muốn",
+        "en": "to want"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "querer",
+        "pre:1s": "quero",
+        "pre:2s": "queres",
+        "pre:3s": "quer",
+        "pre:1p": "queremos",
+        "pre:3p": "querem",
+        "pas:1s": "quis",
+        "pas:3s": "quis",
+        "ger": "querendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "vir",
+      "gloss": {
+        "vi": "đến, tới đây",
+        "en": "to come"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "vir",
+        "pre:1s": "venho",
+        "pre:2s": "vens",
+        "pre:3s": "vem",
+        "pre:1p": "vimos",
+        "pre:3p": "vêm",
+        "pas:1s": "vim",
+        "pas:3s": "veio",
+        "ger": "vindo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "dizer",
+      "gloss": {
+        "vi": "nói (điều gì)",
+        "en": "to say"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "dizer",
+        "pre:1s": "digo",
+        "pre:2s": "dizes",
+        "pre:3s": "diz",
+        "pre:1p": "dizemos",
+        "pre:3p": "dizem",
+        "pas:1s": "disse",
+        "pas:3s": "disse",
+        "ger": "dizendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "dar",
+      "gloss": {
+        "vi": "cho, đưa",
+        "en": "to give"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "dar",
+        "pre:1s": "dou",
+        "pre:2s": "dás",
+        "pre:3s": "dá",
+        "pre:1p": "damos",
+        "pre:3p": "dão",
+        "pas:1s": "dei",
+        "pas:3s": "deu",
+        "ger": "dando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "ver",
+      "gloss": {
+        "vi": "xem, nhìn thấy",
+        "en": "to see, to watch"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "ver",
+        "pre:1s": "vejo",
+        "pre:2s": "vês",
+        "pre:3s": "vê",
+        "pre:1p": "vemos",
+        "pre:3p": "veem",
+        "pas:1s": "vi",
+        "pas:3s": "viu",
+        "ger": "vendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "saber",
+      "gloss": {
+        "vi": "biết (điều gì, cách làm)",
+        "en": "to know (a fact, how to)"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "saber",
+        "pre:1s": "sei",
+        "pre:2s": "sabes",
+        "pre:3s": "sabe",
+        "pre:1p": "sabemos",
+        "pre:3p": "sabem",
+        "pas:1s": "soube",
+        "pas:3s": "soube",
+        "ger": "sabendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "dormir",
+      "gloss": {
+        "vi": "ngủ",
+        "en": "to sleep"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "dormir",
+        "pre:1s": "durmo",
+        "pre:2s": "dormes",
+        "pre:3s": "dorme",
+        "pre:1p": "dormimos",
+        "pre:3p": "dormem",
+        "pas:1s": "dormi",
+        "pas:3s": "dormiu",
+        "ger": "dormindo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "preferir",
+      "gloss": {
+        "vi": "thích hơn",
+        "en": "to prefer"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "preferir",
+        "pre:1s": "prefiro",
+        "pre:2s": "preferes",
+        "pre:3s": "prefere",
+        "pre:1p": "preferimos",
+        "pre:3p": "preferem",
+        "pas:1s": "preferi",
+        "pas:3s": "preferiu",
+        "ger": "preferindo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "sair",
+      "gloss": {
+        "vi": "ra ngoài, rời đi",
+        "en": "to go out, to leave"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "sair",
+        "pre:1s": "saio",
+        "pre:2s": "sais",
+        "pre:3s": "sai",
+        "pre:1p": "saímos",
+        "pre:3p": "saem",
+        "pas:1s": "saí",
+        "pas:3s": "saiu",
+        "ger": "saindo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "pôr",
+      "gloss": {
+        "vi": "đặt, để",
+        "en": "to put"
+      },
+      "group": "irregular",
+      "cells": {
+        "inf": "pôr",
+        "pre:1s": "ponho",
+        "pre:2s": "pões",
+        "pre:3s": "põe",
+        "pre:1p": "pomos",
+        "pre:3p": "põem",
+        "pas:1s": "pus",
+        "pas:3s": "pôs",
+        "ger": "pondo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "falar",
+      "gloss": {
+        "vi": "nói",
+        "en": "to speak"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "falar",
+        "pre:1s": "falo",
+        "pre:2s": "falas",
+        "pre:3s": "fala",
+        "pre:1p": "falamos",
+        "pre:3p": "falam",
+        "pas:1s": "falei",
+        "pas:3s": "falou",
+        "ger": "falando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "morar",
+      "gloss": {
+        "vi": "sống ở",
+        "en": "to live (somewhere)"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "morar",
+        "pre:1s": "moro",
+        "pre:2s": "moras",
+        "pre:3s": "mora",
+        "pre:1p": "moramos",
+        "pre:3p": "moram",
+        "pas:1s": "morei",
+        "pas:3s": "morou",
+        "ger": "morando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "trabalhar",
+      "gloss": {
+        "vi": "làm việc",
+        "en": "to work"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "trabalhar",
+        "pre:1s": "trabalho",
+        "pre:2s": "trabalhas",
+        "pre:3s": "trabalha",
+        "pre:1p": "trabalhamos",
+        "pre:3p": "trabalham",
+        "pas:1s": "trabalhei",
+        "pas:3s": "trabalhou",
+        "ger": "trabalhando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "estudar",
+      "gloss": {
+        "vi": "học (tự học, học ngành)",
+        "en": "to study"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "estudar",
+        "pre:1s": "estudo",
+        "pre:2s": "estudas",
+        "pre:3s": "estuda",
+        "pre:1p": "estudamos",
+        "pre:3p": "estudam",
+        "pas:1s": "estudei",
+        "pas:3s": "estudou",
+        "ger": "estudando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "gostar",
+      "gloss": {
+        "vi": "thích",
+        "en": "to like"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "gostar",
+        "pre:1s": "gosto",
+        "pre:2s": "gostas",
+        "pre:3s": "gosta",
+        "pre:1p": "gostamos",
+        "pre:3p": "gostam",
+        "pas:1s": "gostei",
+        "pas:3s": "gostou",
+        "ger": "gostando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "comprar",
+      "gloss": {
+        "vi": "mua",
+        "en": "to buy"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "comprar",
+        "pre:1s": "compro",
+        "pre:2s": "compras",
+        "pre:3s": "compra",
+        "pre:1p": "compramos",
+        "pre:3p": "compram",
+        "pas:1s": "comprei",
+        "pas:3s": "comprou",
+        "ger": "comprando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "pagar",
+      "gloss": {
+        "vi": "trả tiền",
+        "en": "to pay"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "pagar",
+        "pre:1s": "pago",
+        "pre:2s": "pagas",
+        "pre:3s": "paga",
+        "pre:1p": "pagamos",
+        "pre:3p": "pagam",
+        "pas:1s": "paguei",
+        "pas:3s": "pagou",
+        "ger": "pagando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "ficar",
+      "gloss": {
+        "vi": "nằm ở, ở lại; trở nên",
+        "en": "to be located, to stay; to become"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "ficar",
+        "pre:1s": "fico",
+        "pre:2s": "ficas",
+        "pre:3s": "fica",
+        "pre:1p": "ficamos",
+        "pre:3p": "ficam",
+        "pas:1s": "fiquei",
+        "pas:3s": "ficou",
+        "ger": "ficando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "chegar",
+      "gloss": {
+        "vi": "đến nơi",
+        "en": "to arrive"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "chegar",
+        "pre:1s": "chego",
+        "pre:2s": "chegas",
+        "pre:3s": "chega",
+        "pre:1p": "chegamos",
+        "pre:3p": "chegam",
+        "pas:1s": "cheguei",
+        "pas:3s": "chegou",
+        "ger": "chegando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "começar",
+      "gloss": {
+        "vi": "bắt đầu",
+        "en": "to start"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "começar",
+        "pre:1s": "começo",
+        "pre:2s": "começas",
+        "pre:3s": "começa",
+        "pre:1p": "começamos",
+        "pre:3p": "começam",
+        "pas:1s": "comecei",
+        "pas:3s": "começou",
+        "ger": "começando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "tomar",
+      "gloss": {
+        "vi": "uống, dùng (bữa)",
+        "en": "to have (drink, medicine)"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "tomar",
+        "pre:1s": "tomo",
+        "pre:2s": "tomas",
+        "pre:3s": "toma",
+        "pre:1p": "tomamos",
+        "pre:3p": "tomam",
+        "pas:1s": "tomei",
+        "pas:3s": "tomou",
+        "ger": "tomando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "precisar",
+      "gloss": {
+        "vi": "cần",
+        "en": "to need"
+      },
+      "group": "ar-regular",
+      "cells": {
+        "inf": "precisar",
+        "pre:1s": "preciso",
+        "pre:2s": "precisas",
+        "pre:3s": "precisa",
+        "pre:1p": "precisamos",
+        "pre:3p": "precisam",
+        "pas:1s": "precisei",
+        "pas:3s": "precisou",
+        "ger": "precisando"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "comer",
+      "gloss": {
+        "vi": "ăn",
+        "en": "to eat"
+      },
+      "group": "er-regular",
+      "cells": {
+        "inf": "comer",
+        "pre:1s": "como",
+        "pre:2s": "comes",
+        "pre:3s": "come",
+        "pre:1p": "comemos",
+        "pre:3p": "comem",
+        "pas:1s": "comi",
+        "pas:3s": "comeu",
+        "ger": "comendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "beber",
+      "gloss": {
+        "vi": "uống",
+        "en": "to drink"
+      },
+      "group": "er-regular",
+      "cells": {
+        "inf": "beber",
+        "pre:1s": "bebo",
+        "pre:2s": "bebes",
+        "pre:3s": "bebe",
+        "pre:1p": "bebemos",
+        "pre:3p": "bebem",
+        "pas:1s": "bebi",
+        "pas:3s": "bebeu",
+        "ger": "bebendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "vender",
+      "gloss": {
+        "vi": "bán",
+        "en": "to sell"
+      },
+      "group": "er-regular",
+      "cells": {
+        "inf": "vender",
+        "pre:1s": "vendo",
+        "pre:2s": "vendes",
+        "pre:3s": "vende",
+        "pre:1p": "vendemos",
+        "pre:3p": "vendem",
+        "pas:1s": "vendi",
+        "pas:3s": "vendeu",
+        "ger": "vendendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "aprender",
+      "gloss": {
+        "vi": "học (biết thêm)",
+        "en": "to learn"
+      },
+      "group": "er-regular",
+      "cells": {
+        "inf": "aprender",
+        "pre:1s": "aprendo",
+        "pre:2s": "aprendes",
+        "pre:3s": "aprende",
+        "pre:1p": "aprendemos",
+        "pre:3p": "aprendem",
+        "pas:1s": "aprendi",
+        "pas:3s": "aprendeu",
+        "ger": "aprendendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "conhecer",
+      "gloss": {
+        "vi": "quen, biết (người, nơi)",
+        "en": "to know (a person, a place)"
+      },
+      "group": "er-regular",
+      "cells": {
+        "inf": "conhecer",
+        "pre:1s": "conheço",
+        "pre:2s": "conheces",
+        "pre:3s": "conhece",
+        "pre:1p": "conhecemos",
+        "pre:3p": "conhecem",
+        "pas:1s": "conheci",
+        "pas:3s": "conheceu",
+        "ger": "conhecendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "viver",
+      "gloss": {
+        "vi": "sống",
+        "en": "to live"
+      },
+      "group": "er-regular",
+      "cells": {
+        "inf": "viver",
+        "pre:1s": "vivo",
+        "pre:2s": "vives",
+        "pre:3s": "vive",
+        "pre:1p": "vivemos",
+        "pre:3p": "vivem",
+        "pas:1s": "vivi",
+        "pas:3s": "viveu",
+        "ger": "vivendo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "abrir",
+      "gloss": {
+        "vi": "mở",
+        "en": "to open"
+      },
+      "group": "ir-regular",
+      "cells": {
+        "inf": "abrir",
+        "pre:1s": "abro",
+        "pre:2s": "abres",
+        "pre:3s": "abre",
+        "pre:1p": "abrimos",
+        "pre:3p": "abrem",
+        "pas:1s": "abri",
+        "pas:3s": "abriu",
+        "ger": "abrindo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    },
+    {
+      "lemma": "partir",
+      "gloss": {
+        "vi": "khởi hành",
+        "en": "to depart"
+      },
+      "group": "ir-regular",
+      "cells": {
+        "inf": "partir",
+        "pre:1s": "parto",
+        "pre:2s": "partes",
+        "pre:3s": "parte",
+        "pre:1p": "partimos",
+        "pre:3p": "partem",
+        "pas:1s": "parti",
+        "pas:3s": "partiu",
+        "ger": "partindo"
+      },
+      "evidence": {
+        "source": "kaikki-en"
+      }
+    }
+  ]
+}

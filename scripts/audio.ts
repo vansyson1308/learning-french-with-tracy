@@ -23,7 +23,7 @@
  *   plan          --mode canary|generate [--layer] [--courses a,b] [--out FILE] [--dry-run]
  *   synth-script  --plan FILE --dl DIR --wav DIR --out DIR [--existing DIR]
  *   sfx-script    --out DIR
- *   reuse-prune   --from DIR   (a downloaded run: drops the clips to make again)
+ *   reuse-prune   --from DIR [--retake true]   (a downloaded run: drops the clips to make again, here and in the repository)
  *   tech-qa       --plan FILE --outdir DIR --report FILE   (fail fast, before ASR; always strict)
  *   asr-cache     split --plan FILE --outdir DIR --cache DIR --recognizer ID --todo FILE --hits FILE
  *   asr-cache     merge --plan FILE --outdir DIR --cache DIR --recognizer ID --hits FILE --fresh FILE --out FILE
@@ -55,8 +55,9 @@ import { assetFileName, codecFor, codecProblems, isAudioFile, type AudioCodec } 
 import { bundledStoryIds, storyAudioPolicy, storyClipId, storyCodec, storyPipelineVersion, storySentenceSegments } from "./lib/stories";
 import { packClipRecipe, phonemeFrontendProblems, phonemeFrontendSpec, receptionClipRecipe, resynthesisFor, resynthesisProblems, storyClipRecipe, type Resynthesis, type SynthesisOverride } from "./lib/audio-recipe";
 import { asrModelId, mergeAsrResults, splitPlanByCache, type AsrResult } from "./lib/asr-cache";
-import { assetsToMakeAgain, blessedBySha, committedBlessedSha256, ownerListeningLines, splitReview, techQaDoc, wordsBeyond, WORDS_BEYOND, type ReviewRow } from "./lib/audio-qa";
+import { assetsToMakeAgain, blessedBySha, committedBlessedSha256, ownerListeningLines, splitReview, techQaDoc, offScript, type ReviewRow } from "./lib/audio-qa";
 import { buildSynthScript, engineFor, enginesNeeded, loadEngines, type EngineId, type EnginesDoc, type PinnedFile, type Voice } from "./lib/tts";
+import { spokenText, unspeakable } from "./lib/spoken";
 import { courseReadingsReader, frontendInputsSha256 } from "./lib/tts/frontends";
 import { staleFrontendMessage } from "./lib/tts/ja-frontend-inputs";
 import { attachKokoroPhonemes } from "./lib/tts/kokoro";
@@ -431,7 +432,7 @@ function plan(mode: "canary" | "generate", out: string | undefined, courses?: st
       // The layer's codec (encoding.codecByLanguage: ja is opus) is part of the key: an opus clip never takes an mp3 key.
       const codec = codecFor(engines.encoding, layer, LANG);
       const recipe = packClipRecipe({ language: LANG, engine: voice.engine, text, pipelineVersion: version, synthesis, codec, encoding: engines.encoding });
-      clips.push({ clipId, layer, courseId, language: LANG, text, segments: [{ voiceId, speaker, text }], assetKey: packAssetKey(courseId, voiceId, typeof speaker === "number" ? speaker : null, text, version, recipe), pipelineVersion: version, ...(synthesis ? { synthesis } : {}), ...(codec !== "mp3" ? { codec } : {}) });
+      clips.push({ clipId, layer, courseId, language: LANG, text, segments: [{ voiceId, speaker, text: spokenText(LANG, text) }], assetKey: packAssetKey(courseId, voiceId, typeof speaker === "number" ? speaker : null, text, version, recipe), pipelineVersion: version, ...(synthesis ? { synthesis } : {}), ...(codec !== "mp3" ? { codec } : {}) });
     };
     const mine = languageCourses(m, courses);
     if (mode === "canary" && LAYER !== "lexicon") {
@@ -450,7 +451,7 @@ function plan(mode: "canary" | "generate", out: string | undefined, courses?: st
         const codec = codecFor(engines.encoding, "pack", LANG);
         for (const item of canary) {
           const recipe = packClipRecipe({ language: LANG, engine: voice.engine, text: item.text, pipelineVersion: version, synthesis: null, codec, encoding: engines.encoding });
-          clips.push({ clipId: `${item.id}@${voiceId}`, layer: "pack", courseId: null, language: LANG, text: item.text, segments: [{ voiceId, speaker, text: item.text }], assetKey: packAssetKey(LANG, voiceId, typeof speaker === "number" ? speaker : null, item.text, version, recipe), pipelineVersion: version, ...(codec !== "mp3" ? { codec } : {}) });
+          clips.push({ clipId: `${item.id}@${voiceId}`, layer: "pack", courseId: null, language: LANG, text: item.text, segments: [{ voiceId, speaker, text: spokenText(LANG, item.text) }], assetKey: packAssetKey(LANG, voiceId, typeof speaker === "number" ? speaker : null, item.text, version, recipe), pipelineVersion: version, ...(codec !== "mp3" ? { codec } : {}) });
         }
         for (const [id] of mine) if (courseFilePresent(id, problems)) for (const text of canarySample(courseAudioStrings(m, id))) pushPack("pack", id, voiceId, text, `@${voiceId}`);
       }
@@ -497,7 +498,7 @@ function plan(mode: "canary" | "generate", out: string | undefined, courses?: st
         const codec = story ? storyCodec(LANG) : codecFor(engines.encoding, "reception", LANG);
         const voiceIds = segments.map((s) => s.voiceId);
         const recipe = story ? storyClipRecipe(LANG, voiceIds, codec, engines.encoding) : receptionClipRecipe(LANG, clipId, voiceIds, resynthesis, codec, engines.encoding);
-        clips.push({ clipId, layer: "reception", courseId: null, language: LANG, text: segments.map((s) => s.text).join(" "), segments, assetKey: receptionAssetKey(LANG, resolved, version, recipe), pipelineVersion: version, ...(synthesis ? { synthesis } : {}), ...(codec !== "mp3" ? { codec } : {}) });
+        clips.push({ clipId, layer: "reception", courseId: null, language: LANG, text: segments.map((s) => s.text).join(" "), segments: segments.map((s) => ({ ...s, text: spokenText(LANG, s.text) })), assetKey: receptionAssetKey(LANG, resolved, version, recipe), pipelineVersion: version, ...(synthesis ? { synthesis } : {}), ...(codec !== "mp3" ? { codec } : {}) });
       };
       if (mode === "canary" && existsSync(CANARY_PATH)) {
         const canary = JSON.parse(readFileSync(CANARY_PATH, "utf8")) as { items: { id: string; text: string }[] };
@@ -538,6 +539,7 @@ function plan(mode: "canary" | "generate", out: string | undefined, courses?: st
       clips.push(...earPlan(LANG, loadContrasts(LANG), voices, engines.encoding));
     }
   }
+  for (const c of clips) for (const s of c.segments) problems.push(...[unspeakable(s.voiceId, s.text)].filter((x) => x !== null).map((x) => `${c.clipId}: ${x}`));
   if (resynthesis !== null && mode === "generate" && !wantsEar) {
     const planned = clips.filter((c) => c.synthesis);
     const engineOf = new Map(allVoices().map((v) => [v.id, v.engine]));
@@ -648,10 +650,10 @@ function qa(planPath: string, outdir: string, reportPath: string, asrPath?: stri
     // Coordinator 2026-10-29: a newly rendered clip also passes the old peak gate; a blessed one the sample rule only.
     const newlyRendered = !isBlessed(p);
     const t = technicalQa(p, clip.text, clip.language, doc.charsPerSecBand, { newlyRendered });
-    const beyond = newlyRendered ? wordsBeyond(clip.text, asr[clip.clipId]?.text ?? "") : 0;
-    if (beyond >= WORDS_BEYOND) {
+    const off = newlyRendered ? offScript([...voices], clip.text, asr[clip.clipId]?.text) : null;
+    if (off !== null) {
       t.technical = "fail";
-      t.technicalIssues = [...t.technicalIssues, `${beyond} words beyond the text: "${asr[clip.clipId]!.text}"`];
+      t.technicalIssues = [...t.technicalIssues, off];
     }
     if (t.technical === "fail") failures++;
     rows.push({ ...base, ...t, ...(asr[clip.clipId] ? { asr: asr[clip.clipId] } : {}) });
@@ -715,8 +717,10 @@ function reusePrune(dir: string) {
   const read = <T,>(name: string, none: T): T => (existsSync(path.join(dir, name)) ? (JSON.parse(readFileSync(path.join(dir, name), "utf8")) as T) : none);
   const tech = read<{ clips: Parameters<typeof assetsToMakeAgain>[0] }>("audio-tech-qa.json", { clips: [] });
   const plan = read<PlanDoc | null>("audio-plan.json", null) ?? fail(`${dir}/audio-plan.json is missing`);
-  const again = assetsToMakeAgain(tech.clips, plan.clips, read("audio-asr.json", {}));
-  for (const key of again) for (const codec of ["mp3", "opus"]) rmSync(path.join(dir, "audio-mp3", `${key}.${codec}`), { force: true });
+  const again = assetsToMakeAgain(tech.clips, plan.clips, read("audio-asr.json", {}), arg("retake") === "true");
+  // A clip the repository holds under the same key would be reused from there.
+  const folders = [path.join(dir, "audio-mp3"), ...["", "-reception"].map((s) => path.join(ROOT, `assets/audio/${LANG}${s}`))];
+  for (const key of again) for (const codec of ["mp3", "opus"]) for (const folder of folders) rmSync(path.join(folder, `${key}.${codec}`), { force: true });
   console.log(`reuse-prune: ${again.length} of ${new Set(plan.clips.map((c) => c.assetKey)).size} assets are made again: ${plan.clips.filter((c) => again.includes(c.assetKey)).map((c) => c.clipId).join(", ") || "none"}`);
 }
 

@@ -19,7 +19,7 @@ The first screen asks which course you want. French is the course this app is bu
 
 ## 4. Choosing French
 
-French, Spanish for Vietnamese speakers (`es-vi`), German for Vietnamese speakers (`de-vi`), Italian for Vietnamese speakers (`it-vi`) and English for Vietnamese speakers (`en-vi`) are the courses with the full feature set: Today sessions, listening, speaking, writing, conversations, checkpoints, the starting-point check and the A1 capstone. Both French editions have it. Your French memory is shared between them: a word you review in one edition is the same memory card in the other, and the starting-point check and checkpoint results carry over — only lesson completion and XP are counted per edition. The other courses offer the learning path, practice of mistakes and word review.
+French and the eight other courses for Vietnamese speakers, Spanish (`es-vi`), German (`de-vi`), Italian (`it-vi`), Portuguese (`pt-vi`), Japanese (`ja-vi`), Chinese (`zh-vi`), Korean (`ko-vi`) and English (`en-vi`), are the courses with the full feature set: Today sessions, listening, speaking, writing, conversations, checkpoints, the starting-point check and the A1 capstone. Both French editions have it. Your French memory is shared between them: a word you review in one edition is the same memory card in the other, and the starting-point check and checkpoint results carry over — only lesson completion and XP are counted per edition. The other courses offer the learning path, practice of mistakes and word review.
 
 ### DELF A1 practice (`fr-vi` and `fr-en`)
 
@@ -71,6 +71,10 @@ The practice is not issued by the Goethe-Institut and does not predict a result;
 `it-vi` teaches standard Italian to A1 with the same six-section structure. Every explanation, question and piece of feedback is in Vietnamese. Nouns are taught with their article and plural (il libro, i libri); the course drills elision, the choice of *essere* or *avere* with agreement, tu and Lei, and double consonants (*sete / sette*). The older `it-en` course stays under **Other courses** so earlier progress is kept, but it is no longer offered at first launch. While the course is being reviewed, the Learn tab shows **Bản beta — nội dung đang được duyệt** (beta — content under review).
 
 The **CILS A1 practice** card on the Practice tab models the format of the CILS A1 standard module of the Università per Stranieri di Siena. Speaking is reduced to guided questions with the app as examiner. The practice is not issued by the university and does not predict a result; every question is original to the course.
+
+### Portuguese, Japanese, Chinese and Korean for Vietnamese speakers
+
+`pt-vi`, `ja-vi`, `zh-vi` and `ko-vi` teach to A1 with the same six sections, and every explanation is in Vietnamese. Each has its own practice paper on the Practice tab: an A1 paper in Brazilian Portuguese modelled on ACESSO, JLPT N5, HSK 1 and HSK 2, and TOPIK I. Their questions are original to the courses. None of them is the official test or predicts its result, and each card says what differs from the real paper. JLPT, HSK and TOPIK levels are not CEFR levels. The Korean course has no recorded sound: your phone's Korean voice reads it, and without that voice the listening parts are skipped. While a course is being reviewed, the Learn tab shows **Bản beta — nội dung đang được duyệt** (beta — content under review).
 
 ### English for Vietnamese speakers (`en-vi`) and level 2 practice
 
@@ -135,11 +139,13 @@ The **Today** tab builds one session from what your memory needs: reviews that a
 
 **After a break.** If you have been away for more than three days, and at least five words are waiting, Today opens with a small session (the 5-minute length): about five minutes, the words you most probably still know first, and nothing new. The other words are spread over the next days. For a week, the app does not count the words that waited.
 
-In French, `es-vi`, `de-vi`, `it-vi` and `en-vi`, Today also brings **new words a day** from the course's word list — only from units you have reached, in the order the course teaches them. Set how many under Profile → Learning → **New words a day** (0–15, default 5; 0 turns it off).
+In French, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` and `en-vi`, Today also brings **new words a day** from the course's word list — only from units you have reached, in the order the course teaches them. Set how many under Profile → Learning → **New words a day** (0–15, default 5; 0 turns it off).
 
 Below the session, **Story for today** suggests a short graded story (see *Read & listen* in section 20). It only suggests a story with at most 10 words that are new to you. Until one exists, the card says how many more words to learn first. If you looked up a word in a story although you know it well, Today asks it first from the next day on, at most three such words. Looking a word up is not counted as a mistake.
 
-**A guess before a new word.** In the courses for Vietnamese speakers, some new words look like a word you already have: through Hán-Việt in Korean, Japanese and Chinese, or through English in German, Spanish, Italian and French. Before such a word is taught, Today may show it in a sentence and ask you to guess the meaning. The card then says whether the likeness holds, is only near, or is a trap. A guess gives no points and is not remembered; the word is taught next as usual. **I don't know yet** is always a fine answer.
+**Which Portuguese?** The Portuguese course for Vietnamese speakers teaches Brazilian Portuguese, in text and in sound. Words from Portugal are shown in notes and accepted when you type them. The A1 practice in that course borrows the structure of ACESSO, but ACESSO itself is held in European Portuguese: if you plan to take it, practise with audio from Portugal as well.
+
+**A guess before a new word.** In the courses for Vietnamese speakers, some new words look like a word you already have: through Hán-Việt in Korean, Japanese and Chinese, or through English in German, Spanish, Italian, French and Portuguese. Before such a word is taught, Today may show it in a sentence and ask you to guess the meaning. The card then says whether the likeness holds, is only near, or is a trap. A guess gives no points and is not remembered; the word is taught next as usual. **I don't know yet** is always a fine answer.
 
 **A second language.** When you start another course, words you remember in the first can help. If six or more words of the new course share both origin and meaning with words you remember, Today shows **words you nearly know**: look through them and try up to six. A word you get right first time counts as known and comes back for review; the others are taught as new words. If words of the other language are due, Today also offers **Keep … warm**, a review of at most five of them; it leaves out words that mean the same as today's new words. Turn it off under Profile → **Keep the other language warm**. If you close the app in the middle of that review, it opens in the other course; switch back from the course picker.
 
@@ -207,7 +213,7 @@ Reading passages (section 3) are short notices, messages and texts. Tap any word
 
 ### Read & listen (graded stories)
 
-French, `es-vi`, `de-vi`, `it-vi` and `en-vi` include short stories (150–400 words) written almost entirely with words the course teaches. Each also has six very short stories (50–100 words) that use only the words of the first three units, for your first days. These are read aloud with your phone's voice. Open them from Practice → **Read & listen**, or from **Story for today** on the Today tab. The list puts first the story with **3–6 words that are new to you**, worked out from the words you have already learned; each story shows its level (1–4) and how many of its words are new to you.
+French, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` and `en-vi` include short stories (150–400 words) written almost entirely with words the course teaches. Each also has six very short stories (50–100 words) that use only the words of the first three units, for your first days. These are read aloud with your phone's voice. Open them from Practice → **Read & listen**, or from **Story for today** on the Today tab. The list puts first the story with **3–6 words that are new to you**, worked out from the words you have already learned; each story shows its level (1–4) and how many of its words are new to you.
 
 In the reader:
 - **Listen** plays the story sentence by sentence and highlights the sentence being read; the speaker button on a line plays from there.

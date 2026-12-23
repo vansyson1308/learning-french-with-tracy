@@ -51,6 +51,8 @@
  *       when. Every existing learner starts with none.
  *   v17 P5g: `ear` arrives: checks and sessions of the ear lab, as counts
  *       and times. Every existing learner starts with none.
+ *   v18 P3d(pt): the re-key of v8 and v10 for pt, whose registry shipped with
+ *       pt-vi after v17; see V18_REKEYED_TARGETS.
  *   v14 P5c: nothing in the blob moves. The learner store beside it holds the
  *       learner's own texts and words from here on; the number makes an older
  *       app refuse a backup whose texts it would silently leave out.
@@ -92,7 +94,7 @@ import {
   type PersistedAssessmentState,
 } from "../assessment/types";
 
-export const PERSIST_VERSION = 17;
+export const PERSIST_VERSION = 18;
 
 /**
  * The course the single v3 `assessment` container belonged to. A MIGRATION
@@ -502,13 +504,18 @@ export const V8_REKEYED_TARGETS: readonly string[] = ["de", "en", "es", "fr", "i
  * already at v9 without the zh or ko registry, so v8 will not run for it again.
  * v10 therefore covers ko (ko-vi, P4e) and zh (added to the v8 list after RC5
  * was cut). rekeyRegistryCourses is idempotent: progress v8 already re-keyed
- * is untouched. A registry added before the next device build (pt) may join
- * this list; one added after it needs the next numbered step.
+ * is untouched. pt came later and has its own step (v18).
  */
 export const V10_REKEYED_TARGETS: readonly string[] = ["ko", "zh"];
 
+/**
+ * Target languages v18 re-keyed against (P3d(pt)). Builds of `main` from v11 to v17 have no pt registry, so
+ * progress of pt-en that they wrote is still keyed by its words, and v8 and v10 will not run for it again.
+ */
+export const V18_REKEYED_TARGETS: readonly string[] = ["pt"];
+
 /** Every target whose surface-keyed progress a numbered step re-keyed. */
-export const REKEYED_TARGETS: readonly string[] = [...new Set([...V8_REKEYED_TARGETS, ...V10_REKEYED_TARGETS])];
+export const REKEYED_TARGETS: readonly string[] = [...new Set([...V8_REKEYED_TARGETS, ...V10_REKEYED_TARGETS, ...V18_REKEYED_TARGETS])];
 
 const DAY_MS = 86_400_000;
 
@@ -674,6 +681,11 @@ export function migrateProgress(
   if (fromVersion < 17 && toVersion >= 17) {
     checkFailureSeam(17);
     state = { ...(state as PersistedProgress), ear: normalizeEar((state as PersistedProgress).ear) };
+  }
+  // v17 → v18 (P3d(pt)): re-key pt progress that v8 could not (its registry came later). Idempotent.
+  if (fromVersion < 18 && toVersion >= 18) {
+    checkFailureSeam(18);
+    state = rekeyRegistryCourses(state as PersistedProgress, V18_REKEYED_TARGETS);
   }
   return state as PersistedProgress;
 }

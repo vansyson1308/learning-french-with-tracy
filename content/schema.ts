@@ -2521,6 +2521,8 @@ export const examTrackSchema = (lang: string) =>
     /** P5k: item glossaries appear only once the item is answered (DELF: no dictionary); absent = from the start. */
     glossaryAfterAnswer: z.literal(true).optional(),
     title: nativeText(),
+    /** One or two sentences for the Practice card, in place of the usual line: what a learner must know before opening the track. */
+    cardNote: nativeText().optional(),
     description: nativeText(),
     formatSource: z.strictObject({
       publisher: z.string().min(2),

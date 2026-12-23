@@ -24,6 +24,8 @@ ATTEMPTS = 5
 MIN_RATE, MAX_RATE = 5.0, 28.0
 # A longer text said slower than this goes on with words of its own: run 51084502476 gave 6.4, 6.5 and 10.6; its slowest right one 11.2.
 LONG_UNITS, LONG_MIN_RATE = 38, 11.0
+# A whole paragraph said faster than this lost a sentence: run 51134032406 gave 22.1 for 159 letters; its fastest right one 19.3.
+PARAGRAPH_UNITS, PARAGRAPH_MAX_RATE = 100, 20.0
 MIN_SECONDS = 0.3
 SHORT_UNITS = 3
 MAX_SHORT_SECONDS = 1.5
@@ -64,7 +66,8 @@ def plausible(text, audio, rate):
     units = sum(1 for c in text if c.isalnum())
     if units <= SHORT_UNITS:
         return seconds <= MAX_SHORT_SECONDS
-    return (LONG_MIN_RATE if len(text) >= LONG_UNITS else MIN_RATE) <= len(text) / seconds <= MAX_RATE
+    fastest = PARAGRAPH_MAX_RATE if len(text) >= PARAGRAPH_UNITS else MAX_RATE
+    return (LONG_MIN_RATE if len(text) >= LONG_UNITS else MIN_RATE) <= len(text) / seconds <= fastest
 
 
 def main() -> int:

@@ -182,7 +182,8 @@ function conceptsSatisfied(
 ): boolean {
   if (slots.length === 0) return false;
   const polarity = negationRequired ? {} : rules;
-  const matchTokens = negationAwareMatcher(polarity, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules));
+  const listed = negationRequired ? [] : slots.flat().filter((form) => expressesNegation(rules, form, authored(rules)));
+  const matchTokens = negationAwareMatcher(polarity, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules), undefined, listed);
   const matchReading =
     transcriptReading === null
       ? null
@@ -214,17 +215,34 @@ export function gradeSpokenAttempt(
   rules: LanguageRules
 ): SpeechGradeResult {
   const transcripts = [finals.finalTranscript, ...finals.alternatives];
-  // QC 2026-11-05 §1.2: if the expected text (any variant or concept form) is itself negated, negation is required.
+  // QC 2026-11-05 §1.2: if the expected text is itself negated, negation is required. An item whose first answer is not
+  // negated requires it only for a listed answer that needs it: beside "Azul, por favor", the variant "Azul, não gosto de
+  // preto" and the form "por que não" do not make "Vermelho, não azul" a choice of blue (P3d-pt).
   let required: boolean | undefined;
-  const negationRequired = () =>
-    (required ??= [...spec.acceptedVariants, ...(spec.requiredConcepts ?? []).flat()].some((t) =>
-      expressesNegation(rules, t, authored(rules))
-    ));
+  const negated = (t: string) => expressesNegation(rules, t, authored(rules));
+  const negationRequired = () => {
+    if (required !== undefined) return required;
+    const slots = spec.requiredConcepts ?? [];
+    const filled = (t: string, polarityOff: boolean) => {
+      const said = normalizeSpoken(t, rules);
+      const reading = readingOf(said, rules);
+      return conceptsSatisfied(t, tokens(said), reading === null ? null : tokens(reading), slots, rules, polarityOff);
+    };
+    const [first, ...others] = spec.acceptedVariants;
+    required =
+      (first !== undefined && negated(first)) ||
+      // A slot of negated forms alone ("do not") asks for the negation, whatever the listed answers look like.
+      slots.some((slot) => slot.length > 0 && slot.every(negated)) ||
+      others.some((v) => negated(v) && filled(v, true) && !filled(v, false));
+    return required;
+  };
   const said = (words: readonly string[] | undefined) => (words ?? []).map((w) => authored(rules)(w));
   const noWords = said(rules.yesNo?.no);
   const yesWords = said(rules.yesNo?.yes);
   const opensWithNo = (text: string) => noWords.some((no) => text === no || text.startsWith(`${no} `));
   const asksYes = yesWords.length > 0 && spec.acceptedVariants.some((v) => yesWords.includes(authored(rules)(v)));
+  // "Não trabalho no sábado" among the answers to a yes question: an opening "não" is then no refusal by itself.
+  const listsNo = spec.acceptedVariants.some((v) => opensWithNo(authored(rules)(v)));
   const normalizedVariants = spec.acceptedVariants.map((v) => {
     const normalized = authored(rules)(v);
     return { authored: v, normalized, reading: wholeReading(normalized, rules) };
@@ -259,7 +277,7 @@ export function gradeSpokenAttempt(
     const ownReading = own === transcripts[index] ? heardReading : readingOf(ownNormalized, rules);
     if (
       spec.requiredConcepts &&
-      !(asksYes && opensWithNo(normalized)) &&
+      !(asksYes && !listsNo && opensWithNo(normalized)) &&
       conceptsSatisfied(own, tokens(ownNormalized), ownReading === null ? null : tokens(ownReading), spec.requiredConcepts, rules, negationRequired(), spec.refusedConcepts)
     ) {
       return {

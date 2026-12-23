@@ -312,9 +312,9 @@ describe("dueReviewQueue ordering", () => {
   test("itemIdForCourse: stable ids for French, raw surfaces elsewhere", () => {
     expect(itemIdForCourse(FR_COURSE_ID, "la pomme")).toBe("fr:w:pomme");
     expect(itemIdForCourse(FR_COURSE_ID, "unknown!")).toContain("fr:legacy:");
-    // P3a: Spanish has a registry too; German (no lexicon yet) keeps raw surfaces.
+    // P3a: Spanish has a registry too; a language without a lexicon keeps raw surfaces.
     expect(itemIdForCourse("es-en", "el agua")).toBe("es:w:agua");
-    expect(itemIdForCourse("pt-en", "a casa")).toBe("a casa");
+    expect(itemIdForCourse("zz-zz", "a casa")).toBe("a casa");
   });
 });
 

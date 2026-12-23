@@ -39,8 +39,8 @@ const totals = (stats: Record<string, { correct: number; wrong: number }>) =>
   Object.values(stats).reduce((t, s) => ({ correct: t.correct + s.correct, wrong: t.wrong + s.wrong }), { correct: 0, wrong: 0 });
 
 describe("v7 → v8: legacy re-key of registry courses", () => {
-  test("PERSIST_VERSION is 17 (v8: legacy re-key; v9 and v10 have their own tests)", () => {
-    expect(PERSIST_VERSION).toBe(17);
+  test("PERSIST_VERSION is 18 (v8: legacy re-key; v9 and v10 have their own tests)", () => {
+    expect(PERSIST_VERSION).toBe(18);
   });
 
   test("every id registry the app ships was re-keyed by a numbered step (a new registry needs its own migration)", () => {

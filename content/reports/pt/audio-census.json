@@ -3,9 +3,20 @@
   "language": "pt",
   "pipelineVersion": 3,
   "layers": [
-    "pack"
+    "pack",
+    "lexicon",
+    "reception"
   ],
   "courses": [
+    {
+      "courseId": "pt-vi",
+      "policy": "generated",
+      "voiceCast": {
+        "A": "kokoro-pm_alex",
+        "B": "kokoro-pf_dora"
+      },
+      "clips": 2287
+    },
     {
       "courseId": "pt-en",
       "policy": "generated",
@@ -16,9 +27,9 @@
       "clips": 96
     }
   ],
-  "receptionClips": 0,
+  "receptionClips": 589,
   "files": {
-    "pack": 96,
-    "reception": 0
+    "pack": 1519,
+    "reception": 584
   }
 }

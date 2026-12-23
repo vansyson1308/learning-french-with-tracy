@@ -1,0 +1,104 @@
+{
+  "version": 2,
+  "pipelineVersion": 3,
+  "storyPipelineVersion": 4,
+  "storyAudio": {
+    "bundled": "band-1",
+    "stories": [
+      "pt.story.a_mala_do_senhor",
+      "pt.story.o_aniversario_da_avo",
+      "pt.story.o_telefone_do_pai",
+      "pt.story.o_trem_das_nove",
+      "pt.story.sal_ou_acucar",
+      "pt.story.a_carta_errada",
+      "pt.story.dois_guarda_chuvas",
+      "pt.story.o_apartamento_barato",
+      "pt.story.as_duas_camisas",
+      "pt.story.doente_no_futebol",
+      "pt.story.o_ultimo_ponto",
+      "pt.story.o_vizinho_do_violao",
+      "pt.story.o_primeiro_dia",
+      "pt.story.sem_dinheiro",
+      "pt.story.a_receita_da_tia",
+      "pt.story.o_museu_fechado",
+      "pt.story.saudade_de_casa",
+      "pt.story.a_bola_e_o_cachorro"
+    ],
+    "reason": "QC 2026-10-29b §2.3 + Opus: the first 18 stories of the reading order after the A1-0 micro-stories bundle sentence audio as Opus 16 kbps; every other story is read with the device voice, labelled \"Giọng đọc của máy\" (release/ASSET_DELIVERY.md)."
+  },
+  "note": "Pinned TTS sources for the Brazilian Portuguese reception and story audio (P3d-pt, D-12): the two Kokoro-82M voices of content/audio/voice-casts.json, with the same pins as the pack manifest; verified fail-closed on every run. Engines, licence gate and encoding live in content/audio/engines.json. Model weights are never committed.",
+  "engines": "content/audio/engines.json",
+  "voices": [
+    {
+      "id": "kokoro-pm_alex",
+      "engine": "kokoro",
+      "language": "pt",
+      "note": "Kokoro-82M Brazilian Portuguese male (Apache-2.0)",
+      "speaker": null,
+      "files": {
+        "model": {
+          "path": "kokoro-v1_0.pth",
+          "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "bytes": 327212226
+        },
+        "config": {
+          "path": "config.json",
+          "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",
+          "bytes": 2351
+        },
+        "voiceFile": {
+          "path": "voices/pm_alex.pt",
+          "sha256": "cf0ba8c573c2480fc54123683a35cf1e2ae130428e441eb91f9149bdb188a526",
+          "bytes": 523425
+        },
+        "modelCard": {
+          "path": "README.md",
+          "sha256": "91dcabced89db6f109b8786642f50402d3ee87450e8189589b6f85520e7f4d78",
+          "bytes": 6348
+        }
+      },
+      "declaredDataset": null,
+      "declaredLicense": "license: apache-2.0",
+      "status": "selected",
+      "gateReason": "matched Apache-2.0",
+      "role": "speaker A: male voice for the narrator, announcements, monologues and dialogue turns",
+      "multiSpeaker": false
+    },
+    {
+      "id": "kokoro-pf_dora",
+      "engine": "kokoro",
+      "language": "pt",
+      "note": "Kokoro-82M Brazilian Portuguese female (Apache-2.0)",
+      "speaker": null,
+      "files": {
+        "model": {
+          "path": "kokoro-v1_0.pth",
+          "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+          "bytes": 327212226
+        },
+        "config": {
+          "path": "config.json",
+          "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",
+          "bytes": 2351
+        },
+        "voiceFile": {
+          "path": "voices/pf_dora.pt",
+          "sha256": "07e4ff987c5d5a8c3995efd15cc4f0db7c4c15e881b198d8ab7f67ecf51f5eb7",
+          "bytes": 523425
+        },
+        "modelCard": {
+          "path": "README.md",
+          "sha256": "91dcabced89db6f109b8786642f50402d3ee87450e8189589b6f85520e7f4d78",
+          "bytes": 6348
+        }
+      },
+      "declaredDataset": null,
+      "declaredLicense": "license: apache-2.0",
+      "status": "selected",
+      "gateReason": "matched Apache-2.0",
+      "role": "speaker B: female voice for the second speaker of dialogues",
+      "multiSpeaker": false
+    }
+  ],
+  "excludedVoices": []
+}

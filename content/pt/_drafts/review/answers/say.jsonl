@@ -1,0 +1,277 @@
+{"id": "pt.speak.k_greet", "say": "bom dia", "expect": true}
+{"id": "pt.speak.k_greet", "say": "oi bom dia", "expect": true}
+{"id": "pt.speak.k_greet", "say": "olá bom dia", "expect": true}
+{"id": "pt.speak.k_greet", "say": "boa noite", "expect": false}
+{"id": "pt.speak.k_greet", "say": "tchau", "expect": false}
+{"id": "pt.speak.k_bye", "say": "até amanhã", "expect": true}
+{"id": "pt.speak.k_bye", "say": "tchau até amanhã", "expect": true}
+{"id": "pt.speak.k_bye", "say": "até sábado", "expect": false}
+{"id": "pt.speak.k_bye", "say": "bom dia", "expect": false}
+{"id": "pt.speak.k_sorry", "say": "desculpe", "expect": true}
+{"id": "pt.speak.k_sorry", "say": "desculpa", "expect": true}
+{"id": "pt.speak.k_sorry", "say": "me desculpe", "expect": true}
+{"id": "pt.speak.k_sorry", "say": "perdão", "expect": true}
+{"id": "pt.speak.k_sorry", "say": "obrigado", "expect": false}
+{"id": "pt.speak.k_sorry", "say": "de nada", "expect": false}
+{"id": "pt.speak.k_thanks", "say": "obrigado", "expect": true}
+{"id": "pt.speak.k_thanks", "say": "obrigada", "expect": true}
+{"id": "pt.speak.k_thanks", "say": "muito obrigada", "expect": true}
+{"id": "pt.speak.k_thanks", "say": "desculpe", "expect": false}
+{"id": "pt.speak.k_thanks", "say": "por favor", "expect": false}
+{"id": "pt.speak.k_repeat", "say": "pode repetir por favor", "expect": true}
+{"id": "pt.speak.k_repeat", "say": "você pode repetir por favor", "expect": true}
+{"id": "pt.speak.k_repeat", "say": "pode repetir", "expect": true}
+{"id": "pt.speak.k_repeat", "say": "repete por favor", "expect": true}
+{"id": "pt.speak.k_repeat", "say": "pode falar por favor", "expect": false}
+{"id": "pt.speak.k_understand", "say": "desculpe não entendo", "expect": true}
+{"id": "pt.speak.k_understand", "say": "desculpa não entendi", "expect": true}
+{"id": "pt.speak.k_understand", "say": "desculpe eu não entendo", "expect": true}
+{"id": "pt.speak.k_understand", "say": "desculpe eu entendo", "expect": false}
+{"id": "pt.speak.l_name", "say": "meu nome é minh", "expect": true}
+{"id": "pt.speak.l_name", "say": "me chamo minh", "expect": true}
+{"id": "pt.speak.l_name", "say": "eu sou o minh", "expect": true}
+{"id": "pt.speak.l_name", "say": "o meu nome é minh", "expect": true}
+{"id": "pt.speak.l_name", "say": "meu nome é lan", "expect": false}
+{"id": "pt.speak.l_name", "say": "qual é o seu nome", "expect": false}
+{"id": "pt.speak.l_from", "say": "sou do vietnã", "expect": true}
+{"id": "pt.speak.l_from", "say": "eu sou do vietnã", "expect": true}
+{"id": "pt.speak.l_from", "say": "eu sou vietnamita", "expect": true}
+{"id": "pt.speak.l_from", "say": "venho do vietnã", "expect": true}
+{"id": "pt.speak.l_from", "say": "sou do brasil", "expect": false}
+{"id": "pt.speak.l_from", "say": "não sou do vietnã", "expect": false}
+{"id": "pt.speak.l_live", "say": "moro em curitiba", "expect": true}
+{"id": "pt.speak.l_live", "say": "eu vivo em curitiba", "expect": true}
+{"id": "pt.speak.l_live", "say": "eu moro em curitiba", "expect": true}
+{"id": "pt.speak.l_live", "say": "moro em santos", "expect": false}
+{"id": "pt.speak.l_live", "say": "não moro em curitiba", "expect": false}
+{"id": "pt.speak.l_age", "say": "tenho vinte e cinco anos", "expect": true}
+{"id": "pt.speak.l_age", "say": "eu tenho 25 anos", "expect": true}
+{"id": "pt.speak.l_age", "say": "vinte e cinco anos", "expect": true}
+{"id": "pt.speak.l_age", "say": "tenho 25", "expect": true}
+{"id": "pt.speak.l_age", "say": "tenho trinta e cinco anos", "expect": false}
+{"id": "pt.speak.l_age", "say": "tenho cinco anos", "expect": false}
+{"id": "pt.speak.l_age", "say": "sou vinte e cinco anos", "expect": false}
+{"id": "pt.speak.l_speak", "say": "falo vietnamita e português", "expect": true}
+{"id": "pt.speak.l_speak", "say": "eu falo português e vietnamita", "expect": true}
+{"id": "pt.speak.l_speak", "say": "falo vietnamita", "expect": false}
+{"id": "pt.speak.l_speak", "say": "não falo vietnamita e português", "expect": false}
+{"id": "pt.speak.l_speak", "say": "falo inglês", "expect": false}
+{"id": "pt.speak.l_work", "say": "trabalho num restaurante", "expect": true}
+{"id": "pt.speak.l_work", "say": "eu trabalho em um restaurante", "expect": true}
+{"id": "pt.speak.l_work", "say": "trabalho no restaurante", "expect": true}
+{"id": "pt.speak.l_work", "say": "trabalho num hospital", "expect": false}
+{"id": "pt.speak.l_work", "say": "não trabalho num restaurante", "expect": false}
+{"id": "pt.speak.l_like", "say": "gosto de dançar", "expect": true}
+{"id": "pt.speak.l_like", "say": "eu gosto muito de dançar", "expect": true}
+{"id": "pt.speak.l_like", "say": "eu adoro dançar", "expect": true}
+{"id": "pt.speak.l_like", "say": "não gosto de dançar", "expect": false}
+{"id": "pt.speak.l_like", "say": "eu gosto de cantar", "expect": false}
+{"id": "pt.speak.m_price", "say": "oito reais", "expect": true}
+{"id": "pt.speak.m_price", "say": "custa oito reais", "expect": true}
+{"id": "pt.speak.m_price", "say": "são oito reais", "expect": true}
+{"id": "pt.speak.m_price", "say": "8 reais", "expect": true}
+{"id": "pt.speak.m_price", "say": "custa 8 reais", "expect": true}
+{"id": "pt.speak.m_price", "say": "dezoito reais", "expect": false}
+{"id": "pt.speak.m_price", "say": "oitenta reais", "expect": false}
+{"id": "pt.speak.m_price", "say": "custa seis reais", "expect": false}
+{"id": "pt.speak.m_children", "say": "tenho dois filhos", "expect": true}
+{"id": "pt.speak.m_children", "say": "eu tenho 2 filhos", "expect": true}
+{"id": "pt.speak.m_children", "say": "dois filhos", "expect": true}
+{"id": "pt.speak.m_children", "say": "tenho três filhos", "expect": false}
+{"id": "pt.speak.m_children", "say": "não tenho filhos", "expect": false}
+{"id": "pt.speak.m_children", "say": "tenho dois irmãos", "expect": false}
+{"id": "pt.speak.m_kilo", "say": "quero meio quilo de carne", "expect": true}
+{"id": "pt.speak.m_kilo", "say": "meio quilo de carne por favor", "expect": true}
+{"id": "pt.speak.m_kilo", "say": "eu queria meio quilo de carne", "expect": true}
+{"id": "pt.speak.m_kilo", "say": "um quilo de carne", "expect": false}
+{"id": "pt.speak.m_kilo", "say": "meio quilo de peixe", "expect": false}
+{"id": "pt.speak.m_kilo", "say": "não quero meio quilo de carne", "expect": false}
+{"id": "pt.speak.m_time", "say": "são oito horas", "expect": true}
+{"id": "pt.speak.m_time", "say": "são oito", "expect": true}
+{"id": "pt.speak.m_time", "say": "são 8 horas", "expect": true}
+{"id": "pt.speak.m_time", "say": "são seis horas", "expect": false}
+{"id": "pt.speak.m_time", "say": "são dezoito horas", "expect": false}
+{"id": "pt.speak.m_bus", "say": "o ônibus sai às sete e meia", "expect": true}
+{"id": "pt.speak.m_bus", "say": "às sete e meia", "expect": true}
+{"id": "pt.speak.m_bus", "say": "o ônibus sai às 7 e meia", "expect": true}
+{"id": "pt.speak.m_bus", "say": "o autocarro sai às sete e meia", "expect": true}
+{"id": "pt.speak.m_bus", "say": "o ônibus sai às sete", "expect": false}
+{"id": "pt.speak.m_bus", "say": "o ônibus sai às seis e meia", "expect": false}
+{"id": "pt.speak.m_day", "say": "hoje é segunda-feira", "expect": true}
+{"id": "pt.speak.m_day", "say": "é segunda", "expect": true}
+{"id": "pt.speak.m_day", "say": "segunda-feira", "expect": true}
+{"id": "pt.speak.m_day", "say": "hoje é terça-feira", "expect": false}
+{"id": "pt.speak.m_day", "say": "hoje é domingo", "expect": false}
+{"id": "pt.speak.n_house", "say": "a casa é grande e bonita", "expect": true}
+{"id": "pt.speak.n_house", "say": "é uma casa bonita e grande", "expect": true}
+{"id": "pt.speak.n_house", "say": "a casa é grande e linda", "expect": true}
+{"id": "pt.speak.n_house", "say": "a casa é pequena e bonita", "expect": false}
+{"id": "pt.speak.n_house", "say": "a casa não é grande e bonita", "expect": false}
+{"id": "pt.speak.n_house", "say": "o carro é grande e bonito", "expect": false}
+{"id": "pt.speak.n_cat", "say": "o gato é branco e pequeno", "expect": true}
+{"id": "pt.speak.n_cat", "say": "é um gato pequeno e branco", "expect": true}
+{"id": "pt.speak.n_cat", "say": "o gato é preto e pequeno", "expect": false}
+{"id": "pt.speak.n_cat", "say": "o cachorro é branco e pequeno", "expect": false}
+{"id": "pt.speak.n_car", "say": "o carro é vermelho", "expect": true}
+{"id": "pt.speak.n_car", "say": "é um carro vermelho", "expect": true}
+{"id": "pt.speak.n_car", "say": "o carro é azul", "expect": false}
+{"id": "pt.speak.n_car", "say": "o carro não é vermelho", "expect": false}
+{"id": "pt.speak.n_flat", "say": "meu apartamento tem dois quartos e uma cozinha", "expect": true}
+{"id": "pt.speak.n_flat", "say": "o meu apartamento tem uma cozinha e dois quartos", "expect": true}
+{"id": "pt.speak.n_flat", "say": "meu apartamento tem 2 quartos e uma cozinha", "expect": true}
+{"id": "pt.speak.n_flat", "say": "meu apartamento tem três quartos e uma cozinha", "expect": false}
+{"id": "pt.speak.n_flat", "say": "meu apartamento tem dois quartos", "expect": false}
+{"id": "pt.speak.cp4_evening", "say": "boa noite", "expect": true}
+{"id": "pt.speak.cp4_evening", "say": "oi boa noite", "expect": true}
+{"id": "pt.speak.cp4_evening", "say": "boa noite tudo bem", "expect": true}
+{"id": "pt.speak.cp4_evening", "say": "bom dia", "expect": false}
+{"id": "pt.speak.cp4_evening", "say": "tchau", "expect": false}
+{"id": "pt.speak.cp4_evening", "say": "obrigado", "expect": false}
+{"id": "pt.speak.cp4_thanks", "say": "obrigada", "expect": true}
+{"id": "pt.speak.cp4_thanks", "say": "muito obrigado", "expect": true}
+{"id": "pt.speak.cp4_thanks", "say": "obrigado", "expect": true}
+{"id": "pt.speak.cp4_thanks", "say": "de nada", "expect": false}
+{"id": "pt.speak.cp4_thanks", "say": "desculpe", "expect": false}
+{"id": "pt.speak.cp4_water", "say": "um copo d'água por favor", "expect": true}
+{"id": "pt.speak.cp4_water", "say": "eu queria um copo de água por favor", "expect": true}
+{"id": "pt.speak.cp4_water", "say": "por favor um copo de água", "expect": true}
+{"id": "pt.speak.cp4_water", "say": "eu gostaria de um copo de água", "expect": true}
+{"id": "pt.speak.cp4_water", "say": "um copo de leite por favor", "expect": false}
+{"id": "pt.speak.cp4_water", "say": "não quero água por favor", "expect": false}
+{"id": "pt.speak.cp4_water", "say": "um copo de água", "expect": false}
+{"id": "pt.speak.cp4_name", "say": "me chamo lan", "expect": true}
+{"id": "pt.speak.cp4_name", "say": "eu sou a lan", "expect": true}
+{"id": "pt.speak.cp4_name", "say": "o meu nome é lan", "expect": true}
+{"id": "pt.speak.cp4_name", "say": "me chamo hoa", "expect": false}
+{"id": "pt.speak.cp4_live", "say": "moro em santos", "expect": true}
+{"id": "pt.speak.cp4_live", "say": "eu vivo em santos", "expect": true}
+{"id": "pt.speak.cp4_live", "say": "eu moro em santos", "expect": true}
+{"id": "pt.speak.cp4_live", "say": "moro em são paulo", "expect": false}
+{"id": "pt.speak.cp4_live", "say": "sou de santos", "expect": false}
+{"id": "pt.speak.cp4_live", "say": "não moro em santos", "expect": false}
+{"id": "pt.speak.cp4_job", "say": "sou professor", "expect": true}
+{"id": "pt.speak.cp4_job", "say": "eu sou professora", "expect": true}
+{"id": "pt.speak.cp4_job", "say": "trabalho como professora", "expect": true}
+{"id": "pt.speak.cp4_job", "say": "sou médica", "expect": false}
+{"id": "pt.speak.cp4_job", "say": "não sou professora", "expect": false}
+{"id": "pt.speak.cp4_job", "say": "sou estudante", "expect": false}
+{"id": "pt.speak.cp4_time", "say": "são nove horas", "expect": true}
+{"id": "pt.speak.cp4_time", "say": "são 9 horas", "expect": true}
+{"id": "pt.speak.cp4_time", "say": "são nove da noite", "expect": true}
+{"id": "pt.speak.cp4_time", "say": "são dez horas", "expect": false}
+{"id": "pt.speak.cp4_time", "say": "são dezenove horas", "expect": false}
+{"id": "pt.speak.cp4_price", "say": "custa sessenta reais", "expect": true}
+{"id": "pt.speak.cp4_price", "say": "são 60 reais", "expect": true}
+{"id": "pt.speak.cp4_price", "say": "a camisa custa sessenta reais", "expect": true}
+{"id": "pt.speak.cp4_price", "say": "custa setenta reais", "expect": false}
+{"id": "pt.speak.cp4_price", "say": "custa dezesseis reais", "expect": false}
+{"id": "pt.speak.cp4_price", "say": "custa seis reais", "expect": false}
+{"id": "pt.speak.cp4_family", "say": "tenho três irmãos", "expect": true}
+{"id": "pt.speak.cp4_family", "say": "eu tenho 3 irmãos", "expect": true}
+{"id": "pt.speak.cp4_family", "say": "três irmãos", "expect": true}
+{"id": "pt.speak.cp4_family", "say": "tenho três irmãs", "expect": false}
+{"id": "pt.speak.cp4_family", "say": "tenho treze irmãos", "expect": false}
+{"id": "pt.speak.cp4_family", "say": "não tenho três irmãos", "expect": false}
+{"id": "pt.speak.cp4_family", "say": "tenho dois irmãos", "expect": false}
+{"id": "pt.speak.cp4_dog", "say": "o cachorro é marrom e muito pequeno", "expect": true}
+{"id": "pt.speak.cp4_dog", "say": "o cão é castanho e muito pequeno", "expect": true}
+{"id": "pt.speak.cp4_dog", "say": "é um cachorro pequeno e marrom", "expect": false}
+{"id": "pt.speak.cp4_dog", "say": "o cachorro é marrom e grande", "expect": false}
+{"id": "pt.speak.cp4_dog", "say": "o gato é marrom e muito pequeno", "expect": false}
+{"id": "pt.speak.cp4_dog", "say": "o cachorro não é marrom nem pequeno", "expect": false}
+{"id": "pt.speak.cp4_city", "say": "é uma cidade grande e bonita", "expect": true}
+{"id": "pt.speak.cp4_city", "say": "a cidade é bonita e grande", "expect": true}
+{"id": "pt.speak.cp4_city", "say": "a cidade é muito grande e muito linda", "expect": true}
+{"id": "pt.speak.cp4_city", "say": "a cidade é pequena e bonita", "expect": false}
+{"id": "pt.speak.cp4_city", "say": "a cidade não é grande e bonita", "expect": false}
+{"id": "pt.speak.cp4_tree", "say": "a árvore é verde e alta", "expect": true}
+{"id": "pt.speak.cp4_tree", "say": "é uma árvore alta e verde", "expect": true}
+{"id": "pt.speak.cp4_tree", "say": "a árvore é baixa e verde", "expect": false}
+{"id": "pt.speak.cp4_tree", "say": "a árvore é alta", "expect": false}
+{"id": "pt.speak.cap_time", "say": "são dez horas", "expect": true}
+{"id": "pt.speak.cap_time", "say": "são 10 horas", "expect": true}
+{"id": "pt.speak.cap_time", "say": "são dez", "expect": true}
+{"id": "pt.speak.cap_time", "say": "são duas horas", "expect": false}
+{"id": "pt.speak.cap_time", "say": "são doze horas", "expect": false}
+{"id": "pt.speak.cap_price", "say": "o livro custa quarenta reais", "expect": true}
+{"id": "pt.speak.cap_price", "say": "quarenta reais", "expect": true}
+{"id": "pt.speak.cap_price", "say": "custa 40 reais", "expect": true}
+{"id": "pt.speak.cap_price", "say": "quatorze reais", "expect": false}
+{"id": "pt.speak.cap_price", "say": "o livro custa quatro reais", "expect": false}
+{"id": "pt.speak.cap_sisters", "say": "tenho duas irmãs", "expect": true}
+{"id": "pt.speak.cap_sisters", "say": "eu tenho 2 irmãs", "expect": true}
+{"id": "pt.speak.cap_sisters", "say": "duas irmãs", "expect": true}
+{"id": "pt.speak.cap_sisters", "say": "tenho dois irmãos", "expect": false}
+{"id": "pt.speak.cap_sisters", "say": "não tenho duas irmãs", "expect": false}
+{"id": "pt.speak.cap_sisters", "say": "tenho doze irmãs", "expect": false}
+{"id": "pt.speak.cap_day", "say": "hoje é quinta-feira", "expect": true}
+{"id": "pt.speak.cap_day", "say": "é quinta", "expect": true}
+{"id": "pt.speak.cap_day", "say": "quinta-feira", "expect": true}
+{"id": "pt.speak.cap_day", "say": "hoje é quarta-feira", "expect": false}
+{"id": "pt.speak.cap_day", "say": "hoje é sexta-feira", "expect": false}
+{"id": "pt.speak.pl_shop", "say": "boa tarde", "expect": true}
+{"id": "pt.speak.pl_shop", "say": "oi boa tarde", "expect": true}
+{"id": "pt.speak.pl_shop", "say": "olá", "expect": true}
+{"id": "pt.speak.pl_shop", "say": "tchau", "expect": false}
+{"id": "pt.speak.pl_shop", "say": "até logo", "expect": false}
+{"id": "pt.speak.pl_bye", "say": "tchau", "expect": true}
+{"id": "pt.speak.pl_bye", "say": "até amanhã", "expect": true}
+{"id": "pt.speak.pl_bye", "say": "tchau até logo", "expect": true}
+{"id": "pt.speak.pl_bye", "say": "oi", "expect": false}
+{"id": "pt.speak.pl_bye", "say": "bom dia", "expect": false}
+{"id": "pt.speak.pl_apples", "say": "tem três maçãs", "expect": true}
+{"id": "pt.speak.pl_apples", "say": "são três maçãs", "expect": true}
+{"id": "pt.speak.pl_apples", "say": "três maçãs", "expect": true}
+{"id": "pt.speak.pl_apples", "say": "há 3 maçãs", "expect": true}
+{"id": "pt.speak.pl_apples", "say": "tem duas maçãs", "expect": false}
+{"id": "pt.speak.pl_apples", "say": "tem três laranjas", "expect": false}
+{"id": "pt.speak.pl_time", "say": "são quatro horas", "expect": true}
+{"id": "pt.speak.pl_time", "say": "quatro horas", "expect": true}
+{"id": "pt.speak.pl_time", "say": "são 4 da tarde", "expect": true}
+{"id": "pt.speak.pl_time", "say": "são três horas", "expect": false}
+{"id": "pt.speak.pl_time", "say": "são quatorze horas", "expect": false}
+{"id": "pt.speak.k_rep_ola", "say": "olá tudo bem", "expect": true}
+{"id": "pt.speak.k_rep_ola", "say": "Olá, tudo bem?", "expect": true}
+{"id": "pt.speak.k_rep_ola", "say": "olá tudo bom", "expect": false}
+{"id": "pt.speak.k_rep_ola", "say": "tudo", "expect": false}
+{"id": "pt.speak.k_rep_licenca", "say": "com licença", "expect": true}
+{"id": "pt.speak.k_rep_licenca", "say": "licenciatura", "expect": false}
+{"id": "pt.speak.k_rep_licenca", "say": "obrigado", "expect": false}
+{"id": "pt.speak.k_pass", "say": "com licença", "expect": true}
+{"id": "pt.speak.k_pass", "say": "dá licença", "expect": true}
+{"id": "pt.speak.k_pass", "say": "com licença por favor", "expect": true}
+{"id": "pt.speak.k_pass", "say": "obrigado", "expect": false}
+{"id": "pt.speak.k_pass", "say": "tchau", "expect": false}
+{"id": "pt.speak.k_rep_repetir", "say": "pode repetir por favor", "expect": true}
+{"id": "pt.speak.k_rep_repetir", "say": "pode falar por favor", "expect": false}
+{"id": "pt.speak.l_rep_name", "say": "meu nome é minh", "expect": true}
+{"id": "pt.speak.l_rep_name", "say": "meu nome é lan", "expect": false}
+{"id": "pt.speak.l_rep_live", "say": "moro em são paulo", "expect": true}
+{"id": "pt.speak.l_rep_live", "say": "moro em santos", "expect": false}
+{"id": "pt.speak.l_rep_like", "say": "eu gosto de café", "expect": true}
+{"id": "pt.speak.l_rep_like", "say": "eu gosto de chá", "expect": false}
+{"id": "pt.speak.l_rep_like", "say": "eu não gosto de café", "expect": false}
+{"id": "pt.speak.m_rep_dez", "say": "custa dez reais", "expect": true}
+{"id": "pt.speak.m_rep_dez", "say": "custa 10 reais", "expect": true}
+{"id": "pt.speak.m_rep_dez", "say": "custa dois reais", "expect": false}
+{"id": "pt.speak.m_rep_dez", "say": "custa seis reais", "expect": false}
+{"id": "pt.speak.m_rep_meia", "say": "são duas e meia", "expect": true}
+{"id": "pt.speak.m_rep_meia", "say": "são doze e meia", "expect": false}
+{"id": "pt.speak.m_rep_meia", "say": "são duas", "expect": false}
+{"id": "pt.speak.n_rep_grande", "say": "a casa é grande", "expect": true}
+{"id": "pt.speak.n_rep_grande", "say": "a casa é grave", "expect": false}
+{"id": "pt.speak.n_rep_grande", "say": "a casa não é grande", "expect": false}
+{"id": "pt.speak.n_mother", "say": "minha mãe é alta e simpática", "expect": true}
+{"id": "pt.speak.n_mother", "say": "a minha mãe é simpática e alta", "expect": true}
+{"id": "pt.speak.n_mother", "say": "ela é alta e simpática", "expect": true}
+{"id": "pt.speak.n_mother", "say": "minha mãe é baixa e simpática", "expect": false}
+{"id": "pt.speak.n_mother", "say": "minha mãe não é alta nem simpática", "expect": false}
+{"id": "pt.speak.n_mother", "say": "minha irmã é alta e simpática", "expect": false}
+{"id": "pt.speak.n_rep_quartos", "say": "o apartamento tem dois quartos", "expect": true}
+{"id": "pt.speak.n_rep_quartos", "say": "o apartamento tem 2 quartos", "expect": true}
+{"id": "pt.speak.n_rep_quartos", "say": "o apartamento tem três quartos", "expect": false}
+{"id": "pt.speak.n_room", "say": "o quarto é limpo mas é muito pequeno", "expect": true}
+{"id": "pt.speak.n_room", "say": "o quarto está limpo mas é muito pequeno", "expect": true}
+{"id": "pt.speak.n_room", "say": "é limpo mas muito pequeno", "expect": true}
+{"id": "pt.speak.n_room", "say": "o quarto não é limpo e é muito pequeno", "expect": false}
+{"id": "pt.speak.n_room", "say": "o quarto é limpo mas é muito grande", "expect": false}

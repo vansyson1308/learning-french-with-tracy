@@ -10,5 +10,6 @@ export const FORMS_LOADERS: Record<string, () => Promise<LanguageForms>> = {
   it: () => import("./it.json").then((m) => (m.default ?? m) as unknown as LanguageForms),
   ja: () => import("./ja.json").then((m) => (m.default ?? m) as unknown as LanguageForms),
   ko: () => import("./ko.json").then((m) => (m.default ?? m) as unknown as LanguageForms),
+  pt: () => import("./pt.json").then((m) => (m.default ?? m) as unknown as LanguageForms),
   zh: () => import("./zh.json").then((m) => (m.default ?? m) as unknown as LanguageForms),
 };
