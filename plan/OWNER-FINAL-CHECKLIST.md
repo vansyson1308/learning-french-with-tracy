@@ -6,6 +6,13 @@ Anh làm danh sách này một lần, khi bản **v1.0 candidate** đã sẵn s�
 
 Ký hiệu: ☐ chưa làm · ☑ xong · (từ milestone nào)
 
+**Bản v1.0 candidate đã sẵn sàng (23/12/2026). Nên làm theo thứ tự này:**
+1. **Cài và đi thử trên điện thoại**, 16 bước trong `release/V1_ACCEPTANCE.md`, khoảng 30 phút. Có LỖI nào thì gửi ảnh cho Claude trước khi làm tiếp.
+2. **Chọn tên app (D-3, mục E).** Đề xuất: chọn trước lần tải lên Play đầu tiên, vì sau đó mã gói không đổi được nữa.
+3. **Duyệt từng khoá (mục B).** Đề xuất: đánh ☑ `fr-vi` trước; các khoá khác để nhãn beta trong đợt thử kín cũng được.
+4. **Đối chiếu hai định dạng đề thi (mục B):** QĐ 1481 bản có chữ ký và trang hướng dẫn TOPIK.
+5. **Tài khoản Play, ký bản dựng, 12 người thử trong 14 ngày (mục A và F).**
+
 - ☐ **Nghe 4 file mẫu giọng (5 phút) — giọng nào nghe khó chịu/sai thì ghi lại.** Tuỳ chọn, không chặn việc gì. GitHub → Actions → "Voice sampler" → lượt mới nhất → tải artifact `voice-samplers`: `fr.mp3`, `de.mp3`, `pt.mp3`, `en.mp3` (mỗi file khoảng 2 phút: 10 từ, 6 câu, 2 hội thoại, tốc độ thường rồi chậm; file `.txt` cạnh nó ghi câu nào phát lúc nào). (QC 2026-11-03)
 
 ## 0. Giữ máy thức khi có run dài
@@ -25,7 +32,7 @@ Mỗi khoá có `content/<ngôn ngữ>/REVIEW-AI.md`: số dòng đã duyệt, l
 - ☐ **Chấp nhận duyệt AI** `ai-review:de-vi` — đọc `content/de/REVIEW-AI.md` (sau PR ai-review cho de-vi).
 - ☐ **Chấp nhận duyệt AI** `ai-review:it-vi` — đọc `content/it/REVIEW-AI.md`.
 - ☐ **Chấp nhận duyệt AI** `ai-review:en-vi` — đọc `content/en/REVIEW-AI.md` (audit độc lập 1,2 % P0+P1; 7 mục chưa chắc ở phần "Chưa chắc" của file đó).
-- ☐ **Chấp nhận duyệt AI** `ai-review:ja-vi` — đọc `content/ja/REVIEW-AI.md` (audit độc lập: chờ; 1 mục chưa chắc ở phần "Chưa chắc" của file đó). Profile `ja-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này.
+- ☐ **Chấp nhận duyệt AI** `ai-review:ja-vi` — đọc `content/ja/REVIEW-AI.md` (audit độc lập 0,74 % P0+P1, riêng đáp án 2,54 % rồi đã sửa theo dạng lỗi; 1 mục chưa chắc ở phần "Chưa chắc" của file đó). Profile `ja-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này.
 - ☐ **Chấp nhận duyệt AI** `ai-review:zh-vi` — đọc `content/zh/REVIEW-AI.md` (đã xong cả lượt đáp án thứ hai trên toàn bộ khoá lẫn audit độc lập. Audit đạt: P0+P1 là 0,24 %, riêng đáp án 0,79 %. Lựa chọn 李师傅 nằm ở phần "Chưa chắc" của file đó). Profile `zh-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này.
 - ☐ **Chấp nhận duyệt AI** `ai-review:ko-vi` — đọc `content/ko/REVIEW-AI.md` (hai lượt đáp án trên toàn bộ khoá, audit độc lập đạt với 0,25 % P0+P1, và mọi bản sửa đều được đọc lại; giới hạn ở phần "Chưa chắc" của file đó). Profile `ko-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này. Báo cáo: `plan/reports/P4e-ko-vi.md`.
 - ☐ **Chấp nhận duyệt AI** `ai-review:pt-vi` — đọc `content/pt/REVIEW-AI.md` (tiếng Bồ Đào Nha Brazil. Audit độc lập: 1,7 % P0+P1 ở mục có chấm điểm, 0,7 % ở ngôn ngữ. Các bản sửa từng không đạt, đã làm lại và đọc lại hết: còn 1,8 % theo bản ghi, 3,1 % theo mục, rồi sửa tiếp nhưng chưa ai đọc lại lần cuối). Profile `pt-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này.

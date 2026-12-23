@@ -1,5 +1,13 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
+> **Bản v1.0 candidate (23/12/2026): phần máy làm được đã xong, phần còn lại chờ anh.** Kết quả từng mục: `release/V1_ACCEPTANCE.md`.
+> - **Đạt:** đủ chín khoá, mỗi khoá có phần luyện thi và truyện. Ước tính A1 được phép nói ở cả chín khoá. Trong năm mức giới hạn về dung lượng và tốc độ, không mức nào bị vượt.
+> - **Còn mở:** tám khoá mang nhãn beta cho đến khi anh duyệt; định dạng đề thi của tiếng Anh và tiếng Hàn chưa đối chiếu với bản chính thức.
+> - **Chưa ai làm:** đi thử trên điện thoại thật, nghe giọng đọc, đọc bằng người bản ngữ.
+> - **Lượt phản biện cuối** bắt được hai chỗ giấy tờ nói tốt hơn sự thật: phần lớn truyện (254 trên 390) dùng giọng của điện thoại, và sách hướng dẫn vẫn tả app tiếng Pháp cũ. Đã sửa.
+> - **Việc của anh, theo thứ tự nên làm:** đầu file `plan/OWNER-FINAL-CHECKLIST.md`.
+> - Báo cáo: `plan/reports/P6a.md`.
+
 > **P3d(pt) tiếng Bồ Đào Nha cho người Việt (22/12/2026): xong, đủ giọng đọc.** Tiếng Brazil, đủ một khoá A1: 108 bài, 1.308 bài tập, 1.049 từ, 41 truyện, 22 hội thoại, 2 đề luyện A1. Vậy là đủ chín ngôn ngữ.
 > - AI đã duyệt chín lượt: 655 phát hiện, trong đó 135 lỗi nặng. Kiểm tra độc lập 268 dòng còn 1,1 % có lỗi, giới hạn là 2 %.
 > - Phần luyện đề tên là "Luyện đề A1 (tiếng Bồ Đào Nha Brazil)". Nó mượn cấu trúc của ACESSO và nói ngay từ đầu rằng ACESSO dùng tiếng Bồ Đào Nha châu Âu.

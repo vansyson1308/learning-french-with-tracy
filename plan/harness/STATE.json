@@ -1,7 +1,7 @@
 {
   "version": 1,
   "goal": "v1.0 candidate: 9 courses from Vietnamese at A1, the P5 features and the four evidence-based breakthroughs of plan/11-BREAKTHROUGHS.md; then the A2 level (v1.1).",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "current": {
     "id": "P6a",
     "branch": "",
@@ -103,13 +103,14 @@
       "id": "P6a",
       "title": "Brand and store preparation",
       "prompt": "plan/prompts/P6a-brand-store-prep.md",
-      "status": "in_progress"
+      "status": "blocked",
+      "why": "The app name (D-3), the Play account, the signature and the testers are the owner's; everything else is done (plan/reports/P6a.md)"
     },
     {
       "id": "v1.0",
       "title": "v1.0 candidate against release/V1_ACCEPTANCE.md",
       "prompt": "plan/prompts/00-MASTER-PROMPT-v2.md",
-      "status": "todo",
+      "status": "blocked",
       "after": [
         "P4e",
         "P3d-pt",
@@ -124,7 +125,8 @@
         "P5j",
         "P6a",
         "P5k"
-      ]
+      ],
+      "why": "The walk on a phone, accepting the nine AI reviews (beta labels) and comparing two exam formats with the official text are the owner's (release/V1_ACCEPTANCE.md)"
     }
   ],
   "research": {
