@@ -6,6 +6,14 @@ Anh làm danh sách này một lần, khi bản **v1.0 candidate** đã sẵn s�
 
 Ký hiệu: ☐ chưa làm · ☑ xong · (từ milestone nào)
 
+**Bản v1.0 candidate đã sẵn sàng (23/12/2026). Nên làm theo thứ tự này:**
+1. **Dựng và ký bản cài cho điện thoại.** Git Bash: `bash plan/scripts/build-phone-apk.sh`; rồi cmd: `plan\scripts\sign-apk-windows.cmd 6` (gõ mật khẩu keystore). File cài: `out\learning-french-with-tracy-v1.0.0-rc.6.apk`.
+2. **Cài và dùng thử trên điện thoại**, 16 bước trong `release/V1_ACCEPTANCE.md`, khoảng 30 phút. Có LỖI nào thì gửi ảnh cho Claude trước khi làm tiếp.
+3. **Chọn tên app (D-3, mục E).** Đề xuất: chọn trước lần tải lên Play đầu tiên, vì sau đó mã gói không đổi được nữa.
+4. **Duyệt từng khoá (mục B).** Đề xuất: đánh ☑ `fr-vi` trước; các khoá khác để nhãn beta trong đợt thử kín cũng được.
+5. **Đối chiếu hai định dạng đề thi (mục B):** QĐ 1481 bản có chữ ký và trang hướng dẫn TOPIK.
+6. **Tài khoản Play, ký gói AAB, 12 người thử trong 14 ngày (mục A và F).**
+
 - ☐ **Nghe 4 file mẫu giọng (5 phút) — giọng nào nghe khó chịu/sai thì ghi lại.** Tuỳ chọn, không chặn việc gì. GitHub → Actions → "Voice sampler" → lượt mới nhất → tải artifact `voice-samplers`: `fr.mp3`, `de.mp3`, `pt.mp3`, `en.mp3` (mỗi file khoảng 2 phút: 10 từ, 6 câu, 2 hội thoại, tốc độ thường rồi chậm; file `.txt` cạnh nó ghi câu nào phát lúc nào). (QC 2026-11-03)
 
 ## 0. Giữ máy thức khi có run dài
@@ -13,7 +21,7 @@ Ký hiệu: ☐ chưa làm · ☑ xong · (từ milestone nào)
 
 ## A. Khoá ký và tài khoản (trước khi build bản v1.0 ký)
 - ☐ **Giữ keystore an toàn**: `C:\keys\lft-upload.jks` + hai mật khẩu được sao lưu ngoại tuyến ở hai nơi (không ghi vào file văn bản thường). Đây là khoá đã ký RC3; mọi bản sau phải cùng khoá để cài đè được. (P0)
-- ☐ **Gõ mật khẩu keystore một lần** khi Claude báo bản v1.0 candidate đã build: chạy script ký trong `out\` (tên file Claude ghi ở đầu STATUS), gõ mật khẩu, báo "XONG".
+- ☐ **Gõ mật khẩu keystore một lần** khi Claude báo bản v1.0 candidate đã build: chạy `plan\scripts\sign-apk-windows.cmd 6`, gõ mật khẩu, báo "XONG".
 - ☐ **Đẩy tag** sau khi ký và CI xanh (phiên làm việc không đẩy tag được): `git tag -a v1.0.0 <commit> -m "v1.0.0"` rồi `git push origin v1.0.0`. Các tag RC cũ (rc.3, rc.4) không cần nữa. (P0, P3f)
 - ☐ **Tài khoản Google Play Console** (cá nhân) và chương trình closed test (12 tester × 14 ngày) — làm sớm theo D-16, các bước ở mục F. (P6, D-16)
 - ☐ (Tuỳ chọn, sau v1.0) Apple Developer Program + EAS project nếu muốn bản iOS. (RC2)
@@ -25,7 +33,7 @@ Mỗi khoá có `content/<ngôn ngữ>/REVIEW-AI.md`: số dòng đã duyệt, l
 - ☐ **Chấp nhận duyệt AI** `ai-review:de-vi` — đọc `content/de/REVIEW-AI.md` (sau PR ai-review cho de-vi).
 - ☐ **Chấp nhận duyệt AI** `ai-review:it-vi` — đọc `content/it/REVIEW-AI.md`.
 - ☐ **Chấp nhận duyệt AI** `ai-review:en-vi` — đọc `content/en/REVIEW-AI.md` (audit độc lập 1,2 % P0+P1; 7 mục chưa chắc ở phần "Chưa chắc" của file đó).
-- ☐ **Chấp nhận duyệt AI** `ai-review:ja-vi` — đọc `content/ja/REVIEW-AI.md` (audit độc lập: chờ; 1 mục chưa chắc ở phần "Chưa chắc" của file đó). Profile `ja-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này.
+- ☐ **Chấp nhận duyệt AI** `ai-review:ja-vi` — đọc `content/ja/REVIEW-AI.md` (audit độc lập 0,74 % P0+P1, riêng đáp án 2,54 % rồi đã sửa theo dạng lỗi; 1 mục chưa chắc ở phần "Chưa chắc" của file đó). Profile `ja-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này.
 - ☐ **Chấp nhận duyệt AI** `ai-review:zh-vi` — đọc `content/zh/REVIEW-AI.md` (đã xong cả lượt đáp án thứ hai trên toàn bộ khoá lẫn audit độc lập. Audit đạt: P0+P1 là 0,24 %, riêng đáp án 0,79 %. Lựa chọn 李师傅 nằm ở phần "Chưa chắc" của file đó). Profile `zh-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này.
 - ☐ **Chấp nhận duyệt AI** `ai-review:ko-vi` — đọc `content/ko/REVIEW-AI.md` (hai lượt đáp án trên toàn bộ khoá, audit độc lập đạt với 0,25 % P0+P1, và mọi bản sửa đều được đọc lại; giới hạn ở phần "Chưa chắc" của file đó). Profile `ko-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này. Báo cáo: `plan/reports/P4e-ko-vi.md`.
 - ☐ **Chấp nhận duyệt AI** `ai-review:pt-vi` — đọc `content/pt/REVIEW-AI.md` (tiếng Bồ Đào Nha Brazil. Audit độc lập: 1,7 % P0+P1 ở mục có chấm điểm, 0,7 % ở ngôn ngữ. Các bản sửa từng không đạt, đã làm lại và đọc lại hết: còn 1,8 % theo bản ghi, 3,1 % theo mục, rồi sửa tiếp nhưng chưa ai đọc lại lần cuối). Profile `pt-vi` vẫn `betaUntilReviewed` cho đến khi anh đánh ☑ dòng này.
@@ -76,8 +84,11 @@ Anh không cần biết ngôn ngữ đó: chỉ nghe xem âm thanh có bị **m�
 - ☐ **Trước khi bật: thoả thuận điều khoản với nhà cung cấp, và thêm cổng 18 tuổi.** App ghi 13+, người học dùng khoá riêng, nên chưa nhà cung cấp nào phù hợp. Gemini đã bỏ khỏi mã (chỉ cho người từ 18 tuổi). Anthropic ghi dịch vụ API "không dành cho người tiêu dùng" và có yêu cầu riêng cho app có trẻ vị thành niên. OpenAI đòi cha mẹ đồng ý với người dưới 18 tuổi. Cần hỏi họ và có câu trả lời bằng văn bản; đây là Claude đọc điều khoản, không phải tư vấn pháp lý.
 - ☐ **Trước khi bật: chấm thử với AI thật.** Cần khoá API của anh, có tốn tiền (100 câu hỏi ngắn). Tự chạy trên máy anh, đừng gửi khoá vào chat: `TUTOR_KEY=… TUTOR_VENDOR=anthropic bun --preload ./src/lib/__tests__/setup.ts benchmark/tutor/run.ts` (hoặc `openai`). Rồi báo Claude, Claude chấm lượt đầu theo `benchmark/tutor/RUBRIC.md`.
 
+### C5. Tiếng Pháp: vốn từ mỏng nhất
+- ☐ Khoá tiếng Pháp có đủ 108 bài nhưng chỉ dạy 126 từ có thẻ ôn, trong khi tám khoá kia có hơn 600. Lý do: quy tắc giữ tiếng Pháp nguyên từng byte. Hệ quả: từ mới mỗi ngày hết sớm, và truyện hay bài tự nhập có nhiều từ app không tra được. **Đề xuất cho v1.1:** cho phép thêm (không sửa) khoảng 550 từ A1 tiếng Pháp theo đúng cách đã làm với tiếng Ý, giữ nguyên mọi mã `fr:w:*` đang có.
+
 ## D. Một lượt nghiệm thu duy nhất trên điện thoại (bản v1.0 candidate)
-Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm chữ P2a, đi một vòng fr-vi P2b, đi một vòng es-vi P3e, checklist RC4 — RC4 đã gác lại, không test). Claude sẽ viết bản đầy đủ bằng tiếng Việt (≤ 30 phút) vào `release/V1_ACCEPTANCE.md` khi candidate sẵn sàng; khung:
+Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm chữ P2a, đi một vòng fr-vi P2b, đi một vòng es-vi P3e, checklist RC4 — RC4 đã gác lại, không test). Bản đi thử 16 bước (khoảng 30 phút) nằm ở cuối `release/V1_ACCEPTANCE.md`; các mục dưới đây là chi tiết thêm:
 - ☐ **Cài đè lên RC3** (không gỡ): tiến độ RC3 (streak, XP, bài đã học, thẻ cần ôn, điểm bắt đầu) còn nguyên.
 - ☐ Thời gian mở app; **chế độ máy bay** suốt lượt test (app phải chạy hoàn toàn ngoại tuyến).
 - ☐ Giao diện tiếng Việt từ đầu đến cuối, không chữ bị cắt; chuyển qua English cũng ổn.
@@ -96,11 +107,12 @@ Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm 
 - Để anh biết: **chấm phát âm từng âm (P5d) đã đo và bị loại.** Trên 1.126 câu tiếng Anh của 209 người Trung Quốc, chỉ âm S và F đạt mức đúng ≥ 75 % một cách ổn định; phần lớn âm chỉ đúng 10–67 %. Vì vậy app chỉ cho luyện nói theo mẫu, không chấm. Muốn thử lại cần bộ thu âm người Việt có người chấm từng âm (`benchmark/pronunciation/README.md`).
 
 ## E. Thông tin cửa hàng (P6a)
+- ☐ **Chọn tên app (D-3).** Tên hiện tại nói về tiếng Pháp trong khi app dạy chín thứ tiếng. Có tên mới thì báo Claude; phần đổi tên đã có script (`scripts/apply-identity.ts migrate`). Phải xong trước lần tải lên Play đầu tiên.
 - ☐ Xác nhận email hỗ trợ (`release/support-contact.json` hiện là `duymank250997@gmail.com`, tạm thời) và tên nhà phát triển hiển thị trên cửa hàng.
 - ☐ Duyệt nội dung trang cửa hàng tiếng Việt + tiếng Anh và ảnh chụp màn hình Claude chuẩn bị.
 
 ## F. Google Play closed test (D-16 — làm sớm, không chờ v1.0; chỉ closed test, không production)
-Hướng dẫn chi tiết: `out\play-signing.md` (= `release/PLAY_SIGNING.md`); trang cửa hàng: `release/PLAY_STORE_LISTING.md`.
+Hướng dẫn chi tiết: `out\play-signing.md` (= `release/PLAY_SIGNING.md`); trang cửa hàng: `release/PLAY_STORE_LISTING.md` (câu trả lời trong Console) và `release/PLAY_STORE_LISTING_V1.md` (lời giới thiệu cho v1.0, chín khoá).
 - ☐ Tạo tài khoản Play Console **cá nhân** tại play.google.com/console/signup, trả phí **25 USD** một lần (bật xác minh 2 bước cho tài khoản Google trước). (D-16)
 - ☐ **Xác minh danh tính**: tải giấy tờ tuỳ thân, hồ sơ thanh toán cùng tên thật, chờ email xác nhận (có thể vài ngày). (D-16)
 - ☐ **Tạo app**: tên "Learning French with Tracy" (hoặc tên mới nếu đã chốt D-3), App, Miễn phí; điền mục "Thiết lập ứng dụng" theo `release/PLAY_STORE_LISTING.md` (quảng cáo: Không; đối tượng 13+; An toàn dữ liệu: không thu thập; URL chính sách quyền riêng tư). (D-16)

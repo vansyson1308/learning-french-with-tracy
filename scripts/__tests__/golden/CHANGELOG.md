@@ -2394,6 +2394,9 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v0-rich.json
 - runtime: changed  src/lib/__tests__/golden/snapshots/migrations/v3-assessed.json
 
+## 2026-12-22 — v1.0 candidate: all nine courses
+
+- no golden changed (manifest and snapshots identical)
 ## 2026-12-22 — P3d-pt: answers without a comma (en, zh, pt conversations)
 
 - compile: changed  src/content/interaction/en-scenarios.json
@@ -2428,3 +2431,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/reception/de-listening.json
 - compile: changed  src/content/stories/de-stories.json
 - compile: changed  src/content/stories/de-story-assets.ts
+
+## 2026-12-23 — v1.0 candidate with the final German and Portuguese clips
+
+- no golden changed (manifest and snapshots identical)

@@ -4,18 +4,18 @@ Everything in this guide describes the app as it actually behaves in the current
 
 ## 1. What the app is
 
-Learning French with Tracy is a free French course for English speakers. It runs entirely on your phone: a learning path in six sections, a daily session that decides what to review, listening, reading, speaking, writing and short conversations, checkpoints, a starting-point check and an A1 capstone. There is no account, no advertising and no analytics. Seven other language courses inherited from the open-source base (Spanish, German, Italian, Portuguese, Japanese, Korean, Chinese) are also included in their original, simpler form.
+Learning French with Tracy is a free language course app. It has nine full courses for Vietnamese speakers (English, French, Spanish, Portuguese, German, Italian, Japanese, Chinese, Korean) and French explained in English. It runs entirely on your phone: a learning path in six sections, a daily session that decides what to review, listening, reading, speaking, writing and short conversations, checkpoints, a starting-point check and an A1 capstone. There is no account, no advertising and no analytics. Seven older courses inherited from the open-source base, explained in English and simpler, stay under **Other courses** in the course picker.
 
 ## 2. Installation
 
 - **iPhone:** from the App Store, or through a TestFlight invitation during testing. iOS 16.4 or later.
 - **Android:** from Google Play, or through a closed-test link; a direct `.apk` from GitHub Releases is possible during testing (Android shows an "unknown app" warning for files that do not come from the store). Android 7.0 or later.
 
-The app needs about 150 MB of storage and no permissions to install. The only permissions it ever asks for are the microphone and speech recognition, and only when you start a speaking exercise.
+The download is about 110 MB and takes more space once installed. The app needs no permissions to install. The only permissions it ever asks for are the microphone and speech recognition, and only when you start a speaking exercise.
 
 ## 3. First launch
 
-The first screen asks which course you want. French is the course this app is built around and comes in two editions: one explained in English (`fr-en`) and one explained in Vietnamese (`fr-vi`) — same French words, audio, lessons and checks, different explanation language; each card says which ("Explained in …"). The edition explained in your app language is listed first and already selected; keep it (or tap another course). Then pick a **Daily XP goal** — 10, 20, 30 or 50 XP (a lesson is worth 15 XP, 20 when perfect) — and tap **Learn French** (the button names the course you selected). You land on the **Learn** tab. You can change the course later from Profile → Learning → **Switch**.
+The first screen asks which course you want. French is the course this app is built around and comes in two editions: one explained in English (`fr-en`) and one explained in Vietnamese (`fr-vi`) — same French words, audio, lessons and checks, different explanation language; each card says which ("Explained in …"). When the app is in Vietnamese, the English course is already selected; when it is in English, French is. Tap the course you want. Then pick a **Daily XP goal** — 10, 20, 30 or 50 XP (a lesson is worth 15 XP, 20 when perfect) — and tap **Learn …** (the button names the course you selected). You land on the **Learn** tab. You can change the course later from Profile → Learning → **Switch**.
 
 ## 4. Choosing French
 
@@ -44,7 +44,7 @@ The practice is not issued by France Éducation international and does not predi
 
 `es-vi` teaches the Spanish of Spain to A1 — the main Latin-American words (boleto, jugo, carro…) are always accepted and shown as notes — with the same six-section structure as French; every explanation, question and piece of feedback is in Vietnamese. The older `es-en` course stays under **Other courses** in the course picker so earlier progress is kept, but it is no longer offered at first launch. While the course's Vietnamese is still being reviewed, the Learn tab shows the label **Bản beta — nội dung đang được duyệt** (beta — content under review); it disappears once the review is signed.
 
-The **DELE A1 practice** card on the Practice tab follows the public DELE A1 format of 2020 (Instituto Cervantes): Reading (45 min, 4 tasks), Listening (25 min, 4 tasks), Writing (25 min, a form and a short text) and Speaking (about 10 min, 3 tasks). Some tasks match several questions to one lettered list of texts or answers (A–I), as in the real exam. **Practise one part** is untimed with feedback after each answer; the **timed mock** runs two parallel forms, A and B — a retake gets the other one. When a part's time is up, it ends and the questions you didn't reach count as not answered. Results show each part's points, the two score groups (Reading + Writing, Listening + Speaking), each needing 30 of 50 points, and an **estimated readiness**. It is not a real exam score, is not issued by Instituto Cervantes and does not predict a result; every question is original to the course. **Practise the words from these questions** starts an ordinary vocabulary review (recorded in your memory cards) over the words of the questions you missed. Without speech recognition on the device the Speaking part is skipped and the result says there is not enough data for an estimate. Spanish listening audio arrives once the audio generation run has finished; until then listening questions offer the skip button.
+The **DELE A1 practice** card on the Practice tab follows the public DELE A1 format of 2020 (Instituto Cervantes): Reading (45 min, 4 tasks), Listening (25 min, 4 tasks), Writing (25 min, a form and a short text) and Speaking (about 10 min, 3 tasks). Some tasks match several questions to one lettered list of texts or answers (A–I), as in the real exam. **Practise one part** is untimed with feedback after each answer; the **timed mock** runs two parallel forms, A and B — a retake gets the other one. When a part's time is up, it ends and the questions you didn't reach count as not answered. Results show each part's points, the two score groups (Reading + Writing, Listening + Speaking), each needing 30 of 50 points, and an **estimated readiness**. It is not a real exam score, is not issued by Instituto Cervantes and does not predict a result; every question is original to the course. **Practise the words from these questions** starts an ordinary vocabulary review (recorded in your memory cards) over the words of the questions you missed. Without speech recognition on the device the Speaking part is skipped and the result says there is not enough data for an estimate.
 
 ### German for Vietnamese speakers (`de-vi`) and Goethe A1 practice
 
@@ -115,7 +115,7 @@ Tap **Check** to grade an answer, **Continue** to move on. Multiple-choice answe
 
 ## 9. Vocabulary
 
-Practice → **Open vocabulary** (also the Learn tab header) opens the vocabulary browser. Filter by **All / Learned / Not yet / Nouns / Verbs / Expressions**, sort by **Course order**, or search French or English. Each word shows its meaning, article and gender, pronunciation, an example sentence, and a memory-strength bar.
+Practice → **Open vocabulary** (also the Learn tab header) opens the vocabulary browser. Filter by **All / Learned / Not yet / Nouns / Verbs / Expressions**, sort by **Course order**, or search in the language you learn or the language of the explanations. Each word shows its meaning, article and gender, pronunciation, an example sentence, and a memory-strength bar.
 
 ## 10. Rich dictionary
 
@@ -197,7 +197,7 @@ The first speaking exercise asks for **microphone** and **speech recognition** p
 
 ## 17. Device and network speech behaviour
 
-Recognition is done by your device's system service, not by the app. Before your first attempt the app checks whether your device has an on-device French model. If it does not, you see this notice: *Speech recognition is provided by your device's system service. Without an offline French model it may use the internet to recognize what you say. This app itself never uploads or stores your recording — and you can always skip speaking.* Tap **Got it** to continue or skip. The app deletes the temporary recording of each attempt when the step ends and keeps no transcripts.
+Recognition is done by your device's system service, not by the app. Before your first attempt the app checks whether your device has an on-device model for the language you learn. If it does not, you see this notice (here for French): *Speech recognition is provided by your device's system service. Without an offline French model it may use the internet to recognize what you say. This app itself never uploads or stores your recording — and you can always skip speaking.* Tap **Got it** to continue or skip. The app deletes the temporary recording of each attempt when the step ends and keeps no transcripts.
 
 ## 18. Writing practice
 
@@ -213,7 +213,7 @@ Reading passages (section 3) are short notices, messages and texts. Tap any word
 
 ### Read & listen (graded stories)
 
-French, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` and `en-vi` include short stories (150–400 words) written almost entirely with words the course teaches. Each also has six very short stories (50–100 words) that use only the words of the first three units, for your first days. These are read aloud with your phone's voice. Open them from Practice → **Read & listen**, or from **Story for today** on the Today tab. The list puts first the story with **3–6 words that are new to you**, worked out from the words you have already learned; each story shows its level (1–4) and how many of its words are new to you.
+French, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` and `en-vi` include short stories (150–400 words) written almost entirely with words the course teaches. Each also has a few very short stories (two to seven) that use only the words of the first three units, for your first days. These are read aloud with your phone's voice. Open them from Practice → **Read & listen**, or from **Story for today** on the Today tab. The list puts first the story with **3–6 words that are new to you**, worked out from the words you have already learned; each story shows its level (1–4) and how many of its words are new to you.
 
 In the reader:
 - **Listen** plays the story sentence by sentence and highlights the sentence being read; the speaker button on a line plays from there.
@@ -281,7 +281,7 @@ Everything lives on your device: a local database holds your cards and review hi
 
 Every control has a screen-reader label and state; correct and incorrect answers are marked with a symbol and text, not colour alone; text follows the system size (reading passages up to 200%); dark mode follows the system or your choice under Profile → **Appearance** (*Device / Light / Dark*). Speaking steps are always skippable. See the accessibility statement on the website for the current status per feature.
 
-The app's own language — every screen, button, hint and message — is Vietnamese or English: Profile → **App language** (*Device / Tiếng Việt / English*). *Device* follows your phone's language (Vietnamese on a Vietnamese phone, English otherwise). Course content (word meanings, questions, guidebooks) keeps the language the course was written in; the French course is glossed in English until the Vietnamese French course ships.
+The app's own language — every screen, button, hint and message — is Vietnamese or English: Profile → **App language** (*Device / Tiếng Việt / English*). *Device* follows your phone's language (Vietnamese on a Vietnamese phone, English otherwise). Course content (word meanings, questions, guidebooks) keeps the language the course was written in. French comes in both languages.
 
 ## 31. Offline usage
 
@@ -289,7 +289,7 @@ Lessons, Today, vocabulary, listening clips, reading, writing and checkpoints wo
 
 ## 32. What may still require network
 
-- Speech recognition on devices without an on-device French model (section 17).
+- Speech recognition on devices without an on-device model for the language you learn (section 17).
 - Downloading an offline text-to-speech voice in Android settings, if you want to hear stories that have no bundled audio (section 20). The app itself never fetches it.
 - Installing and updating the app from the store.
 - Opening the website links (Privacy, Support) from the Profile screen.
@@ -299,8 +299,8 @@ Lessons, Today, vocabulary, listening clips, reading, writing and checkpoints wo
 - **No sound:** check the silent switch and volume; make sure Bluetooth audio is routed where you expect; tap **Play again**.
 - **Microphone unavailable:** allow the microphone and speech recognition in Settings (section 16); restart the exercise.
 - **Speech recognition unavailable:** the platform has no recogniser (for example the web version). Use **Skip this step**; speaking reviews stay due.
-- **Speech recognition needs internet:** the app told you your device has no offline French model. Connect, or skip speaking.
-- **Wrong recognition:** speak slower and closer to the microphone, in a quiet place; say only the French sentence; check *I heard: …* and retry.
+- **Speech recognition needs internet:** the app told you your device has no offline model for the language you learn. Connect, or skip speaking.
+- **Wrong recognition:** speak slower and closer to the microphone, in a quiet place; say only the sentence asked for; check *I heard: …* and retry.
 - **Can't speak now:** in Today, tap **Can't speak now** before starting; speaking reviews are left for later.
 - **No review due:** learn a new lesson on the path; Today will have material tomorrow.
 - **Placement reset:** Profile → Your French goals → Reset starting point.
@@ -315,8 +315,8 @@ Resetting your starting point clears only the placement result (the "cleared" ma
 
 ## 35. Licenses and attributions
 
-Profile → **Licenses & attributions** (*Software notices and data sources.*) lists every third-party source: the Lingo Lessons base (MIT), Lexique 4 lexical data (CC BY-SA 4.0), the FSRS scheduler (ts-fsrs, MIT), and — under **Audio** — Piper (MIT) with each voice used to synthesize the bundled audio and its license. The same list is on the website.
+Profile → **Licenses & attributions** (*Software notices and data sources.*) names the sources: the Lingo Lessons base (MIT), Lexique 4 lexical data (CC BY-SA 4.0), the FSRS scheduler (ts-fsrs, MIT), and — under **Audio** — the recordings, the voices and the speech engines behind the bundled audio, each with its license. The full list, with the build tools, is `ATTRIBUTIONS.md` in the repository.
 
 ## 36. Support and contact
 
-The Support page on the website has the FAQ and the contact routes; bug reports go to GitHub Issues with templates for bugs, audio or speech problems, accessibility issues and French corrections. The support email is duymank250997@gmail.com (it may change in a later version; the Support page always shows the current one). Never send voice recordings.
+The Support page on the website has the FAQ and the contact routes; bug reports go to GitHub Issues with templates for bugs, audio or speech problems, accessibility issues and corrections of a course. The support email is duymank250997@gmail.com (it may change in a later version; the Support page always shows the current one). Never send voice recordings.

@@ -25,15 +25,15 @@ Every speaking step can be skipped; skipped speaking reviews stay due and come b
 
 ### "Speech recognition may use the internet"
 
-Your device's system recogniser converts your voice to text. Newer devices carry an on-device French model; older ones send the audio to the platform's speech service. The app checks this before your first attempt and tells you. The app itself never uploads or stores your recordings.
+Your device's system recogniser converts your voice to text. Newer devices carry on-device models for some languages; older ones send the audio to the platform's speech service. The app checks this before your first attempt and tells you. The app itself never uploads or stores your recordings.
 
 ### Recognition keeps hearing the wrong words
 
-Speak a little slower, closer to the microphone, in a quiet room, and say only the French sentence. Whole-utterance items need the full phrase; information items need the key facts (for example the number and the noun). If your device has no French model, the recogniser may be less accurate.
+Speak a little slower, closer to the microphone, in a quiet room, and say only the sentence asked for. Whole-utterance items need the full phrase; information items need the key facts (for example the number and the noun). If your device has no model for that language, the recogniser may be less accurate.
 
 ### No sound from the app
 
-Check the silent switch / volume, and that Bluetooth audio is connected to the device you expect. Listening clips have a replay button; single words have a speaker button. The Japanese and Korean courses speak through your device's built-in voices, so they need a Japanese or Korean text-to-speech voice installed (Settings → Accessibility → Spoken Content on iPhone; Settings → System → Languages → Text-to-speech on Android).
+Check the silent switch / volume, and that Bluetooth audio is connected to the device you expect. Listening clips have a replay button; single words have a speaker button. The Korean course and many short stories speak through your device's built-in voices, so they need a text-to-speech voice for that language installed (Settings → Accessibility → Spoken Content on iPhone; Settings → System → Languages → Text-to-speech on Android).
 
 ### The app says nothing is due
 
@@ -57,4 +57,4 @@ If you installed an APK from GitHub Releases instead of Google Play, Android sho
 
 ## Report a bug
 
-Use [GitHub Issues]({{ISSUES}}) and pick the matching template: **Bug report**, **Audio or speech problem**, **Accessibility issue**, or **French correction**. Include the app version (Profile screen), device and OS version, and the steps to reproduce. Screenshots help; recordings are not needed.
+Use [GitHub Issues]({{ISSUES}}) and pick the matching template: **Bug report**, **Audio or speech problem**, **Accessibility issue**, or **Content correction**. Include the app version (Profile screen), device and OS version, and the steps to reproduce. Screenshots help; recordings are not needed.

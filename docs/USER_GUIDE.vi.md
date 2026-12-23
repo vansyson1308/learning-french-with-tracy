@@ -1,25 +1,25 @@
 # Hướng dẫn sử dụng
 
-Mọi điều trong hướng dẫn này mô tả ứng dụng đúng như cách nó hoạt động ở bản phát hành hiện tại; mỗi mục được kiểm tra trên bản phát hành trước khi hướng dẫn được xem là hoàn chỉnh (xem hồ sơ kiểm chứng trong kho mã nguồn, `docs/USER_GUIDE_VALIDATION.md`). Đây là bản dịch trung thành của `docs/USER_GUIDE.md`; các nhãn trong ứng dụng ở đây là nhãn tiếng Việt (Hồ sơ → **Ngôn ngữ hiển thị**). Nội dung khóa học (nghĩa từ, câu hỏi, sổ tay) vẫn bằng tiếng Anh cho đến khi khóa tiếng Pháp dành cho người Việt ra mắt; những mục đánh dấu *(chưa kiểm chứng bằng tiếng Việt)* mới chỉ được kiểm tra với giao diện tiếng Anh trên điện thoại.
+Mọi điều trong hướng dẫn này mô tả ứng dụng đúng như cách nó hoạt động ở bản phát hành hiện tại; mỗi mục được kiểm tra trên bản phát hành trước khi hướng dẫn được xem là hoàn chỉnh (xem hồ sơ kiểm chứng trong kho mã nguồn, `docs/USER_GUIDE_VALIDATION.md`). Đây là bản dịch trung thành của `docs/USER_GUIDE.md`; các nhãn trong ứng dụng ở đây là nhãn tiếng Việt (Hồ sơ → **Ngôn ngữ hiển thị**). Những mục đánh dấu *(chưa kiểm chứng bằng tiếng Việt)* mới chỉ được kiểm tra với giao diện tiếng Anh trên điện thoại.
 
 ## 1. Ứng dụng này là gì
 
-Learning French with Tracy là một khóa tiếng Pháp miễn phí. Ứng dụng chạy hoàn toàn trên điện thoại của bạn: một lộ trình học gồm sáu phần, một phiên học hằng ngày tự quyết định cần ôn gì, nghe, đọc, nói, viết và các hội thoại ngắn, các bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Không có tài khoản, không quảng cáo và không phân tích dữ liệu. Bảy khóa ngôn ngữ khác thừa hưởng từ mã nguồn mở gốc (Tây Ban Nha, Đức, Ý, Bồ Đào Nha, Nhật, Hàn, Trung) cũng có mặt ở dạng gốc, đơn giản hơn.
+Learning French with Tracy là ứng dụng học ngoại ngữ miễn phí. Ứng dụng có chín khóa đầy đủ cho người Việt (Anh, Pháp, Tây Ban Nha, Bồ Đào Nha, Đức, Ý, Nhật, Trung, Hàn) và một bản tiếng Pháp giải thích bằng tiếng Anh. Ứng dụng chạy hoàn toàn trên điện thoại của bạn: một lộ trình học gồm sáu phần, một phiên học hằng ngày tự quyết định cần ôn gì, nghe, đọc, nói, viết và các hội thoại ngắn, các bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Không có tài khoản, không quảng cáo và không phân tích dữ liệu. Bảy khóa cũ thừa hưởng từ mã nguồn mở gốc, giải thích bằng tiếng Anh và đơn giản hơn, nằm trong **Khoá khác** ở màn hình chọn khóa.
 
 ## 2. Cài đặt
 
 - **iPhone:** từ App Store, hoặc qua lời mời TestFlight trong giai đoạn thử nghiệm. iOS 16.4 trở lên.
 - **Android:** từ Google Play, hoặc qua liên kết thử nghiệm kín; có thể cài trực tiếp tệp `.apk` từ GitHub Releases trong giai đoạn thử nghiệm (Android sẽ cảnh báo “ứng dụng không xác định” với tệp không đến từ cửa hàng). Android 7.0 trở lên.
 
-Ứng dụng cần khoảng 150 MB dung lượng và không cần quyền nào để cài. Các quyền duy nhất nó từng hỏi là micrô và nhận dạng giọng nói, và chỉ khi bạn bắt đầu một bài tập nói.
+Bản tải về nặng khoảng 110 MB và chiếm thêm chỗ sau khi cài. Ứng dụng không cần quyền nào để cài. Các quyền duy nhất nó từng hỏi là micrô và nhận dạng giọng nói, và chỉ khi bạn bắt đầu một bài tập nói.
 
 ## 3. Lần mở đầu tiên
 
-Màn hình đầu tiên hỏi bạn muốn học khóa nào. Tiếng Pháp là khóa mà ứng dụng được xây dựng xoay quanh và có hai bản: một bản giải thích bằng tiếng Việt (`fr-vi`) và một bản giải thích bằng tiếng Anh (`fr-en`) — cùng từ vựng, âm thanh, bài học và bài kiểm tra tiếng Pháp, chỉ khác ngôn ngữ giải thích; mỗi thẻ ghi rõ ("Giải thích bằng …"). Khi ứng dụng hiển thị tiếng Việt, bản tiếng Việt đứng đầu và được chọn sẵn; giữ nguyên (hoặc chạm vào khóa khác). Sau đó chọn **Mục tiêu XP mỗi ngày** — 10, 20, 30 hoặc 50 XP (một bài học được 15 XP, 20 nếu hoàn hảo) — rồi chạm **Học Tiếng Pháp** (nút ghi tên khóa bạn đã chọn). Bạn sẽ vào tab **Học**. Có thể đổi khóa sau tại Hồ sơ → Đang học → **Đổi**.
+Màn hình đầu tiên hỏi bạn muốn học khóa nào. Tiếng Pháp là khóa mà ứng dụng được xây dựng xoay quanh và có hai bản: một bản giải thích bằng tiếng Việt (`fr-vi`) và một bản giải thích bằng tiếng Anh (`fr-en`) — cùng từ vựng, âm thanh, bài học và bài kiểm tra tiếng Pháp, chỉ khác ngôn ngữ giải thích; mỗi thẻ ghi rõ ("Giải thích bằng …"). Khi ứng dụng hiển thị tiếng Việt, khóa tiếng Anh được chọn sẵn; hãy chạm vào khóa bạn muốn học. Sau đó chọn **Mục tiêu XP mỗi ngày** — 10, 20, 30 hoặc 50 XP (một bài học được 15 XP, 20 nếu hoàn hảo) — rồi chạm **Học …** (nút ghi tên khóa bạn đã chọn). Bạn sẽ vào tab **Học**. Có thể đổi khóa sau tại Hồ sơ → Đang học → **Đổi**.
 
 ## 4. Chọn tiếng Pháp
 
-Tiếng Pháp và tám khóa khác cho người Việt, gồm tiếng Tây Ban Nha (`es-vi`), tiếng Đức (`de-vi`), tiếng Ý (`it-vi`), tiếng Bồ Đào Nha (`pt-vi`), tiếng Nhật (`ja-vi`), tiếng Trung (`zh-vi`), tiếng Hàn (`ko-vi`) và tiếng Anh (`en-vi`), là các khóa có đầy đủ tính năng: phiên Hôm nay, nghe, nói, viết, hội thoại, bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Cả hai bản tiếng Pháp đều có đủ. Trí nhớ tiếng Pháp của bạn dùng chung cho hai bản: một từ bạn ôn ở bản này cũng chính là thẻ ghi nhớ ở bản kia, kết quả bài kiểm tra điểm bắt đầu và bài kiểm tra cũng được giữ chung — chỉ số bài đã hoàn thành và XP được tính riêng theo từng bản. Phần giải thích tiếng Việt của bản `fr-vi` đang chờ người bản ngữ duyệt (xem `release/KNOWN_LIMITATIONS.md`); phần tiếng Pháp, âm thanh và cách chấm giống hệt bản tiếng Anh. Các khóa khác có lộ trình học, luyện lại lỗi sai và ôn từ.
+Tiếng Pháp và tám khóa khác cho người Việt, gồm tiếng Tây Ban Nha (`es-vi`), tiếng Đức (`de-vi`), tiếng Ý (`it-vi`), tiếng Bồ Đào Nha (`pt-vi`), tiếng Nhật (`ja-vi`), tiếng Trung (`zh-vi`), tiếng Hàn (`ko-vi`) và tiếng Anh (`en-vi`), là các khóa có đầy đủ tính năng: phiên Hôm nay, nghe, nói, viết, hội thoại, bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Cả hai bản tiếng Pháp đều có đủ. Trí nhớ tiếng Pháp của bạn dùng chung cho hai bản: một từ bạn ôn ở bản này cũng chính là thẻ ghi nhớ ở bản kia, kết quả bài kiểm tra điểm bắt đầu và bài kiểm tra cũng được giữ chung — chỉ số bài đã hoàn thành và XP được tính riêng theo từng bản. Phần giải thích tiếng Việt của bản `fr-vi` do AI viết và duyệt, chưa có người bản ngữ đọc (xem `release/KNOWN_LIMITATIONS.md`); phần tiếng Pháp, âm thanh và cách chấm giống hệt bản tiếng Anh. Các khóa khác có lộ trình học, luyện lại lỗi sai và ôn từ.
 
 ### Luyện thi DELF A1 (`fr-vi` và `fr-en`)
 
@@ -44,7 +44,7 @@ Những điều nên biết:
 
 Khóa `es-vi` dạy tiếng Tây Ban Nha chuẩn Tây Ban Nha đến trình độ A1 — các từ Mỹ Latinh thông dụng (boleto, jugo, carro…) luôn được chấp nhận và hiện thành ghi chú — với cùng cấu trúc sáu phần như tiếng Pháp; mọi lời giải thích, câu hỏi và phản hồi đều bằng tiếng Việt. Khóa cũ `es-en` (giải thích bằng tiếng Anh) vẫn còn trong **Khoá khác** ở màn hình chọn khóa để tiến độ cũ không mất, nhưng không còn hiện khi bắt đầu lần đầu. Trong lúc phần tiếng Việt của khóa còn đang được duyệt, tab Học hiện nhãn **Bản beta — nội dung đang được duyệt**; nhãn tự tắt khi bản duyệt được ký.
 
-Thẻ **Luyện thi DELE A1** ở tab Luyện tập mở phần luyện thi theo định dạng công khai năm 2020 của kỳ thi DELE A1 (Instituto Cervantes): Đọc (45 phút, 4 bài), Nghe (25 phút, 4 bài), Viết (25 phút, một biểu mẫu và một đoạn ngắn) và Nói (khoảng 10 phút, 3 bài). Một số bài ghép nhiều câu hỏi với một danh sách văn bản hoặc đáp án đánh chữ (A–I), giống kỳ thi thật. Bạn có thể **Luyện từng phần** (không tính giờ, có đáp án sau mỗi câu) hoặc **Thi thử có giờ** với hai đề song song A và B — làm lại sẽ nhận đề còn lại. Hết giờ một phần thì phần đó kết thúc, câu chưa làm được tính là chưa trả lời. Kết quả hiện điểm từng phần, hai nhóm điểm (Đọc + Viết, Nghe + Nói), mỗi nhóm cần 30 trên 50 điểm, và **mức sẵn sàng ước tính**. Đây không phải điểm thi thật, không do Instituto Cervantes cấp và không dự đoán kết quả kỳ thi. Mọi câu hỏi đều do khóa học tự soạn. Nút **Luyện từ vựng của các câu này** mở một phiên ôn từ bình thường (có ghi vào trí nhớ) với các từ trong những câu bạn làm sai. Nếu thiết bị không ghi âm được, phần Nói được bỏ qua và kết quả chỉ ghi "chưa đủ dữ liệu để ước tính". Âm thanh của các bài nghe tiếng Tây Ban Nha sẽ có sau khi quy trình tạo âm thanh chạy xong; trước đó các câu nghe hiện nút bỏ qua khi thiếu âm thanh.
+Thẻ **Luyện thi DELE A1** ở tab Luyện tập mở phần luyện thi theo định dạng công khai năm 2020 của kỳ thi DELE A1 (Instituto Cervantes): Đọc (45 phút, 4 bài), Nghe (25 phút, 4 bài), Viết (25 phút, một biểu mẫu và một đoạn ngắn) và Nói (khoảng 10 phút, 3 bài). Một số bài ghép nhiều câu hỏi với một danh sách văn bản hoặc đáp án đánh chữ (A–I), giống kỳ thi thật. Bạn có thể **Luyện từng phần** (không tính giờ, có đáp án sau mỗi câu) hoặc **Thi thử có giờ** với hai đề song song A và B — làm lại sẽ nhận đề còn lại. Hết giờ một phần thì phần đó kết thúc, câu chưa làm được tính là chưa trả lời. Kết quả hiện điểm từng phần, hai nhóm điểm (Đọc + Viết, Nghe + Nói), mỗi nhóm cần 30 trên 50 điểm, và **mức sẵn sàng ước tính**. Đây không phải điểm thi thật, không do Instituto Cervantes cấp và không dự đoán kết quả kỳ thi. Mọi câu hỏi đều do khóa học tự soạn. Nút **Luyện từ vựng của các câu này** mở một phiên ôn từ bình thường (có ghi vào trí nhớ) với các từ trong những câu bạn làm sai. Nếu thiết bị không ghi âm được, phần Nói được bỏ qua và kết quả chỉ ghi "chưa đủ dữ liệu để ước tính".
 
 ### Tiếng Đức cho người Việt (`de-vi`) và luyện thi Goethe A1
 
@@ -92,21 +92,23 @@ Tab Học hiển thị lộ trình: các phần, chương và nút bài học. B
 
 ## 7. Các phần và chương
 
-1. **Section 1: Beginner** — chương *Basics 1*, *Greetings*, *Food*, *Animals*, *Travel*.
-2. **Section 2: Building blocks** — *Gender & Articles*, *High-Yield Verbs*, *Cognates & False Friends*, *Numbers 0–100*, *Connected French* (nối âm và lược âm).
-3. **Section 3: Understand everyday French** — *Écoute !*, *Messages & panneaux*, *Annonces & consignes*, *Petits dialogues*, *Petites histoires* (nghe và đọc).
-4. **Section 4: Speak your first French** — *Dis bonjour !*, *Je me présente*, *Les chiffres à voix haute*, *Décris-le !*.
-5. **Section 5: Write everyday French** — *Écris qui tu es*, *Des phrases simples*, *Petits messages*, *Formulaires et messages*.
-6. **Section 6: Talk with someone** — *Premiers échanges*, *Au café, au magasin*, *Trouver son chemin*, *Faire des projets* (hội thoại với giọng của bạn đồng hành).
+Khóa tiếng Pháp giải thích bằng tiếng Việt có sáu phần; các khóa khác cũng chia sáu phần với chương riêng.
 
-Tên phần và chương là nội dung khóa học (tiếng Anh/Pháp) cho đến khi có khóa tiếng Pháp dành cho người Việt. Mỗi phần kết thúc bằng một **bài kiểm tra** (phần 6 dẫn tới bài kiểm tra A1 tổng kết).
+1. **Phần 1: Nhập môn** — *Căn bản 1*, *Chào hỏi*, *Đồ ăn*, *Động vật*, *Đi lại*.
+2. **Phần 2: Viên gạch nền** — *Giống & Mạo từ*, *Những động từ dùng nhiều nhất*, *Từ đồng nguyên & Từ dễ nhầm*, *Số từ 0 đến 100*, *Tiếng Pháp nối âm*.
+3. **Phần 3: Hiểu tiếng Pháp hằng ngày** — *Écoute !*, *Messages & panneaux*, *Annonces & consignes*, *Petits dialogues*, *Petites histoires* (nghe và đọc).
+4. **Phần 4: Nói những câu tiếng Pháp đầu tiên** — *Dis bonjour !*, *Je me présente*, *Les chiffres à voix haute*, *Décris-le !*.
+5. **Phần 5: Viết tiếng Pháp hằng ngày** — *Écris qui tu es*, *Des phrases simples*, *Petits messages*, *Formulaires et messages*.
+6. **Phần 6: Trò chuyện với ai đó** — *Premiers échanges*, *Au café, au magasin*, *Trouver son chemin*, *Faire des projets* (hội thoại với một giọng đọc).
+
+Mỗi phần kết thúc bằng một **bài kiểm tra** (phần 6 dẫn tới bài kiểm tra A1 tổng kết).
 
 ## 8. Các dạng bài tập trong bài học
 
 - **Chọn** nghĩa (chạm một trong bốn lựa chọn; nút loa phát tiếng Pháp).
 - **Sắp xếp từ** thành câu từ ngân hàng từ.
 - **Ghép** các cặp từ.
-- **Gõ** bản dịch (dấu được chấp nhận có hoặc không có dấu phụ; lỗi gõ ở từ ngắn sẽ được đánh dấu).
+- **Gõ** bản dịch (gõ có dấu hay không dấu đều được; lỗi gõ ở từ ngắn sẽ được đánh dấu).
 - **Điền vào chỗ trống** trong câu.
 - Riêng tiếng Pháp: **chọn mạo từ** (le/la/l'/les), **chia** động từ trong câu khuyết, bài **số đếm**, và thẻ khái niệm giải thích quy tắc trước khi bạn luyện.
 - Bài nghe và đọc (phần 3), nói (phần 4), viết (phần 5) và hội thoại (phần 6) — mô tả bên dưới.
@@ -115,9 +117,9 @@ Chạm **Kiểm tra** để chấm câu trả lời, **Tiếp tục** để đi 
 
 ## 9. Từ vựng
 
-Luyện tập → **Mở từ vựng** (cũng ở đầu tab Học) mở trình duyệt từ vựng. Lọc theo **Tất cả / Đã học / Chưa học / Danh từ / Động từ / Cụm từ**, sắp xếp **Theo khóa học**, hoặc tìm bằng tiếng Pháp hay tiếng Anh. Mỗi từ hiển thị nghĩa, mạo từ và giống, cách phát âm, một câu ví dụ, và thanh độ nhớ.
+Luyện tập → **Mở từ vựng** (cũng ở đầu tab Học) mở danh sách từ vựng. Lọc theo **Tất cả / Đã học / Chưa học / Danh từ / Động từ / Cụm từ**, sắp xếp **Theo khóa học**, hoặc tìm bằng ngôn ngữ đang học hoặc bằng nghĩa. Mỗi từ hiển thị nghĩa, mạo từ và giống, cách phát âm, một câu ví dụ, và thanh độ nhớ.
 
-## 10. Từ điển phong phú
+## 10. Từ điển chi tiết
 
 Mỗi từ tiếng Pháp trong khóa có một mục: từ loại, giống, cách phát âm (từ cơ sở dữ liệu từ vựng Lexique), câu ví dụ kèm bản dịch, và các từ dễ nhầm cần phân biệt. Chạm một từ trong bài đọc để mở mục của nó.
 
@@ -135,7 +137,7 @@ Mỗi từ tiếng Pháp trong khóa có một mục: từ loại, giống, các
 
 ## 12. Hôm nay
 
-Tab **Hôm nay** xây một phiên từ những gì trí nhớ của bạn cần: các lượt ôn đến hạn trước (dễ quên nhất trước), rồi nội dung mới từ chương hiện tại, rồi luyện tập hỗn hợp, rồi một màn ghép từ ngắn để kết thúc. Chọn **Độ dài phiên học** — 5, 10 hoặc 15 phút — và chạm **Bắt đầu phiên hôm nay**. Trên thiết bị ghi âm được, công tắc **Lúc này không nói được** xuất hiện phía trên nút: bật lên thì các lượt ôn nói được để ngoài phiên đó và vẫn đến hạn.
+Tab **Hôm nay** xây một phiên từ những gì trí nhớ của bạn cần: các lượt ôn đến hạn trước (dễ quên nhất trước), rồi nội dung mới từ chương hiện tại, rồi luyện tập hỗn hợp, rồi một màn ghép từ ngắn để kết thúc. Chọn **Độ dài phiên học** — 5, 10 hoặc 15 phút — và chạm **Bắt đầu phiên hôm nay**. Trên thiết bị ghi âm được, công tắc **Lúc này không nói được** xuất hiện phía trên nút: bật lên thì phiên đó không có lượt ôn nói; các lượt ấy vẫn đến hạn.
 
 **Khi quay lại sau một thời gian nghỉ.** Nếu bạn nghỉ hơn ba ngày và có từ năm từ đang chờ, tab Hôm nay mở đầu bằng một phiên nhỏ (độ dài 5 phút): khoảng năm phút, hỏi trước những từ có lẽ bạn vẫn còn nhớ, không có từ mới. Các từ còn lại được chia ra những ngày tới. Trong một tuần, app không đếm số từ đã chờ.
 
@@ -159,7 +161,7 @@ Luyện tập → **Ôn từ vựng**, **Ôn nghe** và **Ôn nói** mỗi mục
 
 ## 14. Luyện nghe
 
-Bài nghe phát một đoạn ghi âm (**Phát âm thanh**, rồi **Phát lại**). Chạm **Chậm** để nghe lại chậm hơn. Khi luyện tập bạn có thể nghe lại bao nhiêu lần tùy ý; trong bài kiểm tra có chấm điểm, số lượt nghe bị giới hạn và được hiển thị. Trả lời câu hỏi hiểu, rồi **Kiểm tra**.
+Bài nghe phát một đoạn ghi âm (**Phát âm thanh**, rồi **Phát lại**). Chạm **Chậm** để nghe lại chậm hơn. Khi luyện tập bạn có thể nghe lại bao nhiêu lần tùy ý; trong bài kiểm tra có chấm điểm, số lượt nghe bị giới hạn và được hiển thị. Trả lời câu hỏi về nội dung, rồi **Kiểm tra**.
 
 **Phòng luyện tai.** Một số khoá có những âm rất dễ nghe lẫn. Khi app có đủ đoạn ghi âm cho các âm đó, mục Luyện tập có thẻ **Phòng luyện tai**; khoá chưa có thì không có thẻ này. Phần này cần nghe được tiếng, đeo tai nghe thì dễ nghe hơn. Với mỗi nhóm âm:
 
@@ -195,9 +197,9 @@ Bài nói đầu tiên xin quyền **micrô** và **nhận dạng giọng nói**
 - iPhone: Cài đặt → Quyền riêng tư & Bảo mật → Micrô, và Cài đặt → Quyền riêng tư & Bảo mật → Nhận dạng giọng nói.
 - Android: Cài đặt → Ứng dụng → Learning French with Tracy → Quyền → Micrô.
 
-## 17. Hành vi nhận dạng giọng nói của thiết bị và mạng
+## 17. Nhận dạng giọng nói: khi nào cần mạng
 
-Việc nhận dạng do dịch vụ hệ thống của thiết bị thực hiện, không phải ứng dụng. Trước lượt thử đầu tiên, ứng dụng kiểm tra xem thiết bị có gói tiếng Pháp ngoại tuyến hay không. Nếu không, bạn thấy thông báo: *Nhận dạng giọng nói do dịch vụ hệ thống của thiết bị cung cấp. Nếu không có gói Tiếng Pháp ngoại tuyến, dịch vụ này có thể dùng Internet để nhận dạng lời bạn nói. Bản thân ứng dụng không bao giờ tải lên hay lưu bản ghi âm của bạn — và bạn luôn có thể bỏ qua phần nói.* Chạm **Đã hiểu** để tiếp tục hoặc bỏ qua. Ứng dụng xóa bản ghi tạm của mỗi lượt thử khi bước kết thúc và không giữ bản ghi lời nói nào. *(chưa kiểm chứng bằng tiếng Việt)*
+Việc nhận dạng do dịch vụ hệ thống của thiết bị thực hiện, không phải ứng dụng. Trước lượt thử đầu tiên, ứng dụng kiểm tra xem thiết bị có gói ngoại tuyến cho ngôn ngữ đang học hay không. Nếu không, bạn thấy thông báo (ví dụ với tiếng Pháp): *Nhận dạng giọng nói do dịch vụ hệ thống của thiết bị cung cấp. Nếu không có gói Tiếng Pháp ngoại tuyến, dịch vụ này có thể dùng Internet để nhận dạng lời bạn nói. Bản thân ứng dụng không bao giờ tải lên hay lưu bản ghi âm của bạn — và bạn luôn có thể bỏ qua phần nói.* Chạm **Đã hiểu** để tiếp tục hoặc bỏ qua. Ứng dụng xóa bản ghi tạm của mỗi lượt thử khi bước kết thúc và không giữ bản ghi lời nói nào. *(chưa kiểm chứng bằng tiếng Việt)*
 
 ## 18. Luyện viết
 
@@ -205,15 +207,15 @@ Luyện tập → **Luyện viết** (và các bài phần 5) cho các bài vi�
 
 ## 19. Luyện hội thoại
 
-Luyện tập → **Trò chuyện** bắt đầu một cuộc trao đổi nói ngắn với giọng của bạn đồng hành: chào hỏi, gọi món, hỏi đường, mua vé. Mỗi lượt của bạn được ghi âm như bài nói; bạn đồng hành đáp lại những gì bạn nói. Nếu bạn chưa hiểu, chạm **Nghe lại**, hoặc nói thẳng bằng ngôn ngữ đang học ("Can you say that again, please?"): đó là nhờ giúp, không phải câu trả lời, nên không mất gì. Riêng khoá tiếng Pháp tạm thời chỉ có nút. Nếu bạn đồng hành không hiểu, họ nói lại cách khác một lần; **Bỏ qua bước này** để đi tiếp. Bản ghi cuộc trao đổi ở lại trên màn hình để bạn đọc lại.
+Luyện tập → **Trò chuyện** bắt đầu một cuộc trao đổi nói ngắn với giọng của người đối thoại: chào hỏi, gọi món, hỏi đường, mua vé. Mỗi lượt của bạn được ghi âm như bài nói; người đối thoại đáp lại những gì bạn nói. Nếu bạn chưa hiểu, chạm **Nghe lại**, hoặc nói thẳng bằng ngôn ngữ đang học ("Can you say that again, please?"): đó là nhờ giúp, không phải câu trả lời, nên không mất gì. Riêng khoá tiếng Pháp tạm thời chỉ có nút. Nếu người đối thoại không hiểu, họ nói lại cách khác một lần; **Bỏ qua bước này** để đi tiếp. Bản ghi cuộc trao đổi ở lại trên màn hình để bạn đọc lại.
 
 ## 20. Đọc
 
-Bài đọc (phần 3) là các thông báo, tin nhắn và văn bản ngắn. Chạm bất kỳ từ nào để xem nghĩa. Trả lời câu hỏi hiểu; trong bài kiểm tra, đoạn văn vẫn hiển thị khi bạn trả lời.
+Bài đọc (phần 3) là các thông báo, tin nhắn và văn bản ngắn. Chạm bất kỳ từ nào để xem nghĩa. Trả lời câu hỏi về nội dung; trong bài kiểm tra, đoạn văn vẫn hiển thị khi bạn trả lời.
 
 ### Đọc & nghe (truyện phân cấp)
 
-Tiếng Pháp, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` và `en-vi` có các truyện ngắn (150–400 từ) viết gần như hoàn toàn bằng những từ khóa học dạy. Mỗi khoá còn có 6 truyện siêu ngắn (50–100 từ) chỉ dùng từ của 3 unit đầu, dành cho những ngày đầu; các truyện này đọc bằng giọng của máy. Thẻ **Truyện hôm nay** chỉ gợi ý truyện có tối đa 10 từ mới với bạn; nếu chưa có truyện như vậy, thẻ cho biết bạn cần học thêm bao nhiêu từ. Mở truyện từ Luyện tập → **Đọc & nghe**, hoặc từ **Truyện hôm nay** ở thẻ Hôm nay. Danh sách đưa lên đầu truyện có **3–6 từ mới với bạn**, tính từ những từ bạn đã học; mỗi truyện ghi cấp (1–4) và số từ mới với bạn.
+Tiếng Pháp, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` và `en-vi` có các truyện ngắn (150–400 từ) viết gần như hoàn toàn bằng những từ khóa học dạy. Mỗi khoá còn có vài truyện siêu ngắn (2 đến 7 truyện) chỉ dùng từ của 3 chương đầu, dành cho những ngày đầu; các truyện này đọc bằng giọng của máy. Thẻ **Truyện hôm nay** chỉ gợi ý truyện có tối đa 10 từ mới với bạn; nếu chưa có truyện như vậy, thẻ cho biết bạn cần học thêm bao nhiêu từ. Mở truyện từ Luyện tập → **Đọc & nghe**, hoặc từ **Truyện hôm nay** ở tab Hôm nay. Danh sách đưa lên đầu truyện có **3–6 từ mới với bạn**, tính từ những từ bạn đã học; mỗi truyện ghi cấp (1–4) và số từ mới với bạn.
 
 Trong màn hình đọc:
 - **Nghe** phát truyện từng câu một và tô sáng câu đang đọc; nút loa ở một dòng phát từ câu đó.
@@ -255,11 +257,11 @@ Hồ sơ → **Mục tiêu Tiếng Pháp của bạn** hiển thị năm kỹ n�
 
 ## 24. Vì sao đây không phải chứng chỉ chính thức
 
-Ước tính là những gì các bài kiểm tra của chính khóa này quan sát được. Đây không phải kỳ thi CEFR chính thức, không phải chứng chỉ và không được cơ quan nào công nhận; trình độ chính thức chỉ có được qua một kỳ thi được công nhận. Màn hình Mục tiêu nói điều này bằng lời của chính nó ở **Ước tính này là gì và không phải là gì**.
+Ước tính là những gì các bài kiểm tra của chính khóa này quan sát được. Đây không phải kỳ thi CEFR chính thức, không phải chứng chỉ và không được cơ quan nào công nhận; trình độ chính thức chỉ có được qua một kỳ thi được công nhận. Màn hình Mục tiêu cũng nói rõ điều này ở **Ước tính này là gì và không phải là gì**.
 
 ## 25. Màn hình Mục tiêu
 
-Ngoài ước tính, màn hình Mục tiêu cho bạn **Tìm điểm bắt đầu của bạn** / **Làm lại bài kiểm tra**. Khi điểm bắt đầu của bạn ở sau đầu lộ trình, màn hình còn có **Đặt lại điểm bắt đầu** (kèm xác nhận: *Giữ nguyên* hoặc *Đặt lại*); nếu không, nó ghi *Bắt đầu từ đầu.* Đặt lại điểm bắt đầu không bao giờ xóa bài đã hoàn thành hay lịch sử ôn tập.
+Ngoài ước tính, màn hình Mục tiêu cho bạn **Tìm điểm bắt đầu của bạn** / **Làm lại bài kiểm tra**. Khi điểm bắt đầu của bạn không nằm ở đầu lộ trình, màn hình còn có **Đặt lại điểm bắt đầu** (kèm xác nhận: *Giữ nguyên* hoặc *Đặt lại*); nếu không, nó ghi *Bắt đầu từ đầu.* Đặt lại điểm bắt đầu không bao giờ xóa bài đã hoàn thành hay lịch sử ôn tập.
 
 ## 26. XP, chuỗi ngày và hoạt động
 
@@ -275,13 +277,13 @@ Hồ sơ → Dữ liệu → **Nhập tiến độ** (*Khôi phục từ tệp s
 
 ## 29. Dữ liệu và quyền riêng tư
 
-Mọi thứ nằm trên thiết bị của bạn: một cơ sở dữ liệu cục bộ giữ thẻ và lịch sử ôn, một kho cài đặt giữ mọi thứ còn lại. Lần đầu một phiên bản có cơ sở dữ liệu cục bộ khởi động trên tiến độ cũ, nó chuyển lịch sử của bạn sang một lần và giữ bản sao tiến độ cũ là `progress-before-v4-<ngày>.json` trong thư mục tài liệu của ứng dụng. Ứng dụng không tự gửi yêu cầu mạng nào, không có tài khoản, không phân tích dữ liệu và không quảng cáo. Phần nói dùng bộ nhận dạng hệ thống của thiết bị (xem mục 17). Xóa ứng dụng sẽ xóa toàn bộ dữ liệu của nó. Chính sách đầy đủ ở Hồ sơ → **Quyền riêng tư** và trên trang web.
+Mọi thứ nằm trên thiết bị của bạn: một cơ sở dữ liệu cục bộ giữ thẻ và lịch sử ôn, một kho cài đặt giữ mọi thứ còn lại. Lần đầu một phiên bản có cơ sở dữ liệu cục bộ khởi động trên tiến độ cũ, nó chuyển lịch sử của bạn sang một lần và giữ bản sao tiến độ cũ là `progress-before-v4-<ngày>.json` trong thư mục tài liệu của ứng dụng. Ứng dụng không tự gửi yêu cầu mạng nào, không có tài khoản, không phân tích dữ liệu và không quảng cáo. Phần nói dùng bộ nhận dạng hệ thống của thiết bị (xem mục 17). Xóa ứng dụng sẽ xóa toàn bộ dữ liệu của nó. Chính sách đầy đủ ở Hồ sơ → **Quyền riêng tư** và trên trang web. Không có AI nào chấm hay giải thích bài của bạn: ứng dụng tìm và giải thích lỗi bằng các quy tắc có sẵn trong nó.
 
 ## 30. Trợ năng
 
 Mọi điều khiển đều có nhãn và trạng thái cho trình đọc màn hình; câu trả lời đúng và sai được đánh dấu bằng ký hiệu và chữ, không chỉ bằng màu; cỡ chữ theo hệ thống (bài đọc tới 200%); chế độ tối theo hệ thống hoặc lựa chọn của bạn ở Hồ sơ → **Giao diện** (*Theo thiết bị / Sáng / Tối*). Các bước nói luôn có thể bỏ qua. Xem tuyên bố trợ năng trên trang web để biết trạng thái hiện tại theo từng tính năng.
 
-Ngôn ngữ của chính ứng dụng — mọi màn hình, nút, gợi ý và thông báo — là tiếng Việt hoặc tiếng Anh: Hồ sơ → **Ngôn ngữ hiển thị** (*Theo thiết bị / Tiếng Việt / English*). *Theo thiết bị* dùng ngôn ngữ của điện thoại (tiếng Việt trên máy đặt tiếng Việt, còn lại là tiếng Anh). Nội dung khóa học (nghĩa từ, câu hỏi, sổ tay) giữ ngôn ngữ mà khóa được viết; khóa tiếng Pháp được chú nghĩa bằng tiếng Anh cho đến khi khóa tiếng Pháp dành cho người Việt ra mắt.
+Ngôn ngữ của chính ứng dụng — mọi màn hình, nút, gợi ý và thông báo — là tiếng Việt hoặc tiếng Anh: Hồ sơ → **Ngôn ngữ hiển thị** (*Theo thiết bị / Tiếng Việt / English*). *Theo thiết bị* dùng ngôn ngữ của điện thoại (tiếng Việt trên máy đặt tiếng Việt, còn lại là tiếng Anh). Nội dung khóa học (nghĩa từ, câu hỏi, sổ tay) giữ ngôn ngữ mà khóa được viết. Tiếng Pháp có cả hai bản.
 
 ## 31. Dùng ngoại tuyến
 
@@ -305,7 +307,7 @@ Bài học, Hôm nay, từ vựng, đoạn nghe, đọc, viết và bài kiểm 
 - **Không có lượt ôn đến hạn:** học một bài mới trên lộ trình; Hôm nay sẽ có nội dung vào ngày mai.
 - **Đặt lại điểm bắt đầu:** Hồ sơ → Mục tiêu Tiếng Pháp của bạn → Đặt lại điểm bắt đầu.
 - **Nhập bản sao lưu thất bại:** dùng tệp do Xuất tiến độ tạo; không chỉnh sửa tệp; tệp bị cắt hoặc từ phiên bản mới hơn sẽ bị từ chối và không có gì thay đổi.
-- **Chữ to hoặc lỗi bố cục:** mọi màn hình đều cuộn được; nếu một điều khiển không với tới ở cỡ chữ của bạn, hãy báo bằng mẫu trợ năng.
+- **Chữ to hoặc lỗi bố cục:** mọi màn hình đều cuộn được; nếu có nút không chạm tới được ở cỡ chữ của bạn, hãy báo bằng mẫu trợ năng.
 - **Cảnh báo cài ngoài cửa hàng trên Android:** bình thường với tệp không cài từ Google Play.
 - **Câu hỏi về quyền riêng tư:** Hồ sơ → Quyền riêng tư, hoặc trang Hỗ trợ.
 
@@ -315,8 +317,8 @@ Bài học, Hôm nay, từ vựng, đoạn nghe, đọc, viết và bài kiểm 
 
 ## 35. Giấy phép và ghi công
 
-Hồ sơ → **Giấy phép & ghi công** (*Thông báo phần mềm và nguồn dữ liệu.*) liệt kê mọi nguồn của bên thứ ba: nền tảng Lingo Lessons (MIT), dữ liệu từ vựng Lexique 4 (CC BY-SA 4.0), bộ lập lịch FSRS (ts-fsrs, MIT), và — ở mục **Âm thanh** — Piper (MIT) cùng từng giọng đọc được dùng để tổng hợp âm thanh đi kèm và giấy phép của nó. Danh sách tương tự có trên trang web.
+Hồ sơ → **Giấy phép & ghi công** (*Thông báo phần mềm và nguồn dữ liệu.*) ghi công các nguồn: nền tảng Lingo Lessons (MIT), dữ liệu từ vựng Lexique 4 (CC BY-SA 4.0), bộ lập lịch FSRS (ts-fsrs, MIT), và — ở mục **Âm thanh** — các bản thu, giọng đọc và công cụ đọc tạo ra âm thanh đi kèm, mỗi mục có giấy phép. Danh sách đầy đủ, gồm cả công cụ dựng, là tệp `ATTRIBUTIONS.md` trong kho mã nguồn.
 
 ## 36. Hỗ trợ và liên hệ
 
-Trang Hỗ trợ trên trang web có FAQ và các kênh liên hệ; báo lỗi gửi tới GitHub Issues với các mẫu cho lỗi, vấn đề âm thanh hoặc giọng nói, vấn đề trợ năng và sửa tiếng Pháp. Email hỗ trợ là duymank250997@gmail.com (có thể thay đổi ở phiên bản sau; trang Hỗ trợ luôn hiển thị địa chỉ hiện tại). Không bao giờ gửi bản ghi âm giọng nói.
+Trang Hỗ trợ trên trang web có FAQ và các kênh liên hệ; báo lỗi gửi tới GitHub Issues với các mẫu cho lỗi, vấn đề âm thanh hoặc giọng nói, vấn đề trợ năng và sửa nội dung khóa học. Email hỗ trợ là duymank250997@gmail.com (có thể thay đổi ở phiên bản sau; trang Hỗ trợ luôn hiển thị địa chỉ hiện tại). Không bao giờ gửi bản ghi âm giọng nói.

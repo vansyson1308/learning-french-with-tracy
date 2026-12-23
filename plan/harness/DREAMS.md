@@ -40,6 +40,9 @@ Fifteen ideas from three dreamers; the four strongest went to a refuter with run
 
 Not judged yet, in the dreamers' words: Đứng giữa (the learner interprets between two people), Tờ lương (a payslip read through Hán-Việt), Khách nào vừa vào (one hotel desk, six languages), Bàn hai phía, Phụ đề có vai vế, Hộp đen, Nói sao làm vậy (the partner does literally what was said), Còn cách nữa (other right ways after an answer), Tiếng Việt phát sáng, Mượn của chính mình.
 
+## 2026-12-23 · after P3d-pt and P6a
+Steps 3 to 6 skipped, as the last two dreams kept nothing. What the reviewers caught that a test could have: the condition that read a file's existence instead of its flag (now reads the flag), and conversations probed only with commas (now `interaction-no-comma.test.ts`).
+
 ## Seeds (22/12/2026, from the coordinator)
 | Idea | Why it is exciting | What must be true first |
 |---|---|---|

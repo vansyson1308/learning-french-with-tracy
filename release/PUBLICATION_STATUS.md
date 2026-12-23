@@ -5,6 +5,20 @@ every gate; the exact status lines at the bottom are the ones the final
 report repeats. Success states are never conflated: ENGINEERING COMPLETE
 → DEVICE ACCEPTED → STORE READY → SUBMITTED → LIVE.
 
+## The v1.0 candidate (2026-12-22)
+
+What is ready and what only the owner can do. The measured page is `V1_ACCEPTANCE.md`; the table below keeps the history of the earlier gates.
+
+| Item | State | Where |
+|---|---|---|
+| Store text, Vietnamese and English | written, checked by a test against Google's limits and the courses in the app | `PLAY_STORE_LISTING_V1.md` |
+| Console answers, Data safety | written: no data collected, no ads, no purchases | `PLAY_STORE_LISTING.md`, `DATA_SAFETY.md` |
+| Screenshots | taken from the emulator run of the candidate, both languages; the owner may prefer pictures from a phone | `store/android/` |
+| Tester guide, 14-day plan | written | `docs/PLAY_TESTER_GUIDE_VI.md`, `ANDROID_CLOSED_TEST_PLAN.md` |
+| Name of the app (D-3) | **owner**. Until then the app keeps the name it has | `plan/OWNER-FINAL-CHECKLIST.md` |
+| Play account, signing, upload, testers | **owner** | `plan/OWNER-FINAL-CHECKLIST.md` A and F |
+| A walk on a real phone | **owner**; nothing in this repository comes from one | `V1_ACCEPTANCE.md` |
+
 ## Gates
 
 | Gate | State | Evidence / what is missing |

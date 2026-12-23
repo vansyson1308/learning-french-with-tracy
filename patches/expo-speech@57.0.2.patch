@@ -1,0 +1,24 @@
+diff --git a/android/src/main/java/expo/modules/speech/SpeechModule.kt b/android/src/main/java/expo/modules/speech/SpeechModule.kt
+index ed8d2a72383239c7b3d331b0db0b40451f6223e5..8b3ae0e403f6c517492bc4a852854ee1dc278877 100644
+--- a/android/src/main/java/expo/modules/speech/SpeechModule.kt
++++ b/android/src/main/java/expo/modules/speech/SpeechModule.kt
+@@ -145,7 +145,11 @@ class SpeechModule : Module() {
+ 
+   // TextToSpeech object related code
+ 
++  // Patched: the constructor and the assignment below hold the lock that the init listener takes.
++  // Android may report "ready" on the main thread before this thread has stored the instance; the
++  // listener then read null and the app crashed.
+   private val textToSpeech: TextToSpeech by lazy {
++    synchronized(this@SpeechModule) {
+     val newTtsInstance = TextToSpeech(appContext.reactContext) { status: Int ->
+       if (status == TextToSpeech.SUCCESS) {
+         // synchronize because in some cases this runs on another thread and _textToSpeech is null
+@@ -195,6 +199,7 @@ class SpeechModule : Module() {
+     }
+     _textToSpeech = newTtsInstance
+     newTtsInstance
++    }
+   }
+ 
+   // Helpers
