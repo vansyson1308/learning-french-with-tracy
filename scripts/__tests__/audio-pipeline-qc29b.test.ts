@@ -10,7 +10,7 @@ import os from "os";
 import path from "path";
 
 import { asrCacheKey, asrModelId, mergeAsrResults, splitPlanByCache, type AsrPlan } from "../lib/asr-cache";
-import { assetsToMakeAgain, misheardWord, offScript, ownerListeningLines, splitReview, techQaDoc } from "../lib/audio-qa";
+import { assetsToMakeAgain, losesWords, misheardWord, offScript, ownerListeningLines, splitReview, techQaDoc } from "../lib/audio-qa";
 import { packClipRecipe, resynthesisProblems } from "../lib/audio-recipe";
 import { packAssetKey, parseDecodedSec, parseEdgeSilence, QA_THRESHOLDS, technicalIssues, type ClipMeasurement, type TechnicalQa } from "../lib/piper-audio";
 import { buildSynthScript, loadEngines, type Voice } from "../lib/tts";
@@ -267,7 +267,7 @@ describe("a sampled voice that leaves its script (runs 41364808723, 51084502476,
   });
 
   test("its clip is made again when a run is reused, like one that failed the technical checks", () => {
-    const plan = [...bad, ...good].map(([text], i) => ({ clipId: `c${i}`, assetKey: `k${i}`, text, segments: [{ voiceId: voices[0]! }] }));
+    const plan = [...bad, ...good].map(([text], i) => ({ clipId: `c${i}`, assetKey: `k${i}`, language: "fr", text, segments: [{ voiceId: voices[0]! }] }));
     const asr = Object.fromEntries([...bad, ...good].map(([, text], i) => [`c${i}`, { text }]));
     const tech = plan.map((c) => ({ assetKey: c.assetKey, technical: c.assetKey === "k5" ? ("fail" as const) : ("pass" as const) }));
     expect(assetsToMakeAgain(tech, plan, asr).sort()).toEqual(["k0", "k1", "k2", "k3", "k4", "k5"]);
@@ -280,9 +280,35 @@ describe("a sampled voice that leaves its script (runs 41364808723, 51084502476,
       expect(misheardWord(["kokoro-if_sara"], text, heard)).toBe(false);
     }
     for (const [text, heard] of [["Danke schön!", "Dankeschön."], ["der Fuß", "Der Fuss"], ["acht", "8"], ["Ich wohne in der Stadt.", "Ich wohne in der Start."]] as const) expect(misheardWord(nicole, text, heard)).toBe(false);
-    const plan = [{ clipId: "c", assetKey: "k", text: "der Junge", segments: [{ voiceId: nicole[0]! }] }];
+    const plan = [{ clipId: "c", assetKey: "k", language: "de", text: "der Junge", segments: [{ voiceId: nicole[0]! }] }];
     const tech = [{ assetKey: "k", technical: "pass" as const }];
     expect(assetsToMakeAgain(tech, plan, { c: { text: "Ja Junge" } })).toEqual([]);
     expect(assetsToMakeAgain(tech, plan, { c: { text: "Ja Junge" } }, true)).toEqual(["k"]);
+  });
+
+  test("a longer clip that lost a word or says another number is made again, and never fails a run (51160615610)", () => {
+    const nicole = ["parler-de-nicole"];
+    for (const [text, heard] of [
+      ["Kein Problem. Gute Nacht!", "Gute Nacht!"],
+      ["Vier Euro, bitte.", "4 Euro"],
+      ["Ja. Aber im Zug haben wir eine liebe Dame kennengelernt.", "Ja, aber im Zug haben wir eine liebe Dame."],
+      ["Das Ticket kostet zwanzig Euro.", "Das Ticket kostet 20,50 Euro."],
+    ] as const) {
+      expect(losesWords(nicole, "de", text, heard)).toBe(true);
+      expect(losesWords(["kokoro-if_sara"], "de", text, heard)).toBe(false);
+      expect(offScript(nicole, text, heard)).toBeNull();
+    }
+    for (const [text, heard] of [
+      ["Also um zehn Uhr fünfzehn.", "Also um 10.15 Uhr."],
+      ["Null, eins, sieben, sechs — vier, drei, acht, neun.", "0176 4389"],
+      ["Das Ticket kostet zwanzig Euro.", "Das Ticket kostet 20 Euro."],
+      ["Kein Problem. Danke schön!", "Kein Problem. Dankeschön."],
+      ["Tomaten und Obst, zum Beispiel Birnen, zwanzig Prozent billiger.", "Tomaten und Obst, z.B. Birnen, 20% billiger."],
+    ] as const) expect(losesWords(nicole, "de", text, heard)).toBe(false);
+  });
+
+  test("a digit the text has too excuses no missing words", () => {
+    const text = "Am Sonntag um 12 Uhr ist die Ankunft in Wien. Die Großeltern warten am Bahnsteig.";
+    expect(offScript(["parler-de-nicole"], text, "Am Sonntag um 12 Uhr ist die Ankunft in Wien.")).toContain("missing");
   });
 });

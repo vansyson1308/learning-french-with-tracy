@@ -493,7 +493,7 @@ itself.
   recognition is unavailable and the app says so.
 
 ## Voices after D-11 (2026-11-02)
-- French and German audio comes from voices whose whole lineage passes the licence allowlist (`release/AUDIO_PROVENANCE_FINAL.md`). German and the French second voice use Parler-TTS, whose speech some listeners find less natural than the Piper voices it replaced; the clips passed the technical QA and the ASR audit, but nobody has listened to them on a phone yet.
+- French and German audio comes from voices whose whole lineage passes the licence allowlist (`release/AUDIO_PROVENANCE_FINAL.md`). German and the French second voice use Parler-TTS, whose speech some listeners find less natural than the Piper voices it replaced; the clips passed the technical QA and the ASR audit, but nobody has listened to them on a phone yet. About 24 of 873 different German words and short phrases are still not understood by the recogniser, most of them single words such as "ich" or "ab".
 - Korean and Chinese have no bundled audio: MeloTTS declares no training data. `ko-en` and `zh-en` use the device voice. Korean has no clean voice in the pipeline today.
 
 ## Review schedule made visible (P5a, 2026-12-22)

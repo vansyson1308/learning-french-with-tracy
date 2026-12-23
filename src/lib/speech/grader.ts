@@ -182,7 +182,8 @@ function conceptsSatisfied(
 ): boolean {
   if (slots.length === 0) return false;
   const polarity = negationRequired ? {} : rules;
-  const matchTokens = negationAwareMatcher(polarity, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules));
+  const listed = negationRequired ? [] : slots.flat().filter((form) => expressesNegation(rules, form, authored(rules)));
+  const matchTokens = negationAwareMatcher(polarity, transcript, transcriptTokens, (s) => normalizeSpoken(s, rules), rules.conceptRuns, authored(rules), undefined, listed);
   const matchReading =
     transcriptReading === null
       ? null
@@ -240,6 +241,8 @@ export function gradeSpokenAttempt(
   const yesWords = said(rules.yesNo?.yes);
   const opensWithNo = (text: string) => noWords.some((no) => text === no || text.startsWith(`${no} `));
   const asksYes = yesWords.length > 0 && spec.acceptedVariants.some((v) => yesWords.includes(authored(rules)(v)));
+  // "Não trabalho no sábado" among the answers to a yes question: an opening "não" is then no refusal by itself.
+  const listsNo = spec.acceptedVariants.some((v) => opensWithNo(authored(rules)(v)));
   const normalizedVariants = spec.acceptedVariants.map((v) => {
     const normalized = authored(rules)(v);
     return { authored: v, normalized, reading: wholeReading(normalized, rules) };
@@ -274,7 +277,7 @@ export function gradeSpokenAttempt(
     const ownReading = own === transcripts[index] ? heardReading : readingOf(ownNormalized, rules);
     if (
       spec.requiredConcepts &&
-      !(asksYes && opensWithNo(normalized)) &&
+      !(asksYes && !listsNo && opensWithNo(normalized)) &&
       conceptsSatisfied(own, tokens(ownNormalized), ownReading === null ? null : tokens(ownReading), spec.requiredConcepts, rules, negationRequired(), spec.refusedConcepts)
     ) {
       return {

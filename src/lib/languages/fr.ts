@@ -25,6 +25,8 @@ const NEGATION: NegationRules = {
   after: { negators: ["pas", "jamais", "rien"], gap: 0 },
   idioms: ["pas mal", "pas de problème", "de rien", "n'importe", "n'est-ce pas"],
   clauseBreaks: ["mais", "parce", "car", "et", "ou", "quand", "si"],
+  // A second verb with its subject: "je n'aime pas le rouge je préfère les jaunes".
+  clauseStarts: { words: ["je", "j'"], notAfter: ["que", "qu'"] },
 };
 
 /**

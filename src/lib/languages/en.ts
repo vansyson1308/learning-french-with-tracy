@@ -393,6 +393,8 @@ const NEGATION: NegationRules = {
   after: { negators: ["not"], gap: 0 },
   idioms: ["no problem", "no worries", "not only"],
   clauseBreaks: ["but", "because", "so", "and", "or", "although", "though", "if", "when", "while", "since"],
+  // A request after the refusal of something else, heard without a comma: "no thank you just the check", "no can I have the check".
+  clauseStarts: { words: ["can", "could", "just"], notAfter: ["i", "he", "she", "it", "we", "they", "not", "this", "that"] },
 };
 
 /** "don't" → "do", "won't" → "will", "she's" → "she", "John's" → "john": the word a reader looks up. */

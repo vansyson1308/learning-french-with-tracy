@@ -32,8 +32,25 @@ function germanOrdinal(n: number): string {
 const DATIVE = "im|am|vom|zum|beim|dem|den";
 const NOMINATIVE = "der|die|das";
 
+/**
+ * Words the German voice says wrong as they are written, and a spelling it says right. Tried on 2026-12-22 with the
+ * pinned model, three to six takes each, judged by the recogniser: as written 1 of 31 right ("Computer" was heard as
+ * "Kredit", "Vietnam" as "Bernau"), respelled 32 of 33.
+ */
+const GERMAN_SOUNDS: readonly [RegExp, string][] = [
+  [/Computer/gu, "Kompjuter"],
+  [/Internet/gu, "Internett"],
+  [/Vietnam/gu, "Vi-etnam"],
+  [/Fußball/gu, "Fuhsball"],
+  [/Chef/gu, "Scheff"],
+];
+
+/** The same for a word that is a clip by itself. */
+const GERMAN_SINGLE_WORDS: Record<string, string> = { für: "führ", gegen: "gegen.", allein: "allein.", durch: "durch.", holen: "hohlen" };
+
 function spokenGerman(text: string): string {
-  return text
+  if (text in GERMAN_SINGLE_WORDS) return GERMAN_SINGLE_WORDS[text]!;
+  return GERMAN_SOUNDS.reduce((s, [word, sound]) => s.replace(word, sound), text)
     // Quotation marks came out as made-up words in 8 of 11 clips of run 51149953631: „Drucken“ was heard as "Thurundurins Papris".
     .replace(/[„“”"]/gu, "")
     .replace(/(?<!\p{L})ICE(?!\p{L})/gu, "Ih Zeh Eh")
