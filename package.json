@@ -86,5 +86,17 @@
     "lexicon:build": "bun scripts/compile-content.ts",
     "lexicon:check": "bun scripts/compile-content.ts --check"
   },
-  "private": true
+  "private": true,
+  "patchedDependencies": {
+    "expo-speech@57.0.2": "patches/expo-speech@57.0.2.patch"
+  },
+  "expo": {
+    "autolinking": {
+      "android": {
+        "buildFromSource": [
+          "expo-speech"
+        ]
+      }
+    }
+  }
 }

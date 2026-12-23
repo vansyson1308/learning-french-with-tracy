@@ -44,3 +44,4 @@ One line each, newest first, at most 120 lines. The `dream` skill merges duplica
 - 2026-12-22: before a voice run, let the plan be read for what the voice cannot say (digits, quotation marks, foreign words), and after it read the recogniser's text of each clip that is shorter than its script. Making a clip again can also make it worse: compare both takes.
 - 2026-12-22: a condition that only checks that a file exists says "ok" for a file that says "not checked". Read the flag, and name what a script repeats instead of measures.
 - 2026-12-22: guides, README and site are part of a course's definition of done. They still sold a French-only app after eight courses had joined.
+- 2026-12-23: read the stack trace before calling a red emulator lane a flake. The story flow that "timed out" was a crash in expo-speech (a race between two threads, still in its newest version). A patch of an Expo module needs `buildFromSource`, or the prebuilt archive is linked without it.

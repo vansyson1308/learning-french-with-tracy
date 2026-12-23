@@ -68,7 +68,7 @@ What these gates cannot see: no person has listened to the bundled voices, no na
 
 | Budget | Limit | Measured | How |
 |---|---|---|---|
-| Size on an arm64 phone | 150 MB | @@AAB@@ | base and arm64 parts of the unsigned Play bundle, `android-play-aab.yml` @@AABRUN@@ |
+| Size on an arm64 phone | 150 MB | 111.8 MB | base and arm64 parts of the unsigned Play bundle, `android-play-aab.yml` 51219942006 |
 | Audio of one language | 12.0 MB | largest: Italian, 10.3 MB | `content/reports/audio-size.json` |
 | Audio of all languages | 88.0 MB | 71.6 MB | same |
 | Web entry bundle (a course adds 1 to 9 MB when it is opened) | 4.5 MB | 4.14 MB | `gates.sh web`, entry bundle |
