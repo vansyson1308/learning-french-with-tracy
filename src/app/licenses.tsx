@@ -30,8 +30,8 @@ type AttributionEntry = {
   covers: string[];
 };
 const registry = (attributions as { sources: AttributionEntry[] }).sources;
-/** Voices used at pipeline time to synthesize the bundled audio (CC BY / CC0 credits). */
-const voiceEntries = registry.filter((e) => /TTS voice/i.test(e.kind));
+/** Recordings of people, synthetic voices, and the engines that ran them (CC BY asks for the credit). */
+const voiceEntries = [/^recordings/i, /TTS voice/i, /TTS engine/i].flatMap((kind) => registry.filter((e) => kind.test(e.kind)));
 /** Icons and images from outside the project (the round course flags). */
 const artworkEntries = registry.filter((e) => /^artwork/i.test(e.kind));
 /**
@@ -91,7 +91,7 @@ export default function LicensesScreen() {
         <Section title={t("licenses.audio")}>
           <Text style={styles.text}>{t("licenses.audioBody")}</Text>
           {voiceEntries.map((v) => (
-            <View key={v.id} style={styles.sourceRow}>
+            <View key={v.id} style={styles.sourceRow} testID={`licenses-audio-${v.id}`}>
               <Text style={styles.sourceName}>
                 {v.name} — {v.license}
               </Text>

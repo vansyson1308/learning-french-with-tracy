@@ -7,11 +7,12 @@ Anh làm danh sách này một lần, khi bản **v1.0 candidate** đã sẵn s�
 Ký hiệu: ☐ chưa làm · ☑ xong · (từ milestone nào)
 
 **Bản v1.0 candidate đã sẵn sàng (23/12/2026). Nên làm theo thứ tự này:**
-1. **Cài và đi thử trên điện thoại**, 16 bước trong `release/V1_ACCEPTANCE.md`, khoảng 30 phút. Có LỖI nào thì gửi ảnh cho Claude trước khi làm tiếp.
-2. **Chọn tên app (D-3, mục E).** Đề xuất: chọn trước lần tải lên Play đầu tiên, vì sau đó mã gói không đổi được nữa.
-3. **Duyệt từng khoá (mục B).** Đề xuất: đánh ☑ `fr-vi` trước; các khoá khác để nhãn beta trong đợt thử kín cũng được.
-4. **Đối chiếu hai định dạng đề thi (mục B):** QĐ 1481 bản có chữ ký và trang hướng dẫn TOPIK.
-5. **Tài khoản Play, ký bản dựng, 12 người thử trong 14 ngày (mục A và F).**
+1. **Dựng và ký bản cài cho điện thoại.** Git Bash: `bash plan/scripts/build-phone-apk.sh`; rồi cmd: `plan\scripts\sign-apk-windows.cmd 6` (gõ mật khẩu keystore). File cài: `out\learning-french-with-tracy-v1.0.0-rc.6.apk`.
+2. **Cài và dùng thử trên điện thoại**, 16 bước trong `release/V1_ACCEPTANCE.md`, khoảng 30 phút. Có LỖI nào thì gửi ảnh cho Claude trước khi làm tiếp.
+3. **Chọn tên app (D-3, mục E).** Đề xuất: chọn trước lần tải lên Play đầu tiên, vì sau đó mã gói không đổi được nữa.
+4. **Duyệt từng khoá (mục B).** Đề xuất: đánh ☑ `fr-vi` trước; các khoá khác để nhãn beta trong đợt thử kín cũng được.
+5. **Đối chiếu hai định dạng đề thi (mục B):** QĐ 1481 bản có chữ ký và trang hướng dẫn TOPIK.
+6. **Tài khoản Play, ký gói AAB, 12 người thử trong 14 ngày (mục A và F).**
 
 - ☐ **Nghe 4 file mẫu giọng (5 phút) — giọng nào nghe khó chịu/sai thì ghi lại.** Tuỳ chọn, không chặn việc gì. GitHub → Actions → "Voice sampler" → lượt mới nhất → tải artifact `voice-samplers`: `fr.mp3`, `de.mp3`, `pt.mp3`, `en.mp3` (mỗi file khoảng 2 phút: 10 từ, 6 câu, 2 hội thoại, tốc độ thường rồi chậm; file `.txt` cạnh nó ghi câu nào phát lúc nào). (QC 2026-11-03)
 
@@ -20,7 +21,7 @@ Ký hiệu: ☐ chưa làm · ☑ xong · (từ milestone nào)
 
 ## A. Khoá ký và tài khoản (trước khi build bản v1.0 ký)
 - ☐ **Giữ keystore an toàn**: `C:\keys\lft-upload.jks` + hai mật khẩu được sao lưu ngoại tuyến ở hai nơi (không ghi vào file văn bản thường). Đây là khoá đã ký RC3; mọi bản sau phải cùng khoá để cài đè được. (P0)
-- ☐ **Gõ mật khẩu keystore một lần** khi Claude báo bản v1.0 candidate đã build: chạy script ký trong `out\` (tên file Claude ghi ở đầu STATUS), gõ mật khẩu, báo "XONG".
+- ☐ **Gõ mật khẩu keystore một lần** khi Claude báo bản v1.0 candidate đã build: chạy `plan\scripts\sign-apk-windows.cmd 6`, gõ mật khẩu, báo "XONG".
 - ☐ **Đẩy tag** sau khi ký và CI xanh (phiên làm việc không đẩy tag được): `git tag -a v1.0.0 <commit> -m "v1.0.0"` rồi `git push origin v1.0.0`. Các tag RC cũ (rc.3, rc.4) không cần nữa. (P0, P3f)
 - ☐ **Tài khoản Google Play Console** (cá nhân) và chương trình closed test (12 tester × 14 ngày) — làm sớm theo D-16, các bước ở mục F. (P6, D-16)
 - ☐ (Tuỳ chọn, sau v1.0) Apple Developer Program + EAS project nếu muốn bản iOS. (RC2)
@@ -106,6 +107,7 @@ Thay cho mọi lượt test lẻ trước đây (gói P0 RC3, smoke P1d, kiểm 
 - Để anh biết: **chấm phát âm từng âm (P5d) đã đo và bị loại.** Trên 1.126 câu tiếng Anh của 209 người Trung Quốc, chỉ âm S và F đạt mức đúng ≥ 75 % một cách ổn định; phần lớn âm chỉ đúng 10–67 %. Vì vậy app chỉ cho luyện nói theo mẫu, không chấm. Muốn thử lại cần bộ thu âm người Việt có người chấm từng âm (`benchmark/pronunciation/README.md`).
 
 ## E. Thông tin cửa hàng (P6a)
+- ☐ **Chọn tên app (D-3).** Tên hiện tại nói về tiếng Pháp trong khi app dạy chín thứ tiếng. Có tên mới thì báo Claude; phần đổi tên đã có script (`scripts/apply-identity.ts migrate`). Phải xong trước lần tải lên Play đầu tiên.
 - ☐ Xác nhận email hỗ trợ (`release/support-contact.json` hiện là `duymank250997@gmail.com`, tạm thời) và tên nhà phát triển hiển thị trên cửa hàng.
 - ☐ Duyệt nội dung trang cửa hàng tiếng Việt + tiếng Anh và ảnh chụp màn hình Claude chuẩn bị.
 

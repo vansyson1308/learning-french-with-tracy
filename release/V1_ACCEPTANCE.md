@@ -51,7 +51,7 @@ Shown by automatic tests in every pull request. "Emulator" names the flow of the
 | Device acceptance on `main`: Android emulator, API 34 and API 30 | @@DA@@ | @@DARUN@@ |
 | Upgrade from RC3 with learner data; export, wipe, import | @@UP@@ | the `backup-upgrade` lane of the same run |
 | Open P0 or P1 | none declared | `KNOWN_LIMITATIONS.md` |
-| Exam formats checked against the official guide | **open**: seven of nine courses | English: the figures of QĐ 1481 come from a reproduction, not the signed copy. Korean: read in the regulation, not in the guide on topik.go.kr |
+| Exam formats checked against the official guide | **open**: seven of nine courses (Portuguese: times and weights only, the rest is the course's own) | English: the figures of QĐ 1481 come from a reproduction, not the signed copy. Korean: read in the regulation, not in the guide on topik.go.kr |
 | Beta labels | **open**: eight courses still carry one, and none is accepted yet | they go when the owner ticks each review (`plan/OWNER-FINAL-CHECKLIST.md`); French has none |
 
 What these gates cannot see: no person has listened to the bundled voices, no native speaker has read the courses (every review was made by AI), and no screen reader has been tried.
@@ -86,7 +86,7 @@ What these gates cannot see: no person has listened to the bundled voices, no na
 | Build path | unsigned bundle from GitHub, signed by the owner (`PLAY_SIGNING.md`). Nothing has been signed or uploaded |
 | Play account, signing, testers | **owner** |
 
-## Đi thử trên điện thoại (chủ dự án, khoảng 30 phút)
+## Dùng thử trên điện thoại (chủ dự án, khoảng 30 phút)
 
 Chưa ai làm phần này. Cài bản v1.0 đè lên bản cũ, bật **chế độ máy bay**, rồi đi lần lượt. Ghi ĐẠT hoặc LỖI kèm ảnh.
 
@@ -95,9 +95,9 @@ Chưa ai làm phần này. Cài bản v1.0 đè lên bản cũ, bật **chế đ
 | 1 | Mở app sau khi cài đè | Mở trong khoảng 3 giây; chuỗi ngày, điểm và thẻ ôn còn nguyên |
 | 2 | Bộ chọn khoá | Đủ chín khoá từ tiếng Việt; tên khoá không bị cắt |
 | 3 | Khoá Anh hoặc Pháp: bài 1 | Nghe được, nghe chậm được, trả lời xong có nhận xét |
-| 4 | Khoá Nhật và Trung: bài 1 | Chữ hiện rõ, cách đọc hiện dưới chữ |
+| 4 | Khoá Nhật và Trung: bài 1 | Chữ hiện rõ; cách đọc hiện trên chữ (Nhật) hoặc dưới chữ (Trung) |
 | 5 | Khoá Hàn: bài 1 | Có tiếng (giọng của máy); nếu máy không có giọng Hàn, app nói rõ |
-| 6 | Hôm nay: một phiên | Ôn trước, từ mới sau; chạm "Vì sao hỏi lúc này" có giải thích |
+| 6 | Hôm nay: một phiên | Ôn trước, từ mới sau. Với từ học từ hôm trước, sau câu trả lời có dòng "Vì sao hỏi lúc này" |
 | 7 | Một truyện ngắn | Chạm từ hiện nghĩa; có câu hỏi về từ đến hạn trong truyện |
 | 8 | Đọc bài của riêng bạn | Dán được một đoạn báo; mở được một tệp `.srt` từ máy |
 | 9 | Phòng luyện tai | Phân biệt được nút, nghe rõ, kết thúc có kết quả |
@@ -106,5 +106,5 @@ Chưa ai làm phần này. Cài bản v1.0 đè lên bản cũ, bật **chế đ
 | 12 | Nói theo | Nghe mẫu, thu, nghe lại cả hai; rời màn hình thì bản thu mất |
 | 13 | Thi thử: một phần | Đồng hồ chạy, phần nghe phát đúng số lần, có kết quả ước tính |
 | 14 | Xuất tiến độ, xoá dữ liệu app, nhập lại | Mọi thứ trở lại, kể cả bài đọc của bạn |
-| 15 | Cỡ chữ lớn nhất của Android, chế độ tối | Không chữ nào bị cắt ở ba tab chính |
+| 15 | Cỡ chữ lớn nhất của Android, chế độ tối | Không chữ nào bị cắt ở bốn tab chính |
 | 16 | Cài đặt → Ứng dụng | Ghi lại dung lượng |

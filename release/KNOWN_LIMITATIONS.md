@@ -48,8 +48,8 @@ itself.
 - **Graded stories: 390 in nine languages, 136 of them with a bundled voice.** The other
   254 are read by the phone's own voice, or shown as text when the phone has none
   (next entry): all 45 Korean ones, 6 of 16 in French, and 23 to 39 in each other
-  language. The inherited `-en` packs have no stories. The French lexicon has 126 lexemes, so the French stories are all
-  level 2 (the second half of the syllabus) and lean on a small vocabulary.
+  language. The inherited `-en` packs have no stories. The French lexicon has 126 lexemes, so
+  the French stories lean on a small vocabulary.
   Stories are original texts that have not had a native review yet
   (`plan/OWNER-FINAL-CHECKLIST.md` B).
 
@@ -201,7 +201,7 @@ itself.
   AI-written and was checked by the AI review of D-10 (`content/ko/REVIEW-AI.md`), which is
   not a native speaker's review; the owner's acceptance `ai-review:ko-vi` is pending. What
   is known now:
-  - **audio**: ko-vi bundles no audio (D-11: no Korean voice with a clean lineage;
+  - **audio**: ko-vi bundles no audio for its lessons and stories, only the ear lab clips (D-11: no Korean voice with a clean lineage;
     QC 2026-11-05 §2). Its pack audio policy is `device-tts` and its profile sets
     `deviceVoiceScoredListening`: listening and dictation are graded through the phone's own
     Korean voice when a local one is installed. Without one, the item says "chưa có giọng
@@ -315,8 +315,8 @@ itself.
   `zh-en` are the inherited Lingo Lessons packs (`"basicPack": true` in their
   profiles). Each has 5 units (es-en 10) of one 11-step template: recognition
   and translation into English only, no CEFR claim, no checkpoints, no listening
-  or speaking layers, and the legacy SM-2 scheduler. it/ja/ko/zh have no bundled
-  clips and speak through the device's text-to-speech. P4a repaired their data
+  or speaking layers, and the legacy SM-2 scheduler. `ko-en` and `zh-en` speak
+  through the device's text-to-speech. P4a repaired their data
   defects (whole-sentence and missing blanks, Korean spacing, Italian
   apostrophes, romanized "translations" accepted as answers, the German
   word-order note, words repeated across units) and added validator rules so
@@ -324,7 +324,7 @@ itself.
   romanization (Profile → "Hiện phiên âm / Show reading aid", on by default).
   A basic pack leaves onboarding as soon as a Vietnamese course of the same
   target is A1-claimable. It stays under "Other courses", and no learner data
-  moves. Today that applies to `es-en` (es-vi is A1-claimable). FSRS for the
+  moves. Today that applies to all seven. FSRS for the
   basic packs is not enabled (P4a task 5, optional): the packs have no
   stable-id registry, so the SM-2 → FSRS move would need one per language.
   They are retired course by course as the `-vi` courses ship instead.
@@ -408,8 +408,8 @@ itself.
   GitHub-hosted runners after the merge and commit their results
   (`content/audio/voice-casts.json`, `content/reports/<lang>/audio-*.json`).
   Since P3e Korean is scored by character error rate (recognisers space
-  Hangul arbitrarily) and one-word clips by an absolute duration band: ko now
-  has one clean voice (MeloTTS-KR, mean CER 0.14), ja and zh have a verified
+  Hangul arbitrarily) and one-word clips by an absolute duration band: ko has
+  no clean voice (see "Voices after D-11"), ja and zh have a verified
   second speaker (Kokoro `jm_kumo`, `zm_yunjian`), vi keeps one voice.
   Until a language's cast is `selected`, its inherited course keeps
   `audio.policy = device-tts`; a language with no clean voice is recorded as
@@ -422,7 +422,7 @@ itself.
   note on the teach card, never taught as the model. Some recognition-only
   dictionary examples keep their Latin-American wording.
 - **Daily new words (P3e).** Today adds up to N new syllabus words a day
-  (Profile → Learning, 0–15, default 5). Spanish draws on a 613-lexeme A1
+  (Profile → Learning, 0–15, default 5). Spanish draws on a 627-lexeme A1
   syllabus; the French lexicon has 126 lexemes, so French daily words run out
   sooner (French content unchanged).
 - **Lexicon frequency homographs (P3e).** The ETL splits a word form's count
@@ -440,10 +440,8 @@ itself.
   the inherited `es-en` course keeps its legacy scheduler
   (`content/courses/es-en.profile.json` disables FSRS / Today until P4a
   migrates learner data) — only the Vocabulary browser uses the new data.
-- The seven non-French courses run on the legacy scheduler untouched; the
-  French excellence layer is French-only (content, not code: since P1c the
-  schema, validators and compiler accept any target language — see
-  `content/README.md` — but only French has authored rich sources).
+- The seven inherited `-en` courses run on the legacy scheduler and have none of
+  the later layers; the nine `-vi` courses and `fr-en` have them.
 - Since P2b a target language can ship courses in several native languages
   (`fr-en` + `fr-vi`): the compiler emits one set of native-dependent
   artifacts per course (the primary native language — the smallest native
@@ -489,7 +487,7 @@ itself.
 
 ## Voices after D-11 (2026-11-02)
 - French and German audio comes from voices whose whole lineage passes the licence allowlist (`release/AUDIO_PROVENANCE_FINAL.md`). German and the French second voice use Parler-TTS, whose speech some listeners find less natural than the Piper voices it replaced; the clips passed the technical QA and the ASR audit, but nobody has listened to them on a phone yet. About 24 of 873 different German words and short phrases are still not understood by the recogniser, most of them single words such as "ich" or "ab".
-- Korean and Chinese have no bundled audio: MeloTTS declares no training data. `ko-en` and `zh-en` use the device voice. Korean has no clean voice in the pipeline today.
+- Korean has no clean voice in the pipeline: MeloTTS declares no training data. `ko-vi`, `ko-en` and `zh-en` use the device voice.
 
 ## Review schedule made visible (P5a, 2026-12-22)
 - Estimated recall, "Word memory" and the seven-day forecast come from the scheduler's model of single words. They were not checked against what learners remember outside the app, and they say nothing about a language level.
@@ -596,7 +594,7 @@ itself.
 - The research we have (E36 in `plan/research/EVIDENCE.md`) finds that shadowing helps fluency, rhythm and being understood, with weak study designs, and is unclear about single sounds. The app promises no effect and measures none.
 - Nothing was tried on a phone: recording, the loudness of the own voice after the model, the permission dialog and Bluetooth headsets are open (`plan/OWNER-FINAL-CHECKLIST.md`). The Maestro flow has not run yet.
 - The model voices are the course's own: computer voices in the sentence clips, and the device's voice in Korean and in part of French. Their melody is not always that of a person.
-- French sentences with a clip exist in units 1 to 5 only (38). From unit 6 on the device's voice reads the sentences of units without any clip (units 6, 7, 8 and 10); without an offline French voice only the 38 and those of stories read to the end remain. The other bundled French clips have no translation, so they are not used. Portuguese and the basic packs do not have it.
+- French sentences with a clip exist in units 1 to 5 only (38). From unit 6 on the device's voice reads the sentences of units without any clip (units 6, 7, 8 and 10); without an offline French voice only the 38 and those of stories read to the end remain. The other bundled French clips have no translation, so they are not used. The basic packs do not have it.
 - With only a few sentences (6 is the least), some can come back on the next day; the set as a whole always differs.
 - A recording ends by itself after 20 seconds, and is thrown away when the app goes to the background. So is a finished one.
 - Units the placement check let the learner skip count as understood, as they do in Today. Some of their sentences may be new.

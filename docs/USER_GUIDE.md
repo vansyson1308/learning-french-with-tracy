@@ -15,7 +15,7 @@ The download is about 110 MB and takes more space once installed. The app needs 
 
 ## 3. First launch
 
-The first screen asks which course you want. French is the course this app is built around and comes in two editions: one explained in English (`fr-en`) and one explained in Vietnamese (`fr-vi`) — same French words, audio, lessons and checks, different explanation language; each card says which ("Explained in …"). The edition explained in your app language is listed first and already selected; keep it (or tap another course). Then pick a **Daily XP goal** — 10, 20, 30 or 50 XP (a lesson is worth 15 XP, 20 when perfect) — and tap **Learn French** (the button names the course you selected). You land on the **Learn** tab. You can change the course later from Profile → Learning → **Switch**.
+The first screen asks which course you want. French is the course this app is built around and comes in two editions: one explained in English (`fr-en`) and one explained in Vietnamese (`fr-vi`) — same French words, audio, lessons and checks, different explanation language; each card says which ("Explained in …"). When the app is in Vietnamese, the English course is already selected; when it is in English, French is. Tap the course you want. Then pick a **Daily XP goal** — 10, 20, 30 or 50 XP (a lesson is worth 15 XP, 20 when perfect) — and tap **Learn …** (the button names the course you selected). You land on the **Learn** tab. You can change the course later from Profile → Learning → **Switch**.
 
 ## 4. Choosing French
 
@@ -115,7 +115,7 @@ Tap **Check** to grade an answer, **Continue** to move on. Multiple-choice answe
 
 ## 9. Vocabulary
 
-Practice → **Open vocabulary** (also the Learn tab header) opens the vocabulary browser. Filter by **All / Learned / Not yet / Nouns / Verbs / Expressions**, sort by **Course order**, or search French or English. Each word shows its meaning, article and gender, pronunciation, an example sentence, and a memory-strength bar.
+Practice → **Open vocabulary** (also the Learn tab header) opens the vocabulary browser. Filter by **All / Learned / Not yet / Nouns / Verbs / Expressions**, sort by **Course order**, or search in the language you learn or the language of the explanations. Each word shows its meaning, article and gender, pronunciation, an example sentence, and a memory-strength bar.
 
 ## 10. Rich dictionary
 
@@ -197,7 +197,7 @@ The first speaking exercise asks for **microphone** and **speech recognition** p
 
 ## 17. Device and network speech behaviour
 
-Recognition is done by your device's system service, not by the app. Before your first attempt the app checks whether your device has an on-device French model. If it does not, you see this notice: *Speech recognition is provided by your device's system service. Without an offline French model it may use the internet to recognize what you say. This app itself never uploads or stores your recording — and you can always skip speaking.* Tap **Got it** to continue or skip. The app deletes the temporary recording of each attempt when the step ends and keeps no transcripts.
+Recognition is done by your device's system service, not by the app. Before your first attempt the app checks whether your device has an on-device model for the language you learn. If it does not, you see this notice (here for French): *Speech recognition is provided by your device's system service. Without an offline French model it may use the internet to recognize what you say. This app itself never uploads or stores your recording — and you can always skip speaking.* Tap **Got it** to continue or skip. The app deletes the temporary recording of each attempt when the step ends and keeps no transcripts.
 
 ## 18. Writing practice
 
@@ -213,7 +213,7 @@ Reading passages (section 3) are short notices, messages and texts. Tap any word
 
 ### Read & listen (graded stories)
 
-French, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` and `en-vi` include short stories (150–400 words) written almost entirely with words the course teaches. Each also has six very short stories (50–100 words) that use only the words of the first three units, for your first days. These are read aloud with your phone's voice. Open them from Practice → **Read & listen**, or from **Story for today** on the Today tab. The list puts first the story with **3–6 words that are new to you**, worked out from the words you have already learned; each story shows its level (1–4) and how many of its words are new to you.
+French, `es-vi`, `de-vi`, `it-vi`, `pt-vi`, `ja-vi`, `zh-vi`, `ko-vi` and `en-vi` include short stories (150–400 words) written almost entirely with words the course teaches. Each also has a few very short stories (two to seven) that use only the words of the first three units, for your first days. These are read aloud with your phone's voice. Open them from Practice → **Read & listen**, or from **Story for today** on the Today tab. The list puts first the story with **3–6 words that are new to you**, worked out from the words you have already learned; each story shows its level (1–4) and how many of its words are new to you.
 
 In the reader:
 - **Listen** plays the story sentence by sentence and highlights the sentence being read; the speaker button on a line plays from there.
@@ -289,7 +289,7 @@ Lessons, Today, vocabulary, listening clips, reading, writing and checkpoints wo
 
 ## 32. What may still require network
 
-- Speech recognition on devices without an on-device French model (section 17).
+- Speech recognition on devices without an on-device model for the language you learn (section 17).
 - Downloading an offline text-to-speech voice in Android settings, if you want to hear stories that have no bundled audio (section 20). The app itself never fetches it.
 - Installing and updating the app from the store.
 - Opening the website links (Privacy, Support) from the Profile screen.
@@ -299,8 +299,8 @@ Lessons, Today, vocabulary, listening clips, reading, writing and checkpoints wo
 - **No sound:** check the silent switch and volume; make sure Bluetooth audio is routed where you expect; tap **Play again**.
 - **Microphone unavailable:** allow the microphone and speech recognition in Settings (section 16); restart the exercise.
 - **Speech recognition unavailable:** the platform has no recogniser (for example the web version). Use **Skip this step**; speaking reviews stay due.
-- **Speech recognition needs internet:** the app told you your device has no offline French model. Connect, or skip speaking.
-- **Wrong recognition:** speak slower and closer to the microphone, in a quiet place; say only the French sentence; check *I heard: …* and retry.
+- **Speech recognition needs internet:** the app told you your device has no offline model for the language you learn. Connect, or skip speaking.
+- **Wrong recognition:** speak slower and closer to the microphone, in a quiet place; say only the sentence asked for; check *I heard: …* and retry.
 - **Can't speak now:** in Today, tap **Can't speak now** before starting; speaking reviews are left for later.
 - **No review due:** learn a new lesson on the path; Today will have material tomorrow.
 - **Placement reset:** Profile → Your French goals → Reset starting point.
@@ -315,7 +315,7 @@ Resetting your starting point clears only the placement result (the "cleared" ma
 
 ## 35. Licenses and attributions
 
-Profile → **Licenses & attributions** (*Software notices and data sources.*) lists every third-party source: the Lingo Lessons base (MIT), Lexique 4 lexical data (CC BY-SA 4.0), the FSRS scheduler (ts-fsrs, MIT), and — under **Audio** — Piper (MIT) with each voice used to synthesize the bundled audio and its license. The same list is on the website.
+Profile → **Licenses & attributions** (*Software notices and data sources.*) names the sources: the Lingo Lessons base (MIT), Lexique 4 lexical data (CC BY-SA 4.0), the FSRS scheduler (ts-fsrs, MIT), and — under **Audio** — the recordings, the voices and the speech engines behind the bundled audio, each with its license. The full list, with the build tools, is `ATTRIBUTIONS.md` in the repository.
 
 ## 36. Support and contact
 

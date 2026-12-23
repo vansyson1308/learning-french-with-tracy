@@ -1,7 +1,7 @@
 # STATUS — milestone tracker (Claude Code updates this at the end of every session)
 
 > **Bản v1.0 candidate (23/12/2026): phần máy làm được đã xong, phần còn lại chờ anh.** Kết quả từng mục: `release/V1_ACCEPTANCE.md`.
-> - **Đạt:** đủ chín khoá, mỗi khoá có phần luyện thi và truyện. Ước tính A1 được phép nói ở cả chín khoá. Trong năm mức giới hạn về dung lượng và tốc độ, không mức nào bị vượt.
+> - **Đạt:** đủ chín khoá, mỗi khoá có phần luyện thi và truyện. Ước tính A1 được phép nói ở cả chín khoá. Cả năm mức giới hạn về dung lượng và tốc độ đều đạt (đo trên máy ảo, chưa đo trên điện thoại).
 > - **Còn mở:** tám khoá mang nhãn beta cho đến khi anh duyệt; định dạng đề thi của tiếng Anh và tiếng Hàn chưa đối chiếu với bản chính thức.
 > - **Chưa ai làm:** đi thử trên điện thoại thật, nghe giọng đọc, đọc bằng người bản ngữ.
 > - **Lượt phản biện cuối** bắt được hai chỗ giấy tờ nói tốt hơn sự thật: phần lớn truyện (254 trên 390) dùng giọng của điện thoại, và sách hướng dẫn vẫn tả app tiếng Pháp cũ. Đã sửa.
