@@ -424,11 +424,13 @@ try {
     const text = await byId("licenses-screen").innerText();
     if (!/Lexique 4/.test(text)) throw new Error("Lexique 4 not shown");
     if (!/ts-fsrs|FSRS/.test(text)) throw new Error("FSRS not shown");
-    const piper = /Piper/.test(text);
     const lingo = /Lingo Lessons/.test(text);
-    if (!piper) throw new Error("Piper voice attribution not shown in the app");
+    for (const source of ["Zeroth-Korean", "Kokoro", "Parler"]) {
+      if (!text.includes(source)) throw new Error(`${source} (audio) not credited in the app`);
+    }
+    if (/Piper/.test(text)) throw new Error("the app still credits Piper, which made none of its audio");
     if (!lingo) throw new Error("Lingo Lessons base attribution not shown in the app");
-    return "Lexique 4, FSRS, Piper voices, Lingo Lessons base";
+    return "Lexique 4, FSRS, the Korean recordings, Kokoro and Parler voices, Lingo Lessons base";
   });
   tests(36, "Support and contact — website pages and issue templates", "scripts/build-site.ts builds /support/ in CI; .github/ISSUE_TEMPLATE/*.yml");
 
