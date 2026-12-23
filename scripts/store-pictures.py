@@ -13,8 +13,8 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FRAMES = {
-    "vi": ["vi-learn", "vi-lesson", "today", "story-reader", "vi-courses", "vi-exam", "checkpoint-result", "vi-practice"],
-    "en": ["en-learn", "en-lesson", "en-today", "en-courses", "en-exam", "en-practice", "en-vocabulary", "en-goals"],
+    "vi": ["vi-courses", "today", "vi-lesson", "story-reader", "vi-exam", "vi-practice", "checkpoint-result", "vi-learn"],
+    "en": ["en-courses", "en-today", "en-lesson", "en-vocabulary", "en-goals", "en-practice", "en-exam", "en-learn"],
 }
 
 
