@@ -2431,3 +2431,7 @@ migrations.golden.test.ts alone — the compile manifest was not re-blessed (the
 - compile: changed  src/content/reception/de-listening.json
 - compile: changed  src/content/stories/de-stories.json
 - compile: changed  src/content/stories/de-story-assets.ts
+
+## 2026-12-23 — v1.0 candidate with the final German and Portuguese clips
+
+- no golden changed (manifest and snapshots identical)
