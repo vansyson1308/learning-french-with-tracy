@@ -1,7 +1,8 @@
 # Learning French with Tracy
 
-A free, local-first French course for English speakers: a structured path
-from zero to a CEFR-aligned A1 estimate, with listening, reading, speaking,
+A free, local-first language app: nine courses for Vietnamese speakers
+(English, French, Spanish, Portuguese, German, Italian, Japanese, Chinese,
+Korean) and French explained in English. A structured path from zero to a CEFR-aligned A1 estimate, with listening, reading, speaking,
 writing and short spoken conversations, spaced review, and no account,
 no ads and no analytics.
 
@@ -23,8 +24,9 @@ session, a curated French lexicon built with Lexique 4 data, French
 pedagogy units (gender, high-yield verbs, cognates, numbers, connected
 French), listening and reading with pipeline-synthesized audio, speaking
 through the device recogniser, guided writing, spoken conversations,
-checkpoints, a placement diagnostic and an A1 capstone. The seven other
-language courses inherited from the base remain available.
+checkpoints, a placement diagnostic and an A1 capstone. Eight more full
+courses for Vietnamese speakers were then built on that layer; the seven
+short courses inherited from the base stay under "Other courses".
 
 ## Documentation
 

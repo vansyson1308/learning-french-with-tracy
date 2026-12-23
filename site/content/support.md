@@ -33,7 +33,7 @@ Speak a little slower, closer to the microphone, in a quiet room, and say only t
 
 ### No sound from the app
 
-Check the silent switch / volume, and that Bluetooth audio is connected to the device you expect. Listening clips have a replay button; single words have a speaker button. The Japanese and Korean courses speak through your device's built-in voices, so they need a Japanese or Korean text-to-speech voice installed (Settings → Accessibility → Spoken Content on iPhone; Settings → System → Languages → Text-to-speech on Android).
+Check the silent switch / volume, and that Bluetooth audio is connected to the device you expect. Listening clips have a replay button; single words have a speaker button. The Korean course and many short stories speak through your device's built-in voices, so they need a text-to-speech voice for that language installed (Settings → Accessibility → Spoken Content on iPhone; Settings → System → Languages → Text-to-speech on Android).
 
 ### The app says nothing is due
 

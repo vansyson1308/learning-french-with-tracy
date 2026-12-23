@@ -1,17 +1,17 @@
 # Hướng dẫn sử dụng
 
-Mọi điều trong hướng dẫn này mô tả ứng dụng đúng như cách nó hoạt động ở bản phát hành hiện tại; mỗi mục được kiểm tra trên bản phát hành trước khi hướng dẫn được xem là hoàn chỉnh (xem hồ sơ kiểm chứng trong kho mã nguồn, `docs/USER_GUIDE_VALIDATION.md`). Đây là bản dịch trung thành của `docs/USER_GUIDE.md`; các nhãn trong ứng dụng ở đây là nhãn tiếng Việt (Hồ sơ → **Ngôn ngữ hiển thị**). Nội dung khóa học (nghĩa từ, câu hỏi, sổ tay) vẫn bằng tiếng Anh cho đến khi khóa tiếng Pháp dành cho người Việt ra mắt; những mục đánh dấu *(chưa kiểm chứng bằng tiếng Việt)* mới chỉ được kiểm tra với giao diện tiếng Anh trên điện thoại.
+Mọi điều trong hướng dẫn này mô tả ứng dụng đúng như cách nó hoạt động ở bản phát hành hiện tại; mỗi mục được kiểm tra trên bản phát hành trước khi hướng dẫn được xem là hoàn chỉnh (xem hồ sơ kiểm chứng trong kho mã nguồn, `docs/USER_GUIDE_VALIDATION.md`). Đây là bản dịch trung thành của `docs/USER_GUIDE.md`; các nhãn trong ứng dụng ở đây là nhãn tiếng Việt (Hồ sơ → **Ngôn ngữ hiển thị**). Những mục đánh dấu *(chưa kiểm chứng bằng tiếng Việt)* mới chỉ được kiểm tra với giao diện tiếng Anh trên điện thoại.
 
 ## 1. Ứng dụng này là gì
 
-Learning French with Tracy là một khóa tiếng Pháp miễn phí. Ứng dụng chạy hoàn toàn trên điện thoại của bạn: một lộ trình học gồm sáu phần, một phiên học hằng ngày tự quyết định cần ôn gì, nghe, đọc, nói, viết và các hội thoại ngắn, các bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Không có tài khoản, không quảng cáo và không phân tích dữ liệu. Bảy khóa ngôn ngữ khác thừa hưởng từ mã nguồn mở gốc (Tây Ban Nha, Đức, Ý, Bồ Đào Nha, Nhật, Hàn, Trung) cũng có mặt ở dạng gốc, đơn giản hơn.
+Learning French with Tracy là ứng dụng học ngoại ngữ miễn phí. Ứng dụng có chín khóa đầy đủ cho người Việt (Anh, Pháp, Tây Ban Nha, Bồ Đào Nha, Đức, Ý, Nhật, Trung, Hàn) và một bản tiếng Pháp giải thích bằng tiếng Anh. Ứng dụng chạy hoàn toàn trên điện thoại của bạn: một lộ trình học gồm sáu phần, một phiên học hằng ngày tự quyết định cần ôn gì, nghe, đọc, nói, viết và các hội thoại ngắn, các bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Không có tài khoản, không quảng cáo và không phân tích dữ liệu. Bảy khóa cũ thừa hưởng từ mã nguồn mở gốc, giải thích bằng tiếng Anh và đơn giản hơn, nằm trong **Khoá khác** ở màn hình chọn khóa.
 
 ## 2. Cài đặt
 
 - **iPhone:** từ App Store, hoặc qua lời mời TestFlight trong giai đoạn thử nghiệm. iOS 16.4 trở lên.
 - **Android:** từ Google Play, hoặc qua liên kết thử nghiệm kín; có thể cài trực tiếp tệp `.apk` từ GitHub Releases trong giai đoạn thử nghiệm (Android sẽ cảnh báo “ứng dụng không xác định” với tệp không đến từ cửa hàng). Android 7.0 trở lên.
 
-Ứng dụng cần khoảng 150 MB dung lượng và không cần quyền nào để cài. Các quyền duy nhất nó từng hỏi là micrô và nhận dạng giọng nói, và chỉ khi bạn bắt đầu một bài tập nói.
+Bản tải về nặng khoảng 110 MB và chiếm thêm chỗ sau khi cài. Ứng dụng không cần quyền nào để cài. Các quyền duy nhất nó từng hỏi là micrô và nhận dạng giọng nói, và chỉ khi bạn bắt đầu một bài tập nói.
 
 ## 3. Lần mở đầu tiên
 
@@ -19,7 +19,7 @@ Màn hình đầu tiên hỏi bạn muốn học khóa nào. Tiếng Pháp là k
 
 ## 4. Chọn tiếng Pháp
 
-Tiếng Pháp và tám khóa khác cho người Việt, gồm tiếng Tây Ban Nha (`es-vi`), tiếng Đức (`de-vi`), tiếng Ý (`it-vi`), tiếng Bồ Đào Nha (`pt-vi`), tiếng Nhật (`ja-vi`), tiếng Trung (`zh-vi`), tiếng Hàn (`ko-vi`) và tiếng Anh (`en-vi`), là các khóa có đầy đủ tính năng: phiên Hôm nay, nghe, nói, viết, hội thoại, bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Cả hai bản tiếng Pháp đều có đủ. Trí nhớ tiếng Pháp của bạn dùng chung cho hai bản: một từ bạn ôn ở bản này cũng chính là thẻ ghi nhớ ở bản kia, kết quả bài kiểm tra điểm bắt đầu và bài kiểm tra cũng được giữ chung — chỉ số bài đã hoàn thành và XP được tính riêng theo từng bản. Phần giải thích tiếng Việt của bản `fr-vi` đang chờ người bản ngữ duyệt (xem `release/KNOWN_LIMITATIONS.md`); phần tiếng Pháp, âm thanh và cách chấm giống hệt bản tiếng Anh. Các khóa khác có lộ trình học, luyện lại lỗi sai và ôn từ.
+Tiếng Pháp và tám khóa khác cho người Việt, gồm tiếng Tây Ban Nha (`es-vi`), tiếng Đức (`de-vi`), tiếng Ý (`it-vi`), tiếng Bồ Đào Nha (`pt-vi`), tiếng Nhật (`ja-vi`), tiếng Trung (`zh-vi`), tiếng Hàn (`ko-vi`) và tiếng Anh (`en-vi`), là các khóa có đầy đủ tính năng: phiên Hôm nay, nghe, nói, viết, hội thoại, bài kiểm tra, bài kiểm tra điểm bắt đầu và bài kiểm tra A1 tổng kết. Cả hai bản tiếng Pháp đều có đủ. Trí nhớ tiếng Pháp của bạn dùng chung cho hai bản: một từ bạn ôn ở bản này cũng chính là thẻ ghi nhớ ở bản kia, kết quả bài kiểm tra điểm bắt đầu và bài kiểm tra cũng được giữ chung — chỉ số bài đã hoàn thành và XP được tính riêng theo từng bản. Phần giải thích tiếng Việt của bản `fr-vi` do AI viết và duyệt, chưa có người bản ngữ đọc (xem `release/KNOWN_LIMITATIONS.md`); phần tiếng Pháp, âm thanh và cách chấm giống hệt bản tiếng Anh. Các khóa khác có lộ trình học, luyện lại lỗi sai và ôn từ.
 
 ### Luyện thi DELF A1 (`fr-vi` và `fr-en`)
 
@@ -44,7 +44,7 @@ Những điều nên biết:
 
 Khóa `es-vi` dạy tiếng Tây Ban Nha chuẩn Tây Ban Nha đến trình độ A1 — các từ Mỹ Latinh thông dụng (boleto, jugo, carro…) luôn được chấp nhận và hiện thành ghi chú — với cùng cấu trúc sáu phần như tiếng Pháp; mọi lời giải thích, câu hỏi và phản hồi đều bằng tiếng Việt. Khóa cũ `es-en` (giải thích bằng tiếng Anh) vẫn còn trong **Khoá khác** ở màn hình chọn khóa để tiến độ cũ không mất, nhưng không còn hiện khi bắt đầu lần đầu. Trong lúc phần tiếng Việt của khóa còn đang được duyệt, tab Học hiện nhãn **Bản beta — nội dung đang được duyệt**; nhãn tự tắt khi bản duyệt được ký.
 
-Thẻ **Luyện thi DELE A1** ở tab Luyện tập mở phần luyện thi theo định dạng công khai năm 2020 của kỳ thi DELE A1 (Instituto Cervantes): Đọc (45 phút, 4 bài), Nghe (25 phút, 4 bài), Viết (25 phút, một biểu mẫu và một đoạn ngắn) và Nói (khoảng 10 phút, 3 bài). Một số bài ghép nhiều câu hỏi với một danh sách văn bản hoặc đáp án đánh chữ (A–I), giống kỳ thi thật. Bạn có thể **Luyện từng phần** (không tính giờ, có đáp án sau mỗi câu) hoặc **Thi thử có giờ** với hai đề song song A và B — làm lại sẽ nhận đề còn lại. Hết giờ một phần thì phần đó kết thúc, câu chưa làm được tính là chưa trả lời. Kết quả hiện điểm từng phần, hai nhóm điểm (Đọc + Viết, Nghe + Nói), mỗi nhóm cần 30 trên 50 điểm, và **mức sẵn sàng ước tính**. Đây không phải điểm thi thật, không do Instituto Cervantes cấp và không dự đoán kết quả kỳ thi. Mọi câu hỏi đều do khóa học tự soạn. Nút **Luyện từ vựng của các câu này** mở một phiên ôn từ bình thường (có ghi vào trí nhớ) với các từ trong những câu bạn làm sai. Nếu thiết bị không ghi âm được, phần Nói được bỏ qua và kết quả chỉ ghi "chưa đủ dữ liệu để ước tính". Âm thanh của các bài nghe tiếng Tây Ban Nha sẽ có sau khi quy trình tạo âm thanh chạy xong; trước đó các câu nghe hiện nút bỏ qua khi thiếu âm thanh.
+Thẻ **Luyện thi DELE A1** ở tab Luyện tập mở phần luyện thi theo định dạng công khai năm 2020 của kỳ thi DELE A1 (Instituto Cervantes): Đọc (45 phút, 4 bài), Nghe (25 phút, 4 bài), Viết (25 phút, một biểu mẫu và một đoạn ngắn) và Nói (khoảng 10 phút, 3 bài). Một số bài ghép nhiều câu hỏi với một danh sách văn bản hoặc đáp án đánh chữ (A–I), giống kỳ thi thật. Bạn có thể **Luyện từng phần** (không tính giờ, có đáp án sau mỗi câu) hoặc **Thi thử có giờ** với hai đề song song A và B — làm lại sẽ nhận đề còn lại. Hết giờ một phần thì phần đó kết thúc, câu chưa làm được tính là chưa trả lời. Kết quả hiện điểm từng phần, hai nhóm điểm (Đọc + Viết, Nghe + Nói), mỗi nhóm cần 30 trên 50 điểm, và **mức sẵn sàng ước tính**. Đây không phải điểm thi thật, không do Instituto Cervantes cấp và không dự đoán kết quả kỳ thi. Mọi câu hỏi đều do khóa học tự soạn. Nút **Luyện từ vựng của các câu này** mở một phiên ôn từ bình thường (có ghi vào trí nhớ) với các từ trong những câu bạn làm sai. Nếu thiết bị không ghi âm được, phần Nói được bỏ qua và kết quả chỉ ghi "chưa đủ dữ liệu để ước tính".
 
 ### Tiếng Đức cho người Việt (`de-vi`) và luyện thi Goethe A1
 
@@ -281,7 +281,7 @@ Mọi thứ nằm trên thiết bị của bạn: một cơ sở dữ liệu c�
 
 Mọi điều khiển đều có nhãn và trạng thái cho trình đọc màn hình; câu trả lời đúng và sai được đánh dấu bằng ký hiệu và chữ, không chỉ bằng màu; cỡ chữ theo hệ thống (bài đọc tới 200%); chế độ tối theo hệ thống hoặc lựa chọn của bạn ở Hồ sơ → **Giao diện** (*Theo thiết bị / Sáng / Tối*). Các bước nói luôn có thể bỏ qua. Xem tuyên bố trợ năng trên trang web để biết trạng thái hiện tại theo từng tính năng.
 
-Ngôn ngữ của chính ứng dụng — mọi màn hình, nút, gợi ý và thông báo — là tiếng Việt hoặc tiếng Anh: Hồ sơ → **Ngôn ngữ hiển thị** (*Theo thiết bị / Tiếng Việt / English*). *Theo thiết bị* dùng ngôn ngữ của điện thoại (tiếng Việt trên máy đặt tiếng Việt, còn lại là tiếng Anh). Nội dung khóa học (nghĩa từ, câu hỏi, sổ tay) giữ ngôn ngữ mà khóa được viết; khóa tiếng Pháp được chú nghĩa bằng tiếng Anh cho đến khi khóa tiếng Pháp dành cho người Việt ra mắt.
+Ngôn ngữ của chính ứng dụng — mọi màn hình, nút, gợi ý và thông báo — là tiếng Việt hoặc tiếng Anh: Hồ sơ → **Ngôn ngữ hiển thị** (*Theo thiết bị / Tiếng Việt / English*). *Theo thiết bị* dùng ngôn ngữ của điện thoại (tiếng Việt trên máy đặt tiếng Việt, còn lại là tiếng Anh). Nội dung khóa học (nghĩa từ, câu hỏi, sổ tay) giữ ngôn ngữ mà khóa được viết. Tiếng Pháp có cả hai bản.
 
 ## 31. Dùng ngoại tuyến
 

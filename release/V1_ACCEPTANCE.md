@@ -3,26 +3,27 @@
 What the v1.0 candidate must meet (`plan/prompts/00-MASTER-PROMPT-v2.md`) and what was found. The tables between the markers are measured by `bun scripts/v1-acceptance.ts --write`; everything below them is written by hand, with the run or the file that shows it. Nothing here is a result from a real phone.
 
 <!-- measured:start -->
-| Course | Lessons | A1 words | A1 claim gate | Exam track (format sources) | Stories | Audio | Review |
+| Course | Lessons | A1 words | A1 claim gate | Exam track | Stories (with bundled voice) | Audio | Review |
 |---|---|---|---|---|---|---|---|
-| fr-vi | 108 | 126 | passed | fr.exam.delf_a1 (recorded) | 16 | 4.8 MB | AI review recorded, waits for the owner |
-| es-vi | 109 | 627 | passed | es.exam.dele_a1 (recorded) | 52 | 9.5 MB | AI review recorded; beta label until the owner accepts |
-| de-vi | 108 | 690 | passed | de.exam.goethe_a1 (recorded) | 57 | 9.5 MB | AI review recorded; beta label until the owner accepts |
-| it-vi | 108 | 735 | passed | it.exam.cils_a1 (recorded) | 46 | 10.3 MB | AI review recorded; beta label until the owner accepts |
-| pt-vi | 108 | 864 | passed | pt.exam.a1_brasil (recorded) | 41 | 7.8 MB | AI review recorded; beta label until the owner accepts |
-| ja-vi | 108 | 726 | passed | ja.exam.jlpt_n5 (recorded) | 45 | 8.9 MB | AI review recorded; beta label until the owner accepts |
-| zh-vi | 108 | 725 | passed | zh.exam.hsk_1, zh.exam.hsk_2 (recorded) | 42 | 9.5 MB | AI review recorded; beta label until the owner accepts |
-| ko-vi | 108 | 783 | passed | ko.exam.topik_i (recorded) | 45 | 1.8 MB | AI review recorded; beta label until the owner accepts |
-| en-vi | 108 | 750 | passed | en.exam.bac2_qd1481 (recorded) | 46 | 9.5 MB | AI review recorded; beta label until the owner accepts |
+| fr-vi | 108 | 126 | passed | fr.exam.delf_a1 | 16 (10) | 4.8 MB | AI review recorded, waits for the owner |
+| es-vi | 109 | 627 | passed | es.exam.dele_a1 | 52 (18) | 9.5 MB | AI review recorded; beta label until the owner accepts |
+| de-vi | 108 | 690 | passed | de.exam.goethe_a1 | 57 (18) | 9.5 MB | AI review recorded; beta label until the owner accepts |
+| it-vi | 108 | 735 | passed | it.exam.cils_a1 | 46 (18) | 10.3 MB | AI review recorded; beta label until the owner accepts |
+| pt-vi | 108 | 864 | passed | pt.exam.a1_brasil | 41 (18) | 7.8 MB | AI review recorded; beta label until the owner accepts |
+| ja-vi | 108 | 726 | passed | ja.exam.jlpt_n5 | 45 (18) | 8.9 MB | AI review recorded; beta label until the owner accepts |
+| zh-vi | 108 | 725 | passed | zh.exam.hsk_1, zh.exam.hsk_2 | 42 (18) | 9.5 MB | AI review recorded; beta label until the owner accepts |
+| ko-vi | 108 | 783 | passed | ko.exam.topik_i (format not checked against the official guide) | 45 (0) | 1.8 MB | AI review recorded; beta label until the owner accepts |
+| en-vi | 108 | 750 | passed | en.exam.bac2_qd1481 (format not checked against the official guide) | 46 (18) | 9.5 MB | AI review recorded; beta label until the owner accepts |
 
 | Condition | Measured | |
 |---|---|---|
 | Nine courses from Vietnamese | 9 of 9 | ok |
 | A1 may be claimed (claim gate) | 9 of 9 | ok |
 | Exam track | 9 of 9 | ok |
+| Exam format checked against the official guide | 7 of 9; not checked: ko-vi, en-vi | **open** |
 | Stories | 9 of 9 | ok |
 | Audio at most 12.0 MB a language, 88.0 MB in all | 71.6 MB | ok |
-| No open P0 or P1 in KNOWN_LIMITATIONS.md | Open P0: none. Open P1: none. | ok |
+| No open P0 or P1 (declared in KNOWN_LIMITATIONS.md, not measured) | Open P0: none. Open P1: none. | ok |
 <!-- measured:end -->
 
 ## Features
@@ -31,8 +32,8 @@ Shown by automatic tests in every pull request. "Emulator" names the flow of the
 
 | Feature | Shown by | Emulator | Limits |
 |---|---|---|---|
-| Daily words, reviews first | `daily-words.test.ts` | today, offline today | |
-| Graded stories with sound, tap for the meaning, due words asked in the story | `story-reading`, `story-recall`, `story-read-along` tests | stories | Korean stories use the phone's voice |
+| Daily words, reviews first | `daily-words.test.ts` | today, offline today | French teaches 126 words, the others at least 627; its daily new words run out early (checklist C5) |
+| Graded stories with sound, tap for the meaning, due words asked in the story | `story-reading`, `story-recall`, `story-read-along` tests | stories | 254 of 390 stories use the phone's voice, all the Korean ones among them; without that voice they are text only |
 | The review schedule can be seen (FSRS) | `memory-view`, `memory-strength`, `fsrs-fit` tests | practice screen | |
 | Your own reading: text, subtitles, EPUB | `own-text-import`, `own-text-library`, `own-text-words` tests | none | file picker is for the owner's walk, step 8 |
 | Grammar from your own mistakes | `grammar-detect`, `grammar-answers`, `grammar-practice` tests, neighbour test | none | silent when it is not sure |
@@ -48,11 +49,20 @@ Shown by automatic tests in every pull request. "Emulator" names the flow of the
 |---|---|---|
 | CI on `main`: types, lint, unit tests in five time zones, integration tests, content, goldens, LanguageTool, web end-to-end | @@CI@@ | @@CIRUN@@ |
 | Device acceptance on `main`: Android emulator, API 34 and API 30 | @@DA@@ | @@DARUN@@ |
-| Upgrade from RC3 with learner data; export, wipe, import | @@UP@@ | the `backup` and `core` lanes of the same run |
-| Open P0 or P1 | none | `KNOWN_LIMITATIONS.md` |
-| Beta labels | eight courses still carry one | they go when the owner ticks each review (`plan/OWNER-FINAL-CHECKLIST.md`); French has none |
+| Upgrade from RC3 with learner data; export, wipe, import | @@UP@@ | the `backup-upgrade` lane of the same run |
+| Open P0 or P1 | none declared | `KNOWN_LIMITATIONS.md` |
+| Exam formats checked against the official guide | **open**: seven of nine courses | English: the figures of QĐ 1481 come from a reproduction, not the signed copy. Korean: read in the regulation, not in the guide on topik.go.kr |
+| Beta labels | **open**: eight courses still carry one, and none is accepted yet | they go when the owner ticks each review (`plan/OWNER-FINAL-CHECKLIST.md`); French has none |
 
 What these gates cannot see: no person has listened to the bundled voices, no native speaker has read the courses (every review was made by AI), and no screen reader has been tried.
+
+## Changed from the definition
+
+- **English exam:** bậc 2 of QĐ 1481, not VSTEP, which starts at bậc 3. No TOEIC practice.
+- **Portuguese exam:** the course's own A1 paper, not CAPLE, which tests European Portuguese. ACESSO publishes no sample paper.
+- **French words:** 126, under the 600 that a new course needs. The course is older than that rule.
+- **Pronunciation and AI help:** see the table of features.
+- **Old `-en` courses:** kept under "Khoá khác", as the definition allows, and not offered at first launch.
 
 ## Budgets
 
@@ -61,7 +71,7 @@ What these gates cannot see: no person has listened to the bundled voices, no na
 | Size on an arm64 phone | 150 MB | @@AAB@@ | base and arm64 parts of the unsigned Play bundle, `android-play-aab.yml` @@AABRUN@@ |
 | Audio of one language | 12.0 MB | largest: Italian, 10.3 MB | `content/reports/audio-size.json` |
 | Audio of all languages | 88.0 MB | 71.6 MB | same |
-| First download on the web | 4.5 MB | 4.14 MB | `gates.sh web`, entry bundle |
+| Web entry bundle (a course adds 1 to 9 MB when it is opened) | 4.5 MB | 4.14 MB | `gates.sh web`, entry bundle |
 | Cold start | 3.5 s | @@COLD@@ | emulator, API 34, `am start -W` |
 
 ## Store

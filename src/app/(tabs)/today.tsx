@@ -157,7 +157,7 @@ export default function TodayScreen() {
               />
             </View>
 
-            {plan.backlogRemaining > 0 ? (
+            {plan.backlogRemaining > 0 && plan.reviewCount > 0 ? (
               <Text style={styles.backlogNote}>
                 {back !== null || plan.backlogRemaining > BACKLOG_SHOWN_MAX
                   ? t("today.restLater")

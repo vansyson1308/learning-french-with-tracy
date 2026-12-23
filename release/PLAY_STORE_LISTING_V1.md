@@ -29,8 +29,8 @@ MỖI NGÀY MỘT PHIÊN
 
 DÀNH RIÊNG CHO NGƯỜI VIỆT
 • Từ Hán-Việt giúp bạn đoán nghĩa từ tiếng Nhật, Trung, Hàn; vốn tiếng Anh giúp đoán từ châu Âu. App cũng báo những từ trông giống mà nghĩa khác.
-• Phòng luyện tai cho những cặp âm người Việt hay nghe lẫn.
-• Khi câu sai vì một luật ngữ pháp, app nêu đúng luật đó và cho bạn viết lại ngay.
+• Phòng luyện tai cho tiếng Anh và tiếng Hàn: những cặp âm người Việt hay nghe lẫn.
+• Gặp một số lỗi ngữ pháp hay mắc, app nêu quy tắc và cho bạn viết lại ngay.
 
 ĐỌC, NGHE, NÓI, VIẾT
 • Truyện ngắn chạm để tra nghĩa. Từ đến hạn được hỏi ngay trong truyện.
@@ -39,11 +39,11 @@ DÀNH RIÊNG CHO NGƯỜI VIỆT
 • Từ điển cho mọi từ trong khoá.
 
 LUYỆN THEO CẤU TRÚC ĐỀ CÔNG KHAI
-Bậc 2 theo khung 6 bậc Việt Nam (Anh), DELF A1 (Pháp), DELE A1 (Tây Ban Nha), Goethe-Zertifikat A1 (Đức), CILS A1 (Ý), JLPT N5 (Nhật), HSK 1 và 2 (Trung), TOPIK I (Hàn). Tiếng Bồ Đào Nha có đề A1 riêng của khoá, bằng tiếng Brazil. Câu hỏi do chúng tôi tự viết, không phải đề thật. App không liên kết với đơn vị tổ chức thi nào.
+Bậc 2 theo khung 6 bậc Việt Nam (Anh), DELF A1 (Pháp), DELE A1 (Tây Ban Nha), Goethe-Zertifikat A1 (Đức), CILS A1 (Ý), JLPT N5 (Nhật), HSK 1 và 2 (Trung), TOPIK I (Hàn). Tiếng Bồ Đào Nha có đề A1 riêng của khoá, theo cách nói ở Brazil. Câu hỏi do chúng tôi tự viết, không phải đề thật. Một số đề khó hơn nội dung khoá, nhất là bậc 2 và DELF A1. App không liên kết với đơn vị tổ chức thi nào.
 
 TRUNG THỰC VỀ TRÌNH ĐỘ
 Màn hình Mục tiêu cho một ước tính trình độ A1 theo khung CEFR, dựa trên các bài kiểm tra của chính khoá học. Đây không phải kỳ thi chính thức và không phải chứng chỉ.
-Nội dung được AI kiểm duyệt kỹ, chưa qua giáo viên bản ngữ. Các khoá còn mang nhãn Beta được ghi rõ trong app. Phần lớn giọng đọc là giọng tổng hợp; tiếng Hàn dùng giọng đọc của điện thoại.
+Nội dung được AI kiểm duyệt kỹ, chưa qua giáo viên bản ngữ. Các khoá còn mang nhãn Beta được ghi rõ trong app. Phần lớn giọng đọc là giọng tổng hợp. Tiếng Hàn và nhiều truyện ngắn dùng giọng đọc của điện thoại; máy chưa có giọng đó thì truyện chỉ có chữ.
 
 QUYỀN RIÊNG TƯ
 Tiến độ học nằm trên điện thoại của bạn. App không tự gửi yêu cầu mạng nào, không phân tích dữ liệu. Riêng luyện nói dùng bộ nhận dạng giọng nói của hệ điều hành: nếu máy không có gói ngoại tuyến cho ngôn ngữ đó, dịch vụ này có thể dùng Internet. App báo trước, và phần nói luôn bỏ qua được.
@@ -59,7 +59,7 @@ What is new (≤ 500):
 
 <!-- vi-new -->
 ```text
-Bản ứng viên 1.0: chín khoá từ tiếng Việt, truyện có ôn từ, đọc văn bản của riêng bạn, phòng luyện tai, ngữ pháp từ lỗi của bạn, và phần luyện theo cấu trúc đề thi.
+Phiên bản 1.0: chín khoá từ tiếng Việt, truyện có ôn từ, đọc văn bản của riêng bạn, phòng luyện tai, ngữ pháp từ lỗi của bạn, và phần luyện theo cấu trúc đề thi.
 ```
 
 ## English (`en-US`)
@@ -87,8 +87,8 @@ Reviews first, then new material, then mixed practice. Every word has its own sc
 
 MADE FOR VIETNAMESE SPEAKERS
 • Sino-Vietnamese words help you guess Japanese, Chinese and Korean words; your English helps with European ones. The app also warns about words that look alike and mean something else.
-• An ear lab for pairs of sounds that Vietnamese speakers often mix up.
-• When a sentence breaks a grammar rule, the app names that rule and lets you write it again at once.
+• An ear lab for English and Korean: pairs of sounds that Vietnamese speakers often mix up.
+• For some common grammar mistakes, the app names the rule and lets you write the sentence again at once.
 
 READ, LISTEN, SPEAK, WRITE
 • Short stories with tap-to-look-up words. Words that are due are asked inside the story.
@@ -97,11 +97,11 @@ READ, LISTEN, SPEAK, WRITE
 • A dictionary for every word in the course.
 
 PRACTICE BUILT FROM PUBLIC EXAM FORMATS
-Vietnam's level 2 framework (English), DELF A1 (French), DELE A1 (Spanish), Goethe-Zertifikat A1 (German), CILS A1 (Italian), JLPT N5 (Japanese), HSK 1 and 2 (Chinese), TOPIK I (Korean). Portuguese has an A1 practice paper of the course's own, in Brazilian Portuguese. We wrote the questions; they are not real papers. The app is not connected with any examining body.
+Vietnam's level 2 framework (English), DELF A1 (French), DELE A1 (Spanish), Goethe-Zertifikat A1 (German), CILS A1 (Italian), JLPT N5 (Japanese), HSK 1 and 2 (Chinese), TOPIK I (Korean). Portuguese has an A1 practice paper of the course's own, in Brazilian Portuguese. We wrote the questions; they are not real papers. Some are harder than the course, above all level 2 and DELF A1. The app is not connected with any examining body.
 
 HONEST ABOUT LEVELS
 The Goals screen shows a CEFR-aligned A1 estimate from the course's own checks. It is not an official examination and not a certificate.
-Content is carefully reviewed by AI, not yet by native-speaker teachers. Courses that still carry a Beta label say so in the app. Most voices are synthetic; Korean uses the voice of your phone.
+Content is carefully reviewed by AI, not yet by native-speaker teachers. Courses that still carry a Beta label say so in the app. Most voices are synthetic. Korean and many short stories use the voice of your phone; without that voice, a story is text only.
 
 PRIVACY
 Your progress stays on your phone. The app makes no network requests of its own and has no analytics. Speaking practice uses your device's speech recognition: without an offline model for that language, that system service may use the internet. The app tells you first, and speaking is always skippable.
@@ -117,5 +117,5 @@ What is new (≤ 500):
 
 <!-- en-new -->
 ```text
-Version 1.0 candidate: nine courses for Vietnamese speakers, stories that review your words, reading your own texts, an ear lab, grammar from your own mistakes, and exam-format practice.
+Version 1.0: nine courses for Vietnamese speakers, stories that review your words, reading your own texts, an ear lab, grammar from your own mistakes, and exam-format practice.
 ```

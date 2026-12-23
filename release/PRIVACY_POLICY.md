@@ -90,7 +90,7 @@ Bài đọc bạn tự thêm: khi bạn dán một văn bản hoặc mở một 
 
 Các từ điển đi kèm ứng dụng (dữ liệu từ, cách phát âm, ví dụ) là nội dung chỉ đọc; ngoài những từ bạn tra trong truyện hoặc trong bài đọc của bạn, việc dùng chúng không ghi lại gì về bạn.
 
-Những gì bạn viết trong phần luyện viết không được lưu ngoài việc kiểm tra câu trả lời và hiển thị nhận xét; chúng không được giữ trong dữ liệu tiến độ.
+Những gì bạn viết trong phần luyện viết không được lưu ngoài việc kiểm tra câu trả lời và hiển thị nhận xét; chúng không được giữ trong dữ liệu tiến độ. Nhiều nhất là quy tắc ngữ pháp bị sai được ghi lại, như đã nói ở trên.
 
 ## Luyện nói và micrô
 

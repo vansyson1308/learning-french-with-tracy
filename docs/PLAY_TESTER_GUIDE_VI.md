@@ -26,7 +26,7 @@ Chọn 1–2 khoá chủ dự án giao cho bạn (hoặc khoá bạn thích). M�
 | 10 | Bật chế độ máy bay và học một bài |
 | 11 | Chữ cỡ lớn (Cài đặt Android → Cỡ chữ) và học một bài |
 | 12 | Thử khoá thứ hai: bài 1 + một phiên Hôm nay |
-| 13 | Đọc bài của riêng bạn: dán một đoạn báo hoặc mở một tệp phụ đề, chạm vài từ. Khoá Anh, Trung, Nhật, Hàn: thử phòng luyện tai |
+| 13 | Đọc bài của riêng bạn: dán một đoạn báo hoặc mở một tệp phụ đề, chạm vài từ. Khoá Anh hoặc Hàn: thử phòng luyện tai |
 | 14 | Tự do — rồi gửi đánh giá cuối (mục 3) |
 
 Riêng **tiếng Nhật, Trung, Hàn**: xem chữ có hiện cách đọc không. Tiếng Hàn dùng giọng đọc của điện thoại: nếu không nghe thấy gì, ghi lại tên máy.

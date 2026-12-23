@@ -4,14 +4,14 @@ Everything in this guide describes the app as it actually behaves in the current
 
 ## 1. What the app is
 
-Learning French with Tracy is a free French course for English speakers. It runs entirely on your phone: a learning path in six sections, a daily session that decides what to review, listening, reading, speaking, writing and short conversations, checkpoints, a starting-point check and an A1 capstone. There is no account, no advertising and no analytics. Seven other language courses inherited from the open-source base (Spanish, German, Italian, Portuguese, Japanese, Korean, Chinese) are also included in their original, simpler form.
+Learning French with Tracy is a free language course app. It has nine full courses for Vietnamese speakers (English, French, Spanish, Portuguese, German, Italian, Japanese, Chinese, Korean) and French explained in English. It runs entirely on your phone: a learning path in six sections, a daily session that decides what to review, listening, reading, speaking, writing and short conversations, checkpoints, a starting-point check and an A1 capstone. There is no account, no advertising and no analytics. Seven older courses inherited from the open-source base, explained in English and simpler, stay under **Other courses** in the course picker.
 
 ## 2. Installation
 
 - **iPhone:** from the App Store, or through a TestFlight invitation during testing. iOS 16.4 or later.
 - **Android:** from Google Play, or through a closed-test link; a direct `.apk` from GitHub Releases is possible during testing (Android shows an "unknown app" warning for files that do not come from the store). Android 7.0 or later.
 
-The app needs about 150 MB of storage and no permissions to install. The only permissions it ever asks for are the microphone and speech recognition, and only when you start a speaking exercise.
+The download is about 110 MB and takes more space once installed. The app needs no permissions to install. The only permissions it ever asks for are the microphone and speech recognition, and only when you start a speaking exercise.
 
 ## 3. First launch
 
@@ -44,7 +44,7 @@ The practice is not issued by France Éducation international and does not predi
 
 `es-vi` teaches the Spanish of Spain to A1 — the main Latin-American words (boleto, jugo, carro…) are always accepted and shown as notes — with the same six-section structure as French; every explanation, question and piece of feedback is in Vietnamese. The older `es-en` course stays under **Other courses** in the course picker so earlier progress is kept, but it is no longer offered at first launch. While the course's Vietnamese is still being reviewed, the Learn tab shows the label **Bản beta — nội dung đang được duyệt** (beta — content under review); it disappears once the review is signed.
 
-The **DELE A1 practice** card on the Practice tab follows the public DELE A1 format of 2020 (Instituto Cervantes): Reading (45 min, 4 tasks), Listening (25 min, 4 tasks), Writing (25 min, a form and a short text) and Speaking (about 10 min, 3 tasks). Some tasks match several questions to one lettered list of texts or answers (A–I), as in the real exam. **Practise one part** is untimed with feedback after each answer; the **timed mock** runs two parallel forms, A and B — a retake gets the other one. When a part's time is up, it ends and the questions you didn't reach count as not answered. Results show each part's points, the two score groups (Reading + Writing, Listening + Speaking), each needing 30 of 50 points, and an **estimated readiness**. It is not a real exam score, is not issued by Instituto Cervantes and does not predict a result; every question is original to the course. **Practise the words from these questions** starts an ordinary vocabulary review (recorded in your memory cards) over the words of the questions you missed. Without speech recognition on the device the Speaking part is skipped and the result says there is not enough data for an estimate. Spanish listening audio arrives once the audio generation run has finished; until then listening questions offer the skip button.
+The **DELE A1 practice** card on the Practice tab follows the public DELE A1 format of 2020 (Instituto Cervantes): Reading (45 min, 4 tasks), Listening (25 min, 4 tasks), Writing (25 min, a form and a short text) and Speaking (about 10 min, 3 tasks). Some tasks match several questions to one lettered list of texts or answers (A–I), as in the real exam. **Practise one part** is untimed with feedback after each answer; the **timed mock** runs two parallel forms, A and B — a retake gets the other one. When a part's time is up, it ends and the questions you didn't reach count as not answered. Results show each part's points, the two score groups (Reading + Writing, Listening + Speaking), each needing 30 of 50 points, and an **estimated readiness**. It is not a real exam score, is not issued by Instituto Cervantes and does not predict a result; every question is original to the course. **Practise the words from these questions** starts an ordinary vocabulary review (recorded in your memory cards) over the words of the questions you missed. Without speech recognition on the device the Speaking part is skipped and the result says there is not enough data for an estimate.
 
 ### German for Vietnamese speakers (`de-vi`) and Goethe A1 practice
 
@@ -281,7 +281,7 @@ Everything lives on your device: a local database holds your cards and review hi
 
 Every control has a screen-reader label and state; correct and incorrect answers are marked with a symbol and text, not colour alone; text follows the system size (reading passages up to 200%); dark mode follows the system or your choice under Profile → **Appearance** (*Device / Light / Dark*). Speaking steps are always skippable. See the accessibility statement on the website for the current status per feature.
 
-The app's own language — every screen, button, hint and message — is Vietnamese or English: Profile → **App language** (*Device / Tiếng Việt / English*). *Device* follows your phone's language (Vietnamese on a Vietnamese phone, English otherwise). Course content (word meanings, questions, guidebooks) keeps the language the course was written in; the French course is glossed in English until the Vietnamese French course ships.
+The app's own language — every screen, button, hint and message — is Vietnamese or English: Profile → **App language** (*Device / Tiếng Việt / English*). *Device* follows your phone's language (Vietnamese on a Vietnamese phone, English otherwise). Course content (word meanings, questions, guidebooks) keeps the language the course was written in. French comes in both languages.
 
 ## 31. Offline usage
 
