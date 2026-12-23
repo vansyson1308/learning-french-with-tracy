@@ -14,6 +14,10 @@ Branch `phase-6/v1-acceptance`, version 1.0.0, build 4. The results are in `rele
 ## Review
 A fresh reviewer (AI) compared the papers with the code: 12 findings, five of them P1. The worst: the exam condition was counted as met although two formats are unchecked; 254 of 390 stories use the phone's voice and only Korean was named. All corrected or written as open.
 
+A second reader found that the Licenses screen left out the Korean recordings (CC BY) and still named Piper; a test now holds the screen to the sources that ship.
+
+The emulator run of the pull request found a crash: `expo-speech` read its voice engine before it was stored when Android answered early. Its newest version has the same gap. The installed one is patched (`patches/`), built from source and guarded by a test.
+
 ## Owner
 - The name (D-3), the Play account, the signature, the testers.
 - The walk on a phone (16 steps in `V1_ACCEPTANCE.md`).

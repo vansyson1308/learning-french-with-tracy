@@ -47,9 +47,9 @@ Shown by automatic tests in every pull request. "Emulator" names the flow of the
 
 | Gate | Result | Run |
 |---|---|---|
-| CI on `main`: types, lint, unit tests in five time zones, integration tests, content, goldens, LanguageTool, web end-to-end | @@CI@@ | @@CIRUN@@ |
-| Device acceptance on `main`: Android emulator, API 34 and API 30 | @@DA@@ | @@DARUN@@ |
-| Upgrade from RC3 with learner data; export, wipe, import | @@UP@@ | the `backup-upgrade` lane of the same run |
+| CI on `main`: types, lint, unit tests in five time zones, integration tests, content, goldens, LanguageTool, web end-to-end | pass | 51215609819 (`main` 6e19658a); the candidate's own checks are on pull request 79 |
+| Device acceptance on `main`: Android emulator, API 34 and API 30 | pass | 51215609815 (`main` 6e19658a) |
+| Upgrade from RC3 with learner data; export, wipe, import | pass | the `backup-upgrade` lane of the same run |
 | Open P0 or P1 | none declared | `KNOWN_LIMITATIONS.md` |
 | Exam formats checked against the official guide | **open**: seven of nine courses (Portuguese: times and weights only, the rest is the course's own) | English: the figures of QĐ 1481 come from a reproduction, not the signed copy. Korean: read in the regulation, not in the guide on topik.go.kr |
 | Beta labels | **open**: eight courses still carry one, and none is accepted yet | they go when the owner ticks each review (`plan/OWNER-FINAL-CHECKLIST.md`); French has none |
@@ -68,11 +68,11 @@ What these gates cannot see: no person has listened to the bundled voices, no na
 
 | Budget | Limit | Measured | How |
 |---|---|---|---|
-| Size on an arm64 phone | 150 MB | 111.8 MB | base and arm64 parts of the unsigned Play bundle, `android-play-aab.yml` 51219942006 |
+| Size on an arm64 phone | 150 MB | 111.8 MB | base and arm64 parts of the unsigned Play bundle, `android-play-aab.yml` 51230470855 |
 | Audio of one language | 12.0 MB | largest: Italian, 10.3 MB | `content/reports/audio-size.json` |
 | Audio of all languages | 88.0 MB | 71.6 MB | same |
 | Web entry bundle (a course adds 1 to 9 MB when it is opened) | 4.5 MB | 4.14 MB | `gates.sh web`, entry bundle |
-| Cold start | 3.5 s | @@COLD@@ | emulator, API 34, `am start -W` |
+| Cold start | 3.5 s | 1.1 s (2.4 s in an earlier run of the same day) | emulator, API 34, `am start -W` |
 
 ## Store
 
@@ -80,7 +80,7 @@ What these gates cannot see: no person has listened to the bundled voices, no na
 |---|---|
 | Name and identity | Unchanged and passing `release:identity`. A new name is decision D-3, the owner's; after the first upload the package id can never change |
 | Listing in Vietnamese and English | `PLAY_STORE_LISTING_V1.md`, held to Google's limits and to the courses in the app by a test |
-| Pictures and feature graphic | `store/android/`, from emulator run @@PICRUN@@ |
+| Pictures and feature graphic | `store/android/`, from emulator run 51230480746 |
 | Data safety, privacy policy, permissions | "No data collected"; checked against `PRIVACY_INVENTORY.md` |
 | Closed test | 14-day plan, guide for testers and feedback forms in Vietnamese |
 | Build path | unsigned bundle from GitHub, signed by the owner (`PLAY_SIGNING.md`). Nothing has been signed or uploaded |

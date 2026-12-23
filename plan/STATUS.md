@@ -5,6 +5,7 @@
 > - **Còn mở:** tám khoá mang nhãn beta cho đến khi anh duyệt; định dạng đề thi của tiếng Anh và tiếng Hàn chưa đối chiếu với bản chính thức.
 > - **Chưa ai làm:** đi thử trên điện thoại thật, nghe giọng đọc, đọc bằng người bản ngữ.
 > - **Lượt phản biện cuối** bắt được hai chỗ giấy tờ nói tốt hơn sự thật: phần lớn truyện (254 trên 390) dùng giọng của điện thoại, và sách hướng dẫn vẫn tả app tiếng Pháp cũ. Đã sửa.
+> - **Lỗi sập app được bắt ở phút chót:** thư viện đọc giọng máy có thể làm app thoát đột ngột khi mở truyện. Bản mới nhất của thư viện vẫn còn lỗi, nên em vá thẳng; máy ảo chạy lại không còn sập.
 > - **Việc của anh, theo thứ tự nên làm:** đầu file `plan/OWNER-FINAL-CHECKLIST.md`.
 > - Báo cáo: `plan/reports/P6a.md`.
 
